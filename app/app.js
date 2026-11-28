@@ -13,7 +13,8 @@
   var READER_LABELS = { plant: 'Lettore della coltura', disease: 'Lettore della malattia', deficiency: 'Lettore delle carenze' };
   var DATA = {}, session = null, stream = null;
 
-  function getJSON(name) { return fetch('app/data/' + name).then(function (r) { if (!r.ok) throw new Error(name); return r.json(); }); }
+  // no-cache: il browser (soprattutto Safari su iPhone) altrimenti tiene a lungo copie vecchie dei dati
+  function getJSON(name) { return fetch('app/data/' + name, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(name); return r.json(); }); }
   var ready = Promise.all(['readers.json', 'organs.json', 'mixing_rules.json', 'sources.json', 'quiz.json', 'causes.json', 'quiz_tips.json'].map(getJSON))
     .then(function (a) {
       DATA.readers = a[0]; DATA.organs = a[1]; DATA.rules = a[2]; DATA.sources = a[3]; DATA.quiz = a[4]; DATA.causes = a[5]; DATA.quizTips = a[6];
@@ -758,6 +759,15 @@
   };
   function simili(ci) { return SIMILI[ci.label] ? '<p class="muted">' + SIMILI[ci.label] + '</p>' : ''; }
 
+  // piante ospiti dal nome dell'insetto, se mancano nei dati (es. "degli agrumi", "dell'olivo", "della vite")
+  function ospitiDaNome(nome) {
+    var n = (nome || '').toLowerCase();
+    if (/agrum/.test(n)) return ['citrus_limon', 'citrus_reticulata', 'citrus_sinensis'];
+    if (/olivo|olive/.test(n)) return ['olea_europaea'];
+    if (/\bvite\b/.test(n)) return ['vitis_vinifera'];
+    if (/castagn/.test(n)) return ['castanea_sativa'];
+    return null;
+  }
   // gruppo di colture a cui appartengono le piante ospiti (per dire "agrume" oltre a "limone")
   function gruppoDi(ospiti) {
     var G = [[/^citrus_/, 'agrume'], [/^olea_/, 'olivo'], [/^vitis_/, 'vite'], [/^prunus_/, 'drupacea'], [/^(malus|pyrus)_/, 'pomacea'],
@@ -798,6 +808,7 @@
     // lettore della coltura sbaglia con foglie viste dal rovescio o coperte di insetti
     var tp = res.pest ? top(res.pest, 1)[0] : null, insettoSicuro = !!(tp && tp[0] >= 0.8);
     var ci = insettoSicuro ? DATA.readers.pest.classes[tp[1]] : null, dedotta = null;
+    if (ci && !ci.ospiti) ci = Object.assign({}, ci, { ospiti: ospitiDaNome(ci.name) });
     if (insettoSicuro && !ci.utile && !crop && ci.ospiti && ci.ospiti.length) dedotta = colturaDaInsetto(ci, res);
     if (insettoSicuro) h += sintesiInsetto(ci, tp[0], crop, dedotta);
     HEADS.forEach(function (hd) {
