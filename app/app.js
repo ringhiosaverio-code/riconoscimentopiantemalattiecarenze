@@ -923,9 +923,23 @@
     var PESO = { sparse: { virus: 1.6, batterio: 1.4, abiotico: 0.5, nutrizionale: 0.6 }, chiazze: { nematode: 1.8, fungo: 1.2, nutrizionale: 1.3, virus: 0.8 },
       uniforme: { abiotico: 1.8, nutrizionale: 1.6, virus: 0.5, batterio: 0.8 } };
     var indizi = [];
-    if (anamnesi.distribuzione && PESO[anamnesi.distribuzione]) {
-      ip.forEach(function (x) { x.ord = x.p * ((PESO[anamnesi.distribuzione] || {})[x.causa] || 1); });
+    // tempo degli ultimi giorni: pioggia e umidità favoriscono funghi e batteri; caldo secco acari, tripidi e
+    // oidi; freddo e gelate i danni abiotici e le infezioni batteriche dalle ferite
+    var METEO = { pioggia: { fungo: 1.5, batterio: 1.5, acaro: 0.7, abiotico: 0.8 }, caldo: { acaro: 1.6, insetto: 1.2, fungo: 0.8, batterio: 0.7, abiotico: 1.2 },
+      freddo: { abiotico: 1.8, batterio: 1.3, acaro: 0.6, insetto: 0.8 } };
+    var pesoMeteo = function (x) {
+      var w = (METEO[anamnesi.meteo] || {})[x.causa] || 1;
+      if (anamnesi.meteo === 'caldo' && /oidio|mal bianco/i.test(x.nome)) w = 1.3;  // gli oidi non vogliono la pioggia
+      return w;
+    };
+    if ((anamnesi.distribuzione && PESO[anamnesi.distribuzione]) || METEO[anamnesi.meteo]) {
+      ip.forEach(function (x) { x.ord = x.p * ((PESO[anamnesi.distribuzione] || {})[x.causa] || 1) * pesoMeteo(x); });
       ip.sort(function (a, b) { return (a.fuori ? 1 : 0) - (b.fuori ? 1 : 0) || b.ord - a.ord; });
+    }
+    if (METEO[anamnesi.meteo]) indizi.push({ pioggia: 'tempo piovoso o umido: più probabili funghi e batteri (le infezioni partono con foglie bagnate), meno gli acari.',
+      caldo: 'tempo caldo e secco: più probabili ragnetto rosso, tripidi e oidi, meno funghi da pioggia e batteri.',
+      freddo: 'freddo o gelate: più probabili danni da gelo e infezioni batteriche entrate dalle ferite (es. PSA del kiwi, cancri), meno acari e insetti.' }[anamnesi.meteo]);
+    if (anamnesi.distribuzione && PESO[anamnesi.distribuzione]) {
       indizi.push({ sparse: 'piante colpite sparse nel campo: più probabili virus e batteri (diffusi da vettori, attrezzi, materiale infetto), meno le cause abiotiche e le carenze.',
         chiazze: 'piante colpite a chiazze: pensa al terreno (ristagni, nematodi, marciumi radicali, carenze legate al suolo).',
         uniforme: 'tutto il campo colpito in modo uniforme: più probabili una causa abiotica (gelo, sole, vento, trattamento) o una carenza, meno virus e batteri.' }[anamnesi.distribuzione]);
@@ -1002,10 +1016,11 @@
       'Un agronomo guarda più parti: aggiungi una foto del rovescio della foglia, del frutto, del ramo o della pianta intera.</p>' +
       '<p><button type="button" class="secondary" id="add-foto">Aggiungi un\'altra foto della stessa pianta</button>' +
       (nf > 1 ? ' <button type="button" class="secondary" id="reset-foto">Ricomincia con una foto sola</button>' : '') + '</p></div>';
-    h += '<details class="anamnesi"' + (anamnesi.insetti || anamnesi.distribuzione || anamnesi.foglie ? ' open' : '') + '><summary><strong>Rispondi come a un agronomo: la diagnosi diventa più precisa</strong></summary>' +
+    h += '<details class="anamnesi"' + (anamnesi.insetti || anamnesi.distribuzione || anamnesi.foglie || anamnesi.meteo ? ' open' : '') + '><summary><strong>Rispondi come a un agronomo: la diagnosi diventa più precisa</strong></summary>' +
       dom('insetti', 'Con una lente, sulla pagina inferiore delle foglie e sui germogli, vedi insetti, uova, cera o melata?', [['si', 'Sì'], ['no', 'No']]) +
       dom('distribuzione', 'Come sono distribuite le piante colpite nel campo?', [['sparse', 'Sparse'], ['chiazze', 'A chiazze'], ['uniforme', 'Tutto il campo']]) +
       dom('foglie', 'Su quali foglie sono i sintomi?', [['vecchie', 'Vecchie (in basso)'], ['giovani', 'Giovani (in alto)'], ['tutte', 'Tutte']]) +
+      dom('meteo', 'Com\'è stato il tempo negli ultimi 7-10 giorni?', [['pioggia', 'Piovoso o umido'], ['caldo', 'Caldo e secco'], ['freddo', 'Freddo o gelate']]) +
       '<p class="muted">Tocca di nuovo una risposta per toglierla.</p></details></div>';
     return h;
   }
@@ -1121,7 +1136,7 @@
     var td = top(res.disease, 1)[0], dc = DATA.readers.disease.classes[td[1]];
     if (!dannoInsetto && td[0] >= THRESHOLD && dc.cause !== 'sano') h += difesaBlock('disease', dc.label, crop, answers.plant && answers.plant.label);
     h += referto(answers, organ);
-    h += '<p><button type="button" class="secondary" id="go-tank">Prepara la botte</button></p>';
+    h += '<p><button type="button" class="secondary" id="go-tank">Prepara la botte</button> <button type="button" class="secondary" id="condividi">Condividi la diagnosi</button></p><p class="muted" id="condividi-esito"></p>';
     var unsure = HEADS.some(function (hd) { return !answers[hd]; });
     lastPred = {};
     HEADS.concat(res.pest ? ['pest'] : []).forEach(function (hd) { lastPred[hd] = top(res[hd], 3).map(function (x) { return { label: DATA.readers[hd].classes[x[1]].label, p: Math.round(x[0] * 1e4) / 1e4 }; }); });
@@ -1147,6 +1162,16 @@
       });
     });
     $('go-tank').addEventListener('click', function () { showTab('tank'); });
+    // condividi: testo del ragionamento (senza le domande) da mandare al tecnico o al consulente
+    $('condividi').addEventListener('click', function () {
+      var box = document.querySelector('#out .sintesi'), righe = [];
+      if (box) [].forEach.call(box.querySelectorAll('ol.passi > li'), function (li, i) { righe.push((i + 1) + '. ' + li.innerText.trim().replace(/\n+/g, '\n   ')); });
+      var testo = 'Diagnosi PlantCare (' + new Date().toLocaleDateString('it-IT') + ')\n\n' + righe.join('\n') +
+        '\n\nStrumento di supporto alla decisione: conferma con il tecnico; per virus, batteri e organismi regolamentati serve il laboratorio.';
+      if (navigator.share) navigator.share({ title: 'Diagnosi PlantCare', text: testo }).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(testo).then(function () { $('condividi-esito').textContent = 'Testo copiato: incollalo in un messaggio o in una mail.'; }, function () { $('condividi-esito').textContent = testo; });
+      else $('condividi-esito').textContent = testo;
+    });
     if ($('go-tank2')) $('go-tank2').addEventListener('click', function (ev) { ev.preventDefault(); showTab('tank'); });
     wireConsLinks($('out'));
     wireContrib();
