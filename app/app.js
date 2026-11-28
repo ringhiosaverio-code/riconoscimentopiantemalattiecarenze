@@ -865,8 +865,8 @@
     if (o.ci && o.ci.utile) c2 = 'insetto utile: ' + esc(o.ci.name) + ' (' + pct(o.pIns) + '). È un alleato: si nutre di parassiti o li parassitizza.';
     else if (o.conflitto) c2 = 'il lettore degli insetti propone ' + esc(o.ci.name) + ' (' + pct(o.pIns) + '), ma i sintomi possono essere anche di una malattia: va confermato guardando se ci sono insetti.';
     else if (o.insettoSicuro) c2 = 'nella foto si riconosce ' + esc(o.ci.name) + ' (' + pct(o.pIns) + ').';
-    else if (o.daVerificare) c2 = 'possibile ' + esc(o.daVerificare.ci.name) + ' (' + pct(o.daVerificare.p) + '): acari e galligeni si riconoscono dai danni, che somigliano a malattie; va verificato con la lente.';
-    else c2 = 'nessun insetto o acaro riconosciuto con sicurezza: i sintomi vanno spiegati con le cause del passo 3.';
+    else if (o.daVerificare) c2 = 'possibile ' + esc(o.daVerificare.ci.name) + ' (' + pct(o.daVerificare.p) + '): ' + (SOLO_DANNO.test(o.daVerificare.ci.name) ? 'acari e galligeni si riconoscono dai danni, che somigliano a malattie' : 'la foto sembra di una pianta sana e il lettore degli insetti risponde anche senza insetti') + '; va verificato con la lente.';
+    else c2 = 'nessun insetto o acaro riconosciuto con sicurezza' + (D[top(res.disease, 1)[0][1]].cause === 'sano' ? '.' : ': i sintomi vanno spiegati con le cause del passo 3.');
     passi.push(['Segni dell\'agente', c2]);
     // 3. cause possibili (insetto, malattie, carenza), con la compatibilità con la coltura
     var ip = [];
@@ -915,7 +915,10 @@
     if (anamnesi.insetti === 'no') indizi.push('nessun insetto o acaro con la lente: le cause da insetti sono escluse.');
     if (indizi.length) passi.push(['Indizi dalle tue risposte', '<ul>' + indizi.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>']);
     var sana = top(res.disease, 1)[0], sanaC = D[sana[1]];
-    if (!ip.length) passi.push(['Cause possibili', sanaC.cause === 'sano' && sana[0] >= THRESHOLD ? 'nessuna: la pianta sembra sana (' + pct(sana[0]) + ').' : 'nessuna causa abbastanza probabile: rifai la foto più vicino alla parte colpita, a fuoco e con luce naturale.']);
+    var piantaSana = sanaC.cause === 'sano' && sana[0] >= THRESHOLD && !o.insettoSicuro && anamnesi.insetti !== 'si' && !(o.ci && o.ci.utile);
+    if (piantaSana) passi.push(['Cause possibili', 'nessuna evidente: <strong>la pianta sembra sana</strong> (' + pct(sana[0]) + ').' + (ip.length ? ' Da tenere d\'occhio, con probabilità bassa: <ol>' + ip.map(function (x) {
+      return '<li>' + esc(x.nome) + ' <span class="muted">(' + pct(x.p) + ')</span></li>'; }).join('') + '</ol>' : '')]);
+    else if (!ip.length) passi.push(['Cause possibili', sanaC.cause === 'sano' && sana[0] >= THRESHOLD ? 'nessuna: la pianta sembra sana (' + pct(sana[0]) + ').' : 'nessuna causa abbastanza probabile: rifai la foto più vicino alla parte colpita, a fuoco e con luce naturale.']);
     else passi.push(['Cause possibili', '<ol>' + ip.map(function (x) {
       return '<li>' + esc(x.nome) + ' <span class="muted">(' + pct(x.p) + (x.causa ? ', ' + esc((DATA.causes || {})[x.causa === 'nutrizionale' ? 'nutrizionale' : x.causa] || x.causa) : '') + ')</span>' +
         (x.nota ? ' <span class="muted">— ' + esc(x.nota) + '</span>' : (x.fuori ? ' <span class="muted">— di solito non segnalata su ' + esc(nomeP(cropK)) + ': meno probabile</span>' : '')) + '</li>';
@@ -933,7 +936,8 @@
     // danni da insetti o acari riconosciuti dal lettore delle malattie (colonie, galle, mine...): insieme possono essere sicuri
     var pDanni = 0; res.disease.forEach(function (q, i) { if (D[i].cause === 'insetto' || D[i].cause === 'acaro') pDanni += q; });
     var dannoDaLettore = anamnesi.insetti !== 'no' && !o.insettoSicuro && !o.conflitto && !(o.ci && o.ci.utile) && pDanni >= THRESHOLD && d0 && (d0.causa === 'insetto' || d0.causa === 'acaro');
-    if (o.ci && o.ci.utile) { c5 = 'insetto utile, nessun danno da attribuirgli.'; c6 = 'non trattare contro di lui; se ci sono anche parassiti, scegli mezzi selettivi che lo rispettino.'; }
+    if (piantaSana) { c5 = '<strong>pianta sana</strong>: nessuna malattia, insetto o carenza evidente in questa foto.'; c6 = 'nessun trattamento. Continua i controlli periodici (pagina inferiore delle foglie, germogli, frutti), soprattutto con tempo umido o caldo, e rifai la foto se compaiono sintomi.'; }
+    else if (o.ci && o.ci.utile) { c5 = 'insetto utile, nessun danno da attribuirgli.'; c6 = 'non trattare contro di lui; se ci sono anche parassiti, scegli mezzi selettivi che lo rispettino.'; }
     else if (o.insettoSicuro && !o.conflitto) { c5 = '<strong>danno da insetto o acaro: ' + esc(o.ci.name) + '</strong>. Colonie, melata, fumaggine o deformazioni nella foto dipendono da questo parassita, non da una malattia.'; c6 = 'conta gli insetti e tratta solo oltre la soglia del Disciplinare, con i mezzi a basso impatto per primi: vedi «Come intervenire» nel lettore degli insetti, poi «Consigli» e «Calendario».'; }
     else if (dannoDaLettore) { c5 = '<strong>danno da insetti o acari</strong> (' + pct(pDanni) + ' in tutto): ' + ip.filter(function (x) { return x.causa === 'insetto' || x.causa === 'acaro'; }).map(function (x) { return esc(x.nome); }).join('; ') + '.'; c6 = 'conferma con la lente quale parassita è presente e tratta solo oltre la soglia del Disciplinare: il lettore degli insetti e la scheda «Come intervenire» sono qui sotto.'; }
     else if (o.conflitto) { c5 = 'due cause possibili, insetto e malattia, anche insieme: decide il controllo del passo 4.'; c6 = 'intervieni solo su ciò che il controllo conferma (insetto oltre la soglia, oppure malattia con le condizioni favorevoli).'; }
@@ -993,6 +997,10 @@
     // se il lettore delle malattie dà almeno il 30% a una malattia vera, l'insetto non la nasconde: due ipotesi
     // (il lettore degli insetti risponde sempre, anche senza insetti nella foto)
     var td1 = top(res.disease, 1)[0], dc1 = DATA.readers.disease.classes[td1[1]];
+    // pianta sana per il lettore delle malattie (50% o più): l'insetto proposto non basta (il lettore degli
+    // insetti risponde anche su foglie sane); resta da verificare con la lente
+    var sanaPrima = dc1.cause === 'sano' && td1[0] >= THRESHOLD;
+    if (insettoSicuro && sanaPrima && anamnesi.insetti !== 'si' && !ci.utile) { daVerificare = daVerificare || { ci: ci, p: tp[0] }; insettoSicuro = false; ci = null; }
     var conflitto = insettoSicuro && !ci.utile && anamnesi.insetti !== 'si' && td1[0] >= 0.3 && ['insetto', 'acaro', 'sano'].indexOf(dc1.cause) < 0;
     if (anamnesi.insetti === 'no') daVerificare = null;
     if (ci && !ci.ospiti && !ci.gruppo) ci = Object.assign({}, ci, { ospiti: ospitiDaNome(ci.name) });
