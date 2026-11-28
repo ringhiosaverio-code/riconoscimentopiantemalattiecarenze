@@ -331,6 +331,22 @@
     return c.toDataURL('image/jpeg', 0.88);
   }
 
+  var serieFoto = [], aggiungiFoto = false;
+  function unisciFoto(serie) {
+    if (serie.length === 1) return Object.assign({}, serie[0], { nFoto: 1 });
+    var out = { nFoto: serie.length, perFoto: serie };
+    Object.keys(serie[0]).forEach(function (hd) {
+      if (!Array.isArray(serie[0][hd])) return;
+      var k = serie[0][hd].length, v = [];
+      for (var i = 0; i < k; i++) {
+        var vals = serie.map(function (r) { return r[hd][i]; });
+        v.push(hd === 'pest' ? Math.max.apply(null, vals) : vals.reduce(function (a, b) { return a + b; }, 0) / vals.length);
+      }
+      if (hd === 'pest') { var sm = v.reduce(function (a, b) { return a + b; }, 0); v = v.map(function (q) { return q / sm; }); }
+      out[hd] = v;
+    });
+    return out;
+  }
   function analyze(source, w, h, sq) {
     lastPhoto = keepPhoto(source, w, h);
     $('out').innerHTML = '<div class="card">Analisi in corso…</div>';
@@ -344,9 +360,15 @@
           for (var i = 0; i < k; i++) probs.push((o[i] + o[k + i]) / 2);
           res[hd] = probs;
         });
+        // più foto della stessa pianta (es. foglia, rovescio, frutto): si uniscono come fa un agronomo che
+        // guarda più parti prima di decidere. Coltura, malattia e carenze: media; insetti: il massimo, perché
+        // l'insetto può comparire in una sola foto.
+        if (aggiungiFoto && serieFoto.length) serieFoto.push(res); else { serieFoto = [res]; anamnesi = {}; }
+        aggiungiFoto = false;
+        res = unisciFoto(serieFoto);
         res.crop = $('crop').value || null;
         if (res.crop) res.disease = cropMask(res.disease, res.crop);
-        anamnesi = {}; render(res, (performance.now() - t0) / 1000);
+        render(res, (performance.now() - t0) / 1000);
       });
     }).catch(function (e) {
       $('prog').hidden = true;
@@ -962,6 +984,11 @@
         return '<button type="button" data-k="' + k + '" data-v="' + x[0] + '"' + (anamnesi[k] === x[0] ? ' class="ok"' : '') + '>' + x[1] + '</button>';
       }).join('') + '</div></div>';
     };
+    var nf = res.nFoto || 1;
+    h += '<div class="anam"><p class="muted">' + (nf > 1 ? 'Diagnosi su <strong>' + nf + ' foto</strong> della stessa pianta, unite. ' : '') +
+      'Un agronomo guarda più parti: aggiungi una foto del rovescio della foglia, del frutto, del ramo o della pianta intera.</p>' +
+      '<p><button type="button" class="secondary" id="add-foto">Aggiungi un\'altra foto della stessa pianta</button>' +
+      (nf > 1 ? ' <button type="button" class="secondary" id="reset-foto">Ricomincia con una foto sola</button>' : '') + '</p></div>';
     h += '<details class="anamnesi"' + (anamnesi.insetti || anamnesi.distribuzione || anamnesi.foglie ? ' open' : '') + '><summary><strong>Rispondi come a un agronomo: la diagnosi diventa più precisa</strong></summary>' +
       dom('insetti', 'Con una lente, sulla pagina inferiore delle foglie e sui germogli, vedi insetti, uova, cera o melata?', [['si', 'Sì'], ['no', 'No']]) +
       dom('distribuzione', 'Come sono distribuite le piante colpite nel campo?', [['sparse', 'Sparse'], ['chiazze', 'A chiazze'], ['uniforme', 'Tutto il campo']]) +
@@ -1083,7 +1110,16 @@
     $('out').innerHTML = h;
     if (!anamnesi._risposta) $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
     if ($('zone-pest')) $('zone-pest').addEventListener('click', function () { zonePest(res.crop); });
-    [].forEach.call(document.querySelectorAll('#out .anam button'), function (b) {
+    if ($('add-foto')) $('add-foto').addEventListener('click', function () {
+      aggiungiFoto = true;
+      $('add-foto').textContent = 'Scegli o scatta la foto: sarà unita alle precedenti';
+      $('file').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('file').click();
+    });
+    if ($('reset-foto')) $('reset-foto').addEventListener('click', function () {
+      serieFoto = serieFoto.slice(-1); var r = unisciFoto(serieFoto); r.crop = $('crop').value || null;
+      if (r.crop) r.disease = cropMask(r.disease, r.crop); render(r, lastSecs);
+    });
+    [].forEach.call(document.querySelectorAll('#out .anam button[data-k]'), function (b) {
       b.addEventListener('click', function () {
         anamnesi[b.getAttribute('data-k')] = anamnesi[b.getAttribute('data-k')] === b.getAttribute('data-v') ? undefined : b.getAttribute('data-v');
         anamnesi._risposta = true; render(lastRes, lastSecs);
