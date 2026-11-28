@@ -850,7 +850,7 @@
       // coltura incerta: se la malattia più probabile colpisce una coltura tra quelle possibili, è più
       // probabile quella (es. olive con lebbra scambiate per susine)
       var dTop = top(res.disease, 1)[0], dCl = D[dTop[1]];
-      if (dTop[0] >= 0.15 && dCl.crops && dCl.crops.length && dCl.crops.indexOf(cropK) < 0) {
+      if (dTop[0] >= 0.15 && dCl.crops && dCl.crops.length && dCl.crops.length <= 3 && dCl.crops.indexOf(cropK) < 0) {  // solo malattie di poche colture
         var alt = top(res.plant, 8).filter(function (x) { return x[0] >= 0.03 && dCl.crops.indexOf(P[x[1]].label) >= 0; })[0];
         if (alt) {
           cropK = P[alt[1]].label;

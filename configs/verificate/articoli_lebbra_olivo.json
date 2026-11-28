@@ -1,0 +1,101 @@
+[
+ {
+  "path": "external/images/quiz_extra/colletotrichum/moral2021_a.jpg",
+  "testa": "disease",
+  "classe": "inat:colletotrichum",
+  "coltura": "olea_europaea",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/jof7090741",
+  "credito": "Moral J., Agustí-Brisach C., Raya M.C. et al., Journal of Fungi 7:741, 2021 (CC BY 4.0)"
+ },
+ {
+  "path": "external/images/quiz_extra/colletotrichum/moral2021_b.jpg",
+  "testa": "disease",
+  "classe": "inat:colletotrichum",
+  "coltura": "olea_europaea",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/jof7090741",
+  "credito": "Moral J., Agustí-Brisach C., Raya M.C. et al., Journal of Fungi 7:741, 2021 (CC BY 4.0)"
+ },
+ {
+  "path": "external/images/quiz_extra/colletotrichum/moral2021_c.jpg",
+  "testa": "disease",
+  "classe": "inat:colletotrichum",
+  "coltura": "olea_europaea",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/jof7090741",
+  "credito": "Moral J., Agustí-Brisach C., Raya M.C. et al., Journal of Fungi 7:741, 2021 (CC BY 4.0)"
+ },
+ {
+  "path": "external/images/quiz_extra/colletotrichum/moral2021_d.jpg",
+  "testa": "disease",
+  "classe": "inat:colletotrichum",
+  "coltura": "olea_europaea",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/jof7090741",
+  "credito": "Moral J., Agustí-Brisach C., Raya M.C. et al., Journal of Fungi 7:741, 2021 (CC BY 4.0)"
+ },
+ {
+  "path": "external/images/quiz_extra/colletotrichum/moral2021_e.jpg",
+  "testa": "disease",
+  "classe": "inat:colletotrichum",
+  "coltura": "olea_europaea",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/jof7090741",
+  "credito": "Moral J., Agustí-Brisach C., Raya M.C. et al., Journal of Fungi 7:741, 2021 (CC BY 4.0)"
+ },
+ {
+  "path": "external/images/quiz_extra/colletotrichum/moral2021_f.jpg",
+  "testa": "disease",
+  "classe": "inat:colletotrichum",
+  "coltura": "olea_europaea",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/jof7090741",
+  "credito": "Moral J., Agustí-Brisach C., Raya M.C. et al., Journal of Fungi 7:741, 2021 (CC BY 4.0)"
+ },
+ {
+  "path": "external/images/quiz_extra/colletotrichum/moral2021_g.jpg",
+  "testa": "disease",
+  "classe": "inat:colletotrichum",
+  "coltura": "olea_europaea",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/jof7090741",
+  "credito": "Moral J., Agustí-Brisach C., Raya M.C. et al., Journal of Fungi 7:741, 2021 (CC BY 4.0)"
+ },
+ {
+  "path": "external/images/quiz_extra/colletotrichum/moral2021_h.jpg",
+  "testa": "disease",
+  "classe": "inat:colletotrichum",
+  "coltura": "olea_europaea",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/jof7090741",
+  "credito": "Moral J., Agustí-Brisach C., Raya M.C. et al., Journal of Fungi 7:741, 2021 (CC BY 4.0)"
+ },
+ {
+  "path": "external/images/quiz_extra/colletotrichum/kolainis2020_a.jpg",
+  "testa": "disease",
+  "classe": "inat:colletotrichum",
+  "coltura": "olea_europaea",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.1371/journal.pone.0233916",
+  "credito": "Kolainis S., Koletti A., Lykogianni M. et al., PLoS ONE 15:e0233916, 2020 (CC BY 4.0)"
+ },
+ {
+  "path": "external/images/quiz_extra/colletotrichum/kolainis2020_b.jpg",
+  "testa": "disease",
+  "classe": "inat:colletotrichum",
+  "coltura": "olea_europaea",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.1371/journal.pone.0233916",
+  "credito": "Kolainis S., Koletti A., Lykogianni M. et al., PLoS ONE 15:e0233916, 2020 (CC BY 4.0)"
+ },
+ {
+  "path": "external/images/quiz_extra/colletotrichum/kolainis2020_c.jpg",
+  "testa": "disease",
+  "classe": "inat:colletotrichum",
+  "coltura": "olea_europaea",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.1371/journal.pone.0233916",
+  "credito": "Kolainis S., Koletti A., Lykogianni M. et al., PLoS ONE 15:e0233916, 2020 (CC BY 4.0)"
+ }
+]

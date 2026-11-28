@@ -22,6 +22,7 @@ ospiti:
   danno:cotonello: [citrus_limon, citrus_reticulata, citrus_sinensis, vitis_vinifera, ficus_carica, punica_granatum, olea_europaea, opuntia_ficus_indica]
   danno:ragnatele_acari: [citrus_limon, citrus_reticulata, citrus_sinensis, solanum_lycopersicum, capsicum_annuum, solanum_melongena, cucurbita_pepo, cucumis_sativus, fragaria_ananassa, prunus_persica, prunus_domestica, malus_domestica, pyrus_communis, vitis_vinifera, corylus_avellana, actinidia_chinensis]
   inat:albugo_candida: [brassica_oleracea_italica]
+  inat:colletotrichum: [olea_europaea, citrus_limon, citrus_reticulata, citrus_sinensis, malus_domestica, pyrus_communis, fragaria_ananassa, capsicum_annuum, solanum_lycopersicum, persea_americana, punica_granatum, prunus_persica, prunus_avium, cucumis_sativus, cucurbita_pepo, annona_cherimola, musa_spp, altro:leguminose]
   inat:botrytis_cinerea: [vitis_vinifera, fragaria_ananassa, solanum_lycopersicum, capsicum_annuum, solanum_melongena, cucurbita_pepo, cucumis_sativus, lactuca_sativa, actinidia_chinensis, prunus_avium, prunus_persica, prunus_domestica, malus_domestica, pyrus_communis, citrus_limon, cynara_cardunculus]
   inat:cercospora_beticola: [altro:bietola]
   inat:cerotelium_fici: [ficus_carica]
