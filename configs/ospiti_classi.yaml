@@ -7,7 +7,7 @@
 ospiti:
   bw:alternaria_alternata: [citrus_reticulata, citrus_sinensis, citrus_limon, solanum_lycopersicum, malus_domestica, pyrus_communis, actinidia_chinensis, punica_granatum]
   bw:colletotrichum_lindemuthianum: [altro:leguminose]
-  bw:cryphonectria_parasitica: [altro:castagno]
+  bw:cryphonectria_parasitica: [castanea_sativa]
   bw:peronospora_destructor: [allium_cepa_tropea, allium_sativum]
   bw:phytophthora_capsici: [capsicum_annuum, cucurbita_pepo, cucumis_sativus, solanum_lycopersicum, solanum_melongena]
   bw:stemphylium_vesicarium: [pyrus_communis, allium_cepa_tropea, allium_sativum]

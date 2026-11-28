@@ -71,6 +71,7 @@ plants:
   - {id: musa_spp, common: "Banano", family: Musaceae, priority: 2, zone: calabria_subtropicale}
   - {id: annona_cherimola, common: "Cherimoya", family: Annonaceae, priority: 2, zone: calabria_subtropicale}
   - {id: opuntia_ficus_indica, common: "Fico d'India", family: Cactaceae, priority: 2, zone: calabria_subtropicale}
+  - {id: castanea_sativa, common: "Castagno", family: Fagaceae, priority: 3, zone: calabria}
   # --- priorità 3: interesse locale in Calabria ---
   - {id: allium_cepa_tropea, common: "Cipolla rossa di Tropea", family: Amaryllidaceae, priority: 3, zone: calabria}
   - {id: capsicum_annuum_peperoncino, common: "Peperoncino calabrese", family: Solanaceae, priority: 3, zone: calabria}
