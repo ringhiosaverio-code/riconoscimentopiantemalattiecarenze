@@ -1006,6 +1006,12 @@
 
   // anamnesi: le domande che fa un agronomo oltre a guardare la foto (azzerate a ogni nuova analisi)
   var anamnesi = {}, lastRes = null, lastSecs = 0;
+  // classe generica con nome e scheda specifici per la coltura (es. Pseudomonas syringae sul kiwi = PSA)
+  function perColtura(c, crop) {
+    var pc = crop && c && c.per_coltura && c.per_coltura[crop];
+    return pc ? Object.assign({}, c, { name: pc.name, card: pc.card || c.card }) : c;
+  }
+
   function render(res, secs) {
     lastRes = res; lastSecs = secs;
     var organ = $('organ').value, h = '<section class="card"><h2>Risultato dei lettori</h2>';
@@ -1071,18 +1077,19 @@
           esc(best.name) + ' (' + pct(t[0][0]) + '). Le malattie sono cercate solo tra quelle viste su questa coltura.</p></div>';
         return;
       }
+      if (hd === 'disease') best = perColtura(best, crop || (answers.plant && answers.plant.label));
       answers[hd] = ok ? best : null;
       h += '<div class="reader"><h3>' + esc(READER_LABELS[hd]) + ': ' + esc(ok ? best.name : 'non determinabile') + '</h3>';
       if (ok && hd !== 'deficiency') h += '<p>' + sureNote(hd, t[0][0], hd === 'disease' && crop) + '</p>';
       t.forEach(function (x) {
-        var c = R.classes[x[1]];
+        var c = hd === 'disease' ? perColtura(R.classes[x[1]], crop || (answers.plant && answers.plant.label)) : R.classes[x[1]];
         h += '<div class="cand"><div class="bar"><span style="width:' + (x[0] * 100).toFixed(1) + '%"></span><em>' + esc(c.name) + '</em></div><div class="p">' + pct(x[0]) + '</div></div>';
       });
       var lev = (hd === 'disease' || hd === 'plant') ? hypLevel(hd, hd === 'disease' ? '99' : '95', hd === 'disease' && crop) : null;
       if (lev) {
         var set = hypSet(res[hd], lev);
         if (hd === 'disease') dset = set;
-        h += hypHtml(set, function (i) { return R.classes[i].name; }, lev, hd === 'disease' ? 99 : 95, 'Ipotesi');
+        h += hypHtml(set, function (i) { return hd === 'disease' ? perColtura(R.classes[i], crop || (answers.plant && answers.plant.label)).name : R.classes[i].name; }, lev, hd === 'disease' ? 99 : 95, 'Ipotesi');
       }
       var field = R.field && (R.field.plantdoc || R.field.inatag);
       h += '<p class="muted">Affidabilità sul test: ' + pct(R.test_accuracy) + (field ? '; su foto di campo: ' + pct(field.accuracy) : '') + '.</p></div>';
