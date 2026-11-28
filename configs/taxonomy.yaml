@@ -935,6 +935,14 @@ diseases:
 # role: phytophagous (fitofago dannoso) | entomophagous (utile) | pollinator (utile)
 # hosts: colture attaccate; organs: organi colpiti. Elenco dei fitofagi principali: da completare con un entomologo.
 insects:
+  - id: dryocosmus_kuriphilus
+    common: Cinipide galligeno del castagno
+    scientific: Dryocosmus kuriphilus
+    role: phytophagous
+    order: Hymenoptera
+    family: Cynipidae
+    hosts: [castanea_sativa]
+    organs: [leaf, branch]
   - id: bactrocera_oleae
     common: Mosca delle olive
     scientific: Bactrocera oleae

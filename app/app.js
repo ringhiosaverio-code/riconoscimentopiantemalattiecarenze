@@ -755,6 +755,9 @@
   var SIMILI = {
     'inat:aleurothrixus_floccosus': 'Simile: <b>Dialeurodes citri</b> (aleurodide degli agrumi), con forme giovanili piatte, traslucide, verde-giallastre e senza cera; Aleurothrixus floccosus ha invece forme giovanili coperte da fiocchi di cera bianca cotonosa e molta melata.',
     'inat:dialeurodes_citri': 'Simile: <b>Aleurothrixus floccosus</b> (aleurodide fioccoso), con forme giovanili coperte da fiocchi di cera bianca cotonosa; Dialeurodes citri ha forme giovanili piatte, traslucide e quasi senza cera.',
+    'inat:saissetia_oleae': 'Simili: <b>Ceroplastes</b> (cocciniglie cerose, con uno scudo di cera bianco-rosato a placche) e <b>Coccus</b> (mollo, piatta e giallo-bruna); la mezzo grano di pepe adulta è bruno-nera, emisferica, con una "H" in rilievo sul dorso. Sono tutte lecanine: melata e fumaggine, difesa simile (olio minerale sulle neanidi in estate).',
+    'inat:ceroplastes_sinensis': 'Simili: <b>Saissetia oleae</b> (mezzo grano di pepe, bruno-nera emisferica con una "H" sul dorso) e <b>Ceroplastes rusci</b> (cera grigio-rosata a placche). Sull\'olivo la più comune è la Saissetia. La difesa delle lecanine è simile: olio minerale sulle neanidi.',
+    'inat:ceroplastes_rubens': 'Simili: <b>Saissetia oleae</b> (mezzo grano di pepe, bruno-nera con una "H" sul dorso), la cocciniglia più comune sull\'olivo, e <b>Ceroplastes sinensis</b>. La difesa delle lecanine è simile: olio minerale sulle neanidi.',
     'inat:aleurocanthus_spiniferus': 'Simile ad altri aleurodidi degli agrumi, ma le forme giovanili sono nere, lucide, con spine e una frangia di cera bianca: è un organismo da quarantena, va segnalato al Servizio fitosanitario.'
   };
   function simili(ci) { return SIMILI[ci.label] ? '<p class="muted">' + SIMILI[ci.label] + '</p>' : ''; }
@@ -767,6 +770,28 @@
     if (/\bvite\b/.test(n)) return ['vitis_vinifera'];
     if (/castagn/.test(n)) return ['castanea_sativa'];
     return null;
+  }
+  // gruppi di insetti e acari che il lettore confonde tra specie simili: se le specie più probabili sono
+  // dello stesso gruppo e insieme superano il 75%, il gruppo è sicuro anche se nessuna specie lo è
+  var GRUPPI_INSETTI = [[/cocciniglia|cotonello degli agrumi|icerya|cocciniglie/i, 'Cocciniglie'], [/aleurodid|mosca bianca/i, 'Aleurodidi (mosche bianche)'],
+    [/afide|afidi/i, 'Afidi'], [/ragnetto|acaro|eriofide/i, 'Acari'], [/tripide/i, 'Tripidi'], [/psilla|cotonello dell'olivo/i, 'Psille'], [/cimice|cimici/i, 'Cimici'],
+    [/minatrice|liriomyza/i, 'Minatori fogliari'], [/nottua|spodoptera|helicoverpa/i, 'Nottue']];
+  function gruppoDiInsetto(c) {
+    if (c.utile) return null;
+    for (var i = 0; i < GRUPPI_INSETTI.length; i++) if (GRUPPI_INSETTI[i][0].test(c.name)) return GRUPPI_INSETTI[i][1];
+    return null;
+  }
+  function gruppoSicuro(probs) {
+    var R = DATA.readers.pest, t = top(probs, 8), g0 = gruppoDiInsetto(R.classes[t[0][1]]);
+    if (!g0) return null;
+    var membri = t.filter(function (x) { return x[0] >= 0.02 && gruppoDiInsetto(R.classes[x[1]]) === g0; });
+    var p = 0; probs.forEach(function (q, i) { if (gruppoDiInsetto(R.classes[i]) === g0) p += q; });
+    if (p < 0.75) return null;
+    var c0 = R.classes[t[0][1]], specie = membri.slice(0, 3).map(function (x) { return R.classes[x[1]].name + ' ' + pct(x[0]); });
+    // piante ospiti del gruppo: solo se tutte le specie probabili ne hanno e coincidono su una coltura
+    var osp = null;
+    membri.forEach(function (x) { var o = R.classes[x[1]].ospiti; osp = osp === null ? (o ? o.slice() : []) : osp.filter(function (k) { return o && o.indexOf(k) >= 0; }); });
+    return { p: p, i: t[0][1], ci: Object.assign({}, c0, { name: g0 + ' (più probabili: ' + specie.join('; ') + ')', ospiti: osp && osp.length ? osp : null, gruppo: g0 }) };
   }
   // gruppo di colture a cui appartengono le piante ospiti (per dire "agrume" oltre a "limone")
   function gruppoDi(ospiti) {
@@ -789,10 +814,10 @@
     return { cambiata: cambiata, cls: cls, nome: cls.name, gruppo: gruppoDi(ci.ospiti), ospitiNomi: ci.ospiti.map(nomeDi) };
   }
   // riquadro di sintesi in cima al risultato quando l'insetto è riconosciuto con sicurezza
-  function sintesiInsetto(ci, p, crop, dedotta) {
+  function sintesiInsetto(ci, p, crop, dedotta, vistaOk) {
     if (ci.utile) return '<div class="reader sintesi"><h3>Insetto utile: ' + esc(ci.name) + ' (' + pct(p) + ')</h3><p class="ok">È un entomofago, un alleato della coltura: ' +
       'si nutre di parassiti o li parassitizza. Non trattare contro di lui; se ci sono anche parassiti, scegli mezzi selettivi che lo rispettino.</p></div>';
-    var P = DATA.readers.plant.classes, cn = crop ? (P.filter(function (x) { return x.label === crop; })[0] || {}).name : (dedotta ? dedotta.nome : null);
+    var P = DATA.readers.plant.classes, cn = crop ? (P.filter(function (x) { return x.label === crop; })[0] || {}).name : (dedotta ? dedotta.nome : (vistaOk ? vistaOk.name : null));
     var gr = dedotta ? dedotta.gruppo : '';
     return '<div class="reader sintesi"><h3>Diagnosi in sintesi</h3><ul>' +
       (cn ? '<li><strong>Coltura:</strong> ' + esc(cn) + (gr ? ' (' + esc(gr) + ')' : '') + (dedotta && dedotta.cambiata ? ', dedotta dall\'insetto' : '') + '</li>' : '') +
@@ -808,9 +833,16 @@
     // lettore della coltura sbaglia con foglie viste dal rovescio o coperte di insetti
     var tp = res.pest ? top(res.pest, 1)[0] : null, insettoSicuro = !!(tp && tp[0] >= 0.8);
     var ci = insettoSicuro ? DATA.readers.pest.classes[tp[1]] : null, dedotta = null;
-    if (ci && !ci.ospiti) ci = Object.assign({}, ci, { ospiti: ospitiDaNome(ci.name) });
+    if (!insettoSicuro && res.pest) {  // più specie dello stesso gruppo (es. cocciniglie): sicuro il gruppo
+      var gs = gruppoSicuro(res.pest);
+      if (gs) { insettoSicuro = true; ci = gs.ci; tp = [gs.p, gs.i]; }
+    }
+    if (ci && !ci.ospiti && !ci.gruppo) ci = Object.assign({}, ci, { ospiti: ospitiDaNome(ci.name) });
     if (insettoSicuro && !ci.utile && !crop && ci.ospiti && ci.ospiti.length) dedotta = colturaDaInsetto(ci, res);
-    if (insettoSicuro) h += sintesiInsetto(ci, tp[0], crop, dedotta);
+    if (insettoSicuro) {
+      var tpl0 = top(res.plant, 1)[0], vistaOk = tpl0[0] >= THRESHOLD ? DATA.readers.plant.classes[tpl0[1]] : null;
+      h += sintesiInsetto(ci, tp[0], crop, dedotta, vistaOk);
+    }
     HEADS.forEach(function (hd) {
       var R = DATA.readers[hd], t = top(res[hd], 3), best = R.classes[t[0][1]];
       var ok = t[0][0] >= THRESHOLD;
