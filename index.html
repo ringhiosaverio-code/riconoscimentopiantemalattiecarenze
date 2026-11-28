@@ -6,6 +6,9 @@
 <title>PlantCare</title>
 <meta name="description" content="Riconoscimento di colture, malattie e carenze dalla foto, nel browser. Quiz e preparazione della botte.">
 <meta name="theme-color" content="#2f6b3b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="app/icona-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 :root{--bg:#f6f7f4;--fg:#1d2420;--card:#fff;--accent:#2f6b3b;--accent-fg:#fff;--muted:#4f5d54;--warn:#7a4f00;--warnbg:#fff4dc;--line:#0002;--bar:#2f6b3b33;--ok:#2f6b3b;--ko:#a33}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121613;--fg:#e6ece7;--card:#1c231e;--accent:#7fc08f;--accent-fg:#10140f;--muted:#a9b6ad;--warn:#f0c674;--warnbg:#332a14;--line:#fff2;--bar:#7fc08f33;--ok:#3f8f50;--ko:#b44}}
@@ -125,6 +128,7 @@ details>summary{cursor:pointer;color:var(--accent)}
 <div id="preview"></div>
 <div class="progress" id="prog" hidden><span></span></div>
 <p class="muted" id="model-status">Il modello (circa 146 MB) si scarica alla prima analisi, poi resta nella memoria del browser.</p>
+<p class="muted">Per usarla nei campi senza rete: aprila una volta con la rete, poi aggiungila alla schermata Home (Safari: Condividi → «Aggiungi alla schermata Home»; Chrome: menu → «Installa app»). Pagina, dati e modello restano nel telefono.</p>
 </section>
 <section class="card">
 <h2>Come fotografare</h2>
@@ -273,9 +277,9 @@ details>summary{cursor:pointer;color:var(--accent)}
 </div>
 </main>
 <script src="app/ort/ort.wasm.min.js"></script>
-<script src="app/sprayer.js?v=20261128x"></script>
-<script src="app/consigli.js?v=20261128x"></script>
-<script src="app/calendario.js?v=20261128x"></script>
-<script src="app/app.js?v=20261128x"></script>
+<script src="app/sprayer.js?v=20261128y"></script>
+<script src="app/consigli.js?v=20261128y"></script>
+<script src="app/calendario.js?v=20261128y"></script>
+<script src="app/app.js?v=20261128y"></script>
 </body>
 </html>

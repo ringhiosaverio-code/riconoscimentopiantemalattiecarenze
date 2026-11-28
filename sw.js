@@ -1,0 +1,41 @@
+// PlantCare offline: l'app (pagina, script, dati) resta nel telefono e funziona anche senza rete nei campi.
+// Rete prima: con la rete si prende sempre la versione nuova (e si aggiorna la copia); senza rete si usa la copia.
+// Il modello (app/model) è gestito dall'app nella sua cache e non passa di qui. Le foto del quiz si salvano
+// man mano che si vedono.
+const CACHE = 'plantcare-app-v1';
+const BASE = [
+  './', './index.html', './manifest.webmanifest', './app/icona-192.png', './app/icona-512.png',
+  './app/app.js', './app/consigli.js', './app/calendario.js', './app/sprayer.js',
+  './app/ort/ort.wasm.min.js', './app/ort/ort-wasm-simd-threaded.mjs', './app/ort/ort-wasm-simd-threaded.wasm',
+  './app/data/readers.json', './app/data/organs.json', './app/data/mixing_rules.json', './app/data/sources.json',
+  './app/data/quiz.json', './app/data/causes.json', './app/data/quiz_tips.json', './app/data/difesa.json',
+  './app/data/catalogo.json', './app/data/carenze.json', './app/data/danni_insetti.json', './app/data/hypotheses.json',
+  './app/data/lab.json', './app/data/note_legno.json', './app/data/valutazione.json'
+];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(BASE.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => null)))).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('plantcare-app-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  const req = e.request, url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.includes('/app/model/')) return;
+  const quiz = url.pathname.includes('/app/quiz/');
+  e.respondWith((async () => {
+    const c = await caches.open(CACHE);
+    if (quiz) {  // foto del quiz: dalla copia se c'è, altrimenti dalla rete (e si salva)
+      const hit = await c.match(req, { ignoreSearch: true });
+      if (hit) return hit;
+    }
+    try {
+      const r = await fetch(req);
+      if (r.ok) c.put(req, r.clone()).catch(() => {});
+      return r;
+    } catch (err) {
+      const hit = await c.match(req, { ignoreSearch: true }) || (req.mode === 'navigate' ? await c.match('./index.html') : null);
+      if (hit) return hit;
+      throw err;
+    }
+  })());
+});

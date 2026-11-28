@@ -15,6 +15,10 @@
 
   // no-cache: il browser (soprattutto Safari su iPhone) altrimenti tiene a lungo copie vecchie dei dati
   function getJSON(name) { return fetch('app/data/' + name, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(name); return r.json(); }); }
+  // offline: la pagina e i dati restano nel telefono (sw.js); il modello è già nella sua cache
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
   var ready = Promise.all(['readers.json', 'organs.json', 'mixing_rules.json', 'sources.json', 'quiz.json', 'causes.json', 'quiz_tips.json'].map(getJSON))
     .then(function (a) {
       DATA.readers = a[0]; DATA.organs = a[1]; DATA.rules = a[2]; DATA.sources = a[3]; DATA.quiz = a[4]; DATA.causes = a[5]; DATA.quizTips = a[6];
@@ -273,6 +277,8 @@
     modelPromise = Promise.all([fetch('app/model/parti.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }), apri])
       .then(function (x) {
         var p = x[0], cache = x[1];
+        // senza rete: l'elenco delle parti dell'ultima volta (salvato nel telefono)
+        try { if (p) localStorage.setItem('plantcare-parti', JSON.stringify(p)); else p = JSON.parse(localStorage.getItem('plantcare-parti') || 'null'); } catch (e) {}
         var parti = p && p.parti ? p.parti : ['plantcare.onnx'], v = p && p.versione ? p.versione : 'senza-versione';
         if (p && p.byte) total = p.byte;
         var urls = parti.map(function (f) { return new URL('app/model/' + f + '?v=' + v, document.baseURI).href; });
