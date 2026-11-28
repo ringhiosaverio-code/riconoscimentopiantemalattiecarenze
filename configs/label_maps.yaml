@@ -59,3 +59,17 @@ plantvillage_crops:
   Squash: cucurbita_pepo
   Strawberry: fragaria_ananassa
   Tomato: solanum_lycopersicum
+# Classi di altre fonti (iNaturalist, Bugwood, letteratura, AgML) che corrispondono con certezza a una voce
+# della tassonomia: nell'app mostrano la scheda (sintomi, causa, misure). Solo corrispondenze sicure:
+# le classi generiche (es. Botrytis su tutte le colture) restano senza scheda.
+altre:
+  "inat:colletotrichum": olive_anthracnose
+  "inat:pseudomonas_savastanoi": olive_knot
+  "inat:venturia_oleaginea": olive_peacock_spot
+  "inat:xylella_fastidiosa": olive_xylella_quick_decline
+  "inat:erwinia_amylovora": pear_fire_blight
+  "inat:cucumovirus_cmv": cucumber_mosaic
+  "lit:plenodomus_tracheiphilus": citrus_mal_secco
+  "bw:phytophthora_capsici": phytophthora_capsici_rot
+  "bw:peronospora_destructor": onion_downy_mildew
+  "agml_vegleaf:Downy mildew": broccoli_downy_mildew

@@ -328,7 +328,7 @@ def main() -> None:
                     item["family"] = tax.plants[raw]["family"]
             elif h == "disease":
                 item["name"] = display_name("disease", raw, kb, label_map, {})
-                tid = raw if raw in tax.diseases else (label_map.get("plantvillage") or {}).get(raw)
+                tid = raw if raw in tax.diseases else ((label_map.get("plantvillage") or {}).get(raw) or (label_map.get("altre") or {}).get(raw))
                 item["taxonomy_id"] = tid
                 item["cause"] = cause_of(raw, cause_labels, tax, label_map)
                 if item["cause"] is None:

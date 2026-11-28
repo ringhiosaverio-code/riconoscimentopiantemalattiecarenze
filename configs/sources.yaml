@@ -7,6 +7,15 @@
 # (configs/difesa) e dagli usi registrati pubblicati dal produttore; l'etichetta autorizzata prevale.
 
 sources:
+  - id: teatronaturale_lebbra_2025
+    title: "La lebbra dell'olivo: riconoscere i sintomi sul fiore e frutto"
+    issuer: "TeatroNaturale (R. T.), L'arca olearia"
+    type: divulgazione_tecnica
+    url: "https://www.teatronaturale.it/strettamente-tecnico/l-arca-olearia/45270-la-lebbra-dell-olivo-riconoscere-i-sintomi-sul-fiore-e-frutto.htm"
+    date: "2025-06-10"
+    status: testo_letto
+    note: "Sintomi su fiori e frutti e suscettibilità di Arbequina, Coratina, Frantoio e Picual a cinque specie di Colletotrichum (riassunto di una ricerca). Inviato dall'utente il 28/11/2026. Solo testo; immagini non usate."
+
   - id: disc_calabria_2023
     title: "Disciplinari di produzione integrata 2023 - Difesa e controllo infestanti, Regione Calabria (Allegato A)"
     issuer: "Regione Calabria, Dipartimento Agricoltura"

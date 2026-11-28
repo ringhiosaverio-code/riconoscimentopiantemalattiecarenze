@@ -324,10 +324,11 @@ diseases:
     pathogen_type: fungal
     agent: "Colletotrichum acutatum"
     hosts: [olea_europaea]
-    organs: [fruit, leaf]
-    symptoms: "Marciume depresso sul frutto, con massa di spore rosate"
+    organs: [fruit, flower, leaf]
+    symptoms: "Marciume depresso sul frutto con masse gelatinose arancio-salmone di spore (frutti saponosi); anche sui fiori"
     organ_symptoms:
-      fruit: "Macchie depresse scure che si allargano, massa di spore rosata in umido"
+      fruit: "Olive verdi: piccole lesioni depresse di 1-2 mm sparse, poi macchie brune depresse coperte da masse gelatinose arancioni di spore; olive mature: marciume più rapido, frutto saponoso, poi mummificato e raggrinzito"
+      flower: "Bottoni fiorali gonfi imbruniti, lesioni necrotiche sui petali, appassimento con masse gelatinose arancio-salmone e cascola anticipata (TeatroNaturale, 10/6/2025)"
       leaf: "Lesioni necrotiche sulle foglie, meno frequenti"
   - id: olive_verticillium_wilt
     common: "Verticilliosi dell'olivo"

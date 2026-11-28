@@ -346,7 +346,7 @@
         });
         res.crop = $('crop').value || null;
         if (res.crop) res.disease = cropMask(res.disease, res.crop);
-        render(res, (performance.now() - t0) / 1000);
+        anamnesi = {}; render(res, (performance.now() - t0) / 1000);
       });
     }).catch(function (e) {
       $('prog').hidden = true;
@@ -829,6 +829,11 @@
     nutrizionale: 'Sintomi simmetrici, uguali sulle foglie della stessa età: sulle vecchie (azoto, magnesio, potassio) o sulle giovani (ferro, manganese, zinco, calcio). Conferma con analisi fogliare o del terreno.'
   };
   var CAUSA_LETTORE = { insetto: 'insetto', acaro: 'acaro', fungo: 'fungo', batterio: 'batterio', virus: 'virus', viroide: 'virus', nematode: 'nematode', abiotico: 'abiotico', nutrizionale: 'nutrizionale' };
+  function td1Real(res) {  // probabilità della malattia vera più probabile (non insetto, acaro o pianta sana)
+    var D = DATA.readers.disease.classes, m = 0;
+    res.disease.forEach(function (q, i) { if (['insetto', 'acaro', 'sano'].indexOf(D[i].cause) < 0 && q > m) m = q; });
+    return m;
+  }
   function ragionamento(res, o) {
     var P = DATA.readers.plant.classes, D = DATA.readers.disease.classes, F = DATA.readers.deficiency.classes;
     var nomeP = function (k) { var c = P.filter(function (x) { return x.label === k; })[0]; return c ? c.name : k; };
@@ -840,6 +845,20 @@
     else if (tpl[0] >= 0.9) { cropK = P[tpl[1]].label; c1 = esc(P[tpl[1]].name) + ', riconosciuta dalla foto (' + pct(tpl[0]) + ').'; }
     else if (tpl[0] >= THRESHOLD) { cropK = P[tpl[1]].label; c1 = 'probabilmente ' + esc(P[tpl[1]].name) + ' (' + pct(tpl[0]) + '): se è un\'altra, indicala nel menu «Coltura» e ripeti l\'analisi.'; }
     else c1 = 'incerta (' + top(res.plant, 3).map(function (x) { return esc(P[x[1]].name) + ' ' + pct(x[0]); }).join(', ') + '): indicala nel menu «Coltura» e ripeti l\'analisi, la diagnosi diventa più precisa.';
+    var cropSicura = !!(o.crop || (o.dedotta && o.dedotta.cambiata) || tpl[0] >= 0.9);
+    if (!cropSicura) {
+      // coltura incerta: se la malattia più probabile colpisce una coltura tra quelle possibili, è più
+      // probabile quella (es. olive con lebbra scambiate per susine)
+      var dTop = top(res.disease, 1)[0], dCl = D[dTop[1]];
+      if (dTop[0] >= 0.15 && dCl.crops && dCl.crops.length && dCl.crops.indexOf(cropK) < 0) {
+        var alt = top(res.plant, 8).filter(function (x) { return x[0] >= 0.03 && dCl.crops.indexOf(P[x[1]].label) >= 0; })[0];
+        if (alt) {
+          cropK = P[alt[1]].label;
+          c1 = 'probabilmente ' + esc(P[alt[1]].name) + ': il lettore della coltura è incerto (' + top(res.plant, 2).map(function (x) { return esc(P[x[1]].name) + ' ' + pct(x[0]); }).join(', ') +
+            '), ma la causa più probabile, ' + esc(dCl.name) + ', colpisce ' + esc(P[alt[1]].name) + '. Se è un\'altra coltura, indicala nel menu «Coltura» e ripeti l\'analisi.';
+        }
+      }
+    }
     passi.push(['Coltura', c1]);
     // 2. segni dell'agente
     var c2;
@@ -856,28 +875,64 @@
     if (!(o.insettoSicuro && !o.conflitto)) top(res.disease, 3).forEach(function (x) {
       var c = D[x[1]];
       if (x[0] < 0.1 || c.cause === 'sano') return;
-      var fuori = cropK && c.crops && c.crops.length && c.crops.indexOf(cropK) < 0;
-      ip.push({ nome: c.name, p: x[0], causa: CAUSA_LETTORE[c.cause] || null, fuori: fuori });
+      var fuori = cropSicura && cropK && c.crops && c.crops.length && c.crops.indexOf(cropK) < 0;
+      ip.push({ nome: c.name, p: x[0], causa: CAUSA_LETTORE[c.cause] || null, fuori: fuori, card: c.card });
     });
     var tf = res.deficiency ? top(res.deficiency, 1)[0] : null;
-    if (tf && tf[0] >= THRESHOLD && !/nessun/i.test(F[tf[1]].label)) ip.push({ nome: F[tf[1]].name, p: tf[0], causa: 'nutrizionale' });
+    if (tf && tf[0] >= THRESHOLD && !/nessun/i.test(F[tf[1]].label)) {
+      // il lettore delle carenze ha una scala sua: conta solo per quanto il lettore delle malattie lascia spiegare
+      var pc = tf[0] * (1 - td1Real(res)), fl = F[tf[1]].label;
+      // il marciume apicale (calcio) riguarda i frutti di pomodoro, peperone, melanzana e cucurbitacee
+      var CALCIO = ['solanum_lycopersicum', 'capsicum_annuum', 'solanum_melongena', 'cucurbita_pepo', 'cucumis_sativus', 'malus_domestica'];
+      var fuoriC = /calcio/.test(fl) && cropK && CALCIO.indexOf(cropK) < 0;
+      ip.push({ nome: F[tf[1]].name, p: pc, causa: 'nutrizionale', fuori: fuoriC, nota: fuoriC ? 'il marciume apicale da calcio riguarda pomodoro, peperone, melanzana, cucurbitacee (e la butteratura amara del melo): improbabile su ' + nomeP(cropK) : null });
+    }
     // l'agronomo mette prima le cause compatibili con la coltura, poi le altre
     ip.sort(function (a, b) { return (a.fuori ? 1 : 0) - (b.fuori ? 1 : 0) || b.p - a.p; });
+    if (anamnesi.insetti === 'no') ip = ip.filter(function (x) { return x.causa !== 'insetto' && x.causa !== 'acaro'; });
+    // indizi dalle risposte: la distribuzione nel campo e l'età delle foglie spostano l'ordine delle cause
+    var PESO = { sparse: { virus: 1.6, batterio: 1.4, abiotico: 0.5, nutrizionale: 0.6 }, chiazze: { nematode: 1.8, fungo: 1.2, nutrizionale: 1.3, virus: 0.8 },
+      uniforme: { abiotico: 1.8, nutrizionale: 1.6, virus: 0.5, batterio: 0.8 } };
+    var indizi = [];
+    if (anamnesi.distribuzione && PESO[anamnesi.distribuzione]) {
+      ip.forEach(function (x) { x.ord = x.p * ((PESO[anamnesi.distribuzione] || {})[x.causa] || 1); });
+      ip.sort(function (a, b) { return (a.fuori ? 1 : 0) - (b.fuori ? 1 : 0) || b.ord - a.ord; });
+      indizi.push({ sparse: 'piante colpite sparse nel campo: più probabili virus e batteri (diffusi da vettori, attrezzi, materiale infetto), meno le cause abiotiche e le carenze.',
+        chiazze: 'piante colpite a chiazze: pensa al terreno (ristagni, nematodi, marciumi radicali, carenze legate al suolo).',
+        uniforme: 'tutto il campo colpito in modo uniforme: più probabili una causa abiotica (gelo, sole, vento, trattamento) o una carenza, meno virus e batteri.' }[anamnesi.distribuzione]);
+    }
+    if (anamnesi.foglie && anamnesi.foglie !== 'tutte') {
+      var VECCHIE = /azoto|magnesio|potassio/i, GIOVANI = /ferro|manganese|zinco|calcio|boro/i;
+      ip.forEach(function (x) {
+        if (x.causa !== 'nutrizionale') return;
+        var ok = anamnesi.foglie === 'vecchie' ? VECCHIE.test(x.nome) : GIOVANI.test(x.nome), no = anamnesi.foglie === 'vecchie' ? GIOVANI.test(x.nome) : VECCHIE.test(x.nome);
+        if (ok) x.nota = 'coerente con i sintomi sulle foglie ' + anamnesi.foglie;
+        else if (no) { x.nota = 'poco coerente: compare di solito sulle foglie ' + (anamnesi.foglie === 'vecchie' ? 'giovani' : 'vecchie'); x.fuori = true; }
+      });
+      indizi.push(anamnesi.foglie === 'vecchie' ? 'sintomi sulle foglie vecchie: tra le carenze, azoto, magnesio e potassio (elementi mobili).' : 'sintomi sulle foglie giovani: tra le carenze, ferro, manganese, zinco, calcio e boro (elementi poco mobili).');
+    }
+    if (anamnesi.insetti === 'si') indizi.push('vedi insetti con la lente: il danno da insetto è confermato' + (td1Real(res) >= 0.3 ? ', ma controlla anche le macchie: una malattia può esserci insieme.' : '.'));
+    if (anamnesi.insetti === 'no') indizi.push('nessun insetto o acaro con la lente: le cause da insetti sono escluse.');
+    if (indizi.length) passi.push(['Indizi dalle tue risposte', '<ul>' + indizi.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>']);
     var sana = top(res.disease, 1)[0], sanaC = D[sana[1]];
     if (!ip.length) passi.push(['Cause possibili', sanaC.cause === 'sano' && sana[0] >= THRESHOLD ? 'nessuna: la pianta sembra sana (' + pct(sana[0]) + ').' : 'nessuna causa abbastanza probabile: rifai la foto più vicino alla parte colpita, a fuoco e con luce naturale.']);
     else passi.push(['Cause possibili', '<ol>' + ip.map(function (x) {
       return '<li>' + esc(x.nome) + ' <span class="muted">(' + pct(x.p) + (x.causa ? ', ' + esc((DATA.causes || {})[x.causa === 'nutrizionale' ? 'nutrizionale' : x.causa] || x.causa) : '') + ')</span>' +
-        (x.fuori ? ' <span class="muted">— di solito non segnalata su ' + esc(nomeP(cropK)) + ': meno probabile</span>' : '') + '</li>';
+        (x.nota ? ' <span class="muted">— ' + esc(x.nota) + '</span>' : (x.fuori ? ' <span class="muted">— di solito non segnalata su ' + esc(nomeP(cropK)) + ': meno probabile</span>' : '')) + '</li>';
     }).join('') + '</ol>']);
     // 4. come distinguerle: un controllo per ogni tipo di causa in elenco
     var tipi = [];
     ip.forEach(function (x) { if (x.causa && CONTROLLI[x.causa] && tipi.indexOf(x.causa) < 0) tipi.push(x.causa); });
-    if (tipi.length) passi.push(['Come distinguerle in campo', '<ul>' + tipi.map(function (k) { return '<li><strong>' + esc((DATA.causes || {})[k] || k) + ':</strong> ' + CONTROLLI[k] + '</li>'; }).join('') + '</ul>']);
+    var organo = $('organ').value, segni = ip.filter(function (x) { return x.card && x.card.symptoms; }).slice(0, 3).map(function (x) {
+      var os = organo && x.card.organ_symptoms && x.card.organ_symptoms[organo];
+      return '<li><strong>' + esc(x.nome) + ':</strong> ' + esc(os || x.card.symptoms) + '</li>';
+    });
+    if (tipi.length || segni.length) passi.push(['Come distinguerle in campo', '<ul>' + segni.join('') + tipi.map(function (k) { return '<li><strong>' + esc((DATA.causes || {})[k] || k) + ' in generale:</strong> ' + CONTROLLI[k] + '</li>'; }).join('') + '</ul>']);
     // 5. conclusione
     var c5, c6, d0 = ip.filter(function (x) { return !x.fuori; })[0] || ip[0];
     // danni da insetti o acari riconosciuti dal lettore delle malattie (colonie, galle, mine...): insieme possono essere sicuri
     var pDanni = 0; res.disease.forEach(function (q, i) { if (D[i].cause === 'insetto' || D[i].cause === 'acaro') pDanni += q; });
-    var dannoDaLettore = !o.insettoSicuro && !o.conflitto && !(o.ci && o.ci.utile) && pDanni >= THRESHOLD && d0 && (d0.causa === 'insetto' || d0.causa === 'acaro');
+    var dannoDaLettore = anamnesi.insetti !== 'no' && !o.insettoSicuro && !o.conflitto && !(o.ci && o.ci.utile) && pDanni >= THRESHOLD && d0 && (d0.causa === 'insetto' || d0.causa === 'acaro');
     if (o.ci && o.ci.utile) { c5 = 'insetto utile, nessun danno da attribuirgli.'; c6 = 'non trattare contro di lui; se ci sono anche parassiti, scegli mezzi selettivi che lo rispettino.'; }
     else if (o.insettoSicuro && !o.conflitto) { c5 = '<strong>danno da insetto o acaro: ' + esc(o.ci.name) + '</strong>. Colonie, melata, fumaggine o deformazioni nella foto dipendono da questo parassita, non da una malattia.'; c6 = 'conta gli insetti e tratta solo oltre la soglia del Disciplinare, con i mezzi a basso impatto per primi: vedi «Come intervenire» nel lettore degli insetti, poi «Consigli» e «Calendario».'; }
     else if (dannoDaLettore) { c5 = '<strong>danno da insetti o acari</strong> (' + pct(pDanni) + ' in tutto): ' + ip.filter(function (x) { return x.causa === 'insetto' || x.causa === 'acaro'; }).map(function (x) { return esc(x.nome); }).join('; ') + '.'; c6 = 'conferma con la lente quale parassita è presente e tratta solo oltre la soglia del Disciplinare: il lettore degli insetti e la scheda «Come intervenire» sono qui sotto.'; }
@@ -897,11 +952,24 @@
     passi.push(['Cosa fare', c6]);
     var h = '<div class="reader sintesi"><h3>Ragionamento dell\'agronomo</h3><ol class="passi">';
     passi.forEach(function (x) { h += '<li><strong>' + x[0] + ':</strong> ' + x[1].replace(/(\([^()]+\))\s*\1/g, '$1') + '</li>'; });
-    h += '</ol>' + (o.ci && !o.ci.utile && (o.insettoSicuro || o.conflitto) ? simili(o.ci) : '') + '</div>';
+    h += '</ol>' + (o.ci && !o.ci.utile && (o.insettoSicuro || o.conflitto) ? simili(o.ci) : '');
+    var dom = function (k, testo, opz) {
+      return '<div class="anam"><p><strong>' + testo + '</strong></p><div class="opts">' + opz.map(function (x) {
+        return '<button type="button" data-k="' + k + '" data-v="' + x[0] + '"' + (anamnesi[k] === x[0] ? ' class="ok"' : '') + '>' + x[1] + '</button>';
+      }).join('') + '</div></div>';
+    };
+    h += '<details class="anamnesi"' + (anamnesi.insetti || anamnesi.distribuzione || anamnesi.foglie ? ' open' : '') + '><summary><strong>Rispondi come a un agronomo: la diagnosi diventa più precisa</strong></summary>' +
+      dom('insetti', 'Con una lente, sulla pagina inferiore delle foglie e sui germogli, vedi insetti, uova, cera o melata?', [['si', 'Sì'], ['no', 'No']]) +
+      dom('distribuzione', 'Come sono distribuite le piante colpite nel campo?', [['sparse', 'Sparse'], ['chiazze', 'A chiazze'], ['uniforme', 'Tutto il campo']]) +
+      dom('foglie', 'Su quali foglie sono i sintomi?', [['vecchie', 'Vecchie (in basso)'], ['giovani', 'Giovani (in alto)'], ['tutte', 'Tutte']]) +
+      '<p class="muted">Tocca di nuovo una risposta per toglierla.</p></details></div>';
     return h;
   }
 
+  // anamnesi: le domande che fa un agronomo oltre a guardare la foto (azzerate a ogni nuova analisi)
+  var anamnesi = {}, lastRes = null, lastSecs = 0;
   function render(res, secs) {
+    lastRes = res; lastSecs = secs;
     var organ = $('organ').value, h = '<section class="card"><h2>Risultato dei lettori</h2>';
     var answers = {}, crop = res.crop, dset = null;
     // insetto riconosciuto con sicurezza (colonie, uova, forme giovanili, adulti): guida la diagnosi, perché il
@@ -915,12 +983,18 @@
     }
     // acari e galligeni (eriofidi, erinosi, cecidomie) si riconoscono solo dai danni, che somigliano a malattie
     // (verifica sulle foto di prova: senza questa regola il 12% delle malattie vere veniva preso per insetto)
+    if (anamnesi.insetti === 'si' && !insettoSicuro && res.pest) {  // l'utente vede insetti: vale la risposta più probabile
+      var c00 = DATA.readers.pest.classes[tp[1]], gs2 = gruppoSicuro(res.pest);
+      if (!c00.utile) { insettoSicuro = true; ci = gs2 ? gs2.ci : c00; if (gs2) tp = [gs2.p, gs2.i]; }
+    }
+    if (anamnesi.insetti === 'no') { insettoSicuro = false; ci = null; }
     var daVerificare = null;  // acaro o galligeno: ipotesi da controllare con la lente, non diagnosi
     if (insettoSicuro && !ci.gruppo && SOLO_DANNO.test(ci.name)) { daVerificare = { ci: ci, p: tp[0] }; insettoSicuro = false; ci = null; }
     // se il lettore delle malattie dà almeno il 30% a una malattia vera, l'insetto non la nasconde: due ipotesi
     // (il lettore degli insetti risponde sempre, anche senza insetti nella foto)
     var td1 = top(res.disease, 1)[0], dc1 = DATA.readers.disease.classes[td1[1]];
-    var conflitto = insettoSicuro && !ci.utile && td1[0] >= 0.3 && ['insetto', 'acaro', 'sano'].indexOf(dc1.cause) < 0;
+    var conflitto = insettoSicuro && !ci.utile && anamnesi.insetti !== 'si' && td1[0] >= 0.3 && ['insetto', 'acaro', 'sano'].indexOf(dc1.cause) < 0;
+    if (anamnesi.insetti === 'no') daVerificare = null;
     if (ci && !ci.ospiti && !ci.gruppo) ci = Object.assign({}, ci, { ospiti: ospitiDaNome(ci.name) });
     if (insettoSicuro && !conflitto && !ci.utile && !crop && ci.ospiti && ci.ospiti.length) dedotta = colturaDaInsetto(ci, res);
     h += ragionamento(res, { crop: crop, dedotta: dedotta, ci: ci, pIns: tp ? tp[0] : 0, insettoSicuro: insettoSicuro, conflitto: conflitto, daVerificare: daVerificare });
@@ -999,8 +1073,15 @@
     h += contribForm(unsure, answers);
     h += '<p class="muted">Analisi in ' + secs.toFixed(1) + ' s sul dispositivo. Strumento di supporto alla decisione: per virus, viroidi, batteri e nematodi serve la conferma di laboratorio.</p></section>';
     $('out').innerHTML = h;
-    $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!anamnesi._risposta) $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
     if ($('zone-pest')) $('zone-pest').addEventListener('click', function () { zonePest(res.crop); });
+    [].forEach.call(document.querySelectorAll('#out .anam button'), function (b) {
+      b.addEventListener('click', function () {
+        anamnesi[b.getAttribute('data-k')] = anamnesi[b.getAttribute('data-k')] === b.getAttribute('data-v') ? undefined : b.getAttribute('data-v');
+        anamnesi._risposta = true; render(lastRes, lastSecs);
+        var c = document.querySelector('#out .sintesi'); if (c) c.scrollIntoView({ block: 'start' });
+      });
+    });
     $('go-tank').addEventListener('click', function () { showTab('tank'); });
     if ($('go-tank2')) $('go-tank2').addEventListener('click', function (ev) { ev.preventDefault(); showTab('tank'); });
     wireConsLinks($('out'));

@@ -42,7 +42,7 @@ diseases:
       sources:
       - disc_calabria_2023
   olive_anthracnose:
-    cause: 'Fungo Colletotrichum spp. (lebbra o antracnosi): lesioni sulle olive.'
+    cause: 'Fungo Colletotrichum spp. (lebbra o antracnosi): marciume delle olive e dei fiori. La suscettibilità dei frutti aumenta con la maturazione; i fiori sono sensibili già dalla gemma gonfia e soprattutto in fioritura (Arbequina, Coratina, Picual sensibili, Frantoio moderatamente). Sulle olive verdi Arbequina e Frantoio sono le più sensibili, Coratina intermedia, Picual moderatamente.'
     management:
     - text: Operazioni di rimonda e di arieggiamento della chioma; anticipare la raccolta.
       sources:
