@@ -815,16 +815,90 @@
     var cls = P.filter(function (x) { return x.label === k; })[0] || { label: k, name: nomeDi(k) };
     return { cambiata: cambiata, cls: cls, nome: cls.name, gruppo: gruppoDi(ci.ospiti), ospitiNomi: ci.ospiti.map(nomeDi) };
   }
-  // riquadro di sintesi in cima al risultato quando l'insetto è riconosciuto con sicurezza
-  function sintesiInsetto(ci, p, crop, dedotta, vistaOk) {
-    if (ci.utile) return '<div class="reader sintesi"><h3>Insetto utile: ' + esc(ci.name) + ' (' + pct(p) + ')</h3><p class="ok">È un entomofago, un alleato della coltura: ' +
-      'si nutre di parassiti o li parassitizza. Non trattare contro di lui; se ci sono anche parassiti, scegli mezzi selettivi che lo rispettino.</p></div>';
-    var P = DATA.readers.plant.classes, cn = crop ? (P.filter(function (x) { return x.label === crop; })[0] || {}).name : (dedotta ? dedotta.nome : (vistaOk ? vistaOk.name : null));
-    var gr = dedotta ? dedotta.gruppo : '';
-    return '<div class="reader sintesi"><h3>Diagnosi in sintesi</h3><ul>' +
-      (cn ? '<li><strong>Coltura:</strong> ' + esc(cn) + (gr ? ' (' + esc(gr) + ')' : '') + (dedotta && dedotta.cambiata ? ', dedotta dall\'insetto' : '') + '</li>' : '') +
-      '<li><strong>Problema:</strong> danno da insetto o acaro — ' + esc(ci.name) + ' (' + pct(p) + ')</li>' +
-      '<li><strong>Cosa fare:</strong> controlla la soglia e segui la scheda «Come intervenire» qui sotto, nel lettore degli insetti.</li></ul>' + simili(ci) + '</div>';
+  // ------------------------------------------------------------------ ragionamento da agronomo
+  // Lo stesso percorso per ogni foto, come in una diagnosi in campo: 1) coltura, 2) segni dell'agente
+  // (insetti, acari), 3) cause possibili, 4) come distinguerle, 5) conclusione e conferma, 6) decisione.
+  var CONTROLLI = {
+    insetto: 'Con una lente guarda la pagina inferiore delle foglie, i germogli e i frutti: insetti, uova, esuvie, scudetti, cera, melata (foglie appiccicose) e fumaggine. Scuoti un rametto su un foglio bianco.',
+    acaro: 'Con una lente 10-20×: acari minuscoli e sottili ragnatele sotto le foglie, punteggiature gialle, bronzatura o bollosità. Battendo un rametto su un foglio bianco si vedono puntini che si muovono.',
+    fungo: 'Sulle macchie cerca muffa, polvere bianca o grigia, pustole o puntini neri (picnidi), meglio dopo una notte umida; le macchie hanno bordi netti, spesso con anelli concentrici.',
+    batterio: 'Macchie con alone giallo e aspetto oleoso o bagnato, essudati o gomma, tubercoli; tagliando un rametto colpito i vasi sono imbruniti. Si diffonde con pioggia, grandine e ferite.',
+    virus: 'Mosaico, anelli, deformazioni o nanismo su piante sparse, senza muffe né insetti sulle macchie; spesso insieme ad afidi, aleurodidi o tripidi vettori. Serve il laboratorio.',
+    nematode: 'Piante stentate a chiazze nel campo: estirpane una e guarda le radici (galle, radici scarse o necrotiche).',
+    abiotico: 'Danno comparso tutto insieme, uguale su molte piante, dallo stesso lato o alla stessa altezza (sole, gelo, vento, grandine, trattamento); nessun agente visibile e nessuna diffusione.',
+    nutrizionale: 'Sintomi simmetrici, uguali sulle foglie della stessa età: sulle vecchie (azoto, magnesio, potassio) o sulle giovani (ferro, manganese, zinco, calcio). Conferma con analisi fogliare o del terreno.'
+  };
+  var CAUSA_LETTORE = { insetto: 'insetto', acaro: 'acaro', fungo: 'fungo', batterio: 'batterio', virus: 'virus', viroide: 'virus', nematode: 'nematode', abiotico: 'abiotico', nutrizionale: 'nutrizionale' };
+  function ragionamento(res, o) {
+    var P = DATA.readers.plant.classes, D = DATA.readers.disease.classes, F = DATA.readers.deficiency.classes;
+    var nomeP = function (k) { var c = P.filter(function (x) { return x.label === k; })[0]; return c ? c.name : k; };
+    var passi = [];
+    // 1. coltura
+    var tpl = top(res.plant, 1)[0], cropK = null, c1;
+    if (o.crop) { cropK = o.crop; c1 = esc(nomeP(o.crop)) + ', indicata da te.'; }
+    else if (o.dedotta && o.dedotta.cambiata) { cropK = o.dedotta.cls.label; c1 = esc(o.dedotta.nome) + (o.dedotta.gruppo ? ' (' + esc(o.dedotta.gruppo) + ')' : '') + ': l\'insetto riconosciuto vive solo su ' + esc(o.dedotta.ospitiNomi.join(', ')) + ' (il lettore della coltura proponeva ' + esc(P[tpl[1]].name) + ', ma sbaglia con foglie viste dal rovescio o coperte di insetti).'; }
+    else if (tpl[0] >= 0.9) { cropK = P[tpl[1]].label; c1 = esc(P[tpl[1]].name) + ', riconosciuta dalla foto (' + pct(tpl[0]) + ').'; }
+    else if (tpl[0] >= THRESHOLD) { cropK = P[tpl[1]].label; c1 = 'probabilmente ' + esc(P[tpl[1]].name) + ' (' + pct(tpl[0]) + '): se è un\'altra, indicala nel menu «Coltura» e ripeti l\'analisi.'; }
+    else c1 = 'incerta (' + top(res.plant, 3).map(function (x) { return esc(P[x[1]].name) + ' ' + pct(x[0]); }).join(', ') + '): indicala nel menu «Coltura» e ripeti l\'analisi, la diagnosi diventa più precisa.';
+    passi.push(['Coltura', c1]);
+    // 2. segni dell'agente
+    var c2;
+    if (o.ci && o.ci.utile) c2 = 'insetto utile: ' + esc(o.ci.name) + ' (' + pct(o.pIns) + '). È un alleato: si nutre di parassiti o li parassitizza.';
+    else if (o.conflitto) c2 = 'il lettore degli insetti propone ' + esc(o.ci.name) + ' (' + pct(o.pIns) + '), ma i sintomi possono essere anche di una malattia: va confermato guardando se ci sono insetti.';
+    else if (o.insettoSicuro) c2 = 'nella foto si riconosce ' + esc(o.ci.name) + ' (' + pct(o.pIns) + ').';
+    else if (o.daVerificare) c2 = 'possibile ' + esc(o.daVerificare.ci.name) + ' (' + pct(o.daVerificare.p) + '): acari e galligeni si riconoscono dai danni, che somigliano a malattie; va verificato con la lente.';
+    else c2 = 'nessun insetto o acaro riconosciuto con sicurezza: i sintomi vanno spiegati con le cause del passo 3.';
+    passi.push(['Segni dell\'agente', c2]);
+    // 3. cause possibili (insetto, malattie, carenza), con la compatibilità con la coltura
+    var ip = [];
+    if (o.ci && !o.ci.utile && (o.insettoSicuro || o.conflitto)) ip.push({ nome: o.ci.name, p: o.pIns, causa: /acar|ragnet/i.test(o.ci.name) ? 'acaro' : 'insetto' });
+    if (o.daVerificare) ip.push({ nome: o.daVerificare.ci.name, p: o.daVerificare.p, causa: /acar|eriofid|erinos/i.test(o.daVerificare.ci.name) ? 'acaro' : 'insetto' });
+    if (!(o.insettoSicuro && !o.conflitto)) top(res.disease, 3).forEach(function (x) {
+      var c = D[x[1]];
+      if (x[0] < 0.1 || c.cause === 'sano') return;
+      var fuori = cropK && c.crops && c.crops.length && c.crops.indexOf(cropK) < 0;
+      ip.push({ nome: c.name, p: x[0], causa: CAUSA_LETTORE[c.cause] || null, fuori: fuori });
+    });
+    var tf = res.deficiency ? top(res.deficiency, 1)[0] : null;
+    if (tf && tf[0] >= THRESHOLD && !/nessun/i.test(F[tf[1]].label)) ip.push({ nome: F[tf[1]].name, p: tf[0], causa: 'nutrizionale' });
+    // l'agronomo mette prima le cause compatibili con la coltura, poi le altre
+    ip.sort(function (a, b) { return (a.fuori ? 1 : 0) - (b.fuori ? 1 : 0) || b.p - a.p; });
+    var sana = top(res.disease, 1)[0], sanaC = D[sana[1]];
+    if (!ip.length) passi.push(['Cause possibili', sanaC.cause === 'sano' && sana[0] >= THRESHOLD ? 'nessuna: la pianta sembra sana (' + pct(sana[0]) + ').' : 'nessuna causa abbastanza probabile: rifai la foto più vicino alla parte colpita, a fuoco e con luce naturale.']);
+    else passi.push(['Cause possibili', '<ol>' + ip.map(function (x) {
+      return '<li>' + esc(x.nome) + ' <span class="muted">(' + pct(x.p) + (x.causa ? ', ' + esc((DATA.causes || {})[x.causa === 'nutrizionale' ? 'nutrizionale' : x.causa] || x.causa) : '') + ')</span>' +
+        (x.fuori ? ' <span class="muted">— di solito non segnalata su ' + esc(nomeP(cropK)) + ': meno probabile</span>' : '') + '</li>';
+    }).join('') + '</ol>']);
+    // 4. come distinguerle: un controllo per ogni tipo di causa in elenco
+    var tipi = [];
+    ip.forEach(function (x) { if (x.causa && CONTROLLI[x.causa] && tipi.indexOf(x.causa) < 0) tipi.push(x.causa); });
+    if (tipi.length) passi.push(['Come distinguerle in campo', '<ul>' + tipi.map(function (k) { return '<li><strong>' + esc((DATA.causes || {})[k] || k) + ':</strong> ' + CONTROLLI[k] + '</li>'; }).join('') + '</ul>']);
+    // 5. conclusione
+    var c5, c6, d0 = ip.filter(function (x) { return !x.fuori; })[0] || ip[0];
+    // danni da insetti o acari riconosciuti dal lettore delle malattie (colonie, galle, mine...): insieme possono essere sicuri
+    var pDanni = 0; res.disease.forEach(function (q, i) { if (D[i].cause === 'insetto' || D[i].cause === 'acaro') pDanni += q; });
+    var dannoDaLettore = !o.insettoSicuro && !o.conflitto && !(o.ci && o.ci.utile) && pDanni >= THRESHOLD && d0 && (d0.causa === 'insetto' || d0.causa === 'acaro');
+    if (o.ci && o.ci.utile) { c5 = 'insetto utile, nessun danno da attribuirgli.'; c6 = 'non trattare contro di lui; se ci sono anche parassiti, scegli mezzi selettivi che lo rispettino.'; }
+    else if (o.insettoSicuro && !o.conflitto) { c5 = '<strong>danno da insetto o acaro: ' + esc(o.ci.name) + '</strong>. Colonie, melata, fumaggine o deformazioni nella foto dipendono da questo parassita, non da una malattia.'; c6 = 'conta gli insetti e tratta solo oltre la soglia del Disciplinare, con i mezzi a basso impatto per primi: vedi «Come intervenire» nel lettore degli insetti, poi «Consigli» e «Calendario».'; }
+    else if (dannoDaLettore) { c5 = '<strong>danno da insetti o acari</strong> (' + pct(pDanni) + ' in tutto): ' + ip.filter(function (x) { return x.causa === 'insetto' || x.causa === 'acaro'; }).map(function (x) { return esc(x.nome); }).join('; ') + '.'; c6 = 'conferma con la lente quale parassita è presente e tratta solo oltre la soglia del Disciplinare: il lettore degli insetti e la scheda «Come intervenire» sono qui sotto.'; }
+    else if (o.conflitto) { c5 = 'due cause possibili, insetto e malattia, anche insieme: decide il controllo del passo 4.'; c6 = 'intervieni solo su ciò che il controllo conferma (insetto oltre la soglia, oppure malattia con le condizioni favorevoli).'; }
+    else if (!ip.length) { c5 = sanaC.cause === 'sano' && sana[0] >= THRESHOLD ? 'pianta sana.' : 'diagnosi non possibile da questa foto.'; c6 = sanaC.cause === 'sano' && sana[0] >= THRESHOLD ? 'nessun intervento.' : 'nessun trattamento finché la causa non è chiara.'; }
+    else if (d0.p >= 0.8) {
+      c5 = '<strong>' + esc(d0.nome) + '</strong> è la causa più probabile (' + pct(d0.p) + ').' + (d0.causa === 'virus' || d0.causa === 'batterio' ? ' Per virus e batteri la conferma è di laboratorio.' : '');
+      c6 = d0.causa === 'virus' ? 'nessun prodotto cura i virus: elimina le piante colpite, controlla i vettori, usa materiale sano.' :
+        d0.causa === 'nutrizionale' ? 'correggi la nutrizione dopo l\'analisi (scheda «Calendario», carenze).' :
+        d0.causa === 'abiotico' ? 'nessun trattamento contro un agente: rimuovi la causa (irrigazione, protezione, dosi corrette).' :
+        'segui la difesa qui sotto (norme e prodotti) e prepara la ricetta nella scheda «Consigli», tenendo conto della fase e del meteo.';
+    } else {
+      c5 = 'diagnosi <strong>non certa</strong>: la più probabile è ' + esc(d0.nome) + ' (' + pct(d0.p) + '), ma le altre cause del passo 3 non sono escluse.';
+      c6 = 'non trattare a caso: fai i controlli del passo 4; se restano dubbi, fotografa da vicino la parte colpita (anche il rovescio della foglia) o porta un campione al tecnico o al laboratorio.';
+    }
+    passi.push(['Conclusione', c5]);
+    passi.push(['Cosa fare', c6]);
+    var h = '<div class="reader sintesi"><h3>Ragionamento dell\'agronomo</h3><ol class="passi">';
+    passi.forEach(function (x) { h += '<li><strong>' + x[0] + ':</strong> ' + x[1].replace(/(\([^()]+\))\s*\1/g, '$1') + '</li>'; });
+    h += '</ol>' + (o.ci && !o.ci.utile && (o.insettoSicuro || o.conflitto) ? simili(o.ci) : '') + '</div>';
+    return h;
   }
 
   function render(res, secs) {
@@ -841,22 +915,17 @@
     }
     // acari e galligeni (eriofidi, erinosi, cecidomie) si riconoscono solo dai danni, che somigliano a malattie
     // (verifica sulle foto di prova: senza questa regola il 12% delle malattie vere veniva preso per insetto)
-    if (insettoSicuro && !ci.gruppo && SOLO_DANNO.test(ci.name)) { insettoSicuro = false; ci = null; }
-    // se il lettore delle malattie è sicuro di una malattia vera, l'insetto non la nasconde: due ipotesi
+    var daVerificare = null;  // acaro o galligeno: ipotesi da controllare con la lente, non diagnosi
+    if (insettoSicuro && !ci.gruppo && SOLO_DANNO.test(ci.name)) { daVerificare = { ci: ci, p: tp[0] }; insettoSicuro = false; ci = null; }
+    // se il lettore delle malattie dà almeno il 30% a una malattia vera, l'insetto non la nasconde: due ipotesi
+    // (il lettore degli insetti risponde sempre, anche senza insetti nella foto)
     var td1 = top(res.disease, 1)[0], dc1 = DATA.readers.disease.classes[td1[1]];
-    var conflitto = insettoSicuro && !ci.utile && td1[0] >= THRESHOLD && ['insetto', 'acaro', 'sano'].indexOf(dc1.cause) < 0;
+    var conflitto = insettoSicuro && !ci.utile && td1[0] >= 0.3 && ['insetto', 'acaro', 'sano'].indexOf(dc1.cause) < 0;
     if (ci && !ci.ospiti && !ci.gruppo) ci = Object.assign({}, ci, { ospiti: ospitiDaNome(ci.name) });
     if (insettoSicuro && !conflitto && !ci.utile && !crop && ci.ospiti && ci.ospiti.length) dedotta = colturaDaInsetto(ci, res);
-    if (conflitto) {
-      h += '<div class="reader sintesi"><h3>Due ipotesi da distinguere</h3><ul><li><strong>Insetto o acaro:</strong> ' + esc(ci.name) + ' (' + pct(tp[0]) + ')</li>' +
-        '<li><strong>Malattia:</strong> ' + esc(dc1.name) + ' (' + pct(td1[0]) + ')</li></ul><p>Guarda da vicino, meglio con una lente: se vedi insetti, scudetti, uova, ' +
-        'cera o melata è il parassita (scheda «Come intervenire» nel lettore degli insetti); se vedi solo macchie, tubercoli, muffe o marciumi senza insetti è la malattia. ' +
-        'Possono esserci anche tutti e due.</p></div>';
-      insettoSicuro = false;
-    } else if (insettoSicuro) {
-      var tpl0 = top(res.plant, 1)[0], vistaOk = tpl0[0] >= THRESHOLD ? DATA.readers.plant.classes[tpl0[1]] : null;
-      h += sintesiInsetto(ci, tp[0], crop, dedotta, vistaOk);
-    }
+    h += ragionamento(res, { crop: crop, dedotta: dedotta, ci: ci, pIns: tp ? tp[0] : 0, insettoSicuro: insettoSicuro, conflitto: conflitto, daVerificare: daVerificare });
+    if (conflitto) insettoSicuro = false;
+    h += '<h3 class="dettagli">Dettagli dei lettori</h3>';
     HEADS.forEach(function (hd) {
       var R = DATA.readers[hd], t = top(res[hd], 3), best = R.classes[t[0][1]];
       var ok = t[0][0] >= THRESHOLD;

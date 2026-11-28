@@ -164,3 +164,29 @@ Per le carenze nutrizionali (configs/difesa/carenze_calendario.yaml) dosi ed epo
 per il ferro dalla scheda Gowan di SPRINFER NEW; per le altre carenze solo i tempi indicativi, con la dose
 dell'etichetta del concime e del piano di concimazione. Il calendario si esporta in formato .ics (calendario
 del telefono) e si stampa. Test: tests/test_calendario.py.
+
+## Ragionamento dell'agronomo (scheda Lettore)
+
+Ogni risultato si apre con lo stesso percorso, come in una diagnosi in campo (app/app.js, `ragionamento`):
+
+1. **Coltura**: indicata dall'utente; altrimenti dedotta dall'insetto riconosciuto se il lettore della coltura
+   propone una pianta che non lo ospita (configs/ospiti_insetti.yaml); altrimenti quella del lettore, sicura
+   (90% o più), probabile (50% o più) o incerta (si chiede di indicarla).
+2. **Segni dell'agente**: insetto o acaro riconosciuto (80% o più, oppure 75% o più per un gruppo di specie
+   simili, es. cocciniglie); insetto utile; acari e galligeni solo "da verificare", perché si riconoscono dai
+   danni, che somigliano a malattie.
+3. **Cause possibili**: l'insetto, le malattie (10% o più) e la carenza (50% o più), con prima quelle
+   compatibili con la coltura; le altre sono segnate "di solito non segnalata su questa coltura".
+4. **Come distinguerle in campo**: un controllo per ogni tipo di causa (lente e pagina inferiore per insetti
+   e acari; muffe e picnidi per i funghi; alone, essudati e vasi imbruniti per i batteri; piante sparse e
+   laboratorio per i virus; distribuzione uniforme per le cause abiotiche; simmetria e età delle foglie per
+   le carenze).
+5. **Conclusione**: danno da insetto solo se nessuna malattia vera supera il 30% (altrimenti due ipotesi da
+   distinguere); malattia "più probabile" dall'80%; sotto, diagnosi non certa.
+6. **Cosa fare**: soglia del Disciplinare e mezzi a basso impatto per gli insetti, nessun trattamento contro gli
+   insetti utili, difesa e ricetta per le malattie, eliminazione delle piante e dei vettori per i virus,
+   nessun trattamento finché la causa non è chiara.
+
+Le soglie sono state scelte sulle foto di prova (5.518 foto): con la regola del 30% le malattie vere prese per
+danni da insetto scendono da 397 a 6, mentre il filtro delle malattie per coltura peggiora l'accuratezza
+(87% → 75%, gli elenchi delle colture per malattia sono incompleti) ed è usato solo per l'ordine.
