@@ -295,7 +295,7 @@
 "altro:leguminose"
 ],
 "bw:cryphonectria_parasitica": [
-"altro:castagno"
+"castanea_sativa"
 ],
 "bw:peronospora_destructor": [
 "allium_cepa_tropea",
@@ -369,6 +369,19 @@
 "solanum_melongena",
 "solanum_tuberosum"
 ],
+"danno:aleurodidi": [
+"actinidia_chinensis",
+"brassica_oleracea_italica",
+"capsicum_annuum",
+"citrus_limon",
+"citrus_reticulata",
+"citrus_sinensis",
+"cucumis_sativus",
+"cucurbita_pepo",
+"punica_granatum",
+"solanum_lycopersicum",
+"solanum_melongena"
+],
 "danno:carpocapsa_tortrici": [
 "malus_domestica",
 "prunus_avium",
@@ -389,6 +402,33 @@
 "solanum_lycopersicum",
 "solanum_melongena"
 ],
+"danno:cocciniglie": [
+"actinidia_chinensis",
+"citrus_limon",
+"citrus_reticulata",
+"citrus_sinensis",
+"corylus_avellana",
+"ficus_carica",
+"malus_domestica",
+"olea_europaea",
+"opuntia_ficus_indica",
+"prunus_avium",
+"prunus_domestica",
+"prunus_persica",
+"punica_granatum",
+"pyrus_communis",
+"vitis_vinifera"
+],
+"danno:cotonello": [
+"citrus_limon",
+"citrus_reticulata",
+"citrus_sinensis",
+"ficus_carica",
+"olea_europaea",
+"opuntia_ficus_indica",
+"punica_granatum",
+"vitis_vinifera"
+],
 "danno:cotonosita_psilla_olivo": [
 "olea_europaea"
 ],
@@ -403,6 +443,24 @@
 "solanum_lycopersicum",
 "solanum_melongena",
 "zea_mays"
+],
+"danno:ragnatele_acari": [
+"actinidia_chinensis",
+"capsicum_annuum",
+"citrus_limon",
+"citrus_reticulata",
+"citrus_sinensis",
+"corylus_avellana",
+"cucumis_sativus",
+"cucurbita_pepo",
+"fragaria_ananassa",
+"malus_domestica",
+"prunus_domestica",
+"prunus_persica",
+"pyrus_communis",
+"solanum_lycopersicum",
+"solanum_melongena",
+"vitis_vinifera"
 ],
 "danno:tripidi": [
 "allium_cepa_tropea",

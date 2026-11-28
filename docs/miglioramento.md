@@ -364,6 +364,41 @@ modello rispetta le regole. Peggiorano le foto di laboratorio (PlantVillage) e B
 spesso primi piani su sfondo uniforme: BioCLIP dà più peso al contesto di campo. I modelli M e N completo
 restano in models/vM e models/vN.
 
+## 16. Giro O: insetti utili, colonie, foglie difficili (28 novembre 2026)
+
+Una foto di foglia di limone vista dal rovescio, controluce e coperta di aleurodidi dava "melo" come
+coltura e "mal bianco" come malattia. Tre interventi:
+
+- **Insetti utili (entomofagi)**: 37 predatori e parassitoidi in configs/quiz_calabria.yaml (coccinelle tra
+  cui il Criptolemo, simile al cotonello, e la Rodolia; crisope, sirfidi, Orius, Macrolophus, Nesidiocoris,
+  antocoridi, nabidi; parassitoidi di afidi, aleurodidi e cocciniglie; acari fitoseidi). Foto iNaturalist
+  con licenze aperte; 27 hanno abbastanza foto e diventano classi del lettore degli insetti (249 classi).
+  Nell'app: "Insetto utile, non trattare".
+- **Colonie come danni** (lettore delle malattie, 195 classi): colonie di aleurodidi (207 foto), cocciniglie
+  (350), cotonello e Icerya (177), ragnetto rosso con bronzatura e ragnatele (120). Sono foto degli insetti già
+  scaricati, ordinate con CLIP ("foglia coperta da una colonia" contro "primo piano di un insetto") e
+  verificate a vista su fogli di provini (configs/colonie_inat.json). Collegate agli insetti e alla difesa.
+- **Foglie difficili per 29 colture del Sud** (scripts/import_inat_colture.py): 450 foto iNaturalist per
+  coltura (fino a 3 per osservazione), di cui CLIP tiene le 90 più "difficili" (rovescio, controluce,
+  insetti, melata, fumaggine). Limite: CLIP sceglie soprattutto foglie in primo piano e tenute in mano; i
+  rovesci veri sono una parte. L'arancio viene da Citrus × aurantium (su iNaturalist riunisce arancio dolce
+  e amaro); il mandarino ha solo 28 foto. Il castagno entra come coltura (foto delle galle del cinipide).
+
+| Foto di prova (come nel browser) | N | **O (pubblicato)** |
+|---|---|---|
+| Coltura: foglie difficili delle colture del Sud (225) | 70,2% | **82,7%** |
+| Coltura: PlantDoc / iNatAg | 90,0 / 78,6% | **90,9 / 80,6%** |
+| Coltura: dataset aperti di campo (446) | 76,5% | **100%** |
+| Malattie: PlantDoc (451) | 79,4% | **79,8%** |
+| Malattie: Bugwood (181) | 77,9% | **82,9%** |
+| Malattie: PlantWild / DiaMOS | 84,4 / 86,9% | 84,2 / 85,2% |
+| Insetti: Calabria (con 27 insetti utili in più) | 88,1% (385) | 86,9% (512) |
+| Insetti: Bugwood / Observation / IP102 | 72,9 / 96,2 / 63,8% | 71,8 / 96,2 / 63,7% |
+
+Nell'app, quando un insetto è riconosciuto con sicurezza (80% o più) la diagnosi in sintesi lo mette in
+primo piano: coltura dedotta dalle piante ospiti (configs/ospiti_insetti.yaml) se il lettore della coltura
+propone una pianta che non lo ospita, "danno da insetto o acaro" al posto della malattia, causa insetto.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
