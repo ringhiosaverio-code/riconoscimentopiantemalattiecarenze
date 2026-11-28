@@ -558,7 +558,24 @@
 "ficus_carica"
 ],
 "inat:colletotrichum": [
-"olea_europaea"
+"altro:leguminose",
+"annona_cherimola",
+"capsicum_annuum",
+"citrus_limon",
+"citrus_reticulata",
+"citrus_sinensis",
+"cucumis_sativus",
+"cucurbita_pepo",
+"fragaria_ananassa",
+"malus_domestica",
+"musa_spp",
+"olea_europaea",
+"persea_americana",
+"prunus_avium",
+"prunus_persica",
+"punica_granatum",
+"pyrus_communis",
+"solanum_lycopersicum"
 ],
 "inat:cucumovirus_cmv": [
 "capsicum_annuum",

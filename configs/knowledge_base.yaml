@@ -41,6 +41,74 @@ diseases:
     - text: Varietà poco suscettibili, sesti non troppo fitti, arieggiamento e insolazione della chioma, concimazioni equilibrate; diagnosi precoce a luglio-agosto (disciplinare, olivo).
       sources:
       - disc_calabria_2023
+  botrytis_grey_mould:
+    cause: 'Fungo polifago Botrytis cinerea: si conserva come micelio o sclerozi; infetta con 20-25 °C, umidità oltre il 90% e bagnatura prolungata.'
+    management:
+    - text: Difesa soprattutto preventiva - sesti non troppo fitti, irrigazioni e concimazioni equilibrate, arieggiamento degli ambienti protetti.
+      sources:
+      - disp_cucurbitacee
+  sclerotinia_white_rot:
+    cause: 'Fungo polifago Sclerotinia sclerotiorum: sopravvive anni nel terreno come sclerozi; favorito da rigoglio vegetativo, scarso arieggiamento, tempo fresco e piovoso.'
+    management:
+    - text: Evitare eccessivo rigoglio, arieggiare le serre, eliminare i residui infetti; possibili antagonisti microbici distribuiti al terreno.
+      sources:
+      - disp_cucurbitacee
+  stone_fruit_shot_hole:
+    cause: 'Fungo Stigmina carpophila: sverna nelle lesioni e nei cancri rameali; infetta con umidità alta e bagnatura di circa 24 ore, si ferma sopra 25-26 °C.'
+    management:
+    - text: Trattamenti alla caduta delle foglie e a fine inverno per ridurre l'inoculo svernante; asportare i rametti colpiti.
+      sources:
+      - disp_patologia_micologia
+  peach_powdery_mildew:
+    cause: 'Fungo Podosphaera pannosa: sverna come micelio nelle gemme e nella corteccia o come cleistoteci; colpisce soprattutto i frutticini nelle prime fasi.'
+    management:
+    - text: Asportare gli organi colpiti; trattamenti nelle prime fasi di sviluppo dei frutticini.
+      sources:
+      - disp_schena_micologia
+  pear_scab:
+    cause: 'Fungo Venturia pyrina: grave con primavere umide e fresche, poco rilevante in ambienti caldi e secchi.'
+    management:
+    - text: Difesa preventiva nei periodi piovosi primaverili; raccogliere e distruggere le foglie cadute.
+      sources:
+      - disp_schena_micologia
+  plum_pockets:
+    cause: 'Fungo Taphrina pruni: sverna tra corteccia e gemme e infetta i fiori a fine inverno, con umidità alta e 8-25 °C.'
+    management:
+    - text: Eliminare la vegetazione e i frutti colpiti (da non confondere con le mummie da monilia, che non sono deformate); spesso bastano le cure preventive.
+      sources:
+      - disp_schena_micologia
+  citrus_canker:
+    cause: 'Batterio da quarantena Xanthomonas citri subsp. citri (EPPO A1), assente in Europa: il sospetto va segnalato al Servizio fitosanitario regionale.'
+    management:
+    - text: Segnalare subito il sospetto al Servizio fitosanitario; la diagnosi richiede saggi di laboratorio (isolamento, PCR).
+      sources:
+      - disp_malattie_batteriche
+      - disp_schena_micologia
+  citrus_huanglongbing:
+    cause: 'Batteri Candidatus Liberibacter trasmessi in modo persistente dalle psille Diaphorina citri e Trioza erytreae; organismi da quarantena.'
+    management:
+    - text: Segnalare al Servizio fitosanitario sintomi sospetti e la presenza delle psille vettrici; usare solo materiale di propagazione certificato.
+      sources:
+      - disp_hlb_catara_2015
+  citrus_alternaria_brown_spot:
+    cause: 'Patotipo di Alternaria alternata con tossina ACT, specifico di mandarini e ibridi; in Calabria danni su clementino nella Piana di Sibari.'
+    management:
+    - text: Favorire l'arieggiamento della chioma e intervenire alla ripresa vegetativa per ridurre l'inoculo, secondo il Disciplinare.
+      sources:
+      - arsac_agrumi_2025
+      - disc_calabria_2023
+  sooty_mould:
+    cause: 'Funghi saprofiti (Capnodium, Alternaria, Cladosporium...) che crescono sulla melata: non attaccano la pianta ma riducono la fotosintesi.'
+    management:
+    - text: Controllare gli insetti che producono melata (cocciniglie, psille, afidi, aleurodidi); la fumaggine regredisce quando la melata cessa.
+      sources:
+      - disp_iannotta_olivo
+  olive_verticillium_wilt_poly:
+    cause: 'Fungo tellurico polifago Verticillium dahliae: si conserva anni nel terreno come microsclerozi ed entra dalle radici attraverso microferite; in forte espansione in Calabria e Sicilia.'
+    management:
+    - text: Piante sane e terreni non infetti, evitare ferite alle radici e il trasporto di terreno con le macchine; non esistono cure chimiche.
+      sources:
+      - disp_iannotta_olivo
   olive_anthracnose:
     cause: 'Fungo Colletotrichum spp. (lebbra o antracnosi): marciume delle olive e dei fiori. La suscettibilità dei frutti aumenta con la maturazione; i fiori sono sensibili già dalla gemma gonfia e soprattutto in fioritura (Arbequina, Coratina, Picual sensibili, Frantoio moderatamente). Sulle olive verdi Arbequina e Frantoio sono le più sensibili, Coratina intermedia, Picual moderatamente.'
     management:

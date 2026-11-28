@@ -73,3 +73,15 @@ altre:
   "bw:phytophthora_capsici": phytophthora_capsici_rot
   "bw:peronospora_destructor": onion_downy_mildew
   "agml_vegleaf:Downy mildew": broccoli_downy_mildew
+  # schede dalle dispense e dai bollettini (28/11/2026)
+  "inat:botrytis_cinerea": botrytis_grey_mould
+  "inat:sclerotinia_sclerotiorum": sclerotinia_white_rot
+  "inat:wilsonomyces_carpophilus": stone_fruit_shot_hole
+  "inat:podosphaera_pannosa": peach_powdery_mildew
+  "inat:venturia_pyrina": pear_scab
+  "plantwild:plum pocket disease": plum_pockets
+  "agml_lemon:Citrus Canker": citrus_canker
+  "Orange___Haunglongbing_(Citrus_greening)": citrus_huanglongbing
+  "bw:alternaria_alternata": citrus_alternaria_brown_spot
+  "agml_lemon:Sooty Mould": sooty_mould
+  "bw:verticillium_dahliae": olive_verticillium_wilt_poly

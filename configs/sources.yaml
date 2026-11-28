@@ -7,6 +7,49 @@
 # (configs/difesa) e dagli usi registrati pubblicati dal produttore; l'etichetta autorizzata prevale.
 
 sources:
+  - id: disp_cucurbitacee
+    title: "Le avversità delle cucurbitacee (dispensa)"
+    issuer: "Documento fornito dall'utente"
+    type: dispensa
+    url: ""
+    status: testo_letto
+    note: "Muffa grigia (p. 52), marciume da Sclerotinia (p. 48), cladosporiosi (p. 40)."
+  - id: disp_patologia_micologia
+    title: "Patologia e micologia (dispensa)"
+    issuer: "Documento fornito dall'utente"
+    type: dispensa
+    url: ""
+    status: testo_letto
+    note: "Corineo delle drupacee, oidio del pesco, moniliosi, bozzacchioni del susino."
+  - id: disp_schena_micologia
+    title: "Micologia fitopatologica (dispensa, L. Schena)"
+    issuer: "Documento fornito dall'utente"
+    type: dispensa
+    url: ""
+    status: testo_letto
+    note: "Bozzacchioni del susino (p. 30), oidio del pesco (p. 83), ticchiolatura di melo e pero (p. 108), cancro batterico degli agrumi (p. 64)."
+  - id: disp_malattie_batteriche
+    title: "Malattie batteriche (dispensa)"
+    issuer: "Documento fornito dall'utente"
+    type: dispensa
+    url: ""
+    status: testo_letto
+    note: "Cancro batterico degli agrumi (Xanthomonas citri subsp. citri, EPPO A1)."
+  - id: disp_hlb_catara_2015
+    title: "HLB (huanglongbing), nuova minaccia per gli agrumi (Catara et al., 2015)"
+    issuer: "Documento fornito dall'utente"
+    type: dispensa
+    url: ""
+    status: testo_letto
+    note: "Sintomi (maculatura a chiazze, nervature suberificate) e vettori (Diaphorina citri, Trioza erytreae)."
+  - id: disp_iannotta_olivo
+    title: "Principali patogeni dell'olivo e difesa (Iannotta et al.)"
+    issuer: "Documento fornito dall'utente"
+    type: dispensa
+    url: ""
+    status: testo_letto
+    note: "Verticilliosi (p. 11-12), fumaggine (p. 17), lebbra, piombatura, brusca."
+
   - id: teatronaturale_lebbra_2025
     title: "La lebbra dell'olivo: riconoscere i sintomi sul fiore e frutto"
     issuer: "TeatroNaturale (R. T.), L'arca olearia"

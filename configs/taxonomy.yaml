@@ -920,6 +920,116 @@ diseases:
       leaf: "Erosioni e fori senza patogeno identificabile"
       fruit: "Fori e rosure sul frutto"
       stem: "Rosure e gallerie sul fusto"
+  # --- schede dalle dispense e dai bollettini (28/11/2026): collegate alle classi del lettore in label_maps.yaml
+  - id: botrytis_grey_mould
+    common: "Muffa grigia (Botrytis cinerea)"
+    pathogen_type: fungal
+    agent: "Botrytis cinerea"
+    hosts: [vitis_vinifera, fragaria_ananassa, solanum_lycopersicum, capsicum_annuum, solanum_melongena, cucurbita_pepo, cucumis_sativus, lactuca_sativa, actinidia_chinensis, prunus_avium, prunus_persica, citrus_limon]
+    organs: [fruit, leaf, stem, flower]
+    symptoms: "Aree imbrunite da cui parte un marciume molle coperto da muffa grigiastra; favorita da 20-25 °C e umidità oltre il 90%"
+    organ_symptoms:
+      fruit: "Imbrunimenti profondi e marciume molle con efflorescenza grigiastra, in campo e dopo la raccolta"
+      stem: "Aree imbrunite con muffa grigia sul fusto; sclerozi nerastri sugli organi colpiti"
+  - id: sclerotinia_white_rot
+    common: "Marciume bianco da Sclerotinia"
+    pathogen_type: fungal
+    agent: "Sclerotinia sclerotiorum"
+    hosts: [lactuca_sativa, cucurbita_pepo, cucumis_sativus, solanum_lycopersicum, capsicum_annuum, solanum_melongena, brassica_oleracea_italica, cynara_cardunculus]
+    organs: [stem, leaf, fruit, root]
+    symptoms: "Parte dalla base del fusto: le parti colpite sono avvolte da micelio bianco cotonoso con sclerozi neri; favorita da umidità alta e 20-25 °C"
+    organ_symptoms:
+      stem: "Marciume alla base del fusto avvolto da micelio bianco cotonoso, con sclerozi neri"
+      fruit: "Marciume molle coperto da micelio bianco cotonoso"
+  - id: stone_fruit_shot_hole
+    common: "Corineo o vaiolatura delle drupacee"
+    pathogen_type: fungal
+    agent: "Stigmina carpophila (Coryneum beijerinckii)"
+    hosts: [prunus_persica, prunus_avium, prunus_domestica]
+    organs: [leaf, branch, fruit]
+    symptoms: "Macchie rossastre tonde con alone clorotico sulle foglie, che seccano e cadono lasciando fori (impallinatura)"
+    organ_symptoms:
+      leaf: "Macchie rossastre tondeggianti con alone clorotico, poi necrotiche: il tessuto si stacca e la foglia resta forata"
+      branch: "Lesioni cancerose sui rametti con essudato gommoso"
+      fruit: "Tacche tondeggianti bruno-rossastre che suberificano; nei casi gravi gomma e cascola"
+  - id: peach_powdery_mildew
+    common: "Mal bianco del pesco"
+    pathogen_type: fungal
+    agent: "Podosphaera pannosa (Sphaerotheca pannosa)"
+    hosts: [prunus_persica, prunus_domestica]
+    organs: [leaf, branch, fruit]
+    symptoms: "Muffa bianca polverulenta su foglie, germogli e frutticini"
+    organ_symptoms:
+      leaf: "Aree decolorate e irregolari coperte da muffa bianca polverulenta che si estende alla lamina; foglie deformate"
+      branch: "Germogli con sviluppo irregolare, coperti da un feltro miceliale che resta anche dopo la lignificazione"
+      fruit: "Aree tonde biancastre in rilievo, poi giallo-ocra, buccia suberizzata; nei casi gravi frutti spaccati o caduti"
+  - id: pear_scab
+    common: "Ticchiolatura del pero"
+    pathogen_type: fungal
+    agent: "Venturia pyrina"
+    hosts: [pyrus_communis]
+    organs: [leaf, fruit, flower]
+    symptoms: "Macchie scure a contorno netto, vellutate con l'umidità, su foglie e frutti; favorita da primavere fresche e umide"
+    organ_symptoms:
+      leaf: "Macchie prima decolorate sulla pagina superiore, poi scure e ben delimitate, vellutate con l'umidità; foglie distorte che cadono"
+      fruit: "Macchie scure e crepe sui frutti in ogni fase, anche dopo la raccolta"
+  - id: plum_pockets
+    common: "Bozzacchioni del susino"
+    pathogen_type: fungal
+    agent: "Taphrina pruni"
+    hosts: [prunus_domestica]
+    organs: [fruit]
+    symptoms: "Frutti deformati, ricurvi e allungati, a buccia rugosa (bozzacchioni); infezione a fine inverno, alla fioritura, con umidità alta e 8-25 °C"
+    organ_symptoms:
+      fruit: "Frutti irregolari, ricurvi e allungati, buccia rugosa che avvizzisce, colore da giallo ocra a grigio, interno suberoso, a volte patina pruinosa biancastra; a differenza della monilia il frutto è deformato"
+  - id: citrus_canker
+    common: "Cancro batterico degli agrumi (organismo da quarantena)"
+    pathogen_type: bacterial
+    agent: "Xanthomonas citri subsp. citri"
+    hosts: [citrus_limon, citrus_reticulata, citrus_sinensis]
+    organs: [leaf, fruit, branch]
+    symptoms: "Lesioni crateriformi suberose con margine rialzato e alone giallo su foglie, rametti e frutti; da quarantena (EPPO A1), assente in Europa: va segnalato"
+    organ_symptoms:
+      leaf: "Pustole sollevate circolari circondate da alone giallo, con tessuto impregnato d'acqua ai margini; irregolari vicino alle mine della minatrice serpentina"
+      fruit: "Lesioni suberose a cratere sulla buccia, di età diversa sullo stesso frutto; danno soprattutto estetico"
+  - id: citrus_huanglongbing
+    common: "Huanglongbing (greening) degli agrumi (organismo da quarantena)"
+    pathogen_type: bacterial
+    agent: "Candidatus Liberibacter spp. (vettori: Diaphorina citri, Trioza erytreae)"
+    hosts: [citrus_limon, citrus_reticulata, citrus_sinensis]
+    organs: [leaf, fruit, whole_plant]
+    symptoms: "Maculatura a chiazze asimmetrica delle foglie (blotchy mottle), nervature ispessite e suberificate; sintomi confondibili con carenze: serve il laboratorio e la segnalazione"
+    organ_symptoms:
+      leaf: "Maculatura gialla a chiazze, asimmetrica rispetto alla nervatura centrale; nervature ispessite e suberificate"
+  - id: citrus_alternaria_brown_spot
+    common: "Maculatura bruna degli agrumi (Alternaria)"
+    pathogen_type: fungal
+    agent: "Alternaria alternata (patotipo tangerino, tossina ACT)"
+    hosts: [citrus_reticulata, citrus_sinensis, citrus_limon]
+    organs: [leaf, fruit]
+    symptoms: "Macchie brune su foglie e frutti dei mandarini e clementini; segnalata nella Piana di Sibari su clementino (2022-2025)"
+    organ_symptoms:
+      leaf: "Macchie brune necrotiche sulle foglie giovani (Piana di Sibari, clementino)"
+      fruit: "Con il marciume nero da Alternaria la colonna carpellare annerisce all'interno, all'esterno solo in fase avanzata"
+  - id: sooty_mould
+    common: "Fumaggine"
+    pathogen_type: fungal
+    agent: "Funghi saprofiti (Capnodium, Alternaria, Cladosporium...)"
+    hosts: [olea_europaea, citrus_limon, citrus_reticulata, citrus_sinensis, ficus_carica, punica_granatum]
+    organs: [leaf, fruit, branch]
+    symptoms: "Patina nera superficiale di funghi saprofiti che crescono sulla melata di cocciniglie, psille, afidi e aleurodidi: la causa è l'insetto"
+    organ_symptoms:
+      leaf: "Patina nerastra sulla pagina superiore, sotto foglie o rami con insetti che producono melata"
+  - id: olive_verticillium_wilt_poly
+    common: "Verticilliosi (Verticillium dahliae)"
+    pathogen_type: fungal
+    agent: "Verticillium dahliae"
+    hosts: [olea_europaea, solanum_lycopersicum, solanum_melongena, capsicum_annuum, cynara_cardunculus, solanum_tuberosum, prunus_persica]
+    organs: [leaf, branch, whole_plant]
+    symptoms: "Appassimento e disseccamento di rami o di un lato della pianta (forma apoplettica nelle piante giovani); legno imbrunito e striature necrotiche nei rami giovani"
+    organ_symptoms:
+      branch: "Nei rami giovani striature necrotiche scure, leggermente depresse; legno imbrunito e corteccia dal violaceo al marrone"
+      leaf: "Foglie che appassiscono e seccano restando attaccate"
   - id: healthy
     common: "Pianta sana"
     pathogen_type: healthy
