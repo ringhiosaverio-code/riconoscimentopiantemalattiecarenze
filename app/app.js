@@ -774,8 +774,9 @@
   // gruppi di insetti e acari che il lettore confonde tra specie simili: se le specie più probabili sono
   // dello stesso gruppo e insieme superano il 75%, il gruppo è sicuro anche se nessuna specie lo è
   var GRUPPI_INSETTI = [[/cocciniglia|cotonello degli agrumi|icerya|cocciniglie/i, 'Cocciniglie'], [/aleurodid|mosca bianca/i, 'Aleurodidi (mosche bianche)'],
-    [/afide|afidi/i, 'Afidi'], [/ragnetto|acaro|eriofide/i, 'Acari'], [/tripide/i, 'Tripidi'], [/psilla|cotonello dell'olivo/i, 'Psille'], [/cimice|cimici/i, 'Cimici'],
+    [/afide|afidi/i, 'Afidi'], [/ragnetto|ragno rosso|tetranych|panonych/i, 'Acari (ragnetti)'], [/tripide/i, 'Tripidi'], [/psilla|cotonello dell'olivo/i, 'Psille'], [/cimice|cimici/i, 'Cimici'],
     [/minatrice|liriomyza/i, 'Minatori fogliari'], [/nottua|spodoptera|helicoverpa/i, 'Nottue']];
+  var SOLO_DANNO = /eriofide|erinosi|cecidomi|galligen|acariosi|tarsonem/i;
   function gruppoDiInsetto(c) {
     if (c.utile) return null;
     for (var i = 0; i < GRUPPI_INSETTI.length; i++) if (GRUPPI_INSETTI[i][0].test(c.name)) return GRUPPI_INSETTI[i][1];
@@ -787,6 +788,7 @@
     var membri = t.filter(function (x) { return x[0] >= 0.02 && gruppoDiInsetto(R.classes[x[1]]) === g0; });
     var p = 0; probs.forEach(function (q, i) { if (gruppoDiInsetto(R.classes[i]) === g0) p += q; });
     if (p < 0.75) return null;
+    if (SOLO_DANNO.test(R.classes[t[0][1]].name)) return null;
     var c0 = R.classes[t[0][1]], specie = membri.slice(0, 3).map(function (x) { return R.classes[x[1]].name + ' ' + pct(x[0]); });
     // piante ospiti del gruppo: solo se tutte le specie probabili ne hanno e coincidono su una coltura
     var osp = null;
@@ -837,9 +839,21 @@
       var gs = gruppoSicuro(res.pest);
       if (gs) { insettoSicuro = true; ci = gs.ci; tp = [gs.p, gs.i]; }
     }
+    // acari e galligeni (eriofidi, erinosi, cecidomie) si riconoscono solo dai danni, che somigliano a malattie
+    // (verifica sulle foto di prova: senza questa regola il 12% delle malattie vere veniva preso per insetto)
+    if (insettoSicuro && !ci.gruppo && SOLO_DANNO.test(ci.name)) { insettoSicuro = false; ci = null; }
+    // se il lettore delle malattie è sicuro di una malattia vera, l'insetto non la nasconde: due ipotesi
+    var td1 = top(res.disease, 1)[0], dc1 = DATA.readers.disease.classes[td1[1]];
+    var conflitto = insettoSicuro && !ci.utile && td1[0] >= THRESHOLD && ['insetto', 'acaro', 'sano'].indexOf(dc1.cause) < 0;
     if (ci && !ci.ospiti && !ci.gruppo) ci = Object.assign({}, ci, { ospiti: ospitiDaNome(ci.name) });
-    if (insettoSicuro && !ci.utile && !crop && ci.ospiti && ci.ospiti.length) dedotta = colturaDaInsetto(ci, res);
-    if (insettoSicuro) {
+    if (insettoSicuro && !conflitto && !ci.utile && !crop && ci.ospiti && ci.ospiti.length) dedotta = colturaDaInsetto(ci, res);
+    if (conflitto) {
+      h += '<div class="reader sintesi"><h3>Due ipotesi da distinguere</h3><ul><li><strong>Insetto o acaro:</strong> ' + esc(ci.name) + ' (' + pct(tp[0]) + ')</li>' +
+        '<li><strong>Malattia:</strong> ' + esc(dc1.name) + ' (' + pct(td1[0]) + ')</li></ul><p>Guarda da vicino, meglio con una lente: se vedi insetti, scudetti, uova, ' +
+        'cera o melata è il parassita (scheda «Come intervenire» nel lettore degli insetti); se vedi solo macchie, tubercoli, muffe o marciumi senza insetti è la malattia. ' +
+        'Possono esserci anche tutti e due.</p></div>';
+      insettoSicuro = false;
+    } else if (insettoSicuro) {
       var tpl0 = top(res.plant, 1)[0], vistaOk = tpl0[0] >= THRESHOLD ? DATA.readers.plant.classes[tpl0[1]] : null;
       h += sintesiInsetto(ci, tp[0], crop, dedotta, vistaOk);
     }
@@ -896,7 +910,7 @@
     var lk = dannoInsetto ? { html: '', open: true } : linkBlock(res, crop, answers.plant && answers.plant.label);
     h += lk.html;
     if (insettoSicuro && crop) h += coerenzaOspiti(ci, res, crop);  // coltura indicata che non ospita l'insetto
-    h += pestBlock(res.pest, (cz.pests || 0) >= 0.3 || lk.open || insettoSicuro, cropUsata);
+    h += pestBlock(res.pest, (cz.pests || 0) >= 0.3 || lk.open || insettoSicuro || conflitto, cropUsata);
     if (res.pest) h += '<div class="reader"><p><button type="button" class="secondary" id="zone-pest">Cerca più insetti nella foto (analisi per zone)</button></p>' +
       '<p class="muted">Il lettore degli insetti dà una risposta per volta: con più parassiti nella stessa foto (es. aleurodidi e cocciniglie) l\'analisi per zone li cerca in ogni parte dell\'immagine.</p><div id="zone-out"></div></div>';
     // laboratorio: cause possibili, quante ipotesi, organismi regolamentati tra le malattie più probabili
