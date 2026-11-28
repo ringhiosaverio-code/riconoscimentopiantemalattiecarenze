@@ -498,13 +498,14 @@ diseases:
     pathogen_type: bacterial
     agent: "Pseudomonas syringae pv. actinidiae"
     hosts: [actinidia_chinensis]
-    organs: [branch, trunk, leaf, flower]
-    symptoms: "Essudati rossastri, cancri su tronco e rami"
+    organs: [branch, trunk, leaf, flower, fruit]
+    symptoms: "PSA: essudati rugginosi o biancastri e cancri su fusto e cordoni a fine inverno, necrosi fogliari in primavera, avvizzimento di germogli e rami; organismo regolamentato: il sospetto va segnalato al Servizio fitosanitario"
     organ_symptoms:
-      branch: "Cancri e essudati rossastri sui rami"
-      trunk: "Cancri che si allargano con corteccia spaccata ed essudato"
-      leaf: "Macchie angolari con alone clorotico e necrosi"
-      flower: "Fiori con imbrunimento e caduta precoce"
+      branch: "Prima del risveglio: imbiancamento della corteccia dei rametti, essudato sulle superfici di taglio; cancri con macchie rugginose di essudato sui cordoni (fine marzo); in estate avvizzimento di germogli e rami"
+      trunk: "Cancri con essudato rugginoso (A. chinensis) o biancastro (A. deliciosa) e arrossamento delle lenticelle, soprattutto in inverno"
+      leaf: "In primavera necrosi fogliari, con alone clorotico su A. deliciosa e senza alone su A. chinensis; necrosi del margine e foglie ripiegate a doccia (maggio); allessamento di tutte le foglie di un ramo"
+      flower: "Bottoni fiorali e gemme a fiore imbruniti e necrotici in primavera"
+      fruit: "Frutticini imbruniti e necrotici in primavera"
 
   # ===== AGRUMI E BERGAMOTTO =====
   - id: citrus_tristeza
@@ -1030,6 +1031,17 @@ diseases:
     organ_symptoms:
       branch: "Nei rami giovani striature necrotiche scure, leggermente depresse; legno imbrunito e corteccia dal violaceo al marrone"
       leaf: "Foglie che appassiscono e seccano restando attaccate"
+  - id: kiwi_decline
+    common: "Moria del kiwi (marciumi e asfissia radicale)"
+    pathogen_type: abiotic
+    agent: "Sindrome complessa: asfissia radicale (eccesso idrico, carenza di ossigeno) con funghi e batteri del terreno"
+    hosts: [actinidia_chinensis]
+    organs: [root, leaf, whole_plant, fruit]
+    symptoms: "Appassimento delle foglie che poi necrotizzano e cadono, rami con apici fermi o secchi, frutti piccoli; la diagnosi si fa sulle radici"
+    organ_symptoms:
+      leaf: "Foglie appassite, poi necrotiche e cadute, confondibili con carenza idrica, acqua salina o brusone"
+      root: "Radici fini assenti, radici secondarie che si sfaldano (collari e code di topo), corteccia delle radici principali rosso-bruna che si sfila; nessun marciume al colletto"
+      fruit: "Pezzatura ridotta già in estate, poi frutti che deperiscono"
   - id: healthy
     common: "Pianta sana"
     pathogen_type: healthy

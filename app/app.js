@@ -898,7 +898,8 @@
       var c = D[x[1]];
       if (x[0] < 0.1 || c.cause === 'sano') return;
       var fuori = cropSicura && cropK && c.crops && c.crops.length && c.crops.indexOf(cropK) < 0;
-      ip.push({ nome: c.name, p: x[0], causa: CAUSA_LETTORE[c.cause] || null, fuori: fuori, card: c.card });
+      var pc = cropK && c.per_coltura && c.per_coltura[cropK];  // classe generica: nome e scheda della coltura (es. PSA sul kiwi)
+      ip.push({ nome: pc ? pc.name : c.name, p: x[0], causa: CAUSA_LETTORE[c.cause] || null, fuori: fuori, card: (pc && pc.card) || c.card });
     });
     var tf = res.deficiency ? top(res.deficiency, 1)[0] : null;
     if (tf && tf[0] >= THRESHOLD && !/nessun/i.test(F[tf[1]].label)) {
@@ -945,6 +946,11 @@
       return '<li>' + esc(x.nome) + ' <span class="muted">(' + pct(x.p) + (x.causa ? ', ' + esc((DATA.causes || {})[x.causa === 'nutrizionale' ? 'nutrizionale' : x.causa] || x.causa) : '') + ')</span>' +
         (x.nota ? ' <span class="muted">— ' + esc(x.nota) + '</span>' : (x.fuori ? ' <span class="muted">— di solito non segnalata su ' + esc(nomeP(cropK)) + ': meno probabile</span>' : '')) + '</li>';
     }).join('') + '</ol>']);
+    var dc = cropK && (DATA.readers.disease.da_considerare || {})[cropK];
+    if (dc && dc.length && !piantaSana) passi.push(['Da considerare anche (non si vede dalla foto delle foglie)', '<ul>' + dc.map(function (x) {
+      var cr = x.card || {}, os = cr.organ_symptoms || {};
+      return '<li><strong>' + esc(x.name) + ':</strong> ' + esc(cr.symptoms || '') + (os.root ? ' <em>Controllo:</em> scalza una pianta e guarda le radici: ' + esc(os.root) + '.' : '') + '</li>';
+    }).join('') + '</ul>']);
     // 4. come distinguerle: un controllo per ogni tipo di causa in elenco
     var tipi = [];
     ip.forEach(function (x) { if (x.causa && CONTROLLI[x.causa] && tipi.indexOf(x.causa) < 0) tipi.push(x.causa); });
@@ -970,6 +976,7 @@
         d0.causa === 'nutrizionale' ? 'correggi la nutrizione dopo l\'analisi (scheda «Calendario», carenze).' :
         d0.causa === 'abiotico' ? 'nessun trattamento contro un agente: rimuovi la causa (irrigazione, protezione, dosi corrette).' :
         'segui la difesa qui sotto (norme e prodotti) e prepara la ricetta nella scheda «Consigli», tenendo conto della fase e del meteo.';
+      if (d0.card && /segnal|quarantena|regolamentat/i.test((d0.card.symptoms || '') + ' ' + (d0.card.name || ''))) c6 = '<strong>segnala subito il sospetto al Servizio fitosanitario regionale</strong> (organismo regolamentato); poi ' + c6;
     } else {
       c5 = 'diagnosi <strong>non certa</strong>: la più probabile è ' + esc(d0.nome) + ' (' + pct(d0.p) + '), ma le altre cause del passo 3 non sono escluse.';
       c6 = 'non trattare a caso: fai i controlli del passo 4; se restano dubbi, fotografa da vicino la parte colpita (anche il rovescio della foglia) o porta un campione al tecnico o al laboratorio.';

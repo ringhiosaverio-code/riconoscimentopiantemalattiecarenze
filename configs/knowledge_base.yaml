@@ -109,6 +109,21 @@ diseases:
     - text: Piante sane e terreni non infetti, evitare ferite alle radici e il trasporto di terreno con le macchine; non esistono cure chimiche.
       sources:
       - disp_iannotta_olivo
+  kiwi_bacterial_canker:
+    cause: 'Batterio Pseudomonas syringae pv. actinidiae (PSA), organismo regolamentato; favorito da gelate (A. chinensis più sensibile), umidità alta, irrigazione per aspersione sottochioma e ferite di legatura.'
+    management:
+    - text: Ogni sintomo sospetto va segnalato al Servizio fitosanitario della Regione Calabria (misure di emergenza del DM 7 febbraio 2011).
+      sources:
+      - disp_psa_calabria_2014
+    - text: Difesa soprattutto preventiva - disinfettare gli attrezzi di potatura, evitare l'irrigazione sottochioma per aspersione e le ferite, proteggere dalle gelate; asportare e distruggere le parti colpite.
+      sources:
+      - disp_psa_calabria_2014
+  kiwi_decline:
+    cause: 'Sindrome complessa: l''actinidia è molto sensibile all''asfissia radicale (eccesso idrico, carenza di ossigeno); funghi e batteri del terreno contano solo insieme ad altri fattori. Segnalata in Calabria e Basilicata.'
+    management:
+    - text: Controllare le radici (scalzare una pianta), migliorare il drenaggio ed evitare i ristagni e gli eccessi irrigui; nelle piante colpite non ci sono ricacci dal colletto, a differenza della batteriosi.
+      sources:
+      - disp_moria_kiwi
   olive_anthracnose:
     cause: 'Fungo Colletotrichum spp. (lebbra o antracnosi): marciume delle olive e dei fiori. La suscettibilità dei frutti aumenta con la maturazione; i fiori sono sensibili già dalla gemma gonfia e soprattutto in fioritura (Arbequina, Coratina, Picual sensibili, Frantoio moderatamente). Sulle olive verdi Arbequina e Frantoio sono le più sensibili, Coratina intermedia, Picual moderatamente.'
     management:

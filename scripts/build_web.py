@@ -335,6 +335,9 @@ def main() -> None:
                     raise SystemExit(f"causa mancante per la classe {raw!r}: aggiungerla in configs/disease_causes.yaml")
                 if tid:
                     item["card"] = kb.disease_card(tid)
+                pc = (label_map.get("per_coltura") or {}).get(raw)
+                if pc:  # classe generica: nome e scheda specifici per coltura (es. PSA sul kiwi)
+                    item["per_coltura"] = {k: {"name": tax.diseases[v]["common"], "card": kb.disease_card(v)} for k, v in pc.items() if v in tax.diseases}
                 # classi valide per ogni coltura (pianta sana, disturbo nutrizionale): mai filtrate
                 item["crops"] = [] if raw in GENERIC_CLASSES else sorted(crops_of.get(raw, ()))
             elif h == "pest":
@@ -366,6 +369,9 @@ def main() -> None:
             e = json.load(open(args.pest_ft_results, encoding="utf-8"))["fusione"]
             readers[h].update(test_accuracy=e["acc"], test_macro_f1=e["f1"], calibration_error=e["ece"],
                               finetuned_branch=True)
+    if "disease" in readers:  # cause da considerare per coltura anche se non visibili nella foto (es. radici)
+        readers["disease"]["da_considerare"] = {k: [{"name": tax.diseases[v]["common"], "card": kb.disease_card(v)} for v in vs if v in tax.diseases]
+                                                for k, vs in (label_map.get("da_considerare") or {}).items()}
     missing = [lbl for (h, lbl) in reg_of if h in readers and lbl not in {c["label"] for c in readers[h]["classes"]}]
     if missing:
         print(f"attenzione: classi di configs/lab_requirements.yaml assenti dai lettori: {missing}")

@@ -7,6 +7,20 @@
 # (configs/difesa) e dagli usi registrati pubblicati dal produttore; l'etichetta autorizzata prevale.
 
 sources:
+  - id: disp_moria_kiwi
+    title: "Linee guida per la gestione della moria del kiwi"
+    issuer: "Documento fornito dall'utente"
+    type: dispensa
+    url: ""
+    status: testo_letto
+    note: "Sintomi aerei e radicali, cause (asfissia radicale), diffusione in Calabria e Basilicata."
+  - id: disp_psa_calabria_2014
+    title: "Pseudomonas syringae pv. actinidiae (PSA): sintomi e ciclo (Corso per Ispettori Fitosanitari, Regione Calabria, 2014)"
+    issuer: "Documento fornito dall'utente"
+    type: dispensa
+    url: ""
+    status: testo_letto
+    note: "Sintomi per stagione su A. deliciosa e A. chinensis; fattori predisponenti (gelate, umidità, irrigazione sottochioma)."
   - id: disp_cucurbitacee
     title: "Le avversità delle cucurbitacee (dispensa)"
     issuer: "Documento fornito dall'utente"

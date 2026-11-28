@@ -85,3 +85,16 @@ altre:
   "bw:alternaria_alternata": citrus_alternaria_brown_spot
   "agml_lemon:Sooty Mould": sooty_mould
   "bw:verticillium_dahliae": olive_verticillium_wilt_poly
+# Classi generiche (più ospiti): sulla coltura indicata o riconosciuta prendono il nome e la scheda specifici.
+per_coltura:
+  "inat:pseudomonas_syringae":
+    actinidia_chinensis: kiwi_bacterial_canker
+  "inat:colletotrichum":
+    olea_europaea: olive_anthracnose
+    citrus_limon: citrus_anthracnose
+    citrus_sinensis: citrus_anthracnose
+    citrus_reticulata: citrus_anthracnose
+    persea_americana: avocado_anthracnose
+# Cause da considerare su una coltura anche se non si vedono nella foto (es. apparato radicale).
+da_considerare:
+  actinidia_chinensis: [kiwi_decline]
