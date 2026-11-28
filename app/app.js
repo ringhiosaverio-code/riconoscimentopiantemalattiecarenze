@@ -923,6 +923,19 @@
     var PESO = { sparse: { virus: 1.6, batterio: 1.4, abiotico: 0.5, nutrizionale: 0.6 }, chiazze: { nematode: 1.8, fungo: 1.2, nutrizionale: 1.3, virus: 0.8 },
       uniforme: { abiotico: 1.8, nutrizionale: 1.6, virus: 0.5, batterio: 0.8 } };
     var indizi = [];
+    // periodo dell'anno: solo per le malattie con i mesi indicati da una fonte; fuori periodo scende nell'ordine
+    var mese = new Date().getMonth() + 1, NOMI_MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+    ip.forEach(function (x) {
+      var per = x.card && x.card.periodo;
+      if (!per || !per.mesi) return;
+      if (per.mesi.indexOf(mese) < 0) { x.fuoriPeriodo = true; x.nota = (x.nota ? x.nota + '; ' : '') + 'fuori dal periodo tipico (' + per.nota + ')'; }
+      if (per.stagioni && per.stagioni[String(mese)]) x.stagione = per.stagioni[String(mese)];
+    });
+    if (ip.some(function (x) { return x.fuoriPeriodo; })) {
+      ip.forEach(function (x) { x.ord = (x.ord || x.p) * (x.fuoriPeriodo ? 0.6 : 1); });
+      ip.sort(function (a, b) { return (a.fuori ? 1 : 0) - (b.fuori ? 1 : 0) || b.ord - a.ord; });
+      indizi.push('siamo a ' + NOMI_MESI[mese - 1] + ': le cause fuori dal loro periodo tipico sono meno probabili (non escluse).');
+    }
     // tempo degli ultimi giorni: pioggia e umidità favoriscono funghi e batteri; caldo secco acari, tripidi e
     // oidi; freddo e gelate i danni abiotici e le infezioni batteriche dalle ferite
     var METEO = { pioggia: { fungo: 1.5, batterio: 1.5, acaro: 0.7, abiotico: 0.8 }, caldo: { acaro: 1.6, insetto: 1.2, fungo: 0.8, batterio: 0.7, abiotico: 1.2 },
@@ -933,7 +946,7 @@
       return w;
     };
     if ((anamnesi.distribuzione && PESO[anamnesi.distribuzione]) || METEO[anamnesi.meteo]) {
-      ip.forEach(function (x) { x.ord = x.p * ((PESO[anamnesi.distribuzione] || {})[x.causa] || 1) * pesoMeteo(x); });
+      ip.forEach(function (x) { x.ord = (x.ord || x.p) * ((PESO[anamnesi.distribuzione] || {})[x.causa] || 1) * pesoMeteo(x); });
       ip.sort(function (a, b) { return (a.fuori ? 1 : 0) - (b.fuori ? 1 : 0) || b.ord - a.ord; });
     }
     if (METEO[anamnesi.meteo]) indizi.push({ pioggia: 'tempo piovoso o umido: più probabili funghi e batteri (le infezioni partono con foglie bagnate), meno gli acari.',
@@ -956,7 +969,7 @@
     }
     if (anamnesi.insetti === 'si') indizi.push('vedi insetti con la lente: il danno da insetto è confermato' + (td1Real(res) >= 0.3 ? ', ma controlla anche le macchie: una malattia può esserci insieme.' : '.'));
     if (anamnesi.insetti === 'no') indizi.push('nessun insetto o acaro con la lente: le cause da insetti sono escluse.');
-    if (indizi.length) passi.push(['Indizi dalle tue risposte', '<ul>' + indizi.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>']);
+    if (indizi.length) passi.push(['Indizi (dalle tue risposte e dal periodo dell\'anno)', '<ul>' + indizi.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>']);
     var sana = top(res.disease, 1)[0], sanaC = D[sana[1]];
     var piantaSana = sanaC.cause === 'sano' && sana[0] >= THRESHOLD && !o.insettoSicuro && anamnesi.insetti !== 'si' && !(o.ci && o.ci.utile);
     if (piantaSana) passi.push(['Cause possibili', 'nessuna evidente: <strong>la pianta sembra sana</strong> (' + pct(sana[0]) + ').' + (ip.length ? ' Da tenere d\'occhio, con probabilità bassa: <ol>' + ip.map(function (x) {
@@ -976,7 +989,7 @@
     ip.forEach(function (x) { if (x.causa && CONTROLLI[x.causa] && tipi.indexOf(x.causa) < 0) tipi.push(x.causa); });
     var organo = $('organ').value, segni = ip.filter(function (x) { return x.card && x.card.symptoms; }).slice(0, 3).map(function (x) {
       var os = organo && x.card.organ_symptoms && x.card.organ_symptoms[organo];
-      return '<li><strong>' + esc(x.nome) + ':</strong> ' + esc(os || x.card.symptoms) + '</li>';
+      return '<li><strong>' + esc(x.nome) + ':</strong> ' + esc(os || x.card.symptoms) + (x.stagione ? ' <em>In questo mese cerca:</em> ' + esc(x.stagione) + '.' : '') + '</li>';
     });
     if (tipi.length || segni.length) passi.push(['Come distinguerle in campo', '<ul>' + segni.join('') + tipi.map(function (k) { return '<li><strong>' + esc((DATA.causes || {})[k] || k) + ' in generale:</strong> ' + CONTROLLI[k] + '</li>'; }).join('') + '</ul>']);
     // 5. conclusione

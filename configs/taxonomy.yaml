@@ -330,6 +330,7 @@ diseases:
       fruit: "Olive verdi: piccole lesioni depresse di 1-2 mm sparse, poi macchie brune depresse coperte da masse gelatinose arancioni di spore; olive mature: marciume più rapido, frutto saponoso, poi mummificato e raggrinzito"
       flower: "Bottoni fiorali gonfi imbruniti, lesioni necrotiche sui petali, appassimento con masse gelatinose arancio-salmone e cascola anticipata (TeatroNaturale, 10/6/2025)"
       leaf: "Lesioni necrotiche sulle foglie, meno frequenti"
+    periodo: {mesi: [4, 5, 6, 9, 10, 11, 12, 1], nota: "sui fiori in primavera; sulle olive dall'invaiatura, con piogge e umidità (Iannotta et al.; TeatroNaturale 2025)"}
   - id: olive_verticillium_wilt
     common: "Verticilliosi dell'olivo"
     pathogen_type: fungal
@@ -506,6 +507,7 @@ diseases:
       leaf: "In primavera necrosi fogliari, con alone clorotico su A. deliciosa e senza alone su A. chinensis; necrosi del margine e foglie ripiegate a doccia (maggio); allessamento di tutte le foglie di un ramo"
       flower: "Bottoni fiorali e gemme a fiore imbruniti e necrotici in primavera"
       fruit: "Frutticini imbruniti e necrotici in primavera"
+    periodo: {mesi: [1,2,3,4,5,6,7,8,9,10,11,12], stagioni: {"1": "essudati batterici su fusti e cordoni", "2": "essudati e cancri sui cordoni, imbiancamento dei rametti", "3": "cancri con essudato rugginoso, essudato sui tagli", "4": "necrosi fogliari, bottoni fiorali imbruniti", "5": "necrosi del margine fogliare, foglie a doccia, avvizzimento di rami", "6": "avvizzimento di germogli e rami", "7": "avvizzimento di germogli, rami e foglie", "8": "avvizzimento di germogli, rami e foglie", "9": "nuove infezioni da peduncoli e piccioli", "10": "cancri e arrossamento delle lenticelle, infezioni dai peduncoli", "11": "cancri sui fusti ed essudati", "12": "essudati batterici su fusti e cordoni"}, nota: "sintomi diversi per stagione (Corso Ispettori Fitosanitari, Calabria 2014)"}
 
   # ===== AGRUMI E BERGAMOTTO =====
   - id: citrus_tristeza
@@ -953,6 +955,7 @@ diseases:
       leaf: "Macchie rossastre tondeggianti con alone clorotico, poi necrotiche: il tessuto si stacca e la foglia resta forata"
       branch: "Lesioni cancerose sui rametti con essudato gommoso"
       fruit: "Tacche tondeggianti bruno-rossastre che suberificano; nei casi gravi gomma e cascola"
+    periodo: {mesi: [10, 11, 12, 1, 2, 3, 4, 5], nota: "infezioni con pioggia e bagnatura dall'autunno alla primavera; si ferma d'estate sopra 25-26 °C (dispensa di patologia)"}
   - id: peach_powdery_mildew
     common: "Mal bianco del pesco"
     pathogen_type: fungal
@@ -964,6 +967,7 @@ diseases:
       leaf: "Aree decolorate e irregolari coperte da muffa bianca polverulenta che si estende alla lamina; foglie deformate"
       branch: "Germogli con sviluppo irregolare, coperti da un feltro miceliale che resta anche dopo la lignificazione"
       fruit: "Aree tonde biancastre in rilievo, poi giallo-ocra, buccia suberizzata; nei casi gravi frutti spaccati o caduti"
+    periodo: {mesi: [4, 5, 6, 7], nota: "nelle prime fasi di sviluppo dei frutticini (dispense di micologia)"}
   - id: pear_scab
     common: "Ticchiolatura del pero"
     pathogen_type: fungal
@@ -983,6 +987,7 @@ diseases:
     symptoms: "Frutti deformati, ricurvi e allungati, a buccia rugosa (bozzacchioni); infezione a fine inverno, alla fioritura, con umidità alta e 8-25 °C"
     organ_symptoms:
       fruit: "Frutti irregolari, ricurvi e allungati, buccia rugosa che avvizzisce, colore da giallo ocra a grigio, interno suberoso, a volte patina pruinosa biancastra; a differenza della monilia il frutto è deformato"
+    periodo: {mesi: [3, 4, 5, 6], nota: "infezione alla fioritura a fine inverno, frutti deformati in primavera (dispensa Schena)"}
   - id: citrus_canker
     common: "Cancro batterico degli agrumi (organismo da quarantena)"
     pathogen_type: bacterial
@@ -1042,6 +1047,7 @@ diseases:
       leaf: "Foglie appassite, poi necrotiche e cadute, confondibili con carenza idrica, acqua salina o brusone"
       root: "Radici fini assenti, radici secondarie che si sfaldano (collari e code di topo), corteccia delle radici principali rosso-bruna che si sfila; nessun marciume al colletto"
       fruit: "Pezzatura ridotta già in estate, poi frutti che deperiscono"
+    periodo: {mesi: [6, 7, 8, 9, 10], nota: "pezzatura ridotta già in estate e appassimento delle piante (linee guida moria del kiwi)"}
   - id: healthy
     common: "Pianta sana"
     pathogen_type: healthy

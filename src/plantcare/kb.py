@@ -85,6 +85,8 @@ class KnowledgeBase:
             "lab_confirmation_required": d["pathogen_type"] in LAB_REQUIRED_TYPES,
             "lab_note": LAB_NOTE if d["pathogen_type"] in LAB_REQUIRED_TYPES else None,
         }
+        if d.get("periodo"):  # mesi in cui si vedono i sintomi (solo se indicati da una fonte)
+            card["periodo"] = d["periodo"]
         if organ is not None:
             card["selected_organ"] = {"id": organ, "label": self.organ_label(organ)}
             card["organ_match"] = organ in organs or d["pathogen_type"] == "healthy"
