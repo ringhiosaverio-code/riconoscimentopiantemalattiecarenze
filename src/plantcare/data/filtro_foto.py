@@ -26,6 +26,19 @@ CAMPO = [
     "a photo of citrus fruits on a tree",
     "a photo of a cut branch showing discolored wood",
 ]
+# foto di laboratorio o di serra con sintomi o insetti veri (foglie staccate, frutti su un banco, piante in vaso,
+# insetti su sfondo chiaro o allo stereomicroscopio): accettate come le foto di campo (richiesta dell'utente,
+# 01/12/2026). Restano scartate colture in piastra, microscopio ottico ed elettronico, gel, grafici.
+LAB = [
+    "a detached leaf with disease symptoms on a white background",
+    "diseased leaves arranged on a laboratory bench",
+    "fruits with rot lesions on a table",
+    "a potted plant with yellow or spotted leaves in a greenhouse",
+    "seedlings in pots showing nutrient deficiency symptoms",
+    "an insect on a white background",
+    "a close-up of an insect under a stereo microscope",
+    "insect larvae on a leaf in a laboratory",
+]
 ALTRO = [
     "a microscope image of fungal spores",
     "a petri dish with a fungal culture",
@@ -54,15 +67,16 @@ def _model():
     tok = open_clip.get_tokenizer("ViT-B-32")
     model.eval()
     with torch.no_grad():
-        t = model.encode_text(tok(CAMPO + ALTRO))
+        t = model.encode_text(tok(CAMPO + LAB + ALTRO))
         t = t / t.norm(dim=-1, keepdim=True)
     return model, preprocess, t
 
 
 def punteggi(paths, batch: int = 32) -> list[tuple[float, str]]:
-    """Per ogni immagine: probabilità totale delle descrizioni "di campo" e descrizione più probabile."""
+    """Per ogni immagine: probabilità totale delle descrizioni accettate (campo e laboratorio) e descrizione più
+    probabile (se è una di LAB la foto è di laboratorio: vedi tipo_foto)."""
     model, preprocess, text = _model()
-    labels = CAMPO + ALTRO
+    labels = CAMPO + LAB + ALTRO
     out = []
     for i in range(0, len(paths), batch):
         ims, ok = [], []
@@ -86,5 +100,9 @@ def punteggi(paths, batch: int = 32) -> list[tuple[float, str]]:
                 continue
             pr = probs[k]
             k += 1
-            out.append((float(pr[:len(CAMPO)].sum()), labels[int(pr.argmax())]))
+            out.append((float(pr[:len(CAMPO) + len(LAB)].sum()), labels[int(pr.argmax())]))
     return out
+
+
+def tipo_foto(etichetta: str) -> str:
+    return "laboratorio" if etichetta in LAB else "campo" if etichetta in CAMPO else "altro"

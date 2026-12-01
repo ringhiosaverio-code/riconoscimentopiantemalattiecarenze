@@ -10,7 +10,8 @@ A ogni giro:
    manifest e non cercate negli ultimi --giorni giorni;
 2. per ognuna cerca articoli aperti (Europe PMC) e PDF aperti (OpenAlex) non ancora visti;
 3. tiene solo le figure la cui didascalia, o la pagina del PDF, nomina una sola classe; le divide in
-   pannelli e le fa passare dal filtro CLIP delle foto di campo;
+   pannelli e le fa passare dal filtro CLIP: foto di campo e anche di laboratorio o serra (foglie staccate,
+   frutti, piante in vaso, insetti su sfondo chiaro), non grafici, piastre o microscopio;
 4. mette le candidate in data/external/auto/candidate.json, da verificare a vista
    (scripts/foglio_contatti.py). Solo le foto verificate entrano nell'addestramento, tramite
    configs/verificate/articoli_auto.json.
@@ -167,9 +168,9 @@ def main():
             for rs in pool.map(lambda it: estrai_pdf.elabora(it, "auto_pdf"), pdf):
                 cand += [{**r, "origine": "pdf"} for r in rs]
     if cand:
-        from plantcare.data.filtro_foto import punteggi
+        from plantcare.data.filtro_foto import punteggi, tipo_foto
         for c, (p, l) in zip(cand, punteggi([ROOT / "data" / c["path"] for c in cand])):
-            c["campo"], c["clip"] = round(p, 3), l
+            c["campo"], c["clip"], c["tipo"] = round(p, 3), l, tipo_foto(l)
 
     # 4. candidate da verificare (si accumulano tra i giri)
     OUT.mkdir(parents=True, exist_ok=True)
