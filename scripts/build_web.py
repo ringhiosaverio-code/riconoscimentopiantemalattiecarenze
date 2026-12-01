@@ -243,6 +243,16 @@ def pest_name(raw: str, ip_en: dict, ip_it: dict) -> str:
     return ip_it.get(k) or en[:1].upper() + en[1:]
 
 
+def schede_quiz() -> dict:
+    """Schede del quiz (configs/schede_quiz.yaml): una voce per classe, con gli alias risolti."""
+    out = {}
+    for label, sc in (load_yaml(ROOT / "configs" / "schede_quiz.yaml").get("schede") or {}).items():
+        voce = {k: v for k, v in sc.items() if k != "alias"}
+        for k in [label] + list(sc.get("alias") or []):
+            out[k] = voce
+    return out
+
+
 def class_names(ck, kb, tax, label_map, heads) -> dict:
     ip_en = {int(k): str(v) for k, v in load_yaml(ROOT / "configs" / "ip102_classes.yaml")["classes"].items()}
     ip_it = {int(k): str(v) for k, v in load_yaml(ROOT / "configs" / "ip102_it.yaml")["names"].items()}
@@ -425,8 +435,9 @@ def main() -> None:
     # risultati del modello pubblicato sulle foto di campo, per la scheda Info
     json.dump(load_yaml(ROOT / "configs" / "valutazione_web.yaml"), open(APP / "data" / "valutazione.json", "w", encoding="utf-8"),
               ensure_ascii=False)
-    json.dump(load_yaml(ROOT / "configs" / "quiz_tips.yaml"), open(APP / "data" / "quiz_tips.json", "w", encoding="utf-8"),
-              ensure_ascii=False)
+    tips = load_yaml(ROOT / "configs" / "quiz_tips.yaml")
+    tips["schede"] = schede_quiz()
+    json.dump(tips, open(APP / "data" / "quiz_tips.json", "w", encoding="utf-8"), ensure_ascii=False)
     # schemi del calendario per le carenze nutrizionali (app/calendario.js)
     json.dump(load_yaml(ROOT / "configs" / "difesa" / "carenze_calendario.yaml"),
               open(APP / "data" / "carenze.json", "w", encoding="utf-8"), ensure_ascii=False)

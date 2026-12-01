@@ -1551,12 +1551,48 @@
     var A = DATA.lab && DATA.lab.analisi_per_causa[cause];
     if (A && A.quando === 'sempre') lines.push('Conferma: ' + esc(A.testo));
     if (c.reg != null && DATA.lab) { var o = DATA.lab.organismi_regolamentati[c.reg]; lines.push('<strong>' + esc(o.ue) + '</strong> (EPPO: ' + esc(o.lista_eppo) + ').'); }
-    var disc = s.disciplinare || [];
-    var D = DATA.difesa, e = D && D.classi[item.head + '|' + item.label];
-    if (!disc.length && e) Object.keys(e).forEach(function (k) { e[k].r.forEach(function (i) { var r = D.righe[i]; disc.push(r.coltura.charAt(0) + r.coltura.slice(1).toLowerCase() + ': ' + r.avversita); }); });
-    if (disc.length) lines.push('Nelle norme di difesa integrata della Regione Calabria: ' + esc(disc.filter(function (x, i) { return disc.indexOf(x) === i; }).slice(0, 4).join('; ')) + '.');
-    else if (!item.cal) lines.push('Non compare nelle norme di difesa della Calabria.');
+
     return lines.length ? '<div class="hyp"><p><strong>In sintesi:</strong></p><p class="muted">' + lines.join('<br>') + '</p></div>' : '';
+  }
+  // Scheda del quiz dopo la risposta: descrizione, generazioni, cosa guardare subito, come si distingue,
+  // in Calabria, lotta (configs/schede_quiz.yaml; prodotti e criteri dal Disciplinare della Calabria).
+  function schedaQuiz(item) {
+    var T = DATA.quizTips || {}, sc = (T.schede || {})[item.label] || {}, c = classOf(item.head, item.label), sez = [];
+    var add = function (tit, testo) { if (testo) sez.push('<p><strong>' + tit + ':</strong> ' + testo + '</p>'); };
+    var card = c.card || {};
+    add('Descrizione', esc(sc.descrizione || (card.knowledge && card.knowledge.cause) || ''));
+    if (item.head === 'pest') add('Generazioni', esc(sc.generazioni || ''));
+    var defTip = item.head === 'deficiency' ? (T.deficiencies || {})[item.label] : '';
+    add('Cosa guardare subito', esc(sc.guarda || card.symptoms || defTip || ''));
+    var dist = (sc.simili || []).map(esc);
+    (T.pairs || []).forEach(function (p) {
+      var i = p.labels.indexOf(item.label);
+      if (i >= 0) { var o = classOf(item.head, p.labels[1 - i]); dist.push('con ' + esc(o.name) + ': ' + esc(p.tip)); }
+    });
+    if (dist.length) sez.push('<p><strong>Come si distingue:</strong></p><ul><li>' + dist.slice(0, 4).join('</li><li>') + '</li></ul>');
+    add('In Calabria', esc(sc.calabria || ''));
+    // lotta: principi dalla scheda, poi criteri e sostanze del Disciplinare (o lo schema delle carenze)
+    var lotta = [];
+    if (sc.lotta) lotta.push(esc(sc.lotta));
+    var D = DATA.difesa, e = D && D.classi[item.head + '|' + item.label], viste = {};
+    if (e) Object.keys(e).forEach(function (k) {
+      e[k].r.forEach(function (i) {
+        if (viste[i] || Object.keys(viste).length >= 2) return; viste[i] = 1;
+        var r = D.righe[i], ord = { biologico: 0, naturale: 1, sintesi: 2 };
+        var sost = r.sostanze.filter(function (x) { return !/:$|^dispositivi/i.test(x.s); }).slice().sort(function (a, b) { return ord[a.t] - ord[b.t]; })
+          .map(function (x) { return x.s.replace(/[()]/g, '').trim() + (x.t === 'sintesi' ? '' : ' (' + x.t + ')'); });
+        var crit = (r.criteri || '').replace(/\s+/g, ' ');
+        lotta.push('<em>Disciplinare Calabria, ' + esc(r.coltura.charAt(0) + r.coltura.slice(1).toLowerCase()) + '</em>: ' +
+          esc(crit.length > 280 ? crit.slice(0, 280) + '…' : crit) + (sost.length ? ' Sostanze ammesse: ' + esc(sost.slice(0, 10).join(', ')) + '.' : ''));
+      });
+    });
+    var K = item.head === 'deficiency' && DATA.carenze && DATA.carenze[item.label];
+    if (K && !sc.lotta) lotta.push(esc(K.forma) + '.');
+    if (lotta.length) sez.push('<p><strong>Lotta:</strong></p><ul><li>' + lotta.join('</li><li>') + '</li></ul>');
+    else if (item.head !== 'deficiency') sez.push('<p class="muted">Lotta: non compare nelle norme di difesa della Calabria; vedi la scheda Consigli o il bollettino fitosanitario.</p>');
+    if (!sez.length) return '';
+    return '<div class="hyp"><p><strong>Scheda</strong></p>' + sez.join('') +
+      '<p class="muted">Indicazioni di massima: per i trattamenti valgono il bollettino fitosanitario e l\'etichetta del prodotto.</p></div>';
   }
   // classe del lettore se presente, altrimenti dati della foto del quiz (es. insetti IP102)
   function classOf(head, label) {
@@ -1631,15 +1667,11 @@
     quizErrorsSave(errs);
     $('q-score').textContent = 'Punteggio: ' + score.ok + ' su ' + score.tot;
     var h = '<div class="reader"><p><strong>' + (right ? 'Corretto!' : 'Sbagliato.') + '</strong> Risposta: ' + esc(nameOf(q.item.head, q.item.label)) + '</p>';
-    if (q.item.head === 'disease') {
-      var c = DATA.readers.disease.classes.filter(function (x) { return x.label === q.item.label; })[0];
-      var card = c && c.card;
-      if (card) h += '<p class="muted">' + esc((card.knowledge && card.knowledge.cause) || card.symptoms) + '</p>';
-    } else if (q.item.head === 'deficiency') {
-      h += '<p class="muted">Etichetta degli autori del dataset; la conferma richiede l\'analisi fogliare.</p>';
-    }
+    if (q.item.head === 'deficiency') h += '<p class="muted">Etichetta degli autori del dataset; la conferma richiede l\'analisi fogliare.</p>';
     var qc = classOf(q.item.head, q.item.label);
     if ((q.item.head === 'disease' && qc.cause !== 'sano') || q.item.head === 'pest') h += quizSummary(q.item);
+    if ((q.item.head === 'disease' && qc.cause !== 'sano') || q.item.head === 'pest' ||
+        (q.item.head === 'deficiency' && q.item.label !== 'nessun_disturbo_nutrizionale')) h += schedaQuiz(q.item);
     if (!right) h += explainWrong(q.item.head, q.item.label, choice);
     var nErr = Object.keys(quizErrors()).length;
     if (nErr) h += '<p class="muted">Argomenti da ripassare: ' + nErr + '. Torneranno più spesso finché non rispondi giusto.</p>';
