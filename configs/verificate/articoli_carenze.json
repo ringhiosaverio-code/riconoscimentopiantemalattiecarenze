@@ -1,0 +1,26 @@
+[
+ {
+  "path": "external/images/epmc_mirati/carenze/olivo_potassio_PMC_plants12203593_c.jpg",
+  "testa": "deficiency",
+  "classe": "carenza_di_potassio",
+  "coltura": "olea_europaea",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/plants12203593"
+ },
+ {
+  "path": "external/images/epmc_mirati/carenze/olivo_boro_PMC_plants12203593_b.jpg",
+  "testa": "deficiency",
+  "classe": "sintomi_di_carenza",
+  "coltura": "olea_europaea",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/plants12203593"
+ },
+ {
+  "path": "external/images/epmc_mirati/carenze/arancio_magnesio_plants8100389.jpg",
+  "testa": "deficiency",
+  "classe": "carenza_di_magnesio",
+  "coltura": "citrus_sinensis",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/plants8100389"
+ }
+]

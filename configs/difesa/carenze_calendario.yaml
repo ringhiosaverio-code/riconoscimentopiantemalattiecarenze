@@ -44,3 +44,8 @@ eccesso_di_azoto:
     - "Le piante troppo concimate con azoto sono più sensibili ad afidi, oidio e muffa grigia."
 sintomi_di_carenza:
   nota: "Sintomi di carenza generici: prima di trattare serve capire quale elemento manca, con l'analisi fogliare o del terreno."
+carenza_di_potassio:
+  forma: "Concime potassico al terreno o in fertirrigazione (es. solfato di potassio); per via fogliare solo come integrazione"
+  curativo: {n: 3, intervallo: 10}
+  avvisi:
+    - "Schema indicativo dell'app. Il potassio si apporta secondo il piano di concimazione del Disciplinare, basato sulle analisi del terreno. Eccessi di potassio favoriscono la carenza di magnesio."

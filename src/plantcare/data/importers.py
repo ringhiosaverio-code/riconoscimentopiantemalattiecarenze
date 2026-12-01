@@ -1023,7 +1023,9 @@ def import_verificate() -> list[ManifestRow]:
     va nel test, come prova "esperti del Sud" (foto dello stesso documento sempre nello stesso split)."""
     out, hashes = [], []
     table = np.array([bin(x).count("1") for x in range(256)], dtype=np.uint16)
-    for f in sorted((EXT / "verificate").glob("*.json")):
+    # elenchi in data/external/verificate e, nel repository, le figure di articoli CC BY (configs/verificate/articoli_*.json)
+    elenchi = sorted((EXT / "verificate").glob("*.json")) + sorted((ROOT / "configs" / "verificate").glob("articoli_*.json"))
+    for f in elenchi:
         for x in json.load(open(f, encoding="utf-8")):
             if not (DATA / x["path"]).exists():
                 continue
@@ -1035,10 +1037,12 @@ def import_verificate() -> list[ManifestRow]:
                 continue
             hashes.append(h)
             pest = x["testa"] == "pest"
+            carenza = x["testa"] == "deficiency"  # carenza confermata: malattia "disturbo nutrizionale"
             doc = x.get("documento") or x["path"]
             split = "test" if zlib.crc32(f"42:{doc}".encode()) % 100 < 25 else "train"
             out.append(ManifestRow(path=x["path"], source="verificate", split=split, plant=x.get("coltura") or "",
-                                   disease="" if pest else x["classe"], pest=x["classe"] if pest else "", organ=""))
+                                   disease="" if pest else ("disturbo_nutrizionale" if carenza else x["classe"]),
+                                   pest=x["classe"] if pest else "", deficiency=x["classe"] if carenza else "", organ=""))
     return out
 
 

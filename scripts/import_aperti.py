@@ -74,9 +74,20 @@ ZIP_SETS = {
                    "images/n_": "carenza_di_azoto", "images/mn_": "carenza_di_manganese", "images/healthy_": "healthy",
                    "images/hlb_": "Orange___Haunglongbing_(Citrus_greening)"}),
 }
+# OLID I (Sikder et al., Zenodo 10.5281/zenodo.8105154, CC BY 4.0): foglie di orticole in campo (Bangladesh),
+# carenze riconosciute da agronomi. K -> carenza di potassio, N -> azoto, N_K (due carenze insieme) -> sintomi
+# di carenza generici. Gli zip sono grandi (fino a 1,5 GB): dopo l'estrazione si possono cancellare, le righe
+# restano (vedi main). Solo le classi nutrizionali e le foglie sane.
+OLID = {"__k/": "carenza_di_potassio", "__n/": "carenza_di_azoto", "__n_k/": "sintomi_di_carenza", "__healthy/": "healthy"}
+for _nome, _zip in [("olid_cetriolo", "olid_cucumber.zip"), ("olid_pomodoro_1", "olid_tomato_1.zip"),
+                    ("olid_melanzana_1", "olid_eggplant_1.zip"),
+                    ("olid_melanzana_2", "olid_eggplant_2.zip"), ("olid_melanzana_3", "olid_eggplant_3.zip")]:
+    ZIP_SETS[_nome] = (_zip, "10.5281/zenodo.8105154", OLID)
 PIANTA = {"esca_marche": "vitis_vinifera", "merlot_peronospora": "vitis_vinifera", "plasmopara_es_no": "vitis_vinifera",
           "agrumi_fes": "", "limone_bd": "citrus_limon", "peperone_et": "capsicum_annuum",
-          "peperone_et_x": "capsicum_annuum", "peperone_et_s": "capsicum_annuum", "mango_bd": "mangifera_indica", "citrusuat": "citrus_sinensis"}
+          "peperone_et_x": "capsicum_annuum", "peperone_et_s": "capsicum_annuum", "mango_bd": "mangifera_indica", "citrusuat": "citrus_sinensis",
+          "olid_cetriolo": "cucumis_sativus", "olid_pomodoro_1": "solanum_lycopersicum",
+          "olid_melanzana_1": "solanum_melongena", "olid_melanzana_2": "solanum_melongena", "olid_melanzana_3": "solanum_melongena"}
 
 
 def get(url, pause=0.2):
@@ -168,16 +179,19 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     rnd = random.Random(42)
     rows = []
+    prima = json.load(open(OUT / "manifest.json", encoding="utf-8")) if (OUT / "manifest.json").exists() else []
     for name, (fname, doi, mapping) in ZIP_SETS.items():
         if (DL / fname).exists():
             rows += from_zip(name, fname, doi, mapping, args.per_classe, rnd)
-        else:
-            print(f"  {name}: manca {fname}", flush=True)
+        else:  # zip cancellato dopo l'estrazione (disco): si tengono le righe del giro precedente con la foto presente
+            vecchie = [r for r in prima if r["fonte"] == name and (ROOT / "data" / r["path"]).exists()]
+            rows += vecchie
+            print(f"  {name}: manca {fname}" + (f", tenute {len(vecchie)} foto già estratte" if vecchie else ""), flush=True)
     for name, (ds, mapping) in MENDELEY_SETS.items():
         rows += mendeley(name, ds, mapping, args.per_classe, rnd)
     for r in rows:
         r["pianta"] = PIANTA[r["fonte"]]
-        if r["fonte"] == "citrusuat" and r["classe"] == "healthy":  # foglia sana anche per il lettore delle carenze
+        if (r["fonte"] == "citrusuat" or r["fonte"].startswith("olid_")) and r["classe"] == "healthy":  # foglia sana anche per il lettore delle carenze
             r["carenza"] = "nessun_disturbo_nutrizionale"
     json.dump(rows, open(OUT / "manifest.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("totale", len(rows))

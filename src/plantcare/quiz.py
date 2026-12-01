@@ -38,6 +38,7 @@ DEFICIENCY_NAMES = {
     "carenza_di_manganese": "Carenza di manganese",
     "carenza_di_azoto": "Carenza di azoto",
     "carenza_di_zinco": "Carenza di zinco",
+    "carenza_di_potassio": "Carenza di potassio",
 }
 SPECIAL_DISEASES = {"disturbo_nutrizionale": "Disturbo nutrizionale (non una malattia)"}
 MIN_IMAGES_PER_CLASS = 3
