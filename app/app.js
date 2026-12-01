@@ -1556,11 +1556,33 @@
   }
   // Scheda del quiz dopo la risposta: descrizione, generazioni, cosa guardare subito, come si distingue,
   // in Calabria, lotta (configs/schede_quiz.yaml; prodotti e criteri dal Disciplinare della Calabria).
+  // Prodotti Gowan con una sostanza della riga del Disciplinare e un uso registrato su quella coltura (catalogo).
+  function gowanPerRiga(r) {
+    var cat = DATA.cat; if (!cat) return [];
+    var norm = function (x) { return String(x || '').toLowerCase().replace(/[^a-z]/g, ''); };
+    var chiave = function (n) { var k = norm(String(n).split('(')[0]); return /thuringiensis/.test(k) ? 'thuringiensis' : k.length > 8 ? k.slice(-8) : k; };
+    var colt = {}; cat.colture.forEach(function (c, i) { if ((c.sezioni || []).indexOf(r.coltura) >= 0) colt[i] = 1; });
+    var reg = {}; cat.usi.forEach(function (u) { if (colt[u.c]) reg[u.p] = 1; });
+    var sost = r.sostanze.map(function (x) { return norm(x.s); }), out = [];
+    cat.prodotti.forEach(function (p, i) {
+      if (!reg[i] || !p.sostanze) return;
+      var hit = p.sostanze.filter(function (x) { var k = chiave(x.nome); return k.length >= 4 && sost.some(function (t) { return t.indexOf(k) >= 0; }); })[0];
+      if (hit) out.push({ nome: p.nome, pagina: p.pagina, sostanza: hit.nome.split('(')[0].trim() });
+    });
+    return out;
+  }
   function schedaQuiz(item) {
     var T = DATA.quizTips || {}, sc = (T.schede || {})[item.label] || {}, c = classOf(item.head, item.label), sez = [];
     var add = function (tit, testo) { if (testo) sez.push('<p><strong>' + tit + ':</strong> ' + testo + '</p>'); };
     var card = c.card || {};
     add('Descrizione', esc(sc.descrizione || (card.knowledge && card.knowledge.cause) || ''));
+    var DANNO = { fungo: 'macchie, muffe e marciumi riducono le foglie che fanno fotosintesi e rovinano i frutti: meno resa e qualità.',
+      batterio: 'macchie, cancri e disseccamenti di foglie, rami e frutti; si diffonde con acqua, ferite e attrezzi.',
+      virus: 'piante nane e deformate, frutti piccoli o macchiati; non si cura: la pianta infetta resta infetta.',
+      insetto: 'sottrae linfa o mangia foglie, frutti e germogli; alcuni producono melata e fumaggine o trasmettono virus.',
+      acaro: 'le punture svuotano le cellule: foglie decolorate che seccano, frutti macchiati.' };
+    var kind = item.head === 'pest' ? (/acar|ragnet|eriofi/i.test(c.name || '') ? 'acaro' : 'insetto') : c.cause;
+    add('Perché è dannoso', esc(sc.danno || (DANNO[kind] ? 'In generale, ' + DANNO[kind] : '')));
     if (item.head === 'pest') add('Generazioni', esc(sc.generazioni || ''));
     var defTip = item.head === 'deficiency' ? (T.deficiencies || {})[item.label] : '';
     add('Cosa guardare subito', esc(sc.guarda || card.symptoms || defTip || ''));
@@ -1574,7 +1596,7 @@
     // lotta: principi dalla scheda, poi criteri e sostanze del Disciplinare (o lo schema delle carenze)
     var lotta = [];
     if (sc.lotta) lotta.push(esc(sc.lotta));
-    var D = DATA.difesa, e = D && D.classi[item.head + '|' + item.label], viste = {};
+    var D = DATA.difesa, e = D && D.classi[item.head + '|' + item.label], viste = {}, gowan = {};
     if (e) Object.keys(e).forEach(function (k) {
       e[k].r.forEach(function (i) {
         if (viste[i] || Object.keys(viste).length >= 2) return; viste[i] = 1;
@@ -1584,8 +1606,13 @@
         var crit = (r.criteri || '').replace(/\s+/g, ' ');
         lotta.push('<em>Disciplinare Calabria, ' + esc(r.coltura.charAt(0) + r.coltura.slice(1).toLowerCase()) + '</em>: ' +
           esc(crit.length > 280 ? crit.slice(0, 280) + '…' : crit) + (sost.length ? ' Sostanze ammesse: ' + esc(sost.slice(0, 10).join(', ')) + '.' : ''));
+        gowanPerRiga(r).forEach(function (g) { if (!gowan[g.nome]) gowan[g.nome] = g; });
       });
     });
+    var gl = Object.keys(gowan).map(function (k) { return gowan[k]; });
+    if (gl.length) lotta.push('<strong>Prodotti Gowan utili</strong> (registrati sulla coltura, con una sostanza ammessa dal Disciplinare): ' +
+      gl.slice(0, 6).map(function (g) { return '<a href="' + esc(g.pagina) + '" target="_blank" rel="noopener">' + esc(g.nome) + '</a> (' + esc(g.sostanza) + ')'; }).join(', ') +
+      '. Controlla in etichetta che l\'avversità sia indicata, la dose e l\'intervallo di sicurezza; la scheda Consigli li ordina per fase.');
     var K = item.head === 'deficiency' && DATA.carenze && DATA.carenze[item.label];
     if (K && !sc.lotta) lotta.push(esc(K.forma) + '.');
     if (lotta.length) sez.push('<p><strong>Lotta:</strong></p><ul><li>' + lotta.join('</li><li>') + '</li></ul>');
