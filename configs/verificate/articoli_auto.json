@@ -1,0 +1,137 @@
+[
+ {
+  "path": "external/images/europepmc/PMC7074267_insects_11_00129_g007_jpg_0.jpg",
+  "testa": "pest",
+  "classe": "inat:cydia_pomonella",
+  "coltura": "",
+  "fonte": "ricerca_auto_europepmc",
+  "documento": "https://doi.org/10.3390/insects11020129",
+  "tipo": ""
+ },
+ {
+  "path": "external/images/europepmc/PMC12787680_plants_15_00144_g004_jpg_0.jpg",
+  "testa": "pest",
+  "classe": "inat:chrysoperla_carnea",
+  "coltura": "",
+  "fonte": "ricerca_auto_europepmc",
+  "documento": "https://doi.org/10.3390/plants15010144",
+  "tipo": "campo"
+ },
+ {
+  "path": "external/images/europepmc/PMC12787680_plants_15_00144_g005_jpg_0.jpg",
+  "testa": "pest",
+  "classe": "inat:chrysoperla_carnea",
+  "coltura": "",
+  "fonte": "ricerca_auto_europepmc",
+  "documento": "https://doi.org/10.3390/plants15010144",
+  "tipo": "campo"
+ },
+ {
+  "path": "external/images/europepmc/PMC7074190_insects_11_00086_g001_jpg_0.jpg",
+  "testa": "pest",
+  "classe": "inat:planococcus_ficus",
+  "coltura": "",
+  "fonte": "ricerca_auto_europepmc",
+  "documento": "https://doi.org/10.3390/insects11020086",
+  "tipo": "campo"
+ },
+ {
+  "path": "external/images/europepmc/PMC11765948_insects_16_00063_g001_jpg_0.jpg",
+  "testa": "pest",
+  "classe": "inat:cryptoblabes_gnidiella",
+  "coltura": "",
+  "fonte": "ricerca_auto_europepmc",
+  "documento": "https://doi.org/10.3390/insects16010063",
+  "tipo": "campo"
+ },
+ {
+  "path": "external/images/europepmc/PMC11765948_insects_16_00063_g002_jpg_0.jpg",
+  "testa": "pest",
+  "classe": "inat:cryptoblabes_gnidiella",
+  "coltura": "",
+  "fonte": "ricerca_auto_europepmc",
+  "documento": "https://doi.org/10.3390/insects16010063",
+  "tipo": "campo"
+ },
+ {
+  "path": "external/images/europepmc/PMC6321582_ijms_19_04037_g001_jpg_0.jpg",
+  "testa": "disease",
+  "classe": "inat:sclerotinia_sclerotiorum",
+  "coltura": "",
+  "fonte": "ricerca_auto_europepmc",
+  "documento": "https://doi.org/10.3390/ijms19124037",
+  "tipo": "campo"
+ },
+ {
+  "path": "external/images/auto_pdf_pdf/oa_W2064831048_005_003_0.jpg",
+  "testa": "pest",
+  "classe": "ip102_087",
+  "coltura": "",
+  "fonte": "ricerca_auto_pdf",
+  "documento": "https://www.jstage.jst.go.jp/article/jpestics/30/4/30_4_354/_pdf",
+  "tipo": "campo"
+ },
+ {
+  "path": "external/images/auto_pdf_pdf/oa_W2064831048_005_003_1.jpg",
+  "testa": "pest",
+  "classe": "ip102_087",
+  "coltura": "",
+  "fonte": "ricerca_auto_pdf",
+  "documento": "https://www.jstage.jst.go.jp/article/jpestics/30/4/30_4_354/_pdf",
+  "tipo": "campo"
+ },
+ {
+  "path": "external/images/auto_pdf_pdf/oa_W2064831048_005_003_2.jpg",
+  "testa": "pest",
+  "classe": "ip102_087",
+  "coltura": "",
+  "fonte": "ricerca_auto_pdf",
+  "documento": "https://www.jstage.jst.go.jp/article/jpestics/30/4/30_4_354/_pdf",
+  "tipo": "campo"
+ },
+ {
+  "path": "external/images/auto_pdf_pdf/oa_W2064831048_005_003_3.jpg",
+  "testa": "pest",
+  "classe": "ip102_087",
+  "coltura": "",
+  "fonte": "ricerca_auto_pdf",
+  "documento": "https://www.jstage.jst.go.jp/article/jpestics/30/4/30_4_354/_pdf",
+  "tipo": "campo"
+ },
+ {
+  "path": "external/images/auto_pdf_pdf/oa_W2064831048_005_003_4.jpg",
+  "testa": "pest",
+  "classe": "ip102_087",
+  "coltura": "",
+  "fonte": "ricerca_auto_pdf",
+  "documento": "https://www.jstage.jst.go.jp/article/jpestics/30/4/30_4_354/_pdf",
+  "tipo": "campo"
+ },
+ {
+  "path": "external/images/auto_pdf_pdf/oa_W2064831048_005_003_5.jpg",
+  "testa": "pest",
+  "classe": "ip102_087",
+  "coltura": "",
+  "fonte": "ricerca_auto_pdf",
+  "documento": "https://www.jstage.jst.go.jp/article/jpestics/30/4/30_4_354/_pdf",
+  "tipo": "campo"
+ },
+ {
+  "path": "external/images/auto_pdf_pdf/oa_W2064831048_005_003_6.jpg",
+  "testa": "pest",
+  "classe": "ip102_087",
+  "coltura": "",
+  "fonte": "ricerca_auto_pdf",
+  "documento": "https://www.jstage.jst.go.jp/article/jpestics/30/4/30_4_354/_pdf",
+  "tipo": "campo"
+ },
+ {
+  "path": "external/images/auto_pdf_pdf/oa_W2064831048_005_003_7.jpg",
+  "testa": "pest",
+  "classe": "ip102_087",
+  "coltura": "",
+  "fonte": "ricerca_auto_pdf",
+  "documento": "https://www.jstage.jst.go.jp/article/jpestics/30/4/30_4_354/_pdf",
+  "tipo": "campo"
+ }
+]
