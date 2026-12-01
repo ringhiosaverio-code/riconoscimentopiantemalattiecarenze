@@ -662,7 +662,11 @@
   function causeBlock(probs) {
     var R = DATA.readers.disease, names = DATA.causes || {}, sum = {};
     if (!probs || !R.classes[0] || !('cause' in R.classes[0])) return { html: '', best: null };
-    probs.forEach(function (p, i) { var c = R.classes[i].cause; sum[c] = (sum[c] || 0) + p; });
+    // gli organismi da quarantena assenti in Europa pesano poco anche nella somma per causa (come nel ragionamento)
+    var Lr = DATA.lab ? DATA.lab.organismi_regolamentati : [], pp = probs.map(function (p, i) {
+      var c = R.classes[i]; return c.reg != null && /^A1/.test((Lr[c.reg] || {}).lista_eppo || '') ? p * 0.15 : p;
+    }), tot = pp.reduce(function (a, b) { return a + b; }, 0) || 1;
+    pp.forEach(function (p, i) { var c = R.classes[i].cause; sum[c] = (sum[c] || 0) + p / tot; });
     var t = Object.keys(sum).map(function (c) { return [sum[c], c]; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 3);
     var ok = t[0][0] >= THRESHOLD, best = ok ? { id: t[0][1], name: names[t[0][1]] || t[0][1], p: t[0][0] } : null;
     var h = '<div class="reader"><h3>Causa probabile dei sintomi: ' + esc(best ? best.name : 'non determinabile') + '</h3>';
@@ -1144,8 +1148,12 @@
         return;
       }
       if (hd === 'disease') best = perColtura(best, crop || (answers.plant && answers.plant.label));
+      // organismo da quarantena assente in Europa: non lo si scrive come risposta del lettore né nel referto
+      var assenteUE = hd === 'disease' && ok && best.reg != null && DATA.lab && /^A1/.test((DATA.lab.organismi_regolamentati[best.reg] || {}).lista_eppo || '');
+      if (assenteUE) ok = false;
       answers[hd] = ok ? best : null;
-      h += '<div class="reader"><h3>' + esc(READER_LABELS[hd]) + ': ' + esc(ok ? best.name : 'non determinabile') + '</h3>';
+      h += '<div class="reader"><h3>' + esc(READER_LABELS[hd]) + ': ' + esc(ok ? best.name : (assenteUE ? 'non determinabile' : 'non determinabile')) + '</h3>';
+      if (assenteUE) h += '<p class="warn">Il lettore propone ' + esc(best.name) + ', un organismo da quarantena mai trovato in Italia né in Europa: prima vanno escluse le cause comuni con sintomi simili (vedi il ragionamento in alto).</p>';
       if (ok && hd !== 'deficiency') h += '<p>' + sureNote(hd, t[0][0], hd === 'disease' && crop) + '</p>';
       t.forEach(function (x) {
         var c = hd === 'disease' ? perColtura(R.classes[x[1]], crop || (answers.plant && answers.plant.label)) : R.classes[x[1]];
