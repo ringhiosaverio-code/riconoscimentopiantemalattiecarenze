@@ -857,6 +857,14 @@
     nutrizionale: 'Sintomi simmetrici, uguali sulle foglie della stessa età: sulle vecchie (azoto, magnesio, potassio) o sulle giovani (ferro, manganese, zinco, calcio). Conferma con analisi fogliare o del terreno.'
   };
   var CAUSA_LETTORE = { insetto: 'insetto', acaro: 'acaro', fungo: 'fungo', batterio: 'batterio', virus: 'virus', viroide: 'virus', nematode: 'nematode', abiotico: 'abiotico', nutrizionale: 'nutrizionale' };
+  // cause comuni che danno sintomi simili agli organismi da quarantena assenti (indice in lab.json)
+  var SOSIA = {
+    0: ['carenza di magnesio: giallo che parte dal margine e lascia una «V» verde alla base, sulle foglie vecchie, simile sulle due metà della foglia, frequente su piante molto cariche di frutti e in inverno',
+        'carenza di zinco o di manganese: clorosi tra le nervature, simmetrica, sulle foglie giovani',
+        'clorosi da ristagno idrico, freddo o danni alle radici (marciumi del colletto)'],
+    1: ['melanosi (puntini scuri in rilievo, ruvidi al tatto)', 'macchie da Alternaria o da antracnosi', 'danni da acari, tripidi, grandine o vento'],
+    2: ['ticchiolatura degli agrumi (Elsinoë, pustole sugherose senza alone oleoso)', 'lesioni sulle mine della minatrice serpentina', 'melanosi o danni da vento']
+  };
   function td1Real(res) {  // probabilità della malattia vera più probabile (non insetto, acaro o pianta sana)
     var D = DATA.readers.disease.classes, m = 0;
     res.disease.forEach(function (q, i) { if (['insetto', 'acaro', 'sano'].indexOf(D[i].cause) < 0 && q > m) m = q; });
@@ -878,7 +886,8 @@
       // coltura incerta: se la malattia più probabile colpisce una coltura tra quelle possibili, è più
       // probabile quella (es. olive con lebbra scambiate per susine)
       var dTop = top(res.disease, 1)[0], dCl = D[dTop[1]];
-      if (dTop[0] >= 0.15 && dCl.crops && dCl.crops.length && dCl.crops.length <= 3 && dCl.crops.indexOf(cropK) < 0) {  // solo malattie di poche colture
+      var dAss = dCl.reg != null && DATA.lab && /^A1/.test((DATA.lab.organismi_regolamentati[dCl.reg] || {}).lista_eppo || '');
+      if (tpl[0] < 0.6 && !dAss && dTop[0] >= 0.15 && dCl.crops && dCl.crops.length && dCl.crops.length <= 3 && dCl.crops.indexOf(cropK) < 0) {  // solo malattie di poche colture, coltura davvero incerta
         var alt = top(res.plant, 8).filter(function (x) { return x[0] >= 0.03 && dCl.crops.indexOf(P[x[1]].label) >= 0; })[0];
         if (alt) {
           cropK = P[alt[1]].label;
@@ -905,7 +914,10 @@
       if (x[0] < 0.1 || c.cause === 'sano') return;
       var fuori = cropSicura && cropK && c.crops && c.crops.length && c.crops.indexOf(cropK) < 0;
       var pc = cropK && c.per_coltura && c.per_coltura[cropK];  // classe generica: nome e scheda della coltura (es. PSA sul kiwi)
-      ip.push({ nome: pc ? pc.name : c.name, p: x[0], causa: CAUSA_LETTORE[c.cause] || null, fuori: fuori, card: (pc && pc.card) || c.card });
+      // organismo da quarantena assente in Europa (lista EPPO A1): un agronomo prima esclude le cause comuni simili
+      var og = c.reg != null && DATA.lab ? DATA.lab.organismi_regolamentati[c.reg] : null, assente = !!(og && /^A1/.test(og.lista_eppo || ''));
+      ip.push({ nome: pc ? pc.name : c.name, p: x[0], causa: CAUSA_LETTORE[c.cause] || null, fuori: fuori, card: (pc && pc.card) || c.card,
+        assente: assente, reg: c.reg, nota: assente ? 'organismo da quarantena assente in Italia e in Europa: prima escludi le cause simili' : null });
     });
     var tf = res.deficiency ? top(res.deficiency, 1)[0] : null;
     if (tf && tf[0] >= THRESHOLD && !/nessun/i.test(F[tf[1]].label)) {
@@ -923,6 +935,10 @@
     var PESO = { sparse: { virus: 1.6, batterio: 1.4, abiotico: 0.5, nutrizionale: 0.6 }, chiazze: { nematode: 1.8, fungo: 1.2, nutrizionale: 1.3, virus: 0.8 },
       uniforme: { abiotico: 1.8, nutrizionale: 1.6, virus: 0.5, batterio: 0.8 } };
     var indizi = [];
+    if (ip.some(function (x) { return x.assente; })) {  // in fondo all'ordine, ma resta in elenco
+      ip.forEach(function (x) { x.ord = (x.ord || x.p) * (x.assente ? 0.15 : 1); });
+      ip.sort(function (a, b) { return (a.fuori ? 1 : 0) - (b.fuori ? 1 : 0) || b.ord - a.ord; });
+    }
     // periodo dell'anno: solo per le malattie con i mesi indicati da una fonte; fuori periodo scende nell'ordine
     var mese = new Date().getMonth() + 1, NOMI_MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
     ip.forEach(function (x) {
@@ -1006,7 +1022,14 @@
     // danni da insetti o acari riconosciuti dal lettore delle malattie (colonie, galle, mine...): insieme possono essere sicuri
     var pDanni = 0; res.disease.forEach(function (q, i) { if (D[i].cause === 'insetto' || D[i].cause === 'acaro') pDanni += q; });
     var dannoDaLettore = anamnesi.insetti !== 'no' && !o.insettoSicuro && !o.conflitto && !(o.ci && o.ci.utile) && pDanni >= THRESHOLD && d0 && (d0.causa === 'insetto' || d0.causa === 'acaro');
-    if (piantaSana) { c5 = '<strong>pianta sana</strong>: nessuna malattia, insetto o carenza evidente in questa foto.'; c6 = 'nessun trattamento. Continua i controlli periodici (pagina inferiore delle foglie, germogli, frutti), soprattutto con tempo umido o caldo, e rifai la foto se compaiono sintomi.'; }
+    var top0 = ip.filter(function (x) { return x.assente; }).sort(function (a, b) { return b.p - a.p; })[0];
+    var assentePrima = top0 && !ip.some(function (x) { return !x.assente && x.p > top0.p; });
+    if (assentePrima && !o.insettoSicuro) {
+      var so = SOSIA[top0.reg] || [];
+      c5 = 'il modello indica <strong>' + esc(top0.nome) + '</strong> (' + pct(top0.p) + '), ma è un organismo da quarantena <strong>mai trovato in Italia né in Europa</strong>: è molto più probabile una causa comune con sintomi simili' +
+        (so.length ? ':<ul>' + so.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '.');
+      c6 = 'non trattare contro ' + esc(top0.nome.split(' (')[0]) + ': controlla le cause simili (forma e simmetria delle chiazze, foglie vecchie o giovani, analisi fogliare per magnesio, zinco e manganese). Se i sintomi restano dubbi, <strong>segnala al Servizio fitosanitario regionale</strong>, che fa l\'analisi di laboratorio.';
+    } else if (piantaSana) { c5 = '<strong>pianta sana</strong>: nessuna malattia, insetto o carenza evidente in questa foto.'; c6 = 'nessun trattamento. Continua i controlli periodici (pagina inferiore delle foglie, germogli, frutti), soprattutto con tempo umido o caldo, e rifai la foto se compaiono sintomi.'; }
     else if (o.ci && o.ci.utile) { c5 = 'insetto utile, nessun danno da attribuirgli.'; c6 = 'non trattare contro di lui; se ci sono anche parassiti, scegli mezzi selettivi che lo rispettino.'; }
     else if (o.insettoSicuro && !o.conflitto) { c5 = '<strong>danno da insetto o acaro: ' + esc(o.ci.name) + '</strong>. Colonie, melata, fumaggine o deformazioni nella foto dipendono da questo parassita, non da una malattia.'; c6 = 'conta gli insetti e tratta solo oltre la soglia del Disciplinare, con i mezzi a basso impatto per primi: vedi «Come intervenire» nel lettore degli insetti, poi «Consigli» e «Calendario».'; }
     else if (dannoDaLettore) { c5 = '<strong>danno da insetti o acari</strong> (' + pct(pDanni) + ' in tutto): ' + ip.filter(function (x) { return x.causa === 'insetto' || x.causa === 'acaro'; }).map(function (x) { return esc(x.nome); }).join('; ') + '.'; c6 = 'conferma con la lente quale parassita è presente e tratta solo oltre la soglia del Disciplinare: il lettore degli insetti e la scheda «Come intervenire» sono qui sotto.'; }
