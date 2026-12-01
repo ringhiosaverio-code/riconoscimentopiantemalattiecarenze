@@ -67,10 +67,16 @@ ZIP_SETS = {
     "peperone_et_x": ("CPSFR_XANTAV_Xanthomonas_campestris_pv._vesicatoria.zip", "10.5281/zenodo.17087046",
                       {"": "pepper_bacterial_spot"}),
     "peperone_et_s": ("CPSFR_healthy_leaves.zip", "10.5281/zenodo.17087046", {"": "healthy"}),
+    # CitrusUAT (Gómez-Flores et al., Data in Brief 52:109908, 2024; CC BY 4.0): foglie di arancio classificate da
+    # esperti; HLB confermato con qPCR. Carenze -> lettore delle carenze (e "disturbo nutrizionale" per le malattie)
+    "citrusuat": ("CitrusUAT_dataset.zip", "10.5281/zenodo.8294078",
+                  {"images/fe_": "carenza_di_ferro", "images/mg_": "carenza_di_magnesio", "images/zn_": "carenza_di_zinco",
+                   "images/n_": "carenza_di_azoto", "images/mn_": "carenza_di_manganese", "images/healthy_": "healthy",
+                   "images/hlb_": "Orange___Haunglongbing_(Citrus_greening)"}),
 }
 PIANTA = {"esca_marche": "vitis_vinifera", "merlot_peronospora": "vitis_vinifera", "plasmopara_es_no": "vitis_vinifera",
           "agrumi_fes": "", "limone_bd": "citrus_limon", "peperone_et": "capsicum_annuum",
-          "peperone_et_x": "capsicum_annuum", "peperone_et_s": "capsicum_annuum", "mango_bd": "mangifera_indica"}
+          "peperone_et_x": "capsicum_annuum", "peperone_et_s": "capsicum_annuum", "mango_bd": "mangifera_indica", "citrusuat": "citrus_sinensis"}
 
 
 def get(url, pause=0.2):
@@ -171,6 +177,8 @@ def main():
         rows += mendeley(name, ds, mapping, args.per_classe, rnd)
     for r in rows:
         r["pianta"] = PIANTA[r["fonte"]]
+        if r["fonte"] == "citrusuat" and r["classe"] == "healthy":  # foglia sana anche per il lettore delle carenze
+            r["carenza"] = "nessun_disturbo_nutrizionale"
     json.dump(rows, open(OUT / "manifest.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("totale", len(rows))
 
