@@ -1,0 +1,272 @@
+[
+ {
+  "path": "external/images/dispense_nuove_pdf/2a6fc4ce-14_43_20081120154000_025_050_0.jpg",
+  "testa": "disease",
+  "classe": "tomato_yellow_leaf_curl",
+  "coltura": "solanum_lycopersicum",
+  "fonte": "dispense_utente",
+  "documento": "https://www.sardegnaagricoltura.it/documenti/14_43_20081120154000.pdf",
+  "pagina": 25
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/2a6fc4ce-14_43_20081120154000_025_051_0.jpg",
+  "testa": "disease",
+  "classe": "tomato_yellow_leaf_curl",
+  "coltura": "solanum_lycopersicum",
+  "fonte": "dispense_utente",
+  "documento": "https://www.sardegnaagricoltura.it/documenti/14_43_20081120154000.pdf",
+  "pagina": 25
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/2a6fc4ce-14_43_20081120154000_030_065_0.jpg",
+  "testa": "disease",
+  "classe": "tomato_spotted_wilt",
+  "coltura": "solanum_lycopersicum",
+  "fonte": "dispense_utente",
+  "documento": "https://www.sardegnaagricoltura.it/documenti/14_43_20081120154000.pdf",
+  "pagina": 30
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/2a6fc4ce-14_43_20081120154000_030_066_0.jpg",
+  "testa": "disease",
+  "classe": "tomato_spotted_wilt",
+  "coltura": "solanum_lycopersicum",
+  "fonte": "dispense_utente",
+  "documento": "https://www.sardegnaagricoltura.it/documenti/14_43_20081120154000.pdf",
+  "pagina": 30
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/2a6fc4ce-14_43_20081120154000_060_119_0.jpg",
+  "testa": "pest",
+  "classe": "inat:frankliniella_occidentalis",
+  "coltura": "solanum_lycopersicum",
+  "fonte": "dispense_utente",
+  "documento": "https://www.sardegnaagricoltura.it/documenti/14_43_20081120154000.pdf",
+  "pagina": 60
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/2a6fc4ce-14_43_20081120154000_066_142_0.jpg",
+  "testa": "pest",
+  "classe": "inat:spodoptera_littoralis",
+  "coltura": "solanum_lycopersicum",
+  "fonte": "dispense_utente",
+  "documento": "https://www.sardegnaagricoltura.it/documenti/14_43_20081120154000.pdf",
+  "pagina": 66
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/2a6fc4ce-14_43_20081120154000_066_143_0.jpg",
+  "testa": "pest",
+  "classe": "inat:spodoptera_littoralis",
+  "coltura": "solanum_lycopersicum",
+  "fonte": "dispense_utente",
+  "documento": "https://www.sardegnaagricoltura.it/documenti/14_43_20081120154000.pdf",
+  "pagina": 66
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/2a6fc4ce-14_43_20081120154000_070_147_0.jpg",
+  "testa": "pest",
+  "classe": "inat:agrotis_ipsilon",
+  "coltura": "solanum_lycopersicum",
+  "fonte": "dispense_utente",
+  "documento": "https://www.sardegnaagricoltura.it/documenti/14_43_20081120154000.pdf",
+  "pagina": 70
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/2a6fc4ce-14_43_20081120154000_083_342_0.jpg",
+  "testa": "disease",
+  "classe": "inat:sclerotinia_sclerotiorum",
+  "coltura": "solanum_lycopersicum",
+  "fonte": "dispense_utente",
+  "documento": "https://www.sardegnaagricoltura.it/documenti/14_43_20081120154000.pdf",
+  "pagina": 83
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/a2249de7-arsia.difesaolivo_015_003_0.jpg",
+  "testa": "pest",
+  "classe": "inat:liothrips_oleae",
+  "coltura": "olea_europaea",
+  "fonte": "dispense_utente",
+  "documento": "https://www.spoolivi.com/wp-content/uploads/2021/04/arsia.difesaolivo.pdf",
+  "pagina": 15
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/a2249de7-arsia.difesaolivo_020_006_0.jpg",
+  "testa": "pest",
+  "classe": "inat:euphyllura_olivina",
+  "coltura": "olea_europaea",
+  "fonte": "dispense_utente",
+  "documento": "https://www.spoolivi.com/wp-content/uploads/2021/04/arsia.difesaolivo.pdf",
+  "pagina": 20
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/a2249de7-arsia.difesaolivo_022_007_0.jpg",
+  "testa": "pest",
+  "classe": "inat:saissetia_oleae",
+  "coltura": "olea_europaea",
+  "fonte": "dispense_utente",
+  "documento": "https://www.spoolivi.com/wp-content/uploads/2021/04/arsia.difesaolivo.pdf",
+  "pagina": 22
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/a2249de7-arsia.difesaolivo_023_008_0.jpg",
+  "testa": "pest",
+  "classe": "inat:saissetia_oleae",
+  "coltura": "olea_europaea",
+  "fonte": "dispense_utente",
+  "documento": "https://www.spoolivi.com/wp-content/uploads/2021/04/arsia.difesaolivo.pdf",
+  "pagina": 23
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/a2249de7-arsia.difesaolivo_032_013_0.jpg",
+  "testa": "pest",
+  "classe": "inat:pollinia_pollini",
+  "coltura": "olea_europaea",
+  "fonte": "dispense_utente",
+  "documento": "https://www.spoolivi.com/wp-content/uploads/2021/04/arsia.difesaolivo.pdf",
+  "pagina": 32
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/a2249de7-arsia.difesaolivo_036_014_0.jpg",
+  "testa": "pest",
+  "classe": "inat:prays_oleae",
+  "coltura": "olea_europaea",
+  "fonte": "dispense_utente",
+  "documento": "https://www.spoolivi.com/wp-content/uploads/2021/04/arsia.difesaolivo.pdf",
+  "pagina": 36
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/a2249de7-arsia.difesaolivo_042_019_0.jpg",
+  "testa": "pest",
+  "classe": "inat:palpita_vitrealis",
+  "coltura": "olea_europaea",
+  "fonte": "dispense_utente",
+  "documento": "https://www.spoolivi.com/wp-content/uploads/2021/04/arsia.difesaolivo.pdf",
+  "pagina": 42
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/a2249de7-arsia.difesaolivo_043_020_0.jpg",
+  "testa": "pest",
+  "classe": "inat:palpita_vitrealis",
+  "coltura": "olea_europaea",
+  "fonte": "dispense_utente",
+  "documento": "https://www.spoolivi.com/wp-content/uploads/2021/04/arsia.difesaolivo.pdf",
+  "pagina": 43
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/a2249de7-arsia.difesaolivo_044_021_0.jpg",
+  "testa": "pest",
+  "classe": "inat:palpita_vitrealis",
+  "coltura": "olea_europaea",
+  "fonte": "dispense_utente",
+  "documento": "https://www.spoolivi.com/wp-content/uploads/2021/04/arsia.difesaolivo.pdf",
+  "pagina": 44
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/a2249de7-arsia.difesaolivo_047_023_0.jpg",
+  "testa": "pest",
+  "classe": "inat:zeuzera_pyrina",
+  "coltura": "olea_europaea",
+  "fonte": "dispense_utente",
+  "documento": "https://www.spoolivi.com/wp-content/uploads/2021/04/arsia.difesaolivo.pdf",
+  "pagina": 47
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/a2249de7-arsia.difesaolivo_049_025_0.jpg",
+  "testa": "pest",
+  "classe": "inat:bactrocera_oleae",
+  "coltura": "olea_europaea",
+  "fonte": "dispense_utente",
+  "documento": "https://www.spoolivi.com/wp-content/uploads/2021/04/arsia.difesaolivo.pdf",
+  "pagina": 49
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/a2249de7-arsia.difesaolivo_050_026_0.jpg",
+  "testa": "pest",
+  "classe": "inat:bactrocera_oleae",
+  "coltura": "olea_europaea",
+  "fonte": "dispense_utente",
+  "documento": "https://www.spoolivi.com/wp-content/uploads/2021/04/arsia.difesaolivo.pdf",
+  "pagina": 50
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/a2249de7-arsia.difesaolivo_050_027_0.jpg",
+  "testa": "pest",
+  "classe": "inat:bactrocera_oleae",
+  "coltura": "olea_europaea",
+  "fonte": "dispense_utente",
+  "documento": "https://www.spoolivi.com/wp-content/uploads/2021/04/arsia.difesaolivo.pdf",
+  "pagina": 50
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/a2249de7-arsia.difesaolivo_061_036_0.jpg",
+  "testa": "pest",
+  "classe": "inat:phloeotribus_scarabaeoides",
+  "coltura": "olea_europaea",
+  "fonte": "dispense_utente",
+  "documento": "https://www.spoolivi.com/wp-content/uploads/2021/04/arsia.difesaolivo.pdf",
+  "pagina": 61
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/a2249de7-arsia.difesaolivo_063_038_0.jpg",
+  "testa": "pest",
+  "classe": "inat:hylesinus_oleiperda",
+  "coltura": "olea_europaea",
+  "fonte": "dispense_utente",
+  "documento": "https://www.spoolivi.com/wp-content/uploads/2021/04/arsia.difesaolivo.pdf",
+  "pagina": 63
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/a2249de7-arsia.difesaolivo_069_041_0.jpg",
+  "testa": "disease",
+  "classe": "inat:venturia_oleaginea",
+  "coltura": "olea_europaea",
+  "fonte": "dispense_utente",
+  "documento": "https://www.spoolivi.com/wp-content/uploads/2021/04/arsia.difesaolivo.pdf",
+  "pagina": 69
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/a2249de7-arsia.difesaolivo_071_042_0.jpg",
+  "testa": "disease",
+  "classe": "inat:venturia_oleaginea",
+  "coltura": "olea_europaea",
+  "fonte": "dispense_utente",
+  "documento": "https://www.spoolivi.com/wp-content/uploads/2021/04/arsia.difesaolivo.pdf",
+  "pagina": 71
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/a2249de7-arsia.difesaolivo_081_048_0.jpg",
+  "testa": "disease",
+  "classe": "inat:pseudomonas_savastanoi",
+  "coltura": "olea_europaea",
+  "fonte": "dispense_utente",
+  "documento": "https://www.spoolivi.com/wp-content/uploads/2021/04/arsia.difesaolivo.pdf",
+  "pagina": 81
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/a2249de7-arsia.difesaolivo_089_052_0.jpg",
+  "testa": "disease",
+  "classe": "inat:venturia_oleaginea",
+  "coltura": "olea_europaea",
+  "fonte": "dispense_utente",
+  "documento": "https://www.spoolivi.com/wp-content/uploads/2021/04/arsia.difesaolivo.pdf",
+  "pagina": 89
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/8ddf6bd5-Photo-guide-to-diseases-of-cold-climate-grapes-final3_008_010_0.jpg",
+  "testa": "disease",
+  "classe": "powdery_mildew_grapevine",
+  "coltura": "vitis_vinifera",
+  "fonte": "dispense_utente",
+  "documento": "https://fruit.wisc.edu/wp-content/uploads/sites/36/2017/04/Photo-guide-to-diseases-of-cold-climate-grapes-final3.pdf",
+  "pagina": 8
+ },
+ {
+  "path": "external/images/dispense_nuove_pdf/8ddf6bd5-Photo-guide-to-diseases-of-cold-climate-grapes-final3_008_011_0.jpg",
+  "testa": "disease",
+  "classe": "powdery_mildew_grapevine",
+  "coltura": "vitis_vinifera",
+  "fonte": "dispense_utente",
+  "documento": "https://fruit.wisc.edu/wp-content/uploads/sites/36/2017/04/Photo-guide-to-diseases-of-cold-climate-grapes-final3.pdf",
+  "pagina": 8
+ }
+]
