@@ -1,0 +1,290 @@
+[
+ {
+  "path": "external/images/epmc_mirati/gommosi/gommosi_PMC11278223_jof_10_00484_g001_jpg_0.jpg",
+  "testa": "disease",
+  "classe": "phytophthora:colletto",
+  "coltura": "",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/jof10070484"
+ },
+ {
+  "path": "external/images/epmc_mirati/gommosi/gommosi_PMC11821085_plants_14_00376_g001_jpg_3.jpg",
+  "testa": "disease",
+  "classe": "phytophthora:colletto",
+  "coltura": "",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/plants14030376"
+ },
+ {
+  "path": "external/images/epmc_mirati/gommosi/gommosi_PMC11821085_plants_14_00376_g001_jpg_6.jpg",
+  "testa": "disease",
+  "classe": "phytophthora:colletto",
+  "coltura": "",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/plants14030376"
+ },
+ {
+  "path": "external/images/epmc_mirati/gommosi/gommosi_PMC12028395_jof_11_00263_g002_jpg_0.jpg",
+  "testa": "disease",
+  "classe": "phytophthora:colletto",
+  "coltura": "",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/jof11040263"
+ },
+ {
+  "path": "external/images/epmc_mirati/gommosi/gommosi_PMC12028395_jof_11_00263_g002_jpg_1.jpg",
+  "testa": "disease",
+  "classe": "phytophthora:colletto",
+  "coltura": "",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/jof11040263"
+ },
+ {
+  "path": "external/images/epmc_mirati/gommosi/gommosi_PMC9965279_plants_12_00904_g006_jpg_0.jpg",
+  "testa": "disease",
+  "classe": "phytophthora:colletto",
+  "coltura": "",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/plants12040904"
+ },
+ {
+  "path": "external/images/epmc_mirati/gommosi/gommosi_PMC9965279_plants_12_00904_g006_jpg_1.jpg",
+  "testa": "disease",
+  "classe": "phytophthora:colletto",
+  "coltura": "",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/plants12040904"
+ },
+ {
+  "path": "external/images/epmc_mirati/gommosi/gommosi_PMC9965279_plants_12_00904_g006_jpg_2.jpg",
+  "testa": "disease",
+  "classe": "phytophthora:colletto",
+  "coltura": "",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/plants12040904"
+ },
+ {
+  "path": "external/images/epmc_mirati/gommosi/gommosi_PMC9965279_plants_12_00904_g006_jpg_3.jpg",
+  "testa": "disease",
+  "classe": "phytophthora:colletto",
+  "coltura": "",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/plants12040904"
+ },
+ {
+  "path": "external/images/epmc_mirati/gommosi/gommosi_PMC11821085_plants_14_00376_g001_jpg_2.jpg",
+  "testa": "disease",
+  "classe": "phytophthora:colletto",
+  "coltura": "",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/plants14030376"
+ },
+ {
+  "path": "external/images/epmc_mirati/gommosi/gommosi_PMC11821085_plants_14_00376_g001_jpg_5.jpg",
+  "testa": "disease",
+  "classe": "phytophthora:colletto",
+  "coltura": "",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/plants14030376"
+ },
+ {
+  "path": "external/images/epmc_mirati/gommosi/gommosi_PMC11278223_jof_10_00484_g001_jpg_1.jpg",
+  "testa": "disease",
+  "classe": "phytophthora:colletto",
+  "coltura": "",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/jof10070484"
+ },
+ {
+  "path": "external/images/epmc_mirati/botrite_kiwi/botrite_kiwi_PMC12467673_biology_14_01169_g007_jpg_4.jpg",
+  "testa": "disease",
+  "classe": "inat:botrytis_cinerea",
+  "coltura": "actinidia_chinensis",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/biology14091169"
+ },
+ {
+  "path": "external/images/epmc_mirati/botrite_kiwi/botrite_kiwi_PMC12467673_biology_14_01169_g007_jpg_3.jpg",
+  "testa": "disease",
+  "classe": "inat:botrytis_cinerea",
+  "coltura": "actinidia_chinensis",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/biology14091169"
+ },
+ {
+  "path": "external/images/epmc_mirati/botrite_kiwi/botrite_kiwi_PMC12733294_foods_14_04311_g001_jpg_1.jpg",
+  "testa": "disease",
+  "classe": "inat:botrytis_cinerea",
+  "coltura": "actinidia_chinensis",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/foods14244311"
+ },
+ {
+  "path": "external/images/epmc_mirati/botrite_kiwi/botrite_kiwi_PMC12733294_foods_14_04311_g001_jpg_13.jpg",
+  "testa": "disease",
+  "classe": "inat:botrytis_cinerea",
+  "coltura": "actinidia_chinensis",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/foods14244311"
+ },
+ {
+  "path": "external/images/epmc_mirati/botrite_kiwi/botrite_kiwi_PMC9389153_fmicb_13_980022_g002_jpg_13.jpg",
+  "testa": "disease",
+  "classe": "inat:botrytis_cinerea",
+  "coltura": "actinidia_chinensis",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3389/fmicb.2022.980022"
+ },
+ {
+  "path": "external/images/epmc_mirati/botrite_kiwi/botrite_kiwi_PMC12733294_foods_14_04311_g001_jpg_5.jpg",
+  "testa": "disease",
+  "classe": "inat:botrytis_cinerea",
+  "coltura": "actinidia_chinensis",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/foods14244311"
+ },
+ {
+  "path": "external/images/epmc_mirati/botrite_kiwi/botrite_kiwi_PMC12733294_foods_14_04311_g001_jpg_0.jpg",
+  "testa": "disease",
+  "classe": "inat:botrytis_cinerea",
+  "coltura": "actinidia_chinensis",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/foods14244311"
+ },
+ {
+  "path": "external/images/epmc_mirati/botrite_kiwi/botrite_kiwi_PMC12733294_foods_14_04311_g001_jpg_9.jpg",
+  "testa": "disease",
+  "classe": "inat:botrytis_cinerea",
+  "coltura": "actinidia_chinensis",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/foods14244311"
+ },
+ {
+  "path": "external/images/epmc_mirati/botrite_kiwi/botrite_kiwi_PMC12733294_foods_14_04311_g001_jpg_12.jpg",
+  "testa": "disease",
+  "classe": "inat:botrytis_cinerea",
+  "coltura": "actinidia_chinensis",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/foods14244311"
+ },
+ {
+  "path": "external/images/epmc_mirati/botrite_kiwi/botrite_kiwi_PMC12733294_foods_14_04311_g001_jpg_4.jpg",
+  "testa": "disease",
+  "classe": "inat:botrytis_cinerea",
+  "coltura": "actinidia_chinensis",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/foods14244311"
+ },
+ {
+  "path": "external/images/epmc_mirati/botrite_kiwi/botrite_kiwi_PMC12733294_foods_14_04311_g001_jpg_3.jpg",
+  "testa": "disease",
+  "classe": "inat:botrytis_cinerea",
+  "coltura": "actinidia_chinensis",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/foods14244311"
+ },
+ {
+  "path": "external/images/epmc_mirati/botrite_kiwi/botrite_kiwi_PMC12733517_jof_11_00851_g006_jpg_1.jpg",
+  "testa": "disease",
+  "classe": "inat:botrytis_cinerea",
+  "coltura": "actinidia_chinensis",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/jof11120851"
+ },
+ {
+  "path": "external/images/epmc_mirati/botrite_kiwi/botrite_kiwi_PMC12733294_foods_14_04311_g001_jpg_2.jpg",
+  "testa": "disease",
+  "classe": "inat:botrytis_cinerea",
+  "coltura": "actinidia_chinensis",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/foods14244311"
+ },
+ {
+  "path": "external/images/epmc_mirati/botrite_kiwi/botrite_kiwi_PMC12733517_jof_11_00851_g006_jpg_2.jpg",
+  "testa": "disease",
+  "classe": "inat:botrytis_cinerea",
+  "coltura": "actinidia_chinensis",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/jof11120851"
+ },
+ {
+  "path": "external/images/epmc_mirati/botrite_kiwi/botrite_kiwi_PMC12733294_foods_14_04311_g001_jpg_7.jpg",
+  "testa": "disease",
+  "classe": "inat:botrytis_cinerea",
+  "coltura": "actinidia_chinensis",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/foods14244311"
+ },
+ {
+  "path": "external/images/epmc_mirati/botrite_kiwi/botrite_kiwi_PMC12467673_biology_14_01169_g007_jpg_7.jpg",
+  "testa": "disease",
+  "classe": "inat:botrytis_cinerea",
+  "coltura": "actinidia_chinensis",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/biology14091169"
+ },
+ {
+  "path": "external/images/epmc_mirati/botrite_kiwi/botrite_kiwi_PMC9389153_fmicb_13_980022_g002_jpg_15.jpg",
+  "testa": "disease",
+  "classe": "inat:botrytis_cinerea",
+  "coltura": "actinidia_chinensis",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3389/fmicb.2022.980022"
+ },
+ {
+  "path": "external/images/epmc_mirati/botrite_kiwi/botrite_kiwi_PMC12467673_biology_14_01169_g001_jpg_0.jpg",
+  "testa": "disease",
+  "classe": "inat:botrytis_cinerea",
+  "coltura": "actinidia_chinensis",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/biology14091169"
+ },
+ {
+  "path": "external/images/epmc_mirati/botrite_kiwi/botrite_kiwi_PMC12733294_foods_14_04311_g001_jpg_8.jpg",
+  "testa": "disease",
+  "classe": "inat:botrytis_cinerea",
+  "coltura": "actinidia_chinensis",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/foods14244311"
+ },
+ {
+  "path": "external/images/epmc_mirati/botrite_kiwi/botrite_kiwi_PMC12733517_jof_11_00851_g006_jpg_0.jpg",
+  "testa": "disease",
+  "classe": "inat:botrytis_cinerea",
+  "coltura": "actinidia_chinensis",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/jof11120851"
+ },
+ {
+  "path": "external/images/epmc_mirati/botrite_kiwi/botrite_kiwi_PMC9389153_fmicb_13_980022_g002_jpg_12.jpg",
+  "testa": "disease",
+  "classe": "inat:botrytis_cinerea",
+  "coltura": "actinidia_chinensis",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3389/fmicb.2022.980022"
+ },
+ {
+  "path": "external/images/epmc_mirati/botrite_kiwi/botrite_kiwi_PMC9389153_fmicb_13_980022_g002_jpg_14.jpg",
+  "testa": "disease",
+  "classe": "inat:botrytis_cinerea",
+  "coltura": "actinidia_chinensis",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3389/fmicb.2022.980022"
+ },
+ {
+  "path": "external/images/epmc_mirati/botrite_kiwi/botrite_kiwi_PMC12733517_jof_11_00851_g006_jpg_3.jpg",
+  "testa": "disease",
+  "classe": "inat:botrytis_cinerea",
+  "coltura": "actinidia_chinensis",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/jof11120851"
+ },
+ {
+  "path": "external/images/epmc_mirati/botrite_kiwi/botrite_kiwi_PMC12733294_foods_14_04311_g001_jpg_11.jpg",
+  "testa": "disease",
+  "classe": "inat:botrytis_cinerea",
+  "coltura": "actinidia_chinensis",
+  "fonte": "articolo_cc_by",
+  "documento": "https://doi.org/10.3390/foods14244311"
+ }
+]

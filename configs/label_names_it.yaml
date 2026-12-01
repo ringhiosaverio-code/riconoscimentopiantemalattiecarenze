@@ -184,3 +184,8 @@
 "bw:puccinia_asparagi": "Ruggine dell'asparago (Puccinia asparagi)"
 "bw:alternaria_alternata": "Alternariosi (Alternaria alternata: maculatura bruna degli agrumi e di altre colture)"
 "bw:phomopsis_amygdali": "Cancro dei rametti del mandorlo e del pesco (Phomopsis amygdali)"
+# 29/11/2026: Phytophthora sulle piante legnose e malattie del mango (MangoLeafBD)
+"phytophthora:colletto": "Gommosi, marciume del colletto e cancri da Phytophthora (agrumi, avocado, kiwi e altre legnose)"
+"mango:oidio": "Oidio del mango (Oidium mangiferae)"
+"mango:cancro_batterico": "Cancro batterico del mango (Xanthomonas)"
+"mango:disseccamento": "Disseccamento dei rami del mango (die-back)"

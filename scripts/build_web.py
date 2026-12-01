@@ -370,7 +370,8 @@ def main() -> None:
             readers[h].update(test_accuracy=e["acc"], test_macro_f1=e["f1"], calibration_error=e["ece"],
                               finetuned_branch=True)
     if "disease" in readers:  # cause da considerare per coltura anche se non visibili nella foto (es. radici)
-        readers["disease"]["da_considerare"] = {k: [{"name": tax.diseases[v]["common"], "card": kb.disease_card(v)} for v in vs if v in tax.diseases]
+        org = label_map.get("da_considerare_organi") or {}
+        readers["disease"]["da_considerare"] = {k: [{"name": tax.diseases[v]["common"], "card": kb.disease_card(v), "organi": org.get(v)} for v in vs if v in tax.diseases]
                                                 for k, vs in (label_map.get("da_considerare") or {}).items()}
     missing = [lbl for (h, lbl) in reg_of if h in readers and lbl not in {c["label"] for c in readers[h]["classes"]}]
     if missing:

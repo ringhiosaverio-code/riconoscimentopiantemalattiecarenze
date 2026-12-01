@@ -124,6 +124,15 @@ diseases:
     - text: Controllare le radici (scalzare una pianta), migliorare il drenaggio ed evitare i ristagni e gli eccessi irrigui; nelle piante colpite non ci sono ricacci dal colletto, a differenza della batteriosi.
       sources:
       - disp_moria_kiwi
+  citrus_gummosis:
+    cause: 'Oomiceti Phytophthora citrophthora e P. nicotianae: favoriti da suoli contaminati, compatti e mal drenati, ristagni idrici e portinnesti suscettibili; le infestanti intorno al colletto e la terra addossata alle radici creano l''ambiente adatto.'
+    management:
+    - text: Portinnesti resistenti, scasso profondo e sistemazione del terreno contro i ristagni, irrigazioni equilibrate, colletto pulito da infestanti e terra.
+      sources:
+      - disp_ippolito_agrumi
+    - text: Nei casi in atto scalzatura della corona radicale con potatura; trattamenti autunnali con rame alla parte bassa della chioma contro l'allupatura; fosetil-Al, metalaxyl o fosfonato di potassio secondo il Disciplinare e l'etichetta.
+      sources:
+      - disp_gestione_agrumeto
   olive_anthracnose:
     cause: 'Fungo Colletotrichum spp. (lebbra o antracnosi): marciume delle olive e dei fiori. La suscettibilità dei frutti aumenta con la maturazione; i fiori sono sensibili già dalla gemma gonfia e soprattutto in fioritura (Arbequina, Coratina, Picual sensibili, Frantoio moderatamente). Sulle olive verdi Arbequina e Frantoio sono le più sensibili, Coratina intermedia, Picual moderatamente.'
     management:

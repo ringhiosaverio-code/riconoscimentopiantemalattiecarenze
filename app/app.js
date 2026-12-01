@@ -979,10 +979,19 @@
       return '<li>' + esc(x.nome) + ' <span class="muted">(' + pct(x.p) + (x.causa ? ', ' + esc((DATA.causes || {})[x.causa === 'nutrizionale' ? 'nutrizionale' : x.causa] || x.causa) : '') + ')</span>' +
         (x.nota ? ' <span class="muted">— ' + esc(x.nota) + '</span>' : (x.fuori ? ' <span class="muted">— di solito non segnalata su ' + esc(nomeP(cropK)) + ': meno probabile</span>' : '')) + '</li>';
     }).join('') + '</ol>']);
-    var dc = cropK && (DATA.readers.disease.da_considerare || {})[cropK];
-    if (dc && dc.length && !piantaSana) passi.push(['Da considerare anche (non si vede dalla foto delle foglie)', '<ul>' + dc.map(function (x) {
+    // cause da considerare: sulla coltura scelta o riconosciuta, o anche solo probabile (25% o più); alcune solo
+    // sull'organo giusto (es. gommosi degli agrumi su tronco, rami e radici)
+    var DCS = DATA.readers.disease.da_considerare || {}, dc = [], visti = {}, org0 = $('organ').value;
+    Object.keys(DCS).forEach(function (k) {
+      var i = P.findIndex(function (x) { return x.label === k; });
+      if (!(cropK === k || (!o.crop && i >= 0 && res.plant[i] >= 0.25))) return;
+      DCS[k].forEach(function (x) { if (!visti[x.name] && (!x.organi || x.organi.indexOf(org0) >= 0)) { visti[x.name] = 1; dc.push(x); } });
+    });
+    if (dc && dc.length && !piantaSana) passi.push(['Da considerare anche', '<ul>' + dc.map(function (x) {
       var cr = x.card || {}, os = cr.organ_symptoms || {};
-      return '<li><strong>' + esc(x.name) + ':</strong> ' + esc(cr.symptoms || '') + (os.root ? ' <em>Controllo:</em> scalza una pianta e guarda le radici: ' + esc(os.root) + '.' : '') + '</li>';
+      var su = org0 && os[org0] ? os[org0] : '';
+      return '<li><strong>' + esc(x.name) + ':</strong> ' + esc(cr.symptoms || '') + (su ? ' <em>Su questo organo:</em> ' + esc(su) + '.' : '') +
+        (os.root && !su ? ' <em>Controllo:</em> scalza una pianta e guarda le radici: ' + esc(os.root) + '.' : '') + '</li>';
     }).join('') + '</ul>']);
     // 4. come distinguerle: un controllo per ogni tipo di causa in elenco
     var tipi = [];

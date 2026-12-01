@@ -282,6 +282,8 @@ addestramento_malattie:
   - {taxon: "Xylella fastidiosa", classe: "inat:xylella_fastidiosa", coltura: ""}
   - {taxon: "Pseudomonas syringae", classe: "inat:pseudomonas_syringae", coltura: ""}
   - {taxon: "Colletotrichum", classe: "inat:colletotrichum", coltura: ""}
+  # 29/11/2026: marciumi del colletto, gommosi e cancri da Phytophthora sulle piante legnose (non la peronospora)
+  - {taxon: "Phytophthora", classe: "phytophthora:colletto", coltura: "", escludi: "Phytophthora infestans"}
   - {taxon: "Polystigma rubrum", classe: "inat:polystigma_rubrum", coltura: ""}
   - {taxon: "Sclerotinia sclerotiorum", classe: "inat:sclerotinia_sclerotiorum", coltura: ""}
   - {taxon: "Taphrina pruni", classe: "plantwild:plum pocket disease", coltura: ""}

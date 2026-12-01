@@ -26,6 +26,9 @@ def load_label_map(path: Path | str = DEFAULT_MAP_PATH, taxonomy: Taxonomy | Non
             if isinstance(target, (dict, list)):  # per_coltura (coltura -> malattia) e da_considerare (elenco)
                 vals = target.values() if isinstance(target, dict) else target
                 plant_keys = target.keys() if isinstance(target, dict) else [raw_label]
+                if source.endswith("_organi"):
+                    errors += [f"{source}:{raw_label} -> organo '{v}' non presente" for v in vals if v not in tax.plant_organs]
+                    continue
                 errors += [f"{source}:{raw_label} -> '{v}' non presente in taxonomy" for v in vals if v not in tax.diseases]
                 errors += [f"{source}:{raw_label} -> coltura '{k}' non presente in taxonomy" for k in plant_keys
                            if k not in tax.plants and not k.startswith(("inat:", "bw:", "agml", "plantwild:", "lit:"))]

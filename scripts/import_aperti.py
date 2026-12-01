@@ -51,7 +51,11 @@ MENDELEY_SETS = {
                                   "Citrus Leafminer": "agml_citrusuat:Citrus_leafminer",
                                   "Bacterial Blight": "agml_lemon:Bacterial Blight", "Dry Leaf": "agml_lemon:Dry Leaf",
                                   "Healthy": "healthy"}),
+    "mango_bd": ("hxsnvwty3r", {"Anthracnose": "inat:colletotrichum", "Powdery Mildew": "mango:oidio",
+                                 "Bacterial Canker": "mango:cancro_batterico", "Die Back": "mango:disseccamento",
+                                 "Sooty Mould": "agml_lemon:Sooty Mould", "Healthy": "healthy"}),
 }
+LICENZA = {"mango_bd": "CC BY-NC 3.0"}  # MangoLeafBD (Ahmed et al., 2023): uso non commerciale, solo addestramento
 # zip: sottostringa del percorso nel file -> classe
 ZIP_SETS = {
     "merlot_peronospora": ("downy_mildew_images.zip", "10.17632/yxf2yv5ymt", {".jpg": "grapevine_downy_mildew"}),  # le .png sono maschere
@@ -65,7 +69,7 @@ ZIP_SETS = {
 }
 PIANTA = {"esca_marche": "vitis_vinifera", "merlot_peronospora": "vitis_vinifera", "plasmopara_es_no": "vitis_vinifera",
           "agrumi_fes": "", "limone_bd": "citrus_limon", "peperone_et": "capsicum_annuum",
-          "peperone_et_x": "capsicum_annuum", "peperone_et_s": "capsicum_annuum"}
+          "peperone_et_x": "capsicum_annuum", "peperone_et_s": "capsicum_annuum", "mango_bd": "mangifera_indica"}
 
 
 def get(url, pause=0.2):
@@ -114,7 +118,7 @@ def mendeley(name, ds, mapping, cap, rnd):
             if dest.exists() or save(get(f["content_details"]["download_url"]), dest):
                 n += 1
                 out.append({"path": str(dest.relative_to(ROOT / "data")), "classe": cls, "fonte": name,
-                            "documento": f"10.17632/{ds}.{meta['version']}", "licenza": "CC BY 4.0"})
+                            "documento": f"10.17632/{ds}.{meta['version']}", "licenza": LICENZA.get(name, "CC BY 4.0")})
         print(f"  {name} {cls}: {n} foto (su {len(files)})", flush=True)
     return out
 

@@ -71,6 +71,16 @@ plants:
   - {id: musa_spp, common: "Banano", family: Musaceae, priority: 2, zone: calabria_subtropicale}
   - {id: annona_cherimola, common: "Cherimoya", family: Annonaceae, priority: 2, zone: calabria_subtropicale}
   - {id: opuntia_ficus_indica, common: "Fico d'India", family: Cactaceae, priority: 2, zone: calabria_subtropicale}
+  - {id: mangifera_indica, common: "Mango", family: Anacardiaceae, priority: 2, zone: calabria_subtropicale}
+  - {id: carica_papaya, common: "Papaya", family: Caricaceae, priority: 2, zone: calabria_subtropicale}
+  - {id: passiflora_edulis, common: "Frutto della passione (maracuja)", family: Passifloraceae, priority: 2, zone: calabria_subtropicale}
+  - {id: acca_sellowiana, common: "Feijoa", family: Myrtaceae, priority: 2, zone: calabria_subtropicale}
+  - {id: diospyros_kaki, common: "Kaki", family: Ebenaceae, priority: 2, zone: italia}
+  - {id: eriobotrya_japonica, common: "Nespolo del Giappone", family: Rosaceae, priority: 2, zone: calabria_subtropicale}
+  - {id: prunus_dulcis, common: "Mandorlo", family: Rosaceae, priority: 2, zone: italia}
+  - {id: prunus_armeniaca, common: "Albicocco", family: Rosaceae, priority: 2, zone: italia}
+  - {id: ceratonia_siliqua, common: "Carrubo", family: Fabaceae, priority: 3, zone: calabria}
+  - {id: pistacia_vera, common: "Pistacchio", family: Anacardiaceae, priority: 3, zone: italia}
   - {id: castanea_sativa, common: "Castagno", family: Fagaceae, priority: 3, zone: calabria}
   # --- priorità 3: interesse locale in Calabria ---
   - {id: allium_cepa_tropea, common: "Cipolla rossa di Tropea", family: Amaryllidaceae, priority: 3, zone: calabria}
@@ -537,12 +547,14 @@ diseases:
     pathogen_type: fungal
     agent: "Phytophthora citrophthora, Phytophthora nicotianae"
     hosts: [citrus_sinensis, citrus_limon, citrus_reticulata, citrus_bergamia]
-    organs: [trunk, root, fruit]
-    symptoms: "Essudato gommoso alla base del tronco"
+    organs: [trunk, branch, root, fruit, whole_plant]
+    symptoms: "Gommosi del colletto e marciume pedale: macchie idropiche sulla corteccia, poi flussi di gomma dal colletto e dalle branche basse; marciume radicale e deperimento della chioma; allupatura dei frutti bassi"
     organ_symptoms:
-      trunk: "Essudato gommoso alla base del tronco, corteccia imbrunita"
-      root: "Marciume radicale, chioma che declina"
-      fruit: "Marciume bruno sul frutto vicino al terreno"
+      trunk: "Macchie idropiche sulla corteccia del colletto e della base del tronco, poi abbondanti flussi di gomma; corteccia imbrunita che si stacca"
+      branch: "Flussi di gomma anche sulle branche basse"
+      root: "Marciume delle radichette (marciume radicale), chioma rada che declina"
+      fruit: "Allupatura: marciume bruno dei frutti nella parte bassa della chioma (fino a 1-1,5 m da terra), in autunno con piogge"
+      whole_plant: "Deperimento, ingiallimento e defogliazione della pianta"
   - id: citrus_anthracnose
     common: "Antracnosi degli agrumi"
     pathogen_type: fungal
@@ -1261,7 +1273,7 @@ insects:
     role: phytophagous
     order: Hemiptera
     family: Aphididae
-    hosts: [cucumis_sativus, cucurbita_pepo, capsicum_annuum, capsicum_annuum_peperoncino, solanum_melongena, citrus_sinensis, citrus_limon, citrus_reticulata, citrus_bergamia, lactuca_sativa, fragaria_ananassa]
+    hosts: [cucumis_sativus, cucurbita_pepo, capsicum_annuum, capsicum_annuum_peperoncino, solanum_melongena, citrus_sinensis, citrus_limon, citrus_reticulata, citrus_bergamia, lactuca_sativa, fragaria_ananassa, passiflora_edulis]
     organs: [leaf, flower]
     note: Vettore di virus
   - id: aphid_myzus_persicae
@@ -1581,7 +1593,7 @@ insects:
     role: phytophagous
     order: Diptera
     family: Tephritidae
-    hosts: [citrus_sinensis, citrus_limon, citrus_reticulata, citrus_bergamia, persea_americana, annona_cherimola, prunus_persica, malus_domestica, ficus_carica, prunus_domestica, punica_granatum]
+    hosts: [citrus_sinensis, citrus_limon, citrus_reticulata, citrus_bergamia, persea_americana, annona_cherimola, prunus_persica, malus_domestica, ficus_carica, prunus_domestica, punica_granatum, mangifera_indica, carica_papaya, acca_sellowiana, diospyros_kaki, eriobotrya_japonica, prunus_armeniaca]
     organs: [fruit]
     note: Mosca soggetta a monitoraggio fitosanitario
   - id: phyllocnistis_citrella
@@ -1706,7 +1718,9 @@ insects:
   - {id: cydia_funebrana, common: "Tignola del susino", scientific: "Grapholita (Cydia) funebrana", role: phytophagous, order: Lepidoptera, family: Tortricidae, hosts: [prunus_domestica], organs: [fruit]}
   - {id: hoplocampa_minuta, common: "Tentredine del susino", scientific: "Hoplocampa minuta", role: phytophagous, order: Hymenoptera, family: Tenthredinidae, hosts: [prunus_domestica], organs: [fruit]}
   - {id: brachycaudus_helichrysi, common: "Afide verde del susino", scientific: "Brachycaudus helichrysi", role: phytophagous, order: Hemiptera, family: Aphididae, hosts: [prunus_domestica], organs: [leaf]}
-  - {id: ectomyelois_ceratoniae, common: "Tignola del carrubo", scientific: "Ectomyelois ceratoniae", role: phytophagous, order: Lepidoptera, family: Pyralidae, hosts: [punica_granatum], organs: [fruit], note: "Le larve scavano i frutti del melograno"}
+  - {id: monosteira_unicostata, common: "Tingide del mandorlo", scientific: "Monosteira unicostata", role: phytophagous, order: Hemiptera, family: Tingidae, hosts: [prunus_dulcis, prunus_persica, pyrus_communis], organs: [leaf], note: "Punture sulla pagina inferiore, foglie decolorate e defogliazione estiva"}
+  - {id: agonoscena_pistaciae, common: "Psilla del pistacchio", scientific: "Agonoscena pistaciae", role: phytophagous, order: Hemiptera, family: Aphalaridae, hosts: [pistacia_vera], organs: [leaf], note: "Colonie con melata e fumaggine, defogliazione"}
+  - {id: ectomyelois_ceratoniae, common: "Tignola del carrubo", scientific: "Ectomyelois ceratoniae", role: phytophagous, order: Lepidoptera, family: Pyralidae, hosts: [punica_granatum, ceratonia_siliqua], organs: [fruit], note: "Le larve scavano i frutti del melograno e i baccelli del carrubo"}
   - {id: aphis_punicae, common: "Afide del melograno", scientific: "Aphis punicae", role: phytophagous, order: Hemiptera, family: Aphididae, hosts: [punica_granatum], organs: [leaf, flower]}
   - {id: coccinella_septempunctata, common: Coccinella a sette punti, scientific: Coccinella septempunctata, role: entomophagous, order: Coleoptera, family: Coccinellidae}
   - {id: chrysoperla_carnea, common: Crisopa, scientific: Chrysoperla carnea, role: entomophagous, order: Neuroptera, family: Chrysopidae}

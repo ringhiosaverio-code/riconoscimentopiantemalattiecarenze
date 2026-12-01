@@ -28,11 +28,13 @@ OUT = ROOT / "data" / "external" / "inat_calabria"
 IMG = ROOT / "data" / "external" / "images" / "inat_calabria"
 
 
-def observations(taxon_id, n, per_user=5):
+def observations(taxon_id, n, per_user=5, escludi=None):
     out, users, page = [], Counter(), 1
     while len(out) < n and page <= 5:
         params = {"taxon_id": taxon_id, "quality_grade": "research", "photo_license": ",".join(LICENSES),
                   "per_page": 200, "page": page, "order_by": "id", "order": "desc", "photos": "true"}
+        if escludi:  # taxon da escludere (es. Phytophthora infestans dentro il genere Phytophthora)
+            params["without_taxon_id"] = escludi
         res = json.loads(get(f"{API}/observations", params))["results"]
         if not res:
             break
@@ -75,7 +77,8 @@ def main():
             if not info:
                 print("non trovato:", e["taxon"], flush=True)
                 continue
-            obs = observations(info["id"], args.per_taxon)
+            esc = taxon_info(e["escludi"])["id"] if e.get("escludi") else None
+            obs = observations(info["id"], args.per_taxon, escludi=esc)
         except Exception as ex:
             print("errore", e["taxon"], ex, flush=True)
             continue

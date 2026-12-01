@@ -37,6 +37,13 @@ COLTURE = {
     "pyrus_communis": "Pyrus communis", "solanum_lycopersicum": "Solanum lycopersicum", "solanum_melongena": "Solanum melongena",
     "solanum_tuberosum": "Solanum tuberosum", "vitis_vinifera": "Vitis vinifera",
 }
+# colture nuove per il lettore (29/11/2026): foto varie (foglie, frutti, pianta), non solo le "difficili"
+NUOVE = {
+    "mangifera_indica": "Mangifera indica", "carica_papaya": "Carica papaya", "passiflora_edulis": "Passiflora edulis",
+    "acca_sellowiana": "Acca sellowiana", "diospyros_kaki": "Diospyros kaki", "eriobotrya_japonica": "Eriobotrya japonica",
+    "prunus_dulcis": "Prunus dulcis", "prunus_armeniaca": "Prunus armeniaca", "ceratonia_siliqua": "Ceratonia siliqua",
+    "pistacia_vera": "Pistacia vera",
+}
 DIFFICILI = [
     "the underside of a leaf seen from below", "the pale underside of leaves with visible veins",
     "a leaf against the light, backlit by the sun", "a leaf covered with many small insects",
@@ -112,11 +119,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--per-coltura", type=int, default=450)
     ap.add_argument("--tieni", type=int, default=90)
+    ap.add_argument("--tieni-nuove", type=int, default=300, help="foto per le colture nuove (scelte a caso)")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     man_path = OUT / "manifest.json"
     man = json.load(open(man_path, encoding="utf-8")) if man_path.exists() else {}
-    for cls, taxon in COLTURE.items():
+    for cls, taxon in list(COLTURE.items()) + list(NUOVE.items()):
+        nuova = cls in NUOVE
         if man.get(cls, {}).get("completo"):
             continue
         try:
@@ -146,8 +155,12 @@ def main():
         for x, s in zip(saved, sc):
             x["difficile"] = round(s, 4)
         saved.sort(key=lambda x: -x["difficile"])
-        tenute = saved[:args.tieni]
-        for x in saved[args.tieni:]:  # le altre foto non servono: si cancellano per non occupare disco
+        if nuova:  # coltura nuova: le 90 più difficili più altre scelte a caso fino a --tieni-nuove
+            import random
+            resto = saved[args.tieni:]; random.Random(cls).shuffle(resto)
+            saved = saved[:args.tieni] + resto
+        tenute = saved[:args.tieni_nuove if nuova else args.tieni]
+        for x in saved[len(tenute):]:  # le altre foto non servono: si cancellano per non occupare disco
             try:
                 (ROOT / "data" / x["path"]).unlink()
             except OSError:

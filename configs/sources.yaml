@@ -7,6 +7,20 @@
 # (configs/difesa) e dagli usi registrati pubblicati dal produttore; l'etichetta autorizzata prevale.
 
 sources:
+  - id: disp_ippolito_agrumi
+    title: "Principali malattie degli agrumi (Ippolito, 4/12/2025)"
+    issuer: "Documento fornito dall'utente"
+    type: dispensa
+    url: ""
+    status: testo_letto
+    note: "Malattie da Phytophthora: moria delle piantine, gommosi del colletto e marciume pedale, marciume radicale, allupatura; fattori predisponenti e prevenzione."
+  - id: disp_gestione_agrumeto
+    title: "Agrumi: problematiche fitosanitarie emergenti e difesa integrata (gestione dell'agrumeto)"
+    issuer: "Documento fornito dall'utente"
+    type: dispensa
+    url: ""
+    status: testo_letto
+    note: "Gommosi su branche (fig. 16), lotta chimica e agronomica, allupatura dei frutti."
   - id: disp_moria_kiwi
     title: "Linee guida per la gestione della moria del kiwi"
     issuer: "Documento fornito dall'utente"
