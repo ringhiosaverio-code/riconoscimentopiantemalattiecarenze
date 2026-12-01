@@ -55,7 +55,8 @@ MENDELEY_SETS = {
                                  "Bacterial Canker": "mango:cancro_batterico", "Die Back": "mango:disseccamento",
                                  "Sooty Mould": "agml_lemon:Sooty Mould", "Healthy": "healthy"}),
 }
-LICENZA = {"mango_bd": "CC BY-NC 3.0"}  # MangoLeafBD (Ahmed et al., 2023): uso non commerciale, solo addestramento
+LICENZA = {"mango_bd": "CC BY-NC 3.0"}
+MINIMO = {"mango_bd": 112}  # MangoLeafBD: foto piccole (circa 240x320, alcune meno)  # MangoLeafBD (Ahmed et al., 2023): uso non commerciale, solo addestramento
 # zip: sottostringa del percorso nel file -> classe
 ZIP_SETS = {
     "merlot_peronospora": ("downy_mildew_images.zip", "10.17632/yxf2yv5ymt", {".jpg": "grapevine_downy_mildew"}),  # le .png sono maschere
@@ -84,12 +85,12 @@ def get(url, pause=0.2):
             time.sleep(5 * (k + 1))
 
 
-def save(data: bytes, dest: Path) -> bool:
+def save(data: bytes, dest: Path, minimo: int = 160) -> bool:
     try:
         im = Image.open(io.BytesIO(data)).convert("RGB")
     except Exception:
         return False
-    if min(im.size) < 160:
+    if min(im.size) < minimo:
         return False
     im.thumbnail((800, 800), Image.LANCZOS)
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -115,7 +116,7 @@ def mendeley(name, ds, mapping, cap, rnd):
             if n >= cap:
                 break
             dest = IMG / name / f"{f['id']}.jpg"
-            if dest.exists() or save(get(f["content_details"]["download_url"]), dest):
+            if dest.exists() or save(get(f["content_details"]["download_url"]), dest, MINIMO.get(name, 160)):
                 n += 1
                 out.append({"path": str(dest.relative_to(ROOT / "data")), "classe": cls, "fonte": name,
                             "documento": f"10.17632/{ds}.{meta['version']}", "licenza": LICENZA.get(name, "CC BY 4.0")})
