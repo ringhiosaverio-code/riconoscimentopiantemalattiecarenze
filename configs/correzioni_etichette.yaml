@@ -1,0 +1,246 @@
+nota: 'Etichette delle foto di addestramento corrette a vista (2 dicembre 2026). Foto scelte perché le 10 foto più simili avevano quasi tutte un''altra etichetta; controllate una per una. Solo foto di train:
+  le foto di prova restano come sono. classe: nuova etichetta; null: foto tolta (troppo piccola, sfocata, con scritte o pannelli, sintomo non visibile).'
+correzioni:
+  external/images/plantdoc/train/38_0.jpg:
+    da: tomato_early_blight
+    a: tomato_late_blight
+  external/images/plantdoc/train/388_0.jpg:
+    da: tomato_early_blight
+    a: tomato_late_blight
+  external/images/plantdoc/train/1504_0.jpg:
+    da: tomato_early_blight
+    a: tomato_late_blight
+  external/images/plantdoc/train/3978_0.jpg:
+    da: tomato_early_blight
+    a: tomato_late_blight
+  external/images/plantdoc/train/3978_1.jpg:
+    da: tomato_early_blight
+    a: tomato_late_blight
+  external/images/plantdoc/train/4562_0.jpg:
+    da: tomato_early_blight
+    a: tomato_late_blight
+  external/images/plantdoc/train/4692_0.jpg:
+    da: tomato_early_blight
+    a: tomato_late_blight
+  external/images/plantdoc/train/7979_0.jpg:
+    da: tomato_early_blight
+    a: tomato_late_blight
+  external/images/plantdoc/train/8427_0.jpg:
+    da: tomato_early_blight
+    a: tomato_late_blight
+  external/images/plantwild/train/005350.jpg:
+    da: tomato_early_blight
+    a: tomato_late_blight
+  external/images/plantdoc/train/4455_0.jpg:
+    da: tomato_late_blight
+    a: tomato_early_blight
+  external/images/plantdoc/train/7214_0.jpg:
+    da: tomato_late_blight
+    a: tomato_early_blight
+  external/images/plantdoc/train/6617_0.jpg:
+    da: Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot
+    a: maize_northern_leaf_blight
+  external/images/plantwild/train/002561.jpg:
+    da: Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot
+    a: maize_common_rust
+  external/images/plantdoc/train/5391_0.jpg:
+    da: maize_northern_leaf_blight
+    a: Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot
+  external/images/plantdoc/train/81_1.jpg:
+    da: tomato_mosaic_virus
+    a: null
+  external/images/plantdoc/train/88_1.jpg:
+    da: pepper_bacterial_spot
+    a: null
+  external/images/plantdoc/train/490_0.jpg:
+    da: pepper_bacterial_spot
+    a: null
+  external/images/plantdoc/train/498_3.jpg:
+    da: Tomato___Leaf_Mold
+    a: null
+  external/images/plantdoc/train/508_3.jpg:
+    da: tomato_mosaic_virus
+    a: null
+  external/images/plantdoc/train/508_4.jpg:
+    da: tomato_mosaic_virus
+    a: null
+  external/images/plantdoc/train/932_0.jpg:
+    da: pepper_bacterial_spot
+    a: null
+  external/images/plantdoc/train/949_5.jpg:
+    da: tomato_early_blight
+    a: null
+  external/images/plantdoc/train/1001_0.jpg:
+    da: pepper_bacterial_spot
+    a: null
+  external/images/plantdoc/train/1284_2.jpg:
+    da: Tomato___Leaf_Mold
+    a: null
+  external/images/plantdoc/train/1749_0.jpg:
+    da: Tomato___Septoria_leaf_spot
+    a: null
+  external/images/plantdoc/train/2160_3.jpg:
+    da: Tomato___Leaf_Mold
+    a: null
+  external/images/plantdoc/train/2772_0.jpg:
+    da: tomato_mosaic_virus
+    a: null
+  external/images/plantdoc/train/2772_2.jpg:
+    da: tomato_mosaic_virus
+    a: null
+  external/images/plantdoc/train/2772_3.jpg:
+    da: tomato_mosaic_virus
+    a: null
+  external/images/plantdoc/train/2772_4.jpg:
+    da: tomato_mosaic_virus
+    a: null
+  external/images/plantdoc/train/2826_5.jpg:
+    da: tomato_early_blight
+    a: null
+  external/images/plantdoc/train/2901_1.jpg:
+    da: tomato_mosaic_virus
+    a: null
+  external/images/plantdoc/train/2967_2.jpg:
+    da: Tomato___Septoria_leaf_spot
+    a: null
+  external/images/plantdoc/train/2983_3.jpg:
+    da: Tomato___Septoria_leaf_spot
+    a: null
+  external/images/plantdoc/train/3041_0.jpg:
+    da: pepper_bacterial_spot
+    a: null
+  external/images/plantdoc/train/3117_0.jpg:
+    da: tomato_late_blight
+    a: null
+  external/images/plantdoc/train/3272_3.jpg:
+    da: pepper_bacterial_spot
+    a: null
+  external/images/plantdoc/train/3457_0.jpg:
+    da: pepper_bacterial_spot
+    a: null
+  external/images/plantdoc/train/3893_0.jpg:
+    da: tomato_late_blight
+    a: null
+  external/images/plantdoc/train/3945_1.jpg:
+    da: Tomato___Leaf_Mold
+    a: null
+  external/images/plantdoc/train/4348_4.jpg:
+    da: Tomato___Leaf_Mold
+    a: null
+  external/images/plantdoc/train/4385_1.jpg:
+    da: tomato_mosaic_virus
+    a: null
+  external/images/plantdoc/train/4500_1.jpg:
+    da: pepper_bacterial_spot
+    a: null
+  external/images/plantdoc/train/4562_2.jpg:
+    da: tomato_early_blight
+    a: null
+  external/images/plantdoc/train/4783_4.jpg:
+    da: tomato_late_blight
+    a: null
+  external/images/plantdoc/train/4833_0.jpg:
+    da: pepper_bacterial_spot
+    a: null
+  external/images/plantdoc/train/4834_0.jpg:
+    da: tomato_late_blight
+    a: null
+  external/images/plantdoc/train/5331_0.jpg:
+    da: Tomato___Leaf_Mold
+    a: null
+  external/images/plantdoc/train/5431_2.jpg:
+    da: pepper_bacterial_spot
+    a: null
+  external/images/plantdoc/train/5521_4.jpg:
+    da: pepper_bacterial_spot
+    a: null
+  external/images/plantdoc/train/6163_4.jpg:
+    da: Tomato___Leaf_Mold
+    a: null
+  external/images/plantdoc/train/6409_0.jpg:
+    da: pepper_bacterial_spot
+    a: null
+  external/images/plantdoc/train/6416_0.jpg:
+    da: tomato_mosaic_virus
+    a: null
+  external/images/plantdoc/train/6416_2.jpg:
+    da: tomato_mosaic_virus
+    a: null
+  external/images/plantdoc/train/6445_5.jpg:
+    da: tomato_early_blight
+    a: null
+  external/images/plantdoc/train/6693_0.jpg:
+    da: Tomato___Leaf_Mold
+    a: null
+  external/images/plantdoc/train/6877_2.jpg:
+    da: pepper_bacterial_spot
+    a: null
+  external/images/plantdoc/train/7193_0.jpg:
+    da: Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot
+    a: null
+  external/images/plantdoc/train/7217_1.jpg:
+    da: Tomato___Leaf_Mold
+    a: null
+  external/images/plantdoc/train/7663_1.jpg:
+    da: Tomato___Leaf_Mold
+    a: null
+  external/images/plantdoc/train/7718_0.jpg:
+    da: pepper_bacterial_spot
+    a: null
+  external/images/plantdoc/train/7753_1.jpg:
+    da: tomato_mosaic_virus
+    a: null
+  external/images/plantdoc/train/7866_1.jpg:
+    da: Tomato___Septoria_leaf_spot
+    a: null
+  external/images/plantdoc/train/7946_0.jpg:
+    da: tomato_mosaic_virus
+    a: null
+  external/images/plantdoc/train/7969_1.jpg:
+    da: tomato_mosaic_virus
+    a: null
+  external/images/plantdoc/train/8154_0.jpg:
+    da: Tomato___Leaf_Mold
+    a: null
+  external/images/plantdoc/train/8196_0.jpg:
+    da: tomato_late_blight
+    a: null
+  external/images/plantdoc/train/8257_0.jpg:
+    da: tomato_early_blight
+    a: null
+  external/images/plantdoc/train/8280_0.jpg:
+    da: Tomato___Leaf_Mold
+    a: null
+  external/images/plantdoc/train/8332_0.jpg:
+    da: Tomato___Leaf_Mold
+    a: null
+  external/images/plantdoc/train/8344_9.jpg:
+    da: tomato_late_blight
+    a: null
+  external/images/plantwild/train/002605.jpg:
+    da: Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot
+    a: null
+  external/images/plantwild/train/002711.jpg:
+    da: maize_northern_leaf_blight
+    a: null
+  external/images/plantwild/train/005733.jpg:
+    da: pepper_bacterial_spot
+    a: null
+  external/images/plantwild/train/005768.jpg:
+    da: pepper_bacterial_spot
+    a: null
+  external/images/plantwild/train/005791.jpg:
+    da: pepper_bacterial_spot
+    a: null
+  external/images/plantwild/train/005810.jpg:
+    da: pepper_bacterial_spot
+    a: null
+  external/images/plantwild/train/005823.jpg:
+    da: pepper_bacterial_spot
+    a: null
+  external/images/plantwild/train/005895.jpg:
+    da: tomato_early_blight
+    a: null
+  external/images/plantwild/train/005906.jpg:
+    da: tomato_early_blight
+    a: null

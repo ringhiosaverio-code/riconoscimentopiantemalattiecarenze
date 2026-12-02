@@ -1063,3 +1063,30 @@ def append_source(name: str, rows: list[ManifestRow]) -> int:
             w.writerows({k: asdict(r).get(k, "") for k in MANIFEST_COLUMNS} for r in rows)
         tmp.replace(path)
     return len(rows)
+
+
+def applica_correzioni(path: Path | None = None) -> tuple[int, int]:
+    """Applica al manifest le etichette corrette a vista (configs/correzioni_etichette.yaml), solo alle foto di
+    train: nuova classe della malattia oppure foto tolta. Restituisce (corrette, tolte)."""
+    import yaml
+    from plantcare.data.pipeline import MANIFEST_COLUMNS
+    path = path or DATA / "processed" / "manifest_v2.csv"
+    cfg = yaml.safe_load(open(ROOT / "configs" / "correzioni_etichette.yaml", encoding="utf-8")) or {}
+    corr = cfg.get("correzioni") or {}
+    rows, corrette, tolte = [], 0, 0
+    for r in csv.DictReader(open(path, encoding="utf-8")):
+        c = corr.get(r["path"])
+        if c and r["split"] == "train" and r.get("disease") == c.get("da"):
+            if c.get("a") is None:
+                tolte += 1
+                continue
+            r["disease"] = c["a"]
+            corrette += 1
+        rows.append(r)
+    tmp = path.with_suffix(".tmp")
+    with open(tmp, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=MANIFEST_COLUMNS)
+        w.writeheader()
+        w.writerows({k: r.get(k, "") for k in MANIFEST_COLUMNS} for r in rows)
+    tmp.replace(path)
+    return corrette, tolte

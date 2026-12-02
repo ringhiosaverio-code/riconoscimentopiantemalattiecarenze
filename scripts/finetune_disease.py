@@ -50,7 +50,8 @@ FIELD_SOURCES = ("plantdoc", "plantwild", "inat_calabria", "aperti", "verificate
 SCORE_SOURCES = ("plantdoc", "plantwild", "inat_calabria", "aperti")
 PV_TRAIN, PV_VAL = 8000, 2000
 TRAIN_CAP = {"pest": 300}
-SOURCE_CAP = {"train": 330, "val": 70, "test": 60}  # foto di train per classe (IP102 è molto numeroso: tokens su disco)
+SOURCE_CAP = {"train": 330, "val": 70, "test": 60}
+CAMPO_CAP = {}  # tetti per le foto di campo (argomenti --campo-cap e --val-campo-cap); vuoto = tutte  # foto di train per classe (IP102 è molto numeroso: tokens su disco)
 HEAD = "disease"
 MEAN, STD = (0.485, 0.456, 0.406), (0.229, 0.224, 0.225)
 
@@ -69,8 +70,12 @@ def select(rows, classes):
         by = defaultdict(list)
         for i in idx[split]:
             by[(rows[i]["source"], rows[i][HEAD])].append(i)
+        def tetto(src):
+            if src not in FIELD_SOURCES:
+                return n
+            return {"train": CAMPO_CAP.get("train", 0), "val": CAMPO_CAP.get("val", 0)}.get(split, 0) or 10 ** 9
         idx[split] = sorted(j for (src, _), v in by.items()
-                            for j in (v if src in FIELD_SOURCES or len(v) <= n else rng.sample(v, n)))
+                            for j in (v if len(v) <= tetto(src) else rng.sample(v, tetto(src))))
     cap = TRAIN_CAP.get(HEAD)
     if cap:
         by = defaultdict(list)
@@ -195,17 +200,33 @@ def main():
     ap.add_argument("--split-at", type=int, default=SPLIT_AT, help="primo blocco riaddestrato (12 blocchi in tutto)")
     ap.add_argument("--train-cap", type=int, default=SOURCE_CAP["train"], help="foto di train per (fonte, classe)")
     ap.add_argument("--una-vista", action="store_true", help="solo la foto intera, senza la vista aumentata (metà disco)")
+    ap.add_argument("--ensemble-dir", default="models", help="cartella con ensemble_<lettore>.pt da fondere (es. models/vTd, con BioCLIP)")
+    ap.add_argument("--campo-cap", type=int, default=0, help="tetto per (fonte, classe) anche per le foto di campo nel train (0 = nessuno)")
+    ap.add_argument("--val-campo-cap", type=int, default=0, help="tetto per (fonte, classe) per le foto di campo della validazione")
+    ap.add_argument("--val-cap", type=int, default=SOURCE_CAP["val"])
+    ap.add_argument("--test-cap", type=int, default=SOURCE_CAP["test"])
     args = ap.parse_args()
     SPLIT_AT = args.split_at
     HEAD = args.head
     TOK_DIR = TOK_DIR / f"{HEAD}_blocco{SPLIT_AT}"
     SOURCE_CAP["train"] = args.train_cap
+    SOURCE_CAP["val"], SOURCE_CAP["test"] = args.val_cap, args.test_cap
+    CAMPO_CAP.update({"train": args.campo_cap, "val": args.val_campo_cap})
+    ENS_DIR = ROOT / args.ensemble_dir
     torch.set_num_threads(4)
 
     rows = read_manifest(ROOT / "data/processed/manifest_v2.csv")
-    classes = torch.load(ROOT / f"models/ensemble_{HEAD}.pt", weights_only=False)["classes"]
+    classes = torch.load(ENS_DIR / f"ensemble_{HEAD}.pt", weights_only=False)["classes"]
     ci = {c: i for i, c in enumerate(classes)}
     idx = select(rows, set(classes))
+    # insieme con BioCLIP: validazione e test solo sulle foto che hanno le caratteristiche BioCLIP (le stesse
+    # su cui sono misurati i lettori pubblicati), così la fusione si sceglie e si misura come nel modello
+    e0 = torch.load(ENS_DIR / f"ensemble_{HEAD}.pt", weights_only=False)["models"][0]
+    bc = None
+    if e0["net.0.weight"].shape[0] > 384 + 1280:  # primo strato: normalizzazione sulle caratteristiche in ingresso
+        bc = np.load(ROOT / "data/processed/features_bioclip_224.npz", allow_pickle=True)["d"].item()
+        for k in ("val", "test"):
+            idx[k] = [i for i in idx[k] if rows[i]["path"] in bc]
     if os.environ.get("FT_SMOKE"):  # prova rapida del codice
         TOK_DIR = Path(os.environ["FT_SMOKE"])
         rs = random.Random(1)
@@ -311,16 +332,22 @@ def main():
     dino_all = rd.extract_features(all_paths, DINO, ROOT / f"data/processed/features_{DINO}_224")
     Xt = torch.from_numpy(np.concatenate([dino_all[idx["test"]], eff_all[idx["test"]]], 1).astype(np.float32))
     Xv = torch.from_numpy(np.concatenate([dino_all[idx["val"]], eff_all[idx["val"]]], 1).astype(np.float32))
-    e = torch.load(ROOT / f"models/ensemble_{HEAD}.pt", weights_only=False)
-    ms = []
-    for st in e["models"]:
-        m = rd.Reader(dim, len(classes), hidden=1024)
-        m.load_state_dict(st)
-        ms.append(m.eval())
+    e = torch.load(ENS_DIR / f"ensemble_{HEAD}.pt", weights_only=False)
+    import distilla_lettori as dl
+    import improve_readers as ir
+    w0 = e["models"][0]
+    in_dim = w0["net.0.weight"].shape[0]
+    if in_dim > dim:  # insieme con BioCLIP (unitarie x10, come in addestramento)
+        def con_bioclip(X, ii):
+            fb = np.stack([bc[rows[i]["path"]] for i in ii]).astype(np.float32)
+            fb = fb / np.linalg.norm(fb, axis=1, keepdims=True) * 10
+            return torch.cat([X, torch.from_numpy(fb)], 1)
+        Xt, Xv = con_bioclip(Xt, idx["test"]), con_bioclip(Xv, idx["val"])
+    _, ms = dl.carica(ENS_DIR / f"ensemble_{HEAD}.pt", Xt.shape[1])
 
     def ens(X):
         with torch.no_grad():
-            p = torch.stack([F.softmax(m(X), 1) for m in ms]).mean(0)
+            p = ir.probs(ms, X)
         return F.softmax(p.clamp_min(1e-9).log() / e["temperature"], 1)
     p_ens, pv_ens = ens(Xt), ens(Xv)
     pv_ft = (lv / temp).softmax(1)
