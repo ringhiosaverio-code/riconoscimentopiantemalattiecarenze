@@ -774,3 +774,145 @@ schede:
     generazioni: "3-4 all'anno."
     guarda: "Ciuffo centrale piegato o caduto, foglie rosicchiate, rosura fibrosa; adulto rossiccio con rostro."
     lotta: "Ispezioni, trattamenti alla chioma, nematodi entomopatogeni, abbattimento e distruzione delle palme morte."
+  # ------------------------------------------------------------------ terzo gruppo (2 dicembre 2026)
+  inat:curculio_elephas:
+    descrizione: "Balanino delle castagne, coleottero curculionide con rostro lunghissimo. La femmina buca il riccio e depone nella castagna."
+    danno: "La larva svuota la castagna: frutti bacati, invendibili e che non germinano."
+    generazioni: "1 all'anno; la larva sverna nel terreno, anche per 2-3 anni."
+    guarda: "Castagne con un foro rotondo di uscita di 2-3 mm; dentro, larva bianca senza zampe ricurva a C."
+    simili:
+      - "Tortrice delle castagne (Cydia splendana): larva rosata con zampe ed escrementi a segatura nella castagna."
+    calabria: "Comune nei castagneti calabresi, danni anche oltre il 30% nelle annate forti."
+    lotta: "Raccolta frequente e veloce delle castagne cadute; trattamento termico in acqua calda dopo la raccolta; nematodi entomopatogeni al terreno."
+  inat:cydia_splendana:
+    descrizione: "Tortrice tardiva delle castagne, lepidottero. La larva entra nella castagna e la consuma."
+    danno: "Castagne bacate con escrementi, scarto alla cernita."
+    generazioni: "1 all'anno."
+    guarda: "Castagne con rosura ed escrementi bruni simili a segatura; larva biancastra-rosata con capo bruno."
+    simili:
+      - "Balanino: larva bianca senza zampe, nessuna segatura, foro di uscita netto."
+    calabria: "Presente in tutti i castagneti insieme al balanino."
+    lotta: "Raccolta tempestiva; confusione sessuale nei castagneti specializzati; trattamento termico delle castagne."
+  inat:aculops_lycopersici:
+    descrizione: "Eriofide rugginoso del pomodoro, acaro microscopico (0,2 mm) che vive su fusto e foglie."
+    danno: "Fusto e foglie bronzati e secchi dal basso verso l'alto; frutti rugginosi e spaccati; con caldo secco la pianta può seccare."
+    generazioni: "Molte all'anno, rapidissime col caldo."
+    guarda: "Fusto lucido e color bronzo-ruggine nella parte bassa, foglie basse che seccano senza ragnatele; acari visibili solo con lente forte."
+    simili:
+      - "Ragnetto rosso: puntini gialli e ragnatele sulle foglie."
+      - "Carenze o siccità: senza la tipica bronzatura lucida del fusto."
+    calabria: "Frequente su pomodoro in serra e in pieno campo d'estate."
+    lotta: "Zolfo ai primi sintomi; acaricidi ammessi dal Disciplinare; eliminare i residui infestati."
+  inat:liriomyza_trifolii:
+    alias: [inat:liriomyza_huidobrensis]
+    descrizione: "Minatrici serpentine delle orticole (Liriomyza), piccole mosche le cui larve scavano gallerie nelle foglie."
+    danno: "Foglie con tante gallerie che seccano: meno fotosintesi, piantine indebolite."
+    generazioni: "Molte all'anno, continue in serra."
+    guarda: "Gallerie strette e serpeggianti biancastre con un filo nero di escrementi; punture rotonde di alimentazione degli adulti."
+    simili:
+      - "Tuta absoluta: mine larghe a chiazza, non sottili e serpeggianti."
+    calabria: "Comuni su pomodoro, fagiolo, cucurbitacee e ornamentali in serra."
+    lotta: "Trappole gialle; parassitoidi (Diglyphus isaea); eliminare le foglie basse molto minate."
+  inat:dasineura_oleae:
+    descrizione: "Cecidomia delle foglie dell'olivo, piccolo dittero che forma galle."
+    danno: "Galle sulle foglie e sui grappoli fiorali: di solito danno modesto."
+    generazioni: "1 all'anno."
+    guarda: "Piccole galle verrucose sulle due pagine della foglia, con foro d'uscita."
+    calabria: "Sporadica, più frequente negli oliveti fitti."
+    lotta: "Nessun intervento specifico; potatura degli organi colpiti negli attacchi forti."
+  inat:hylesinus_oleiperda:
+    descrizione: "Ilesino dell'olivo, coleottero scolitide che scava sotto la corteccia di rami e branche."
+    danno: "Rami e branche indeboliti che seccano, soprattutto su piante deperite."
+    generazioni: "1 all'anno."
+    guarda: "Gallerie trasversali sotto la corteccia, pustole e fori sulla corteccia di rami di 2-5 cm."
+    simili:
+      - "Fleotribo: piccoli fori alla base delle gemme dei rametti sottili."
+    calabria: "Su olivi deperiti o stressati da siccità."
+    lotta: "Mantenere le piante in buono stato; tagliare e bruciare i rami colpiti."
+  inat:planococcus_ficus:
+    descrizione: "Cocciniglia farinosa della vite, vive sotto la corteccia del ceppo e sui grappoli."
+    danno: "Melata e fumaggine sui grappoli; trasmette i virus dell'accartocciamento fogliare."
+    generazioni: "3-5 all'anno."
+    guarda: "Insetti ovali coperti di cera bianca farinosa sotto la corteccia e nei grappoli, con formiche."
+    simili:
+      - "Cotonello degli agrumi: simile, ma sugli agrumi."
+    calabria: "Frequente sull'uva da tavola e da vino negli ambienti caldi."
+    lotta: "Confusione sessuale; Anagyrus vladimiri e Cryptolaemus; scortecciare e trattare il ceppo a fine inverno."
+  inat:colomerus_vitis:
+    descrizione: "Erinosi della vite, acaro eriofide."
+    danno: "Di solito estetico; solo con attacchi molto forti riduce lo sviluppo."
+    guarda: "Bolle sulla pagina superiore della foglia e feltro biancastro poi rossiccio sotto."
+    simili:
+      - "Peronospora: macchie d'olio sopra e muffa bianca polverosa sotto, non feltro in rilievo dentro le bolle."
+    calabria: "Comune in tutti i vigneti in primavera."
+    lotta: "Lo zolfo usato contro l'oidio la contiene; interventi specifici di rado."
+  inat:rhagoletis_cerasi:
+    descrizione: "Mosca delle ciliegie, dittero tefritide."
+    danno: "Le larve si sviluppano nella polpa: ciliegie molli e bacate, invendibili."
+    generazioni: "1 all'anno."
+    guarda: "Ciliegie con piccola puntura e polpa marcescente intorno al nocciolo con una larva bianca; adulto con ali a bande scure."
+    simili:
+      - "Drosophila suzukii: tante piccole larve, frutti che collassano, anche su altri piccoli frutti."
+    calabria: "Nei ceraseti, soprattutto sulle varietà medio-tardive."
+    lotta: "Trappole gialle per il volo; reti; insetticidi secondo il Disciplinare alla soglia."
+  inat:myzus_cerasi:
+    descrizione: "Afide nero del ciliegio."
+    danno: "Germogli accartocciati e fermati, melata e fumaggine sui frutti."
+    generazioni: "Molte, in primavera sul ciliegio."
+    guarda: "Foglie apicali arricciate a pugno con colonie di afidi nero lucido."
+    lotta: "Olio minerale prima della fioritura; nemici naturali; aficidi alla soglia."
+  inat:hyalopterus_pruni:
+    descrizione: "Afide farinoso del susino, verde coperto di cera bianca."
+    danno: "Molta melata e fumaggine su foglie e frutti, piante indebolite."
+    guarda: "Colonie verde-cenere farinose sotto le foglie, senza forti arricciamenti."
+    lotta: "Nemici naturali; aficidi ammessi alla soglia."
+  inat:grapholita_funebrana:
+    descrizione: "Cidia del susino, lepidottero."
+    danno: "Frutti bacati che maturano in anticipo e cadono."
+    generazioni: "2-3 all'anno."
+    guarda: "Susine con foro e gomma, galleria con escrementi fino al nocciolo."
+    simili:
+      - "Tignola orientale del pesco: anche germogli che seccano."
+    lotta: "Confusione sessuale; trappole a feromone; insetticidi alla soglia."
+  inat:pieris_brassicae:
+    descrizione: "Cavolaia, farfalla bianca le cui larve divorano le crucifere."
+    danno: "Foglie divorate fino alle nervature."
+    generazioni: "2-3 all'anno."
+    guarda: "Bruchi verde-giallastri con puntini neri in gruppo; ovature gialle sotto le foglie."
+    simili:
+      - "Tignola delle crucifere: larve piccole verdi che fanno finestrelle."
+    lotta: "Bacillus thuringiensis; reti antinsetto; schiacciare le ovature negli orti."
+  inat:plutella_xylostella:
+    descrizione: "Tignola delle crucifere, piccolo lepidottero."
+    danno: "Foglie bucate a finestrella, danni ai cuori di cavoli e broccoli."
+    generazioni: "Molte all'anno."
+    guarda: "Piccole larve verdi che si agitano e cadono appese a un filo se disturbate; finestrelle traslucide."
+    lotta: "Bacillus thuringiensis; reti; alternare i prodotti per evitare resistenze."
+  inat:leptinotarsa_decemlineata:
+    descrizione: "Dorifora della patata, coleottero."
+    danno: "Adulti e larve defogliano patata e melanzana."
+    generazioni: "1-2 all'anno al Sud."
+    guarda: "Adulto giallo con 10 strisce nere; larve rosso-arancio panciute con puntini neri; uova arancioni sotto le foglie."
+    lotta: "Raccolta manuale negli orti; Bacillus thuringiensis var. tenebrionis; insetticidi alla soglia."
+  inat:gonocerus_acuteangulatus:
+    descrizione: "Cimice del nocciolo, coreide bruno-rossiccio."
+    danno: "Punture sulle nocciole: frutti vuoti o cimiciati dal sapore amaro."
+    generazioni: "1-2 all'anno."
+    guarda: "Cimice allungata bruno-rossiccia con angoli del torace appuntiti."
+    simili:
+      - "Cimice asiatica: marmorizzata grigia, antenne a bande bianche."
+    lotta: "Monitoraggio con frappage; insetticidi secondo il Disciplinare del nocciolo."
+  inat:tranzschelia_pruni_spinosae:
+    descrizione: "Ruggine del susino e del pesco, fungo."
+    danno: "Le foglie cadono in estate: piante indebolite."
+    guarda: "Macchie gialle angolose sopra e pustole polverose bruno-ruggine sotto le foglie."
+    lotta: "Rame o zolfo dopo la raccolta negli attacchi ripetuti."
+  inat:erysiphe_pisi:
+    descrizione: "Oidio del pisello e delle leguminose, fungo."
+    guarda: "Polvere bianca su foglie, steli e baccelli."
+    lotta: "Varietà tolleranti; zolfo."
+  inat:peronospora_viciae:
+    descrizione: "Peronospora della fava e del pisello, oomicete."
+    danno: "Foglie che ingialliscono e seccano, meno baccelli."
+    guarda: "Macchie gialle sopra e muffa grigio-violacea sotto le foglie, con tempo fresco e umido."
+    lotta: "Rotazioni, semine non fitte, seme sano."
