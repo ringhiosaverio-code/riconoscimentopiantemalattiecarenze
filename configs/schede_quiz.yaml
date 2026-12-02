@@ -490,3 +490,287 @@ schede:
       - "Marciume da funghi: muffa o odore, non sempre all'apice."
     calabria: Con irrigazioni irregolari ed estate calda.
     lotta: Irrigazione regolare, evitare eccesso di azoto e salinità; calcio fogliare sui frutti in accrescimento.
+  # ------------------------------------------------------------------ secondo gruppo (2 dicembre 2026)
+  inat:cryphonectria_parasitica:
+    descrizione: "Cancro corticale del castagno, fungo. Entra da ferite della corteccia e forma cancri che circondano rami e fusto."
+    danno: "Il ramo oltre il cancro secca: perdita di chioma e produzione; nei polloni giovani può uccidere il fusto."
+    guarda: "Corteccia arrossata e depressa o fessurata, con pustole arancio (picnidi); sotto la corteccia ventagli di micelio color crema; foglie secche che restano attaccate al ramo."
+    simili:
+      - "Mal dell'inchiostro (Phytophthora): marciume al colletto e sulle radici, essudato nerastro, deperimento di tutta la pianta."
+    calabria: "Diffuso nei castagneti della Sila, delle Serre e dell'Aspromonte; oggi spesso con ceppi ipovirulenti che guariscono i cancri."
+    lotta: "Potare e bruciare i rami con cancri virulenti; favorire i ceppi ipovirulenti (cancri cicatrizzanti); disinfettare gli attrezzi; evitare ferite."
+  inat:dryocosmus_kuriphilus:
+    descrizione: "Cinipide galligeno del castagno, piccolo imenottero. Le larve vivono in galle su gemme, foglie e germogli."
+    danno: "Le galle bloccano lo sviluppo dei germogli: meno fiori e castagne, piante indebolite."
+    generazioni: "1 all'anno; adulti in estate, solo femmine."
+    guarda: "Galle tondeggianti verdi o rosate su germogli e foglie in primavera, poi secche e legnose."
+    calabria: "Arrivato in Calabria nel 2009, oggi contenuto in gran parte dei castagneti."
+    lotta: "Lotta biologica con il parassitoide Torymus sinensis, rilasciato dalle Regioni; nessun insetticida efficace."
+  inat:erwinia_amylovora:
+    descrizione: "Colpo di fuoco batterico di pero, melo, nespolo e cotogno, organismo regolamentato."
+    danno: "Fiori, germogli e rami seccano in pochi giorni; può uccidere piante giovani."
+    guarda: "Germogli che seccano curvandosi a pastorale, fiori e foglie bruni che restano attaccati come bruciati, goccioline di essudato."
+    simili:
+      - "Danni da gelo: colpiscono tutto il lato esposto, senza pastorale né essudato."
+    calabria: "Segnalazioni sporadiche su pero e nespolo; va segnalato al Servizio fitosanitario."
+    lotta: "Segnalazione; potatura 40-50 cm sotto il sintomo con disinfezione; rame in fioritura dove ammesso; varietà poco sensibili."
+  inat:monilinia_fructigena:
+    alias: [inat:monilinia_laxa]
+    descrizione: "Monilia o marciume bruno delle drupacee e pomacee, fungo."
+    danno: "Marcisce i frutti in campo e in magazzino; su albicocco e ciliegio fa seccare fiori e rametti."
+    guarda: "Frutti con marciume bruno e cuscinetti di muffa grigio-ocra in cerchi concentrici; frutti mummificati sulla pianta."
+    calabria: "Su pesco, albicocco, ciliegio e susino, con piogge in fioritura e in maturazione."
+    lotta: "Togliere i frutti mummificati e i rametti secchi; evitare ferite ai frutti (insetti, grandine); fungicidi in fioritura e prima della raccolta secondo il Disciplinare."
+  inat:leveillula_taurica:
+    alias: [pepper_powdery_mildew]
+    descrizione: "Oidio delle solanacee (Leveillula taurica), fungo che vive anche dentro la foglia."
+    danno: "Le foglie ingialliscono e cadono: frutti scottati dal sole e produzione minore."
+    guarda: "Macchie gialle sulla pagina superiore e muffa bianca polverulenta sotto."
+    simili:
+      - "Peronospora: macchie acquose e muffa grigia, con tempo umido."
+    calabria: "Frequente su peperone e pomodoro in serra e in estate."
+    lotta: "Zolfo e fungicidi in alternanza FRAC; arieggiare le serre."
+  inat:bremia_lactucae:
+    descrizione: "Peronospora della lattuga (Bremia lactucae), oomicete."
+    danno: "Foglie con macchie gialle e necrotiche: cespi non vendibili."
+    guarda: "Macchie gialle angolose limitate dalle nervature, con muffa bianca sotto."
+    calabria: "Nelle lattughe di pieno campo e serra in autunno-primavera."
+    lotta: "Varietà resistenti, rotazioni, evitare bagnature lunghe; rame e antiperonosporici secondo il Disciplinare."
+  inat:venturia_inaequalis:
+    alias: [apple_scab]
+    descrizione: "Ticchiolatura del melo, fungo."
+    danno: "Macchie e croste su foglie e frutti: frutti deformi e invendibili, caduta delle foglie."
+    guarda: "Macchie vellutate verde-oliva, poi brune, su foglie e frutti; croste e spaccature sui frutti."
+    lotta: "Fungicidi preventivi in base alle piogge infettanti in primavera; raccolta o trinciatura delle foglie cadute."
+  inat:venturia_pyrina:
+    descrizione: "Ticchiolatura del pero, fungo."
+    danno: "Frutti con croste e spaccature, foglie che cadono."
+    guarda: "Macchie vellutate olivacee su foglie e frutti, croste sui rametti."
+    lotta: "Come per il melo: fungicidi preventivi con le piogge primaverili; eliminare foglie cadute."
+  inat:podosphaera_pannosa:
+    descrizione: "Mal bianco del pesco (e della rosa), fungo."
+    danno: "Frutti con macchie biancastre e rugginose, germogli deformati."
+    guarda: "Feltro bianco su germogli, foglie e frutticini, poi macchie rugginose sui frutti."
+    lotta: "Zolfo e fungicidi dalla scamiciatura; potare i germogli colpiti."
+  inat:phyllosticta_ampelicida:
+    alias: [Grape___Black_rot]
+    descrizione: "Marciume nero della vite (black rot), fungo."
+    danno: "Gli acini diventano neri e mummificati: perdita del grappolo."
+    guarda: "Macchie rotonde bruno-rossastre sulle foglie con puntini neri; acini neri e raggrinziti."
+    simili:
+      - "Peronospora: acini grigi o bruni senza puntini neri, muffa bianca."
+    lotta: "Eliminare i grappoli mummificati; fungicidi attivi anche sul black rot (Disciplinare)."
+  inat:elsinoe_ampelina:
+    descrizione: "Antracnosi della vite, fungo."
+    danno: "Germogli, foglie e acini con lesioni: grappoli rovinati, tralci deboli."
+    guarda: "Macchie a occhio di uccello sugli acini (centro grigio, bordo scuro); lesioni infossate sui germogli."
+    lotta: "Rame alla ripresa vegetativa; eliminare i tralci colpiti con la potatura."
+  inat:erysiphe_corylacearum:
+    descrizione: "Oidio del nocciolo (Erysiphe corylacearum), specie arrivata in Europa di recente."
+    danno: "Foglie coperte e ingiallite, caduta precoce: meno nocciole l'anno dopo."
+    guarda: "Muffa bianca sulla pagina superiore delle foglie da inizio estate."
+    lotta: "Zolfo e fungicidi ammessi dal Disciplinare dall'inizio dei sintomi."
+  inat:cucumovirus_cmv:
+    descrizione: "Virus del mosaico del cetriolo (CMV), colpisce molte orticole; trasmesso dagli afidi."
+    danno: "Piante nane e deformate, frutti piccoli, maculati o deformi."
+    guarda: "Mosaico verde chiaro e scuro, foglie ristrette a filo o bollose; frutti con macchie ad anello."
+    simili:
+      - "Carenze: sintomi simmetrici e diffusi, senza deformazioni."
+    lotta: "Piante sane, reti contro gli afidi, eliminare piante infette ed erbe ospiti; non si cura."
+  inat:cerotelium_fici:
+    descrizione: "Ruggine del fico, fungo."
+    danno: "Le foglie ingialliscono e cadono in estate: frutti che maturano male."
+    guarda: "Piccole pustole arancio-brune sotto le foglie, macchie gialle-brune sopra."
+    lotta: "Raccogliere le foglie cadute; rame in caso di attacchi ripetuti."
+  inat:emaravirus_fici:
+    descrizione: "Mosaico del fico (virus FMV), trasmesso da un acaro eriofide."
+    danno: "Foglie deformate e frutti che cadono; piante meno produttive."
+    guarda: "Chiazze gialle irregolari con bordo sfumato sulle foglie, deformazioni."
+    lotta: "Talee da piante sane; non si cura."
+  inat:puccinia_allii:
+    descrizione: "Ruggine dell'aglio e della cipolla, fungo."
+    danno: "Le foglie seccano presto: bulbi piccoli."
+    guarda: "Pustole arancio allungate sulle foglie."
+    lotta: "Rotazioni, eliminazione dei residui; fungicidi secondo il Disciplinare."
+  inat:uromyces_viciae_fabae:
+    descrizione: "Ruggine della fava, fungo."
+    danno: "Defogliazione e meno baccelli."
+    guarda: "Pustole bruno-ruggine su foglie e steli."
+    lotta: "Rotazioni, semine non troppo fitte; varietà tolleranti."
+  inat:hyaloperonospora_parasitica:
+    descrizione: "Peronospora delle crucifere (cavoli, rape, broccoli), oomicete."
+    danno: "Foglie e piantine colpite: piantine che muoiono in semenzaio."
+    guarda: "Macchie gialle sopra, muffa bianco-grigia sotto le foglie."
+    lotta: "Semenzai arieggiati, rotazioni; rame e antiperonosporici secondo il Disciplinare."
+  inat:albugo_candida:
+    descrizione: "Ruggine bianca delle crucifere, oomicete."
+    danno: "Deformazioni di foglie e fiori, di solito danno modesto."
+    guarda: "Pustole bianche lucide sotto le foglie, rigonfiamenti sui fusti fiorali."
+    lotta: "Rotazioni, eliminare le crucifere spontanee."
+  inat:erysiphe_cruciferarum:
+    descrizione: "Oidio delle crucifere, fungo."
+    guarda: "Muffa bianca polverulenta sulle foglie."
+    lotta: "Zolfo se necessario."
+  inat:ramularia_grevilleana:
+    descrizione: "Vaiolatura della fragola (Mycosphaerella fragariae), fungo."
+    danno: "Molte macchie riducono la foglia e il vigore della pianta."
+    guarda: "Piccole macchie rotonde con centro bianco-grigio e bordo rosso-violaceo."
+    lotta: "Varietà poco sensibili, eliminazione delle foglie vecchie, rame."
+  agml_citrusfruit:melanose:
+    descrizione: "Melanosi degli agrumi (Diaporthe citri), fungo che vive sul legno secco."
+    danno: "Frutti con puntini rugosi: scarto estetico."
+    guarda: "Puntini bruno-nerastri in rilievo, ruvidi al tatto, a volte a striscia (colata di pioggia)."
+    lotta: "Eliminare il secco dalla chioma con la potatura; rame dopo la caduta dei petali con piogge."
+  agml_citrusuat:Greasy_spot:
+    descrizione: "Macchia grassa degli agrumi (Zasmidium citri), fungo."
+    danno: "Caduta delle foglie e piante indebolite."
+    guarda: "Macchie gialle sopra e brune-grasse rialzate sotto la foglia."
+    lotta: "Raccolta delle foglie cadute; rame od olio minerale in estate dove serve."
+  agml_citrusuat:Texas_mite:
+    descrizione: "Acaro texano degli agrumi (Eutetranychus banksi)."
+    danno: "Foglie e frutti argentati o grigiastri, caduta di foglie con siccità."
+    guarda: "Puntinature lungo la nervatura centrale sopra la foglia, acari bruni piatti."
+    lotta: "Proteggere i fitoseidi; acaricidi solo oltre soglia."
+  citrus_anthracnose:
+    descrizione: "Antracnosi degli agrumi (Colletotrichum), fungo che approfitta di piante stressate."
+    danno: "Disseccamento di rametti, macchie e marciumi sui frutti, anche dopo la raccolta."
+    guarda: "Rametti secchi dalla punta con puntini neri; macchie brune infossate sui frutti."
+    simili:
+      - "Mal secco: legno arancio-rosato sotto la corteccia e foglie che cadono lasciando il picciolo."
+      - "Gommosi: lesioni con gomma al colletto e sul tronco."
+    lotta: "Togliere il secco, curare l'acqua e la nutrizione; rame dopo piogge e grandine."
+  agml_lemon:Sooty Mould:
+    alias: [inat:capnodium]
+    descrizione: "Fumaggine: funghi neri che crescono sulla melata di afidi, cocciniglie e aleurodidi."
+    danno: "La patina nera copre le foglie e riduce la fotosintesi; i frutti vanno lavati."
+    guarda: "Strato nero fuligginoso che si stacca strofinando; sotto, insetti che producono melata."
+    lotta: "Combattere l'insetto che produce la melata; lavaggi con sali potassici o olio minerale."
+  pepper_bacterial_spot:
+    descrizione: "Maculatura batterica del peperone e del pomodoro (Xanthomonas)."
+    danno: "Caduta delle foglie e frutti con croste: scarto commerciale."
+    guarda: "Piccole macchie scure acquose con alone giallo sulle foglie; croste rialzate sui frutti."
+    lotta: "Seme e piantine sani, rotazioni, evitare bagnature; rame preventivo."
+  tomato_mosaic_virus:
+    descrizione: "Mosaico del pomodoro (ToMV/ToBRFV), virus che si trasmette con contatto, attrezzi e seme."
+    danno: "Frutti macchiati, deformi o rugosi; piante meno produttive."
+    guarda: "Mosaico verde chiaro e scuro, foglie ristrette o bollose, frutti con macchie gialle o rugose."
+    simili:
+      - "TYLCV: foglie gialle arricciate a coppa, senza mosaico."
+    calabria: "Il ToBRFV è regolamentato: i sospetti in serra vanno segnalati al Servizio fitosanitario."
+    lotta: "Seme certificato, varietà resistenti, igiene di mani e attrezzi, eliminare le piante infette."
+  Tomato___Septoria_leaf_spot:
+    descrizione: "Septoriosi del pomodoro, fungo."
+    danno: "Defogliazione dal basso verso l'alto, frutti scottati."
+    guarda: "Tante macchie piccole con centro grigio chiaro e puntini neri."
+    lotta: "Rotazioni, eliminare i residui; fungicidi preventivi."
+  Tomato___Leaf_Mold:
+    descrizione: "Cladosporiosi del pomodoro (Passalora fulva), fungo delle serre umide."
+    danno: "Foglie che seccano in serra: produzione minore."
+    guarda: "Macchie gialle sopra e muffa vellutata verde-oliva sotto le foglie."
+    lotta: "Arieggiare la serra e ridurre l'umidità; varietà resistenti; fungicidi se necessario."
+  # insetti
+  inat:aphis_gossypii:
+    descrizione: "Afide del cotone o del melone, polifago; colonie verdi, gialle o nerastre."
+    danno: "Foglie accartocciate, melata e fumaggine; trasmette virus (CMV, ZYMV)."
+    generazioni: "Molte all'anno, anche d'inverno in serra."
+    guarda: "Colonie sotto le foglie giovani di cucurbitacee, agrumi e cotone; foglie arricciate."
+    calabria: "Molto comune su cucurbitacee e agrumi (clementine)."
+    lotta: "Coccinellidi, crisope e parassitoidi; aficidi solo oltre soglia; reti in serra."
+  inat:myzus_persicae:
+    descrizione: "Afide verde del pesco, polifago; vettore di molti virus."
+    danno: "Accartoccia le foglie del pesco in primavera; sulle orticole trasmette virus."
+    generazioni: "Molte all'anno."
+    guarda: "Foglie di pesco arrotolate con colonie verdi; colonie verdi sotto le foglie di orticole."
+    lotta: "Olio minerale a fine inverno sul pesco; aficidi oltre soglia; nemici naturali."
+  inat:cacopsylla_pyri:
+    descrizione: "Psilla del pero."
+    danno: "Molta melata e fumaggine su foglie e frutti; trasmette il fitoplasma del deperimento del pero."
+    generazioni: "4-6 all'anno."
+    guarda: "Neanidi gialle immerse in goccioline di melata sui germogli."
+    lotta: "Caolino e olio minerale a fine inverno; antocoridi; insetticidi selettivi oltre soglia."
+  inat:drosophila_suzukii:
+    descrizione: "Moscerino dei piccoli frutti, depone nei frutti sani in maturazione."
+    danno: "Frutti molli che marciscono: ciliegie, fragole, piccoli frutti, uva."
+    generazioni: "Molte all'anno."
+    guarda: "Frutti con piccoli fori e polpa che collassa; maschi con una macchia scura sulle ali."
+    lotta: "Raccolta frequente, eliminazione dei frutti caduti, reti, trappole; insetticidi solo secondo il Disciplinare."
+  inat:empoasca_vitis:
+    descrizione: "Cicalina verde della vite."
+    danno: "Bordi delle foglie arrossati o ingialliti e secchi: meno zuccheri nell'uva."
+    generazioni: "3 all'anno."
+    guarda: "Piccole cicaline verdi sotto le foglie che saltano di lato; margini fogliari arrossati."
+    lotta: "Soglia del Disciplinare (forme giovanili per foglia); di solito non serve intervenire."
+  inat:capnodis_tenebrionis:
+    descrizione: "Capnode, coleottero buprestide delle drupacee."
+    danno: "Le larve scavano nel colletto e nelle radici: piante che deperiscono e muoiono, soprattutto giovani."
+    generazioni: "1 ogni 1-2 anni."
+    guarda: "Adulto nero opaco con macchie bianche sul torace; piante giovani che seccano in estate."
+    calabria: "Grave su albicocco, susino, ciliegio e mandorlo negli ambienti caldi e asciutti."
+    lotta: "Irrigazione (le uova e le larve giovani muoiono nel terreno umido), raccolta degli adulti, nematodi entomopatogeni."
+  inat:zeuzera_pyrina:
+    alias: [inat:cossus_cossus]
+    descrizione: "Rodilegno giallo (e rodilegno rosso), lepidotteri le cui larve scavano gallerie nel legno."
+    danno: "Rami e giovani piante si spezzano o seccano."
+    generazioni: "1 ogni 1-2 anni."
+    guarda: "Fori con rosura ed escrementi alla base dei rami, rami che seccano."
+    lotta: "Confusione o cattura massale con feromoni; eliminare i rami colpiti; fil di ferro nelle gallerie."
+  inat:metcalfa_pruinosa:
+    descrizione: "Metcalfa, flatide polifago."
+    danno: "Molta cera e melata con fumaggine; raramente danni diretti."
+    generazioni: "1 all'anno."
+    guarda: "Neanidi coperte di cera bianca sui germogli, adulti grigi a forma di farfallina."
+    lotta: "Lotta biologica con Neodryinus typhlocybae; di solito nessun insetticida."
+  inat:icerya_purchasi:
+    descrizione: "Cocciniglia cotonosa australiana, sugli agrumi e piante ornamentali."
+    danno: "Melata, fumaggine e indebolimento della pianta."
+    generazioni: "2-3 all'anno."
+    guarda: "Femmine rosse con grande ovisacco bianco scanalato sui rami."
+    lotta: "Coccinella Rodolia cardinalis, che la controlla quasi sempre da sola."
+  inat:lepidosaphes_beckii:
+    descrizione: "Cocciniglia a virgola degli agrumi."
+    danno: "Scudetti su frutti e rami: frutti scartati, rami che seccano."
+    generazioni: "3 all'anno."
+    guarda: "Scudetti allungati bruni a forma di virgola."
+    lotta: "Olio minerale estivo, nemici naturali (Aphytis lepidosaphes)."
+  inat:chrysomphalus_dictyospermi:
+    descrizione: "Cocciniglia bianca rossa degli agrumi."
+    danno: "Come la cocciniglia rossa forte: scudetti sui frutti, rami indeboliti."
+    generazioni: "3-4 all'anno."
+    guarda: "Scudetti rotondi bruno scuri con centro chiaro."
+    lotta: "Olio minerale estivo, Aphytis."
+  inat:ceroplastes_rusci:
+    descrizione: "Cocciniglia del fico, con scudo ceroso bianco-rosato a placche."
+    danno: "Melata e fumaggine, rami indeboliti."
+    generazioni: "2 all'anno."
+    guarda: "Scudi cerosi a stella su rami e foglie del fico."
+    lotta: "Olio minerale sulle neanidi; potatura dei rami molto infestati."
+  inat:anarsia_lineatella:
+    descrizione: "Anarsia, lepidottero delle drupacee."
+    danno: "Le larve rodono i germogli in primavera e i frutti in estate."
+    generazioni: "3-4 all'anno."
+    guarda: "Germogli che appassiscono in punta con un foro; frutti con galleria vicino al peduncolo."
+    lotta: "Confusione sessuale, trappole a feromone; Bacillus thuringiensis."
+  inat:grapholita_molesta:
+    descrizione: "Tignola orientale del pesco."
+    danno: "Germogli che seccano e frutti bacati."
+    generazioni: "4-5 all'anno."
+    guarda: "Germogli appassiti con gomma ed escrementi; frutti con gallerie verso il nocciolo."
+    lotta: "Confusione sessuale, trappole; insetticidi oltre soglia."
+  inat:nezara_viridula:
+    descrizione: "Cimice verde, polifaga."
+    danno: "Punture su frutti e baccelli: deformazioni e macchie."
+    generazioni: "3-4 all'anno al Sud."
+    guarda: "Adulti verdi uniformi; neanidi nere con macchie bianche e rosse."
+    lotta: "Controllo delle erbe ospiti; parassitoide delle uova Trissolcus basalis."
+  inat:philaenus_spumarius:
+    descrizione: "Sputacchina, cicalina vettore della Xylella fastidiosa."
+    danno: "Di per sé poco dannosa; il rischio è la trasmissione della Xylella."
+    generazioni: "1 all'anno."
+    guarda: "In primavera schiuma bianca sulle erbe con la neanide dentro; adulti marroni che saltano."
+    lotta: "Lavorazioni o trinciature in primavera per eliminare le neanidi sulle erbe, nelle zone a rischio Xylella."
+  inat:rhynchophorus_ferrugineus:
+    descrizione: "Punteruolo rosso delle palme, coleottero curculionide."
+    danno: "Le larve svuotano la cima della palma, che muore."
+    generazioni: "3-4 all'anno."
+    guarda: "Ciuffo centrale piegato o caduto, foglie rosicchiate, rosura fibrosa; adulto rossiccio con rostro."
+    lotta: "Ispezioni, trattamenti alla chioma, nematodi entomopatogeni, abbattimento e distruzione delle palme morte."
