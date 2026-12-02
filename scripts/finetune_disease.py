@@ -78,10 +78,12 @@ def select(rows, classes):
                             for j in (v if len(v) <= tetto(src) else rng.sample(v, tetto(src))))
     cap = TRAIN_CAP.get(HEAD)
     if cap:
-        by = defaultdict(list)
-        for i in idx["train"]:
-            by[rows[i][HEAD]].append(i)
-        idx["train"] = sorted(j for v in by.values() for j in (rng.sample(v, cap) if len(v) > cap else v))
+        # insetti: tetto per classe in train e (più basso) in validazione e test, foto di campo comprese
+        for split, n in (("train", cap), ("val", SOURCE_CAP["val"]), ("test", SOURCE_CAP["test"])):
+            by = defaultdict(list)
+            for i in idx[split]:
+                by[rows[i][HEAD]].append(i)
+            idx[split] = sorted(j for v in by.values() for j in (rng.sample(v, n) if len(v) > n else v))
     for split, n in (("train", PV_TRAIN), ("val", PV_VAL), ("test", PV_VAL // 2)):
         pv = [i for i in idx[split] if rows[i]["source"] == "plantvillage"]
         keep = set(rng.sample(pv, min(n, len(pv))))
@@ -210,6 +212,8 @@ def main():
     HEAD = args.head
     TOK_DIR = TOK_DIR / f"{HEAD}_blocco{SPLIT_AT}"
     SOURCE_CAP["train"] = args.train_cap
+    if HEAD == "pest":
+        TRAIN_CAP["pest"] = args.train_cap
     SOURCE_CAP["val"], SOURCE_CAP["test"] = args.val_cap, args.test_cap
     CAMPO_CAP.update({"train": args.campo_cap, "val": args.val_campo_cap})
     ENS_DIR = ROOT / args.ensemble_dir

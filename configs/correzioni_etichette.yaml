@@ -1,5 +1,6 @@
-nota: 'Etichette delle foto di addestramento corrette a vista (2 dicembre 2026). Foto scelte perché le 10 foto più simili avevano quasi tutte un''altra etichetta; controllate una per una. Solo foto di train:
-  le foto di prova restano come sono. classe: nuova etichetta; null: foto tolta (troppo piccola, sfocata, con scritte o pannelli, sintomo non visibile).'
+nota: 'Etichette delle foto di addestramento corrette a vista (2 dicembre 2026; secondo controllo: sana e carenze, agrumi, cucurbitacee, vite, Colletotrichum, Botrytis, insetti simili). Foto scelte perché
+  le 10 foto più simili avevano quasi tutte un''altra etichetta; controllate una per una. Solo foto di train: le foto di prova restano come sono. classe: nuova etichetta; null: foto tolta (troppo piccola,
+  sfocata, con scritte o pannelli, sintomo non visibile).'
 correzioni:
   external/images/plantdoc/train/38_0.jpg:
     da: tomato_early_blight
@@ -59,6 +60,7 @@ correzioni:
     da: Tomato___Leaf_Mold
     a: null
   external/images/plantdoc/train/508_3.jpg:
+    testa: disease
     da: tomato_mosaic_virus
     a: null
   external/images/plantdoc/train/508_4.jpg:
@@ -83,12 +85,14 @@ correzioni:
     da: Tomato___Leaf_Mold
     a: null
   external/images/plantdoc/train/2772_0.jpg:
+    testa: disease
     da: tomato_mosaic_virus
     a: null
   external/images/plantdoc/train/2772_2.jpg:
     da: tomato_mosaic_virus
     a: null
   external/images/plantdoc/train/2772_3.jpg:
+    testa: disease
     da: tomato_mosaic_virus
     a: null
   external/images/plantdoc/train/2772_4.jpg:
@@ -98,6 +102,7 @@ correzioni:
     da: tomato_early_blight
     a: null
   external/images/plantdoc/train/2901_1.jpg:
+    testa: disease
     da: tomato_mosaic_virus
     a: null
   external/images/plantdoc/train/2967_2.jpg:
@@ -243,4 +248,232 @@ correzioni:
     a: null
   external/images/plantwild/train/005906.jpg:
     da: tomato_early_blight
+    a: null
+  external/images/agml_eggplant/train/000130.jpg:
+    testa: disease
+    da: healthy
+    a: agml_eggplant:Mosaic Virus Disease
+  external/images/agml_eggplant/train/000597.jpg:
+    testa: disease
+    da: healthy
+    a: agml_eggplant:Mosaic Virus Disease
+  external/images/plantwild/train/005595.jpg:
+    testa: disease
+    da: zucchini_powdery_mildew
+    a: powdery_mildew_grapevine
+  external/images/bugwood/botrytis_cinerea/5610760.jpg:
+    testa: disease
+    da: inat:botrytis_cinerea
+    a: plantwild:plum pocket disease
+  external/images/inat_calabria/palomena_prasina/763532391.jpg:
+    testa: pest
+    da: inat:palomena_prasina
+    a: inat:gonocerus_acuteangulatus
+  external/images/plantdoc/train/4481_0.jpg:
+    testa: disease
+    da: zucchini_powdery_mildew
+    a: null
+  external/images/plantdoc/train/5472_0.jpg:
+    testa: disease
+    da: zucchini_powdery_mildew
+    a: null
+  external/images/plantdoc/train/7386_5.jpg:
+    testa: disease
+    da: tomato_mosaic_virus
+    a: null
+  external/images/agml_chili/train/000213.jpg:
+    testa: disease
+    da: disturbo_nutrizionale
+    a: null
+  external/images/agml_citrusuat/train/000012.jpg:
+    testa: disease
+    da: agml_citrusuat:Citrus_leafminer
+    a: null
+  external/images/agml_citrusfruit/train/000210.jpg:
+    testa: disease
+    da: agml_lemon:Citrus Canker
+    a: null
+  external/images/agml_citrusfruit/train/000215.jpg:
+    testa: disease
+    da: agml_lemon:Citrus Canker
+    a: null
+  external/images/agml_citrusfruit/train/000219.jpg:
+    testa: disease
+    da: agml_lemon:Citrus Canker
+    a: null
+  external/images/agml_potatoblight/train/healthy/02073.jpg:
+    testa: disease
+    da: healthy
+    a: null
+  external/images/plantwild/train/003519.jpg:
+    testa: disease
+    da: zucchini_powdery_mildew
+    a: null
+  external/images/plantwild/train/004013.jpg:
+    testa: disease
+    da: grapevine_downy_mildew
+    a: null
+  external/images/plantwild/train/004050.jpg:
+    testa: disease
+    da: grapevine_downy_mildew
+    a: null
+  external/images/plantwild/train/004193.jpg:
+    testa: disease
+    da: grapevine_downy_mildew
+    a: null
+  external/images/plantwild/train/004324.jpg:
+    testa: disease
+    da: plantwild:grape leaf spot
+    a: null
+  external/images/plantwild/train/004334.jpg:
+    testa: disease
+    da: plantwild:grape leaf spot
+    a: null
+  external/images/plantwild/train/004341.jpg:
+    testa: disease
+    da: plantwild:grape leaf spot
+    a: null
+  external/images/plantwild/train/004346.jpg:
+    testa: disease
+    da: plantwild:grape leaf spot
+    a: null
+  external/images/plantwild/train/004349.jpg:
+    testa: disease
+    da: plantwild:grape leaf spot
+    a: null
+  external/images/plantwild/train/004363.jpg:
+    testa: disease
+    da: plantwild:grape leaf spot
+    a: null
+  external/images/plantwild/train/004370.jpg:
+    testa: disease
+    da: plantwild:grape leaf spot
+    a: null
+  external/images/plantwild/train/006308.jpg:
+    testa: disease
+    da: tomato_mosaic_virus
+    a: null
+  external/images/plantwild/train/008626.jpg:
+    testa: disease
+    da: zucchini_powdery_mildew
+    a: null
+  external/images/bugwood/botrytis_cinerea/5607090.jpg:
+    testa: disease
+    da: inat:botrytis_cinerea
+    a: null
+  external/images/bugwood/botrytis_cinerea/5435626.jpg:
+    testa: disease
+    da: inat:botrytis_cinerea
+    a: null
+  external/images/bugwood/colletotrichum_acutatum/1263081.jpg:
+    testa: disease
+    da: inat:colletotrichum
+    a: null
+  external/images/bugwood/colletotrichum_gloeosporioides/5492261.jpg:
+    testa: disease
+    da: inat:colletotrichum
+    a: null
+  external/images/bugwood/pseudoperonospora_cubensis/5602661.jpg:
+    testa: disease
+    da: cucurbit_downy_mildew
+    a: null
+  external/images/inat_calabria/botrytis_cinerea/667890695.jpg:
+    testa: disease
+    da: inat:botrytis_cinerea
+    a: null
+  external/images/inat_calabria/colletotrichum/731033601.jpg:
+    testa: disease
+    da: inat:colletotrichum
+    a: null
+  external/images/inat_calabria/colletotrichum/467673325.jpg:
+    testa: disease
+    da: inat:colletotrichum
+    a: null
+  external/images/inat_calabria/colletotrichum/259255983.jpg:
+    testa: disease
+    da: inat:colletotrichum
+    a: null
+  external/images/inat_calabria/colletotrichum/257071453.jpg:
+    testa: disease
+    da: inat:colletotrichum
+    a: null
+  external/images/inat_calabria/plasmopara_viticola/656025105.jpg:
+    testa: disease
+    da: grapevine_downy_mildew
+    a: null
+  external/images/inat_calabria/plasmopara_viticola/461342725.jpg:
+    testa: disease
+    da: grapevine_downy_mildew
+    a: null
+  external/images/inat_calabria/plasmopara_viticola/381444085.jpg:
+    testa: disease
+    da: grapevine_downy_mildew
+    a: null
+  external/images/inat_calabria/podosphaera_xanthii/744925643.jpg:
+    testa: disease
+    da: zucchini_powdery_mildew
+    a: null
+  external/images/arsac_pdf/arsac14870_001_000.jpg:
+    testa: disease
+    da: inat:colletotrichum
+    a: null
+  external/images/dispense_pdf/disp_e652b391_55_080_0.jpg:
+    testa: disease
+    da: inat:botrytis_cinerea
+    a: null
+  external/images/dispense_pdf/disp_8f8404af_040_126_0.jpg:
+    testa: disease
+    da: tomato_yellow_leaf_curl
+    a: null
+  external/images/phytomed_pdf/phytomed_607_007_000_1.jpg:
+    testa: disease
+    da: inat:colletotrichum
+    a: null
+  external/images/observation/bactrocera_oleae/4935123455.jpg:
+    testa: pest
+    da: inat:bactrocera_oleae
+    a: null
+  external/images/inat_calabria/aphis_fabae/698336959.jpg:
+    testa: pest
+    da: inat:aphis_fabae
+    a: null
+  external/images/inat_calabria/bactrocera_oleae/585185646.jpg:
+    testa: pest
+    da: inat:bactrocera_oleae
+    a: null
+  external/images/inat_calabria/ceroplastes_sinensis/572068699.jpg:
+    testa: pest
+    da: inat:ceroplastes_sinensis
+    a: null
+  external/images/inat_calabria/ceroplastes_sinensis/366328749.jpg:
+    testa: pest
+    da: inat:ceroplastes_sinensis
+    a: null
+  external/images/inat_calabria/lichtensia_viburni/677187437.jpg:
+    testa: pest
+    da: inat:lichtensia_viburni
+    a: null
+  external/images/inat_calabria/lichtensia_viburni/630073183.jpg:
+    testa: pest
+    da: inat:lichtensia_viburni
+    a: null
+  external/images/inat_calabria/nezara_viridula/765081659.jpg:
+    testa: pest
+    da: inat:nezara_viridula
+    a: null
+  external/images/inat_calabria/palomena_prasina/763897136.jpg:
+    testa: pest
+    da: inat:palomena_prasina
+    a: null
+  external/images/inat_calabria/planococcus_citri/174378388.jpg:
+    testa: pest
+    da: inat:planococcus_citri
+    a: null
+  external/images/inat_calabria/saissetia_oleae/570454350.jpg:
+    testa: pest
+    da: inat:saissetia_oleae
+    a: null
+  external/images/inat_calabria/saissetia_oleae/200933463.jpg:
+    testa: pest
+    da: inat:saissetia_oleae
     a: null

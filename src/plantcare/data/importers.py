@@ -1076,11 +1076,12 @@ def applica_correzioni(path: Path | None = None) -> tuple[int, int]:
     rows, corrette, tolte = [], 0, 0
     for r in csv.DictReader(open(path, encoding="utf-8")):
         c = corr.get(r["path"])
-        if c and r["split"] == "train" and r.get("disease") == c.get("da"):
+        campo = (c or {}).get("testa", "disease")  # lettore a cui si riferisce la correzione (malattie o insetti)
+        if c and r["split"] == "train" and r.get(campo) == c.get("da"):
             if c.get("a") is None:
                 tolte += 1
                 continue
-            r["disease"] = c["a"]
+            r[campo] = c["a"]
             corrette += 1
         rows.append(r)
     tmp = path.with_suffix(".tmp")
