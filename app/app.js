@@ -605,6 +605,10 @@
         if (r.rimosse && r.rimosse.length) h += '<p class="warn"><strong>Non più nell\'elenco del Disciplinare ' + esc(fd.versione || fd.anno) + ':</strong> ' +
           esc(r.rimosse.map(function (x) { return typeof x === 'string' ? x : x.s + ' (c\'era nella versione di ' + x.v + ')'; }).join(', ')) + '. Prima di usare scorte di magazzino verifica l\'autorizzazione del prodotto.</p>';
         if (r.sostanze.some(function (x) { return /rame/i.test(x.s); }) && D.rame[r.coltura]) h += '<p class="muted">' + esc(D.rame[r.coltura]) + '</p>';
+        var alt = altriPerRiga(r);
+        if (alt.length) h += '<p><strong>Anche da altri fornitori (Mormino):</strong> ' + alt.map(function (g) {
+          return '<a href="' + esc(g.pagina) + '" target="_blank" rel="noopener">' + esc(g.nome) + '</a> (' + esc(g.sostanza) + ', ' + esc(g.dose) + ' indicativi)'; }).join(', ') +
+          '. <span class="muted">Dal catalogo del fornitore: verifica in etichetta che l\'avversità sia indicata.</span></p>';
         h += '<p class="muted">Fonte: <a href="' + esc(fd.url) + '" target="_blank" rel="noopener">' + esc(fd.titolo) + '</a>, pag. ' + r.pagina + '. Il raggruppamento in biologici, naturali e di sintesi è dell\'app; lo stato UE delle sostanze è quello della banca dati dei pesticidi della Commissione europea.</p></div>';
       });
       if (ent.u.length) {
@@ -1469,6 +1473,19 @@
     for (var i = 0; i < list.length; i++) { r -= w(list[i]); if (r <= 0) return list[i]; }
     return list[list.length - 1];
   }
+  // Chiavi che rendono due classi la stessa risposta: stesso nome, stessa specie scientifica (es. "Rogna
+  // dell'olivo (Pseudomonas savastanoi pv. savastanoi)" e "Rogna (Pseudomonas savastanoi)"), stessa voce della
+  // tassonomia o alias nelle schede del quiz. Due così non devono comparire insieme tra le risposte.
+  function chiaviEquivalenti(head, label) {
+    var c = classOf(head, label), nome = nameOf(head, label), out = ['n:' + nome.toLowerCase()];
+    var m = /\(([A-Z][a-z]+ [a-z]+)/.exec(nome) || /\(([A-Z][a-z]+ [a-z]+)/.exec(c.name || '');
+    if (m) out.push('s:' + m[1].toLowerCase());
+    if (/^inat:[a-z]+_[a-z]+$/.test(label)) out.push('s:' + label.slice(5).replace('_', ' '));
+    if (c.taxonomy_id) out.push('t:' + c.taxonomy_id);
+    var A = (DATA.quizTips || {}).alias || {};
+    if (A[label]) out.push('a:' + A[label]);
+    return out;
+  }
   function nextQuestion() {
     ready.then(function () {
       var cat = $('q-cat').value;
@@ -1509,10 +1526,11 @@
         var same = others.filter(function (l) { return labels[l] === item.plant; });
         if (same.length >= 3) others = same;
       }
-      var opts = [item.label], seen = {}; seen[nameOf(item.head, item.label)] = true;
+      var opts = [item.label], seen = {};
+      chiaviEquivalenti(item.head, item.label).forEach(function (k) { seen[k] = true; });
       shuffle(others).forEach(function (l) {
-        var n = nameOf(item.head, l);
-        if (opts.length < 4 && !seen[n]) { opts.push(l); seen[n] = true; }
+        var ks = chiaviEquivalenti(item.head, l);
+        if (opts.length < 4 && !ks.some(function (k) { return seen[k]; })) { opts.push(l); ks.forEach(function (k) { seen[k] = true; }); }
       });
       if (opts.length < 4) { $('q-text').textContent = 'Classi insufficienti: scegli un\'altra categoria.'; return; }
       qCur = { item: item, opts: shuffle(opts) };
@@ -1571,6 +1589,22 @@
     });
     return out;
   }
+  // Agrofarmaci di altri fornitori (Mormino) con una sostanza della riga del Disciplinare e la coltura nella scheda
+  function altriPerRiga(r) {
+    var F = (DATA.quizTips || {}).fornitori; if (!F) return [];
+    var sost = r.sostanze.map(function (x) { return x.s.toLowerCase(); }).join(' | '), col = r.coltura.toUpperCase(), out = [];
+    (F.agrofarmaci || []).forEach(function (a) {
+      if (!a.sostanze.some(function (k) { return sost.indexOf(k === 'rame' ? 'ram' : k) >= 0; })) return;
+      var dose = null;
+      Object.keys(a.dosi || {}).forEach(function (g) { if (!dose && new RegExp(F.gruppi_colture[g] || g).test(col)) dose = a.dosi[g]; });
+      if (dose) out.push({ nome: a.nome, pagina: a.pagina, fornitore: F.fonti[a.fornitore].nome, sostanza: a.sostanze.join(' + '), dose: dose });
+    });
+    return out;
+  }
+  function concimiPer(label) {
+    var F = (DATA.quizTips || {}).fornitori;
+    return F && F.concimi && F.concimi[label] ? F.concimi[label].map(function (c) { return Object.assign({ fonte: F.fonti[c.fornitore].nome }, c); }) : [];
+  }
   function schedaQuiz(item) {
     var T = DATA.quizTips || {}, sc = (T.schede || {})[item.label] || {}, c = classOf(item.head, item.label), sez = [];
     var add = function (tit, testo) { if (testo) sez.push('<p><strong>' + tit + ':</strong> ' + testo + '</p>'); };
@@ -1596,7 +1630,7 @@
     // lotta: principi dalla scheda, poi criteri e sostanze del Disciplinare (o lo schema delle carenze)
     var lotta = [];
     if (sc.lotta) lotta.push(esc(sc.lotta));
-    var D = DATA.difesa, e = D && D.classi[item.head + '|' + item.label], viste = {}, gowan = {};
+    var D = DATA.difesa, e = D && D.classi[item.head + '|' + item.label], viste = {}, gowan = {}, altri = {};
     if (e) Object.keys(e).forEach(function (k) {
       e[k].r.forEach(function (i) {
         if (viste[i] || Object.keys(viste).length >= 2) return; viste[i] = 1;
@@ -1605,14 +1639,23 @@
           .map(function (x) { return x.s.replace(/[()]/g, '').trim() + (x.t === 'sintesi' ? '' : ' (' + x.t + ')'); });
         var crit = (r.criteri || '').replace(/\s+/g, ' ');
         lotta.push('<em>Disciplinare Calabria, ' + esc(r.coltura.charAt(0) + r.coltura.slice(1).toLowerCase()) + '</em>: ' +
-          esc(crit.length > 280 ? crit.slice(0, 280) + '…' : crit) + (sost.length ? ' Sostanze ammesse: ' + esc(sost.slice(0, 10).join(', ')) + '.' : ''));
+          esc(crit) + (sost.length ? ' Sostanze ammesse: ' + esc(sost.slice(0, 10).join(', ')) + '.' : ''));
         gowanPerRiga(r).forEach(function (g) { if (!gowan[g.nome]) gowan[g.nome] = g; });
+        altriPerRiga(r).forEach(function (g) { if (!altri[g.nome]) altri[g.nome] = g; });
       });
     });
     var gl = Object.keys(gowan).map(function (k) { return gowan[k]; });
     if (gl.length) lotta.push('<strong>Prodotti Gowan utili</strong> (registrati sulla coltura, con una sostanza ammessa dal Disciplinare): ' +
       gl.slice(0, 6).map(function (g) { return '<a href="' + esc(g.pagina) + '" target="_blank" rel="noopener">' + esc(g.nome) + '</a> (' + esc(g.sostanza) + ')'; }).join(', ') +
       '. Controlla in etichetta che l\'avversità sia indicata, la dose e l\'intervallo di sicurezza; la scheda Consigli li ordina per fase.');
+    var al = Object.keys(altri).map(function (k) { return altri[k]; });
+    if (al.length) lotta.push('<strong>Altri prodotti (Mormino)</strong> con una sostanza ammessa e la coltura in etichetta: ' +
+      al.slice(0, 5).map(function (g) { return '<a href="' + esc(g.pagina) + '" target="_blank" rel="noopener">' + esc(g.nome) + '</a> (' + esc(g.sostanza) + ', ' + esc(g.dose) + ' indicativi)'; }).join(', ') +
+      '. Verifica in etichetta avversità e dose.');
+    var cz = item.head === 'deficiency' ? concimiPer(item.label) : [];
+    if (cz.length) lotta.push('<strong>Concimi utili</strong> (Mormino, AIFAR): ' +
+      cz.map(function (c) { return '<a href="' + esc(c.pagina) + '" target="_blank" rel="noopener">' + esc(c.nome) + '</a> (' + esc(c.fonte) + ': ' + esc(c.contenuto) + ')'; }).join('; ') +
+      '. Dose secondo l\'etichetta e il piano di concimazione basato sulle analisi.');
     var K = item.head === 'deficiency' && DATA.carenze && DATA.carenze[item.label];
     if (K && !sc.lotta) lotta.push(esc(K.forma) + '.');
     if (lotta.length) sez.push('<p><strong>Lotta:</strong></p><ul><li>' + lotta.join('</li><li>') + '</li></ul>');
@@ -1683,7 +1726,8 @@
   function answer(choice) {
     if (!qCur) return;
     var q = qCur; qCur = null;
-    var right = choice === q.item.label;
+    var kq = chiaviEquivalenti(q.item.head, q.item.label);
+    var right = choice === q.item.label || chiaviEquivalenti(q.item.head, choice).some(function (k) { return kq.indexOf(k) >= 0; });
     Array.prototype.forEach.call($('q-opts').children, function (b, i) {
       b.disabled = true;
       if (q.opts[i] === q.item.label) b.classList.add('ok'); else if (q.opts[i] === choice) b.classList.add('ko');

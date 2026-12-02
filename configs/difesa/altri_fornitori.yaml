@@ -1,0 +1,108 @@
+# Prodotti di altri fornitori richiesti dall'utente (2 dicembre 2026), dai cataloghi pubblicati sui loro siti:
+# - Pasq. Mormino & Figlio (Termini Imerese, PA), www.mormino.it/catalogo: agrofarmaci a base di rame e zolfo
+#   (con colture e dosi indicative della scheda) e concimi;
+# - AIFAR Agrochimica (Ronco Scrivia, GE), www.aifar.it/shop: solo concimi e correttivi (nessun agrofarmaco).
+# Uso nell'app: un agrofarmaco compare nella "lotta" solo se la sua sostanza è ammessa dal Disciplinare per
+# quell'avversità e la sua scheda indica la coltura (gruppi qui sotto); un concime compare nelle carenze
+# dell'elemento che contiene. Le dosi sono quelle "indicative" del catalogo: vale sempre l'etichetta autorizzata
+# (verificare la registrazione nella banca dati dei prodotti fitosanitari del Ministero della Salute).
+fonti:
+  mormino: {nome: "Pasq. Mormino & Figlio", catalogo: "https://www.mormino.it/catalogo/", letto: "2026-12-02"}
+  aifar: {nome: "AIFAR Agrochimica", catalogo: "https://www.aifar.it/shop/", letto: "2026-12-02"}
+
+# gruppo di colture della scheda del prodotto -> espressione regolare sulla coltura del Disciplinare (maiuscolo)
+gruppi_colture:
+  VITE: "VITE"
+  OLIVO: "OLIVO"
+  AGRUMI: "AGRUMI|ARANCIO|LIMONE|MANDARINO|CLEMENTIN"
+  POMACEE: "MELO|PERO|NESPOLO|COTOGNO"
+  NESPOLO: "NESPOLO"
+  DRUPACEE: "PESCO|NETTARIN|ALBICOCCO|CILIEGIO|SUSINO"
+  ACTINIDIA: "ACTINIDIA|KIWI"
+  FRUTTA A GUSCIO: "NOCCIOLO|MANDORLO|CASTAGNO|NOCE"
+  NOCCIOLO: "NOCCIOLO"
+  MANDORLO: "MANDORLO"
+  SOLANACEE: "POMODORO|MELANZANA|PEPERONE|PATATA"
+  POMODORO: "POMODORO"
+  MELANZANA: "MELANZANA"
+  ORTAGGI: "POMODORO|MELANZANA|PEPERONE|PATATA|ZUCCHIN|CETRIOLO|MELONE|ANGURIA|COCOMERO|LATTUGA|CAVOL|BROCCOL|CIPOLLA|AGLIO|CARCIOFO|FAGIOL|PISELLO|FAVA|SEDANO|FINOCCHIO|SPINACI|BIETOLA"
+  ORTAGGI A FRUTTO: "POMODORO|MELANZANA|PEPERONE|ZUCCHIN|CETRIOLO|MELONE|ANGURIA|COCOMERO"
+  CUCURBITACEE: "ZUCCHIN|CETRIOLO|MELONE|ANGURIA|COCOMERO|ZUCCA"
+  CAVOLI: "CAVOL|BROCCOL"
+  LEGUMI: "FAGIOL|PISELLO|FAVA|CECE|LENTICCHIA"
+  PATATA: "PATATA"
+  FRAGOLA: "FRAGOLA"
+  CEREALI: "FRUMENTO|GRANO|ORZO|AVENA|MAIS"
+
+agrofarmaci:
+  - {fornitore: mormino, nome: "CUPRIN", pagina: "https://www.mormino.it/prodotto/cuprin/", sostanze: [rame], frac: "M01",
+     composizione: "rame metallo 14% (ossicloruro), polvere bagnabile",
+     bersagli: "peronospora, funghi e batteri sensibili al rame",
+     dosi: {VITE: "400-500 g/hl", MELANZANA: "450-500 g/hl", POMODORO: "450-500 g/hl"}}
+  - {fornitore: mormino, nome: "CUPRIZOL", pagina: "https://www.mormino.it/prodotto/cuprizol/", sostanze: [rame, zolfo], frac: "M01 + M02",
+     composizione: "rame metallo 20% (ossicloruro) e zolfo, pasta fluida",
+     bersagli: "malattie sensibili al rame e oidi",
+     dosi: {VITE: "200-225 g/hl", POMACEE: "125-225 ml/hl", DRUPACEE: "225-300 ml/hl", AGRUMI: "180-225 ml/hl", OLIVO: "180-225 ml/hl",
+            ACTINIDIA: "200-500 ml/hl", FRUTTA A GUSCIO: "225-250 ml/hl", SOLANACEE: "150-300 ml/hl", ORTAGGI: "200-300 ml/hl",
+            CAVOLI: "200-300 ml/hl", LEGUMI: "200-300 ml/hl", PATATA: "250-300 ml/hl", FRAGOLA: "150-175 ml/hl"}}
+  - {fornitore: mormino, nome: "CUTHIOL", pagina: "https://www.mormino.it/prodotto/cuthiol/", sostanze: [rame, zolfo], frac: "M01 + M02",
+     composizione: "rame metallo 20% (ossicloruro) e zolfo, pasta fluida",
+     bersagli: "malattie sensibili al rame e oidi",
+     dosi: {VITE: "200-225 ml/hl", POMACEE: "125-225 ml/hl", DRUPACEE: "225-300 ml/hl", AGRUMI: "180-225 ml/hl", OLIVO: "180-225 ml/hl",
+            ACTINIDIA: "200-500 ml/hl", FRUTTA A GUSCIO: "225-250 ml/hl", SOLANACEE: "150-300 ml/hl", ORTAGGI: "200-300 ml/hl",
+            CAVOLI: "200-300 ml/hl", LEGUMI: "200-300 ml/hl", PATATA: "250-300 ml/hl", FRAGOLA: "150-175 ml/hl"}}
+  - {fornitore: mormino, nome: "LIQUIZOL M/Platinum", pagina: "https://www.mormino.it/prodotto/liquizol-m-platinum/", sostanze: [zolfo], frac: "M02",
+     composizione: "zolfo 49,5% (670 g/l), pasta fluida",
+     bersagli: "oidi; collaterale su eriofidi di vite, nocciolo e pomodoro, ticchiolatura delle pomacee e del nespolo, ruggine delle drupacee",
+     dosi: {VITE: "200-375 ml/hl", DRUPACEE: "250-400 ml/hl", POMACEE: "180-300 ml/hl", AGRUMI: "200-225 ml/hl", OLIVO: "200-225 ml/hl",
+            NOCCIOLO: "200-225 ml/hl", FRAGOLA: "200-250 ml/hl", ORTAGGI: "150-225 ml/hl", CAVOLI: "150-200 ml/hl", PATATA: "150-225 ml/hl",
+            CEREALI: "585-1125 ml/hl"}}
+  - {fornitore: mormino, nome: "ZOLFO SPRUZZABILE", pagina: "https://www.mormino.it/prodotto/zolfo-spruzzabile-mormino/", sostanze: [zolfo], frac: "M02",
+     composizione: "zolfo 91%, polvere bagnabile",
+     bersagli: "oidi; collaterale su erinosi e ticchiolatura",
+     dosi: {VITE: "200-300 g/hl", ORTAGGI: "150-200 g/hl", POMACEE: "180-250 g/hl", DRUPACEE: "200-400 g/hl", AGRUMI: "150-200 g/hl",
+            CAVOLI: "150-200 g/hl", NOCCIOLO: "250-300 g/hl", OLIVO: "150-185 g/hl", CEREALI: "700-1650 g/hl", PATATA: "150-200 g/hl",
+            FRAGOLA: "150-200 g/hl"}}
+  - {fornitore: mormino, nome: "SULFURENE", pagina: "https://www.mormino.it/prodotto/sulfurene/", sostanze: [zolfo], frac: "M02",
+     composizione: "zolfo 35% e bentonite, polvere secca da impolverare",
+     bersagli: "oidi; contenimento di ticchiolatura e ruggine; azione essiccante sulla muffa grigia dell'uva",
+     dosi: {VITE: "25-30 kg/ha", POMACEE: "20-25 kg/ha", DRUPACEE: "25-30 kg/ha", NESPOLO: "20-25 kg/ha", ORTAGGI: "20-30 kg/ha",
+            AGRUMI: "25-30 kg/ha", NOCCIOLO: "20-25 kg/ha", FRAGOLA: "20-25 kg/ha"}}
+  - {fornitore: mormino, nome: "ZOLFO VENTILATO STELLA RAMATO", pagina: "https://www.mormino.it/prodotto/zolfo-ventilato-stella-ramato-s/", sostanze: [zolfo, rame], frac: "M02 + M01",
+     composizione: "zolfo 95-97% e rame 0,5-0,8% (ossicloruro), polvere secca (versioni B e S)",
+     bersagli: "oidio e peronospora della vite; collaterale su erinosi e acariosi, ticchiolatura delle pomacee, ruggine delle drupacee, eriofide rugginoso del pomodoro",
+     dosi: {VITE: "25 kg/ha", POMODORO: "25 kg/ha", MELANZANA: "25 kg/ha", DRUPACEE: "25 kg/ha", POMACEE: "25 kg/ha", CUCURBITACEE: "25 kg/ha"}}
+  - {fornitore: mormino, nome: "ZOLFO VENTILATO STELLA SCORREVOLE", pagina: "https://www.mormino.it/prodotto/zolfo-ventilato-stella-scorrevole/", sostanze: [zolfo], frac: "M02",
+     composizione: "zolfo 98,5%, polvere secca",
+     bersagli: "oidi; eriofidi della vite (erinosi e acariosi), eriofide del nocciolo, eriofide rugginoso del pomodoro, ticchiolature",
+     dosi: {VITE: "25 kg/ha", ORTAGGI A FRUTTO: "25 kg/ha", DRUPACEE: "25 kg/ha", POMACEE: "25 kg/ha", MANDORLO: "25 kg/ha", NOCCIOLO: "25 kg/ha"}}
+
+# concimi per le carenze (classe del lettore delle carenze -> prodotti che apportano l'elemento)
+concimi:
+  carenza_di_ferro:
+    - {fornitore: mormino, nome: "Ferro Magnesio", pagina: "https://www.mormino.it/prodotto/ferro-magnesio/", contenuto: "ferro 10% (in parte chelato EDTA), MgO 3%"}
+    - {fornitore: aifar, nome: "FERROCHELATO", pagina: "https://www.aifar.it/shop/catalogo-prodotti-in-vendita/32-57-ferrochelato.html", contenuto: "ferro chelato EDTA, per via fogliare"}
+    - {fornitore: aifar, nome: "FERQUEL", pagina: "https://www.aifar.it/shop/catalogo-prodotti-in-vendita/40-70-ferquel.html", contenuto: "ferro 6% chelato EDDHA, al terreno (terreni calcarei)"}
+  carenza_di_magnesio:
+    - {fornitore: mormino, nome: "Mg Act+", pagina: "https://www.mormino.it/prodotto/mg-act/", contenuto: "MgO 15% con ferro, manganese e zinco"}
+    - {fornitore: mormino, nome: "Ferro Magnesio", pagina: "https://www.mormino.it/prodotto/ferro-magnesio/", contenuto: "MgO 3% e ferro 10%"}
+    - {fornitore: aifar, nome: "Magnesio chelato", pagina: "https://www.aifar.it/shop/catalogo-prodotti-in-vendita/33-59-magnesio-chelato.html", contenuto: "magnesio chelato"}
+  carenza_di_zinco:
+    - {fornitore: mormino, nome: "Mg Act+", pagina: "https://www.mormino.it/prodotto/mg-act/", contenuto: "zinco 0,5% con magnesio, ferro e manganese"}
+    - {fornitore: aifar, nome: "MICRAL", pagina: "https://www.aifar.it/shop/catalogo-prodotti-in-vendita/31-55-micral.html", contenuto: "boro, rame, ferro, manganese, molibdeno e zinco, per via fogliare"}
+  carenza_di_manganese:
+    - {fornitore: mormino, nome: "Mg Act+", pagina: "https://www.mormino.it/prodotto/mg-act/", contenuto: "manganese 0,5% con magnesio, ferro e zinco"}
+    - {fornitore: aifar, nome: "MICRAL", pagina: "https://www.aifar.it/shop/catalogo-prodotti-in-vendita/31-55-micral.html", contenuto: "microelementi tra cui manganese, per via fogliare"}
+  carenza_di_calcio:
+    - {fornitore: mormino, nome: "FitoFood Ca", pagina: "https://www.mormino.it/prodotto/fitofood-ca/", contenuto: "CaO 15% e azoto 10%"}
+    - {fornitore: mormino, nome: "Calcio Azoto Plus", pagina: "https://www.mormino.it/prodotto/calcio-azoto-plus/", contenuto: "CaO 17% e azoto nitrico 11%"}
+    - {fornitore: aifar, nome: "MAGNOCAL", pagina: "https://www.aifar.it/shop/catalogo-prodotti-in-vendita/46-76-magnocal.html", contenuto: "calcio e magnesio con microelementi (spaccature dei frutti, marciume apicale)"}
+  carenza_di_azoto:
+    - {fornitore: mormino, nome: "Ferti M N30", pagina: "https://www.mormino.it/prodotto/fertimn30/", contenuto: "azoto 30% (nitrico, ammoniacale, ureico)"}
+    - {fornitore: mormino, nome: "Nithiol", pagina: "https://www.mormino.it/prodotto/nithiol/", contenuto: "azoto ureico 15,3% e zolfo"}
+  carenza_di_potassio:
+    - {fornitore: aifar, nome: "LEAFKAL", pagina: "https://www.aifar.it/shop/catalogo-prodotti-in-vendita/49-80-leafkal.html", contenuto: "sali potassici complessati, per via fogliare"}
+    - {fornitore: aifar, nome: "BEST 15-5-30", pagina: "https://www.aifar.it/shop/catalogo-prodotti-in-vendita/44-73-best-15-5-30.html", contenuto: "NPK 15-5-30, ricco di potassio"}
+  sintomi_di_carenza:
+    - {fornitore: aifar, nome: "MICRAL", pagina: "https://www.aifar.it/shop/catalogo-prodotti-in-vendita/31-55-micral.html", contenuto: "miscela di microelementi, per via fogliare (solo dopo l'analisi fogliare)"}
+    - {fornitore: mormino, nome: "Fito Food B10", pagina: "https://www.mormino.it/prodotto/fitofood-bio10/", contenuto: "boro 10% (se l'analisi indica boro)"}

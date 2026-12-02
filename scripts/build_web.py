@@ -243,6 +243,15 @@ def pest_name(raw: str, ip_en: dict, ip_it: dict) -> str:
     return ip_it.get(k) or en[:1].upper() + en[1:]
 
 
+def alias_quiz() -> dict:
+    """Classi del quiz che sono lo stesso problema (alias delle schede): classe -> classe principale."""
+    out = {}
+    for label, sc in (load_yaml(ROOT / "configs" / "schede_quiz.yaml").get("schede") or {}).items():
+        for k in [label] + list(sc.get("alias") or []):
+            out[k] = label
+    return out
+
+
 def schede_quiz() -> dict:
     """Schede del quiz (configs/schede_quiz.yaml): una voce per classe, con gli alias risolti."""
     out = {}
@@ -437,6 +446,9 @@ def main() -> None:
               ensure_ascii=False)
     tips = load_yaml(ROOT / "configs" / "quiz_tips.yaml")
     tips["schede"] = schede_quiz()
+    tips["alias"] = alias_quiz()
+    # prodotti Mormino (rame, zolfo) e concimi Mormino e AIFAR per le carenze (configs/difesa/altri_fornitori.yaml)
+    tips["fornitori"] = load_yaml(ROOT / "configs" / "difesa" / "altri_fornitori.yaml")
     json.dump(tips, open(APP / "data" / "quiz_tips.json", "w", encoding="utf-8"), ensure_ascii=False)
     # schemi del calendario per le carenze nutrizionali (app/calendario.js)
     json.dump(load_yaml(ROOT / "configs" / "difesa" / "carenze_calendario.yaml"),
