@@ -1,0 +1,44 @@
+"""Valuta un modello web (ONNX + readers.json) come il browser, per fonte, sulle foto di test."""
+import csv, json, random, sys
+from collections import defaultdict
+import numpy as np, onnxruntime as ort
+from PIL import Image
+from pathlib import Path
+root = Path('/home/user/riconoscimentopiantemalattiecarenze')
+model, readers = sys.argv[1], json.load(open(sys.argv[2]))
+heads = [h for h in ('plant', 'disease', 'deficiency', 'pest') if h in readers]
+cls = {h: [c['label'] for c in readers[h]['classes']] for h in heads}
+mean = np.array([0.485, 0.456, 0.406], np.float32); std = np.array([0.229, 0.224, 0.225], np.float32)
+def prep(p):
+    im = Image.open(p).convert('RGB'); w, h = im.size; s = min(w, h)
+    im = im.crop(((w - s) // 2, (h - s) // 2, (w - s) // 2 + s, (h - s) // 2 + s)).resize((224, 224), Image.BILINEAR)
+    a = ((np.asarray(im, np.float32) / 255 - mean) / std).transpose(2, 0, 1)
+    return np.stack([a, a[:, :, ::-1]])
+rows = [r for r in csv.DictReader(open(root / sys.argv[4] if len(sys.argv) > 4 else root / 'data/processed/manifest_v2_A.csv')) if r['split'] == 'test']
+rng = random.Random(0); by = defaultdict(list)
+for r in rows: by[r['source']].append(r)
+ip = defaultdict(list)
+for r in by['ip102']: ip[r['pest']].append(r)
+sets = {'plantdoc': by['plantdoc'], 'plantwild': by['plantwild'], 'inatag': by['inatag'],
+        'plantvillage': rng.sample(by['plantvillage'], 400),
+        'ip102': [x for _, v in sorted(ip.items()) for x in rng.sample(v, min(25, len(v)))],
+        'inat_calabria': rng.sample(by['inat_calabria'], min(700, len(by['inat_calabria']))),
+        'fieldvitis': by['fieldvitis'], 'contributi': by['contributi'],
+        'diamos': by['diamos'], 'vinevirus': by['vinevirus'],
+        'agml_orange': rng.sample(by['agml_orange'], min(400, len(by['agml_orange']))),
+        'agml_cucumber': by['agml_cucumber'], 'agml_watermelon': by['agml_watermelon'],
+        'bugwood': by['bugwood'], 'observation': by['observation'], 'verificate': by['verificate'], 'aperti': by['aperti'], 'danni': by['danni'], 'inat_colture': by['inat_colture']}
+sets = {k: v for k, v in sets.items() if v}
+so = ort.SessionOptions(); so.intra_op_num_threads = 4
+s = ort.InferenceSession(model, so); names = [o.name for o in s.get_outputs()]
+out = {}
+for sname, rs in sets.items():
+    res = {h: [0, 0] for h in heads}
+    for r in rs:
+        o = dict(zip(names, s.run(None, {'image': prep(root / 'data' / r['path'])})))
+        for h in heads:
+            if r.get(h) and r[h] in cls[h] and h in o:
+                res[h][0] += int(o[h].mean(0).argmax() == cls[h].index(r[h])); res[h][1] += 1
+    out[sname] = {h: (round(c / n, 4), n) for h, (c, n) in res.items() if n}
+    print(f"{sname:13s} " + " ".join(f"{h}={c/n:.3f}(n={n})" for h, (c, n) in res.items() if n), flush=True)
+if len(sys.argv) > 3: json.dump(out, open(sys.argv[3], 'w'), indent=1)
