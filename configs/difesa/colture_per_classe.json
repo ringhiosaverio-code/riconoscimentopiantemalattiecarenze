@@ -156,7 +156,8 @@
 "citrus_limon"
 ],
 "agml_lemon:Sooty Mould": [
-"citrus_limon"
+"citrus_limon",
+"mangifera_indica"
 ],
 "agml_lemon:Spider Mites": [
 "citrus_limon"
@@ -488,7 +489,10 @@
 "capsicum_annuum",
 "citrus_limon",
 "citrus_sinensis",
-"solanum_lycopersicum"
+"cucumis_sativus",
+"olea_europaea",
+"solanum_lycopersicum",
+"solanum_melongena"
 ],
 "eggplant_phomopsis_blight": [
 "solanum_melongena"
@@ -518,6 +522,7 @@
 "ficus_carica",
 "fragaria_ananassa",
 "malus_domestica",
+"mangifera_indica",
 "musa_spp",
 "prunus_avium",
 "prunus_domestica",
@@ -561,6 +566,7 @@
 "altro:leguminose",
 "annona_cherimola",
 "capsicum_annuum",
+"carica_papaya",
 "citrus_limon",
 "citrus_reticulata",
 "citrus_sinensis",
@@ -568,6 +574,7 @@
 "cucurbita_pepo",
 "fragaria_ananassa",
 "malus_domestica",
+"mangifera_indica",
 "musa_spp",
 "olea_europaea",
 "persea_americana",
@@ -680,6 +687,15 @@
 "maize_northern_leaf_blight": [
 "zea_mays"
 ],
+"mango:cancro_batterico": [
+"mangifera_indica"
+],
+"mango:disseccamento": [
+"mangifera_indica"
+],
+"mango:oidio": [
+"mangifera_indica"
+],
 "peach_bacterial_spot": [
 "prunus_domestica",
 "prunus_persica"
@@ -696,6 +712,21 @@
 ],
 "pepper_powdery_mildew": [
 "capsicum_annuum"
+],
+"phytophthora:colletto": [
+"actinidia_chinensis",
+"carica_papaya",
+"castanea_sativa",
+"citrus_limon",
+"citrus_reticulata",
+"citrus_sinensis",
+"fragaria_ananassa",
+"malus_domestica",
+"olea_europaea",
+"persea_americana",
+"prunus_armeniaca",
+"prunus_dulcis",
+"prunus_persica"
 ],
 "plantwild:banana anthracnose": [
 "musa_spp"
@@ -782,6 +813,11 @@
 ],
 "powdery_mildew_grapevine": [
 "vitis_vinifera"
+],
+"sintomi_di_carenza": [
+"cucumis_sativus",
+"solanum_lycopersicum",
+"solanum_melongena"
 ],
 "tomato_early_blight": [
 "solanum_lycopersicum",

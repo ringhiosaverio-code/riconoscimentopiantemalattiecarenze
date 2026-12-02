@@ -423,6 +423,37 @@ non si cambia: il giro successivo deve recuperare il cancro del castagno. Rimedi
 mal dell'inchiostro su castagno, e in futuro anche la misura per classe (media delle classi) di Bugwood, accanto
 a quella per foto.
 
+## 18. Giri S e T: carenze di orticole e olivo, Phytophthora ripulita (2 dicembre 2026) - pubblicato T
+
+S: dati di R più le carenze OLID (pomodoro, cetriolo, melanzana) con la nuova classe carenza di potassio, le
+figure di articoli e dispense (che prima per un errore non entravano: configs/verificate/articoli_*.json), 30
+foto dai PDF dell'utente. Su Bugwood S aveva lo stesso calo di R (74,6 contro 82,9 di O), sempre per il cancro
+del castagno. Il foglio delle foto della classe phytophthora:colletto ha mostrato la causa: le foto di
+iNaturalist del genere Phytophthora erano quasi tutte cancri con colature su querce, faggi e ontani (P. ramorum,
+P. alni), non gommosi delle colture. T le toglie e tiene solo le specie delle colture (P. citrophthora,
+palmivora, cactorum) e le gommosi verificate; aggiunge 15 foto verificate della ricerca automatica.
+
+| prova (browser) | O | T |
+|---|---|---|
+| PlantDoc malattie / coltura | 79,8 / 90,9 | 80,0 / 90,7 |
+| PlantWild malattie | 84,2 | 84,6 |
+| iNatAg coltura | 80,6 | 78,6 |
+| Bugwood malattie (per foto / con la coltura / media delle classi) | 82,9 / 88,4 / 64,9 | 81,2 / 88,4 / 68,9 |
+| malattie calabresi (iNaturalist) | 87,4 | 89,4 |
+| insetti calabresi (iNaturalist) | 87,0 | 85,5 |
+| verificate malattie / insetti | 47,8 / 40,7 | 52,7 / 46,3 |
+| virus della vite | 96,1 | 98,7 |
+| totale sulle stesse foto: coltura / malattie / insetti | 91,2 / 86,4 / 69,2 | 90,8 / 86,8 / 69,3 |
+
+Regole: PlantDoc entro 1 punto, prove di campo del Sud migliori (malattie calabresi +2,0, verificate +4,9 e
++5,6), totale entro 1 punto. Calibrazione: malattie 2,5%, coltura 0,4%, carenze 0,9%; gli insetti erano al
+4,0% e con la temperatura 0,83 (la migliore sulla validazione) scendono al 2,0%. iNatAg (-2,0) e insetti
+calabresi (-1,5) restano nel margine di 2 punti ammesso quando si aggiungono classi (10 colture, 5 malattie,
+la carenza di potassio). Classi nuove sulle foto di prova: colture 87,9% (437 su 497; kaki 72% e albicocco
+68% sotto la media), malattie del mango 100% (69 su 69), carenza di potassio 67% (12 su 18: indicazione
+preliminare, poche foto). Gli insetti calabresi (-1,5) non hanno classi nuove, ma il lettore degli insetti nel
+complesso non perde (+0,1) e migliora sulle foto degli esperti (+5,6) e su Bugwood (+1,1).
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:

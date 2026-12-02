@@ -993,7 +993,7 @@ def import_aperti(seed: int = 42) -> list[ManifestRow]:
             continue
         h = zlib.crc32(f"{seed}:{f['path']}".encode()) % 100
         split = "test" if h < 10 else ("val" if h < 20 else "train")
-        carenza = f["classe"].startswith("carenza_")  # foto di carenze: lettore delle carenze e "disturbo nutrizionale"
+        carenza = f["classe"].startswith("carenza_") or f["classe"] == "sintomi_di_carenza"  # foto di carenze: lettore delle carenze e "disturbo nutrizionale"
         rows.append(ManifestRow(path=f["path"], source="aperti", split=split, plant=f.get("pianta", ""),
                                 disease="disturbo_nutrizionale" if carenza else f["classe"],
                                 deficiency=f["classe"] if carenza else f.get("carenza", ""), organ=""))
