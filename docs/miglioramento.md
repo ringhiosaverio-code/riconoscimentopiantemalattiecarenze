@@ -399,6 +399,30 @@ Nell'app, quando un insetto è riconosciuto con sicurezza (80% o più) la diagno
 primo piano: coltura dedotta dalle piante ospiti (configs/ospiti_insetti.yaml) se il lettore della coltura
 propone una pianta che non lo ospita, "danno da insetto o acaro" al posto della malattia, causa insetto.
 
+## 17. Giri Q e R: colture tropicali, Phytophthora, carenze degli agrumi (1-2 dicembre 2026)
+
+Q: 47 colture (mango, papaya, passiflora, feijoa, kaki, nespolo, mandorlo, albicocco, carrubo, pistacchio),
+199 malattie (Phytophthora al colletto, oidio, cancro batterico e disseccamento del mango). R: dati di Q più le
+carenze degli agrumi di CitrusUAT e i contributi dell'utente. Nessuno dei due è pubblicato.
+
+| prova (browser, malattie) | O pubblicato | Q | R |
+|---|---|---|---|
+| PlantDoc | 79,8 | 77,8 | 79,6 |
+| Bugwood | 82,9 | 75,1 | 73,5 |
+| verificate (esperti) | 47,8 | 44,4 | 51,1 |
+| PlantVillage | 94,0 | - | 92,7 |
+| PlantWild | 84,2 | - | 85,1 |
+
+Le classi nuove funzionano (colture nuove 68-97%, malattie del mango 100%, Phytophthora 6 su 7), ma Bugwood
+perde troppo. Il confronto foto per foto di R con O spiega tutto il calo: 17 foto peggiorate, 0 migliorate,
+tutte di cancro corticale del castagno (Cryphonectria parasitica). È una sola classe, ma copre 133 delle 181
+foto di prova di Bugwood. Le foto peggiorate vanno al marciume del colletto da Phytophthora (8), alla
+verticillosi (5) e al mal dell'esca (2): sono tutti cancri o disseccamenti del tronco. Sul castagno la
+Phytophthora (mal dell'inchiostro) è una malattia vera, quindi la confusione ha un senso botanico, ma la regola
+non si cambia: il giro successivo deve recuperare il cancro del castagno. Rimedi: più foto di Cryphonectria e di
+mal dell'inchiostro su castagno, e in futuro anche la misura per classe (media delle classi) di Bugwood, accanto
+a quella per foto.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
