@@ -454,6 +454,38 @@ la carenza di potassio). Classi nuove sulle foto di prova: colture 87,9% (437 su
 preliminare, poche foto). Gli insetti calabresi (-1,5) non hanno classi nuove, ma il lettore degli insetti nel
 complesso non perde (+0,1) e migliora sulle foto degli esperti (+5,6) e su Bugwood (+1,1).
 
+## 19. Giro U: estrattore riaddestrato sulle malattie, etichette corrette a vista (2 dicembre 2026) - pubblicato U
+
+Tre prove per avvicinare il modello a come riconosce una persona esperta, tutte senza servizi esterni:
+
+1. **Conoscenza scritta (BioCLIP zero-shot).** Una frase per classe (nome scientifico, agente) confrontata con la
+   foto. Da sola: insetti 39%, malattie 9%; unita al modello non aggiunge niente (peso migliore sulla
+   validazione: 0). Non usata.
+2. **Guardare da vicino (5 riquadri ingranditi).** Peggio di 1-6 punti: il modello è addestrato su foto intere.
+   Non usata.
+3. **Riaddestrare gli ultimi 2 blocchi di DINOv2 sulle malattie** (scripts/finetune_disease.py, su CPU): 18.363
+   foto di addestramento (tetti per fonte e classe, foto di campo pesate x3), 5 epoche, poi fusione con i lettori
+   di T (peso 0,25 scelto sulla validazione). Usata.
+
+| malattie (browser, modello quantizzato) | T | U |
+|---|---|---|
+| PlantDoc | 80,0 | 80,5 |
+| PlantWild | 84,6 | 85,8 |
+| malattie calabresi (iNaturalist) | 89,4 | 91,3 |
+| Bugwood | 81,2 | 82,3 |
+| verificate (esperti) | 52,7 | 51,6 (1 foto su 93) |
+| Observation.org | 92,6 | 92,0 |
+| calibrazione (test dei lettori) | 3,3% | 2,3% |
+
+Coltura, carenze e insetti non cambiano (stessi lettori di T). Il modello web passa da 148 a 154 MB.
+
+**Etichette corrette a vista.** Per ogni foto di addestramento di PlantDoc e PlantWild delle classi più confuse
+(pomodoro, peperone, mais) si sono guardate le 10 foto più simili: 168 foto con quasi tutti i vicini di un'altra
+classe, controllate una per una. 15 etichette corrette (10 "alternaria" che mostrano macchie acquose grigie di
+peronospora, una con scritto LB; 2 "peronospora" con gli anelli dell'alternaria; mais), 66 foto tolte (minuscole,
+sfocate, con scritte o pannelli, sintomo non visibile). configs/correzioni_etichette.yaml, applicate solo al train
+da importers.applica_correzioni dal giro successivo: le foto di prova restano come sono.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
