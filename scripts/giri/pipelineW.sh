@@ -13,7 +13,7 @@ step() { local name=$1; shift; if [ -f "$ST/$name.done" ]; then log "già fatto:
 step correzioni python3 -c "from plantcare.data.importers import applica_correzioni; print(applica_correzioni())"
 step caratteristiche python3 scripts/giri/extract_new.py
 step bioclip python3 scripts/estrai_bioclip.py
-step plantnet python3 scripts/estrai_plantnet.py $PN --manifest data/processed/manifest_v2.csv
+step plantnet python3 scripts/estrai_plantnet.py $PN --manifest data/processed/manifest_v2.csv --solo-bioclip --fonti inatag,inat_colture,inat_sud
 step lettori env LETTORI_OUT=vW python3 scripts/lettori_plantnet.py --teste disease,pest,plant
 step distilla_malattie env DISTILLA_PN=1 DISTILLA_OUT=vW_distillato DISTILLA_MAESTRI=disease=models/vW python3 scripts/distilla_lettori.py --teste disease --allievi 3
 step distilla_altri env DISTILLA_PN=1 DISTILLA_OUT=vW_distillato DISTILLA_MAESTRI=pest=models/vW,plant=models/vW python3 scripts/distilla_lettori.py --teste pest,plant
