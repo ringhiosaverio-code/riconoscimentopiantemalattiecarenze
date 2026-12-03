@@ -6,7 +6,11 @@ browser) le classifica; quelle con una malattia o un danno probabile (non "piant
 diventano candidate da guardare a vista (scripts/foglio_contatti.py). Solo le foto confermate a vista entrano
 nell'addestramento, con l'etichetta controllata (configs/verificate/articoli_inat_sud.json).
 
+A ogni giro si saltano le foto già classificate nei giri precedenti (tutte*.json): con il modello nuovo si
+cercano i suoi errori rimasti (apprendimento attivo).
+
 Uso: PYTHONPATH=src python scripts/cerca_inat_sud.py MODELLO.onnx READERS.json [--per-coltura 150] [--soglia 0.6]
+     [--giro 2]
 """
 import argparse
 import json
@@ -33,6 +37,8 @@ STD = np.array([0.229, 0.224, 0.225], np.float32)
 def foto_note():
     """Identificativi delle foto di iNaturalist già presenti nelle altre fonti."""
     ids = set()
+    for f in OUT.glob("tutte*.json"):  # foto già classificate nei giri precedenti di questa ricerca
+        ids.update(x["photo_id"] for x in json.load(open(f, encoding="utf-8")))
     for m in ("inat_colture", "inat_calabria", "inat_quiz"):
         p = ROOT / "data" / "external" / m / "manifest.json"
         if not p.exists():
@@ -47,7 +53,7 @@ def foto_note():
 
 def osservazioni(taxon_id, n, note):
     out, page = [], 1
-    while len(out) < n and page <= 5:
+    while len(out) < n and page <= 10:
         params = {"taxon_id": taxon_id, "place_id": LUOGHI, "photo_license": ",".join(LICENSES), "per_page": 200,
                   "page": page, "order_by": "id", "order": "desc", "photos": "true"}
         res = json.loads(get(f"{API}/observations", params))["results"]
@@ -77,6 +83,7 @@ def main():
     ap.add_argument("readers")
     ap.add_argument("--per-coltura", type=int, default=150)
     ap.add_argument("--soglia", type=float, default=0.6)
+    ap.add_argument("--giro", default="", help="suffisso dei file di uscita (tutte<giro>.json, candidate<giro>.json)")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     note = foto_note()
@@ -115,9 +122,9 @@ def main():
                 x[h] = cls[h][i]; x[f"p_{h}"] = round(float(p[i]), 3)
             tutte.append(x)
         print(f"{coltura:28s} {len(fatte):4d} foto", flush=True)
-        json.dump(tutte, open(OUT / "tutte.json", "w", encoding="utf-8"), ensure_ascii=False)
+        json.dump(tutte, open(OUT / f"tutte{a.giro}.json", "w", encoding="utf-8"), ensure_ascii=False)
     cand = [x for x in tutte if x["disease"] != "healthy" and x["p_disease"] >= a.soglia]
-    json.dump(cand, open(OUT / "candidate.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(cand, open(OUT / f"candidate{a.giro}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     from collections import Counter
     print(len(tutte), "foto,", len(cand), "candidate con malattia o danno probabile")
     for k, v in Counter(x["disease"] for x in cand).most_common(40):

@@ -5,6 +5,10 @@ monilia, piante intere di fico per mosaico, fioriture di pero per colpo di fuoco
 interi per Xylella). Insegnano al lettore delle malattie a non dare falsi allarmi. Split per osservazione: un quarto
 nel test (fonte "inat_sud"), che misura quante piante sane vengono scambiate per malate.
 
+Le altre foto classificate (data/external/inat_sud/tutte*.json) con osservazione "research grade" (coltura confermata
+dalla comunità di iNaturalist) entrano solo per il lettore della coltura, senza etichetta di malattia: fiori, frutti,
+piante intere e tronchi delle colture del Sud.
+
 Uso: PYTHONPATH=src python scripts/import_inat_sud.py
 """
 import json
@@ -18,17 +22,29 @@ from plantcare.data.importers import DATA, ManifestRow, append_source  # noqa: E
 
 
 def main():
-    rows = []
+    rows, viste = [], set()
     for f in sorted((ROOT / "configs" / "verificate").glob("inat_sud_*.json")):
         for x in json.load(open(f, encoding="utf-8")):
             if not (DATA / x["path"]).exists():
                 continue
             split = "test" if zlib.crc32(f"42:{x['documento']}".encode()) % 100 < 25 else "train"
+            viste.add(x["path"])
             pest = x["testa"] == "pest"
             rows.append(ManifestRow(path=x["path"], source="inat_sud", split=split, plant=x.get("coltura") or "",
                                     disease="" if pest else x["classe"], pest=x["classe"] if pest else "",
                                     deficiency="", organ=""))
-    print(append_source("inat_sud", rows), "foto;", sum(r.split == "test" for r in rows), "di prova")
+    n_verificate = len(rows)
+    for f in sorted((DATA / "external" / "inat_sud").glob("tutte*.json")):
+        for x in json.load(open(f, encoding="utf-8")):
+            if x["path"] in viste or x.get("qualita") != "research" or not (DATA / x["path"]).exists():
+                continue
+            viste.add(x["path"])
+            doc = f"https://www.inaturalist.org/observations/{x['osservazione']}"
+            split = "test" if zlib.crc32(f"42:{doc}".encode()) % 100 < 25 else "train"
+            rows.append(ManifestRow(path=x["path"], source="inat_sud", split=split, plant=x["coltura"], disease="",
+                                    pest="", deficiency="", organ=""))
+    print(append_source("inat_sud", rows), "foto:", n_verificate, "verificate a vista,", len(rows) - n_verificate,
+          "solo coltura;", sum(r.split == "test" for r in rows), "di prova")
 
 
 if __name__ == "__main__":

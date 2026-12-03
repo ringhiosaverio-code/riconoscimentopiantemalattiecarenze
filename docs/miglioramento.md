@@ -547,6 +547,14 @@ modello ha imparato a non dare l'allarme. Bugwood perde 7 foto su 181 (malattie)
 Calibrazione con le temperature scelte sulla validazione: malattie 1,8% (T 0,7), insetti 2,9% (T 0,8),
 coltura 0,6%.
 
+**Verifica su foto nuove (secondo giro, apprendimento attivo).** 2.433 foto del Sud mai viste (fico, olivo, fico
+d'India, carrubo, mandorlo, nespolo, carciofo), classificate da V e da W: V dà l'allarme di malattia su 675
+(27,7%), W su 75 (3,1%), circa 9 volte meno. Delle 75 di W, guardate a vista: 49 piante sane (soprattutto fico
+intero ancora scambiato per mosaico, olivo per rogna o occhio di pavone), 1 vera cocciniglia sul fico d'India
+(macchie cerose bianche), le altre dubbie e scartate (configs/verificate/inat_sud_giro2.json). Le foto "research
+grade" dei due giri entrano anche per il lettore della coltura, senza etichetta di malattia (1.636 foto: fiori,
+frutti, piante intere, tronchi).
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
