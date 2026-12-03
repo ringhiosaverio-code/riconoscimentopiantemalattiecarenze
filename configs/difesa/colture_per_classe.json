@@ -516,16 +516,27 @@
 "altro:soia",
 "brassica_oleracea_italica",
 "capsicum_annuum",
+"ceratonia_siliqua",
 "citrus_limon",
 "citrus_sinensis",
+"corylus_avellana",
 "cucumis_sativus",
+"cucurbita_pepo",
+"cynara_cardunculus",
+"diospyros_kaki",
+"eriobotrya_japonica",
 "ficus_carica",
 "fragaria_ananassa",
+"lactuca_sativa",
 "malus_domestica",
 "mangifera_indica",
 "musa_spp",
+"olea_europaea",
+"opuntia_ficus_indica",
+"prunus_armeniaca",
 "prunus_avium",
 "prunus_domestica",
+"prunus_dulcis",
 "prunus_persica",
 "punica_granatum",
 "pyrus_communis",
@@ -613,12 +624,14 @@
 "altro:leguminose"
 ],
 "inat:gymnosporangium_sabinae": [
+"malus_domestica",
 "pyrus_communis"
 ],
 "inat:peronospora_viciae": [
 "altro:leguminose"
 ],
 "inat:podosphaera_pannosa": [
+"prunus_avium",
 "prunus_domestica",
 "prunus_persica"
 ],
