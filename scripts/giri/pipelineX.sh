@@ -2,7 +2,8 @@
 # Giro X: come W2 (stessi dati) con l'estrattore Pl@ntNet riaddestrato sui sintomi sul Mac dell'utente
 # (scripts/finetune_plantnet_mac.py: ultimi 4 blocchi, teste malattia con pianta sana, insetto, coltura).
 # Dal Mac arriva solo la parte riaddestrata (data/pesi/plantnet_sintomi_fp16.pt, scripts/delta_plantnet.py);
-# qui si ricompone il modello, si ricalcolano le caratteristiche e si riaddestrano i lettori. Riprendibile.
+# qui si ricompone il modello, si ricalcolano le caratteristiche e si riaddestrano i lettori, con le etichette
+# corrette a vista come il giro W3. Riprendibile.
 cd /home/user/riconoscimentopiantemalattiecarenze
 export PYTHONPATH=src
 ST=/home/user/pipeline_stateX; mkdir -p $ST
@@ -16,6 +17,7 @@ step() { local name=$1; shift; if [ -f "$ST/$name.done" ]; then log "già fatto:
   log "inizio: $name"; "$@" || { log "ERRORE $name"; exit 1; }; touch "$ST/$name.done"; log "fatto: $name"; }
 step componi bash -c "mkdir -p /home/user/plantclef/sintomi && python3 scripts/delta_plantnet.py componi $PN data/pesi/plantnet_sintomi_fp16.pt $PNFT"
 step plantnet_sintomi python3 scripts/estrai_plantnet.py $PNFT --manifest data/processed/manifest_v2.csv --solo-bioclip --fonti inatag,inat_colture,inat_sud
+step correzioni python3 -c "from plantcare.data.importers import applica_correzioni; print(applica_correzioni())"
 step lettori env LETTORI_OUT=vX python3 scripts/lettori_plantnet.py --teste disease,pest,plant
 step distilla_malattie env DISTILLA_PN=1 DISTILLA_OUT=vX_distillato DISTILLA_MAESTRI=disease=models/vX python3 scripts/distilla_lettori.py --teste disease --allievi 3
 step distilla_altri env DISTILLA_PN=1 DISTILLA_OUT=vX_distillato DISTILLA_MAESTRI=pest=models/vX,plant=models/vX python3 scripts/distilla_lettori.py --teste pest,plant
