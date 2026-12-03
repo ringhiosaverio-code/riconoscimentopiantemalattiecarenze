@@ -477,3 +477,135 @@ correzioni:
     testa: pest
     da: inat:saissetia_oleae
     a: null
+  # terzo controllo (3 dicembre 2026): foto con 8-10 vicine di un'altra classe, guardate una per una
+  external/images/plantwild/train/000021.jpg:
+    da: "Apple___Black_rot"
+    a: "Apple___Cedar_apple_rust"
+  external/images/plantwild/train/001981.jpg:
+    da: "Cherry_(including_sour)___Powdery_mildew"
+    a: "inat:podosphaera_pannosa"
+  external/images/plantwild/train/001984.jpg:
+    da: "Cherry_(including_sour)___Powdery_mildew"
+    a: "inat:podosphaera_pannosa"
+  external/images/plantwild/train/006625.jpg:
+    da: "plantwild:wheat bacterial leaf streak (black chaff)"
+    a: "plantwild:wheat head scab"
+  external/images/plantwild/train/006634.jpg:
+    da: "plantwild:wheat bacterial leaf streak (black chaff)"
+    a: "plantwild:wheat head scab"
+  external/images/plantwild/train/006636.jpg:
+    da: "plantwild:wheat bacterial leaf streak (black chaff)"
+    a: "plantwild:wheat head scab"
+  external/images/observation/taphrina_deformans/4459990408.jpg:
+    da: "peach_leaf_curl"
+    a: "plantwild:plum pocket disease"
+  external/images/observation/taphrina_pruni/4460601299.jpg:
+    da: "plantwild:plum pocket disease"
+    a: "peach_leaf_curl"
+  external/images/inat_calabria/encyrtidae/757263854.jpg:
+    testa: pest
+    da: "inat:encyrtidae"
+    a: "inat:linepithema_humile"
+  external/images/inat_calabria/encyrtidae/482868757.jpg:
+    testa: pest
+    da: "inat:encyrtidae"
+    a: "inat:euphyllura_olivina"
+  external/images/inat_calabria/encyrtidae/471082946.jpg:
+    testa: pest
+    da: "inat:encyrtidae"
+    a: "inat:linepithema_humile"
+  external/images/dispense_pdf/disp_be0ca017_067_053_0.jpg:
+    testa: pest
+    da: "inat:euphyllura_olivina"
+    a: "inat:metcalfa_pruinosa"
+  external/images/plantwild/train/000193.jpg:
+    da: "Apple___Cedar_apple_rust"
+    a: "inat:gymnosporangium_sabinae"
+  external/images/plantwild/train/000064.jpg:
+    da: "Apple___Black_rot"
+    a: null
+  external/images/plantwild/train/000914.jpg:
+    da: "plantwild:banana bunchy top"
+    a: null
+  external/images/plantwild/train/001944.jpg:
+    da: "cherry_leaf_spot"
+    a: null
+  external/images/plantwild/train/003588.jpg:
+    da: "agml_vegleaf:Eggplant Cercopora leaf spot"
+    a: null
+  external/images/plantwild/train/007282.jpg:
+    da: "plantwild:wheat loose smut"
+    a: null
+  external/images/plantwild/train/008141.jpg:
+    da: "plantwild:wheat stripe rust"
+    a: null
+  external/images/observation/pseudomonas_savastanoi/4989810839.jpg:
+    da: "inat:pseudomonas_savastanoi"
+    a: null
+  external/images/observation/taphrina_deformans/4462537141.jpg:
+    da: "peach_leaf_curl"
+    a: null
+  external/images/observation/pseudomonas_syringae/4989769988.jpg:
+    da: "inat:pseudomonas_syringae"
+    a: null
+  external/images/observation/cryphonectria_parasitica/6151845821.jpg:
+    da: "bw:cryphonectria_parasitica"
+    a: null
+  external/images/danni/tripidi/bw1327081.jpg:
+    da: "danno:tripidi"
+    a: null
+  external/images/bugwood/sclerotinia_sclerotiorum/5623611.jpg:
+    da: "inat:sclerotinia_sclerotiorum"
+    a: null
+  external/images/bugwood/phytophthora_capsici/1575152.jpg:
+    da: "bw:phytophthora_capsici"
+    a: null
+  external/images/bugwood/colletotrichum_lindemuthianum/5358880.jpg:
+    da: "bw:colletotrichum_lindemuthianum"
+    a: null
+  external/images/inat_calabria/aleurothrixus_floccosus/211547545.jpg:
+    da: "danno:aleurodidi"
+    a: null
+  external/images/inat_calabria/bemisia_tabaci/71862755.jpg:
+    da: "danno:aleurodidi"
+    a: null
+  external/images/inat_calabria/podosphaera_pannosa/626637281.jpg:
+    da: "inat:podosphaera_pannosa"
+    a: null
+  external/images/inat_calabria/wilsonomyces_carpophilus/86567595.jpg:
+    da: "inat:wilsonomyces_carpophilus"
+    a: null
+  external/images/inat_calabria/xylella_fastidiosa/683938173.jpg:
+    da: "inat:xylella_fastidiosa"
+    a: null
+  external/images/europepmc/PMC11856040_jof_11_00138_g001_jpg_0.jpg:
+    da: "Tomato___Spider_mites Two-spotted_spider_mite"
+    a: null
+  external/images/bugwood/spodoptera_exigua/1316024.jpg:
+    testa: pest
+    da: "inat:spodoptera_exigua"
+    a: null
+  external/images/bugwood/parlatoria_pergandii/5111021.jpg:
+    testa: pest
+    da: "inat:parlatoria_pergandii"
+    a: null
+  external/images/inat_calabria/aphidiinae/279862717.jpg:
+    testa: pest
+    da: "inat:aphidiinae"
+    a: null
+  external/images/inat_calabria/encyrtidae/404756545.jpg:
+    testa: pest
+    da: "inat:encyrtidae"
+    a: null
+  external/images/inat_calabria/episyrphus_balteatus/768588962.jpg:
+    testa: pest
+    da: "inat:episyrphus_balteatus"
+    a: null
+  external/images/inat_calabria/prays_oleae/626085836.jpg:
+    testa: pest
+    da: "inat:prays_oleae"
+    a: null
+  external/images/arsac_pdf/arsac2353_014_024.jpg:
+    testa: pest
+    da: "inat:metcalfa_pruinosa"
+    a: null
