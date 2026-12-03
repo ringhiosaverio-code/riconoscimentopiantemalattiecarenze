@@ -11,6 +11,7 @@ Uso: PYTHONPATH=src python scripts/estrai_plantnet.py CHECKPOINT [--manifest dat
 import argparse
 import csv
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -24,7 +25,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from confronta_estrattori import Foto, carica_plantnet, MEAN, STD  # noqa: E402
 
-OUT = ROOT / "data" / "processed" / "features_plantnet_vitb_224"
+# cartella delle caratteristiche: PLANTNET_FEATS sceglie un'altra cartella (es. estrattore riaddestrato sui sintomi)
+OUT = ROOT / "data" / "processed" / os.environ.get("PLANTNET_FEATS", "features_plantnet_vitb_224")
 BLOCCO = 2048
 
 

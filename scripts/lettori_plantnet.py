@@ -27,7 +27,7 @@ from lettori_bioclip import VARIANTI, N_LETTORI, per_fonte  # noqa: E402
 from plantcare import readers as rd  # noqa: E402
 
 OUT = ROOT / "models" / os.environ.get("LETTORI_OUT", "vV")
-PN_DIR = ROOT / "data" / "processed" / "features_plantnet_vitb_224"
+PN_DIR = ROOT / "data" / "processed" / os.environ.get("PLANTNET_FEATS", "features_plantnet_vitb_224")
 VARIANTI = {**VARIANTI, "plant": [ir.FIELD]}
 N_LETTORI = {**N_LETTORI, "plant": 5}
 
