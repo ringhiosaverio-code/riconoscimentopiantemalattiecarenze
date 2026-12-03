@@ -33,6 +33,7 @@ def main():
     ap.add_argument("checkpoint")
     ap.add_argument("--manifest", default=str(ROOT / "data/processed/manifest_v2_T.csv"))
     ap.add_argument("--semina", nargs=2, default=None, metavar=("SELEZIONE", "FEATS"))
+    ap.add_argument("--fonti", default="", help="aggiunge le foto di queste fonti (separate da virgole), es. inatag,inat_colture")
     ap.add_argument("--solo-bioclip", action="store_true",
                     help="solo le foto con le caratteristiche BioCLIP (quelle dei lettori di malattie e insetti)")
     a = ap.parse_args()
@@ -42,7 +43,8 @@ def main():
     tutte = list(dict.fromkeys(str(ROOT / "data" / r["path"]) for r in rows))
     if a.solo_bioclip:
         bc = np.load(ROOT / "data/processed/features_bioclip_224.npz", allow_pickle=True)["d"].item()
-        tutte = [p for p in tutte if p[len(str(ROOT / "data")) + 1:] in bc]
+        extra = {str(ROOT / "data" / r["path"]) for r in rows if r["source"] in set(a.fonti.split(","))}
+        tutte = [p for p in tutte if p[len(str(ROOT / "data")) + 1:] in bc or p in extra]
     fatte = set()
     for f in sorted(OUT.glob("block_*.txt")):
         fatte.update(f.read_text(encoding="utf-8").splitlines())

@@ -32,10 +32,25 @@ VARIANTI = {**VARIANTI, "plant": [ir.FIELD]}
 N_LETTORI = {**N_LETTORI, "plant": 5}
 
 
-def carica_pn(paths):
+def cache_pn():
     cache = {}
     for f in sorted(PN_DIR.glob("block_*.npy")):
         cache.update(zip(f.with_suffix(".txt").read_text(encoding="utf-8").splitlines(), np.load(f)))
+    return cache
+
+
+def dati_coltura(rows, feats):
+    """Coltura: tutte le foto con le caratteristiche Pl@ntNet (anche iNatAg e colture del Sud, senza BioCLIP);
+    ingresso [DINOv2-S, EfficientNet-B0, Pl@ntNet x10]."""
+    cache = cache_pn()
+    ii = [i for i, r in enumerate(rows) if r.get("plant") and str(ROOT / "data" / r["path"]) in cache]
+    fp = np.stack([cache[str(ROOT / "data" / rows[i]["path"])] for i in ii]).astype(np.float32)
+    fp = fp / (np.linalg.norm(fp, axis=1, keepdims=True) + 1e-6) * 10
+    return [rows[i] for i in ii], np.concatenate([feats[ii], fp], 1)
+
+
+def carica_pn(paths):
+    cache = cache_pn()
     manca = [p for p in paths if p not in cache]
     if manca:
         raise SystemExit(f"caratteristiche Pl@ntNet mancanti per {len(manca)} foto (scripts/estrai_plantnet.py)")
@@ -59,23 +74,25 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     res = {}
     for head in a.teste.split(","):
-        rws = sub
+        rws, Xh = sub, X
         if head == "plant":  # come in improve_readers: solo le colture del lettore
             noti = set(torch.load(ROOT / "models/vTd/ensemble_plant.pt", weights_only=False)["classes"])
-            rws = [dict(r, plant=r["plant"] if r.get("plant") in noti else "") for r in sub]
-        hd = rd.prepare_head(rws, X, head)
+            rws, Xh = dati_coltura(rows, feats)
+            rws = [dict(r, plant=r["plant"] if r.get("plant") in noti else "") for r in rws]
+            print("coltura:", Xh.shape, flush=True)
+        hd = rd.prepare_head(rws, Xh, head)
         ens = []
         for k, w in enumerate(VARIANTI[head]):
-            ens += [ir.fit(hd, X.shape[1], 100 * k + s, w) for s in range(5)]
+            ens += [ir.fit(hd, Xh.shape[1], 100 * k + s, w) for s in range(5)]
         ens = ens[:N_LETTORI[head]]
         pv = ir.probs(ens, hd.X["val"]); t = ir.calibrate(pv, hd.y["val"])
         pt = F.softmax(ir.probs(ens, hd.X["test"]).clamp_min(1e-9).log() / t, 1)
         y, src = hd.y["test"].numpy(), np.array(hd.sources["test"])
         nuovo = per_fonte(pt.argmax(1).numpy(), y, src)
         # lettori pubblicati di T sulle stesse foto (ingresso della loro dimensione)
-        ck, ms = dl.carica(ROOT / f"models/vTd/ensemble_{head}.pt", X.shape[1])
+        ck, ms = dl.carica(ROOT / f"models/vTd/ensemble_{head}.pt", Xh.shape[1])
         din = ms[0].net[0].weight.shape[0]
-        Xt = hd.X["test"][:, :din] if din <= n_cur else hd.X["test"]
+        Xt = hd.X["test"][:, :din]  # i lettori di T usano le prime colonne (DINOv2+EfficientNet, +BioCLIP)
         pm = ir.probs(ms, Xt).argmax(1).numpy()
         vecchio = per_fonte(np.array(ck["classes"])[pm], np.array(hd.classes)[y], src)
         print(f"== {head}: {len(hd.classes)} classi, {len(ens)} lettori", flush=True)
@@ -83,7 +100,7 @@ def main():
             print(f"   {s:16s} T={vecchio.get(s)}  V={nuovo[s]}", flush=True)
         res[head] = {"V": nuovo, "T": vecchio}
         torch.save({"models": [m.state_dict() for m in ens], "temperature": t, "classes": hd.classes,
-                    "ingresso": ["dinov2_s", "efficientnet_b0", "bioclip", "plantnet_vitb"]}, OUT / f"ensemble_{head}.pt")
+                    "ingresso": ["dinov2_s", "efficientnet_b0"] + (["plantnet_vitb"] if head == "plant" else ["bioclip", "plantnet_vitb"])}, OUT / f"ensemble_{head}.pt")
     json.dump(res, open(OUT / "confronto_plantnet.json", "w"), indent=1)
 
 

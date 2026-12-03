@@ -486,6 +486,34 @@ peronospora, una con scritto LB; 2 "peronospora" con gli anelli dell'alternaria;
 sfocate, con scritte o pannelli, sintomo non visibile). configs/correzioni_etichette.yaml, applicate solo al train
 da importers.applica_correzioni dal giro successivo: le foto di prova restano come sono.
 
+## 20. Giro V: estrattore Pl@ntNet addestrato sulle piante del Sud Europa (3 dicembre 2026) - pubblicato V
+
+Strategia: al posto di estrattori generici, uno già addestrato sulle piante. Pl@ntNet ha pubblicato per
+PlantCLEF 2024 un DINOv2 ViT-B/14 (con registri) riaddestrato per intero su ~1,4 milioni di foto di 7.806 specie
+della flora dell'Europa sud-occidentale (Zenodo 10.5281/zenodo.10848263, CC BY 4.0). Le sue caratteristiche
+(768) si affiancano a DINOv2-S, EfficientNet-B0 e BioCLIP: malattie e insetti usano tutti e quattro (2944),
+la coltura DINOv2 + EfficientNet + Pl@ntNet (2432). Script: estrai_plantnet.py (riprendibile, 135.744 foto),
+lettori_plantnet.py, distilla_lettori.py con DISTILLA_PN=1, export_web_model.py --plantnet.
+
+Prova preliminare (13.648 foto di campo, lettori su 40 foto per classe): coltura 81,6 -> 86,4 con Pl@ntNet da
+solo (foglie difficili del Sud +15,5), malattie 72,7 -> 74,7 solo insieme agli estrattori attuali.
+
+Modello web quantizzato (browser), stesse foto di prova:
+
+| prova | U | V |
+|---|---|---|
+| coltura PlantDoc / iNatAg / foglie difficili del Sud | 90,7 / 78,6 / 81,5 | 91,8 / 85,0 / 89,8 |
+| malattie PlantDoc / PlantWild / calabresi | 80,5 / 85,8 / 91,3 | 80,5 / 85,4 / 90,3 |
+| malattie verificate / Observation.org / Bugwood | 51,6 / 92,0 / 82,3 | 54,8 / 93,6 / 81,8 |
+| insetti calabresi / Bugwood / verificate / IP102 | 85,5 / 72,9 / 46,3 / 63,8 | 87,1 / 75,3 / 53,7 / 64,5 |
+| totale sulle stesse foto: coltura / malattie / insetti | 91,0 / 86,9 / 71,3 | 93,4 / 87,1 / 72,2 |
+
+Il ramo riaddestrato del giro U unito a V non aggiunge niente (totale malattie 87,05): non incluso.
+Calibrazione: malattie 2,4%, coltura 0,4%, insetti 4,1% -> 2,4% con temperatura 0,82 (la migliore sulla
+validazione). Modello web: 243 MB (U 154 MB): più lento da scaricare la prima volta, poi resta nel telefono.
+Provato e scartato: riaddestramento degli ultimi blocchi dell'estrattore per gli insetti (fusione 80,7 contro
+80,8 senza).
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:

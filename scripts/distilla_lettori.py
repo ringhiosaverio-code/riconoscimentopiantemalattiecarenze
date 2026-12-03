@@ -91,10 +91,17 @@ def main():
     fb = np.stack([d[r["path"]] for r in sub]).astype(np.float32)
     fb = fb / np.linalg.norm(fb, axis=1, keepdims=True) * 10
     X_n = np.concatenate([feats[idx], fb], 1)
+    rows_pl, X_pl = rows, feats
+    if os.environ.get("DISTILLA_PN"):  # lettori con le caratteristiche Pl@ntNet (scripts/lettori_plantnet.py)
+        import lettori_plantnet as lp
+        fp = lp.carica_pn([str(ROOT / "data" / r["path"]) for r in sub])
+        fp = fp / (np.linalg.norm(fp, axis=1, keepdims=True) + 1e-6) * 10
+        X_n = np.concatenate([X_n, fp], 1)
+        rows_pl, X_pl = lp.dati_coltura(rows, feats)
     OUT.mkdir(parents=True, exist_ok=True)
     res = {}
     for head, rws, X, src_ens in (("disease", sub, X_n, "models/vN/ensemble_disease.pt"), ("pest", sub, X_n, "models/vN/ensemble_pest.pt"),
-                                   ("plant", rows, feats, "models/vM/ensemble_plant.pt"), ("deficiency", rows, feats, "models/vM/ensemble_deficiency.pt")):
+                                   ("plant", rows_pl, X_pl, "models/vM/ensemble_plant.pt"), ("deficiency", rows, feats, "models/vM/ensemble_deficiency.pt")):
         if TESTE and head not in TESTE:
             continue
         alt = dict(x.split("=") for x in MAESTRI.split(",") if x)

@@ -23,6 +23,8 @@ ap.add_argument("--ensemble-dir", default=None, help="cartella con ensemble_<let
 ap.add_argument("--disease-ft", default=None,
                 help="models/disease_ft.pt (scripts/finetune_disease.py): ramo con gli ultimi blocchi riaddestrati")
 ap.add_argument("--pest-ft", default=None, help="models/pest_ft.pt: ramo riaddestrato per gli insetti")
+ap.add_argument("--plantnet", default=None,
+                help="checkpoint Pl@ntNet PlantCLEF 2024 (DINOv2 ViT-B/14 reg4): caratteristiche per i lettori addestrati con lettori_plantnet.py")
 ap.add_argument("--bioclip", action="store_true",
                 help="aggiunge l'estrattore BioCLIP (ViT-B/16): i lettori con ingresso più largo ricevono anche le sue caratteristiche")
 args = ap.parse_args()
@@ -72,6 +74,10 @@ bioclip = None
 if args.bioclip:
     import open_clip
     bioclip = open_clip.create_model_and_transforms("hf-hub:imageomics/bioclip")[0].visual.eval()
+plantnet = None
+if args.plantnet:
+    from confronta_estrattori import carica_plantnet
+    plantnet = carica_plantnet(Path(args.plantnet))
 IMNET = (torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1), torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1))
 CLIPN = (torch.tensor([0.48145466, 0.4578275, 0.40821073]).view(1, 3, 1, 1),
          torch.tensor([0.26862954, 0.26130258, 0.27577711]).view(1, 3, 1, 1))
@@ -81,6 +87,7 @@ class Web(nn.Module):
     def __init__(self):
         super().__init__()
         self.bioclip = bioclip
+        self.plantnet = plantnet
         self.backbones = net.backbones
         self.heads = net.heads
         self.ens_heads = ensembles
@@ -103,10 +110,21 @@ class Web(nn.Module):
             fb = self.bioclip(xc)
             fb = fb / fb.norm(dim=1, keepdim=True) * 10
             f_tutto = torch.cat([f, fb], dim=1)
+        # ingressi possibili dei lettori, riconosciuti dalla dimensione: [DINOv2-S, EfficientNet] (1664),
+        # + BioCLIP (2176), + Pl@ntNet (2432, coltura), + BioCLIP + Pl@ntNet (2944, malattie e insetti)
+        ingressi = {int(f.shape[1]): f}
+        if fb is not None:
+            ingressi[int(f_tutto.shape[1])] = f_tutto
+        if self.plantnet is not None:
+            fp = self.plantnet(x)
+            fp = fp / fp.norm(dim=1, keepdim=True) * 10
+            ingressi[int(f.shape[1]) + int(fp.shape[1])] = torch.cat([f, fp], dim=1)
+            if fb is not None:
+                ingressi[int(f_tutto.shape[1]) + int(fp.shape[1])] = torch.cat([f_tutto, fp], dim=1)
         outs = []
         for h in heads:
             if h in self.ens_heads:
-                p = torch.stack([torch.softmax(m(f_tutto if fb is not None and m.net[0].weight.shape[0] > f.shape[1] else f), dim=1)
+                p = torch.stack([torch.softmax(m(ingressi[int(m.net[0].weight.shape[0])]), dim=1)
                                  for m in self.ens_heads[h]]).mean(0)
                 p = torch.softmax(p.clamp_min(1e-9).log() / temps[h], dim=1)
             else:
