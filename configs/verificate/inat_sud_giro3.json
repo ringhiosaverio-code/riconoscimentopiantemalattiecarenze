@@ -1,0 +1,50 @@
+[
+{
+"path": "external/images/inat_sud/olea_europaea/162226427.jpg",
+"testa": "disease",
+"classe": "healthy",
+"coltura": "olea_europaea",
+"fonte": "inat_sud",
+"documento": "https://www.inaturalist.org/observations/97534183",
+"licenza": "cc-by-nc",
+"attribuzione": "(c) giupro, some rights reserved (CC BY-NC)",
+"scambiata_per": "inat:venturia_oleaginea",
+"p_modello_W": 0.952
+},
+{
+"path": "external/images/inat_sud/olea_europaea/73217144.jpg",
+"testa": "disease",
+"classe": "healthy",
+"coltura": "olea_europaea",
+"fonte": "inat_sud",
+"documento": "https://www.inaturalist.org/observations/46164864",
+"licenza": "cc-by",
+"attribuzione": "(c) Ruben Ciantia, some rights reserved (CC BY)",
+"scambiata_per": "danno:cotonosita_psilla_olivo",
+"p_modello_W": 0.669
+},
+{
+"path": "external/images/inat_sud/olea_europaea/38566695.jpg",
+"testa": "disease",
+"classe": "healthy",
+"coltura": "olea_europaea",
+"fonte": "inat_sud",
+"documento": "https://www.inaturalist.org/observations/24929923",
+"licenza": "cc-by-nc",
+"attribuzione": "(c) egusheva, some rights reserved (CC BY-NC)",
+"scambiata_per": "inat:pseudomonas_savastanoi",
+"p_modello_W": 0.682
+},
+{
+"path": "external/images/inat_sud/olea_europaea/36699610.jpg",
+"testa": "disease",
+"classe": "healthy",
+"coltura": "olea_europaea",
+"fonte": "inat_sud",
+"documento": "https://www.inaturalist.org/observations/23673021",
+"licenza": "cc-by-nc",
+"attribuzione": "(c) pasquale_raimondo, some rights reserved (CC BY-NC)",
+"scambiata_per": "inat:xylella_fastidiosa",
+"p_modello_W": 0.632
+}
+]

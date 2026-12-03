@@ -5271,3 +5271,521 @@ correzioni:
   external/images/plantwild/train/008566.jpg:
     da: "zucchini_powdery_mildew"
     a: null
+  # sesto controllo (3 dicembre 2026): foto con malattia le cui 20 foto più simili di ALTRE fonti (caratteristiche
+  # BioCLIP, cioè etichettate da persone diverse) sono quasi tutte sane, guardate una per una. Tolto il dataset
+  # aperti/merlot_peronospora (filari interi visti da lontano, senza sintomo visibile, etichettati peronospora);
+  # tolte le viole selvatiche con i petali screziati, la nandina, le graminacee ornamentali e il pitosforo etichettati
+  # mosaico del cetriolo (CMV) da iNaturalist (restano le 12 foglie con mosaico giallo); tolte le foto senza sintomo
+  # visibile (panoramiche di alberi e frutteti, fiori sani, piante intere, foglie sane, un solo aleurodide) di colpo
+  # di fuoco, rogna, monilia, corineo, cancro del castagno, oidi, ruggini, Verticillium e le tavole a più pannelli.
+  # Tenute le foto con sintomi iniziali o piccoli (macchie d'olio della peronospora, mosaico del fico, erinosi).
+  external/images/aperti/merlot_peronospora/46fc231aa034fde5.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/de1f3b1879f06358.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/debae04a36e1d586.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/b90cfa91a7270404.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/66761c7bb2507c54.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/8223b79ad6752a08.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/4048bac3c82ed937.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/f5a6000150907b61.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/fb828c6c01de6977.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/09cadd71b8936c31.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/22515b4ddfa17ea8.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/1d7bde79afb87cb1.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/4191f185fb9671ca.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/e9826c23069ba8c1.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/7b4ded8b873e91c3.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/9155f0202a6319ad.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/369cee08e85e7091.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/f84cf6d1c67f417a.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/314212bb258ab3a9.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/bcbdb15d9f80ba31.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/3cb84b87f07ef339.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/bb9463e7aa4394aa.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/53ef9ca0c55c2b8d.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/c22469b5de48644c.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/7339547e8cb4d9e0.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/01acd6507413cca7.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/54be13534906c1d2.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/e1dcb47f92c95dcf.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/360b903b07cc4cb4.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/b510e1d5ca31cb6e.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/67155765e7056668.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/02e39cc37b63668d.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/1dd3473d0833fc28.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/6f8994a506cd5adf.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/c517db76eabb6b35.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/bc235c20cafc960e.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/564a8a9fc5aaa9f0.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/9ae7857e9eaebb70.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/8eed6bdc6202fa97.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/674e0868aad302e6.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/65b7ef54875dabff.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/401ae638cad284ea.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/088822b622bdb836.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/71ebaf06abccdf3e.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/d71665331899175d.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/e4ac44d733021960.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/0ed8d57c0b3f5adb.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/4281825b58b69322.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/d1dd6dd520ddcad1.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/172be2eecd43fbdd.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/4c91633c210b83f3.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/49a170d9a0279260.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/91a25c6a0cf7b042.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/d9c269aa4689a665.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/a73b46c7db29c9be.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/359dbb67fb51c5a5.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/b1c15c35f277b4e5.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/486a23be3551b2bd.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/c47b1ebb447ba13a.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/7dcc214b15221d76.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/0b1fe952d093c81e.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/c1b3321dafcf7f92.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/0bc7a24f1cb6f190.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/85d3e862b1d44b4e.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/a72f2d29c4ed0bd5.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/53620886b4e69aae.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/8f2e6454c57b1fb8.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/25e2c26bb60d6c10.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/c54e9b23b1ce4246.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/a444676f6c81e81b.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/3c23c55d05a54220.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/0d32347d6044fa3e.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/d79133904e06ad6d.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/a68abddbda8ceab5.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/d36880c83abeae7b.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/df8aec4e8b1698e3.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/aperti/merlot_peronospora/e911a2758f5399dc.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/arsac/35870.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/arsac_web/35473.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/657024042.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/653285776.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/647687513.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/640310998.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/635325180.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/635461161.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/633960806.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/633153526.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/629621972.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/628947720.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/605807067.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/544601371.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/530026340.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/526868929.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/497391855.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/492862787.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/488979035.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/488904566.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/487661779.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/368681762.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/367449970.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/347349072.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/328866764.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/194378327.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/189145732.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/188881121.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/188864097.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/186177155.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/185355593.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/273855667.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/243184438.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/242492809.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/173635280.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/172388266.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/171607641.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/171605717.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/cucumovirus_cmv/75730299.jpg:
+    da: "inat:cucumovirus_cmv"
+    a: null
+  external/images/inat_calabria/emaravirus_fici/485773145.jpg:
+    da: "inat:emaravirus_fici"
+    a: null
+  external/images/inat_calabria/emaravirus_fici/496115123.jpg:
+    da: "inat:emaravirus_fici"
+    a: null
+  external/images/inat_calabria/ramularia_grevilleana/150335398.jpg:
+    da: "inat:ramularia_grevilleana"
+    a: null
+  external/images/inat_calabria/ramularia_grevilleana/231493002.jpg:
+    da: "inat:ramularia_grevilleana"
+    a: null
+  external/images/inat_calabria/ramularia_grevilleana/588057548.jpg:
+    da: "inat:ramularia_grevilleana"
+    a: null
+  external/images/inat_calabria/ramularia_grevilleana/593171787.jpg:
+    da: "inat:ramularia_grevilleana"
+    a: null
+  external/images/inat_calabria/ramularia_grevilleana/84876833.jpg:
+    da: "inat:ramularia_grevilleana"
+    a: null
+  external/images/bugwood/colletotrichum_gloeosporioides/1496330.jpg:
+    da: "inat:colletotrichum"
+    a: null
+  external/images/inat_calabria/colletotrichum/32033275.jpg:
+    da: "inat:colletotrichum"
+    a: null
+  external/images/inat_calabria/podosphaera_xanthii/509588892.jpg:
+    da: "zucchini_powdery_mildew"
+    a: null
+  external/images/inat_calabria/podosphaera_xanthii/552251044.jpg:
+    da: "zucchini_powdery_mildew"
+    a: null
+  external/images/inat_calabria/podosphaera_xanthii/576034927.jpg:
+    da: "zucchini_powdery_mildew"
+    a: null
+  external/images/observation/podosphaera_xanthii/5868985627.jpg:
+    da: "zucchini_powdery_mildew"
+    a: null
+  external/images/bugwood/erwinia_amylovora/5265021.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/inat_calabria/pseudomonas_savastanoi/237471566.jpg:
+    da: "inat:pseudomonas_savastanoi"
+    a: null
+  external/images/inat_calabria/pseudomonas_savastanoi/251582559.jpg:
+    da: "inat:pseudomonas_savastanoi"
+    a: null
+  external/images/inat_calabria/pseudomonas_savastanoi/595263868.jpg:
+    da: "inat:pseudomonas_savastanoi"
+    a: null
+  external/images/inat_calabria/pseudomonas_savastanoi/662774010.jpg:
+    da: "inat:pseudomonas_savastanoi"
+    a: null
+  external/images/inat_calabria/pseudomonas_savastanoi/75731119.jpg:
+    da: "inat:pseudomonas_savastanoi"
+    a: null
+  external/images/bugwood/monilinia_laxa/5610028.jpg:
+    da: "apple_brown_rot"
+    a: null
+  external/images/bugwood/monilinia_laxa/5610029.jpg:
+    da: "apple_brown_rot"
+    a: null
+  external/images/bugwood/monilinia_laxa/5610030.jpg:
+    da: "apple_brown_rot"
+    a: null
+  external/images/bugwood/monilinia_laxa/5610033.jpg:
+    da: "apple_brown_rot"
+    a: null
+  external/images/inat_calabria/wilsonomyces_carpophilus/439304851.jpg:
+    da: "inat:wilsonomyces_carpophilus"
+    a: null
+  external/images/inat_calabria/wilsonomyces_carpophilus/49685860.jpg:
+    da: "inat:wilsonomyces_carpophilus"
+    a: null
+  external/images/inat_calabria/wilsonomyces_carpophilus/643666129.jpg:
+    da: "inat:wilsonomyces_carpophilus"
+    a: null
+  external/images/inat_calabria/cryphonectria_parasitica/378707250.jpg:
+    da: "bw:cryphonectria_parasitica"
+    a: null
+  external/images/inat_calabria/cryphonectria_parasitica/432729679.jpg:
+    da: "bw:cryphonectria_parasitica"
+    a: null
+  external/images/inat_calabria/cryphonectria_parasitica/585897795.jpg:
+    da: "bw:cryphonectria_parasitica"
+    a: null
+  external/images/inat_calabria/dryocosmus_kuriphilus/682908452.jpg:
+    da: "danno:galle_cinipide_castagno"
+    a: null
+  external/images/inat_calabria/podosphaera_pannosa/516710133.jpg:
+    da: "inat:podosphaera_pannosa"
+    a: null
+  external/images/inat_calabria/podosphaera_pannosa/647682680.jpg:
+    da: "inat:podosphaera_pannosa"
+    a: null
+  external/images/bugwood/xylella_fastidiosa/0660055.jpg:
+    da: "inat:xylella_fastidiosa"
+    a: null
+  external/images/bugwood/xylella_fastidiosa/5529165.jpg:
+    da: "inat:xylella_fastidiosa"
+    a: null
+  external/images/inat_calabria/trialeurodes_vaporariorum/536877185.jpg:
+    da: "danno:aleurodidi"
+    a: null
+  external/images/inat_calabria/trialeurodes_vaporariorum/617248385.jpg:
+    da: "danno:aleurodidi"
+    a: null
+  external/images/inat_calabria/trialeurodes_vaporariorum/761294417.jpg:
+    da: "danno:aleurodidi"
+    a: null
+  external/images/inat_calabria/albugo_candida/603659778.jpg:
+    da: "inat:albugo_candida"
+    a: null
+  external/images/inat_calabria/pseudomonas_syringae/522830033.jpg:
+    da: "inat:pseudomonas_syringae"
+    a: null
+  external/images/inat_calabria/pseudomonas_syringae/550100687.jpg:
+    da: "inat:pseudomonas_syringae"
+    a: null
+  external/images/inat_calabria/pseudomonas_syringae/699248651.jpg:
+    da: "inat:pseudomonas_syringae"
+    a: null
+  external/images/bugwood/verticillium_dahliae/5619679.jpg:
+    da: "bw:verticillium_dahliae"
+    a: null
+  external/images/bugwood/verticillium_dahliae/5619684.jpg:
+    da: "bw:verticillium_dahliae"
+    a: null
+  external/images/inat_calabria/tetranychus_urticae/458249980.jpg:
+    da: "danno:ragnatele_acari"
+    a: null
+  external/images/bugwood/uromyces_appendiculatus/5360408.jpg:
+    da: "inat:uromyces_appendiculatus"
+    a: null
+  external/images/bugwood/uromyces_appendiculatus/5360409.jpg:
+    da: "inat:uromyces_appendiculatus"
+    a: null
+  external/images/inat_calabria/venturia_oleaginea/401080159.jpg:
+    da: "inat:venturia_oleaginea"
+    a: null
+  external/images/inat_calabria/venturia_oleaginea/412097147.jpg:
+    da: "inat:venturia_oleaginea"
+    a: null
+  external/images/inat_calabria/taphrina_pruni/366804874.jpg:
+    da: "plantwild:plum pocket disease"
+    a: null
+  external/images/inat_calabria/hyaloperonospora_parasitica/399419529.jpg:
+    da: "agml_vegleaf:Downy mildew"
+    a: null
+  external/images/bugwood/venturia_inaequalis/5334019.jpg:
+    da: "apple_scab"
+    a: null
+  external/images/danni/carpocapsa_tortrici/bw5359291.jpg:
+    da: "danno:carpocapsa_tortrici"
+    a: null
+  external/images/inat_calabria/icerya_purchasi/741860138.jpg:
+    da: "danno:cotonello"
+    a: null
+  external/images/observation/puccinia_allii/5282752673.jpg:
+    da: "garlic_rust"
+    a: null
