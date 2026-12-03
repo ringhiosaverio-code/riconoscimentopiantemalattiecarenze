@@ -5636,31 +5636,19 @@ correzioni:
   external/images/inat_calabria/ramularia_grevilleana/150335398.jpg:
     da: "inat:ramularia_grevilleana"
     a: null
-  external/images/inat_calabria/ramularia_grevilleana/231493002.jpg:
-    da: "inat:ramularia_grevilleana"
-    a: null
   external/images/inat_calabria/ramularia_grevilleana/588057548.jpg:
     da: "inat:ramularia_grevilleana"
     a: null
   external/images/inat_calabria/ramularia_grevilleana/593171787.jpg:
     da: "inat:ramularia_grevilleana"
     a: null
-  external/images/inat_calabria/ramularia_grevilleana/84876833.jpg:
-    da: "inat:ramularia_grevilleana"
-    a: null
   external/images/bugwood/colletotrichum_gloeosporioides/1496330.jpg:
-    da: "inat:colletotrichum"
-    a: null
-  external/images/inat_calabria/colletotrichum/32033275.jpg:
     da: "inat:colletotrichum"
     a: null
   external/images/inat_calabria/podosphaera_xanthii/509588892.jpg:
     da: "zucchini_powdery_mildew"
     a: null
   external/images/inat_calabria/podosphaera_xanthii/552251044.jpg:
-    da: "zucchini_powdery_mildew"
-    a: null
-  external/images/inat_calabria/podosphaera_xanthii/576034927.jpg:
     da: "zucchini_powdery_mildew"
     a: null
   external/images/observation/podosphaera_xanthii/5868985627.jpg:
@@ -5699,9 +5687,6 @@ correzioni:
   external/images/inat_calabria/wilsonomyces_carpophilus/439304851.jpg:
     da: "inat:wilsonomyces_carpophilus"
     a: null
-  external/images/inat_calabria/wilsonomyces_carpophilus/49685860.jpg:
-    da: "inat:wilsonomyces_carpophilus"
-    a: null
   external/images/inat_calabria/wilsonomyces_carpophilus/643666129.jpg:
     da: "inat:wilsonomyces_carpophilus"
     a: null
@@ -5709,9 +5694,6 @@ correzioni:
     da: "bw:cryphonectria_parasitica"
     a: null
   external/images/inat_calabria/cryphonectria_parasitica/432729679.jpg:
-    da: "bw:cryphonectria_parasitica"
-    a: null
-  external/images/inat_calabria/cryphonectria_parasitica/585897795.jpg:
     da: "bw:cryphonectria_parasitica"
     a: null
   external/images/inat_calabria/dryocosmus_kuriphilus/682908452.jpg:
@@ -5724,9 +5706,6 @@ correzioni:
     da: "inat:podosphaera_pannosa"
     a: null
   external/images/bugwood/xylella_fastidiosa/0660055.jpg:
-    da: "inat:xylella_fastidiosa"
-    a: null
-  external/images/bugwood/xylella_fastidiosa/5529165.jpg:
     da: "inat:xylella_fastidiosa"
     a: null
   external/images/inat_calabria/trialeurodes_vaporariorum/536877185.jpg:
@@ -5765,27 +5744,49 @@ correzioni:
   external/images/bugwood/uromyces_appendiculatus/5360409.jpg:
     da: "inat:uromyces_appendiculatus"
     a: null
-  external/images/inat_calabria/venturia_oleaginea/401080159.jpg:
-    da: "inat:venturia_oleaginea"
-    a: null
-  external/images/inat_calabria/venturia_oleaginea/412097147.jpg:
-    da: "inat:venturia_oleaginea"
-    a: null
-  external/images/inat_calabria/taphrina_pruni/366804874.jpg:
-    da: "plantwild:plum pocket disease"
-    a: null
   external/images/inat_calabria/hyaloperonospora_parasitica/399419529.jpg:
     da: "agml_vegleaf:Downy mildew"
     a: null
   external/images/bugwood/venturia_inaequalis/5334019.jpg:
     da: "apple_scab"
     a: null
-  external/images/danni/carpocapsa_tortrici/bw5359291.jpg:
-    da: "danno:carpocapsa_tortrici"
-    a: null
   external/images/inat_calabria/icerya_purchasi/741860138.jpg:
     da: "danno:cotonello"
     a: null
   external/images/observation/puccinia_allii/5282752673.jpg:
     da: "garlic_rust"
+    a: null
+  # settimo controllo (3 dicembre 2026): ricontrollate a grandezza piena le foto tolte nel sesto controllo, guardate
+  # prima in miniatura. Rimesse 11 foto con sintomi piccoli ma veri: macchie rosso-viola della Ramularia e del
+  # Colletotrichum sulla fragola, oidio su una pianta spontanea, fori del corineo sul mirabolano rosso, corteccia
+  # spaccata e arancio del cancro del castagno, bruciatura dei margini da Xylella (Bugwood), occhio di pavone
+  # dell'olivo con foglia ingiallita, bozzacchioni secchi del prugnolo, punture di carpocapsa sulle mele (Bugwood).
+  # Delle foto segnate dal rilevatore di insetti (foto con etichetta di insetto in cui l'insetto forse non si vede)
+  # restano le afidi, la mosca della frutta, le cocciniglie e le bolle dell'erinosi, ben visibili; tolte solo le foto
+  # in cui l'insetto è un punto di pochi pixel (Anagyrus, Aphidiinae), un solo aleurodide adulto o una piantina senza
+  # colonia, e la panoramica di un campo di cavoli (Sclerotinia non visibile a quella distanza).
+  external/images/bugwood/sclerotinia_sclerotiorum/5623630.jpg:
+    da: "inat:sclerotinia_sclerotiorum"
+    a: null
+  external/images/inat_calabria/bemisia_tabaci/122176453.jpg:
+    da: "danno:aleurodidi"
+    a: null
+  external/images/inat_calabria/trialeurodes_vaporariorum/733000860.jpg:
+    da: "danno:aleurodidi"
+    a: null
+  external/images/inat_calabria/anagyrus/304652695.jpg:
+    testa: pest
+    da: "inat:anagyrus"
+    a: null
+  external/images/inat_calabria/aphidiinae/181501699.jpg:
+    testa: pest
+    da: "inat:aphidiinae"
+    a: null
+  external/images/inat_calabria/aphidiinae/281924595.jpg:
+    testa: pest
+    da: "inat:aphidiinae"
+    a: null
+  external/images/inat_calabria/aphidiinae/281949948.jpg:
+    testa: pest
+    da: "inat:aphidiinae"
     a: null
