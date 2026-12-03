@@ -1,7 +1,8 @@
 #!/bin/bash
 # Giro X: come W2 (stessi dati) con l'estrattore Pl@ntNet riaddestrato sui sintomi sul Mac dell'utente
 # (scripts/finetune_plantnet_mac.py: ultimi 4 blocchi, teste malattia con pianta sana, insetto, coltura).
-# Dal Mac arriva solo la parte riaddestrata (data/pesi/plantnet_sintomi_fp16.pt, scripts/delta_plantnet.py);
+# Dal Mac arriva solo la parte riaddestrata, in pezzi da 20 MB (data/pesi/plantnet_sintomi_fp16.pt.part-*,
+# scripts/delta_plantnet.py, scripts/giri/prendi_delta.sh);
 # qui si ricompone il modello, si ricalcolano le caratteristiche e si riaddestrano i lettori, con le etichette
 # corrette a vista come il giro W3 e le foto nuove del Sud e del Mediterraneo verificate a vista (importate dopo la
 # fine di W3, che usa lo stesso manifest). Riprendibile.
@@ -16,7 +17,7 @@ export PLANTNET_FEATS=features_plantnet_sintomi_224
 log() { echo "[$(date -u +%H:%M)] $*"; }
 step() { local name=$1; shift; if [ -f "$ST/$name.done" ]; then log "già fatto: $name"; return 0; fi
   log "inizio: $name"; "$@" || { log "ERRORE $name"; exit 1; }; touch "$ST/$name.done"; log "fatto: $name"; }
-step componi bash -c "mkdir -p /home/user/plantclef/sintomi && python3 scripts/delta_plantnet.py componi $PN data/pesi/plantnet_sintomi_fp16.pt $PNFT"
+step componi bash -c "bash scripts/giri/prendi_delta.sh && python3 scripts/delta_plantnet.py componi $PN /home/user/plantclef/sintomi/plantnet_sintomi_fp16.pt $PNFT"
 step plantnet_sintomi python3 scripts/estrai_plantnet.py $PNFT --manifest data/processed/manifest_v2.csv --solo-bioclip --fonti inatag,inat_colture,inat_sud,inat_med
 step aspetta_W3 bash -c 'until grep -q "W3 FINITA\|ERRORE\|W2 in errore" /home/user/pipelineW3.log; do sleep 60; done'
 step importa_sud python3 scripts/import_inat_sud.py
