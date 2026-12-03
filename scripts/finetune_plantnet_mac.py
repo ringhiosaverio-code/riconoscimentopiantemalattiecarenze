@@ -29,11 +29,33 @@ from torchvision import transforms as T
 MEAN, STD = (0.485, 0.456, 0.406), (0.229, 0.224, 0.225)
 
 
+MD5_PLANTNET = "8bbf2c48e46896e2af6366165385dfd2"  # model_best.pth.tar di Zenodo 10.5281/zenodo.10848263
+
+
+def _md5(path):
+    import hashlib
+    h = hashlib.md5()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 24), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
 def carica_plantnet(ckpt):
     m = timm.create_model("vit_base_patch14_reg4_dinov2.lvd142m", pretrained=False, num_classes=7806, img_size=224)
     import argparse as _ap
-    with torch.serialization.safe_globals([_ap.Namespace]):
-        sd = torch.load(ckpt, map_location="cpu", weights_only=True)
+    if hasattr(torch.serialization, "safe_globals"):  # PyTorch >= 2.4: solo tensori e argparse.Namespace
+        with torch.serialization.safe_globals([_ap.Namespace]):
+            sd = torch.load(ckpt, map_location="cpu", weights_only=True)
+    else:
+        # PyTorch più vecchio (Mac Intel: ultima versione 2.2): si carica solo il file originale di Zenodo,
+        # riconosciuto dall'impronta MD5, oppure un file salvato da questo script (solo tensori)
+        try:
+            sd = torch.load(ckpt, map_location="cpu", weights_only=True)
+        except Exception:
+            if _md5(ckpt) != MD5_PLANTNET:
+                raise SystemExit(f"{ckpt}: impronta MD5 diversa dal modello Pl@ntNet di Zenodo, non lo carico")
+            sd = torch.load(ckpt, map_location="cpu", weights_only=False)
     sd = sd.get("state_dict", sd.get("model", sd))
     sd = {k.replace("module.", ""): v for k, v in sd.items()}
     if "pos_embed" in sd and sd["pos_embed"].shape != m.pos_embed.shape:
@@ -80,10 +102,11 @@ def main():
     ap.add_argument("--fili", type=int, default=6)
     ap.add_argument("--max-passi", type=int, default=0, help="solo per provare la velocità")
     ap.add_argument("--riprendi", action="store_true")
+    ap.add_argument("--dispositivo", default="", help="mps o cpu (predefinito: mps se disponibile)")
     a = ap.parse_args()
     data, out = Path(a.data), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    dev = "mps" if torch.backends.mps.is_available() else "cpu"
+    dev = a.dispositivo or ("mps" if torch.backends.mps.is_available() else "cpu")
     righe = [r for r in csv.DictReader(gzip.open(a.elenco, "rt", encoding="utf-8"))
              if (r["disease"] or r["pest"]) and (data / r["path"]).exists()]
     tr = [r for r in righe if r["split"] == "train"]
@@ -132,7 +155,7 @@ def main():
             loss = (ce(od, yd) if (yd >= 0).any() else 0) + (ce(op, yp) if (yp >= 0).any() else 0)
             opt.zero_grad(); loss.backward(); opt.step(); sched.step()
             n += len(x)
-            if k % 50 == 0:
+            if k % 50 == 0 or k == 10:
                 print(f"  ep {ep} passo {k}/{len(dl_tr)} perdita {float(loss):.3f} {n / (time.time() - t0):.1f} foto/s", flush=True)
             if a.max_passi and k >= a.max_passi:
                 return
