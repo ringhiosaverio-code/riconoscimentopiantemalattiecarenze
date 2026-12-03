@@ -23,6 +23,8 @@ FIELD = {"plantdoc": 3.0, "inatag": 3.0, "plantwild": 3.0, "inat_calabria": 2.0,
          "vinevirus": 2.0, "letteratura": 3.0, "verificate": 2.0, "aperti": 2.0, "danni": 2.0, "inat_colture": 2.0,
          # piante sane del Sud che il modello V dava per malate (fiori, frutti, piante intere): falsi allarmi da evitare
          "inat_sud": 3.0,
+         # le stesse colture nel resto del Mediterraneo (Spagna, Grecia, Israele, Sardegna...), verificate allo stesso modo
+         "inat_med": 3.0,
          # foto scattate con l'app nei campi del Sud e corrette da un agronomo (pulsante "Invia contributi"):
          # le più vicine all'uso reale, quindi il peso più alto
          "contributi": 5.0}
