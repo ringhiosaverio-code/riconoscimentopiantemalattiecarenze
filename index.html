@@ -4,140 +4,187 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PlantCare</title>
-<meta name="description" content="Riconoscimento di colture, malattie e carenze dalla foto, nel browser. Quiz e preparazione della botte.">
-<meta name="theme-color" content="#2f6b3b">
+<meta name="description" content="Riconoscimento di colture, malattie e carenze dalla foto, nel browser. Consigli di difesa, calendario, botte e quiz.">
+<meta name="theme-color" content="#003468">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="app/icona-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-:root{--bg:#f6f7f4;--fg:#1d2420;--card:#fff;--accent:#2f6b3b;--accent-fg:#fff;--muted:#4f5d54;--warn:#7a4f00;--warnbg:#fff4dc;--line:#0002;--bar:#2f6b3b33;--ok:#2f6b3b;--ko:#a33}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121613;--fg:#e6ece7;--card:#1c231e;--accent:#7fc08f;--accent-fg:#10140f;--muted:#a9b6ad;--warn:#f0c674;--warnbg:#332a14;--line:#fff2;--bar:#7fc08f33;--ok:#3f8f50;--ko:#b44}}
-:root[data-theme="dark"]{--bg:#121613;--fg:#e6ece7;--card:#1c231e;--accent:#7fc08f;--accent-fg:#10140f;--muted:#a9b6ad;--warn:#f0c674;--warnbg:#332a14;--line:#fff2;--bar:#7fc08f33;--ok:#3f8f50;--ko:#b44}
+/* Colori del marchio Gowan: blu #003468 e verde #6eb43f (dal logo di Gowan Italia). Il verde chiaro non regge il
+   testo bianco: si usa come sfondo con testo blu, o nella versione scura #3f7a1f per testo e pulsanti "giusto". */
+:root{--navy:#003468;--green:#6eb43f;--green-d:#3f7a1f;--bg:#f2f5f9;--fg:#14233a;--card:#fff;--accent:#003468;--accent-fg:#fff;--head:#003468;--muted:#56657a;--warn:#7a4a00;--warnbg:#fff3d6;--line:#dce3ec;--bar:rgba(0,52,104,.16);--ok:#3f7a1f;--ko:#b3261e;--tint:#eef6e7;--nav:#fff;--shadow:0 1px 2px rgba(0,30,60,.06),0 4px 14px rgba(0,30,60,.06)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0b1422;--fg:#e7edf6;--card:#13203a;--accent:#7cc24a;--accent-fg:#0b1422;--head:#cfe0f7;--muted:#a5b3c7;--warn:#f2c66d;--warnbg:#2e2512;--line:#ffffff1f;--bar:rgba(124,194,74,.22);--ok:#3d8a2a;--ko:#c0453b;--tint:#16301f;--nav:#101b31;--shadow:none}}
+:root[data-theme="dark"]{--bg:#0b1422;--fg:#e7edf6;--card:#13203a;--accent:#7cc24a;--accent-fg:#0b1422;--head:#cfe0f7;--muted:#a5b3c7;--warn:#f2c66d;--warnbg:#2e2512;--line:#ffffff1f;--bar:rgba(124,194,74,.22);--ok:#3d8a2a;--ko:#c0453b;--tint:#16301f;--nav:#101b31;--shadow:none}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,sans-serif}
-main{max-width:760px;margin:0 auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
-h1{font-size:1.7rem;color:var(--accent);margin:8px 0 4px}
-h2{font-size:1.15rem;margin:0 0 8px}
-h3{font-size:1rem;margin:4px 0}
-.card{background:var(--card);border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.topbar{background:var(--navy);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+.topbar .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.topbar .logo{width:34px;height:34px;flex:none;border-radius:10px;background:var(--green);display:grid;place-items:center}
+.topbar .logo svg{width:22px;height:22px;fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.topbar h1{font-size:1.3rem;line-height:1.1;margin:0;color:#fff;letter-spacing:.01em}
+.topbar p{margin:0;font-size:.85rem;color:#c9d8ec}
+main{max-width:760px;margin:0 auto;padding:4px 16px calc(92px + env(safe-area-inset-bottom))}
+h1{font-size:1.5rem;color:var(--head);margin:8px 0 4px}
+h2{font-size:1.2rem;margin:0 0 6px;color:var(--head)}
+h3{font-size:1rem;margin:6px 0 4px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin:14px 0;box-shadow:var(--shadow);border:1px solid var(--line)}
 .muted{color:var(--muted);font-size:.92rem}
-button{background:var(--accent);color:var(--accent-fg);border:0;border-radius:10px;padding:12px 16px;font-size:1rem;cursor:pointer;min-height:46px;font-weight:600}
-button.secondary{background:transparent;color:var(--accent);border:1px solid var(--accent)}
-button:disabled{opacity:.5}
-label.btn{background:var(--accent);color:var(--accent-fg);border-radius:10px;padding:12px 16px;font-size:1rem;cursor:pointer;min-height:46px;font-weight:600;box-sizing:border-box}
-input,select,textarea{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
-label{display:block}
-.warn{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 12px;margin:8px 0}
+.small{font-size:.82rem}
+.intro{margin:0 0 12px}
+button{background:var(--accent);color:var(--accent-fg);border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:650;cursor:pointer;min-height:48px}
+button.secondary,.btn.secondary{background:transparent;color:var(--head);border:1.5px solid currentColor}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,.btn:focus-within,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+label.btn,.btn{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:var(--accent-fg);border-radius:12px;padding:12px 16px;font-weight:650;cursor:pointer;min-height:48px;text-align:center}
+.btn.big{min-height:60px;font-size:1.12rem;margin-top:12px}
+.btn svg,.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);min-height:48px}
+input[type=checkbox]{min-height:0;width:22px;height:22px;accent-color:var(--navy)}
+label{display:block;font-weight:600;font-size:.95rem}
+label .muted,label span.muted{font-weight:400}
+label>select,label>input{margin-top:4px;font-weight:400}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media (max-width:420px){.grid2{grid-template-columns:1fr}}
+.hint{margin:6px 0 0;color:var(--muted);font-size:.85rem}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:10px 12px;margin:8px 0;border-left:4px solid currentColor}
 .lab{border-left:4px solid var(--warn)}
-video,img.preview{width:100%;max-height:360px;object-fit:cover;border-radius:10px;background:#000;display:block;margin-top:8px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+video,img.preview{width:100%;max-height:360px;object-fit:cover;border-radius:12px;background:#000;display:block;margin-top:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .row>*{flex:1}
-.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:var(--bg);padding:8px 0}
-@media (max-width:560px){.tabs{grid-template-columns:repeat(3,1fr)}}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(6,1fr);background:var(--nav);border-top:1px solid var(--line);padding:4px max(4px,env(safe-area-inset-left)) calc(4px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px rgba(0,30,60,.08)}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;color:var(--muted);border:0;border-radius:12px;padding:6px 0 4px;min-height:56px;font-size:.72rem;font-weight:600;position:relative}
+.tabs button[aria-selected="true"]{color:var(--head)}
+.tabs button[aria-selected="true"]::before{content:"";position:absolute;top:-4px;left:22%;right:22%;height:4px;border-radius:0 0 4px 4px;background:var(--green)}
+.tabs button[aria-selected="true"] .ic{stroke-width:2.4}
+@media (min-width:780px){.tabs{left:50%;right:auto;width:760px;transform:translateX(-50%);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0}}
+details.more{border-top:1px solid var(--line);margin-top:12px;padding-top:4px}
+details>summary{cursor:pointer;color:var(--head);font-weight:600;padding:8px 0;list-style-position:inside}
+details.more ul{padding-left:20px;margin:4px 0 8px}
 .tratt{padding-left:1.4em;margin:8px 0}.tratt li{border-bottom:1px solid var(--line);padding:6px 0}.tratt li p{margin:2px 0;overflow-wrap:anywhere}.t-head{font-size:1.02rem}
-@media print{.tabs,#tab-calendario>section,button{display:none!important}}
-.tabs button{padding:10px 2px;font-size:.86rem}
-.tabs button[aria-selected="false"]{background:transparent;color:var(--accent);border:1px solid var(--accent)}
-.reader{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+@media print{.tabs,.topbar,#tab-calendario>section,button{display:none!important}main{padding:0}}
+.reader{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
 .cand{display:grid;grid-template-columns:1fr 64px;gap:6px;align-items:center;margin:4px 0}
-.bar{position:relative;background:var(--line);border-radius:6px;height:24px;overflow:hidden}
+.bar{position:relative;background:var(--line);border-radius:8px;height:26px;overflow:hidden}
 .bar span{position:absolute;inset:0 auto 0 0;background:var(--bar)}
-.bar em{position:relative;padding:0 6px;font-style:normal;font-size:.88rem;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-.p{text-align:right;font-variant-numeric:tabular-nums}
-.quiz-img{width:auto;max-width:100%;height:auto;max-height:380px;object-fit:contain;border-radius:10px;background:#0001;display:block;margin:8px auto}
+.bar em{position:relative;padding:0 8px;font-style:normal;font-size:.88rem;line-height:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.p{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.quiz-img{width:auto;max-width:100%;height:auto;max-height:380px;object-fit:contain;border-radius:12px;background:#0001;display:block;margin:8px auto}
 .opts{display:grid;gap:8px}
-.opts button{text-align:left;background:var(--card);color:var(--fg);border:1px solid var(--line);font-weight:500}
+.opts button{text-align:left;background:var(--card);color:var(--fg);border:1.5px solid var(--line);font-weight:500}
 .opts button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
 .opts button.ko{background:var(--ko);color:#fff;border-color:var(--ko)}
 table{width:100%;border-collapse:collapse}
-td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-size:.85rem;font-weight:600}
 td.n,th.n{text-align:right;white-space:nowrap}
-a{color:var(--accent)}
-.pick{position:relative;margin:8px auto 4px;width:100%;touch-action:none;user-select:none}
-.pick img{width:100%;display:block;border-radius:10px}
+a{color:var(--head)}
+.pick{position:relative;margin:10px auto 4px;width:100%;touch-action:none;user-select:none}
+.pick img{width:100%;display:block;border-radius:12px}
 .pick .sq{position:absolute;border:3px solid #fff;outline:2px solid #000a;border-radius:4px;box-shadow:0 0 0 9999px #0006;cursor:move;touch-action:none}
-.pick{overflow:hidden;border-radius:10px}
-input[type=range]{padding:0;border:0;background:transparent}
+.pick{overflow:hidden;border-radius:12px}
+input[type=range]{padding:0;border:0;background:transparent;min-height:32px;accent-color:var(--navy)}
 .hyp ol{margin:4px 0 4px 1.2em;padding:0}
 .hyp li{margin:2px 0}
-.hyp details summary{cursor:pointer;color:var(--accent)}
-.sure{display:inline-block;background:var(--ok);color:#fff;border-radius:6px;padding:0 6px;font-size:.85rem;font-weight:600}
+.sure{display:inline-block;background:var(--green);color:#00264d;border-radius:20px;padding:1px 10px;font-size:.82rem;font-weight:700}
 .dif{border-left:3px solid var(--line);padding-left:10px;margin:10px 0}
 .dif h4{margin:4px 0;font-size:.95rem}
-.sintesi{border:2px solid var(--ok);border-radius:10px;padding:8px 12px;background:rgba(46,125,50,.07)}.sintesi ul{padding-left:18px;margin:4px 0}p.ok{color:var(--ok)}
-h3.dettagli{margin:18px 0 4px;font-size:1rem;color:var(--muted)}
+.sintesi{border:0;border-radius:14px;padding:10px 12px;background:var(--tint)}.sintesi ul{padding-left:18px;margin:4px 0}p.ok{color:var(--ok)}
+.sintesi h3{color:var(--head)}
+.verdetto{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--green);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+.verdetto.malato{border-left-color:var(--ko)}.verdetto.dubbio{border-left-color:#e0a100}
+.v-tag{display:inline-block;border-radius:20px;padding:2px 12px;font-size:.8rem;font-weight:700;background:var(--green);color:#00264d}
+.verdetto.malato .v-tag{background:var(--ko);color:#fff}.verdetto.dubbio .v-tag{background:#f2c66d;color:#3d2a00}
+.v-cosa{font-size:1.12rem;line-height:1.4;margin:8px 0 6px}.v-cosa ul{margin:4px 0}.v-fare{margin-top:6px}
+details.ragion{margin-top:10px}details.ragion>summary{font-weight:600;color:var(--head)}
+h3.dettagli{margin:20px 0 4px;font-size:.95rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .passi{padding-left:20px}.passi>li{margin:6px 0}.passi ul{padding-left:18px;margin:4px 0}
 .tw{overflow-x:auto}
 .prod{border-top:1px solid var(--line);padding-top:4px;margin-top:4px}
 .prod p{margin:2px 0}
-.dif details summary{cursor:pointer;color:var(--accent);font-size:.92rem}
+.dif details summary{font-size:.92rem}
 .tw table{font-size:.88rem;min-width:520px}
-.steps{margin:8px 0;padding-left:1.4em}
-.steps li{margin:10px 0}
-.check{display:flex;gap:8px;align-items:flex-start;margin:8px 0}
-.check input{width:auto;margin-top:4px}
-.num{display:inline-flex;align-items:center;justify-content:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--accent);color:var(--accent-fg);font-size:.85rem;margin-right:6px}
-.pick-card{border:2px solid var(--accent);border-radius:12px;padding:12px;margin:10px 0}
-.alt-card{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.steps{margin:8px 0;padding:0;list-style:none;counter-reset:passo}
+.steps li{margin:12px 0;padding-left:40px;position:relative;counter-increment:passo}
+.steps li::before{content:counter(passo);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:.85rem;font-weight:700}
+.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-weight:400}
+.check input{width:22px;margin-top:2px;flex:none}
+.num{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--navy);color:#fff;font-size:.85rem;margin-right:8px}
+.pick-card{border:2px solid var(--navy);border-radius:14px;padding:12px;margin:10px 0}
+.alt-card{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}
 .big{font-size:1.25rem;font-weight:700}
-.badge{display:inline-block;border-radius:6px;padding:0 6px;font-size:.8rem;font-weight:600;border:1px solid var(--accent);color:var(--accent);margin-left:4px}
+.badge{display:inline-block;border-radius:20px;padding:0 8px;font-size:.78rem;font-weight:700;border:1.5px solid currentColor;color:var(--head);margin-left:4px}
 .why{margin:4px 0;padding:0;list-style:none}
 .why li{margin:2px 0}
-.dose-box{background:var(--bg);border-radius:10px;padding:10px;margin:8px 0}
+.dose-box{background:var(--bg);border-radius:12px;padding:10px 12px;margin:8px 0}
 .dose-box p{margin:2px 0}
-details>summary{cursor:pointer;color:var(--accent)}
 .prep li{margin:6px 0}
-.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0}
-.progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.progress{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0}
+.progress span{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .topbar{background:#0f2747}:root:not([data-theme="light"]) .steps li::before,:root:not([data-theme="light"]) .num{background:var(--green);color:#0b1422}:root:not([data-theme="light"]) .pick-card{border-color:var(--green)}}
+:root[data-theme="dark"] .topbar{background:#0f2747}:root[data-theme="dark"] .steps li::before,:root[data-theme="dark"] .num{background:var(--green);color:#0b1422}:root[data-theme="dark"] .pick-card{border-color:var(--green)}
 </style>
 </head>
 <body>
-<main>
-<h1>PlantCare</h1>
-<p class="muted">Riconosci coltura, malattia e carenze dalla foto. Il modello gira nel telefono: la foto non viene inviata a nessun server. Supporto alla decisione, non sostituisce la diagnosi di un tecnico abilitato.</p>
+<header class="topbar">
+<div class="in">
+<div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 14-14 0 8-5 14-14 14z"/><path d="M5 19l8-8"/></svg></div>
+<div><h1>PlantCare</h1><p>Coltura, malattie e insetti dalla foto</p></div>
+</div>
+</header>
 
-<nav class="tabs" role="tablist">
-<button type="button" role="tab" id="t-reader" aria-selected="true">Lettore</button>
-<button type="button" role="tab" id="t-consigli" aria-selected="false">Consigli</button>
-<button type="button" role="tab" id="t-calendario" aria-selected="false">Calendario</button>
-<button type="button" role="tab" id="t-quiz" aria-selected="false">Quiz</button>
-<button type="button" role="tab" id="t-tank" aria-selected="false">Botte</button>
-<button type="button" role="tab" id="t-info" aria-selected="false">Info</button>
+<nav class="tabs" role="tablist" aria-label="Sezioni dell'app">
+<button type="button" role="tab" id="t-reader" aria-selected="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Diagnosi</span></button>
+<button type="button" role="tab" id="t-consigli" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-9 6-14 14-14 0 8-5 14-14 14z"/><path d="M5 19l8-8"/></svg><span>Consigli</span></button>
+<button type="button" role="tab" id="t-calendario" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Calendario</span></button>
+<button type="button" role="tab" id="t-tank" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span>Botte</span></button>
+<button type="button" role="tab" id="t-quiz" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.7"/><path d="M12 17.3v.01"/></svg><span>Quiz</span></button>
+<button type="button" role="tab" id="t-info" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span>Info</span></button>
 </nav>
 
+<main>
 <div id="tab-reader">
 <section class="card">
-<h2>Lettore ottico</h2>
-<label for="organ"><strong>Quale parte della pianta è colpita?</strong></label>
-<select id="organ"><option value="">Non indicato</option></select>
-<label for="crop" style="margin-top:8px"><strong>Che coltura è?</strong> <span class="muted">Se la indichi, le malattie si cercano solo tra quelle di questa coltura: meno errori e meno ipotesi.</span></label>
-<select id="crop"><option value="">Non indicata: la riconosce il lettore</option></select>
-<label class="btn" for="file-cam" style="display:block;text-align:center;margin-top:8px">📷 Scatta con la fotocamera del telefono</label>
-<input id="file-cam" type="file" accept="image/*" capture="environment" style="position:absolute;width:1px;height:1px;opacity:0">
-<video id="video" autoplay playsinline muted hidden></video>
-<canvas id="canvas" hidden></canvas>
-<div class="row">
-<button type="button" class="secondary" id="cam-start">Anteprima nell’app</button>
-<button type="button" id="cam-shot" disabled>Scatta e analizza</button>
+<h2>Fotografa la parte malata</h2>
+<p class="muted intro">Foglia, frutto o fusto, da vicino e con luce naturale. Il modello gira nel telefono: la foto non lascia il telefono.</p>
+<label class="btn big" for="file-cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Scatta una foto</label>
+<input id="file-cam" class="vh" type="file" accept="image/*" capture="environment">
+<label class="btn secondary" for="file" style="margin-top:10px"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M5 18l5-5 3 3 2-2 4 4"/></svg>Scegli dalla galleria</label>
+<input id="file" class="vh" type="file" accept="image/*">
+<div class="grid2">
+<label for="crop">Coltura <span class="muted">facoltativa</span><select id="crop"><option value="">La riconosce il lettore</option></select></label>
+<label for="organ">Parte colpita <span class="muted">facoltativa</span><select id="organ"><option value="">Non indicata</option></select></label>
 </div>
-<div class="row"><button type="button" class="secondary" id="cam-stop" disabled>Spegni fotocamera</button></div>
+<p class="hint">Se indichi la coltura, le malattie si cercano solo tra le sue: meno errori.</p>
 <p class="muted" id="cam-status"></p>
-<label class="muted" for="file" style="margin-top:12px">Oppure scegli una foto dalla galleria</label>
-<input id="file" type="file" accept="image/*">
 <div id="preview"></div>
 <div class="progress" id="prog" hidden><span></span></div>
-<p class="muted" id="model-status">Il modello (circa 146 MB) si scarica alla prima analisi, poi resta nella memoria del browser.</p>
-<p class="muted">Per usarla nei campi senza rete: aprila una volta con la rete, poi aggiungila alla schermata Home (Safari: Condividi → «Aggiungi alla schermata Home»; Chrome: menu → «Installa app»). Pagina, dati e modello restano nel telefono.</p>
-</section>
-<section class="card">
-<h2>Come fotografare</h2>
+<p class="muted small" id="model-status">Il modello (circa 146 MB) si scarica alla prima analisi, poi resta nel telefono.</p>
+<details class="more">
+<summary>Come fotografare</summary>
 <ul>
 <li>Da vicino la parte colpita, con luce naturale e senza flash.</li>
-<li>Lesione a fuoco e al centro dell'immagine: viene analizzato il quadrato centrale della foto.</li>
+<li>Lesione a fuoco e al centro: si analizza il quadrato centrale della foto.</li>
 <li>Con più foglie, sfondo o terreno: dopo lo scatto sposta il quadrato sulla foglia colpita, rimpiccioliscilo e premi "Analizza la zona scelta". Sulle foto di campo di PlantDoc inquadrare la foglia porta la malattia giusta dal 79% all'82%.</li>
 <li>Una foto per organo: foglia, frutto, fusto.</li>
 </ul>
+</details>
+<details class="more">
+<summary>Fotocamera dentro l'app</summary>
+<video id="video" autoplay playsinline muted hidden></video>
+<canvas id="canvas" hidden></canvas>
+<div class="row">
+<button type="button" class="secondary" id="cam-start">Accendi</button>
+<button type="button" id="cam-shot" disabled>Scatta e analizza</button>
+</div>
+<div class="row"><button type="button" class="secondary" id="cam-stop" disabled>Spegni fotocamera</button></div>
+</details>
+<details class="more">
+<summary>Usarla nei campi senza rete</summary>
+<p class="muted">Aprila una volta con la rete, poi aggiungila alla schermata Home (Safari: Condividi → «Aggiungi alla schermata Home»; Chrome: menu → «Installa app»). Pagina, dati e modello restano nel telefono.</p>
+</details>
+<p class="muted small">Supporto alla decisione: non sostituisce la diagnosi di un tecnico abilitato.</p>
 </section>
 <div id="out" aria-live="polite"></div>
 </div>
@@ -145,8 +192,8 @@ details>summary{cursor:pointer;color:var(--accent)}
 <div id="tab-consigli" hidden>
 <section class="card">
 <h2>Consigli di difesa</h2>
-<p class="muted">Scegli coltura, avversità, fase e situazione: l'app mette in ordine i prodotti Gowan registrati, come farebbe un tecnico della difesa integrata, e prepara la ricetta con dosi per ettolitro e per ettaro, coadiuvante e, se vuoi, nutrizione. Le regole e le fonti sono scritte in ogni consiglio.</p>
-<p class="muted" id="cs-status">Caricamento del catalogo Gowan…</p>
+<p class="muted intro">Quattro scelte e la ricetta è pronta: i prodotti Gowan registrati in ordine di preferenza, con dosi per ettolitro e per ettaro. Regole e fonti sono scritte in ogni consiglio.</p>
+<p class="muted small" id="cs-status">Caricamento del catalogo Gowan…</p>
 <ol class="steps">
 <li><label for="cs-crop"><strong>Coltura</strong></label><select id="cs-crop" disabled></select></li>
 <li><label for="cs-adv"><strong>Malattia o parassita</strong></label><select id="cs-adv" disabled></select></li>
@@ -180,8 +227,8 @@ details>summary{cursor:pointer;color:var(--accent)}
 <div id="tab-calendario" hidden>
 <section class="card">
 <h2>Calendario dei trattamenti</h2>
-<p class="muted">Scegli coltura e problema: l'app prepara le date dei trattamenti come un tecnico della difesa integrata. Rispetta numero massimo di trattamenti e intervalli dell'etichetta, limiti del Disciplinare della Calabria, tempi di carenza prima della raccolta, fasi ammesse, alternanza dei gruppi di resistenza e rame massimo. L'etichetta prevale sempre.</p>
-<p class="muted" id="kl-status">Caricamento del catalogo…</p>
+<p class="muted intro">Le date dei trattamenti per coltura e problema, nel rispetto di etichette, Disciplinare della Calabria, tempi di carenza e rame massimo. L'etichetta prevale sempre.</p>
+<p class="muted small" id="kl-status">Caricamento del catalogo…</p>
 <div class="row">
 <label>Per cosa<select id="kl-kind"><option value="difesa">Malattia o parassita</option><option value="carenza">Carenza nutrizionale</option></select></label>
 <label>Coltura<select id="kl-crop" disabled></select></label>
@@ -228,7 +275,7 @@ details>summary{cursor:pointer;color:var(--accent)}
 <div id="tab-quiz" hidden>
 <section class="card">
 <h2>Quiz: riconosci dalla foto</h2>
-<p class="muted">Una foto e quattro risposte, una sola corretta. Le foto vengono dai dataset scientifici usati per addestrare i lettori; quelle già viste tornano solo dopo aver visto tutte le altre.</p>
+<p class="muted intro">Una foto e quattro risposte, una sola giusta. Le foto già viste tornano solo dopo tutte le altre.</p>
 <label for="q-cat"><strong>Categoria</strong></label>
 <select id="q-cat"><option value="any">Tutte (Sud Italia e Calabria in primo piano)</option><option value="cal">Solo Sud Italia e Calabria: colture, insetti e malattie del Disciplinare calabrese</option><option value="plant">Colture</option><option value="disease">Malattie e danni</option><option value="deficiency">Carenze</option><option value="pest">Insetti e acari</option><option value="organ">Frutti e altre parti della pianta</option></select>
 <div class="row"><button type="button" id="q-new">Nuova domanda</button></div>
@@ -246,7 +293,7 @@ details>summary{cursor:pointer;color:var(--accent)}
 <div id="tab-tank" hidden>
 <section class="card">
 <h2>Prepara la botte</h2>
-<p class="muted">Tre passi: i dati della botte, i prodotti (dal catalogo Gowan, oppure scritti a mano dall'etichetta), il calcolo. L'app dice quanto prodotto mettere, in che ordine e con quali attenzioni.</p>
+<p class="muted intro">Tre passi: la botte, i prodotti (dal catalogo Gowan o scritti dall'etichetta), il calcolo. L'app dice quanto prodotto mettere, in che ordine e con quali attenzioni.</p>
 <div class="warn" id="tk-legal"></div>
 <h3><span class="num">1</span>La botte</h3>
 <div class="row">
@@ -277,9 +324,9 @@ details>summary{cursor:pointer;color:var(--accent)}
 </div>
 </main>
 <script src="app/ort/ort.wasm.min.js"></script>
-<script src="app/sprayer.js?v=20261203b"></script>
-<script src="app/consigli.js?v=20261203b"></script>
-<script src="app/calendario.js?v=20261203b"></script>
-<script src="app/app.js?v=20261203b"></script>
+<script src="app/sprayer.js?v=20261203d"></script>
+<script src="app/consigli.js?v=20261203d"></script>
+<script src="app/calendario.js?v=20261203d"></script>
+<script src="app/app.js?v=20261203d"></script>
 </body>
 </html>

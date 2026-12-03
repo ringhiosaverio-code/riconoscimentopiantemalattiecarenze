@@ -167,7 +167,10 @@ del telefono) e si stampa. Test: tests/test_calendario.py.
 
 ## Ragionamento dell'agronomo (scheda Lettore)
 
-Ogni risultato si apre con lo stesso percorso, come in una diagnosi in campo (app/app.js, `ragionamento`):
+Ogni risultato si apre con l'**esito in breve**: un'etichetta colorata (verde "Nessun problema", rossa "Problema
+riconosciuto", gialla "Da confermare"), la conclusione e cosa fare. Sotto, in un riquadro che si apre, c'è lo stesso
+percorso di una diagnosi in campo (app/app.js, `ragionamento`); con l'esito "Da confermare" il riquadro è già aperto,
+perché servono le cause possibili e i controlli dei passi 3 e 4. Il pulsante "Condividi" manda l'esito e i passi:
 
 1. **Coltura**: indicata dall'utente; altrimenti dedotta dall'insetto riconosciuto se il lettore della coltura
    propone una pianta che non lo ospita (configs/ospiti_insetti.yaml); altrimenti quella del lettore, sicura

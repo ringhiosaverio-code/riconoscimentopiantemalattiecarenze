@@ -1026,7 +1026,7 @@
     });
     if (tipi.length || segni.length) passi.push(['Come distinguerle in campo', '<ul>' + segni.join('') + tipi.map(function (k) { return '<li><strong>' + esc((DATA.causes || {})[k] || k) + ' in generale:</strong> ' + CONTROLLI[k] + '</li>'; }).join('') + '</ul>']);
     // 5. conclusione
-    var c5, c6, d0 = ip.filter(function (x) { return !x.fuori; })[0] || ip[0];
+    var c5, c6, tono = 'dubbio', d0 = ip.filter(function (x) { return !x.fuori; })[0] || ip[0];
     // danni da insetti o acari riconosciuti dal lettore delle malattie (colonie, galle, mine...): insieme possono essere sicuri
     var pDanni = 0; res.disease.forEach(function (q, i) { if (D[i].cause === 'insetto' || D[i].cause === 'acaro') pDanni += q; });
     var dannoDaLettore = anamnesi.insetti !== 'no' && !o.insettoSicuro && !o.conflitto && !(o.ci && o.ci.utile) && pDanni >= THRESHOLD && d0 && (d0.causa === 'insetto' || d0.causa === 'acaro');
@@ -1037,13 +1037,14 @@
       c5 = 'il modello indica <strong>' + esc(top0.nome) + '</strong> (' + pct(top0.p) + '), ma è un organismo da quarantena <strong>mai trovato in Italia né in Europa</strong>: è molto più probabile una causa comune con sintomi simili' +
         (so.length ? ':<ul>' + so.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '.');
       c6 = 'non trattare contro ' + esc(top0.nome.split(' (')[0]) + ': controlla le cause simili (forma e simmetria delle chiazze, foglie vecchie o giovani, analisi fogliare per magnesio, zinco e manganese). Se i sintomi restano dubbi, <strong>segnala al Servizio fitosanitario regionale</strong>, che fa l\'analisi di laboratorio.';
-    } else if (piantaSana) { c5 = '<strong>pianta sana</strong>: nessuna malattia, insetto o carenza evidente in questa foto.'; c6 = 'nessun trattamento. Continua i controlli periodici (pagina inferiore delle foglie, germogli, frutti), soprattutto con tempo umido o caldo, e rifai la foto se compaiono sintomi.'; }
-    else if (o.ci && o.ci.utile) { c5 = 'insetto utile, nessun danno da attribuirgli.'; c6 = 'non trattare contro di lui; se ci sono anche parassiti, scegli mezzi selettivi che lo rispettino.'; }
-    else if (o.insettoSicuro && !o.conflitto) { c5 = '<strong>danno da insetto o acaro: ' + esc(o.ci.name) + '</strong>. Colonie, melata, fumaggine o deformazioni nella foto dipendono da questo parassita, non da una malattia.'; c6 = 'conta gli insetti e tratta solo oltre la soglia del Disciplinare, con i mezzi a basso impatto per primi: vedi «Come intervenire» nel lettore degli insetti, poi «Consigli» e «Calendario».'; }
-    else if (dannoDaLettore) { c5 = '<strong>danno da insetti o acari</strong> (' + pct(pDanni) + ' in tutto): ' + ip.filter(function (x) { return x.causa === 'insetto' || x.causa === 'acaro'; }).map(function (x) { return esc(x.nome); }).join('; ') + '.'; c6 = 'conferma con la lente quale parassita è presente e tratta solo oltre la soglia del Disciplinare: il lettore degli insetti e la scheda «Come intervenire» sono qui sotto.'; }
+    } else if (piantaSana) { tono = 'sano'; c5 = '<strong>pianta sana</strong>: nessuna malattia, insetto o carenza evidente in questa foto.'; c6 = 'nessun trattamento. Continua i controlli periodici (pagina inferiore delle foglie, germogli, frutti), soprattutto con tempo umido o caldo, e rifai la foto se compaiono sintomi.'; }
+    else if (o.ci && o.ci.utile) { tono = 'sano'; c5 = 'insetto utile, nessun danno da attribuirgli.'; c6 = 'non trattare contro di lui; se ci sono anche parassiti, scegli mezzi selettivi che lo rispettino.'; }
+    else if (o.insettoSicuro && !o.conflitto) { tono = 'malato'; c5 = '<strong>danno da insetto o acaro: ' + esc(o.ci.name) + '</strong>. Colonie, melata, fumaggine o deformazioni nella foto dipendono da questo parassita, non da una malattia.'; c6 = 'conta gli insetti e tratta solo oltre la soglia del Disciplinare, con i mezzi a basso impatto per primi: vedi «Come intervenire» nel lettore degli insetti, poi «Consigli» e «Calendario».'; }
+    else if (dannoDaLettore) { tono = 'malato'; c5 = '<strong>danno da insetti o acari</strong> (' + pct(pDanni) + ' in tutto): ' + ip.filter(function (x) { return x.causa === 'insetto' || x.causa === 'acaro'; }).map(function (x) { return esc(x.nome); }).join('; ') + '.'; c6 = 'conferma con la lente quale parassita è presente e tratta solo oltre la soglia del Disciplinare: il lettore degli insetti e la scheda «Come intervenire» sono qui sotto.'; }
     else if (o.conflitto) { c5 = 'due cause possibili, insetto e malattia, anche insieme: decide il controllo del passo 4.'; c6 = 'intervieni solo su ciò che il controllo conferma (insetto oltre la soglia, oppure malattia con le condizioni favorevoli).'; }
-    else if (!ip.length) { c5 = sanaC.cause === 'sano' && sana[0] >= THRESHOLD ? 'pianta sana.' : 'diagnosi non possibile da questa foto.'; c6 = sanaC.cause === 'sano' && sana[0] >= THRESHOLD ? 'nessun intervento.' : 'nessun trattamento finché la causa non è chiara.'; }
+    else if (!ip.length) { if (sanaC.cause === 'sano' && sana[0] >= THRESHOLD) tono = 'sano'; c5 = sanaC.cause === 'sano' && sana[0] >= THRESHOLD ? 'pianta sana.' : 'diagnosi non possibile da questa foto.'; c6 = sanaC.cause === 'sano' && sana[0] >= THRESHOLD ? 'nessun intervento.' : 'nessun trattamento finché la causa non è chiara.'; }
     else if (d0.p >= 0.8) {
+      tono = 'malato';
       c5 = '<strong>' + esc(d0.nome) + '</strong> è la causa più probabile (' + pct(d0.p) + ').' + (d0.causa === 'virus' || d0.causa === 'batterio' ? ' Per virus e batteri la conferma è di laboratorio.' : '');
       c6 = d0.causa === 'virus' ? 'nessun prodotto cura i virus: elimina le piante colpite, controlla i vettori, usa materiale sano.' :
         d0.causa === 'nutrizionale' ? 'correggi la nutrizione dopo l\'analisi (scheda «Calendario», carenze).' :
@@ -1056,9 +1057,15 @@
     }
     passi.push(['Conclusione', c5]);
     passi.push(['Cosa fare', c6]);
-    var h = '<div class="reader sintesi"><h3>Ragionamento dell\'agronomo</h3><ol class="passi">';
-    passi.forEach(function (x) { h += '<li><strong>' + x[0] + ':</strong> ' + x[1].replace(/(\([^()]+\))\s*\1/g, '$1') + '</li>'; });
-    h += '</ol>' + (o.ci && !o.ci.utile && (o.insettoSicuro || o.conflitto) ? simili(o.ci) : '');
+    // esito in alto, in parole semplici (cosa ha la pianta e cosa fare); i passi del ragionamento si aprono sotto
+    var pulisci = function (t) { return t.replace(/(\([^()]+\))\s*\1/g, '$1'); };
+    var maiusc = function (t) { return t.replace(/^((?:<[^>]+>)*)(\S)/, function (m, a, b) { return a + b.toUpperCase(); }); };
+    var etichetta = { sano: 'Nessun problema', malato: 'Problema riconosciuto', dubbio: 'Da confermare' }[tono];
+    var h = '<div class="reader sintesi"><div class="verdetto ' + tono + '"><span class="v-tag">' + etichetta + '</span>' +
+      '<div class="v-cosa">' + maiusc(pulisci(c5)) + '</div><div class="v-fare"><strong>Cosa fare:</strong> ' + pulisci(c6) + '</div></div>' +
+      '<details class="more ragion"' + (tono === 'dubbio' ? ' open' : '') + '><summary>Come ci arriva: il ragionamento dell\'agronomo in ' + passi.length + ' passi</summary><ol class="passi">';
+    passi.forEach(function (x) { h += '<li><strong>' + x[0] + ':</strong> ' + pulisci(x[1]) + '</li>'; });
+    h += '</ol></details>' + (o.ci && !o.ci.utile && (o.insettoSicuro || o.conflitto) ? simili(o.ci) : '');
     var dom = function (k, testo, opz) {
       return '<div class="anam"><p><strong>' + testo + '</strong></p><div class="opts">' + opz.map(function (x) {
         return '<button type="button" data-k="' + k + '" data-v="' + x[0] + '"' + (anamnesi[k] === x[0] ? ' class="ok"' : '') + '>' + x[1] + '</button>';
@@ -1088,7 +1095,7 @@
 
   function render(res, secs) {
     lastRes = res; lastSecs = secs;
-    var organ = $('organ').value, h = '<section class="card"><h2>Risultato dei lettori</h2>';
+    var organ = $('organ').value, h = '<section class="card"><h2>Risultato</h2>';
     var answers = {}, crop = res.crop, dset = null;
     // insetto riconosciuto con sicurezza (colonie, uova, forme giovanili, adulti): guida la diagnosi, perché il
     // lettore delle malattie non conosce gli insetti (cerca la malattia più simile, es. "mal bianco") e il
@@ -1221,9 +1228,15 @@
     $('go-tank').addEventListener('click', function () { showTab('tank'); });
     // condividi: testo del ragionamento (senza le domande) da mandare al tecnico o al consulente
     $('condividi').addEventListener('click', function () {
-      var box = document.querySelector('#out .sintesi'), righe = [];
-      if (box) [].forEach.call(box.querySelectorAll('ol.passi > li'), function (li, i) { righe.push((i + 1) + '. ' + li.innerText.trim().replace(/\n+/g, '\n   ')); });
-      var testo = 'Diagnosi PlantCare (' + new Date().toLocaleDateString('it-IT') + ')\n\n' + righe.join('\n') +
+      var box = document.querySelector('#out .sintesi'), righe = [], v = box && box.querySelector('.verdetto');
+      // l'esito in alto, poi i passi del ragionamento (anche chiusi); conclusione e cosa fare sono già nell'esito
+      var testoDi = function (el) { return (el.innerText || el.textContent).trim().replace(/\n+/g, '\n   '); };
+      // i passi chiusi non hanno impaginazione: si apre il riquadro per un attimo, così gli elenchi vanno a capo
+      var det = box && box.querySelector('details.ragion'), aperto = det && det.open;
+      if (det) det.open = true;
+      if (box) [].slice.call(box.querySelectorAll('ol.passi > li'), 0, -2).forEach(function (li, i) { righe.push((i + 1) + '. ' + testoDi(li)); });
+      if (det) det.open = aperto;
+      var testo = 'Diagnosi PlantCare (' + new Date().toLocaleDateString('it-IT') + ')\n\n' + (v ? [].map.call(v.children, testoDi).join('\n') + '\n\nCome ci arriva:\n' : '') + righe.join('\n') +
         '\n\nStrumento di supporto alla decisione: conferma con il tecnico; per virus, batteri e organismi regolamentati serve il laboratorio.';
       if (navigator.share) navigator.share({ title: 'Diagnosi PlantCare', text: testo }).catch(function () {});
       else if (navigator.clipboard) navigator.clipboard.writeText(testo).then(function () { $('condividi-esito').textContent = 'Testo copiato: incollalo in un messaggio o in una mail.'; }, function () { $('condividi-esito').textContent = testo; });
@@ -1372,11 +1385,11 @@
         var p = v.play(); if (p && p.catch) p.catch(function () {});
         setTimeout(function () {
           if (stream === st && !v.videoWidth)
-            $('cam-status').textContent = 'La fotocamera non manda immagini: usa "Scatta con la fotocamera del telefono".';
+            $('cam-status').textContent = 'La fotocamera non manda immagini: usa "Scatta una foto".';
         }, 4000);
         ready.then(function () { return loadModel(true); }).catch(function () {});  // scarica il modello mentre si inquadra
       })
-      .catch(function () { $('cam-status').textContent = 'Fotocamera non disponibile o permesso negato: usa "Scatta con la fotocamera del telefono" o una foto dalla galleria.'; });
+      .catch(function () { $('cam-status').textContent = 'Fotocamera non disponibile o permesso negato: usa "Scatta una foto" o "Scegli dalla galleria".'; });
   });
   $('cam-stop').addEventListener('click', function () {
     if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
@@ -1385,7 +1398,7 @@
   $('cam-shot').addEventListener('click', function () {
     var v = $('video'), w = v.videoWidth, h = v.videoHeight, c = document.createElement('canvas');
     if (!w || !h) {
-      $('cam-status').textContent = 'La fotocamera non è ancora pronta: attendi un secondo o usa "Scatta con la fotocamera del telefono".';
+      $('cam-status').textContent = 'La fotocamera non è ancora pronta: attendi un secondo o usa "Scatta una foto".';
       return;
     }
     c.width = w; c.height = h; c.getContext('2d').drawImage(v, 0, 0, w, h);
