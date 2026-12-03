@@ -13,8 +13,12 @@ Con --fonte inat_med si cercano le stesse colture nel resto del Mediterraneo (cl
 le foto del Sud con licenza libera sono quasi esaurite dopo i primi giri (per esempio 62 osservazioni di arancio).
 Fonte separata, con le sue foto di prova, così il test del Sud resta solo del Sud.
 
+Con --colture si cercano solo alcune colture, anche quelle del lettore che non sono nella lista delle colture di
+iNaturalist (ALTRE: castagno, banano): per esempio il castagno ha 180 foto malate e nessuna sana nell'addestramento,
+così il lettore delle malattie impara "castagno = malato".
+
 Uso: PYTHONPATH=src python scripts/cerca_inat_sud.py MODELLO.onnx READERS.json [--per-coltura 150] [--soglia 0.6]
-     [--giro 2] [--fonte inat_med]
+     [--giro 2] [--fonte inat_med] [--colture castanea_sativa,cucurbita_pepo]
 """
 import argparse
 import json
@@ -35,6 +39,8 @@ LUOGHI = {"inat_sud": "9323,96908,13069,8763,9703",  # Calabria, Sicilia, Puglia
           # Spagna, Portogallo, Grecia, Cipro, Malta, Israele, Croazia, Sardegna, Lazio, Toscana, Corsica, Tunisia, Marocco
           "inat_med": "6774,7122,7094,10289,8240,6815,8196,13071,8670,13073,10574,7312,7306"}
 FONTI = tuple(LUOGHI)
+# Colture del lettore senza foto di coltura da iNaturalist (solo foto con malattia o insetto): da cercare con --colture.
+ALTRE = {"castanea_sativa": "Castanea sativa", "musa_spp": "Musa"}
 OUT = ROOT / "data" / "external" / "inat_sud"
 IMG = ROOT / "data" / "external" / "images" / "inat_sud"
 MEAN = np.array([0.485, 0.456, 0.406], np.float32)
@@ -93,7 +99,13 @@ def main():
     ap.add_argument("--soglia", type=float, default=0.6)
     ap.add_argument("--giro", default="", help="suffisso dei file di uscita (tutte<giro>.json, candidate<giro>.json)")
     ap.add_argument("--fonte", default="inat_sud", choices=FONTI)
+    ap.add_argument("--colture", default="", help="solo queste colture, separate da virgole (anche quelle di ALTRE)")
     a = ap.parse_args()
+    tutte_colture = {**COLTURE, **NUOVE, **ALTRE}
+    scelte = a.colture.split(",") if a.colture else list(COLTURE) + list(NUOVE)
+    ignote = [c for c in scelte if c not in tutte_colture]
+    if ignote:
+        sys.exit(f"colture sconosciute: {ignote}")
     global OUT, IMG
     OUT, IMG = ROOT / "data" / "external" / a.fonte, ROOT / "data" / "external" / "images" / a.fonte
     OUT.mkdir(parents=True, exist_ok=True)
@@ -104,7 +116,8 @@ def main():
     so = ort.SessionOptions(); so.intra_op_num_threads = 4
     sess = ort.InferenceSession(a.modello, so); names = [o.name for o in sess.get_outputs()]
     tutte = []
-    for coltura, taxon in list(COLTURE.items()) + list(NUOVE.items()):
+    for coltura in scelte:
+        taxon = tutte_colture[coltura]
         try:
             info = {"id": taxon} if isinstance(taxon, int) else taxon_info(taxon)
             obs = osservazioni(info["id"], a.per_coltura, note, LUOGHI[a.fonte])
