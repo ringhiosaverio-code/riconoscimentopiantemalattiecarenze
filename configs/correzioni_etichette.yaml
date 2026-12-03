@@ -1044,3 +1044,4230 @@ correzioni:
   external/images/emiliaromagna/colpo-di-fuoco/13.jpg:
     da: "inat:erwinia_amylovora"
     a: "healthy"
+  # quinto controllo (3 dicembre 2026): immagini che non sono foto di campo, trovate con un classificatore sulle
+  # caratteristiche BioCLIP addestrato su quelle già scartate e guardate tutte a vista: disegni e tavole di IP102,
+  # insetti preparati su vetrino e parti al microscopio (Bugwood), spore e ife al microscopio, colture in piastra,
+  # grafici, schede di testo, pubblicità. Tenute le foto di insetti interi su fondo bianco o allo stereomicroscopio
+  # e le due di Phytoseiidae (la classe scenderebbe sotto il minimo di 5 foto).
+  external/images/bugwood/aculops_lycopersici/5598507.jpg:
+    testa: pest
+    da: "inat:aculops_lycopersici"
+    a: null
+  external/images/bugwood/acyrthosiphon_pisum/5466060.jpg:
+    testa: pest
+    da: "inat:acyrthosiphon_pisum"
+    a: null
+  external/images/bugwood/acyrthosiphon_pisum/5466061.jpg:
+    testa: pest
+    da: "inat:acyrthosiphon_pisum"
+    a: null
+  external/images/bugwood/acyrthosiphon_pisum/5466062.jpg:
+    testa: pest
+    da: "inat:acyrthosiphon_pisum"
+    a: null
+  external/images/bugwood/acyrthosiphon_pisum/5466063.jpg:
+    testa: pest
+    da: "inat:acyrthosiphon_pisum"
+    a: null
+  external/images/bugwood/acyrthosiphon_pisum/5466064.jpg:
+    testa: pest
+    da: "inat:acyrthosiphon_pisum"
+    a: null
+  external/images/bugwood/acyrthosiphon_pisum/5466065.jpg:
+    testa: pest
+    da: "inat:acyrthosiphon_pisum"
+    a: null
+  external/images/bugwood/acyrthosiphon_pisum/5466066.jpg:
+    testa: pest
+    da: "inat:acyrthosiphon_pisum"
+    a: null
+  external/images/bugwood/acyrthosiphon_pisum/5466067.jpg:
+    testa: pest
+    da: "inat:acyrthosiphon_pisum"
+    a: null
+  external/images/bugwood/acyrthosiphon_pisum/5480821.jpg:
+    testa: pest
+    da: "inat:acyrthosiphon_pisum"
+    a: null
+  external/images/bugwood/acyrthosiphon_pisum/5480822.jpg:
+    testa: pest
+    da: "inat:acyrthosiphon_pisum"
+    a: null
+  external/images/bugwood/acyrthosiphon_pisum/5480824.jpg:
+    testa: pest
+    da: "inat:acyrthosiphon_pisum"
+    a: null
+  external/images/bugwood/acyrthosiphon_pisum/5480825.jpg:
+    testa: pest
+    da: "inat:acyrthosiphon_pisum"
+    a: null
+  external/images/bugwood/acyrthosiphon_pisum/5480826.jpg:
+    testa: pest
+    da: "inat:acyrthosiphon_pisum"
+    a: null
+  external/images/bugwood/acyrthosiphon_pisum/5480827.jpg:
+    testa: pest
+    da: "inat:acyrthosiphon_pisum"
+    a: null
+  external/images/bugwood/acyrthosiphon_pisum/5480828.jpg:
+    testa: pest
+    da: "inat:acyrthosiphon_pisum"
+    a: null
+  external/images/bugwood/acyrthosiphon_pisum/5480829.jpg:
+    testa: pest
+    da: "inat:acyrthosiphon_pisum"
+    a: null
+  external/images/bugwood/acyrthosiphon_pisum/5480831.jpg:
+    testa: pest
+    da: "inat:acyrthosiphon_pisum"
+    a: null
+  external/images/bugwood/acyrthosiphon_pisum/5480832.jpg:
+    testa: pest
+    da: "inat:acyrthosiphon_pisum"
+    a: null
+  external/images/bugwood/acyrthosiphon_pisum/5480833.jpg:
+    testa: pest
+    da: "inat:acyrthosiphon_pisum"
+    a: null
+  external/images/bugwood/aonidiella_aurantii/5466513.jpg:
+    testa: pest
+    da: "inat:aonidiella_aurantii"
+    a: null
+  external/images/bugwood/aonidiella_aurantii/5466514.jpg:
+    testa: pest
+    da: "inat:aonidiella_aurantii"
+    a: null
+  external/images/bugwood/aonidiella_aurantii/5466515.jpg:
+    testa: pest
+    da: "inat:aonidiella_aurantii"
+    a: null
+  external/images/bugwood/aonidiella_aurantii/5466516.jpg:
+    testa: pest
+    da: "inat:aonidiella_aurantii"
+    a: null
+  external/images/bugwood/aonidiella_aurantii/5466517.jpg:
+    testa: pest
+    da: "inat:aonidiella_aurantii"
+    a: null
+  external/images/bugwood/aonidiella_aurantii/5466518.jpg:
+    testa: pest
+    da: "inat:aonidiella_aurantii"
+    a: null
+  external/images/bugwood/aonidiella_aurantii/5466519.jpg:
+    testa: pest
+    da: "inat:aonidiella_aurantii"
+    a: null
+  external/images/bugwood/aphis_fabae/5466069.jpg:
+    testa: pest
+    da: "inat:aphis_fabae"
+    a: null
+  external/images/bugwood/aphis_fabae/5466070.jpg:
+    testa: pest
+    da: "inat:aphis_fabae"
+    a: null
+  external/images/bugwood/aphis_fabae/5466071.jpg:
+    testa: pest
+    da: "inat:aphis_fabae"
+    a: null
+  external/images/bugwood/aphis_fabae/5466073.jpg:
+    testa: pest
+    da: "inat:aphis_fabae"
+    a: null
+  external/images/bugwood/aphis_fabae/5466074.jpg:
+    testa: pest
+    da: "inat:aphis_fabae"
+    a: null
+  external/images/bugwood/aphis_fabae/5466079.jpg:
+    testa: pest
+    da: "inat:aphis_fabae"
+    a: null
+  external/images/bugwood/aphis_fabae/5466080.jpg:
+    testa: pest
+    da: "inat:aphis_fabae"
+    a: null
+  external/images/bugwood/aphis_fabae/5466081.jpg:
+    testa: pest
+    da: "inat:aphis_fabae"
+    a: null
+  external/images/bugwood/aphis_fabae/5466082.jpg:
+    testa: pest
+    da: "inat:aphis_fabae"
+    a: null
+  external/images/bugwood/aphis_fabae/5466083.jpg:
+    testa: pest
+    da: "inat:aphis_fabae"
+    a: null
+  external/images/bugwood/aphis_fabae/5466084.jpg:
+    testa: pest
+    da: "inat:aphis_fabae"
+    a: null
+  external/images/bugwood/aphis_fabae/5466086.jpg:
+    testa: pest
+    da: "inat:aphis_fabae"
+    a: null
+  external/images/bugwood/aphis_fabae/5466087.jpg:
+    testa: pest
+    da: "inat:aphis_fabae"
+    a: null
+  external/images/bugwood/aphis_fabae/5480870.jpg:
+    testa: pest
+    da: "inat:aphis_fabae"
+    a: null
+  external/images/bugwood/aphis_fabae/5480871.jpg:
+    testa: pest
+    da: "inat:aphis_fabae"
+    a: null
+  external/images/bugwood/aphis_fabae/5480872.jpg:
+    testa: pest
+    da: "inat:aphis_fabae"
+    a: null
+  external/images/bugwood/aphis_fabae/5480874.jpg:
+    testa: pest
+    da: "inat:aphis_fabae"
+    a: null
+  external/images/bugwood/aphis_fabae/5480875.jpg:
+    testa: pest
+    da: "inat:aphis_fabae"
+    a: null
+  external/images/bugwood/aphis_fabae/5480876.jpg:
+    testa: pest
+    da: "inat:aphis_fabae"
+    a: null
+  external/images/bugwood/aphis_fabae/5480877.jpg:
+    testa: pest
+    da: "inat:aphis_fabae"
+    a: null
+  external/images/bugwood/aphis_fabae/5480878.jpg:
+    testa: pest
+    da: "inat:aphis_fabae"
+    a: null
+  external/images/bugwood/aphis_fabae/5480879.jpg:
+    testa: pest
+    da: "inat:aphis_fabae"
+    a: null
+  external/images/bugwood/aphis_fabae/5480880.jpg:
+    testa: pest
+    da: "inat:aphis_fabae"
+    a: null
+  external/images/bugwood/aphis_fabae/5480882.jpg:
+    testa: pest
+    da: "inat:aphis_fabae"
+    a: null
+  external/images/bugwood/aphis_fabae/5480883.jpg:
+    testa: pest
+    da: "inat:aphis_fabae"
+    a: null
+  external/images/bugwood/aphis_gossypii/5466088.jpg:
+    testa: pest
+    da: "inat:aphis_gossypii"
+    a: null
+  external/images/bugwood/aphis_gossypii/5466090.jpg:
+    testa: pest
+    da: "inat:aphis_gossypii"
+    a: null
+  external/images/bugwood/aphis_gossypii/5466091.jpg:
+    testa: pest
+    da: "inat:aphis_gossypii"
+    a: null
+  external/images/bugwood/aphis_gossypii/5466092.jpg:
+    testa: pest
+    da: "inat:aphis_gossypii"
+    a: null
+  external/images/bugwood/aphis_gossypii/5466093.jpg:
+    testa: pest
+    da: "inat:aphis_gossypii"
+    a: null
+  external/images/bugwood/aphis_gossypii/5466094.jpg:
+    testa: pest
+    da: "inat:aphis_gossypii"
+    a: null
+  external/images/bugwood/aphis_gossypii/5466095.jpg:
+    testa: pest
+    da: "inat:aphis_gossypii"
+    a: null
+  external/images/bugwood/aphis_gossypii/5466096.jpg:
+    testa: pest
+    da: "inat:aphis_gossypii"
+    a: null
+  external/images/bugwood/aphis_gossypii/5466097.jpg:
+    testa: pest
+    da: "inat:aphis_gossypii"
+    a: null
+  external/images/bugwood/aphis_gossypii/5466098.jpg:
+    testa: pest
+    da: "inat:aphis_gossypii"
+    a: null
+  external/images/bugwood/aphis_gossypii/5466099.jpg:
+    testa: pest
+    da: "inat:aphis_gossypii"
+    a: null
+  external/images/bugwood/aphis_gossypii/5480898.jpg:
+    testa: pest
+    da: "inat:aphis_gossypii"
+    a: null
+  external/images/bugwood/aphis_gossypii/5480899.jpg:
+    testa: pest
+    da: "inat:aphis_gossypii"
+    a: null
+  external/images/bugwood/aphis_gossypii/5480900.jpg:
+    testa: pest
+    da: "inat:aphis_gossypii"
+    a: null
+  external/images/bugwood/aphis_gossypii/5480901.jpg:
+    testa: pest
+    da: "inat:aphis_gossypii"
+    a: null
+  external/images/bugwood/aphis_gossypii/5480902.jpg:
+    testa: pest
+    da: "inat:aphis_gossypii"
+    a: null
+  external/images/bugwood/aphis_gossypii/5480903.jpg:
+    testa: pest
+    da: "inat:aphis_gossypii"
+    a: null
+  external/images/bugwood/aphis_gossypii/5480904.jpg:
+    testa: pest
+    da: "inat:aphis_gossypii"
+    a: null
+  external/images/bugwood/aphis_gossypii/5480905.jpg:
+    testa: pest
+    da: "inat:aphis_gossypii"
+    a: null
+  external/images/bugwood/aphis_gossypii/5480906.jpg:
+    testa: pest
+    da: "inat:aphis_gossypii"
+    a: null
+  external/images/bugwood/aphis_gossypii/5480907.jpg:
+    testa: pest
+    da: "inat:aphis_gossypii"
+    a: null
+  external/images/bugwood/aphis_gossypii/5480908.jpg:
+    testa: pest
+    da: "inat:aphis_gossypii"
+    a: null
+  external/images/bugwood/aphis_gossypii/5480909.jpg:
+    testa: pest
+    da: "inat:aphis_gossypii"
+    a: null
+  external/images/bugwood/aphis_gossypii/5480911.jpg:
+    testa: pest
+    da: "inat:aphis_gossypii"
+    a: null
+  external/images/bugwood/aphis_gossypii/5489443.jpg:
+    testa: pest
+    da: "inat:aphis_gossypii"
+    a: null
+  external/images/bugwood/aphis_spiraecola/5466100.jpg:
+    testa: pest
+    da: "inat:aphis_spiraecola"
+    a: null
+  external/images/bugwood/aphis_spiraecola/5466101.jpg:
+    testa: pest
+    da: "inat:aphis_spiraecola"
+    a: null
+  external/images/bugwood/aphis_spiraecola/5466102.jpg:
+    testa: pest
+    da: "inat:aphis_spiraecola"
+    a: null
+  external/images/bugwood/aphis_spiraecola/5466103.jpg:
+    testa: pest
+    da: "inat:aphis_spiraecola"
+    a: null
+  external/images/bugwood/aphis_spiraecola/5466104.jpg:
+    testa: pest
+    da: "inat:aphis_spiraecola"
+    a: null
+  external/images/bugwood/aphis_spiraecola/5466105.jpg:
+    testa: pest
+    da: "inat:aphis_spiraecola"
+    a: null
+  external/images/bugwood/aphis_spiraecola/5466106.jpg:
+    testa: pest
+    da: "inat:aphis_spiraecola"
+    a: null
+  external/images/bugwood/aphis_spiraecola/5481134.jpg:
+    testa: pest
+    da: "inat:aphis_spiraecola"
+    a: null
+  external/images/bugwood/aphis_spiraecola/5481135.jpg:
+    testa: pest
+    da: "inat:aphis_spiraecola"
+    a: null
+  external/images/bugwood/aphis_spiraecola/5481136.jpg:
+    testa: pest
+    da: "inat:aphis_spiraecola"
+    a: null
+  external/images/bugwood/aphis_spiraecola/5481137.jpg:
+    testa: pest
+    da: "inat:aphis_spiraecola"
+    a: null
+  external/images/bugwood/aphis_spiraecola/5481138.jpg:
+    testa: pest
+    da: "inat:aphis_spiraecola"
+    a: null
+  external/images/bugwood/aphis_spiraecola/5481139.jpg:
+    testa: pest
+    da: "inat:aphis_spiraecola"
+    a: null
+  external/images/bugwood/aphis_spiraecola/5481140.jpg:
+    testa: pest
+    da: "inat:aphis_spiraecola"
+    a: null
+  external/images/bugwood/aphis_spiraecola/5481141.jpg:
+    testa: pest
+    da: "inat:aphis_spiraecola"
+    a: null
+  external/images/bugwood/aphis_spiraecola/5481142.jpg:
+    testa: pest
+    da: "inat:aphis_spiraecola"
+    a: null
+  external/images/bugwood/aphis_spiraecola/5481144.jpg:
+    testa: pest
+    da: "inat:aphis_spiraecola"
+    a: null
+  external/images/bugwood/aphis_spiraecola/5481145.jpg:
+    testa: pest
+    da: "inat:aphis_spiraecola"
+    a: null
+  external/images/bugwood/aphis_spiraecola/5481147.jpg:
+    testa: pest
+    da: "inat:aphis_spiraecola"
+    a: null
+  external/images/bugwood/archips_podana/5486845.jpg:
+    testa: pest
+    da: "inat:archips_podana"
+    a: null
+  external/images/bugwood/archips_podana/5486846.jpg:
+    testa: pest
+    da: "inat:archips_podana"
+    a: null
+  external/images/bugwood/argyrotaenia_ljungiana/5486857.jpg:
+    testa: pest
+    da: "inat:argyrotaenia_ljungiana"
+    a: null
+  external/images/bugwood/argyrotaenia_ljungiana/5486858.jpg:
+    testa: pest
+    da: "inat:argyrotaenia_ljungiana"
+    a: null
+  external/images/bugwood/argyrotaenia_ljungiana/5486859.jpg:
+    testa: pest
+    da: "inat:argyrotaenia_ljungiana"
+    a: null
+  external/images/bugwood/aspidiotus_nerii/5587028.jpg:
+    testa: pest
+    da: "inat:aspidiotus_nerii"
+    a: null
+  external/images/bugwood/aspidiotus_nerii/5587029.jpg:
+    testa: pest
+    da: "inat:aspidiotus_nerii"
+    a: null
+  external/images/bugwood/aspidiotus_nerii/5587030.jpg:
+    testa: pest
+    da: "inat:aspidiotus_nerii"
+    a: null
+  external/images/bugwood/aspidiotus_nerii/5587031.jpg:
+    testa: pest
+    da: "inat:aspidiotus_nerii"
+    a: null
+  external/images/bugwood/aspidiotus_nerii/5587032.jpg:
+    testa: pest
+    da: "inat:aspidiotus_nerii"
+    a: null
+  external/images/bugwood/aspidiotus_nerii/5587033.jpg:
+    testa: pest
+    da: "inat:aspidiotus_nerii"
+    a: null
+  external/images/bugwood/aspidiotus_nerii/5587034.jpg:
+    testa: pest
+    da: "inat:aspidiotus_nerii"
+    a: null
+  external/images/bugwood/aspidiotus_nerii/5587037.jpg:
+    testa: pest
+    da: "inat:aspidiotus_nerii"
+    a: null
+  external/images/bugwood/aspidiotus_nerii/5587038.jpg:
+    testa: pest
+    da: "inat:aspidiotus_nerii"
+    a: null
+  external/images/bugwood/aspidiotus_nerii/5587039.jpg:
+    testa: pest
+    da: "inat:aspidiotus_nerii"
+    a: null
+  external/images/bugwood/aspidiotus_nerii/5587040.jpg:
+    testa: pest
+    da: "inat:aspidiotus_nerii"
+    a: null
+  external/images/bugwood/aspidiotus_nerii/5587041.jpg:
+    testa: pest
+    da: "inat:aspidiotus_nerii"
+    a: null
+  external/images/bugwood/aspidiotus_nerii/5587042.jpg:
+    testa: pest
+    da: "inat:aspidiotus_nerii"
+    a: null
+  external/images/bugwood/aspidiotus_nerii/5587043.jpg:
+    testa: pest
+    da: "inat:aspidiotus_nerii"
+    a: null
+  external/images/bugwood/aspidiotus_nerii/5587044.jpg:
+    testa: pest
+    da: "inat:aspidiotus_nerii"
+    a: null
+  external/images/bugwood/aspidiotus_nerii/5587045.jpg:
+    testa: pest
+    da: "inat:aspidiotus_nerii"
+    a: null
+  external/images/bugwood/aspidiotus_nerii/5587046.jpg:
+    testa: pest
+    da: "inat:aspidiotus_nerii"
+    a: null
+  external/images/bugwood/aspidiotus_nerii/5587047.jpg:
+    testa: pest
+    da: "inat:aspidiotus_nerii"
+    a: null
+  external/images/bugwood/aspidiotus_nerii/5587048.jpg:
+    testa: pest
+    da: "inat:aspidiotus_nerii"
+    a: null
+  external/images/bugwood/aspidiotus_nerii/5587049.jpg:
+    testa: pest
+    da: "inat:aspidiotus_nerii"
+    a: null
+  external/images/bugwood/aspidiotus_nerii/5587051.jpg:
+    testa: pest
+    da: "inat:aspidiotus_nerii"
+    a: null
+  external/images/bugwood/aspidiotus_nerii/5587052.jpg:
+    testa: pest
+    da: "inat:aspidiotus_nerii"
+    a: null
+  external/images/bugwood/autographa_gamma/5383313.jpg:
+    testa: pest
+    da: "inat:autographa_gamma"
+    a: null
+  external/images/bugwood/bactrocera_dorsalis/5311067.jpg:
+    testa: pest
+    da: "inat:bactrocera_dorsalis"
+    a: null
+  external/images/bugwood/bemisia_tabaci/0746017.jpg:
+    testa: pest
+    da: "inat:bemisia_tabaci"
+    a: null
+  external/images/bugwood/bemisia_tabaci/0746018.jpg:
+    testa: pest
+    da: "inat:bemisia_tabaci"
+    a: null
+  external/images/bugwood/bemisia_tabaci/5581527.jpg:
+    testa: pest
+    da: "inat:bemisia_tabaci"
+    a: null
+  external/images/bugwood/blumeriella_jaapii/5484505.jpg:
+    da: "cherry_leaf_spot"
+    a: null
+  external/images/bugwood/blumeriella_jaapii/5484506.jpg:
+    da: "cherry_leaf_spot"
+    a: null
+  external/images/bugwood/blumeriella_jaapii/5528650.jpg:
+    da: "cherry_leaf_spot"
+    a: null
+  external/images/bugwood/blumeriella_jaapii/5528652.jpg:
+    da: "cherry_leaf_spot"
+    a: null
+  external/images/bugwood/blumeriella_jaapii/5528653.jpg:
+    da: "cherry_leaf_spot"
+    a: null
+  external/images/bugwood/blumeriella_jaapii/5528654.jpg:
+    da: "cherry_leaf_spot"
+    a: null
+  external/images/bugwood/blumeriella_jaapii/5531873.jpg:
+    da: "cherry_leaf_spot"
+    a: null
+  external/images/bugwood/blumeriella_jaapii/5538663.jpg:
+    da: "cherry_leaf_spot"
+    a: null
+  external/images/bugwood/blumeriella_jaapii/5538666.jpg:
+    da: "cherry_leaf_spot"
+    a: null
+  external/images/bugwood/blumeriella_jaapii/5538667.jpg:
+    da: "cherry_leaf_spot"
+    a: null
+  external/images/bugwood/botrytis_cinerea/5223095.jpg:
+    da: "inat:botrytis_cinerea"
+    a: null
+  external/images/bugwood/brachycaudus_helichrysi/5466129.jpg:
+    testa: pest
+    da: "inat:brachycaudus_helichrysi"
+    a: null
+  external/images/bugwood/brachycaudus_helichrysi/5466130.jpg:
+    testa: pest
+    da: "inat:brachycaudus_helichrysi"
+    a: null
+  external/images/bugwood/brachycaudus_helichrysi/5466131.jpg:
+    testa: pest
+    da: "inat:brachycaudus_helichrysi"
+    a: null
+  external/images/bugwood/brachycaudus_helichrysi/5466132.jpg:
+    testa: pest
+    da: "inat:brachycaudus_helichrysi"
+    a: null
+  external/images/bugwood/brachycaudus_helichrysi/5466133.jpg:
+    testa: pest
+    da: "inat:brachycaudus_helichrysi"
+    a: null
+  external/images/bugwood/brachycaudus_helichrysi/5466134.jpg:
+    testa: pest
+    da: "inat:brachycaudus_helichrysi"
+    a: null
+  external/images/bugwood/brachycaudus_helichrysi/5466135.jpg:
+    testa: pest
+    da: "inat:brachycaudus_helichrysi"
+    a: null
+  external/images/bugwood/brachycaudus_helichrysi/5481162.jpg:
+    testa: pest
+    da: "inat:brachycaudus_helichrysi"
+    a: null
+  external/images/bugwood/brachycaudus_helichrysi/5481163.jpg:
+    testa: pest
+    da: "inat:brachycaudus_helichrysi"
+    a: null
+  external/images/bugwood/brachycaudus_helichrysi/5481164.jpg:
+    testa: pest
+    da: "inat:brachycaudus_helichrysi"
+    a: null
+  external/images/bugwood/brachycaudus_helichrysi/5481165.jpg:
+    testa: pest
+    da: "inat:brachycaudus_helichrysi"
+    a: null
+  external/images/bugwood/brachycaudus_helichrysi/5481166.jpg:
+    testa: pest
+    da: "inat:brachycaudus_helichrysi"
+    a: null
+  external/images/bugwood/brachycaudus_helichrysi/5481167.jpg:
+    testa: pest
+    da: "inat:brachycaudus_helichrysi"
+    a: null
+  external/images/bugwood/brachycaudus_helichrysi/5481168.jpg:
+    testa: pest
+    da: "inat:brachycaudus_helichrysi"
+    a: null
+  external/images/bugwood/brachycaudus_helichrysi/5481169.jpg:
+    testa: pest
+    da: "inat:brachycaudus_helichrysi"
+    a: null
+  external/images/bugwood/brachycaudus_helichrysi/5481170.jpg:
+    testa: pest
+    da: "inat:brachycaudus_helichrysi"
+    a: null
+  external/images/bugwood/brachycaudus_helichrysi/5481171.jpg:
+    testa: pest
+    da: "inat:brachycaudus_helichrysi"
+    a: null
+  external/images/bugwood/brachycaudus_helichrysi/5481173.jpg:
+    testa: pest
+    da: "inat:brachycaudus_helichrysi"
+    a: null
+  external/images/bugwood/brachycaudus_helichrysi/5481174.jpg:
+    testa: pest
+    da: "inat:brachycaudus_helichrysi"
+    a: null
+  external/images/bugwood/brachycaudus_helichrysi/5481175.jpg:
+    testa: pest
+    da: "inat:brachycaudus_helichrysi"
+    a: null
+  external/images/bugwood/bremia_lactucae/5485251.jpg:
+    da: "lettuce_downy_mildew"
+    a: null
+  external/images/bugwood/brevicoryne_brassicae/5466136.jpg:
+    testa: pest
+    da: "inat:brevicoryne_brassicae"
+    a: null
+  external/images/bugwood/brevicoryne_brassicae/5466137.jpg:
+    testa: pest
+    da: "inat:brevicoryne_brassicae"
+    a: null
+  external/images/bugwood/brevicoryne_brassicae/5466138.jpg:
+    testa: pest
+    da: "inat:brevicoryne_brassicae"
+    a: null
+  external/images/bugwood/brevicoryne_brassicae/5466139.jpg:
+    testa: pest
+    da: "inat:brevicoryne_brassicae"
+    a: null
+  external/images/bugwood/brevicoryne_brassicae/5466140.jpg:
+    testa: pest
+    da: "inat:brevicoryne_brassicae"
+    a: null
+  external/images/bugwood/brevicoryne_brassicae/5466141.jpg:
+    testa: pest
+    da: "inat:brevicoryne_brassicae"
+    a: null
+  external/images/bugwood/brevicoryne_brassicae/5466142.jpg:
+    testa: pest
+    da: "inat:brevicoryne_brassicae"
+    a: null
+  external/images/bugwood/brevicoryne_brassicae/5466144.jpg:
+    testa: pest
+    da: "inat:brevicoryne_brassicae"
+    a: null
+  external/images/bugwood/brevicoryne_brassicae/5481192.jpg:
+    testa: pest
+    da: "inat:brevicoryne_brassicae"
+    a: null
+  external/images/bugwood/brevicoryne_brassicae/5481193.jpg:
+    testa: pest
+    da: "inat:brevicoryne_brassicae"
+    a: null
+  external/images/bugwood/brevicoryne_brassicae/5481194.jpg:
+    testa: pest
+    da: "inat:brevicoryne_brassicae"
+    a: null
+  external/images/bugwood/brevicoryne_brassicae/5481195.jpg:
+    testa: pest
+    da: "inat:brevicoryne_brassicae"
+    a: null
+  external/images/bugwood/brevicoryne_brassicae/5481196.jpg:
+    testa: pest
+    da: "inat:brevicoryne_brassicae"
+    a: null
+  external/images/bugwood/brevicoryne_brassicae/5481197.jpg:
+    testa: pest
+    da: "inat:brevicoryne_brassicae"
+    a: null
+  external/images/bugwood/brevicoryne_brassicae/5481198.jpg:
+    testa: pest
+    da: "inat:brevicoryne_brassicae"
+    a: null
+  external/images/bugwood/brevicoryne_brassicae/5481199.jpg:
+    testa: pest
+    da: "inat:brevicoryne_brassicae"
+    a: null
+  external/images/bugwood/brevicoryne_brassicae/5481200.jpg:
+    testa: pest
+    da: "inat:brevicoryne_brassicae"
+    a: null
+  external/images/bugwood/brevicoryne_brassicae/5481201.jpg:
+    testa: pest
+    da: "inat:brevicoryne_brassicae"
+    a: null
+  external/images/bugwood/brevicoryne_brassicae/5481202.jpg:
+    testa: pest
+    da: "inat:brevicoryne_brassicae"
+    a: null
+  external/images/bugwood/brevicoryne_brassicae/5481203.jpg:
+    testa: pest
+    da: "inat:brevicoryne_brassicae"
+    a: null
+  external/images/bugwood/ceratitis_capitata/5193035.jpg:
+    testa: pest
+    da: "inat:ceratitis_capitata"
+    a: null
+  external/images/bugwood/ceratitis_capitata/5311094.jpg:
+    testa: pest
+    da: "inat:ceratitis_capitata"
+    a: null
+  external/images/bugwood/ceratitis_capitata/5311099.jpg:
+    testa: pest
+    da: "inat:ceratitis_capitata"
+    a: null
+  external/images/bugwood/ceroplastes_rusci/5508158.jpg:
+    testa: pest
+    da: "inat:ceroplastes_rusci"
+    a: null
+  external/images/bugwood/ceroplastes_sinensis/5114005.jpg:
+    testa: pest
+    da: "inat:ceroplastes_sinensis"
+    a: null
+  external/images/bugwood/ceroplastes_sinensis/5466407.jpg:
+    testa: pest
+    da: "inat:ceroplastes_sinensis"
+    a: null
+  external/images/bugwood/ceroplastes_sinensis/5466408.jpg:
+    testa: pest
+    da: "inat:ceroplastes_sinensis"
+    a: null
+  external/images/bugwood/ceroplastes_sinensis/5466409.jpg:
+    testa: pest
+    da: "inat:ceroplastes_sinensis"
+    a: null
+  external/images/bugwood/ceroplastes_sinensis/5466410.jpg:
+    testa: pest
+    da: "inat:ceroplastes_sinensis"
+    a: null
+  external/images/bugwood/ceroplastes_sinensis/5466411.jpg:
+    testa: pest
+    da: "inat:ceroplastes_sinensis"
+    a: null
+  external/images/bugwood/ceroplastes_sinensis/5466412.jpg:
+    testa: pest
+    da: "inat:ceroplastes_sinensis"
+    a: null
+  external/images/bugwood/ceroplastes_sinensis/5466413.jpg:
+    testa: pest
+    da: "inat:ceroplastes_sinensis"
+    a: null
+  external/images/bugwood/ceroplastes_sinensis/5466414.jpg:
+    testa: pest
+    da: "inat:ceroplastes_sinensis"
+    a: null
+  external/images/bugwood/ceroplastes_sinensis/5508159.jpg:
+    testa: pest
+    da: "inat:ceroplastes_sinensis"
+    a: null
+  external/images/bugwood/chrysodeixis_chalcites/5165068.jpg:
+    testa: pest
+    da: "inat:chrysodeixis_chalcites"
+    a: null
+  external/images/bugwood/coccus_hesperidum/5466520.jpg:
+    testa: pest
+    da: "inat:coccus_hesperidum"
+    a: null
+  external/images/bugwood/coccus_hesperidum/5466521.jpg:
+    testa: pest
+    da: "inat:coccus_hesperidum"
+    a: null
+  external/images/bugwood/coccus_hesperidum/5466522.jpg:
+    testa: pest
+    da: "inat:coccus_hesperidum"
+    a: null
+  external/images/bugwood/coccus_hesperidum/5466524.jpg:
+    testa: pest
+    da: "inat:coccus_hesperidum"
+    a: null
+  external/images/bugwood/coccus_hesperidum/5466525.jpg:
+    testa: pest
+    da: "inat:coccus_hesperidum"
+    a: null
+  external/images/bugwood/coccus_hesperidum/5466526.jpg:
+    testa: pest
+    da: "inat:coccus_hesperidum"
+    a: null
+  external/images/bugwood/coccus_hesperidum/5466527.jpg:
+    testa: pest
+    da: "inat:coccus_hesperidum"
+    a: null
+  external/images/bugwood/coccus_hesperidum/5466528.jpg:
+    testa: pest
+    da: "inat:coccus_hesperidum"
+    a: null
+  external/images/bugwood/coccus_hesperidum/5508161.jpg:
+    testa: pest
+    da: "inat:coccus_hesperidum"
+    a: null
+  external/images/bugwood/colletotrichum_gloeosporioides/2171048.jpg:
+    da: "inat:colletotrichum"
+    a: null
+  external/images/bugwood/colletotrichum_gloeosporioides/2171049.jpg:
+    da: "inat:colletotrichum"
+    a: null
+  external/images/bugwood/colletotrichum_gloeosporioides/2171050.jpg:
+    da: "inat:colletotrichum"
+    a: null
+  external/images/bugwood/colletotrichum_gloeosporioides/2171051.jpg:
+    da: "inat:colletotrichum"
+    a: null
+  external/images/bugwood/colletotrichum_gloeosporioides/2178075.jpg:
+    da: "inat:colletotrichum"
+    a: null
+  external/images/bugwood/colletotrichum_gloeosporioides/5503654.jpg:
+    da: "inat:colletotrichum"
+    a: null
+  external/images/bugwood/colletotrichum_gloeosporioides/5503827.jpg:
+    da: "inat:colletotrichum"
+    a: null
+  external/images/bugwood/colletotrichum_gloeosporioides/5503828.jpg:
+    da: "inat:colletotrichum"
+    a: null
+  external/images/bugwood/colletotrichum_gloeosporioides/5503829.jpg:
+    da: "inat:colletotrichum"
+    a: null
+  external/images/bugwood/colletotrichum_lindemuthianum/2175006.jpg:
+    da: "bw:colletotrichum_lindemuthianum"
+    a: null
+  external/images/bugwood/colomerus_vitis/5026068.jpg:
+    testa: pest
+    da: "inat:colomerus_vitis"
+    a: null
+  external/images/bugwood/comstockaspis_perniciosa/5466383.jpg:
+    testa: pest
+    da: "inat:comstockaspis_perniciosa"
+    a: null
+  external/images/bugwood/comstockaspis_perniciosa/5466384.jpg:
+    testa: pest
+    da: "inat:comstockaspis_perniciosa"
+    a: null
+  external/images/bugwood/comstockaspis_perniciosa/5466385.jpg:
+    testa: pest
+    da: "inat:comstockaspis_perniciosa"
+    a: null
+  external/images/bugwood/comstockaspis_perniciosa/5466386.jpg:
+    testa: pest
+    da: "inat:comstockaspis_perniciosa"
+    a: null
+  external/images/bugwood/comstockaspis_perniciosa/5466387.jpg:
+    testa: pest
+    da: "inat:comstockaspis_perniciosa"
+    a: null
+  external/images/bugwood/comstockaspis_perniciosa/5466388.jpg:
+    testa: pest
+    da: "inat:comstockaspis_perniciosa"
+    a: null
+  external/images/bugwood/cornu_aspersum/5502143.jpg:
+    testa: pest
+    da: "inat:cornu_aspersum"
+    a: null
+  external/images/bugwood/cryptoblabes_gnidiella/5559639.jpg:
+    testa: pest
+    da: "inat:cryptoblabes_gnidiella"
+    a: null
+  external/images/bugwood/cydia_pomonella/5487029.jpg:
+    testa: pest
+    da: "inat:cydia_pomonella"
+    a: null
+  external/images/bugwood/cydia_pomonella/5487030.jpg:
+    testa: pest
+    da: "inat:cydia_pomonella"
+    a: null
+  external/images/bugwood/cydia_pomonella/5488471.jpg:
+    testa: pest
+    da: "inat:cydia_pomonella"
+    a: null
+  external/images/bugwood/cydia_pomonella/5488472.jpg:
+    testa: pest
+    da: "inat:cydia_pomonella"
+    a: null
+  external/images/bugwood/cydia_pomonella/5488477.jpg:
+    testa: pest
+    da: "inat:cydia_pomonella"
+    a: null
+  external/images/bugwood/cydia_pomonella/5488478.jpg:
+    testa: pest
+    da: "inat:cydia_pomonella"
+    a: null
+  external/images/bugwood/cydia_pomonella/5488479.jpg:
+    testa: pest
+    da: "inat:cydia_pomonella"
+    a: null
+  external/images/bugwood/cydia_pomonella/5488480.jpg:
+    testa: pest
+    da: "inat:cydia_pomonella"
+    a: null
+  external/images/bugwood/cydia_pomonella/5488481.jpg:
+    testa: pest
+    da: "inat:cydia_pomonella"
+    a: null
+  external/images/bugwood/cydia_pomonella/5488484.jpg:
+    testa: pest
+    da: "inat:cydia_pomonella"
+    a: null
+  external/images/bugwood/cydia_pomonella/5488485.jpg:
+    testa: pest
+    da: "inat:cydia_pomonella"
+    a: null
+  external/images/bugwood/cydia_pomonella/5488486.jpg:
+    testa: pest
+    da: "inat:cydia_pomonella"
+    a: null
+  external/images/bugwood/cydia_pomonella/5515891.jpg:
+    testa: pest
+    da: "inat:cydia_pomonella"
+    a: null
+  external/images/bugwood/cydia_pomonella/5515893.jpg:
+    testa: pest
+    da: "inat:cydia_pomonella"
+    a: null
+  external/images/bugwood/cydia_pomonella/5515894.jpg:
+    testa: pest
+    da: "inat:cydia_pomonella"
+    a: null
+  external/images/bugwood/cydia_pomonella/5515895.jpg:
+    testa: pest
+    da: "inat:cydia_pomonella"
+    a: null
+  external/images/bugwood/cydia_pomonella/5515898.jpg:
+    testa: pest
+    da: "inat:cydia_pomonella"
+    a: null
+  external/images/bugwood/cydia_pomonella/5515899.jpg:
+    testa: pest
+    da: "inat:cydia_pomonella"
+    a: null
+  external/images/bugwood/cydia_pomonella/5515900.jpg:
+    testa: pest
+    da: "inat:cydia_pomonella"
+    a: null
+  external/images/bugwood/cydia_pomonella/5515901.jpg:
+    testa: pest
+    da: "inat:cydia_pomonella"
+    a: null
+  external/images/bugwood/cydia_pomonella/5516737.jpg:
+    testa: pest
+    da: "inat:cydia_pomonella"
+    a: null
+  external/images/bugwood/cydia_splendana/5487031.jpg:
+    testa: pest
+    da: "inat:cydia_splendana"
+    a: null
+  external/images/bugwood/cydia_splendana/5515902.jpg:
+    testa: pest
+    da: "inat:cydia_splendana"
+    a: null
+  external/images/bugwood/cydia_splendana/5515904.jpg:
+    testa: pest
+    da: "inat:cydia_splendana"
+    a: null
+  external/images/bugwood/cydia_splendana/5515905.jpg:
+    testa: pest
+    da: "inat:cydia_splendana"
+    a: null
+  external/images/bugwood/cydia_splendana/5515907.jpg:
+    testa: pest
+    da: "inat:cydia_splendana"
+    a: null
+  external/images/bugwood/cydia_splendana/5515908.jpg:
+    testa: pest
+    da: "inat:cydia_splendana"
+    a: null
+  external/images/bugwood/delia_antiqua/5458945.jpg:
+    testa: pest
+    da: "inat:delia_antiqua"
+    a: null
+  external/images/bugwood/delia_antiqua/5458946.jpg:
+    testa: pest
+    da: "inat:delia_antiqua"
+    a: null
+  external/images/bugwood/diaphorina_citri/0656066.jpg:
+    testa: pest
+    da: "inat:diaphorina_citri"
+    a: null
+  external/images/bugwood/diaphorina_citri/5312076.jpg:
+    testa: pest
+    da: "inat:diaphorina_citri"
+    a: null
+  external/images/bugwood/diaphorina_citri/5312077.jpg:
+    testa: pest
+    da: "inat:diaphorina_citri"
+    a: null
+  external/images/bugwood/diaphorina_citri/5312095.jpg:
+    testa: pest
+    da: "inat:diaphorina_citri"
+    a: null
+  external/images/bugwood/diaphorina_citri/5384447.jpg:
+    testa: pest
+    da: "inat:diaphorina_citri"
+    a: null
+  external/images/bugwood/diaphorina_citri/5499495.jpg:
+    testa: pest
+    da: "inat:diaphorina_citri"
+    a: null
+  external/images/bugwood/diaphorina_citri/5499496.jpg:
+    testa: pest
+    da: "inat:diaphorina_citri"
+    a: null
+  external/images/bugwood/diaphorina_citri/5499497.jpg:
+    testa: pest
+    da: "inat:diaphorina_citri"
+    a: null
+  external/images/bugwood/diaphorina_citri/5543298.jpg:
+    testa: pest
+    da: "inat:diaphorina_citri"
+    a: null
+  external/images/bugwood/diaporthe_citri/0176061.jpg:
+    da: "agml_citrusfruit:melanose"
+    a: null
+  external/images/bugwood/diaporthe_citri/0176064.jpg:
+    da: "agml_citrusfruit:melanose"
+    a: null
+  external/images/bugwood/diaporthe_citri/0176065.jpg:
+    da: "agml_citrusfruit:melanose"
+    a: null
+  external/images/bugwood/drosophila_suzukii/5444163.jpg:
+    testa: pest
+    da: "inat:drosophila_suzukii"
+    a: null
+  external/images/bugwood/elsinoe_fawcettii/5220098.jpg:
+    da: "agml_citrusfruit:scab"
+    a: null
+  external/images/bugwood/elsinoe_fawcettii/5220099.jpg:
+    da: "agml_citrusfruit:scab"
+    a: null
+  external/images/bugwood/elsinoe_fawcettii/5220100.jpg:
+    da: "agml_citrusfruit:scab"
+    a: null
+  external/images/bugwood/elsinoe_fawcettii/5221005.jpg:
+    da: "agml_citrusfruit:scab"
+    a: null
+  external/images/bugwood/elsinoe_fawcettii/5221008.jpg:
+    da: "agml_citrusfruit:scab"
+    a: null
+  external/images/bugwood/elsinoe_fawcettii/5221009.jpg:
+    da: "agml_citrusfruit:scab"
+    a: null
+  external/images/bugwood/elsinoe_fawcettii/5265033.jpg:
+    da: "agml_citrusfruit:scab"
+    a: null
+  external/images/bugwood/eriosoma_lanigerum/5481316.jpg:
+    testa: pest
+    da: "inat:eriosoma_lanigerum"
+    a: null
+  external/images/bugwood/eriosoma_lanigerum/5481317.jpg:
+    testa: pest
+    da: "inat:eriosoma_lanigerum"
+    a: null
+  external/images/bugwood/eriosoma_lanigerum/5481318.jpg:
+    testa: pest
+    da: "inat:eriosoma_lanigerum"
+    a: null
+  external/images/bugwood/eriosoma_lanigerum/5481319.jpg:
+    testa: pest
+    da: "inat:eriosoma_lanigerum"
+    a: null
+  external/images/bugwood/eriosoma_lanigerum/5481320.jpg:
+    testa: pest
+    da: "inat:eriosoma_lanigerum"
+    a: null
+  external/images/bugwood/eriosoma_lanigerum/5481321.jpg:
+    testa: pest
+    da: "inat:eriosoma_lanigerum"
+    a: null
+  external/images/bugwood/eriosoma_lanigerum/5481322.jpg:
+    testa: pest
+    da: "inat:eriosoma_lanigerum"
+    a: null
+  external/images/bugwood/eriosoma_lanigerum/5481323.jpg:
+    testa: pest
+    da: "inat:eriosoma_lanigerum"
+    a: null
+  external/images/bugwood/eriosoma_lanigerum/5481325.jpg:
+    testa: pest
+    da: "inat:eriosoma_lanigerum"
+    a: null
+  external/images/bugwood/eriosoma_lanigerum/5481326.jpg:
+    testa: pest
+    da: "inat:eriosoma_lanigerum"
+    a: null
+  external/images/bugwood/eriosoma_lanigerum/5481327.jpg:
+    testa: pest
+    da: "inat:eriosoma_lanigerum"
+    a: null
+  external/images/bugwood/eriosoma_lanigerum/5481328.jpg:
+    testa: pest
+    da: "inat:eriosoma_lanigerum"
+    a: null
+  external/images/bugwood/eriosoma_lanigerum/5481329.jpg:
+    testa: pest
+    da: "inat:eriosoma_lanigerum"
+    a: null
+  external/images/bugwood/erwinia_amylovora/5368565.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/bugwood/erwinia_amylovora/5368566.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/bugwood/eupoecilia_ambiguella/5487484.jpg:
+    testa: pest
+    da: "inat:eupoecilia_ambiguella"
+    a: null
+  external/images/bugwood/eupoecilia_ambiguella/5487485.jpg:
+    testa: pest
+    da: "inat:eupoecilia_ambiguella"
+    a: null
+  external/images/bugwood/eupoecilia_ambiguella/5495364.jpg:
+    testa: pest
+    da: "inat:eupoecilia_ambiguella"
+    a: null
+  external/images/bugwood/eupoecilia_ambiguella/5541565.jpg:
+    testa: pest
+    da: "inat:eupoecilia_ambiguella"
+    a: null
+  external/images/bugwood/eupoecilia_ambiguella/5541566.jpg:
+    testa: pest
+    da: "inat:eupoecilia_ambiguella"
+    a: null
+  external/images/bugwood/grapholita_funebrana/5487487.jpg:
+    testa: pest
+    da: "inat:grapholita_funebrana"
+    a: null
+  external/images/bugwood/grapholita_funebrana/5487488.jpg:
+    testa: pest
+    da: "inat:grapholita_funebrana"
+    a: null
+  external/images/bugwood/grapholita_funebrana/5515945.jpg:
+    testa: pest
+    da: "inat:grapholita_funebrana"
+    a: null
+  external/images/bugwood/grapholita_molesta/5487491.jpg:
+    testa: pest
+    da: "inat:grapholita_molesta"
+    a: null
+  external/images/bugwood/grapholita_molesta/5487492.jpg:
+    testa: pest
+    da: "inat:grapholita_molesta"
+    a: null
+  external/images/bugwood/grapholita_molesta/5515946.jpg:
+    testa: pest
+    da: "inat:grapholita_molesta"
+    a: null
+  external/images/bugwood/grapholita_molesta/5515947.jpg:
+    testa: pest
+    da: "inat:grapholita_molesta"
+    a: null
+  external/images/bugwood/grapholita_molesta/5515948.jpg:
+    testa: pest
+    da: "inat:grapholita_molesta"
+    a: null
+  external/images/bugwood/grapholita_molesta/5515949.jpg:
+    testa: pest
+    da: "inat:grapholita_molesta"
+    a: null
+  external/images/bugwood/grapholita_molesta/5515950.jpg:
+    testa: pest
+    da: "inat:grapholita_molesta"
+    a: null
+  external/images/bugwood/grapholita_molesta/5515951.jpg:
+    testa: pest
+    da: "inat:grapholita_molesta"
+    a: null
+  external/images/bugwood/grapholita_molesta/5515952.jpg:
+    testa: pest
+    da: "inat:grapholita_molesta"
+    a: null
+  external/images/bugwood/helicoverpa_armigera/0746023.jpg:
+    testa: pest
+    da: "inat:helicoverpa_armigera"
+    a: null
+  external/images/bugwood/helicoverpa_armigera/0746025.jpg:
+    testa: pest
+    da: "inat:helicoverpa_armigera"
+    a: null
+  external/images/bugwood/helicoverpa_armigera/0746026.jpg:
+    testa: pest
+    da: "inat:helicoverpa_armigera"
+    a: null
+  external/images/bugwood/helicoverpa_armigera/5515955.jpg:
+    testa: pest
+    da: "inat:helicoverpa_armigera"
+    a: null
+  external/images/bugwood/helicoverpa_armigera/5515956.jpg:
+    testa: pest
+    da: "inat:helicoverpa_armigera"
+    a: null
+  external/images/bugwood/helicoverpa_armigera/5515969.jpg:
+    testa: pest
+    da: "inat:helicoverpa_armigera"
+    a: null
+  external/images/bugwood/helicoverpa_armigera/5515970.jpg:
+    testa: pest
+    da: "inat:helicoverpa_armigera"
+    a: null
+  external/images/bugwood/helicoverpa_armigera/5515972.jpg:
+    testa: pest
+    da: "inat:helicoverpa_armigera"
+    a: null
+  external/images/bugwood/helicoverpa_armigera/5515973.jpg:
+    testa: pest
+    da: "inat:helicoverpa_armigera"
+    a: null
+  external/images/bugwood/helicoverpa_armigera/5515974.jpg:
+    testa: pest
+    da: "inat:helicoverpa_armigera"
+    a: null
+  external/images/bugwood/hyalopterus_pruni/5466264.jpg:
+    testa: pest
+    da: "inat:hyalopterus_pruni"
+    a: null
+  external/images/bugwood/hyalopterus_pruni/5466265.jpg:
+    testa: pest
+    da: "inat:hyalopterus_pruni"
+    a: null
+  external/images/bugwood/hyalopterus_pruni/5466266.jpg:
+    testa: pest
+    da: "inat:hyalopterus_pruni"
+    a: null
+  external/images/bugwood/hyalopterus_pruni/5466267.jpg:
+    testa: pest
+    da: "inat:hyalopterus_pruni"
+    a: null
+  external/images/bugwood/hyalopterus_pruni/5466268.jpg:
+    testa: pest
+    da: "inat:hyalopterus_pruni"
+    a: null
+  external/images/bugwood/hyalopterus_pruni/5466269.jpg:
+    testa: pest
+    da: "inat:hyalopterus_pruni"
+    a: null
+  external/images/bugwood/hyalopterus_pruni/5466270.jpg:
+    testa: pest
+    da: "inat:hyalopterus_pruni"
+    a: null
+  external/images/bugwood/hyalopterus_pruni/5466271.jpg:
+    testa: pest
+    da: "inat:hyalopterus_pruni"
+    a: null
+  external/images/bugwood/hyalopterus_pruni/5466272.jpg:
+    testa: pest
+    da: "inat:hyalopterus_pruni"
+    a: null
+  external/images/bugwood/hyalopterus_pruni/5466273.jpg:
+    testa: pest
+    da: "inat:hyalopterus_pruni"
+    a: null
+  external/images/bugwood/hyalopterus_pruni/5466274.jpg:
+    testa: pest
+    da: "inat:hyalopterus_pruni"
+    a: null
+  external/images/bugwood/hyalopterus_pruni/5466275.jpg:
+    testa: pest
+    da: "inat:hyalopterus_pruni"
+    a: null
+  external/images/bugwood/icerya_purchasi/5508336.jpg:
+    testa: pest
+    da: "inat:icerya_purchasi"
+    a: null
+  external/images/bugwood/leptinotarsa_decemlineata/5501829.jpg:
+    testa: pest
+    da: "inat:leptinotarsa_decemlineata"
+    a: null
+  external/images/bugwood/leptinotarsa_decemlineata/5501830.jpg:
+    testa: pest
+    da: "inat:leptinotarsa_decemlineata"
+    a: null
+  external/images/bugwood/leucoptera_malifoliella/5541575.jpg:
+    testa: pest
+    da: "inat:leucoptera_malifoliella"
+    a: null
+  external/images/bugwood/leucoptera_malifoliella/5541576.jpg:
+    testa: pest
+    da: "inat:leucoptera_malifoliella"
+    a: null
+  external/images/bugwood/liriomyza_huidobrensis/0746045.jpg:
+    testa: pest
+    da: "inat:liriomyza_huidobrensis"
+    a: null
+  external/images/bugwood/lobesia_botrana/5487629.jpg:
+    testa: pest
+    da: "inat:lobesia_botrana"
+    a: null
+  external/images/bugwood/lobesia_botrana/5487630.jpg:
+    testa: pest
+    da: "inat:lobesia_botrana"
+    a: null
+  external/images/bugwood/lobesia_botrana/5541582.jpg:
+    testa: pest
+    da: "inat:lobesia_botrana"
+    a: null
+  external/images/bugwood/macrosiphum_euphorbiae/5481526.jpg:
+    testa: pest
+    da: "inat:macrosiphum_euphorbiae"
+    a: null
+  external/images/bugwood/macrosiphum_euphorbiae/5481527.jpg:
+    testa: pest
+    da: "inat:macrosiphum_euphorbiae"
+    a: null
+  external/images/bugwood/macrosiphum_euphorbiae/5481528.jpg:
+    testa: pest
+    da: "inat:macrosiphum_euphorbiae"
+    a: null
+  external/images/bugwood/macrosiphum_euphorbiae/5481529.jpg:
+    testa: pest
+    da: "inat:macrosiphum_euphorbiae"
+    a: null
+  external/images/bugwood/macrosiphum_euphorbiae/5481530.jpg:
+    testa: pest
+    da: "inat:macrosiphum_euphorbiae"
+    a: null
+  external/images/bugwood/macrosiphum_euphorbiae/5481531.jpg:
+    testa: pest
+    da: "inat:macrosiphum_euphorbiae"
+    a: null
+  external/images/bugwood/macrosiphum_euphorbiae/5481532.jpg:
+    testa: pest
+    da: "inat:macrosiphum_euphorbiae"
+    a: null
+  external/images/bugwood/macrosiphum_euphorbiae/5481533.jpg:
+    testa: pest
+    da: "inat:macrosiphum_euphorbiae"
+    a: null
+  external/images/bugwood/macrosiphum_euphorbiae/5481534.jpg:
+    testa: pest
+    da: "inat:macrosiphum_euphorbiae"
+    a: null
+  external/images/bugwood/macrosiphum_euphorbiae/5481535.jpg:
+    testa: pest
+    da: "inat:macrosiphum_euphorbiae"
+    a: null
+  external/images/bugwood/macrosiphum_euphorbiae/5481536.jpg:
+    testa: pest
+    da: "inat:macrosiphum_euphorbiae"
+    a: null
+  external/images/bugwood/macrosiphum_euphorbiae/5481537.jpg:
+    testa: pest
+    da: "inat:macrosiphum_euphorbiae"
+    a: null
+  external/images/bugwood/macrosiphum_euphorbiae/5481538.jpg:
+    testa: pest
+    da: "inat:macrosiphum_euphorbiae"
+    a: null
+  external/images/bugwood/mamestra_brassicae/5516014.jpg:
+    testa: pest
+    da: "inat:mamestra_brassicae"
+    a: null
+  external/images/bugwood/mamestra_brassicae/5516015.jpg:
+    testa: pest
+    da: "inat:mamestra_brassicae"
+    a: null
+  external/images/bugwood/mamestra_brassicae/5516016.jpg:
+    testa: pest
+    da: "inat:mamestra_brassicae"
+    a: null
+  external/images/bugwood/mamestra_brassicae/5516018.jpg:
+    testa: pest
+    da: "inat:mamestra_brassicae"
+    a: null
+  external/images/bugwood/mamestra_brassicae/5516019.jpg:
+    testa: pest
+    da: "inat:mamestra_brassicae"
+    a: null
+  external/images/bugwood/mamestra_brassicae/5516020.jpg:
+    testa: pest
+    da: "inat:mamestra_brassicae"
+    a: null
+  external/images/bugwood/mamestra_brassicae/5516021.jpg:
+    testa: pest
+    da: "inat:mamestra_brassicae"
+    a: null
+  external/images/bugwood/mamestra_brassicae/5516022.jpg:
+    testa: pest
+    da: "inat:mamestra_brassicae"
+    a: null
+  external/images/bugwood/mamestra_brassicae/5559847.jpg:
+    testa: pest
+    da: "inat:mamestra_brassicae"
+    a: null
+  external/images/bugwood/myzus_persicae/5313020.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/bugwood/myzus_persicae/5313021.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/bugwood/myzus_persicae/5313022.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/bugwood/myzus_persicae/5313023.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/bugwood/myzus_persicae/5313025.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/bugwood/myzus_persicae/5313026.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/bugwood/myzus_persicae/5313027.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/bugwood/myzus_persicae/5313028.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/bugwood/myzus_persicae/5313029.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/bugwood/myzus_persicae/5313030.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/bugwood/myzus_persicae/5313031.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/bugwood/myzus_persicae/5313032.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/bugwood/myzus_persicae/5313033.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/bugwood/myzus_persicae/5466233.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/bugwood/myzus_persicae/5481609.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/bugwood/myzus_persicae/5481610.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/bugwood/myzus_persicae/5481611.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/bugwood/myzus_persicae/5481612.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/bugwood/myzus_persicae/5481614.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/bugwood/myzus_persicae/5481615.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/bugwood/myzus_persicae/5481616.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/bugwood/myzus_persicae/5481617.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/bugwood/myzus_persicae/5481618.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/bugwood/myzus_persicae/5481619.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/bugwood/myzus_persicae/5481620.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/bugwood/myzus_persicae/5481621.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/bugwood/myzus_persicae/5481622.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/bugwood/otiorhynchus_cribricollis/5320021.jpg:
+    testa: pest
+    da: "inat:otiorhynchus_cribricollis"
+    a: null
+  external/images/bugwood/pandemis_cerasana/5487506.jpg:
+    testa: pest
+    da: "inat:pandemis_cerasana"
+    a: null
+  external/images/bugwood/pandemis_cerasana/5487507.jpg:
+    testa: pest
+    da: "inat:pandemis_cerasana"
+    a: null
+  external/images/bugwood/panonychus_citri/5204070.jpg:
+    testa: pest
+    da: "inat:panonychus_citri"
+    a: null
+  external/images/bugwood/parlatoria_pergandii/5508727.jpg:
+    testa: pest
+    da: "inat:parlatoria_pergandii"
+    a: null
+  external/images/bugwood/phloeotribus_scarabaeoides/5205076.jpg:
+    testa: pest
+    da: "inat:phloeotribus_scarabaeoides"
+    a: null
+  external/images/bugwood/phthorimaea_absoluta/5499749.jpg:
+    testa: pest
+    da: "inat:phthorimaea_absoluta"
+    a: null
+  external/images/bugwood/phthorimaea_absoluta/5499751.jpg:
+    testa: pest
+    da: "inat:phthorimaea_absoluta"
+    a: null
+  external/images/bugwood/phthorimaea_absoluta/5499752.jpg:
+    testa: pest
+    da: "inat:phthorimaea_absoluta"
+    a: null
+  external/images/bugwood/phthorimaea_absoluta/5499754.jpg:
+    testa: pest
+    da: "inat:phthorimaea_absoluta"
+    a: null
+  external/images/bugwood/phthorimaea_absoluta/5501468.jpg:
+    testa: pest
+    da: "inat:phthorimaea_absoluta"
+    a: null
+  external/images/bugwood/phthorimaea_absoluta/5501469.jpg:
+    testa: pest
+    da: "inat:phthorimaea_absoluta"
+    a: null
+  external/images/bugwood/phthorimaea_operculella/5499680.jpg:
+    testa: pest
+    da: "inat:phthorimaea_operculella"
+    a: null
+  external/images/bugwood/phthorimaea_operculella/5499682.jpg:
+    testa: pest
+    da: "inat:phthorimaea_operculella"
+    a: null
+  external/images/bugwood/phthorimaea_operculella/5499683.jpg:
+    testa: pest
+    da: "inat:phthorimaea_operculella"
+    a: null
+  external/images/bugwood/phthorimaea_operculella/5499685.jpg:
+    testa: pest
+    da: "inat:phthorimaea_operculella"
+    a: null
+  external/images/bugwood/phytophthora_infestans/5479849.jpg:
+    da: "tomato_late_blight"
+    a: null
+  external/images/bugwood/phytophthora_infestans/5479850.jpg:
+    da: "tomato_late_blight"
+    a: null
+  external/images/bugwood/planococcus_citri/5496164.jpg:
+    testa: pest
+    da: "inat:planococcus_citri"
+    a: null
+  external/images/bugwood/planococcus_citri/5508238.jpg:
+    testa: pest
+    da: "inat:planococcus_citri"
+    a: null
+  external/images/bugwood/planococcus_ficus/5496414.jpg:
+    testa: pest
+    da: "inat:planococcus_ficus"
+    a: null
+  external/images/bugwood/planococcus_ficus/5508245.jpg:
+    testa: pest
+    da: "inat:planococcus_ficus"
+    a: null
+  external/images/bugwood/plasmopara_viticola/5485034.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/bugwood/plutella_xylostella/5168066.jpg:
+    testa: pest
+    da: "inat:plutella_xylostella"
+    a: null
+  external/images/bugwood/plutella_xylostella/5168067.jpg:
+    testa: pest
+    da: "inat:plutella_xylostella"
+    a: null
+  external/images/bugwood/plutella_xylostella/5433594.jpg:
+    testa: pest
+    da: "inat:plutella_xylostella"
+    a: null
+  external/images/bugwood/plutella_xylostella/5516057.jpg:
+    testa: pest
+    da: "inat:plutella_xylostella"
+    a: null
+  external/images/bugwood/plutella_xylostella/5516058.jpg:
+    testa: pest
+    da: "inat:plutella_xylostella"
+    a: null
+  external/images/bugwood/plutella_xylostella/5516739.jpg:
+    testa: pest
+    da: "inat:plutella_xylostella"
+    a: null
+  external/images/bugwood/plutella_xylostella/5516740.jpg:
+    testa: pest
+    da: "inat:plutella_xylostella"
+    a: null
+  external/images/bugwood/plutella_xylostella/5516741.jpg:
+    testa: pest
+    da: "inat:plutella_xylostella"
+    a: null
+  external/images/bugwood/plutella_xylostella/5516742.jpg:
+    testa: pest
+    da: "inat:plutella_xylostella"
+    a: null
+  external/images/bugwood/pollinia_pollini/5508959.jpg:
+    testa: pest
+    da: "inat:pollinia_pollini"
+    a: null
+  external/images/bugwood/popillia_japonica/5539165.jpg:
+    testa: pest
+    da: "inat:popillia_japonica"
+    a: null
+  external/images/bugwood/pseudoperonospora_cubensis/1563043.jpg:
+    da: "cucurbit_downy_mildew"
+    a: null
+  external/images/bugwood/pseudoperonospora_cubensis/5368444.jpg:
+    da: "cucurbit_downy_mildew"
+    a: null
+  external/images/bugwood/pseudoperonospora_cubensis/5602308.jpg:
+    da: "cucurbit_downy_mildew"
+    a: null
+  external/images/bugwood/pseudoperonospora_cubensis/5602691.jpg:
+    da: "cucurbit_downy_mildew"
+    a: null
+  external/images/bugwood/saissetia_oleae/5466375.jpg:
+    testa: pest
+    da: "inat:saissetia_oleae"
+    a: null
+  external/images/bugwood/saissetia_oleae/5466376.jpg:
+    testa: pest
+    da: "inat:saissetia_oleae"
+    a: null
+  external/images/bugwood/saissetia_oleae/5466377.jpg:
+    testa: pest
+    da: "inat:saissetia_oleae"
+    a: null
+  external/images/bugwood/saissetia_oleae/5466378.jpg:
+    testa: pest
+    da: "inat:saissetia_oleae"
+    a: null
+  external/images/bugwood/saissetia_oleae/5466379.jpg:
+    testa: pest
+    da: "inat:saissetia_oleae"
+    a: null
+  external/images/bugwood/saissetia_oleae/5466380.jpg:
+    testa: pest
+    da: "inat:saissetia_oleae"
+    a: null
+  external/images/bugwood/saissetia_oleae/5466381.jpg:
+    testa: pest
+    da: "inat:saissetia_oleae"
+    a: null
+  external/images/bugwood/saissetia_oleae/5466382.jpg:
+    testa: pest
+    da: "inat:saissetia_oleae"
+    a: null
+  external/images/bugwood/saissetia_oleae/5508192.jpg:
+    testa: pest
+    da: "inat:saissetia_oleae"
+    a: null
+  external/images/bugwood/sclerotinia_sclerotiorum/1572826.jpg:
+    da: "inat:sclerotinia_sclerotiorum"
+    a: null
+  external/images/bugwood/sclerotinia_sclerotiorum/1576084.jpg:
+    da: "inat:sclerotinia_sclerotiorum"
+    a: null
+  external/images/bugwood/sclerotinia_sclerotiorum/1576085.jpg:
+    da: "inat:sclerotinia_sclerotiorum"
+    a: null
+  external/images/bugwood/sclerotinia_sclerotiorum/5363972.jpg:
+    da: "inat:sclerotinia_sclerotiorum"
+    a: null
+  external/images/bugwood/sclerotinia_sclerotiorum/5485046.jpg:
+    da: "inat:sclerotinia_sclerotiorum"
+    a: null
+  external/images/bugwood/scolytus_rugulosus/5158042.jpg:
+    testa: pest
+    da: "inat:scolytus_rugulosus"
+    a: null
+  external/images/bugwood/spodoptera_exigua/1599711.jpg:
+    testa: pest
+    da: "inat:spodoptera_exigua"
+    a: null
+  external/images/bugwood/spodoptera_exigua/5516754.jpg:
+    testa: pest
+    da: "inat:spodoptera_exigua"
+    a: null
+  external/images/bugwood/spodoptera_exigua/5516763.jpg:
+    testa: pest
+    da: "inat:spodoptera_exigua"
+    a: null
+  external/images/bugwood/spodoptera_exigua/5516764.jpg:
+    testa: pest
+    da: "inat:spodoptera_exigua"
+    a: null
+  external/images/bugwood/spodoptera_exigua/5516765.jpg:
+    testa: pest
+    da: "inat:spodoptera_exigua"
+    a: null
+  external/images/bugwood/spodoptera_exigua/5516766.jpg:
+    testa: pest
+    da: "inat:spodoptera_exigua"
+    a: null
+  external/images/bugwood/spodoptera_frugiperda/5383667.jpg:
+    testa: pest
+    da: "inat:spodoptera_frugiperda"
+    a: null
+  external/images/bugwood/spodoptera_frugiperda/5431907.jpg:
+    testa: pest
+    da: "inat:spodoptera_frugiperda"
+    a: null
+  external/images/bugwood/spodoptera_frugiperda/5485990.jpg:
+    testa: pest
+    da: "inat:spodoptera_frugiperda"
+    a: null
+  external/images/bugwood/spodoptera_frugiperda/5516769.jpg:
+    testa: pest
+    da: "inat:spodoptera_frugiperda"
+    a: null
+  external/images/bugwood/spodoptera_frugiperda/5516772.jpg:
+    testa: pest
+    da: "inat:spodoptera_frugiperda"
+    a: null
+  external/images/bugwood/spodoptera_frugiperda/5516773.jpg:
+    testa: pest
+    da: "inat:spodoptera_frugiperda"
+    a: null
+  external/images/bugwood/spodoptera_frugiperda/5516774.jpg:
+    testa: pest
+    da: "inat:spodoptera_frugiperda"
+    a: null
+  external/images/bugwood/spodoptera_frugiperda/5516775.jpg:
+    testa: pest
+    da: "inat:spodoptera_frugiperda"
+    a: null
+  external/images/bugwood/spodoptera_littoralis/5140044.jpg:
+    testa: pest
+    da: "inat:spodoptera_littoralis"
+    a: null
+  external/images/bugwood/spodoptera_littoralis/5431923.jpg:
+    testa: pest
+    da: "inat:spodoptera_littoralis"
+    a: null
+  external/images/bugwood/spodoptera_littoralis/5431925.jpg:
+    testa: pest
+    da: "inat:spodoptera_littoralis"
+    a: null
+  external/images/bugwood/spodoptera_littoralis/5517100.jpg:
+    testa: pest
+    da: "inat:spodoptera_littoralis"
+    a: null
+  external/images/bugwood/spodoptera_littoralis/5517104.jpg:
+    testa: pest
+    da: "inat:spodoptera_littoralis"
+    a: null
+  external/images/bugwood/spodoptera_littoralis/5517105.jpg:
+    testa: pest
+    da: "inat:spodoptera_littoralis"
+    a: null
+  external/images/bugwood/spodoptera_littoralis/5517106.jpg:
+    testa: pest
+    da: "inat:spodoptera_littoralis"
+    a: null
+  external/images/bugwood/spodoptera_littoralis/5517107.jpg:
+    testa: pest
+    da: "inat:spodoptera_littoralis"
+    a: null
+  external/images/bugwood/tetranychus_urticae/5486015.jpg:
+    testa: pest
+    da: "inat:tetranychus_urticae"
+    a: null
+  external/images/bugwood/tetranychus_urticae/5486016.jpg:
+    testa: pest
+    da: "inat:tetranychus_urticae"
+    a: null
+  external/images/bugwood/tetranychus_urticae/5486017.jpg:
+    testa: pest
+    da: "inat:tetranychus_urticae"
+    a: null
+  external/images/bugwood/tetranychus_urticae/5486018.jpg:
+    testa: pest
+    da: "inat:tetranychus_urticae"
+    a: null
+  external/images/bugwood/tetranychus_urticae/5486019.jpg:
+    testa: pest
+    da: "inat:tetranychus_urticae"
+    a: null
+  external/images/bugwood/tetranychus_urticae/5486020.jpg:
+    testa: pest
+    da: "inat:tetranychus_urticae"
+    a: null
+  external/images/bugwood/tetranychus_urticae/5486021.jpg:
+    testa: pest
+    da: "inat:tetranychus_urticae"
+    a: null
+  external/images/bugwood/thrips_tabaci/5445036.jpg:
+    testa: pest
+    da: "inat:thrips_tabaci"
+    a: null
+  external/images/bugwood/trialeurodes_vaporariorum/0746019.jpg:
+    testa: pest
+    da: "inat:trialeurodes_vaporariorum"
+    a: null
+  external/images/bugwood/trialeurodes_vaporariorum/0746020.jpg:
+    testa: pest
+    da: "inat:trialeurodes_vaporariorum"
+    a: null
+  external/images/bugwood/uromyces_appendiculatus/5458627.jpg:
+    da: "inat:uromyces_appendiculatus"
+    a: null
+  external/images/bugwood/uromyces_appendiculatus/5458629.jpg:
+    da: "inat:uromyces_appendiculatus"
+    a: null
+  external/images/bugwood/uromyces_appendiculatus/5458630.jpg:
+    da: "inat:uromyces_appendiculatus"
+    a: null
+  external/images/bugwood/venturia_inaequalis/2174017.jpg:
+    da: "apple_scab"
+    a: null
+  external/images/bugwood/venturia_inaequalis/2174020.jpg:
+    da: "apple_scab"
+    a: null
+  external/images/bugwood/venturia_inaequalis/5505173.jpg:
+    da: "apple_scab"
+    a: null
+  external/images/bugwood/venturia_inaequalis/5505174.jpg:
+    da: "apple_scab"
+    a: null
+  external/images/bugwood/venturia_inaequalis/5505175.jpg:
+    da: "apple_scab"
+    a: null
+  external/images/bugwood/venturia_inaequalis/5505176.jpg:
+    da: "apple_scab"
+    a: null
+  external/images/bugwood/venturia_inaequalis/5505177.jpg:
+    da: "apple_scab"
+    a: null
+  external/images/bugwood/venturia_inaequalis/5505178.jpg:
+    da: "apple_scab"
+    a: null
+  external/images/bugwood/venturia_inaequalis/5505179.jpg:
+    da: "apple_scab"
+    a: null
+  external/images/bugwood/venturia_inaequalis/5505180.jpg:
+    da: "apple_scab"
+    a: null
+  external/images/bugwood/xylella_fastidiosa/5424426.jpg:
+    da: "inat:xylella_fastidiosa"
+    a: null
+  external/images/bugwood/xylella_fastidiosa/5424427.jpg:
+    da: "inat:xylella_fastidiosa"
+    a: null
+  external/images/bugwood/xylella_fastidiosa/5424428.jpg:
+    da: "inat:xylella_fastidiosa"
+    a: null
+  external/images/bugwood/xylella_fastidiosa/5424429.jpg:
+    da: "inat:xylella_fastidiosa"
+    a: null
+  external/images/bugwood/xylella_fastidiosa/5424430.jpg:
+    da: "inat:xylella_fastidiosa"
+    a: null
+  external/images/bugwood/xylella_fastidiosa/5424431.jpg:
+    da: "inat:xylella_fastidiosa"
+    a: null
+  external/images/bugwood/xylella_fastidiosa/5424432.jpg:
+    da: "inat:xylella_fastidiosa"
+    a: null
+  external/images/dispense_pdf/disp_8f8404af_015_019_0.jpg:
+    da: "tomato_spotted_wilt"
+    a: null
+  external/images/eppo_quiz/DEUTTR/516.jpg:
+    da: "lit:plenodomus_tracheiphilus"
+    a: null
+  external/images/europepmc/PMC11432840_jof_10_00609_g002_jpg_4.jpg:
+    da: "apple_brown_rot"
+    a: null
+  external/images/inat_calabria/alternaria_solani/186804967.jpg:
+    da: "tomato_early_blight"
+    a: null
+  external/images/inat_calabria/alternaria_solani/59331436.jpg:
+    da: "tomato_early_blight"
+    a: null
+  external/images/inat_calabria/aphis_spiraecola/177671161.jpg:
+    testa: pest
+    da: "inat:aphis_spiraecola"
+    a: null
+  external/images/inat_calabria/botrytis_cinerea/263912537.jpg:
+    da: "inat:botrytis_cinerea"
+    a: null
+  external/images/inat_calabria/botrytis_cinerea/389741780.jpg:
+    da: "inat:botrytis_cinerea"
+    a: null
+  external/images/inat_calabria/botrytis_cinerea/389742820.jpg:
+    da: "inat:botrytis_cinerea"
+    a: null
+  external/images/inat_calabria/botrytis_cinerea/617957999.jpg:
+    da: "inat:botrytis_cinerea"
+    a: null
+  external/images/inat_calabria/capnodium/89879926.jpg:
+    da: "agml_lemon:Sooty Mould"
+    a: null
+  external/images/inat_calabria/ceroplastes_rusci/584736778.jpg:
+    testa: pest
+    da: "inat:ceroplastes_rusci"
+    a: null
+  external/images/inat_calabria/cerotelium_fici/449202603.jpg:
+    da: "inat:cerotelium_fici"
+    a: null
+  external/images/inat_calabria/colletotrichum/263625093.jpg:
+    da: "inat:colletotrichum"
+    a: null
+  external/images/inat_calabria/colletotrichum/578010027.jpg:
+    da: "inat:colletotrichum"
+    a: null
+  external/images/inat_calabria/colletotrichum/680114770.jpg:
+    da: "inat:colletotrichum"
+    a: null
+  external/images/inat_calabria/frankliniella_occidentalis/19205681.jpg:
+    testa: pest
+    da: "inat:frankliniella_occidentalis"
+    a: null
+  external/images/inat_calabria/frankliniella_occidentalis/19776043.jpg:
+    testa: pest
+    da: "inat:frankliniella_occidentalis"
+    a: null
+  external/images/inat_calabria/linepithema_humile/767170694.jpg:
+    testa: pest
+    da: "inat:linepithema_humile"
+    a: null
+  external/images/inat_calabria/myzus_persicae/532864001.jpg:
+    testa: pest
+    da: "inat:myzus_persicae"
+    a: null
+  external/images/inat_calabria/parlatoria_oleae/628560185.jpg:
+    testa: pest
+    da: "inat:parlatoria_oleae"
+    a: null
+  external/images/inat_calabria/phytophthora_infestans/172955709.jpg:
+    da: "tomato_late_blight"
+    a: null
+    testa: pest
+    da: "inat:phytoseiidae"
+    a: null
+    testa: pest
+    da: "inat:phytoseiidae"
+    a: null
+  external/images/inat_calabria/plasmopara_viticola/557784024.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/inat_calabria/plasmopara_viticola/578439247.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/inat_calabria/plasmopara_viticola/578782404.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/inat_calabria/podosphaera_xanthii/731045588.jpg:
+    da: "zucchini_powdery_mildew"
+    a: null
+  external/images/inat_calabria/pseudaulacaspis_pentagona/459041084.jpg:
+    testa: pest
+    da: "inat:pseudaulacaspis_pentagona"
+    a: null
+  external/images/inat_calabria/saissetia_oleae/600425488.jpg:
+    testa: pest
+    da: "inat:saissetia_oleae"
+    a: null
+  external/images/inat_calabria/tetranychus_urticae/111727521.jpg:
+    testa: pest
+    da: "inat:tetranychus_urticae"
+    a: null
+  external/images/inat_calabria/tetranychus_urticae/246414723.jpg:
+    testa: pest
+    da: "inat:tetranychus_urticae"
+    a: null
+  external/images/inat_calabria/tetranychus_urticae/309757701.jpg:
+    testa: pest
+    da: "inat:tetranychus_urticae"
+    a: null
+  external/images/inat_calabria/tetranychus_urticae/468035594.jpg:
+    testa: pest
+    da: "inat:tetranychus_urticae"
+    a: null
+  external/images/inat_calabria/tetranychus_urticae/618899607.jpg:
+    testa: pest
+    da: "inat:tetranychus_urticae"
+    a: null
+  external/images/inat_calabria/tetranychus_urticae/761954661.jpg:
+    testa: pest
+    da: "inat:tetranychus_urticae"
+    a: null
+  external/images/inat_calabria/tranzschelia_discolor/338134002.jpg:
+    da: "plantwild:peach rust"
+    a: null
+  external/images/inat_calabria/trialeurodes_vaporariorum/102395141.jpg:
+    testa: pest
+    da: "inat:trialeurodes_vaporariorum"
+    a: null
+  external/images/inat_calabria/trialeurodes_vaporariorum/2228829.jpg:
+    testa: pest
+    da: "inat:trialeurodes_vaporariorum"
+    a: null
+  external/images/inat_calabria/uromyces_appendiculatus/564866711.jpg:
+    da: "inat:uromyces_appendiculatus"
+    a: null
+  external/images/inat_calabria/uromyces_appendiculatus/567468369.jpg:
+    da: "inat:uromyces_appendiculatus"
+    a: null
+  external/images/inat_calabria/uromyces_viciae_fabae/700866874.jpg:
+    da: "inat:uromyces_viciae_fabae"
+    a: null
+  external/images/ip102/train/001/000594.jpg:
+    testa: pest
+    da: "ip102_001"
+    a: null
+  external/images/ip102/train/002/000672.jpg:
+    testa: pest
+    da: "ip102_002"
+    a: null
+  external/images/ip102/train/002/000759.jpg:
+    testa: pest
+    da: "ip102_002"
+    a: null
+  external/images/ip102/train/002/000811.jpg:
+    testa: pest
+    da: "ip102_002"
+    a: null
+  external/images/ip102/train/002/000934.jpg:
+    testa: pest
+    da: "ip102_002"
+    a: null
+  external/images/ip102/train/003/000971.jpg:
+    testa: pest
+    da: "ip102_003"
+    a: null
+  external/images/ip102/train/003/001040.jpg:
+    testa: pest
+    da: "ip102_003"
+    a: null
+  external/images/ip102/train/003/001054.jpg:
+    testa: pest
+    da: "ip102_003"
+    a: null
+  external/images/ip102/train/003/001111.jpg:
+    testa: pest
+    da: "ip102_003"
+    a: null
+  external/images/ip102/train/004/001153.jpg:
+    testa: pest
+    da: "ip102_004"
+    a: null
+  external/images/ip102/train/004/001362.jpg:
+    testa: pest
+    da: "ip102_004"
+    a: null
+  external/images/ip102/train/004/001383.jpg:
+    testa: pest
+    da: "ip102_004"
+    a: null
+  external/images/ip102/train/004/001428.jpg:
+    testa: pest
+    da: "ip102_004"
+    a: null
+  external/images/ip102/train/005/001830.jpg:
+    testa: pest
+    da: "ip102_005"
+    a: null
+  external/images/ip102/train/005/001838.jpg:
+    testa: pest
+    da: "ip102_005"
+    a: null
+  external/images/ip102/train/005/001859.jpg:
+    testa: pest
+    da: "ip102_005"
+    a: null
+  external/images/ip102/train/005/001876.jpg:
+    testa: pest
+    da: "ip102_005"
+    a: null
+  external/images/ip102/train/005/001891.jpg:
+    testa: pest
+    da: "ip102_005"
+    a: null
+  external/images/ip102/train/005/001900.jpg:
+    testa: pest
+    da: "ip102_005"
+    a: null
+  external/images/ip102/train/005/001916.jpg:
+    testa: pest
+    da: "ip102_005"
+    a: null
+  external/images/ip102/train/005/001999.jpg:
+    testa: pest
+    da: "ip102_005"
+    a: null
+  external/images/ip102/train/005/002009.jpg:
+    testa: pest
+    da: "ip102_005"
+    a: null
+  external/images/ip102/train/006/002057.jpg:
+    testa: pest
+    da: "ip102_006"
+    a: null
+  external/images/ip102/train/006/002061.jpg:
+    testa: pest
+    da: "ip102_006"
+    a: null
+  external/images/ip102/train/006/002078.jpg:
+    testa: pest
+    da: "ip102_006"
+    a: null
+  external/images/ip102/train/006/002090.jpg:
+    testa: pest
+    da: "ip102_006"
+    a: null
+  external/images/ip102/train/006/002147.jpg:
+    testa: pest
+    da: "ip102_006"
+    a: null
+  external/images/ip102/train/006/002155.jpg:
+    testa: pest
+    da: "ip102_006"
+    a: null
+  external/images/ip102/train/006/002187.jpg:
+    testa: pest
+    da: "ip102_006"
+    a: null
+  external/images/ip102/train/006/002193.jpg:
+    testa: pest
+    da: "ip102_006"
+    a: null
+  external/images/ip102/train/006/002195.jpg:
+    testa: pest
+    da: "ip102_006"
+    a: null
+  external/images/ip102/train/006/002201.jpg:
+    testa: pest
+    da: "ip102_006"
+    a: null
+  external/images/ip102/train/006/002242.jpg:
+    testa: pest
+    da: "ip102_006"
+    a: null
+  external/images/ip102/train/006/002251.jpg:
+    testa: pest
+    da: "ip102_006"
+    a: null
+  external/images/ip102/train/006/002261.jpg:
+    testa: pest
+    da: "ip102_006"
+    a: null
+  external/images/ip102/train/006/002275.jpg:
+    testa: pest
+    da: "ip102_006"
+    a: null
+  external/images/ip102/train/006/002278.jpg:
+    testa: pest
+    da: "ip102_006"
+    a: null
+  external/images/ip102/train/006/002294.jpg:
+    testa: pest
+    da: "ip102_006"
+    a: null
+  external/images/ip102/train/006/002302.jpg:
+    testa: pest
+    da: "ip102_006"
+    a: null
+  external/images/ip102/train/006/002305.jpg:
+    testa: pest
+    da: "ip102_006"
+    a: null
+  external/images/ip102/train/006/002330.jpg:
+    testa: pest
+    da: "ip102_006"
+    a: null
+  external/images/ip102/train/007/002360.jpg:
+    testa: pest
+    da: "ip102_007"
+    a: null
+  external/images/ip102/train/007/002398.jpg:
+    testa: pest
+    da: "ip102_007"
+    a: null
+  external/images/ip102/train/007/002442.jpg:
+    testa: pest
+    da: "ip102_007"
+    a: null
+  external/images/ip102/train/007/002465.jpg:
+    testa: pest
+    da: "ip102_007"
+    a: null
+  external/images/ip102/train/007/002495.jpg:
+    testa: pest
+    da: "ip102_007"
+    a: null
+  external/images/ip102/train/007/002496.jpg:
+    testa: pest
+    da: "ip102_007"
+    a: null
+  external/images/ip102/train/007/002513.jpg:
+    testa: pest
+    da: "ip102_007"
+    a: null
+  external/images/ip102/train/007/002571.jpg:
+    testa: pest
+    da: "ip102_007"
+    a: null
+  external/images/ip102/train/008/002598.jpg:
+    testa: pest
+    da: "ip102_008"
+    a: null
+  external/images/ip102/train/008/002723.jpg:
+    testa: pest
+    da: "ip102_008"
+    a: null
+  external/images/ip102/train/008/002805.jpg:
+    testa: pest
+    da: "ip102_008"
+    a: null
+  external/images/ip102/train/008/002824.jpg:
+    testa: pest
+    da: "ip102_008"
+    a: null
+  external/images/ip102/train/008/002896.jpg:
+    testa: pest
+    da: "ip102_008"
+    a: null
+  external/images/ip102/train/008/002992.jpg:
+    testa: pest
+    da: "ip102_008"
+    a: null
+  external/images/ip102/train/008/003027.jpg:
+    testa: pest
+    da: "ip102_008"
+    a: null
+  external/images/ip102/train/008/003045.jpg:
+    testa: pest
+    da: "ip102_008"
+    a: null
+  external/images/ip102/train/009/003222.jpg:
+    testa: pest
+    da: "ip102_009"
+    a: null
+  external/images/ip102/train/009/003280.jpg:
+    testa: pest
+    da: "ip102_009"
+    a: null
+  external/images/ip102/train/009/003331.jpg:
+    testa: pest
+    da: "ip102_009"
+    a: null
+  external/images/ip102/train/009/003389.jpg:
+    testa: pest
+    da: "ip102_009"
+    a: null
+  external/images/ip102/train/009/003392.jpg:
+    testa: pest
+    da: "ip102_009"
+    a: null
+  external/images/ip102/train/009/003464.jpg:
+    testa: pest
+    da: "ip102_009"
+    a: null
+  external/images/ip102/train/010/003632.jpg:
+    testa: pest
+    da: "ip102_010"
+    a: null
+  external/images/ip102/train/010/003659.jpg:
+    testa: pest
+    da: "ip102_010"
+    a: null
+  external/images/ip102/train/010/003731.jpg:
+    testa: pest
+    da: "ip102_010"
+    a: null
+  external/images/ip102/train/010/003760.jpg:
+    testa: pest
+    da: "ip102_010"
+    a: null
+  external/images/ip102/train/010/003825.jpg:
+    testa: pest
+    da: "ip102_010"
+    a: null
+  external/images/ip102/train/010/003886.jpg:
+    testa: pest
+    da: "ip102_010"
+    a: null
+  external/images/ip102/train/011/004014.jpg:
+    testa: pest
+    da: "ip102_011"
+    a: null
+  external/images/ip102/train/011/004081.jpg:
+    testa: pest
+    da: "ip102_011"
+    a: null
+  external/images/ip102/train/012/004457.jpg:
+    testa: pest
+    da: "ip102_012"
+    a: null
+  external/images/ip102/train/012/004468.jpg:
+    testa: pest
+    da: "ip102_012"
+    a: null
+  external/images/ip102/train/012/004473.jpg:
+    testa: pest
+    da: "ip102_012"
+    a: null
+  external/images/ip102/train/012/004497.jpg:
+    testa: pest
+    da: "ip102_012"
+    a: null
+  external/images/ip102/train/012/004507.jpg:
+    testa: pest
+    da: "ip102_012"
+    a: null
+  external/images/ip102/train/012/004519.jpg:
+    testa: pest
+    da: "ip102_012"
+    a: null
+  external/images/ip102/train/012/004540.jpg:
+    testa: pest
+    da: "ip102_012"
+    a: null
+  external/images/ip102/train/012/004550.jpg:
+    testa: pest
+    da: "ip102_012"
+    a: null
+  external/images/ip102/train/012/004575.jpg:
+    testa: pest
+    da: "ip102_012"
+    a: null
+  external/images/ip102/train/012/004650.jpg:
+    testa: pest
+    da: "ip102_012"
+    a: null
+  external/images/ip102/train/012/004654.jpg:
+    testa: pest
+    da: "ip102_012"
+    a: null
+  external/images/ip102/train/012/004663.jpg:
+    testa: pest
+    da: "ip102_012"
+    a: null
+  external/images/ip102/train/012/004672.jpg:
+    testa: pest
+    da: "ip102_012"
+    a: null
+  external/images/ip102/train/013/004707.jpg:
+    testa: pest
+    da: "ip102_013"
+    a: null
+  external/images/ip102/train/013/004709.jpg:
+    testa: pest
+    da: "ip102_013"
+    a: null
+  external/images/ip102/train/013/004710.jpg:
+    testa: pest
+    da: "ip102_013"
+    a: null
+  external/images/ip102/train/013/004717.jpg:
+    testa: pest
+    da: "ip102_013"
+    a: null
+  external/images/ip102/train/013/004739.jpg:
+    testa: pest
+    da: "ip102_013"
+    a: null
+  external/images/ip102/train/013/004749.jpg:
+    testa: pest
+    da: "ip102_013"
+    a: null
+  external/images/ip102/train/013/004751.jpg:
+    testa: pest
+    da: "ip102_013"
+    a: null
+  external/images/ip102/train/013/004762.jpg:
+    testa: pest
+    da: "ip102_013"
+    a: null
+  external/images/ip102/train/013/004764.jpg:
+    testa: pest
+    da: "ip102_013"
+    a: null
+  external/images/ip102/train/013/004773.jpg:
+    testa: pest
+    da: "ip102_013"
+    a: null
+  external/images/ip102/train/013/004779.jpg:
+    testa: pest
+    da: "ip102_013"
+    a: null
+  external/images/ip102/train/013/004792.jpg:
+    testa: pest
+    da: "ip102_013"
+    a: null
+  external/images/ip102/train/014/004837.jpg:
+    testa: pest
+    da: "ip102_014"
+    a: null
+  external/images/ip102/train/014/004870.jpg:
+    testa: pest
+    da: "ip102_014"
+    a: null
+  external/images/ip102/train/014/004940.jpg:
+    testa: pest
+    da: "ip102_014"
+    a: null
+  external/images/ip102/train/015/005046.jpg:
+    testa: pest
+    da: "ip102_015"
+    a: null
+  external/images/ip102/train/015/005196.jpg:
+    testa: pest
+    da: "ip102_015"
+    a: null
+  external/images/ip102/train/015/005202.jpg:
+    testa: pest
+    da: "ip102_015"
+    a: null
+  external/images/ip102/train/015/005280.jpg:
+    testa: pest
+    da: "ip102_015"
+    a: null
+  external/images/ip102/train/015/005282.jpg:
+    testa: pest
+    da: "ip102_015"
+    a: null
+  external/images/ip102/train/015/005387.jpg:
+    testa: pest
+    da: "ip102_015"
+    a: null
+  external/images/ip102/train/015/005492.jpg:
+    testa: pest
+    da: "ip102_015"
+    a: null
+  external/images/ip102/train/016/005571.jpg:
+    testa: pest
+    da: "ip102_016"
+    a: null
+  external/images/ip102/train/016/005873.jpg:
+    testa: pest
+    da: "ip102_016"
+    a: null
+  external/images/ip102/train/016/006113.jpg:
+    testa: pest
+    da: "ip102_016"
+    a: null
+  external/images/ip102/train/017/006639.jpg:
+    testa: pest
+    da: "ip102_017"
+    a: null
+  external/images/ip102/train/017/006679.jpg:
+    testa: pest
+    da: "ip102_017"
+    a: null
+  external/images/ip102/train/017/006688.jpg:
+    testa: pest
+    da: "ip102_017"
+    a: null
+  external/images/ip102/train/017/006704.jpg:
+    testa: pest
+    da: "ip102_017"
+    a: null
+  external/images/ip102/train/017/006757.jpg:
+    testa: pest
+    da: "ip102_017"
+    a: null
+  external/images/ip102/train/017/006847.jpg:
+    testa: pest
+    da: "ip102_017"
+    a: null
+  external/images/ip102/train/017/006883.jpg:
+    testa: pest
+    da: "ip102_017"
+    a: null
+  external/images/ip102/train/017/006886.jpg:
+    testa: pest
+    da: "ip102_017"
+    a: null
+  external/images/ip102/train/018/007081.jpg:
+    testa: pest
+    da: "ip102_018"
+    a: null
+  external/images/ip102/train/018/007085.jpg:
+    testa: pest
+    da: "ip102_018"
+    a: null
+  external/images/ip102/train/018/007106.jpg:
+    testa: pest
+    da: "ip102_018"
+    a: null
+  external/images/ip102/train/018/007107.jpg:
+    testa: pest
+    da: "ip102_018"
+    a: null
+  external/images/ip102/train/018/007124.jpg:
+    testa: pest
+    da: "ip102_018"
+    a: null
+  external/images/ip102/train/018/007143.jpg:
+    testa: pest
+    da: "ip102_018"
+    a: null
+  external/images/ip102/train/019/007267.jpg:
+    testa: pest
+    da: "ip102_019"
+    a: null
+  external/images/ip102/train/019/007376.jpg:
+    testa: pest
+    da: "ip102_019"
+    a: null
+  external/images/ip102/train/019/007397.jpg:
+    testa: pest
+    da: "ip102_019"
+    a: null
+  external/images/ip102/train/019/007559.jpg:
+    testa: pest
+    da: "ip102_019"
+    a: null
+  external/images/ip102/train/019/007567.jpg:
+    testa: pest
+    da: "ip102_019"
+    a: null
+  external/images/ip102/train/019/007569.jpg:
+    testa: pest
+    da: "ip102_019"
+    a: null
+  external/images/ip102/train/019/007649.jpg:
+    testa: pest
+    da: "ip102_019"
+    a: null
+  external/images/ip102/train/020/007699.jpg:
+    testa: pest
+    da: "ip102_020"
+    a: null
+  external/images/ip102/train/020/007764.jpg:
+    testa: pest
+    da: "ip102_020"
+    a: null
+  external/images/ip102/train/021/007975.jpg:
+    testa: pest
+    da: "ip102_021"
+    a: null
+  external/images/ip102/train/021/008022.jpg:
+    testa: pest
+    da: "ip102_021"
+    a: null
+  external/images/ip102/train/021/008029.jpg:
+    testa: pest
+    da: "ip102_021"
+    a: null
+  external/images/ip102/train/021/008114.jpg:
+    testa: pest
+    da: "ip102_021"
+    a: null
+  external/images/ip102/train/021/008140.jpg:
+    testa: pest
+    da: "ip102_021"
+    a: null
+  external/images/ip102/train/021/008174.jpg:
+    testa: pest
+    da: "ip102_021"
+    a: null
+  external/images/ip102/train/021/008228.jpg:
+    testa: pest
+    da: "ip102_021"
+    a: null
+  external/images/ip102/train/022/008514.jpg:
+    testa: pest
+    da: "ip102_022"
+    a: null
+  external/images/ip102/train/023/008983.jpg:
+    testa: pest
+    da: "ip102_023"
+    a: null
+  external/images/ip102/train/023/009046.jpg:
+    testa: pest
+    da: "ip102_023"
+    a: null
+  external/images/ip102/train/023/009480.jpg:
+    testa: pest
+    da: "ip102_023"
+    a: null
+  external/images/ip102/train/024/009619.jpg:
+    testa: pest
+    da: "ip102_024"
+    a: null
+  external/images/ip102/train/024/009642.jpg:
+    testa: pest
+    da: "ip102_024"
+    a: null
+  external/images/ip102/train/024/009741.jpg:
+    testa: pest
+    da: "ip102_024"
+    a: null
+  external/images/ip102/train/024/009770.jpg:
+    testa: pest
+    da: "ip102_024"
+    a: null
+  external/images/ip102/train/024/009839.jpg:
+    testa: pest
+    da: "ip102_024"
+    a: null
+  external/images/ip102/train/024/009853.jpg:
+    testa: pest
+    da: "ip102_024"
+    a: null
+  external/images/ip102/train/024/009854.jpg:
+    testa: pest
+    da: "ip102_024"
+    a: null
+  external/images/ip102/train/024/009878.jpg:
+    testa: pest
+    da: "ip102_024"
+    a: null
+  external/images/ip102/train/024/009884.jpg:
+    testa: pest
+    da: "ip102_024"
+    a: null
+  external/images/ip102/train/024/009894.jpg:
+    testa: pest
+    da: "ip102_024"
+    a: null
+  external/images/ip102/train/024/009911.jpg:
+    testa: pest
+    da: "ip102_024"
+    a: null
+  external/images/ip102/train/024/009966.jpg:
+    testa: pest
+    da: "ip102_024"
+    a: null
+  external/images/ip102/train/024/010080.jpg:
+    testa: pest
+    da: "ip102_024"
+    a: null
+  external/images/ip102/train/024/010150.jpg:
+    testa: pest
+    da: "ip102_024"
+    a: null
+  external/images/ip102/train/024/010196.jpg:
+    testa: pest
+    da: "ip102_024"
+    a: null
+  external/images/ip102/train/026/012886.jpg:
+    testa: pest
+    da: "ip102_026"
+    a: null
+  external/images/ip102/train/027/013055.jpg:
+    testa: pest
+    da: "ip102_027"
+    a: null
+  external/images/ip102/train/027/013118.jpg:
+    testa: pest
+    da: "ip102_027"
+    a: null
+  external/images/ip102/train/027/013121.jpg:
+    testa: pest
+    da: "ip102_027"
+    a: null
+  external/images/ip102/train/027/013171.jpg:
+    testa: pest
+    da: "ip102_027"
+    a: null
+  external/images/ip102/train/027/013209.jpg:
+    testa: pest
+    da: "ip102_027"
+    a: null
+  external/images/ip102/train/027/013210.jpg:
+    testa: pest
+    da: "ip102_027"
+    a: null
+  external/images/ip102/train/027/013233.jpg:
+    testa: pest
+    da: "ip102_027"
+    a: null
+  external/images/ip102/train/027/013302.jpg:
+    testa: pest
+    da: "ip102_027"
+    a: null
+  external/images/ip102/train/027/013347.jpg:
+    testa: pest
+    da: "ip102_027"
+    a: null
+  external/images/ip102/train/027/013352.jpg:
+    testa: pest
+    da: "ip102_027"
+    a: null
+  external/images/ip102/train/027/013356.jpg:
+    testa: pest
+    da: "ip102_027"
+    a: null
+  external/images/ip102/train/028/013483.jpg:
+    testa: pest
+    da: "ip102_028"
+    a: null
+  external/images/ip102/train/028/013563.jpg:
+    testa: pest
+    da: "ip102_028"
+    a: null
+  external/images/ip102/train/028/013580.jpg:
+    testa: pest
+    da: "ip102_028"
+    a: null
+  external/images/ip102/train/028/013599.jpg:
+    testa: pest
+    da: "ip102_028"
+    a: null
+  external/images/ip102/train/028/013620.jpg:
+    testa: pest
+    da: "ip102_028"
+    a: null
+  external/images/ip102/train/028/013670.jpg:
+    testa: pest
+    da: "ip102_028"
+    a: null
+  external/images/ip102/train/028/013688.jpg:
+    testa: pest
+    da: "ip102_028"
+    a: null
+  external/images/ip102/train/028/013689.jpg:
+    testa: pest
+    da: "ip102_028"
+    a: null
+  external/images/ip102/train/029/013848.jpg:
+    testa: pest
+    da: "ip102_029"
+    a: null
+  external/images/ip102/train/029/013867.jpg:
+    testa: pest
+    da: "ip102_029"
+    a: null
+  external/images/ip102/train/029/013887.jpg:
+    testa: pest
+    da: "ip102_029"
+    a: null
+  external/images/ip102/train/029/013899.jpg:
+    testa: pest
+    da: "ip102_029"
+    a: null
+  external/images/ip102/train/029/013901.jpg:
+    testa: pest
+    da: "ip102_029"
+    a: null
+  external/images/ip102/train/029/013923.jpg:
+    testa: pest
+    da: "ip102_029"
+    a: null
+  external/images/ip102/train/029/013926.jpg:
+    testa: pest
+    da: "ip102_029"
+    a: null
+  external/images/ip102/train/029/013941.jpg:
+    testa: pest
+    da: "ip102_029"
+    a: null
+  external/images/ip102/train/029/013947.jpg:
+    testa: pest
+    da: "ip102_029"
+    a: null
+  external/images/ip102/train/029/013951.jpg:
+    testa: pest
+    da: "ip102_029"
+    a: null
+  external/images/ip102/train/029/013967.jpg:
+    testa: pest
+    da: "ip102_029"
+    a: null
+  external/images/ip102/train/029/013971.jpg:
+    testa: pest
+    da: "ip102_029"
+    a: null
+  external/images/ip102/train/029/013987.jpg:
+    testa: pest
+    da: "ip102_029"
+    a: null
+  external/images/ip102/train/029/013999.jpg:
+    testa: pest
+    da: "ip102_029"
+    a: null
+  external/images/ip102/train/029/014002.jpg:
+    testa: pest
+    da: "ip102_029"
+    a: null
+  external/images/ip102/train/029/014003.jpg:
+    testa: pest
+    da: "ip102_029"
+    a: null
+  external/images/ip102/train/030/014055.jpg:
+    testa: pest
+    da: "ip102_030"
+    a: null
+  external/images/ip102/train/030/014331.jpg:
+    testa: pest
+    da: "ip102_030"
+    a: null
+  external/images/ip102/train/031/014478.jpg:
+    testa: pest
+    da: "ip102_031"
+    a: null
+  external/images/ip102/train/031/014553.jpg:
+    testa: pest
+    da: "ip102_031"
+    a: null
+  external/images/ip102/train/031/014555.jpg:
+    testa: pest
+    da: "ip102_031"
+    a: null
+  external/images/ip102/train/031/014565.jpg:
+    testa: pest
+    da: "ip102_031"
+    a: null
+  external/images/ip102/train/031/014569.jpg:
+    testa: pest
+    da: "ip102_031"
+    a: null
+  external/images/ip102/train/031/014588.jpg:
+    testa: pest
+    da: "ip102_031"
+    a: null
+  external/images/ip102/train/031/014645.jpg:
+    testa: pest
+    da: "ip102_031"
+    a: null
+  external/images/ip102/train/031/014688.jpg:
+    testa: pest
+    da: "ip102_031"
+    a: null
+  external/images/ip102/train/032/014758.jpg:
+    testa: pest
+    da: "ip102_032"
+    a: null
+  external/images/ip102/train/032/014798.jpg:
+    testa: pest
+    da: "ip102_032"
+    a: null
+  external/images/ip102/train/032/014799.jpg:
+    testa: pest
+    da: "ip102_032"
+    a: null
+  external/images/ip102/train/032/014809.jpg:
+    testa: pest
+    da: "ip102_032"
+    a: null
+  external/images/ip102/train/032/014815.jpg:
+    testa: pest
+    da: "ip102_032"
+    a: null
+  external/images/ip102/train/032/014848.jpg:
+    testa: pest
+    da: "ip102_032"
+    a: null
+  external/images/ip102/train/033/014938.jpg:
+    testa: pest
+    da: "ip102_033"
+    a: null
+  external/images/ip102/train/033/014950.jpg:
+    testa: pest
+    da: "ip102_033"
+    a: null
+  external/images/ip102/train/033/014962.jpg:
+    testa: pest
+    da: "ip102_033"
+    a: null
+  external/images/ip102/train/033/014976.jpg:
+    testa: pest
+    da: "ip102_033"
+    a: null
+  external/images/ip102/train/034/015084.jpg:
+    testa: pest
+    da: "ip102_034"
+    a: null
+  external/images/ip102/train/034/015089.jpg:
+    testa: pest
+    da: "ip102_034"
+    a: null
+  external/images/ip102/train/034/015146.jpg:
+    testa: pest
+    da: "ip102_034"
+    a: null
+  external/images/ip102/train/034/015165.jpg:
+    testa: pest
+    da: "ip102_034"
+    a: null
+  external/images/ip102/train/034/015180.jpg:
+    testa: pest
+    da: "ip102_034"
+    a: null
+  external/images/ip102/train/034/015184.jpg:
+    testa: pest
+    da: "ip102_034"
+    a: null
+  external/images/ip102/train/034/015187.jpg:
+    testa: pest
+    da: "ip102_034"
+    a: null
+  external/images/ip102/train/035/015217.jpg:
+    testa: pest
+    da: "ip102_035"
+    a: null
+  external/images/ip102/train/035/015220.jpg:
+    testa: pest
+    da: "ip102_035"
+    a: null
+  external/images/ip102/train/035/015224.jpg:
+    testa: pest
+    da: "ip102_035"
+    a: null
+  external/images/ip102/train/035/015272.jpg:
+    testa: pest
+    da: "ip102_035"
+    a: null
+  external/images/ip102/train/035/015320.jpg:
+    testa: pest
+    da: "ip102_035"
+    a: null
+  external/images/ip102/train/035/015331.jpg:
+    testa: pest
+    da: "ip102_035"
+    a: null
+  external/images/ip102/train/035/015348.jpg:
+    testa: pest
+    da: "ip102_035"
+    a: null
+  external/images/ip102/train/036/015441.jpg:
+    testa: pest
+    da: "ip102_036"
+    a: null
+  external/images/ip102/train/036/015456.jpg:
+    testa: pest
+    da: "ip102_036"
+    a: null
+  external/images/ip102/train/036/015466.jpg:
+    testa: pest
+    da: "ip102_036"
+    a: null
+  external/images/ip102/train/036/015470.jpg:
+    testa: pest
+    da: "ip102_036"
+    a: null
+  external/images/ip102/train/036/015475.jpg:
+    testa: pest
+    da: "ip102_036"
+    a: null
+  external/images/ip102/train/036/015484.jpg:
+    testa: pest
+    da: "ip102_036"
+    a: null
+  external/images/ip102/train/037/015501.jpg:
+    testa: pest
+    da: "ip102_037"
+    a: null
+  external/images/ip102/train/037/015503.jpg:
+    testa: pest
+    da: "ip102_037"
+    a: null
+  external/images/ip102/train/037/015513.jpg:
+    testa: pest
+    da: "ip102_037"
+    a: null
+  external/images/ip102/train/037/015532.jpg:
+    testa: pest
+    da: "ip102_037"
+    a: null
+  external/images/ip102/train/037/015533.jpg:
+    testa: pest
+    da: "ip102_037"
+    a: null
+  external/images/ip102/train/037/015544.jpg:
+    testa: pest
+    da: "ip102_037"
+    a: null
+  external/images/ip102/train/037/015553.jpg:
+    testa: pest
+    da: "ip102_037"
+    a: null
+  external/images/ip102/train/038/015886.jpg:
+    testa: pest
+    da: "ip102_038"
+    a: null
+  external/images/ip102/train/038/015983.jpg:
+    testa: pest
+    da: "ip102_038"
+    a: null
+  external/images/ip102/train/039/016229.jpg:
+    testa: pest
+    da: "ip102_039"
+    a: null
+  external/images/ip102/train/039/016388.jpg:
+    testa: pest
+    da: "ip102_039"
+    a: null
+  external/images/ip102/train/040/016739.jpg:
+    testa: pest
+    da: "ip102_040"
+    a: null
+  external/images/ip102/train/042/017724.jpg:
+    testa: pest
+    da: "ip102_042"
+    a: null
+  external/images/ip102/train/042/017766.jpg:
+    testa: pest
+    da: "ip102_042"
+    a: null
+  external/images/ip102/train/043/017891.jpg:
+    testa: pest
+    da: "ip102_043"
+    a: null
+  external/images/ip102/train/043/017937.jpg:
+    testa: pest
+    da: "ip102_043"
+    a: null
+  external/images/ip102/train/044/018044.jpg:
+    testa: pest
+    da: "ip102_044"
+    a: null
+  external/images/ip102/train/044/018050.jpg:
+    testa: pest
+    da: "ip102_044"
+    a: null
+  external/images/ip102/train/044/018053.jpg:
+    testa: pest
+    da: "ip102_044"
+    a: null
+  external/images/ip102/train/044/018063.jpg:
+    testa: pest
+    da: "ip102_044"
+    a: null
+  external/images/ip102/train/044/018079.jpg:
+    testa: pest
+    da: "ip102_044"
+    a: null
+  external/images/ip102/train/044/018087.jpg:
+    testa: pest
+    da: "ip102_044"
+    a: null
+  external/images/ip102/train/044/018088.jpg:
+    testa: pest
+    da: "ip102_044"
+    a: null
+  external/images/ip102/train/044/018091.jpg:
+    testa: pest
+    da: "ip102_044"
+    a: null
+  external/images/ip102/train/044/018098.jpg:
+    testa: pest
+    da: "ip102_044"
+    a: null
+  external/images/ip102/train/044/018124.jpg:
+    testa: pest
+    da: "ip102_044"
+    a: null
+  external/images/ip102/train/045/018286.jpg:
+    testa: pest
+    da: "ip102_045"
+    a: null
+  external/images/ip102/train/045/018296.jpg:
+    testa: pest
+    da: "ip102_045"
+    a: null
+  external/images/ip102/train/045/018309.jpg:
+    testa: pest
+    da: "ip102_045"
+    a: null
+  external/images/ip102/train/045/018380.jpg:
+    testa: pest
+    da: "ip102_045"
+    a: null
+  external/images/ip102/train/045/018456.jpg:
+    testa: pest
+    da: "ip102_045"
+    a: null
+  external/images/ip102/train/047/019164.jpg:
+    testa: pest
+    da: "ip102_047"
+    a: null
+  external/images/ip102/train/047/019313.jpg:
+    testa: pest
+    da: "ip102_047"
+    a: null
+  external/images/ip102/train/047/019330.jpg:
+    testa: pest
+    da: "ip102_047"
+    a: null
+  external/images/ip102/train/047/019352.jpg:
+    testa: pest
+    da: "ip102_047"
+    a: null
+  external/images/ip102/train/047/019381.jpg:
+    testa: pest
+    da: "ip102_047"
+    a: null
+  external/images/ip102/train/047/019394.jpg:
+    testa: pest
+    da: "ip102_047"
+    a: null
+  external/images/ip102/train/047/019453.jpg:
+    testa: pest
+    da: "ip102_047"
+    a: null
+  external/images/ip102/train/048/019570.jpg:
+    testa: pest
+    da: "ip102_048"
+    a: null
+  external/images/ip102/train/048/019581.jpg:
+    testa: pest
+    da: "ip102_048"
+    a: null
+  external/images/ip102/train/048/019632.jpg:
+    testa: pest
+    da: "ip102_048"
+    a: null
+  external/images/ip102/train/048/019739.jpg:
+    testa: pest
+    da: "ip102_048"
+    a: null
+  external/images/ip102/train/048/019766.jpg:
+    testa: pest
+    da: "ip102_048"
+    a: null
+  external/images/ip102/train/048/019815.jpg:
+    testa: pest
+    da: "ip102_048"
+    a: null
+  external/images/ip102/train/048/019861.jpg:
+    testa: pest
+    da: "ip102_048"
+    a: null
+  external/images/ip102/train/048/019915.jpg:
+    testa: pest
+    da: "ip102_048"
+    a: null
+  external/images/ip102/train/049/020215.jpg:
+    testa: pest
+    da: "ip102_049"
+    a: null
+  external/images/ip102/train/050/020871.jpg:
+    testa: pest
+    da: "ip102_050"
+    a: null
+  external/images/ip102/train/050/021011.jpg:
+    testa: pest
+    da: "ip102_050"
+    a: null
+  external/images/ip102/train/050/021074.jpg:
+    testa: pest
+    da: "ip102_050"
+    a: null
+  external/images/ip102/train/050/021079.jpg:
+    testa: pest
+    da: "ip102_050"
+    a: null
+  external/images/ip102/train/051/021764.jpg:
+    testa: pest
+    da: "ip102_051"
+    a: null
+  external/images/ip102/train/052/023086.jpg:
+    testa: pest
+    da: "ip102_052"
+    a: null
+  external/images/ip102/train/053/023225.jpg:
+    testa: pest
+    da: "ip102_053"
+    a: null
+  external/images/ip102/train/053/023240.jpg:
+    testa: pest
+    da: "ip102_053"
+    a: null
+  external/images/ip102/train/053/023243.jpg:
+    testa: pest
+    da: "ip102_053"
+    a: null
+  external/images/ip102/train/053/023244.jpg:
+    testa: pest
+    da: "ip102_053"
+    a: null
+  external/images/ip102/train/053/023250.jpg:
+    testa: pest
+    da: "ip102_053"
+    a: null
+  external/images/ip102/train/053/023267.jpg:
+    testa: pest
+    da: "ip102_053"
+    a: null
+  external/images/ip102/train/053/023285.jpg:
+    testa: pest
+    da: "ip102_053"
+    a: null
+  external/images/ip102/train/053/023342.jpg:
+    testa: pest
+    da: "ip102_053"
+    a: null
+  external/images/ip102/train/054/023375.jpg:
+    testa: pest
+    da: "ip102_054"
+    a: null
+  external/images/ip102/train/054/023438.jpg:
+    testa: pest
+    da: "ip102_054"
+    a: null
+  external/images/ip102/train/054/023443.jpg:
+    testa: pest
+    da: "ip102_054"
+    a: null
+  external/images/ip102/train/055/023646.jpg:
+    testa: pest
+    da: "ip102_055"
+    a: null
+  external/images/ip102/train/055/023648.jpg:
+    testa: pest
+    da: "ip102_055"
+    a: null
+  external/images/ip102/train/055/023802.jpg:
+    testa: pest
+    da: "ip102_055"
+    a: null
+  external/images/ip102/train/055/023919.jpg:
+    testa: pest
+    da: "ip102_055"
+    a: null
+  external/images/ip102/train/055/023920.jpg:
+    testa: pest
+    da: "ip102_055"
+    a: null
+  external/images/ip102/train/056/023990.jpg:
+    testa: pest
+    da: "ip102_056"
+    a: null
+  external/images/ip102/train/056/023997.jpg:
+    testa: pest
+    da: "ip102_056"
+    a: null
+  external/images/ip102/train/056/023998.jpg:
+    testa: pest
+    da: "ip102_056"
+    a: null
+  external/images/ip102/train/056/024003.jpg:
+    testa: pest
+    da: "ip102_056"
+    a: null
+  external/images/ip102/train/056/024009.jpg:
+    testa: pest
+    da: "ip102_056"
+    a: null
+  external/images/ip102/train/056/024011.jpg:
+    testa: pest
+    da: "ip102_056"
+    a: null
+  external/images/ip102/train/056/024012.jpg:
+    testa: pest
+    da: "ip102_056"
+    a: null
+  external/images/ip102/train/056/024054.jpg:
+    testa: pest
+    da: "ip102_056"
+    a: null
+  external/images/ip102/train/056/024058.jpg:
+    testa: pest
+    da: "ip102_056"
+    a: null
+  external/images/ip102/train/056/024060.jpg:
+    testa: pest
+    da: "ip102_056"
+    a: null
+  external/images/ip102/train/056/024062.jpg:
+    testa: pest
+    da: "ip102_056"
+    a: null
+  external/images/ip102/train/056/024063.jpg:
+    testa: pest
+    da: "ip102_056"
+    a: null
+  external/images/ip102/train/056/024072.jpg:
+    testa: pest
+    da: "ip102_056"
+    a: null
+  external/images/ip102/train/056/024079.jpg:
+    testa: pest
+    da: "ip102_056"
+    a: null
+  external/images/ip102/train/056/024088.jpg:
+    testa: pest
+    da: "ip102_056"
+    a: null
+  external/images/ip102/train/056/024091.jpg:
+    testa: pest
+    da: "ip102_056"
+    a: null
+  external/images/ip102/train/058/024383.jpg:
+    testa: pest
+    da: "ip102_058"
+    a: null
+  external/images/ip102/train/058/024401.jpg:
+    testa: pest
+    da: "ip102_058"
+    a: null
+  external/images/ip102/train/058/024414.jpg:
+    testa: pest
+    da: "ip102_058"
+    a: null
+  external/images/ip102/train/058/024508.jpg:
+    testa: pest
+    da: "ip102_058"
+    a: null
+  external/images/ip102/train/058/024562.jpg:
+    testa: pest
+    da: "ip102_058"
+    a: null
+  external/images/ip102/train/058/024576.jpg:
+    testa: pest
+    da: "ip102_058"
+    a: null
+  external/images/ip102/train/058/024579.jpg:
+    testa: pest
+    da: "ip102_058"
+    a: null
+  external/images/ip102/train/058/024588.jpg:
+    testa: pest
+    da: "ip102_058"
+    a: null
+  external/images/ip102/train/058/024594.jpg:
+    testa: pest
+    da: "ip102_058"
+    a: null
+  external/images/ip102/train/060/025442.jpg:
+    testa: pest
+    da: "ip102_060"
+    a: null
+  external/images/ip102/train/060/025448.jpg:
+    testa: pest
+    da: "ip102_060"
+    a: null
+  external/images/ip102/train/060/025450.jpg:
+    testa: pest
+    da: "ip102_060"
+    a: null
+  external/images/ip102/train/060/025465.jpg:
+    testa: pest
+    da: "ip102_060"
+    a: null
+  external/images/ip102/train/060/025466.jpg:
+    testa: pest
+    da: "ip102_060"
+    a: null
+  external/images/ip102/train/060/025479.jpg:
+    testa: pest
+    da: "ip102_060"
+    a: null
+  external/images/ip102/train/060/025485.jpg:
+    testa: pest
+    da: "ip102_060"
+    a: null
+  external/images/ip102/train/060/025507.jpg:
+    testa: pest
+    da: "ip102_060"
+    a: null
+  external/images/ip102/train/060/025509.jpg:
+    testa: pest
+    da: "ip102_060"
+    a: null
+  external/images/ip102/train/060/025510.jpg:
+    testa: pest
+    da: "ip102_060"
+    a: null
+  external/images/ip102/train/060/025511.jpg:
+    testa: pest
+    da: "ip102_060"
+    a: null
+  external/images/ip102/train/060/025519.jpg:
+    testa: pest
+    da: "ip102_060"
+    a: null
+  external/images/ip102/train/060/025520.jpg:
+    testa: pest
+    da: "ip102_060"
+    a: null
+  external/images/ip102/train/060/025528.jpg:
+    testa: pest
+    da: "ip102_060"
+    a: null
+  external/images/ip102/train/060/025544.jpg:
+    testa: pest
+    da: "ip102_060"
+    a: null
+  external/images/ip102/train/060/025562.jpg:
+    testa: pest
+    da: "ip102_060"
+    a: null
+  external/images/ip102/train/060/025563.jpg:
+    testa: pest
+    da: "ip102_060"
+    a: null
+  external/images/ip102/train/060/025576.jpg:
+    testa: pest
+    da: "ip102_060"
+    a: null
+  external/images/ip102/train/060/025605.jpg:
+    testa: pest
+    da: "ip102_060"
+    a: null
+  external/images/ip102/train/060/025639.jpg:
+    testa: pest
+    da: "ip102_060"
+    a: null
+  external/images/ip102/train/061/025661.jpg:
+    testa: pest
+    da: "ip102_061"
+    a: null
+  external/images/ip102/train/061/025667.jpg:
+    testa: pest
+    da: "ip102_061"
+    a: null
+  external/images/ip102/train/061/025716.jpg:
+    testa: pest
+    da: "ip102_061"
+    a: null
+  external/images/ip102/train/061/025741.jpg:
+    testa: pest
+    da: "ip102_061"
+    a: null
+  external/images/ip102/train/062/025759.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025761.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025763.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025764.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025765.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025766.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025767.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025769.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025770.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025771.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025773.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025775.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025776.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025778.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025779.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025780.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025782.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025783.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025784.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025788.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025789.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025791.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025794.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025795.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025796.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025797.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025798.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025799.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025800.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025802.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025803.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025804.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/062/025805.jpg:
+    testa: pest
+    da: "ip102_062"
+    a: null
+  external/images/ip102/train/064/026000.jpg:
+    testa: pest
+    da: "ip102_064"
+    a: null
+  external/images/ip102/train/064/026020.jpg:
+    testa: pest
+    da: "ip102_064"
+    a: null
+  external/images/ip102/train/065/026070.jpg:
+    testa: pest
+    da: "ip102_065"
+    a: null
+  external/images/ip102/train/068/027374.jpg:
+    testa: pest
+    da: "ip102_068"
+    a: null
+  external/images/ip102/train/072/034500.jpg:
+    testa: pest
+    da: "ip102_072"
+    a: null
+  external/images/ip102/train/072/034585.jpg:
+    testa: pest
+    da: "ip102_072"
+    a: null
+  external/images/ip102/train/072/034727.jpg:
+    testa: pest
+    da: "ip102_072"
+    a: null
+  external/images/ip102/train/075/035185.jpg:
+    testa: pest
+    da: "ip102_075"
+    a: null
+  external/images/ip102/train/075/035187.jpg:
+    testa: pest
+    da: "ip102_075"
+    a: null
+  external/images/ip102/train/075/035206.jpg:
+    testa: pest
+    da: "ip102_075"
+    a: null
+  external/images/ip102/train/075/035211.jpg:
+    testa: pest
+    da: "ip102_075"
+    a: null
+  external/images/ip102/train/075/035231.jpg:
+    testa: pest
+    da: "ip102_075"
+    a: null
+  external/images/ip102/train/075/035257.jpg:
+    testa: pest
+    da: "ip102_075"
+    a: null
+  external/images/ip102/train/075/035262.jpg:
+    testa: pest
+    da: "ip102_075"
+    a: null
+  external/images/ip102/train/075/035275.jpg:
+    testa: pest
+    da: "ip102_075"
+    a: null
+  external/images/ip102/train/075/035284.jpg:
+    testa: pest
+    da: "ip102_075"
+    a: null
+  external/images/ip102/train/075/035308.jpg:
+    testa: pest
+    da: "ip102_075"
+    a: null
+  external/images/ip102/train/075/035311.jpg:
+    testa: pest
+    da: "ip102_075"
+    a: null
+  external/images/ip102/train/075/035314.jpg:
+    testa: pest
+    da: "ip102_075"
+    a: null
+  external/images/ip102/train/075/035345.jpg:
+    testa: pest
+    da: "ip102_075"
+    a: null
+  external/images/ip102/train/075/035355.jpg:
+    testa: pest
+    da: "ip102_075"
+    a: null
+  external/images/ip102/train/075/035397.jpg:
+    testa: pest
+    da: "ip102_075"
+    a: null
+  external/images/ip102/train/076/035412.jpg:
+    testa: pest
+    da: "ip102_076"
+    a: null
+  external/images/ip102/train/076/035429.jpg:
+    testa: pest
+    da: "ip102_076"
+    a: null
+  external/images/ip102/train/076/035479.jpg:
+    testa: pest
+    da: "ip102_076"
+    a: null
+  external/images/ip102/train/077/035535.jpg:
+    testa: pest
+    da: "ip102_077"
+    a: null
+  external/images/ip102/train/077/035539.jpg:
+    testa: pest
+    da: "ip102_077"
+    a: null
+  external/images/ip102/train/077/035560.jpg:
+    testa: pest
+    da: "ip102_077"
+    a: null
+  external/images/ip102/train/077/035610.jpg:
+    testa: pest
+    da: "ip102_077"
+    a: null
+  external/images/ip102/train/077/035622.jpg:
+    testa: pest
+    da: "ip102_077"
+    a: null
+  external/images/ip102/train/077/035769.jpg:
+    testa: pest
+    da: "ip102_077"
+    a: null
+  external/images/ip102/train/078/035981.jpg:
+    testa: pest
+    da: "ip102_078"
+    a: null
+  external/images/ip102/train/078/035991.jpg:
+    testa: pest
+    da: "ip102_078"
+    a: null
+  external/images/ip102/train/078/036035.jpg:
+    testa: pest
+    da: "ip102_078"
+    a: null
+  external/images/ip102/train/078/036159.jpg:
+    testa: pest
+    da: "ip102_078"
+    a: null
+  external/images/ip102/train/078/036171.jpg:
+    testa: pest
+    da: "ip102_078"
+    a: null
+  external/images/ip102/train/079/036209.jpg:
+    testa: pest
+    da: "ip102_079"
+    a: null
+  external/images/ip102/train/079/036212.jpg:
+    testa: pest
+    da: "ip102_079"
+    a: null
+  external/images/ip102/train/079/036236.jpg:
+    testa: pest
+    da: "ip102_079"
+    a: null
+  external/images/ip102/train/079/036242.jpg:
+    testa: pest
+    da: "ip102_079"
+    a: null
+  external/images/ip102/train/079/036250.jpg:
+    testa: pest
+    da: "ip102_079"
+    a: null
+  external/images/ip102/train/079/036265.jpg:
+    testa: pest
+    da: "ip102_079"
+    a: null
+  external/images/ip102/train/079/036287.jpg:
+    testa: pest
+    da: "ip102_079"
+    a: null
+  external/images/ip102/train/079/036326.jpg:
+    testa: pest
+    da: "ip102_079"
+    a: null
+  external/images/ip102/train/079/036332.jpg:
+    testa: pest
+    da: "ip102_079"
+    a: null
+  external/images/ip102/train/080/036351.jpg:
+    testa: pest
+    da: "ip102_080"
+    a: null
+  external/images/ip102/train/080/036363.jpg:
+    testa: pest
+    da: "ip102_080"
+    a: null
+  external/images/ip102/train/080/036381.jpg:
+    testa: pest
+    da: "ip102_080"
+    a: null
+  external/images/ip102/train/080/036383.jpg:
+    testa: pest
+    da: "ip102_080"
+    a: null
+  external/images/ip102/train/080/036386.jpg:
+    testa: pest
+    da: "ip102_080"
+    a: null
+  external/images/ip102/train/080/036391.jpg:
+    testa: pest
+    da: "ip102_080"
+    a: null
+  external/images/ip102/train/080/036416.jpg:
+    testa: pest
+    da: "ip102_080"
+    a: null
+  external/images/ip102/train/080/036427.jpg:
+    testa: pest
+    da: "ip102_080"
+    a: null
+  external/images/ip102/train/080/036429.jpg:
+    testa: pest
+    da: "ip102_080"
+    a: null
+  external/images/ip102/train/080/036457.jpg:
+    testa: pest
+    da: "ip102_080"
+    a: null
+  external/images/ip102/train/080/036462.jpg:
+    testa: pest
+    da: "ip102_080"
+    a: null
+  external/images/ip102/train/083/036615.jpg:
+    testa: pest
+    da: "ip102_083"
+    a: null
+  external/images/ip102/train/083/036692.jpg:
+    testa: pest
+    da: "ip102_083"
+    a: null
+  external/images/ip102/train/083/036759.jpg:
+    testa: pest
+    da: "ip102_083"
+    a: null
+  external/images/ip102/train/083/036769.jpg:
+    testa: pest
+    da: "ip102_083"
+    a: null
+  external/images/ip102/train/083/036894.jpg:
+    testa: pest
+    da: "ip102_083"
+    a: null
+  external/images/ip102/train/083/036903.jpg:
+    testa: pest
+    da: "ip102_083"
+    a: null
+  external/images/ip102/train/083/036912.jpg:
+    testa: pest
+    da: "ip102_083"
+    a: null
+  external/images/ip102/train/083/036917.jpg:
+    testa: pest
+    da: "ip102_083"
+    a: null
+  external/images/ip102/train/083/036970.jpg:
+    testa: pest
+    da: "ip102_083"
+    a: null
+  external/images/ip102/train/083/036984.jpg:
+    testa: pest
+    da: "ip102_083"
+    a: null
+  external/images/ip102/train/083/036989.jpg:
+    testa: pest
+    da: "ip102_083"
+    a: null
+  external/images/ip102/train/084/037064.jpg:
+    testa: pest
+    da: "ip102_084"
+    a: null
+  external/images/ip102/train/084/037109.jpg:
+    testa: pest
+    da: "ip102_084"
+    a: null
+  external/images/ip102/train/084/037110.jpg:
+    testa: pest
+    da: "ip102_084"
+    a: null
+  external/images/ip102/train/084/037152.jpg:
+    testa: pest
+    da: "ip102_084"
+    a: null
+  external/images/ip102/train/084/037186.jpg:
+    testa: pest
+    da: "ip102_084"
+    a: null
+  external/images/ip102/train/084/037199.jpg:
+    testa: pest
+    da: "ip102_084"
+    a: null
+  external/images/ip102/train/085/037272.jpg:
+    testa: pest
+    da: "ip102_085"
+    a: null
+  external/images/ip102/train/085/037310.jpg:
+    testa: pest
+    da: "ip102_085"
+    a: null
+  external/images/ip102/train/085/037316.jpg:
+    testa: pest
+    da: "ip102_085"
+    a: null
+  external/images/ip102/train/085/037402.jpg:
+    testa: pest
+    da: "ip102_085"
+    a: null
+  external/images/ip102/train/085/037450.jpg:
+    testa: pest
+    da: "ip102_085"
+    a: null
+  external/images/ip102/train/086/037491.jpg:
+    testa: pest
+    da: "ip102_086"
+    a: null
+  external/images/ip102/train/086/037492.jpg:
+    testa: pest
+    da: "ip102_086"
+    a: null
+  external/images/ip102/train/086/037507.jpg:
+    testa: pest
+    da: "ip102_086"
+    a: null
+  external/images/ip102/train/086/037508.jpg:
+    testa: pest
+    da: "ip102_086"
+    a: null
+  external/images/ip102/train/086/037509.jpg:
+    testa: pest
+    da: "ip102_086"
+    a: null
+  external/images/ip102/train/086/037522.jpg:
+    testa: pest
+    da: "ip102_086"
+    a: null
+  external/images/ip102/train/086/037526.jpg:
+    testa: pest
+    da: "ip102_086"
+    a: null
+  external/images/ip102/train/086/037531.jpg:
+    testa: pest
+    da: "ip102_086"
+    a: null
+  external/images/ip102/train/086/037550.jpg:
+    testa: pest
+    da: "ip102_086"
+    a: null
+  external/images/ip102/train/086/037567.jpg:
+    testa: pest
+    da: "ip102_086"
+    a: null
+  external/images/ip102/train/086/037581.jpg:
+    testa: pest
+    da: "ip102_086"
+    a: null
+  external/images/ip102/train/088/038411.jpg:
+    testa: pest
+    da: "ip102_088"
+    a: null
+  external/images/ip102/train/088/038414.jpg:
+    testa: pest
+    da: "ip102_088"
+    a: null
+  external/images/ip102/train/089/038593.jpg:
+    testa: pest
+    da: "ip102_089"
+    a: null
+  external/images/ip102/train/089/038719.jpg:
+    testa: pest
+    da: "ip102_089"
+    a: null
+  external/images/ip102/train/090/038842.jpg:
+    testa: pest
+    da: "ip102_090"
+    a: null
+  external/images/ip102/train/090/038860.jpg:
+    testa: pest
+    da: "ip102_090"
+    a: null
+  external/images/ip102/train/091/038928.jpg:
+    testa: pest
+    da: "ip102_091"
+    a: null
+  external/images/ip102/train/091/038939.jpg:
+    testa: pest
+    da: "ip102_091"
+    a: null
+  external/images/ip102/train/091/039026.jpg:
+    testa: pest
+    da: "ip102_091"
+    a: null
+  external/images/ip102/train/093/039411.jpg:
+    testa: pest
+    da: "ip102_093"
+    a: null
+  external/images/ip102/train/093/039505.jpg:
+    testa: pest
+    da: "ip102_093"
+    a: null
+  external/images/ip102/train/093/039534.jpg:
+    testa: pest
+    da: "ip102_093"
+    a: null
+  external/images/ip102/train/093/039544.jpg:
+    testa: pest
+    da: "ip102_093"
+    a: null
+  external/images/ip102/train/094/039816.jpg:
+    testa: pest
+    da: "ip102_094"
+    a: null
+  external/images/ip102/train/094/039888.jpg:
+    testa: pest
+    da: "ip102_094"
+    a: null
+  external/images/ip102/train/094/040033.jpg:
+    testa: pest
+    da: "ip102_094"
+    a: null
+  external/images/ip102/train/095/040095.jpg:
+    testa: pest
+    da: "ip102_095"
+    a: null
+  external/images/ip102/train/095/040260.jpg:
+    testa: pest
+    da: "ip102_095"
+    a: null
+  external/images/ip102/train/101/041532.jpg:
+    testa: pest
+    da: "ip102_101"
+    a: null
+  external/images/ip102/train/101/041580.jpg:
+    testa: pest
+    da: "ip102_101"
+    a: null
+  external/images/observation/botrytis_cinerea/3822737496.jpg:
+    da: "inat:botrytis_cinerea"
+    a: null
+  external/images/observation/botrytis_cinerea/4460728633.jpg:
+    da: "inat:botrytis_cinerea"
+    a: null
+  external/images/observation/bremia_lactucae/4459715466.jpg:
+    da: "lettuce_downy_mildew"
+    a: null
+  external/images/observation/bremia_lactucae/4462552412.jpg:
+    da: "lettuce_downy_mildew"
+    a: null
+  external/images/observation/capnodium/4461161872.jpg:
+    da: "agml_lemon:Sooty Mould"
+    a: null
+  external/images/observation/capnodium/4462162428.jpg:
+    da: "agml_lemon:Sooty Mould"
+    a: null
+  external/images/observation/colletotrichum/4462060125.jpg:
+    da: "inat:colletotrichum"
+    a: null
+  external/images/observation/erysiphe_necator/4461084250.jpg:
+    da: "powdery_mildew_grapevine"
+    a: null
+  external/images/observation/erysiphe_necator/5829301336.jpg:
+    da: "powdery_mildew_grapevine"
+    a: null
+  external/images/observation/gymnosporangium_sabinae/4460034642.jpg:
+    da: "inat:gymnosporangium_sabinae"
+    a: null
+  external/images/observation/gymnosporangium_sabinae/4460572347.jpg:
+    da: "inat:gymnosporangium_sabinae"
+    a: null
+  external/images/observation/gymnosporangium_sabinae/4460887982.jpg:
+    da: "inat:gymnosporangium_sabinae"
+    a: null
+  external/images/observation/gymnosporangium_sabinae/4461229746.jpg:
+    da: "inat:gymnosporangium_sabinae"
+    a: null
+  external/images/observation/gymnosporangium_sabinae/4461817203.jpg:
+    da: "inat:gymnosporangium_sabinae"
+    a: null
+  external/images/observation/gymnosporangium_sabinae/4462353119.jpg:
+    da: "inat:gymnosporangium_sabinae"
+    a: null
+  external/images/observation/gymnosporangium_sabinae/4462521427.jpg:
+    da: "inat:gymnosporangium_sabinae"
+    a: null
+  external/images/observation/peronospora_destructor/4460000914.jpg:
+    da: "bw:peronospora_destructor"
+    a: null
+  external/images/observation/plasmopara_viticola/4462213616.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/observation/podosphaera_pannosa/4461019502.jpg:
+    da: "inat:podosphaera_pannosa"
+    a: null
+  external/images/observation/podosphaera_xanthii/3717864799.jpg:
+    da: "zucchini_powdery_mildew"
+    a: null
+  external/images/observation/podosphaera_xanthii/3996460501.jpg:
+    da: "zucchini_powdery_mildew"
+    a: null
+  external/images/observation/podosphaera_xanthii/4460051252.jpg:
+    da: "zucchini_powdery_mildew"
+    a: null
+  external/images/observation/podosphaera_xanthii/4461291342.jpg:
+    da: "zucchini_powdery_mildew"
+    a: null
+  external/images/observation/podosphaera_xanthii/5832352674.jpg:
+    da: "zucchini_powdery_mildew"
+    a: null
+  external/images/observation/podosphaera_xanthii/5918330437.jpg:
+    da: "zucchini_powdery_mildew"
+    a: null
+  external/images/observation/puccinia_allii/3824245791.jpg:
+    da: "garlic_rust"
+    a: null
+  external/images/observation/puccinia_allii/3905079795.jpg:
+    da: "garlic_rust"
+    a: null
+  external/images/observation/puccinia_allii/3905518942.jpg:
+    da: "garlic_rust"
+    a: null
+  external/images/observation/puccinia_allii/3906703351.jpg:
+    da: "garlic_rust"
+    a: null
+  external/images/observation/puccinia_allii/4408472386.jpg:
+    da: "garlic_rust"
+    a: null
+  external/images/observation/puccinia_allii/4460016423.jpg:
+    da: "garlic_rust"
+    a: null
+  external/images/observation/puccinia_allii/6605228971.jpg:
+    da: "garlic_rust"
+    a: null
+  external/images/observation/tranzschelia_discolor/3722809400.jpg:
+    da: "plantwild:peach rust"
+    a: null
+  external/images/observation/tranzschelia_discolor/3995359913.jpg:
+    da: "plantwild:peach rust"
+    a: null
+  external/images/observation/tranzschelia_discolor/4459922371.jpg:
+    da: "plantwild:peach rust"
+    a: null
+  external/images/observation/uromyces_viciae_fabae/3716908961.jpg:
+    da: "inat:uromyces_viciae_fabae"
+    a: null
+  external/images/observation/uromyces_viciae_fabae/3996704056.jpg:
+    da: "inat:uromyces_viciae_fabae"
+    a: null
+  external/images/observation/uromyces_viciae_fabae/4459834713.jpg:
+    da: "inat:uromyces_viciae_fabae"
+    a: null
+  external/images/observation/uromyces_viciae_fabae/4459966867.jpg:
+    da: "inat:uromyces_viciae_fabae"
+    a: null
+  external/images/observation/venturia_oleaginea/4460728328.jpg:
+    da: "inat:venturia_oleaginea"
+    a: null
+  external/images/observation/venturia_oleaginea/4462112703.jpg:
+    da: "inat:venturia_oleaginea"
+    a: null
+  external/images/observation/venturia_oleaginea/4462290115.jpg:
+    da: "inat:venturia_oleaginea"
+    a: null
+  external/images/observation/venturia_oleaginea/4462523143.jpg:
+    da: "inat:venturia_oleaginea"
+    a: null
+  external/images/plantwild/train/000062.jpg:
+    da: "Apple___Black_rot"
+    a: null
+  external/images/plantwild/train/000168.jpg:
+    da: "agml_appleleaf9:Mosaic"
+    a: null
+  external/images/plantwild/train/000614.jpg:
+    da: "plantwild:banana anthracnose"
+    a: null
+  external/images/plantwild/train/000772.jpg:
+    da: "banana_black_sigatoka"
+    a: null
+  external/images/plantwild/train/000954.jpg:
+    da: "plantwild:banana bunchy top"
+    a: null
+  external/images/plantwild/train/001070.jpg:
+    da: "plantwild:banana cordana leaf spot"
+    a: null
+  external/images/plantwild/train/002309.jpg:
+    da: "agml_lemon:Citrus Canker"
+    a: null
+  external/images/plantwild/train/002554.jpg:
+    da: "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot"
+    a: null
+  external/images/plantwild/train/002666.jpg:
+    da: "maize_northern_leaf_blight"
+    a: null
+  external/images/plantwild/train/002674.jpg:
+    da: "maize_northern_leaf_blight"
+    a: null
+  external/images/plantwild/train/004230.jpg:
+    da: "grapevine_downy_mildew"
+    a: null
+  external/images/plantwild/train/005193.jpg:
+    da: "peach_plum_pox"
+    a: null
+  external/images/plantwild/train/005716.jpg:
+    da: "Strawberry___Leaf_scorch"
+    a: null
+  external/images/plantwild/train/006681.jpg:
+    da: "plantwild:wheat head scab"
+    a: null
+  external/images/plantwild/train/006856.jpg:
+    da: "plantwild:wheat head scab"
+    a: null
+  external/images/plantwild/train/006891.jpg:
+    da: "plantwild:wheat head scab"
+    a: null
+  external/images/plantwild/train/006990.jpg:
+    da: "wheat_leaf_rust"
+    a: null
+  external/images/plantwild/train/006991.jpg:
+    da: "wheat_leaf_rust"
+    a: null
+  external/images/plantwild/train/007047.jpg:
+    da: "wheat_leaf_rust"
+    a: null
+  external/images/plantwild/train/007130.jpg:
+    da: "plantwild:wheat loose smut"
+    a: null
+  external/images/plantwild/train/007132.jpg:
+    da: "plantwild:wheat loose smut"
+    a: null
+  external/images/plantwild/train/007349.jpg:
+    da: "wheat_powdery_mildew"
+    a: null
+  external/images/plantwild/train/007450.jpg:
+    da: "wheat_powdery_mildew"
+    a: null
+  external/images/plantwild/train/007509.jpg:
+    da: "wheat_powdery_mildew"
+    a: null
+  external/images/plantwild/train/007571.jpg:
+    da: "wheat_powdery_mildew"
+    a: null
+  external/images/plantwild/train/007843.jpg:
+    da: "plantwild:wheat stem rust"
+    a: null
+  external/images/plantwild/train/008306.jpg:
+    da: "plantwild:wheat stripe rust"
+    a: null
+  external/images/plantwild/train/008566.jpg:
+    da: "zucchini_powdery_mildew"
+    a: null
