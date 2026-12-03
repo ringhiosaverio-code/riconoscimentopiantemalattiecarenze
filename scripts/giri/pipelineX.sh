@@ -22,6 +22,9 @@ step() { local name=$1; shift; if [ -f "$ST/$name.done" ]; then log "già fatto:
 step componi bash -c "bash scripts/giri/prendi_delta.sh && python3 scripts/delta_plantnet.py componi $PN /home/user/plantclef/sintomi/plantnet_sintomi_fp16.pt $PNFT"
 step plantnet_sintomi python3 scripts/estrai_plantnet.py $PNFT --manifest data/processed/manifest_v2.csv --solo-bioclip --fonti inatag,inat_colture,inat_sud,inat_med
 step aspetta_W3 bash -c 'until grep -q "W3 FINITA\|ERRORE\|W2 in errore" /home/user/pipelineW3.log; do sleep 60; done'
+# Le foto del Mediterraneo e delle colture con poche foto sane si guardano a vista mentre W3 e il Mac lavorano:
+# si aspetta il segnale di fine revisione ($ST/verificate_pronte), al massimo 6 ore, poi si va avanti comunque.
+step aspetta_verificate bash -c "for i in \$(seq 1 360); do [ -f $ST/verificate_pronte ] && exit 0; sleep 60; done; echo 'revisione non finita dopo 6 ore: vado avanti'"
 step importa_sud python3 scripts/import_inat_sud.py
 step ripristina python3 -c "from pathlib import Path; from plantcare.data.importers import ripristina_foto; print(ripristina_foto(Path('data/processed/manifest_v2_W2.csv')))"
 step correzioni python3 -c "from plantcare.data.importers import applica_correzioni; print(applica_correzioni())"
