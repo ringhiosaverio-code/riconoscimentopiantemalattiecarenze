@@ -609,3 +609,438 @@ correzioni:
     testa: pest
     da: "inat:metcalfa_pruinosa"
     a: null
+  # quarto controllo (3 dicembre 2026): classi che davano falsi allarmi sulle piante sane del Sud. La cartella del
+  # colpo di fuoco della Regione Emilia-Romagna conteneva le foto delle piante ospiti e non ospiti (meli da fiore,
+  # cotoneaster, biancospini, piracante, ligustro...), malattie da non confondere, grafici: tutte etichettate come
+  # colpo di fuoco. Tolte, con cartelli, schemi e foto al microscopio delle altre schede; tolte anche le piante
+  # intere di fico senza maculatura e le foto iNaturalist di colpo di fuoco e monilia senza sintomo visibile.
+  external/images/emiliaromagna/colpo-di-fuoco/150-amelanchier-leavis.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-autunno.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-berberis-vugaris.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-chaenomeles-japo.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-cornus-mas.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-cornus-sanguineas.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-corylus-avellana.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-cotinus-coggygrya.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-cotoneaster-adpre.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-cotoneaster-buxi.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-cotoneaster-franch.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-cotoneaster-horiz.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-cotoneaster-microph.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-crataegus-oxyaca.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-eriobotrya-japonica.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-euonymus-europaeus.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-hyppophae-rhamnoides.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-laburnum-anagiroides.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-ligustrum-vulgare.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-malus-ballerina.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-malus-floribunda.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-malus-liset.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-malus-profusion.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-nectria-galligena.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-phillirea-angustifolia.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-phillirea-latifolia.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-pseudomonas-syringae.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-pyrus-calleryana.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-rami.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-salix-spp.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-sorbus-aria.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-sorbus-aucuparia.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-spartium-junceum.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/150-viburnum-opulus.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/1.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/10.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/15.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/16.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/9.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/Stranvesia.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/amelanchier-leavis.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/autunno.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/berberis-vugaris.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/chaenomeles-japonica.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/cornus-mas.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/cornus-sanguineas.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/corylus-avellana.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/cotinus-coggygrya.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/cotoneaster-adpressus.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/cotoneaster-bullatus.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/cotoneaster-buxifolius.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/cotoneaster-coral-beauty.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/cotoneaster-dammeri.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/cotoneaster-franchetii.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/cotoneaster-horizontalis.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/cotoneaster-microphyllus.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/cotoneaster-salicifolius.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/crataegus-azarolus.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/crataegus-monogyna.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/crataegus-oxyacantha.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/crataegus-x-carrierei.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/crataegus.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/crataegus_1.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/crataegus_2.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/eriobotrya-japonica.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/euonymus-europaeus.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/fire-blight.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/hyppophae-rhamnoides.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/la-gestione-del-colpo-di-fuoco-batterico-in-emilia-romagna.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/laburnum-anagiroides.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/ligustrum-vulgare.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/malus-ballerina.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/malus-floribunda.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/malus-golden-hornet.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/malus-liset.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/malus-profusion.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/modelli-previsionali.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/nectria-galligena.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/nespolo.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/4.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/phillirea-angustifolia.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/phillirea-latifolia.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/piante-pero.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/pseudomonas-syringae.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/pyrachanta-coccinea.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/pyrachanta-yunnanensis.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/pyrus-calleryana.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/rami.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/salix-spp.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/sorbus-aria.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/sorbus-aucuparia.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/spartium-junceum.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/stranvesia.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/viburnum-opulus.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/2-crataegus-azarolus-108c3d00-d9d4-41e4-8a01-b374b3adf58b.jpeg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/2-crataegus-monogyna-8424f287-4fea-4a59-b577-283b017c9a93.jpeg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/2-sorbus-aucuparia-09.jpeg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/2-stranvesia-sin-photinia-serrulata-stranvesia-o-fotinia-9.jpeg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/emiliaromagna/cimice-asiatica/cartellino_400.jpg:
+    testa: pest
+    da: "inat:halyomorpha_halys"
+    a: null
+  external/images/emiliaromagna/cimice-asiatica/foto-lab-insetti-agri-2000.jpg:
+    testa: pest
+    da: "inat:halyomorpha_halys"
+    a: null
+  external/images/emiliaromagna/cimice-asiatica/insetti.jpg:
+    testa: pest
+    da: "inat:halyomorpha_halys"
+    a: null
+  external/images/emiliaromagna/carpocapsa_scheda/melo.jpg:
+    testa: pest
+    da: "inat:cydia_pomonella"
+    a: null
+  external/images/emiliaromagna/sharka/Bollino-Blu.jpg:
+    da: "peach_plum_pox"
+    a: null
+  external/images/emiliaromagna/peronospora-della-lattuga/sporangio-conidi-di-bremia-lactucae.jpg:
+    da: "lettuce_downy_mildew"
+    a: null
+  external/images/emiliaromagna/peronospora-patata-pomodoro/ciclo-della-malattia.jpg:
+    da: "tomato_late_blight"
+    a: null
+  external/images/emiliaromagna/peronospora-patata-pomodoro/modello-ipi.jpg:
+    da: "tomato_late_blight"
+    a: null
+  external/images/emiliaromagna/peronospora-patata-pomodoro/modello-misp.jpg:
+    da: "tomato_late_blight"
+    a: null
+  external/images/emiliaromagna/peronospora-patata-pomodoro/sporangio-di-ph.jpg:
+    da: "tomato_late_blight"
+    a: null
+  external/images/emiliaromagna/tignola-del-pomodoro/1.jpg:
+    testa: pest
+    da: "inat:phthorimaea_absoluta"
+    a: null
+  external/images/emiliaromagna/aleurocanthus-spiniferus/cartello-informativo-lotta-biologica-ad-aleurocanthus-spiniferus-600.jpg:
+    testa: pest
+    da: "inat:aleurocanthus_spiniferus"
+    a: null
+  external/images/emiliaromagna/batteriosi-psa/immagine-convegno.jpg:
+    da: "inat:pseudomonas_syringae"
+    a: null
+  external/images/emiliaromagna/peronospora-delle-liliacee/sporangio-di-peronospora-destructor.jpg:
+    da: "bw:peronospora_destructor"
+    a: null
+  external/images/emiliaromagna/tignoletta-della-vite/modello-mrv-lobesia.jpg:
+    testa: pest
+    da: "inat:lobesia_botrana"
+    a: null
+  external/images/inat_calabria/emaravirus_fici/152947574.jpg:
+    da: "inat:emaravirus_fici"
+    a: null
+  external/images/inat_calabria/emaravirus_fici/288572639.jpg:
+    da: "inat:emaravirus_fici"
+    a: null
+  external/images/inat_calabria/emaravirus_fici/312125131.jpg:
+    da: "inat:emaravirus_fici"
+    a: null
+  external/images/inat_calabria/emaravirus_fici/316571783.jpg:
+    da: "inat:emaravirus_fici"
+    a: null
+  external/images/inat_calabria/emaravirus_fici/333874498.jpg:
+    da: "inat:emaravirus_fici"
+    a: null
+  external/images/inat_calabria/emaravirus_fici/434745112.jpg:
+    da: "inat:emaravirus_fici"
+    a: null
+  external/images/inat_calabria/emaravirus_fici/514861622.jpg:
+    da: "inat:emaravirus_fici"
+    a: null
+  external/images/inat_calabria/emaravirus_fici/533321803.jpg:
+    da: "inat:emaravirus_fici"
+    a: null
+  external/images/inat_calabria/emaravirus_fici/574801437.jpg:
+    da: "inat:emaravirus_fici"
+    a: null
+  external/images/inat_calabria/emaravirus_fici/587581463.jpg:
+    da: "inat:emaravirus_fici"
+    a: null
+  external/images/inat_calabria/emaravirus_fici/641446051.jpg:
+    da: "inat:emaravirus_fici"
+    a: null
+  external/images/inat_calabria/emaravirus_fici/648038223.jpg:
+    da: "inat:emaravirus_fici"
+    a: null
+  external/images/inat_calabria/emaravirus_fici/654658579.jpg:
+    da: "inat:emaravirus_fici"
+    a: null
+  external/images/inat_calabria/emaravirus_fici/655798380.jpg:
+    da: "inat:emaravirus_fici"
+    a: null
+  external/images/inat_calabria/emaravirus_fici/669465233.jpg:
+    da: "inat:emaravirus_fici"
+    a: null
+  external/images/inat_calabria/emaravirus_fici/732910894.jpg:
+    da: "inat:emaravirus_fici"
+    a: null
+  external/images/inat_calabria/erwinia_amylovora/101328101.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/inat_calabria/erwinia_amylovora/110043754.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/inat_calabria/erwinia_amylovora/11274455.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/inat_calabria/erwinia_amylovora/53606733.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/inat_calabria/erwinia_amylovora/619626170.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/inat_calabria/erwinia_amylovora/619626699.jpg:
+    da: "inat:erwinia_amylovora"
+    a: null
+  external/images/inat_calabria/monilinia_laxa/229664790.jpg:
+    da: "apple_brown_rot"
+    a: null
+  external/images/inat_calabria/monilinia_laxa/272596530.jpg:
+    da: "apple_brown_rot"
+    a: null
+  external/images/inat_calabria/monilinia_laxa/655700474.jpg:
+    da: "apple_brown_rot"
+    a: null
+  external/images/observation/monilinia_laxa/4460738331.jpg:
+    da: "apple_brown_rot"
+    a: null
+  external/images/observation/monilinia_laxa/4462201256.jpg:
+    da: "apple_brown_rot"
+    a: null
+  external/images/emiliaromagna/colpo-di-fuoco/13.jpg:
+    da: "inat:erwinia_amylovora"
+    a: "healthy"
