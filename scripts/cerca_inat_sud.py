@@ -17,6 +17,9 @@ Con --colture si cercano solo alcune colture, anche quelle del lettore che non s
 iNaturalist (ALTRE: castagno, banano): per esempio il castagno ha 180 foto malate e nessuna sana nell'addestramento,
 così il lettore delle malattie impara "castagno = malato".
 
+Riprendibile: se il container si riavvia, rilanciando lo stesso comando le colture già salvate nel file del giro
+(tutte<giro>.json) si saltano e si continua con le altre.
+
 Uso: PYTHONPATH=src python scripts/cerca_inat_sud.py MODELLO.onnx READERS.json [--per-coltura 150] [--soglia 0.6]
      [--giro 2] [--fonte inat_med] [--colture castanea_sativa,cucurbita_pepo]
 """
@@ -115,8 +118,15 @@ def main():
     cls = {h: [c["label"] for c in R[h]["classes"]] for h in R}
     so = ort.SessionOptions(); so.intra_op_num_threads = 4
     sess = ort.InferenceSession(a.modello, so); names = [o.name for o in sess.get_outputs()]
-    tutte = []
+    # Ripresa dopo un'interruzione (riavvio del container): le colture già nel file di questo giro si saltano.
+    # Rifarle cercherebbe altre foto, perché quelle già classificate sono fra le note.
+    f_tutte = OUT / f"tutte{a.giro}.json"
+    tutte = json.load(open(f_tutte, encoding="utf-8")) if f_tutte.exists() else []
+    gia_fatte = {x["coltura"] for x in tutte}
     for coltura in scelte:
+        if coltura in gia_fatte:
+            print(f"{coltura:28s} già fatta", flush=True)
+            continue
         taxon = tutte_colture[coltura]
         try:
             info = {"id": taxon} if isinstance(taxon, int) else taxon_info(taxon)
