@@ -21,6 +21,8 @@ ROOT = Path(__file__).resolve().parents[1]
 FIELD = {"plantdoc": 3.0, "inatag": 3.0, "plantwild": 3.0, "inat_calabria": 2.0, "fieldvitis": 3.0, "diamos": 2.0,
          "bugwood": 1.0, "observation": 1.0, "emiliaromagna": 1.0,
          "vinevirus": 2.0, "letteratura": 3.0, "verificate": 2.0, "aperti": 2.0, "danni": 2.0, "inat_colture": 2.0,
+         # piante sane del Sud che il modello V dava per malate (fiori, frutti, piante intere): falsi allarmi da evitare
+         "inat_sud": 3.0,
          # foto scattate con l'app nei campi del Sud e corrette da un agronomo (pulsante "Invia contributi"):
          # le più vicine all'uso reale, quindi il peso più alto
          "contributi": 5.0}
