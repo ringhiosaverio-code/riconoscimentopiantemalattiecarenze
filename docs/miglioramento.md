@@ -514,6 +514,39 @@ validazione). Modello web: 243 MB (U 154 MB): più lento da scaricare la prima v
 Provato e scartato: riaddestramento degli ultimi blocchi dell'estrattore per gli insetti (fusione 80,7 contro
 80,8 senza).
 
+## 21. Giro W: etichette corrette e piante sane del Sud (3 dicembre 2026) - pubblicato W
+
+Due interventi sui dati, stessi estrattori e lettori di V:
+- **Terzo controllo a vista delle etichette** (configs/correzioni_etichette.yaml): 279 foto di train con 8-10 delle
+  10 vicine di un'altra classe e nessuna della propria, guardate una per una. 14 corrette (ruggine del melo su
+  foglie con macchie arancioni, ruggine del pero, oidio della rosa, fusariosi della spiga, bolla del pesco e
+  bozzacchioni scambiati, formiche e psilla dell'olivo, Metcalfa) e 26 tolte (paesaggi, tronchi, diapositive,
+  insetti al microscopio senza sintomo). Le foto di prova restano come sono. La classe Parlatoria pergandii
+  (5 foto di Bugwood, una era un'immagine al microscopio) scende sotto il minimo e non è più nel lettore.
+- **Foto del Sud senza diagnosi** (scripts/cerca_inat_sud.py): 2.492 foto di iNaturalist (Calabria, Sicilia, Puglia,
+  Basilicata, Campania) delle colture del lettore, classificate dal modello V. Le 615 che V dava per malate
+  (probabilità ≥ 0,6) sono state guardate a vista: erano quasi tutte piante sane. Fiori di mandorlo e pesco
+  diventavano monilia, piante intere di fico il mosaico, fioriture di pero e nespolo il colpo di fuoco, agrumi
+  con frutti l'HLB, olivi interi la Xylella, foglie di zucca con le venature argentate l'oidio. 468 confermate
+  sane (configs/verificate/inat_sud_sane.json; dubbie scartate, nocciolo escluso perché l'oidio non si esclude
+  dalla miniatura) entrano come fonte di campo "inat_sud" (peso 3); un quarto per osservazione è nel test.
+
+| prova (come nel browser, stesse foto) | V | **W** |
+|---|---|---|
+| coltura PlantDoc / iNatAg / foglie difficili del Sud | 91,8 / 85,0 / 89,8 | 91,4 / 84,6 / 89,6 |
+| malattie PlantDoc / PlantWild / calabresi | 80,5 / 85,4 / 90,3 | 80,5 / 86,0 / 90,3 |
+| malattie vite in campo / DiaMOS / Observation.org / Bugwood | 96,1 / 86,9 / 93,6 / 81,8 | 98,0 / 90,2 / 93,1 / 77,9 |
+| malattie verificate / insetti verificate / insetti Bugwood | 54,8 / 53,7 / 75,3 | 55,9 / 51,2 / 72,9 |
+| **piante sane del Sud (117 foto): malattia "sana" / coltura** | **0,0 / 86,3** | **64,1 / 94,0** |
+| totale sulle stesse foto: coltura / malattie / insetti | 93,4 / 87,1 / 72,2 | 93,3 / 87,2 / 72,2 |
+
+Le regole sono rispettate: su PlantDoc la coltura perde 0,4 punti (limite 1), i totali restano uguali, le prove
+di campo del Sud migliorano e i falsi allarmi sulle piante sane scendono di due terzi. Nota: le 117 foto di
+prova sono state scelte tra gli errori di V, quindi lo 0% di V è per costruzione; misurano quanto il nuovo
+modello ha imparato a non dare l'allarme. Bugwood perde 7 foto su 181 (malattie) e 2 su 85 (insetti).
+Calibrazione con le temperature scelte sulla validazione: malattie 1,8% (T 0,7), insetti 2,9% (T 0,8),
+coltura 0,6%.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
