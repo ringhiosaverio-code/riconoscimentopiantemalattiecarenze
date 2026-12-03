@@ -1,25 +1,25 @@
-# Risultati del modello pubblicato nell'app (versione U, 02/12/2026: modello T con gli ultimi due blocchi di DINOv2 riaddestrati sulle malattie; colture tropicali e del Sud, Phytophthora al colletto delle colture, malattie del mango, carenze di agrumi e orticole con la carenza di potassio), misurati con la stessa preparazione
+# Risultati del modello pubblicato nell'app (versione V, 03/12/2026: estrattore Pl@ntNet addestrato sulle piante del Sud Europa affiancato a DINOv2, EfficientNet e BioCLIP; colture tropicali e del Sud, Phytophthora al colletto delle colture, malattie del mango, carenze di agrumi e orticole con la carenza di potassio), misurati con la stessa preparazione
 # della foto del browser e il modello quantizzato (docs/miglioramento.md, sezioni 10 e 18). Mostrati nella scheda Info.
 # Aggiornare dopo ogni nuovo modello pubblicato (scripts/build_web.py li copia in app/data/valutazione.json).
-modello: "U"
-data: "2026-12-02"
+modello: "V"
+data: "2026-12-03"
 prove:
-  - {lettore: plant, nome: "PlantDoc (foto di campo dal web)", accuratezza: 0.907}
-  - {lettore: plant, nome: "Foglie delle colture del Sud viste dal rovescio, controluce o coperte di insetti, e colture tropicali (iNaturalist)", accuratezza: 0.815}
-  - {lettore: plant, nome: "iNatAg (iNaturalist, foto di campo)", accuratezza: 0.786}
+  - {lettore: plant, nome: "PlantDoc (foto di campo dal web)", accuratezza: 0.918}
+  - {lettore: plant, nome: "Foglie delle colture del Sud viste dal rovescio, controluce o coperte di insetti, e colture tropicali (iNaturalist)", accuratezza: 0.898}
+  - {lettore: plant, nome: "iNatAg (iNaturalist, foto di campo)", accuratezza: 0.850}
   - {lettore: disease, nome: "PlantDoc (foto di campo dal web)", accuratezza: 0.805}
-  - {lettore: disease, nome: "PlantWild (foto di campo)", accuratezza: 0.858}
-  - {lettore: disease, nome: "Malattie calabresi (iNaturalist)", accuratezza: 0.913}
+  - {lettore: disease, nome: "PlantWild (foto di campo)", accuratezza: 0.854}
+  - {lettore: disease, nome: "Malattie calabresi (iNaturalist)", accuratezza: 0.903}
   - {lettore: disease, nome: "Vite in campo (FieldVitis)", accuratezza: 0.961}
-  - {lettore: disease, nome: "Virus della vite", accuratezza: 0.987}
-  - {lettore: disease, nome: "Observation.org (Europa)", accuratezza: 0.920}
-  - {lettore: disease, nome: "Bugwood (foto identificate da specialisti)", accuratezza: 0.823}
-  - {lettore: disease, nome: "Esperti del Sud (bollettini, riviste, tesi, dispense: foto mai viste)", accuratezza: 0.516}
-  - {lettore: disease, nome: "Dataset aperti di campo (esca Marche, agrumi, limone, mango, peronospora, peperone)", accuratezza: 0.894}
-  - {lettore: disease, nome: "Danni da insetti e acari (galle, mine, cotonosità, erinosi, colonie...)", accuratezza: 0.870}
+  - {lettore: disease, nome: "Virus della vite", accuratezza: 0.974}
+  - {lettore: disease, nome: "Observation.org (Europa)", accuratezza: 0.936}
+  - {lettore: disease, nome: "Bugwood (foto identificate da specialisti)", accuratezza: 0.818}
+  - {lettore: disease, nome: "Esperti del Sud (bollettini, riviste, tesi, dispense: foto mai viste)", accuratezza: 0.548}
+  - {lettore: disease, nome: "Dataset aperti di campo (esca Marche, agrumi, limone, mango, peronospora, peperone)", accuratezza: 0.898}
+  - {lettore: disease, nome: "Danni da insetti e acari (galle, mine, cotonosità, erinosi, colonie...)", accuratezza: 0.883}
   - {lettore: deficiency, nome: "Carenze verificate (agrumi CitrusUAT, pomodoro, cetriolo, melanzana OLID)", accuratezza: 0.832}
-  - {lettore: pest, nome: "Insetti del Sud (iNaturalist, 131 specie con le 67 nuove e 27 insetti utili)", accuratezza: 0.855}
-  - {lettore: pest, nome: "Insetti di IP102 (25 foto per specie)", accuratezza: 0.638}
-  - {lettore: pest, nome: "Observation.org (Europa)", accuratezza: 0.962}
-  - {lettore: pest, nome: "Bugwood (insetti identificati da specialisti)", accuratezza: 0.729}
-  - {lettore: pest, nome: "Esperti del Sud (foto mai viste)", accuratezza: 0.463}
+  - {lettore: pest, nome: "Insetti del Sud (iNaturalist, 131 specie con le 67 nuove e 27 insetti utili)", accuratezza: 0.871}
+  - {lettore: pest, nome: "Insetti di IP102 (25 foto per specie)", accuratezza: 0.645}
+  - {lettore: pest, nome: "Observation.org (Europa)", accuratezza: 0.968}
+  - {lettore: pest, nome: "Bugwood (insetti identificati da specialisti)", accuratezza: 0.753}
+  - {lettore: pest, nome: "Esperti del Sud (foto mai viste)", accuratezza: 0.537}
