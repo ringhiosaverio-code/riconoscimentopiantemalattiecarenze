@@ -36,18 +36,6 @@
 "p_modello_W": 0.393
 },
 {
-"path": "external/images/inat_sud/actinidia_chinensis/682919231.jpg",
-"testa": "disease",
-"classe": "healthy",
-"coltura": "actinidia_chinensis",
-"fonte": "inat_sud",
-"documento": "https://www.inaturalist.org/observations/373673318",
-"licenza": "cc-by-nc",
-"attribuzione": "(c) Edoardo Andrioli, some rights reserved (CC BY-NC)",
-"scambiata_per": "inat:pseudomonas_syringae",
-"p_modello_W": 0.585
-},
-{
 "path": "external/images/inat_sud/actinidia_chinensis/94803510.jpg",
 "testa": "disease",
 "classe": "healthy",

@@ -1,13 +1,19 @@
-"""Valuta un modello web (ONNX + readers.json) come il browser, per fonte, sulle foto di test."""
-import csv, json, random, sys
+"""Valuta un modello web (ONNX + readers.json) come il browser, per fonte, sulle foto di test.
+
+Con SINONIMI=1 le classi degli insetti che sono la stessa specie con due etichette (configs/sinonimi_insetti.yaml,
+una di IP102 e una di iNaturalist) contano come una sola, sia nell'etichetta vera sia nella risposta: serve a
+confrontare i modelli fatti prima e dopo l'unione delle due classi sulle stesse foto e sulle stesse classi."""
+import csv, json, os, random, sys
 from collections import defaultdict
-import numpy as np, onnxruntime as ort
+import numpy as np, onnxruntime as ort, yaml
 from PIL import Image
 from pathlib import Path
 root = Path('/home/user/riconoscimentopiantemalattiecarenze')
 model, readers = sys.argv[1], json.load(open(sys.argv[2]))
 heads = [h for h in ('plant', 'disease', 'deficiency', 'pest') if h in readers]
-cls = {h: [c['label'] for c in readers[h]['classes']] for h in heads}
+SIN = yaml.safe_load(open(root / 'configs/sinonimi_insetti.yaml')) if os.environ.get('SINONIMI') == '1' else {}
+canon = lambda h, l: SIN.get(l, l) if h == 'pest' else l
+cls = {h: [canon(h, c['label']) for c in readers[h]['classes']] for h in heads}
 mean = np.array([0.485, 0.456, 0.406], np.float32); std = np.array([0.229, 0.224, 0.225], np.float32)
 def prep(p):
     im = Image.open(p).convert('RGB'); w, h = im.size; s = min(w, h)
@@ -37,8 +43,9 @@ for sname, rs in sets.items():
     for r in rs:
         o = dict(zip(names, s.run(None, {'image': prep(root / 'data' / r['path'])})))
         for h in heads:
-            if r.get(h) and r[h] in cls[h] and h in o:
-                res[h][0] += int(o[h].mean(0).argmax() == cls[h].index(r[h])); res[h][1] += 1
+            vera = canon(h, r.get(h) or '')
+            if vera and vera in cls[h] and h in o:
+                res[h][0] += int(cls[h][int(o[h].mean(0).argmax())] == vera); res[h][1] += 1
     out[sname] = {h: (round(c / n, 4), n) for h, (c, n) in res.items() if n}
     print(f"{sname:13s} " + " ".join(f"{h}={c/n:.3f}(n={n})" for h, (c, n) in res.items() if n), flush=True)
 if len(sys.argv) > 3: json.dump(out, open(sys.argv[3], 'w'), indent=1)

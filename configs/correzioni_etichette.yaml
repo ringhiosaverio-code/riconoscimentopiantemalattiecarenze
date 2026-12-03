@@ -5790,3 +5790,18 @@ correzioni:
     testa: pest
     da: "inat:aphidiinae"
     a: null
+# Foto tolte per errore nel sesto controllo (guardate in miniatura) e rimesse nel settimo, guardate a grandezza
+# piena: la riga era già stata cancellata dal manifest, si riprende da quello del giro W2
+# (plantcare.data.importers.ripristina_foto, passo "ripristina" del giro X).
+ripristinate:
+  - external/images/inat_calabria/ramularia_grevilleana/231493002.jpg
+  - external/images/inat_calabria/ramularia_grevilleana/84876833.jpg
+  - external/images/inat_calabria/colletotrichum/32033275.jpg
+  - external/images/inat_calabria/podosphaera_xanthii/576034927.jpg
+  - external/images/inat_calabria/wilsonomyces_carpophilus/49685860.jpg
+  - external/images/inat_calabria/cryphonectria_parasitica/585897795.jpg
+  - external/images/bugwood/xylella_fastidiosa/5529165.jpg
+  - external/images/inat_calabria/venturia_oleaginea/401080159.jpg
+  - external/images/inat_calabria/venturia_oleaginea/412097147.jpg
+  - external/images/inat_calabria/taphrina_pruni/366804874.jpg
+  - external/images/danni/carpocapsa_tortrici/bw5359291.jpg

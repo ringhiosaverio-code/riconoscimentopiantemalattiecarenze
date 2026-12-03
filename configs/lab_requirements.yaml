@@ -93,7 +93,7 @@ organismi_regolamentati:
     ue: "Organismo da quarantena UE, Reg. (UE) 2019/2072 Allegato II A"
     tipo: quarantena
     lista_eppo: "A1"
-    classi: {pest: ["ip102_085"]}
+    classi: {pest: ["ip102_085", "inat:bactrocera_dorsalis"]}
   - eppo: DACUTS
     organismo: "Bactrocera tsuneonis"
     ue: "Organismo da quarantena UE, Reg. (UE) 2019/2072 Allegato II A"

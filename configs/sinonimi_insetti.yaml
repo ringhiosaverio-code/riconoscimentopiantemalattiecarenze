@@ -1,0 +1,26 @@
+# Classi del lettore degli insetti che sono la stessa specie (o, per tre casi, lo stesso insetto in pratica) con
+# due etichette: una di IP102 (numero della classe) e una delle foto di iNaturalist e delle altre fonti di campo.
+# Con due classi per la stessa specie il lettore divide la probabilità fra le due, la risposta sembra meno sicura
+# e nella prova la classe gemella conta come errore anche se il nome mostrato è lo stesso.
+# Dal giro X le foto di IP102 di queste classi prendono l'etichetta di iNaturalist in tutti gli split
+# (plantcare.data.importers.applica_sinonimi). La valutazione delle app (scripts/giri/eval_web.py con
+# SINONIMI=1) unisce le due etichette anche per i modelli vecchi, così il confronto resta sulle stesse foto e
+# sulle stesse classi.
+# Stessa specie (stesso nome scientifico nel nome italiano della classe IP102):
+ip102_019: inat:agrotis_ipsilon          # nottua dei seminati, Agrotis ipsilon
+ip102_021: inat:agrotis_segetum          # nottua delle messi, Agrotis segetum
+ip102_039: inat:mamestra_brassicae       # nottua del cavolo
+ip102_040: inat:spodoptera_exigua        # nottua della barbabietola
+ip102_061: inat:colomerus_vitis          # eriofide dell'erinosi della vite
+ip102_072: inat:trialeurodes_vaporariorum  # mosca bianca delle serre
+ip102_075: inat:panonychus_citri         # ragnetto rosso degli agrumi
+ip102_077: inat:icerya_purchasi          # cocciniglia cotonosa
+ip102_083: inat:aleurocanthus_spiniferus # aleurodide spinoso degli agrumi (quarantena)
+ip102_085: inat:bactrocera_dorsalis      # mosca orientale della frutta (quarantena)
+ip102_089: inat:phyllocnistis_citrella   # minatrice serpentina degli agrumi
+ip102_091: inat:toxoptera_aurantii       # afide nero degli agrumi
+ip102_092: inat:aphis_spiraecola         # afide verde degli agrumi
+# Stesso insetto in pratica (a occhio non si distinguono e la difesa è la stessa):
+ip102_017: inat:agriotes                 # "wireworm" di IP102: ferretti, larve di elateridi (Agriotes in Italia)
+ip102_022: inat:tetranychus_urticae      # "red spider" di IP102: ragnetto rosso (forma rossa di T. urticae)
+ip102_023: inat:ostrinia_nubilalis       # "corn borer" di IP102 (O. furnacalis in Asia): in Italia è O. nubilalis

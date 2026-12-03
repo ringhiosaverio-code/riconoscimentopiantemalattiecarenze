@@ -1091,3 +1091,52 @@ def applica_correzioni(path: Path | None = None) -> tuple[int, int]:
         w.writerows({k: r.get(k, "") for k in MANIFEST_COLUMNS} for r in rows)
     tmp.replace(path)
     return corrette, tolte
+
+
+def _scrivi_manifest(path: Path, rows: list[dict]) -> None:
+    from plantcare.data.pipeline import MANIFEST_COLUMNS
+    tmp = path.with_suffix(".tmp")
+    with open(tmp, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=MANIFEST_COLUMNS)
+        w.writeheader()
+        w.writerows({k: r.get(k, "") for k in MANIFEST_COLUMNS} for r in rows)
+    tmp.replace(path)
+
+
+def ripristina_foto(riferimento: Path, path: Path | None = None) -> int:
+    """Rimette nel manifest le foto tolte per errore da un controllo a vista e poi ricontrollate
+    (configs/correzioni_etichette.yaml, chiave "ripristinate"): le righe si riprendono da un manifest di
+    riferimento precedente alla correzione. Togliere la voce dalle correzioni non basta, perché la riga è
+    già stata cancellata. Idempotente; restituisce quante righe sono state rimesse."""
+    import yaml
+    path = path or DATA / "processed" / "manifest_v2.csv"
+    cfg = yaml.safe_load(open(ROOT / "configs" / "correzioni_etichette.yaml", encoding="utf-8")) or {}
+    voluti = set(cfg.get("ripristinate") or [])
+    corr = cfg.get("correzioni") or {}
+    if voluti & set(corr):
+        raise ValueError(f"foto sia da rimettere sia da correggere: {sorted(voluti & set(corr))}")
+    rows = list(csv.DictReader(open(path, encoding="utf-8")))
+    presenti = {r["path"] for r in rows}
+    nuove = [r for r in csv.DictReader(open(riferimento, encoding="utf-8"))
+             if r["path"] in voluti and r["path"] not in presenti]
+    if nuove:
+        _scrivi_manifest(path, rows + nuove)
+    return len(nuove)
+
+
+def applica_sinonimi(path: Path | None = None) -> int:
+    """Unisce le classi del lettore degli insetti che sono la stessa specie con due etichette, una di IP102 e
+    una di iNaturalist (configs/sinonimi_insetti.yaml), in tutti gli split. Idempotente; restituisce le righe
+    cambiate."""
+    import yaml
+    path = path or DATA / "processed" / "manifest_v2.csv"
+    sin = yaml.safe_load(open(ROOT / "configs" / "sinonimi_insetti.yaml", encoding="utf-8")) or {}
+    rows, n = [], 0
+    for r in csv.DictReader(open(path, encoding="utf-8")):
+        if r.get("pest") in sin:
+            r["pest"] = sin[r["pest"]]
+            n += 1
+        rows.append(r)
+    if n:
+        _scrivi_manifest(path, rows)
+    return n

@@ -124,3 +124,55 @@ def test_ip102_classes_file_has_102_names():
     from plantcare.data.pipeline import load_ip102_classes
     names = load_ip102_classes(Path(__file__).resolve().parents[1] / "configs" / "ip102_classes.yaml")
     assert len(names) == 102 and names[1] == "rice leaf roller"
+
+
+def _manifest(path: Path, rows: list[dict]) -> None:
+    import csv
+    from plantcare.data.pipeline import MANIFEST_COLUMNS
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=MANIFEST_COLUMNS)
+        w.writeheader()
+        w.writerows({k: r.get(k, "") for k in MANIFEST_COLUMNS} for r in rows)
+
+
+def test_sinonimi_insetti_uniscono_le_classi_gemelle_in_tutti_gli_split(tmp_path):
+    import csv
+    from plantcare.data.importers import applica_sinonimi
+    p = tmp_path / "m.csv"
+    _manifest(p, [{"path": "a.jpg", "source": "ip102", "split": "test", "pest": "ip102_072"},
+                  {"path": "b.jpg", "source": "ip102", "split": "train", "pest": "ip102_001"},
+                  {"path": "c.jpg", "source": "inat_calabria", "split": "train", "pest": "inat:trialeurodes_vaporariorum"}])
+    assert applica_sinonimi(p) == 1
+    assert applica_sinonimi(p) == 0  # idempotente
+    pest = [r["pest"] for r in csv.DictReader(open(p, encoding="utf-8"))]
+    assert pest == ["inat:trialeurodes_vaporariorum", "ip102_001", "inat:trialeurodes_vaporariorum"]
+
+
+def test_sinonimi_insetti_puntano_a_classi_del_lettore():
+    import json
+    import yaml
+    root = Path(__file__).resolve().parents[1]
+    sin = yaml.safe_load(open(root / "configs" / "sinonimi_insetti.yaml", encoding="utf-8"))
+    classi = {c["label"] for c in json.load(open(root / "app" / "data" / "readers.json", encoding="utf-8"))["pest"]["classes"]}
+    assert all(k.startswith("ip102_") for k in sin)
+    assert set(sin.values()) <= classi
+    assert len(set(sin.values())) == len(sin)  # una sola classe di IP102 per specie
+    lab = yaml.safe_load(open(root / "configs" / "lab_requirements.yaml", encoding="utf-8"))
+    for o in lab["organismi_regolamentati"]:  # gli organismi da quarantena restano segnalati dopo l'unione
+        pest = (o.get("classi") or {}).get("pest") or []
+        assert all(sin[c] in pest for c in pest if c in sin), o["organismo"]
+
+
+def test_ripristina_foto_rimette_solo_le_foto_elencate(tmp_path):
+    import csv
+    import yaml
+    from plantcare.data.importers import ripristina_foto
+    root = Path(__file__).resolve().parents[1]
+    elenco = yaml.safe_load(open(root / "configs" / "correzioni_etichette.yaml", encoding="utf-8"))["ripristinate"]
+    ref, cur = tmp_path / "ref.csv", tmp_path / "cur.csv"
+    _manifest(ref, [{"path": elenco[0], "source": "inat_calabria", "split": "train", "disease": "x"},
+                    {"path": "tolta_davvero.jpg", "source": "inat_calabria", "split": "train", "disease": "y"}])
+    _manifest(cur, [{"path": "altra.jpg", "source": "plantdoc", "split": "train", "disease": "z"}])
+    assert ripristina_foto(ref, cur) == 1
+    assert ripristina_foto(ref, cur) == 0
+    assert [r["path"] for r in csv.DictReader(open(cur, encoding="utf-8"))] == ["altra.jpg", elenco[0]]

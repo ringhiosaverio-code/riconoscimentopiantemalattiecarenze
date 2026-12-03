@@ -5,7 +5,9 @@
 # scripts/delta_plantnet.py, scripts/giri/prendi_delta.sh);
 # qui si ricompone il modello, si ricalcolano le caratteristiche e si riaddestrano i lettori, con le etichette
 # corrette a vista come il giro W3 e le foto nuove del Sud e del Mediterraneo verificate a vista (importate dopo la
-# fine di W3, che usa lo stesso manifest). Riprendibile.
+# fine di W3, che usa lo stesso manifest). Dopo l'importazione: si rimettono le 11 foto tolte per errore nel sesto
+# controllo (ripristina_foto), si applicano le correzioni a vista e si uniscono le 16 classi di insetti che sono la
+# stessa specie con un'etichetta di IP102 e una di iNaturalist (configs/sinonimi_insetti.yaml). Riprendibile.
 cd /home/user/riconoscimentopiantemalattiecarenze
 export PYTHONPATH=src
 ST=/home/user/pipeline_stateX; mkdir -p $ST
@@ -21,7 +23,10 @@ step componi bash -c "bash scripts/giri/prendi_delta.sh && python3 scripts/delta
 step plantnet_sintomi python3 scripts/estrai_plantnet.py $PNFT --manifest data/processed/manifest_v2.csv --solo-bioclip --fonti inatag,inat_colture,inat_sud,inat_med
 step aspetta_W3 bash -c 'until grep -q "W3 FINITA\|ERRORE\|W2 in errore" /home/user/pipelineW3.log; do sleep 60; done'
 step importa_sud python3 scripts/import_inat_sud.py
+step ripristina python3 -c "from pathlib import Path; from plantcare.data.importers import ripristina_foto; print(ripristina_foto(Path('data/processed/manifest_v2_W2.csv')))"
 step correzioni python3 -c "from plantcare.data.importers import applica_correzioni; print(applica_correzioni())"
+step sinonimi python3 -c "from plantcare.data.importers import applica_sinonimi; print(applica_sinonimi())"
+step copia_manifest cp data/processed/manifest_v2.csv data/processed/manifest_v2_X.csv
 step caratteristiche python3 scripts/giri/extract_new.py
 step bioclip python3 scripts/estrai_bioclip.py
 step plantnet_nuove python3 scripts/estrai_plantnet.py $PNFT --manifest data/processed/manifest_v2.csv --solo-bioclip --fonti inatag,inat_colture,inat_sud,inat_med
