@@ -15,7 +15,8 @@ root = Path('/home/user/riconoscimentopiantemalattiecarenze')
 model, readers = sys.argv[1], json.load(open(sys.argv[2]))
 heads = [h for h in ('plant', 'disease', 'deficiency', 'pest') if h in readers]
 SIN = yaml.safe_load(open(root / 'configs/sinonimi_insetti.yaml')) if os.environ.get('SINONIMI') == '1' else {}
-canon = lambda h, l: SIN.get(l, l) if h == 'pest' else l
+SIN_M = yaml.safe_load(open(root / 'configs/sinonimi_malattie.yaml')) if os.environ.get('SINONIMI') == '1' else {}
+canon = lambda h, l: SIN.get(l, l) if h == 'pest' else (SIN_M.get(l, l) if h == 'disease' else l)
 cls = {h: [canon(h, c['label']) for c in readers[h]['classes']] for h in heads}
 mean = np.array([0.485, 0.456, 0.406], np.float32); std = np.array([0.229, 0.224, 0.225], np.float32)
 def prep(p):

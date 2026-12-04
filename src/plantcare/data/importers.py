@@ -998,6 +998,10 @@ def import_aperti(seed: int = 42) -> list[ManifestRow]:
             continue
         h = zlib.crc32(f"{seed}:{f['path']}".encode()) % 100
         split = "test" if h < 10 else ("val" if h < 20 else "train")
+        # Merlot (giro Z): viste della chioma con macchie di pochi pixel, invisibili anche nei ritagli intorno
+        # alle maschere; insegnavano lo stile della fotocamera, non il sintomo. Restano solo fra le foto di prova.
+        if "merlot_peronospora" in f["path"] and split != "test":
+            continue
         carenza = f["classe"].startswith("carenza_") or f["classe"] == "sintomi_di_carenza"  # foto di carenze: lettore delle carenze e "disturbo nutrizionale"
         rows.append(ManifestRow(path=f["path"], source="aperti", split=split, plant=f.get("pianta", ""),
                                 disease="disturbo_nutrizionale" if carenza else f["classe"],
@@ -1136,10 +1140,14 @@ def applica_sinonimi(path: Path | None = None) -> int:
     import yaml
     path = path or DATA / "processed" / "manifest_v2.csv"
     sin = yaml.safe_load(open(ROOT / "configs" / "sinonimi_insetti.yaml", encoding="utf-8")) or {}
+    sin_m = yaml.safe_load(open(ROOT / "configs" / "sinonimi_malattie.yaml", encoding="utf-8")) or {}  # giro Z
     rows, n = [], 0
     for r in csv.DictReader(open(path, encoding="utf-8")):
         if r.get("pest") in sin:
             r["pest"] = sin[r["pest"]]
+            n += 1
+        if r.get("disease") in sin_m:
+            r["disease"] = sin_m[r["disease"]]
             n += 1
         rows.append(r)
     if n:

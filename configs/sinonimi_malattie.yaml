@@ -1,0 +1,7 @@
+# Classi del lettore delle malattie che sono la stessa cosa per chi usa l'app (giro Z, 04/12/2026,
+# docs/errori_frequenti.md). Le foto della classe a sinistra prendono l'etichetta a destra in tutti gli split
+# (plantcare.data.importers.applica_sinonimi); scripts/giri/eval_web.py con SINONIMI=1 le unisce anche per i
+# modelli vecchi, così il confronto resta sulle stesse foto.
+# Il lettore delle malattie dice solo "disturbo nutrizionale"; quale elemento manca lo dice il lettore delle
+# carenze (che tiene la sua classe "sintomi_di_carenza").
+sintomi_di_carenza: disturbo_nutrizionale

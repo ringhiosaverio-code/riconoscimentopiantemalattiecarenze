@@ -24,3 +24,6 @@ ip102_092: inat:aphis_spiraecola         # afide verde degli agrumi
 ip102_017: inat:agriotes                 # "wireworm" di IP102: ferretti, larve di elateridi (Agriotes in Italia)
 ip102_022: inat:tetranychus_urticae      # "red spider" di IP102: ragnetto rosso (forma rossa di T. urticae)
 ip102_023: inat:ostrinia_nubilalis       # "corn borer" di IP102 (O. furnacalis in Asia): in Italia è O. nubilalis
+# Giro Z (04/12/2026): crisopidi (larve e uova) e crisopa (adulti e larve) sono la stessa famiglia di predatori
+# utili, con lo stesso consiglio ("utile, non trattare").
+inat:chrysopidae: inat:chrysoperla_carnea

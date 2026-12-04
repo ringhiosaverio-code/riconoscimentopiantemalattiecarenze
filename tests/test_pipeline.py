@@ -154,8 +154,9 @@ def test_sinonimi_insetti_puntano_a_classi_del_lettore():
     root = Path(__file__).resolve().parents[1]
     sin = yaml.safe_load(open(root / "configs" / "sinonimi_insetti.yaml", encoding="utf-8"))
     classi = {c["label"] for c in json.load(open(root / "app" / "data" / "readers.json", encoding="utf-8"))["pest"]["classes"]}
-    assert all(k.startswith("ip102_") for k in sin)
+    assert all(k.startswith(("ip102_", "inat:")) for k in sin)  # IP102, o una famiglia unita alla specie (giro Z)
     assert set(sin.values()) <= classi
+    assert not set(sin) & set(sin.values())  # nessuna catena
     assert len(set(sin.values())) == len(sin)  # una sola classe di IP102 per specie
     lab = yaml.safe_load(open(root / "configs" / "lab_requirements.yaml", encoding="utf-8"))
     for o in lab["organismi_regolamentati"]:  # gli organismi da quarantena restano segnalati dopo l'unione
@@ -176,3 +177,12 @@ def test_ripristina_foto_rimette_solo_le_foto_elencate(tmp_path):
     assert ripristina_foto(ref, cur) == 1
     assert ripristina_foto(ref, cur) == 0
     assert [r["path"] for r in csv.DictReader(open(cur, encoding="utf-8"))] == ["altra.jpg", elenco[0]]
+
+
+def test_sinonimi_malattie_puntano_a_classi_del_lettore():
+    import json
+    import yaml
+    root = Path(__file__).resolve().parents[1]
+    sin = yaml.safe_load(open(root / "configs" / "sinonimi_malattie.yaml", encoding="utf-8"))
+    classi = {c["label"] for c in json.load(open(root / "app" / "data" / "readers.json", encoding="utf-8"))["disease"]["classes"]}
+    assert set(sin.values()) <= classi and not set(sin) & set(sin.values())
