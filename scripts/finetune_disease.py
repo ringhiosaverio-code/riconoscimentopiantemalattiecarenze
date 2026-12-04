@@ -168,6 +168,24 @@ def drop_tokens(t, p=0.25):
 
 
 @torch.no_grad()
+def feats_sub(d, rows, ii):
+    """Caratteristiche in cache (extract_features) solo per le righe ii: matrice con una riga per ogni riga del
+    manifest (zeri per le altre), letta un blocco alla volta."""
+    want = {str(ROOT / "data" / rows[i]["path"]): i for i in ii}
+    out = None
+    for f in sorted(Path(d).glob("block_*.npy")):
+        names = f.with_suffix(".txt").read_text(encoding="utf-8").splitlines()
+        sel = [(j, want[n]) for j, n in enumerate(names) if n in want]
+        if not sel:
+            continue
+        a = np.load(f, mmap_mode="r")
+        if out is None:
+            out = np.zeros((len(rows), a.shape[1]), np.float16)
+        js, rs = zip(*sel)
+        out[list(rs)] = a[list(js)]
+    return out
+
+
 def predict(model, toks, eff, bs=256):
     model.eval()
     out = []
@@ -231,10 +249,17 @@ def main():
         bc = np.load(ROOT / "data/processed/features_bioclip_224.npz", allow_pickle=True)["d"].item()
         for k in ("val", "test"):
             idx[k] = [i for i in idx[k] if rows[i]["path"] in bc]
+        bc = {rows[i]["path"]: bc[rows[i]["path"]] for k in ("val", "test") for i in idx[k]}  # libera memoria
     pn = None
     if e0["net.0.weight"].shape[0] > 384 + 1280 + 512:  # insieme con BioCLIP e Pl@ntNet (giri X-Z)
-        from lettori_plantnet import cache_pn
-        pn = cache_pn()
+        from lettori_plantnet import PN_DIR
+        want = {str(ROOT / "data" / rows[i]["path"]) for k in ("val", "test") for i in idx[k]}
+        pn = {}
+        for f in sorted(PN_DIR.glob("block_*.npy")):
+            a = np.load(f, mmap_mode="r")
+            for j, n in enumerate(f.with_suffix(".txt").read_text(encoding="utf-8").splitlines()):
+                if n in want:
+                    pn[n] = np.array(a[j])
         for k in ("val", "test"):
             idx[k] = [i for i in idx[k] if str(ROOT / "data" / rows[i]["path"]) in pn]
     if os.environ.get("FT_SMOKE"):  # prova rapida del codice
@@ -259,8 +284,9 @@ def main():
     if args.only_cache:
         return
 
-    all_paths = [ROOT / "data" / r["path"] for r in rows]
-    eff_all = rd.extract_features(all_paths, EFF, ROOT / f"data/processed/features_{EFF}_224")
+    # solo le caratteristiche delle foto scelte, lette blocco per blocco (poca memoria: i token sono in RAM)
+    servono = sorted({i for v in idx.values() for i in v})
+    eff_all = feats_sub(ROOT / f"data/processed/features_{EFF}_224", rows, servono)
     eff = {k: torch.from_numpy(eff_all[v].astype(np.float32)) for k, v in idx.items()}
     y = {k: torch.tensor([ci[rows[i][HEAD]] for i in v]) for k, v in idx.items()}
     src = {k: [rows[i]["source"] for i in v] for k, v in idx.items()}
@@ -339,7 +365,7 @@ def main():
     p_ft = predict(model, toks["test"], eff["test"]).softmax(1)
     # insieme attuale sulle stesse foto di test
     dim = 384 + 1280
-    dino_all = rd.extract_features(all_paths, DINO, ROOT / f"data/processed/features_{DINO}_224")
+    dino_all = feats_sub(ROOT / f"data/processed/features_{DINO}_224", rows, idx["val"] + idx["test"])
     Xt = torch.from_numpy(np.concatenate([dino_all[idx["test"]], eff_all[idx["test"]]], 1).astype(np.float32))
     Xv = torch.from_numpy(np.concatenate([dino_all[idx["val"]], eff_all[idx["val"]]], 1).astype(np.float32))
     e = torch.load(ENS_DIR / f"ensemble_{HEAD}.pt", weights_only=False)
