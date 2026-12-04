@@ -63,3 +63,13 @@ malattie:
   - {sci: "Peronospora destructor", classe: "bw:peronospora_destructor", coltura: "", nuova: true}
   # gommosi degli agrumi (Phytophthora citrophthora, P. nicotianae su agrumi): solo 7 foto, classe non creata
   - {sci: "Cryphonectria parasitica", classe: "bw:cryphonectria_parasitica", coltura: "", nuova: true}
+  # 04/12/2026: malattie che il modello W sbaglia di più su PlantDoc e PlantWild (foto di campo di esperti)
+  - {sci: "Alternaria solani", classe: "tomato_early_blight", coltura: solanum_lycopersicum, ospite: "(?i)lycopersic|tomato"}
+  - {sci: "Septoria lycopersici", classe: "Tomato___Septoria_leaf_spot", coltura: solanum_lycopersicum, ospite: "(?i)lycopersic|tomato"}
+  - {sci: "Xanthomonas vesicatoria", classe: "pepper_bacterial_spot", coltura: "", ospite: "(?i)lycopersic|tomato|capsicum|pepper"}
+  - {sci: "Tobamovirus tomatotessellati", classe: "tomato_mosaic_virus", coltura: solanum_lycopersicum, ospite: "(?i)lycopersic|tomato"}
+  - {sci: "Begomovirus coheni", classe: "tomato_yellow_leaf_curl", coltura: solanum_lycopersicum, ospite: "(?i)lycopersic|tomato"}
+  - {sci: "Cercospora zeae-maydis", classe: "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot", coltura: zea_mays, ospite: "(?i)zea|corn|maize"}
+  - {sci: "Exserohilum turcicum", classe: "maize_northern_leaf_blight", coltura: zea_mays, ospite: "(?i)zea|corn|maize"}
+  - {sci: "Botryosphaeria obtusa", classe: "Apple___Black_rot", coltura: malus_domestica, ospite: "(?i)malus|apple"}
+  - {sci: "Fulvia fulva", classe: "Tomato___Leaf_Mold", coltura: solanum_lycopersicum, ospite: "(?i)lycopersic|tomato"}

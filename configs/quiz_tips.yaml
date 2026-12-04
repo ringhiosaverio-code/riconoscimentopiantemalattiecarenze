@@ -34,6 +34,33 @@ pairs:
     tip: >-
       Il mosaico si vede come alternanza di zone verde chiaro e verde scuro sulla stessa foglia, spesso con
       bollosità o deformazione: guarda le foglie giovani in controluce.
+  # 04/12/2026: coppie che il modello confonde di più su PlantDoc e PlantWild (docs/malattie_confuse.md).
+  # Fonti: schede di estensione delle università di Kentucky (PPFS-VG-25/26), Minnesota, Penn State,
+  # Nebraska, NC State, Cornell, Florida (TYLCV), Ohio State.
+  - labels: [pepper_bacterial_spot, Tomato___Septoria_leaf_spot]
+    tip: >-
+      Septoriosi: macchie tonde di 2-3 mm con centro grigio chiaro e, con la lente, puntini neri (picnidi)
+      al centro; non colpisce i frutti. Maculatura batterica: macchie più piccole, scure e untuose, spesso
+      angolose, senza puntini neri; sui frutti croste in rilievo, sugherose, di 4-5 mm.
+  - labels: [pepper_bacterial_spot, tomato_early_blight]
+    tip: >-
+      Alternariosi: macchie più grandi con anelli concentrici a bersaglio, prima sulle foglie basse.
+      Maculatura batterica: macchie piccole e scure senza anelli, che avanzano in fretta dopo piogge e
+      irrigazioni a pioggia; sui frutti croste sugherose.
+  - labels: [tomato_late_blight, Tomato___Leaf_Mold]
+    tip: >-
+      Cladosporiosi: macchie gialle sulla pagina superiore e, sotto, feltro vellutato verde-oliva o
+      bruno-violaceo, soprattutto in serra. Peronospora: macchie grandi, bagnate, brune, che seccano in
+      fretta, con muffa bianca solo al margine delle macchie.
+  - labels: [tomato_yellow_leaf_curl, healthy]
+    tip: >-
+      Accartocciamento giallo (TYLCV): foglie giovani piccole, a coppa verso l'alto, con margini gialli;
+      pianta nana e cespugliosa, fiori che cadono; di solito c'è mosca bianca. Se le foglie sono solo un po'
+      chiare senza arricciatura né nanismo, può essere sana o una carenza: il virus si conferma in laboratorio.
+  - labels: [Apple___Black_rot, Apple___Cedar_apple_rust]
+    tip: >-
+      Marciume nero ("occhio di rana"): macchie tonde, centro marrone chiaro, bordo viola scuro, poi
+      puntini neri al centro. Ruggine: macchie giallo-arancio brillanti, sotto con piccoli ciuffi (ecidi).
   - labels: [powdery_mildew_grapevine, grapevine_downy_mildew]
     tip: >-
       Oidio: patina biancastra polverulenta su entrambe le pagine, odore di muffa. Peronospora: macchie

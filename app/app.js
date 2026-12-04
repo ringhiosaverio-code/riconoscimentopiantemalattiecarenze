@@ -1024,6 +1024,11 @@
       var os = organo && x.card.organ_symptoms && x.card.organ_symptoms[organo];
       return '<li><strong>' + esc(x.nome) + ':</strong> ' + esc(os || x.card.symptoms) + (x.stagione ? ' <em>In questo mese cerca:</em> ' + esc(x.stagione) + '.' : '') + '</li>';
     });
+    // malattie simili tra le prime ipotesi (compresa la pianta sana): cosa guardare per separarle
+    var labs = top(res.disease, 3).filter(function (x) { return x[0] >= 0.1; }).map(function (x) { return D[x[1]].label; });
+    ((DATA.quizTips || {}).pairs || []).forEach(function (pr) {
+      if (labs.indexOf(pr.labels[0]) >= 0 && labs.indexOf(pr.labels[1]) >= 0) segni.push('<li><strong>Come separarle:</strong> ' + esc(pr.tip) + '</li>');
+    });
     if (tipi.length || segni.length) passi.push(['Come distinguerle in campo', '<ul>' + segni.join('') + tipi.map(function (k) { return '<li><strong>' + esc((DATA.causes || {})[k] || k) + ' in generale:</strong> ' + CONTROLLI[k] + '</li>'; }).join('') + '</ul>']);
     // 5. conclusione
     var c5, c6, tono = 'dubbio', d0 = ip.filter(function (x) { return !x.fuori; })[0] || ip[0];
