@@ -12,5 +12,5 @@ step() { local name=$1; shift; if [ -f "$ST/$name.done" ]; then log "già fatto:
 step esporta_temp bash -c "mkdir -p /dev/shm/webYd && python3 scripts/export_web_model.py --checkpoint 'models/vYd/$R/readers.pt' --out /dev/shm/webYd/plantcare.onnx --ensemble-dir models/vYd --with-pest --bioclip --plantnet $PNFT && cp /dev/shm/webYd/plantcare.onnx $S/webYd/plantcare.onnx && rm -rf /dev/shm/webYd"
 step readers python3 $S/prepara_readers.py models/vYd app/data/readers.json $S/webYd/readers.json
 step ipotesi python3 scripts/calibrate_hypotheses.py --model $S/webYd/plantcare.onnx --readers $S/webYd/readers.json --out models/vYd/hypotheses.json
-step build bash -c "cp models/vWd/improve_results.json models/vYd/ && python3 scripts/build_web.py --model $S/webYd/plantcare.onnx --with-pest --ckpt-dir 'models/vYd/$R' --improve-results models/vYd/improve_results.json --hypotheses models/vYd/hypotheses.json"
+step build bash -c "cp models/vWd/improve_results.json models/vYd/ && python3 scripts/build_web.py --model $S/webYd/plantcare.onnx --with-pest --ckpt-dir 'models/vYd/$R' --improve-results models/vYd/improve_results.json --hypotheses models/vYd/hypotheses.json --ort-dist $S/npm/ex/package/dist"
 log "PRONTO"

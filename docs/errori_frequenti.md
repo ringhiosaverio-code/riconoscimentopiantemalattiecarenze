@@ -178,6 +178,49 @@ Le foto di campo con una diagnosi confermata sono le più utili. Contano sopratt
 
 Il modo migliore per scattarle è descritto nella guida "Come fotografare" dell'app.
 
+## Fonti verificate per il giro Z (04/12/2026)
+
+### Foto per l'addestramento
+
+| Fonte | Cosa | Licenza | Esito |
+|---|---|---|---|
+| iNaturalist, solo "research grade" (identificazione confermata da altri utenti) | S. exigua 500 foto (prima 200), S. frugiperda 500 (prima 200), cocciniglia mollo 268, ragnetto rosso 209, corineo 430, *Botryosphaeria obtusa* 11 (marciume nero del melo, nuova) | CC0, CC BY, CC BY-NC; autore salvato | aggiunte; al massimo 5 foto per autore, divisione addestramento/prova per autore |
+| Bugwood Images (specialisti delle università USA) | muffa grigia: tolte 35 foto su piantine di conifere e alberi forestali in vivaio (Picea, Larix, Pinus...), che non sono colture | CC BY-NC | filtro `ospite_escludi` in `configs/bugwood.yaml` |
+| Mendeley Data 93h9p62kg4 e jttrv2w27r (pomodoro, Bangladesh, 2025) | alternaria, peronospora, maculatura batterica, TYLCV, acari | CC BY 4.0 | **scartati**: a vista molte etichette non corrispondono ai sintomi (foglie quasi sane come "maculatura batterica", alternaria senza anelli, "acari" con chiazze da mosaico), tutte su carta bianca |
+| Mendeley Data yxf2yv5ymt (peronospora su Merlot, con maschere) | ritagli intorno alle macchie segnate | CC BY 4.0 | **fuori dall'addestramento**: anche nei ritagli le macchie si vedono in 1 caso su 24; le foto restano solo fra quelle di prova |
+| Bugwood: Tobamovirus, Septoria, Alternaria del pomodoro | mosaico, septoriosi, alternaria | CC BY-NC | quasi esaurite: le foto disponibili sono già usate |
+
+Escluse anche: PlantSeg (licenza non commerciale e senza modifiche, foto prese dal web), un dataset di fragole con
+immagini sintetiche (DALL·E), le foto EPPO (solo uso didattico) e le foto del Ministero giapponese (diritti non
+chiari).
+
+### Schede e articoli per le domande "Come separarli" dell'app
+
+Ogni scheda in `configs/quiz_tips.yaml` riporta la fonte; l'app la mostra sotto il consiglio.
+
+- Spodoptera: EPPO, Standard PM 7/124 (diagnosi di *S. littoralis*, *S. litura*, *S. frugiperda*,
+  *S. eridania*): https://eppo.int/media/uploaded_images/ACTIVITIES/plant_quarantine/short_notes/pm7-124-1-en.pdf;
+  IPPC, guida al monitoraggio di *S. frugiperda*:
+  https://assets.ippc.int/static/media/uploads/Africa_app/11_survey_guidance_for_spodoptera_frugiperda.pdf
+- Mosaico del pomodoro (ToBRFV): EPPO Global Database, https://gd.eppo.int/taxon/TOBRFV/datasheet; Defra,
+  https://planthealthportal.defra.gov.uk/assets/factsheets/ToBRFV-factsheet_v2024_FINAL.pdf
+- Ragnetto rosso: UC IPM, Pest Note 7405, https://ipm.ucanr.edu/PMG/PESTNOTES/pn7405.html
+- Tignola della patata: UC IPM, https://ipm.ucanr.edu/agriculture/potato/potato-tuberworm/
+- Corineo: UC IPM, https://ipm.ucanr.edu/home-and-landscape/shot-hole-or-coryneum-blight; Purdue University,
+  https://fff.hort.purdue.edu/article/shot-hole-disease; Utah State University,
+  https://extension.usu.edu/planthealth/research/coryneum-or-shothole-blight.php
+- Muffa grigia: UMass Extension, https://www.umass.edu/agriculture-food-environment/fruit/fact-sheets/strawberry-ipm-gray-mold
+- Cocciniglie, tripidi, tignola delle crucifere, minatrice degli agrumi: schede UC IPM e UF/IFAS citate nelle
+  singole voci.
+
+### Cosa cambia nell'app (senza riaddestrare)
+
+- 15 schede nuove "Come separarli" per le coppie sbagliate più spesso, anche fra insetti: l'app le mostra quando
+  le due classi sono fra le prime 3 ipotesi, con la fonte.
+- Risposta per gruppo estesa a miridi, cicaline, piccole farfalle (tignole e carpocapse) e mosche della frutta.
+- Classi unite nel giro Z: "sintomi di carenza" dentro "disturbo nutrizionale" nel lettore delle malattie (quale
+  elemento manca lo dice il lettore delle carenze), crisopidi dentro crisopa.
+
 ## Prima analisi (modello W, solo PlantDoc e PlantWild)
 
 Su 1.151 foto W sbagliava la malattia su 184. Gli errori erano concentrati sul pomodoro:
