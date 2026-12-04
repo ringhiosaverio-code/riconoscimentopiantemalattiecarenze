@@ -2,7 +2,10 @@
 
 Con SINONIMI=1 le classi degli insetti che sono la stessa specie con due etichette (configs/sinonimi_insetti.yaml,
 una di IP102 e una di iNaturalist) contano come una sola, sia nell'etichetta vera sia nella risposta: serve a
-confrontare i modelli fatti prima e dopo l'unione delle due classi sulle stesse foto e sulle stesse classi."""
+confrontare i modelli fatti prima e dopo l'unione delle due classi sulle stesse foto e sulle stesse classi.
+
+Con PREDS=file.jsonl scrive anche, per ogni foto, l'etichetta vera e le prime 3 risposte con la probabilità di ogni
+lettore (serve per l'analisi degli errori per classe). THREADS sceglie i thread di onnxruntime (predefinito 4)."""
 import csv, json, os, random, sys
 from collections import defaultdict
 import numpy as np, onnxruntime as ort, yaml
@@ -35,13 +38,26 @@ sets = {'plantdoc': by['plantdoc'], 'plantwild': by['plantwild'], 'inatag': by['
         'agml_cucumber': by['agml_cucumber'], 'agml_watermelon': by['agml_watermelon'],
         'bugwood': by['bugwood'], 'observation': by['observation'], 'verificate': by['verificate'], 'aperti': by['aperti'], 'danni': by['danni'], 'inat_colture': by['inat_colture'], 'inat_sud': by['inat_sud'], 'inat_med': by['inat_med'], 'mendeley_pk': by['mendeley_pk'], 'osf_cds': by['osf_cds']}
 sets = {k: v for k, v in sets.items() if v and (not os.environ.get('FONTI') or k in os.environ['FONTI'].split(','))}
-so = ort.SessionOptions(); so.intra_op_num_threads = 4
+so = ort.SessionOptions(); so.intra_op_num_threads = int(os.environ.get('THREADS', 4))
+so.add_session_config_entry('session.intra_op.allow_spinning', '0')
+pf = open(os.environ['PREDS'], 'w') if os.environ.get('PREDS') else None
+def prob(v):
+    v = v.mean(0)
+    if abs(v.sum() - 1) > 1e-3 or v.min() < 0: v = np.exp(v - v.max()); v = v / v.sum()
+    return v
 s = ort.InferenceSession(model, so); names = [o.name for o in s.get_outputs()]
 out = {}
 for sname, rs in sets.items():
     res = {h: [0, 0] for h in heads}
     for r in rs:
         o = dict(zip(names, s.run(None, {'image': prep(root / 'data' / r['path'])})))
+        if pf:
+            rec = {'fonte': sname, 'path': r['path']}
+            for h in heads:
+                if h in o:
+                    pv = prob(o[h]); top = np.argsort(-pv)[:3]
+                    rec[h] = {'vera': canon(h, r.get(h) or ''), 'top': [[cls[h][int(i)], round(float(pv[i]), 4)] for i in top]}
+            pf.write(json.dumps(rec, ensure_ascii=False) + '\n')
         for h in heads:
             vera = canon(h, r.get(h) or '')
             if vera and vera in cls[h] and h in o:
