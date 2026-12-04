@@ -9,6 +9,8 @@
   };
   var pct = function (x) { return x == null ? 'n.d.' : (x * 100).toFixed(1) + '%'; };
   var THRESHOLD = 0.5, SIZE = 224, HEADS = ['plant', 'disease', 'deficiency'];
+  // viste aggiunte al quadrato centrale (vistePer): scelte sulle foto di validazione
+  var VISTE = { intera: true, c70: true, zona: true };
   var MEAN = [0.485, 0.456, 0.406], STD = [0.229, 0.224, 0.225];
   var READER_LABELS = { plant: 'Lettore della coltura', disease: 'Lettore della malattia', deficiency: 'Lettore delle carenze' };
   var DATA = {}, session = null, stream = null;
@@ -313,8 +315,14 @@
     var c = $('canvas'); c.width = SIZE; c.height = SIZE;
     var ctx = c.getContext('2d', { willReadFrequently: true });
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-    var s = sq ? sq.s : Math.min(w, h), x0 = sq ? sq.x : (w - s) / 2, y0 = sq ? sq.y : (h - s) / 2;
-    ctx.drawImage(source, x0, y0, s, s, 0, 0, SIZE, SIZE);
+    if (sq && sq.intera) {  // foto intera, con bordi grigi fino al quadrato (niente si taglia)
+      var L = Math.max(w, h), k = SIZE / L;
+      ctx.fillStyle = 'rgb(124,116,104)'; ctx.fillRect(0, 0, SIZE, SIZE);
+      ctx.drawImage(source, 0, 0, w, h, (L - w) / 2 * k, (L - h) / 2 * k, w * k, h * k);
+    } else {
+      var s = sq ? sq.s : Math.min(w, h), x0 = sq ? sq.x : (w - s) / 2, y0 = sq ? sq.y : (h - s) / 2;
+      ctx.drawImage(source, x0, y0, s, s, 0, 0, SIZE, SIZE);
+    }
     var px = ctx.getImageData(0, 0, SIZE, SIZE).data, n = SIZE * SIZE;
     var data = new Float32Array(2 * 3 * n);
     for (var y = 0; y < SIZE; y++) {
@@ -353,19 +361,73 @@
     });
     return out;
   }
+  // Zona della foto con più colori da sintomo (giallo, bruno, macchie scure) vicino al verde della foglia:
+  // quadrato di lato metà del lato corto. Serve a guardare da vicino le macchie piccole, come fa un agronomo
+  // con la lente. null se la foto non ha abbastanza foglia o sintomi (si usa allora il ritaglio centrale).
+  function zonaSintomo(source, w, h) {
+    var k = 96 / Math.max(w, h), W = Math.max(1, Math.round(w * k)), H = Math.max(1, Math.round(h * k));
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var ctx = c.getContext('2d', { willReadFrequently: true }); ctx.drawImage(source, 0, 0, W, H);
+    var px = ctx.getImageData(0, 0, W, H).data, n = W * H, verde = new Uint8Array(n), sint = new Uint8Array(n), nv = 0;
+    for (var i = 0; i < n; i++) {
+      var r = px[4 * i] / 255, g = px[4 * i + 1] / 255, b = px[4 * i + 2] / 255;
+      var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, hue = 0, sat = mx ? d / mx : 0;
+      if (d) { hue = mx === r ? 60 * (((g - b) / d) % 6) : mx === g ? 60 * ((b - r) / d + 2) : 60 * ((r - g) / d + 4); if (hue < 0) hue += 360; }
+      if (hue >= 60 && hue <= 160 && sat > 0.18 && mx > 0.15) { verde[i] = 1; nv++; }
+      if ((hue >= 15 && hue < 60 && sat > 0.25 && mx > 0.2) || (mx < 0.3 && mx > 0.05 && sat > 0.15 && hue < 60)) sint[i] = 1;
+    }
+    if (nv < 0.05 * n) return null;
+    // sintomi con del verde entro 3 pixel (sulla foglia, non terra o sfondo), poi densità nel quadrato
+    var ii = new Float32Array((W + 1) * (H + 1)), tot = 0;
+    var vi = new Float32Array((W + 1) * (H + 1));
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) vi[(y + 1) * (W + 1) + x + 1] = verde[y * W + x] + vi[y * (W + 1) + x + 1] + vi[(y + 1) * (W + 1) + x] - vi[y * (W + 1) + x];
+    var somma = function (A, x0, y0, x1, y1) { return A[y1 * (W + 1) + x1] - A[y0 * (W + 1) + x1] - A[y1 * (W + 1) + x0] + A[y0 * (W + 1) + x0]; };
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+      var s = 0;
+      if (sint[y * W + x]) s = somma(vi, Math.max(0, x - 3), Math.max(0, y - 3), Math.min(W, x + 4), Math.min(H, y + 4)) > 0 ? 1 : 0;
+      tot += s; ii[(y + 1) * (W + 1) + x + 1] = s + ii[y * (W + 1) + x + 1] + ii[(y + 1) * (W + 1) + x] - ii[y * (W + 1) + x];
+    }
+    if (tot < 0.01 * n) return null;
+    var L = Math.max(2, Math.floor(Math.min(W, H) * 0.5)), best = -1, bx = 0, by = 0;
+    for (y = 0; y + L <= H; y++) for (x = 0; x + L <= W; x++) {
+      var v = somma(ii, x, y, x + L, y + L); if (v > best) { best = v; bx = x; by = y; }
+    }
+    if (best / (L * L) < 0.05) return null;
+    var S = Math.min(w, h) * 0.5, cx = (bx + L / 2) / k, cy = (by + L / 2) / k;
+    return { x: Math.min(Math.max(cx - S / 2, 0), w - S), y: Math.min(Math.max(cy - S / 2, 0), h - S), s: S };
+  }
+  // Più viste della stessa foto, come chi guarda la pianta da lontano e da vicino: quadrato scelto (o
+  // centrale), foto intera, ritaglio stretto al 70% e zona con i sintomi; le probabilità si mediano.
+  // Misura sulle foto di validazione in docs/miglioramento.md (sezione 24).
+  function vistePer(source, w, h, sq) {
+    var base = sq || { x: (w - Math.min(w, h)) / 2, y: (h - Math.min(w, h)) / 2, s: Math.min(w, h) };
+    var c70 = { x: base.x + base.s * 0.15, y: base.y + base.s * 0.15, s: base.s * 0.7 };
+    var v = [base];
+    if (VISTE.intera && !sq) v.push({ intera: true });
+    if (VISTE.c70) v.push(c70);
+    if (VISTE.zona && !sq) { var z = zonaSintomo(source, w, h); v.push(z || c70); }
+    return v;
+  }
   function analyze(source, w, h, sq) {
     lastPhoto = keepPhoto(source, w, h);
     $('out').innerHTML = '<div class="card">Analisi in corso…</div>';
     ready.then(function () { return loadModel(false); }).then(function (s) {
-      var t0 = performance.now();
-      return s.run({ image: toTensor(source, w, h, sq) }).then(function (outs) {
-        var res = {};
-        HEADS.concat(['pest']).forEach(function (hd) {
-          if (!outs[hd] || !DATA.readers[hd]) return;
-          var o = outs[hd].data, k = o.length / 2, probs = [];
-          for (var i = 0; i < k; i++) probs.push((o[i] + o[k + i]) / 2);
-          res[hd] = probs;
+      var t0 = performance.now(), viste = vistePer(source, w, h, sq), somme = {};
+      return viste.reduce(function (pr, vista, nv) {
+        return pr.then(function () {
+          if (viste.length > 1) $('out').innerHTML = '<div class="card">Analisi in corso: vista ' + (nv + 1) + ' di ' + viste.length + '…</div>';
+          return s.run({ image: toTensor(source, w, h, vista) }).then(function (outs) {
+            HEADS.concat(['pest']).forEach(function (hd) {
+              if (!outs[hd] || !DATA.readers[hd]) return;
+              var o = outs[hd].data, k = o.length / 2, acc = somme[hd] || (somme[hd] = new Float64Array(k));
+              for (var i = 0; i < k; i++) acc[i] += (o[i] + o[k + i]) / 2 / viste.length;
+            });
+          });
         });
+      }, Promise.resolve()).then(function () {
+        var res = {};
+        Object.keys(somme).forEach(function (hd) { res[hd] = Array.prototype.slice.call(somme[hd]); });
+        res.nViste = viste.length;
         // più foto della stessa pianta (es. foglia, rovescio, frutto): si uniscono come fa un agronomo che
         // guarda più parti prima di decidere. Coltura, malattia e carenze: media; insetti: il massimo, perché
         // l'insetto può comparire in una sola foto.
@@ -1140,6 +1202,17 @@
     if (insettoSicuro && !conflitto && !ci.utile && !crop && ci.ospiti && ci.ospiti.length) dedotta = colturaDaInsetto(ci, res);
     h += ragionamento(res, { crop: crop, dedotta: dedotta, ci: ci, pIns: tp ? tp[0] : 0, insettoSicuro: insettoSicuro, conflitto: conflitto, daVerificare: daVerificare });
     if (conflitto) insettoSicuro = false;
+    // risposta incerta: in alto, quale altra foto della stessa pianta aiuterebbe di più (strategia "più foto")
+    var nfo = res.nFoto || 1, t2 = top(res.disease, 2), DC = DATA.readers.disease.classes;
+    if (nfo < 3 && !insettoSicuro && (td1[0] < 0.6 || t2[1][0] >= 0.25)) {
+      var nomi2 = t2.map(function (x) { return (DC[x[1]].name || '') + ' ' + (DC[x[1]].label || ''); }).join(' ');
+      var cosa = /frutt|marciume|muffa grigia|botrytis|monili|antracnos|black_rot|fruit/i.test(nomi2) ? 'un frutto colpito da vicino (e, se c\'è, la muffa o il marciume)' :
+        /insett|acar|ragnet|danno|cocciniglia|afid|tripid|mosca bianca|minatric/i.test(nomi2) || anamnesi.insetti === 'si' ? 'la pagina inferiore di una foglia, il più vicino possibile (insetti, uova, ragnatele)' :
+        /virus|mosaico|accartoccia|carenz|nutriz/i.test(nomi2) ? 'la pianta intera e, a parte, una foglia giovane in controluce' :
+        'una sola foglia con le macchie che riempie la foto, ben a fuoco (puntini neri, anelli, muffa sotto)';
+      h += '<div class="card warn"><p><strong>Risposta incerta' + (nfo > 1 ? ' anche con ' + nfo + ' foto' : '') + '.</strong> Aggiungi una foto della stessa pianta: ' + esc(cosa) +
+        '. Le foto si uniscono e la diagnosi diventa più sicura.</p><p><button type="button" id="add-foto-su">Aggiungi un\'altra foto</button></p></div>';
+    }
     h += '<h3 class="dettagli">Dettagli dei lettori</h3>';
     HEADS.forEach(function (hd) {
       var R = DATA.readers[hd], t = top(res[hd], 3), best = R.classes[t[0][1]];
@@ -1221,10 +1294,12 @@
     $('out').innerHTML = h;
     if (!anamnesi._risposta) $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
     if ($('zone-pest')) $('zone-pest').addEventListener('click', function () { zonePest(res.crop); });
-    if ($('add-foto')) $('add-foto').addEventListener('click', function () {
-      aggiungiFoto = true;
-      $('add-foto').textContent = 'Scegli o scatta la foto: sarà unita alle precedenti';
-      $('file').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('file').click();
+    ['add-foto', 'add-foto-su'].forEach(function (id) {
+      if ($(id)) $(id).addEventListener('click', function () {
+        aggiungiFoto = true;
+        $(id).textContent = 'Scegli o scatta la foto: sarà unita alle precedenti';
+        $('file').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('file').click();
+      });
     });
     if ($('reset-foto')) $('reset-foto').addEventListener('click', function () {
       serieFoto = serieFoto.slice(-1); var r = unisciFoto(serieFoto); r.crop = $('crop').value || null;
