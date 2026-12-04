@@ -898,20 +898,23 @@ def _split_by(key: str, seed: int = 42) -> str:
     return "test" if h < 10 else ("val" if h < 20 else "train")
 
 
-def _rows_from_targets(source: str, man_path: Path, author_key: str) -> list[ManifestRow]:
+def _rows_from_targets(source: str, man_path: Path, author_key: str,
+                       escludi: dict[str, str] | None = None) -> list[ManifestRow]:
     """Righe da un manifest {obiettivo: {classe, testa, coltura, foto: [...]}}; split per autore.
-    Le classi nuove (prefisso "bw:") si usano solo se hanno una causa in configs/disease_causes.yaml."""
+    Le classi nuove (prefisso "bw:") si usano solo se hanno una causa in configs/disease_causes.yaml.
+    escludi: {obiettivo: regex} per togliere le foto con l'ospite indicato (campo "ospite" della foto)."""
     if not man_path.exists():
         return []
     from plantcare.causes import load_causes
     known = set(load_causes()[1])
     rows = []
-    for e in json.load(open(man_path, encoding="utf-8")).values():
+    for k, e in json.load(open(man_path, encoding="utf-8")).items():
         pest = e.get("testa") == "pest"
         if e["classe"].startswith("bw:") and e["classe"] not in known:
             continue
+        esc = re.compile((escludi or {}).get(k) or r"(?!x)x")
         for p in e.get("foto", []):
-            if not (DATA / p["path"]).exists():
+            if not (DATA / p["path"]).exists() or esc.search(p.get("ospite") or ""):
                 continue
             rows.append(ManifestRow(path=p["path"], source=source, split=_split_by(p.get(author_key) or p["path"]),
                                     plant=e.get("coltura") or "", disease="" if pest else e["classe"],
@@ -921,7 +924,9 @@ def _rows_from_targets(source: str, man_path: Path, author_key: str) -> list[Man
 
 def import_bugwood() -> list[ManifestRow]:
     """Bugwood Images (scripts/import_bugwood.py): soggetti identificati da specialisti; split per autore."""
-    return _rows_from_targets("bugwood", EXT / "bugwood" / "manifest.json", "autore")
+    cfg = yaml.safe_load(open(ROOT / "configs" / "bugwood.yaml", encoding="utf-8"))
+    escludi = {e["sci"]: e["ospite_escludi"] for e in cfg.get("malattie", []) if e.get("ospite_escludi")}
+    return _rows_from_targets("bugwood", EXT / "bugwood" / "manifest.json", "autore", escludi)
 
 
 def import_observation() -> list[ManifestRow]:

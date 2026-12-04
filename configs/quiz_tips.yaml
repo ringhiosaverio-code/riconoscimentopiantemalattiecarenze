@@ -12,6 +12,10 @@ pairs:
     tip: >-
       Ticchiolatura: macchie vellutate verde-oliva dai bordi sfumati. Marciume nero (fase fogliare,
       "occhio di rana"): macchie rotonde con centro marrone chiaro e bordo viola-scuro netto.
+      Sul frutto. Marciume nero: marciume bruno che parte spesso dal calice, si allarga ad anelli, diventa
+      nero e sodo; il frutto si mummifica coperto di puntini neri. Ticchiolatura: macchie superficiali
+      verde-oliva o nere, vellutate poi sugherose, con spaccature, senza marciume della polpa.
+    fonte: "Cornell University, Black rot of apple (Fact sheet); Penn State Extension, Apple scab"
   - labels: [tomato_early_blight, tomato_late_blight]
     tip: >-
       Alternariosi: macchie brune piccole con anelli concentrici "a bersaglio" e alone giallo, prima sulle
@@ -65,6 +69,97 @@ pairs:
     tip: >-
       Oidio: patina biancastra polverulenta su entrambe le pagine, odore di muffa. Peronospora: macchie
       giallo-oleose sulla pagina superiore e muffa bianca solo sotto, in corrispondenza delle macchie.
+  # 04/12/2026, giro Z: le coppie che Y sbaglia di più (docs/errori_frequenti.md), con la fonte di ogni scheda.
+  - labels: ["inat:botrytis_cinerea", apple_brown_rot]
+    tip: >-
+      Muffa grigia: marciume molle che parte spesso da residui fiorali o da un frutto vicino, coperto da una
+      muffa grigia fitta e "fumosa" che si solleva in polvere se tocchi il frutto; con tempo fresco e umido.
+      Monilia: marciume bruno più sodo, con cuscinetti grigio-nocciola o biancastri disposti in cerchi
+      concentrici; i frutti seccano e restano attaccati alla pianta come mummie.
+    fonte: "UC IPM, Brown rot e Gray mold (University of California); UMass Extension, Strawberry IPM: gray mold"
+  - labels: ["inat:botrytis_cinerea", "plantwild:strawberry anthracnose"]
+    tip: >-
+      Muffa grigia della fragola: marciume molle bruno chiaro, spesso dal calice, poi coperto di muffa
+      grigia vellutata. Antracnosi: macchie tonde, infossate, scure e sode sul frutto, con masse rosa-arancio
+      di spore quando è umido; può colpire anche stoloni e piccioli.
+    fonte: "UMass Extension, Strawberry IPM: gray mold; UF/IFAS, Anthracnose fruit rot of strawberry"
+  - labels: ["inat:botrytis_cinerea", "inat:colletotrichum"]
+    tip: >-
+      Botrite: muffa grigia fitta e polverosa sopra il marciume. Antracnosi (Colletotrichum): lesioni
+      infossate, scure, spesso con anelli e goccioline rosa-arancio di spore al centro, senza muffa grigia.
+    fonte: "UC IPM, Gray mold; APS Education Center, Anthracnose (Colletotrichum)"
+  - labels: ["inat:wilsonomyces_carpophilus", cherry_leaf_spot]
+    tip: >-
+      Corineo: macchie tonde di 2-5 mm con bordo rosso-violaceo, il centro secca e cade lasciando fori "a
+      colpo di fucile"; colpisce anche rametti (gemme morte, gomma) e frutti (macchie rugose e sugherose).
+      Maculatura del ciliegio: tante macchie piccole viola sulla pagina superiore e, sotto, puntini bianco-rosati
+      di spore; le foglie ingialliscono e cadono in estate, i frutti di solito no.
+    fonte: "UC IPM, Shot hole (Pest Note); Utah State University Extension, Coryneum or shothole blight; Michigan State University, Cherry leaf spot"
+  - labels: ["inat:wilsonomyces_carpophilus", "plantwild:peach scab"]
+    tip: >-
+      Sul frutto. Corineo: macchie rosso-violacee in rilievo, poi sugherose, a volte con gomma; sulle foglie
+      fori a colpo di fucile. Ticchiolatura del pesco: macchie piccole, vellutate, verde-oliva poi nere,
+      raggruppate vicino al peduncolo; foglie quasi senza fori.
+    fonte: "Purdue University, Shot hole disease; Penn State Extension, Peach scab"
+  - labels: [citrus_anthracnose, "agml_citrusuat:Citrus_leafminer"]
+    tip: >-
+      Minatrice serpentina: gallerie argentee e sinuose nelle foglie giovani, con una linea scura centrale
+      (escrementi); le foglie si accartocciano ma non hanno tessuto morto bruno. Antracnosi: aree brune
+      secche, spesso dalla punta o dal margine di foglie vecchie o indebolite, con puntini neri disposti ad anelli.
+    fonte: "UF/IFAS Extension, Citrus leafminer e Citrus anthracnose; UC IPM, Citrus leafminer"
+  - labels: [tomato_mosaic_virus, tomato_early_blight]
+    tip: >-
+      Il mosaico (ToMV, ToBRFV) non fa macchie con anelli: dà chiazze verde chiaro e scuro, bollosità e foglie
+      ristrette; ToBRFV dà anche frutti con macchie gialle o marroni e rugosi. È un organismo da segnalare
+      al Servizio fitosanitario; la conferma è di laboratorio (ELISA o PCR).
+    fonte: "EPPO Global Database, ToBRFV datasheet; Defra Plant Health Portal, ToBRFV factsheet 2024"
+  # insetti e acari confusi più spesso
+  - labels: ["inat:spodoptera_exigua", "inat:spodoptera_frugiperda"]
+    tip: >-
+      Larva di S. frugiperda: sul capo una Y rovesciata chiara; sull'ottavo segmento dell'addome quattro
+      grossi punti neri disposti a quadrato (sugli altri segmenti a trapezio). La larva di S. exigua non ha
+      questi segni ed è più piccola (fino a 3 cm), verde o bruna con una banda chiara sul fianco. Adulti:
+      S. exigua è piccola (apertura alare 25-30 mm) con una macchia tonda arancio-ocra sull'ala anteriore;
+      il maschio di S. frugiperda è più grande (32-40 mm) con una macchia bianca all'apice dell'ala. S.
+      frugiperda è un organismo da quarantena nell'UE: se la sospetti, segnalala al Servizio fitosanitario.
+    fonte: "EPPO, Standard PM 7/124 Spodoptera littoralis, S. litura, S. frugiperda, S. eridania; IPPC, Survey guidance for Spodoptera frugiperda"
+  - labels: ["inat:tetranychus_urticae", "inat:frankliniella_occidentalis"]
+    tip: >-
+      Ragnetto rosso: acari di mezzo millimetro, tondeggianti, con due macchie scure sul dorso, sulla pagina
+      inferiore con sottili ragnatele; le foglie hanno una fitta punteggiatura giallo-biancastra e poi
+      bronzano. Tripidi: insetti allungati e sottili (1-2 mm), che si muovono in fretta; lasciano chiazze
+      argentee con puntini neri di escrementi, senza ragnatele.
+    fonte: "UC IPM, Spider mites (Pest Note 7405); UC IPM, Thrips (Pest Note 7429)"
+  - labels: ["inat:tetranychus_urticae", "inat:panonychus_citri"]
+    tip: >-
+      Ragnetto rosso comune: giallo-verdastro con due macchie scure (rosso solo d'inverno), fa ragnatele, su
+      orticole, fruttiferi e agrumi. Ragnetto rosso degli agrumi: rosso porpora con setole bianche su
+      tubercoli, poche ragnatele, foglie degli agrumi punteggiate e argentate sopra.
+    fonte: "UC IPM, Spider mites (Pest Note 7405); UC IPM, Citrus red mite"
+  - labels: ["inat:coccus_hesperidum", "inat:saissetia_oleae"]
+    tip: >-
+      Cocciniglia mollo: piatta, ovale, 3-4 mm, giallo-bruna, liscia e lucida, quasi trasparente da
+      giovane; tanta melata e fumaggine. Mezzo grano di pepe: a cupola, bruno scuro o nera, 4-5 mm, con un
+      rilievo a forma di H sul dorso.
+    fonte: "UC IPM, Brown soft scale e Black scale (Citrus pest management guidelines)"
+  - labels: ["inat:coccus_hesperidum", "inat:ceroplastes_sinensis"]
+    tip: >-
+      Cocciniglia mollo: piatta, lucida, giallo-bruna, senza cera. Cocciniglia cerosa: coperta da uno strato
+      spesso di cera bianco-rosata, a cupola.
+    fonte: "UC IPM, Brown soft scale; UC IPM, Wax scales"
+  - labels: ["inat:phthorimaea_operculella", "inat:phthorimaea_absoluta"]
+    tip: >-
+      Tignola della patata: soprattutto su patata (anche pomodoro e melanzana); la larva scava gallerie nei
+      tuberi, con escrementi vicino alle gemme, e mine nelle foglie. Tuta absoluta: soprattutto su pomodoro, con
+      mine larghe e trasparenti nelle foglie e fori nei frutti. Gli adulti si somigliano (piccole farfalle
+      grigio-brune di 1 cm): conta la pianta e il danno.
+    fonte: "UC IPM, Potato tuberworm; EPPO Global Database, Tuta absoluta datasheet"
+  - labels: ["inat:phthorimaea_operculella", "inat:plutella_xylostella"]
+    tip: >-
+      Tignola delle crucifere: solo su cavoli e altre crucifere; l'adulto a riposo mostra sul dorso una
+      fascia chiara a rombi; la larva verde si agita e si lascia cadere appesa a un filo. Tignola della patata:
+      su patata e solanacee, adulto senza i rombi chiari.
+    fonte: "UC IPM, Diamondback moth; UC IPM, Potato tuberworm"
 
 # Differenza tra danni da insetti o acari e malattie, mostrata quando la causa sbagliata è diversa.
 cause_tips:

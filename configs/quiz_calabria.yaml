@@ -298,6 +298,8 @@ addestramento_malattie:
   - {taxon: "Capnodium", classe: "agml_lemon:Sooty Mould", coltura: ""}
   # giro H (26/11/2026): malattie del Sud
   - {taxon: "Elsinoe ampelina", classe: "inat:elsinoe_ampelina", coltura: vitis_vinifera}
+  # giro Z (04/12/2026): marciume nero del melo sui frutti (Y lo scambia con la ticchiolatura)
+  - {taxon: "Botryosphaeria obtusa", classe: Apple___Black_rot, coltura: ""}
   - {taxon: "Alternaria solani", classe: tomato_early_blight, coltura: ""}
   - {taxon: "Cryphonectria parasitica", classe: "bw:cryphonectria_parasitica", coltura: ""}
   # 27/11/2026: malattie di orticole e fruttiferi del Disciplinare ancora mancanti

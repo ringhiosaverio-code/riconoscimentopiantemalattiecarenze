@@ -811,7 +811,11 @@
   // dello stesso gruppo e insieme superano il 75%, il gruppo è sicuro anche se nessuna specie lo è
   var GRUPPI_INSETTI = [[/cocciniglia|cotonello degli agrumi|icerya|cocciniglie/i, 'Cocciniglie'], [/aleurodid|mosca bianca/i, 'Aleurodidi (mosche bianche)'],
     [/afide|afidi/i, 'Afidi'], [/ragnetto|ragno rosso|tetranych|panonych/i, 'Acari (ragnetti)'], [/tripide/i, 'Tripidi'], [/psilla|cotonello dell'olivo/i, 'Psille'], [/cimice|cimici/i, 'Cimici'],
-    [/minatrice|liriomyza/i, 'Minatori fogliari'], [/nottua|spodoptera|helicoverpa/i, 'Nottue']];
+    [/minatrice|liriomyza/i, 'Minatori fogliari'], [/nottua|spodoptera|helicoverpa/i, 'Nottue'],
+    // 04/12/2026: altri gruppi che Y confonde al proprio interno (docs/errori_frequenti.md)
+    [/miride|miridi|lygus|\bligo\b/i, 'Miridi'], [/cicalin/i, 'Cicaline'],
+    [/tignol|carpocapsa|cidia|lobesia|grapholita/i, 'Piccole farfalle (tignole e carpocapse)'],
+    [/bactrocera|ceratitis|rhagoletis|mosca (mediterranea |orientale )?della frutta|mosca delle (olive|ciliegie)|mosca degli agrumi/i, 'Mosche della frutta (tefritidi)']];
   var SOLO_DANNO = /eriofide|erinosi|cecidomi|galligen|acariosi|tarsonem/i;
   function gruppoDiInsetto(c) {
     if (c.utile) return null;
@@ -1026,8 +1030,11 @@
     });
     // malattie simili tra le prime ipotesi (compresa la pianta sana): cosa guardare per separarle
     var labs = top(res.disease, 3).filter(function (x) { return x[0] >= 0.1; }).map(function (x) { return D[x[1]].label; });
+    // anche gli insetti e gli acari simili fra le prime ipotesi del lettore degli insetti
+    var PC = ((DATA.readers || {}).pest || {}).classes || [];
+    if (res.pest && PC.length) top(res.pest, 3).forEach(function (x) { if (x[0] >= 0.1 && PC[x[1]]) labs.push(PC[x[1]].label); });
     ((DATA.quizTips || {}).pairs || []).forEach(function (pr) {
-      if (labs.indexOf(pr.labels[0]) >= 0 && labs.indexOf(pr.labels[1]) >= 0) segni.push('<li><strong>Come separarle:</strong> ' + esc(pr.tip) + '</li>');
+      if (labs.indexOf(pr.labels[0]) >= 0 && labs.indexOf(pr.labels[1]) >= 0) segni.push('<li><strong>Come separarli:</strong> ' + esc(pr.tip) + (pr.fonte ? ' <span class="muted">Fonte: ' + esc(pr.fonte) + '.</span>' : '') + '</li>');
     });
     if (tipi.length || segni.length) passi.push(['Come distinguerle in campo', '<ul>' + segni.join('') + tipi.map(function (k) { return '<li><strong>' + esc((DATA.causes || {})[k] || k) + ' in generale:</strong> ' + CONTROLLI[k] + '</li>'; }).join('') + '</ul>']);
     // 5. conclusione
@@ -1717,7 +1724,7 @@
     }
     h += 'hai scelto ' + esc(bad.name) + ', ma è ' + esc(good.name) + '.</p>';
     var pair = (T.pairs || []).filter(function (p) { return p.labels.indexOf(label) >= 0 && p.labels.indexOf(choice) >= 0; })[0];
-    if (pair) h += '<p><strong>Come distinguerle:</strong> ' + esc(pair.tip) + '</p>';
+    if (pair) h += '<p><strong>Come distinguerle:</strong> ' + esc(pair.tip) + '</p>' + (pair.fonte ? '<p class="muted">Fonte: ' + esc(pair.fonte) + '.</p>' : '');
     var cn = DATA.causes || {};
     if (bad.cause === 'sano') {
       h += '<p><strong>La pianta non è sana.</strong> ' + esc((T.cause_tips || {})[good.cause] || 'Guarda macchie, ingiallimenti, deformazioni e appassimenti.') + '</p>';

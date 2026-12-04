@@ -24,7 +24,9 @@ malattie:
   - {sci: "Spilocaea oleaginea", classe: "inat:venturia_oleaginea", coltura: olea_europaea}
   - {sci: "Pseudomonas savastanoi pv. savastanoi", classe: "inat:pseudomonas_savastanoi", coltura: ""}
   - {sci: "Erwinia amylovora", classe: "inat:erwinia_amylovora", coltura: ""}
-  - {sci: "Botrytis cinerea", classe: "inat:botrytis_cinerea", coltura: ""}
+  # ospite_escludi: le piantine di conifere e alberi forestali in vivaio non sono colture e ingannano sui frutti
+  - {sci: "Botrytis cinerea", classe: "inat:botrytis_cinerea", coltura: "",
+     ospite_escludi: "Picea|Pinus|Abies|Larix|Pseudotsuga|Tsuga|Juniperus|Thuja|Fagus|Quercus|Salix|Alnus"}
   - {sci: "Plenodomus tracheiphilus", classe: "lit:plenodomus_tracheiphilus", coltura: ""}
   - {sci: "Phoma tracheiphila", classe: "lit:plenodomus_tracheiphilus", coltura: ""}
   - {sci: "Xylella fastidiosa", classe: "inat:xylella_fastidiosa", coltura: ""}
