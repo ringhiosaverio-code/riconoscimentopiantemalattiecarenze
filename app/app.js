@@ -9,8 +9,10 @@
   };
   var pct = function (x) { return x == null ? 'n.d.' : (x * 100).toFixed(1) + '%'; };
   var THRESHOLD = 0.5, SIZE = 224, HEADS = ['plant', 'disease', 'deficiency'];
-  // viste aggiunte al quadrato centrale (vistePer): scelte sulle foto di validazione
-  var VISTE = { intera: true, c70: true, zona: true };
+  // viste aggiunte al quadrato centrale (vistePer). Misurate sulle foto di validazione con il modello Y
+  // (docs/miglioramento.md, sezione 24): nessun guadagno (malattia 86,4% con e senza), analisi 4 volte più lenta.
+  // Spente; il codice resta per i modelli futuri e per il rivelatore delle macchie.
+  var VISTE = { intera: false, c70: false, zona: false };
   var MEAN = [0.485, 0.456, 0.406], STD = [0.229, 0.224, 0.225];
   var READER_LABELS = { plant: 'Lettore della coltura', disease: 'Lettore della malattia', deficiency: 'Lettore delle carenze' };
   var DATA = {}, session = null, stream = null;

@@ -628,6 +628,25 @@ Conclusione: aggiungere poche centinaia di foto a classi già presenti sposta po
 il corineo servono foto di frutti (non foglie) e per gli insetti serve guardare l'insetto da vicino: la strada
 più utile ora è nell'app (schede "Come separarli" e risposta per gruppo, già pubblicate con Y).
 
+## 24. Più viste della stessa foto e zona con i sintomi (04/12/2026) - non attivate
+
+Prova sulle foto di validazione (1.540, `viste_zona.py`, modello Y dell'app): oltre al quadrato centrale, la foto
+intera con bordi grigi, il ritaglio stretto al 70% e la "zona con i sintomi", cioè il quadrato (metà del lato corto)
+con più pixel gialli, bruni o scuri vicino al verde della foglia (trovata nel 54% delle foto; a vista cade sulle
+macchie). Probabilità mediate fra le viste.
+
+| Lettore | Solo centro | + intera | + intera + 70% | + zona | + intera + zona | tutte e 4 |
+|---|---|---|---|---|---|---|
+| Malattia (841) | 86,4% | 86,1% | 86,4% | 85,0% | 86,3% | 86,3% |
+| Coltura (577) | 96,4% | 95,5% | 96,4% | 96,0% | 96,4% | 96,0% |
+| Insetti (704) | 81,7% | 80,1% | 81,8% | 81,7% | 81,4% | 81,8% |
+
+Con il modello W le stesse viste davano fino a +3,6 punti su PlantDoc; Y, addestrato con più foto di campo, non
+ne ha più bisogno. La zona aiuta su PlantDoc (+0,9) e sugli insetti di Calabria (+2,9) ma peggiora Bugwood
+(-8,5): una regola sui colori non basta. Le viste restano spente (l'analisi sarebbe 4 volte più lenta senza
+guadagno); il codice resta in `app.js` (`VISTE`, `zonaSintomo`). Il passo successivo è un rivelatore delle
+macchie addestrato (dal Mac). Attiva invece la richiesta mirata di un'altra foto quando la risposta è incerta.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
