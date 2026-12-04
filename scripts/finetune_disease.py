@@ -231,6 +231,12 @@ def main():
         bc = np.load(ROOT / "data/processed/features_bioclip_224.npz", allow_pickle=True)["d"].item()
         for k in ("val", "test"):
             idx[k] = [i for i in idx[k] if rows[i]["path"] in bc]
+    pn = None
+    if e0["net.0.weight"].shape[0] > 384 + 1280 + 512:  # insieme con BioCLIP e Pl@ntNet (giri X-Z)
+        from lettori_plantnet import cache_pn
+        pn = cache_pn()
+        for k in ("val", "test"):
+            idx[k] = [i for i in idx[k] if str(ROOT / "data" / rows[i]["path"]) in pn]
     if os.environ.get("FT_SMOKE"):  # prova rapida del codice
         TOK_DIR = Path(os.environ["FT_SMOKE"])
         rs = random.Random(1)
@@ -347,6 +353,12 @@ def main():
             fb = fb / np.linalg.norm(fb, axis=1, keepdims=True) * 10
             return torch.cat([X, torch.from_numpy(fb)], 1)
         Xt, Xv = con_bioclip(Xt, idx["test"]), con_bioclip(Xv, idx["val"])
+    if pn is not None:
+        def con_pn(X, ii):
+            fp = np.stack([pn[str(ROOT / "data" / rows[i]["path"])] for i in ii]).astype(np.float32)
+            fp = fp / (np.linalg.norm(fp, axis=1, keepdims=True) + 1e-6) * 10
+            return torch.cat([X, torch.from_numpy(fp)], 1)
+        Xt, Xv = con_pn(Xt, idx["test"]), con_pn(Xv, idx["val"])
     _, ms = dl.carica(ENS_DIR / f"ensemble_{HEAD}.pt", Xt.shape[1])
 
     def ens(X):
