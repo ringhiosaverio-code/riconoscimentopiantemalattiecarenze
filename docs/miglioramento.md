@@ -555,6 +555,51 @@ intero ancora scambiato per mosaico, olivo per rogna o occhio di pavone), 1 vera
 grade" dei due giri entrano anche per il lettore della coltura, senza etichetta di malattia (1.636 foto: fiori,
 frutti, piante intere, tronchi).
 
+## 22. Giri X e Y: Pl@ntNet riaddestrato sui sintomi, foto di campo per le malattie confuse (4 dicembre 2026) - pubblicato Y
+
+X (rispetto a W):
+- estrattore Pl@ntNet riaddestrato sui sintomi (sul Mac, poi portato nel cloud a pezzi);
+- altre etichette corrette a vista;
+- foto sane del Sud e del Mediterraneo verificate a vista (inat_sud, inat_med);
+- classi di insetti gemelle unite, una per specie: configs/sinonimi_insetti.yaml.
+
+Y (rispetto a X), solo foto di campo per le coppie che il modello confondeva di più (docs/errori_frequenti.md):
+- 141 foto di pomodoro dal Pakistan (Mendeley Data, doi:10.17632/3mbnb82mxd.2, CC BY 4.0), solo quelle scattate
+  con lo smartphone, scelte a vista;
+- 1.020 foto di mais del dataset CD&S (Purdue, osf.io/s6ru5): cercosporiosi ed elmintosporiosi;
+- nuove specie di Bugwood (CC BY-NC) per alternaria, septoriosi, maculatura batterica, virus del pomodoro,
+  cercosporiosi ed elmintosporiosi del mais, marciume nero del melo e cladosporiosi;
+- un quarto di ogni fonte nuova resta per la prova. Le foto nuove sono confrontate con dHash con quelle già
+  presenti: 17 doppioni tolti, 2 erano foto di prova di PlantWild.
+
+| prova (come nel browser, stesse foto, classi di insetti gemelle unite) | W | **Y** |
+|---|---|---|
+| coltura PlantDoc / iNatAg / foglie difficili del Sud | 91,3 / 84,6 / 89,6 | 91,6 / 84,3 / 91,2 |
+| coltura delle foto del Sud / del Mediterraneo | 86,0 / 80,5 | 95,5 / 94,2 |
+| malattie PlantDoc / PlantWild / calabresi | 80,5 / 86,1 / 88,9 | 80,7 / 86,7 / 89,4 |
+| malattie PlantVillage / dataset aperti / danni / virus della vite | 94,8 / 89,7 / 88,3 / 97,4 | 93,5 / 88,1 / 85,7 / 93,5 |
+| malattie Bugwood / Observation.org / verificate | 75,2 / 93,1 / 55,9 | 77,7 / 93,6 / 54,8 |
+| malattie del Sud / del Mediterraneo (piante soprattutto sane) | 50,5 / 1,4 | 88,5 / 89,0 |
+| malattie pomodoro Pakistan / mais CD&S (fonti nuove) | 47,1 / 41,4 | 88,2 / 99,6 |
+| insetti IP102 / calabresi / Bugwood / Observation.org | 65,6 / 87,9 / 73,2 / 96,4 | 64,4 / 87,2 / 75,9 / 97,2 |
+| **totale sulle stesse foto: coltura / malattie / insetti / carenze** | **90,7 / 75,9 / 72,9 / 84,8** | **94,2 / 87,6 / 72,2 / 84,8** |
+
+Le regole sono rispettate:
+- su PlantDoc la coltura e la malattia salgono di 0,2 punti;
+- le prove di campo del Sud migliorano;
+- gli insetti perdono 0,7 punti sul totale (limite 1).
+
+Sulle piante sane i falsi allarmi scendono dal 42,7% al 10,0%; le piante malate dette sane salgono dallo 0,8%
+all'1,3%. Le perdite sono su foto di laboratorio (PlantVillage, -1,2) e su tre raccolte piccole: virus della vite
+(3 foto su 77), danni (2 su 77), FieldVitis (1 su 51). Peronospora della vite: Y dice "sana" su 8 delle 23 foto
+del Merlot (Mendeley), viste d'insieme della chioma con macchie minuscole che W riconosceva per lo stile della
+fotocamera. Il 99,6% sul mais CD&S è ottimista: le foto sono scattate a serie negli stessi campi, e foto
+vicine possono finire una nell'addestramento e una nella prova; per questo non compare nella scheda Info
+dell'app.
+
+Calibrazione con le temperature scelte sulla validazione: malattie 1,3% (T 0,7), insetti 2,7% (T 0,85), coltura
+0,3%. Con la temperatura di partenza gli insetti erano al 3,7%.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:

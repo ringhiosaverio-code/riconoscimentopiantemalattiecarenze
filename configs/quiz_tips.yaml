@@ -34,7 +34,7 @@ pairs:
     tip: >-
       Il mosaico si vede come alternanza di zone verde chiaro e verde scuro sulla stessa foglia, spesso con
       bollosità o deformazione: guarda le foglie giovani in controluce.
-  # 04/12/2026: coppie che il modello confonde di più su PlantDoc e PlantWild (docs/malattie_confuse.md).
+  # 04/12/2026: coppie che il modello confonde di più su PlantDoc e PlantWild (docs/errori_frequenti.md).
   # Fonti: schede di estensione delle università di Kentucky (PPFS-VG-25/26), Minnesota, Penn State,
   # Nebraska, NC State, Cornell, Florida (TYLCV), Ohio State.
   - labels: [pepper_bacterial_spot, Tomato___Septoria_leaf_spot]
