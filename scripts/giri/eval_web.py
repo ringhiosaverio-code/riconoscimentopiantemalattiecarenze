@@ -33,8 +33,8 @@ sets = {'plantdoc': by['plantdoc'], 'plantwild': by['plantwild'], 'inatag': by['
         'diamos': by['diamos'], 'vinevirus': by['vinevirus'],
         'agml_orange': rng.sample(by['agml_orange'], min(400, len(by['agml_orange']))),
         'agml_cucumber': by['agml_cucumber'], 'agml_watermelon': by['agml_watermelon'],
-        'bugwood': by['bugwood'], 'observation': by['observation'], 'verificate': by['verificate'], 'aperti': by['aperti'], 'danni': by['danni'], 'inat_colture': by['inat_colture'], 'inat_sud': by['inat_sud'], 'inat_med': by['inat_med']}
-sets = {k: v for k, v in sets.items() if v}
+        'bugwood': by['bugwood'], 'observation': by['observation'], 'verificate': by['verificate'], 'aperti': by['aperti'], 'danni': by['danni'], 'inat_colture': by['inat_colture'], 'inat_sud': by['inat_sud'], 'inat_med': by['inat_med'], 'mendeley_pk': by['mendeley_pk'], 'osf_cds': by['osf_cds']}
+sets = {k: v for k, v in sets.items() if v and (not os.environ.get('FONTI') or k in os.environ['FONTI'].split(','))}
 so = ort.SessionOptions(); so.intra_op_num_threads = 4
 s = ort.InferenceSession(model, so); names = [o.name for o in s.get_outputs()]
 out = {}
