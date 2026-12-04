@@ -186,7 +186,8 @@ def feats_sub(d, rows, ii):
     return out
 
 
-def predict(model, toks, eff, bs=256):
+@torch.no_grad()
+def predict(model, toks, eff, bs=64):
     model.eval()
     out = []
     for i in range(0, len(eff), bs):
