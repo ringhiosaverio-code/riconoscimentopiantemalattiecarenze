@@ -600,6 +600,34 @@ dell'app.
 Calibrazione con le temperature scelte sulla validazione: malattie 1,3% (T 0,7), insetti 2,7% (T 0,85), coltura
 0,3%. Con la temperatura di partenza gli insetti erano al 3,7%.
 
+## 23. Giro Z - non pubblicato
+
+Foto nuove verificate per le classi più sbagliate (docs/errori_frequenti.md, "Fonti verificate per il giro Z"):
+iNaturalist research grade (S. exigua e S. frugiperda 500, cocciniglia mollo, ragnetto rosso, corineo,
+Botryosphaeria obtusa), Bugwood senza conifere per la muffa grigia, Merlot fuori dall'addestramento, classi
+unite (sintomi di carenza nel disturbo nutrizionale, crisopidi nella crisopa).
+
+Stesse foto di prova (manifest_v2_Z.csv, SINONIMI=1, versione dell'app):
+
+| Lettore | Y | Z |
+|---|---|---|
+| Coltura (5.546) | 94,23% | 94,37% |
+| Malattia (4.348) | 88,13% | 88,04% |
+| Insetti (3.717) | 72,19% | 72,26% |
+| Insetti senza IP102 (1.175) | 88,85% | 88,94% |
+| Carenze (146) | 72,6% | 72,6% |
+| Allarmi su piante sane | 10,0% | 10,9% |
+
+Migliorano: marciume nero del melo 55% -> 64%, antracnosi degli agrumi 65% -> 69%, S. exigua 56% -> 65%,
+ragnetto rosso comune 60% -> 65%, malattie su Bugwood 80,4% -> 85,7%. Restano uguali muffa grigia (52%), corineo
+(60%), cocciniglia mollo, S. frugiperda (93%). Peggiorano le prove di campo del Sud: inat_med malattia 89,0% ->
+87,3%, inat_sud 88,5% -> 88,1%; anche gli allarmi su piante sane salgono. La regola 1 chiede che le prove del
+Sud migliorino: **Z non si pubblica**, resta Y. Le foto nuove restano nel manifest per il giro successivo.
+
+Conclusione: aggiungere poche centinaia di foto a classi già presenti sposta poco la media. Per la muffa grigia e
+il corineo servono foto di frutti (non foglie) e per gli insetti serve guardare l'insetto da vicino: la strada
+più utile ora è nell'app (schede "Come separarli" e risposta per gruppo, già pubblicate con Y).
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
