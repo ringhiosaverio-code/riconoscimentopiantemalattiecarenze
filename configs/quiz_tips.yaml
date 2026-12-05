@@ -20,11 +20,14 @@ pairs:
     tip: >-
       Alternariosi: macchie brune piccole con anelli concentrici "a bersaglio" e alone giallo, prima sulle
       foglie basse. Peronospora: macchie grandi e irregolari dall'aspetto bagnato, che si allargano in fretta,
-      con muffa biancastra sulla pagina inferiore quando c'è umidità.
+      con muffa biancastra sulla pagina inferiore quando c'è umidità. Le stesse due malattie colpiscono la
+      patata: guarda prima di che pianta è la foglia (la patata ha foglioline più larghe e lisce).
+    fonte: "University of Minnesota Extension, Early blight in tomato and potato; Late blight"
   - labels: [tomato_early_blight, Tomato___Septoria_leaf_spot]
     tip: >-
       Septoriosi: tante macchie piccole (pochi millimetri) con centro grigio chiaro e puntini neri.
       Alternariosi: macchie più grandi, brune, con anelli concentrici.
+    fonte: "University of Minnesota Extension, Septoria leaf spot of tomato"
   - labels: [maize_northern_leaf_blight, "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot"]
     tip: >-
       Elmintosporiosi: lesioni lunghe (alcuni centimetri) ellittiche "a sigaro", grigio-verdi.
@@ -56,6 +59,12 @@ pairs:
       Cladosporiosi: macchie gialle sulla pagina superiore e, sotto, feltro vellutato verde-oliva o
       bruno-violaceo, soprattutto in serra. Peronospora: macchie grandi, bagnate, brune, che seccano in
       fretta, con muffa bianca solo al margine delle macchie.
+  - labels: [tomato_mosaic_virus, Tomato___Leaf_Mold]
+    tip: >-
+      Mosaico: chiazze verde chiaro e verde scuro senza muffa, foglie bollose o deformate, anche le giovani.
+      Cladosporiosi: macchie giallo pallido sulla pagina superiore e, girando la foglia, feltro
+      verde-oliva sotto le macchie; prima sulle foglie vecchie, in serra umida.
+    fonte: "University of Minnesota Extension, Leaf mold of tomato; Penn State Extension, Tomato mosaic virus"
   - labels: [tomato_yellow_leaf_curl, healthy]
     tip: >-
       Accartocciamento giallo (TYLCV): foglie giovani piccole, a coppa verso l'alto, con margini gialli;
