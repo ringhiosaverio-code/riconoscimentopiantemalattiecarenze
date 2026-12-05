@@ -668,13 +668,38 @@ Il ramo riaddestrato segna come malate molte piante sane di campo (tutte le perd
 calcolo dalle risposte salvate non perdeva nulla al Sud, ma nella versione quantizzata 8 foto sane al limite
 (sana 0,45 contro malattia 0,44) cambiano risposta, e per costruzione non può guadagnare nulla sulle foto sane.
 Le prove del Sud non migliorano: **non pubblicato**. Il ramo resta in `models/disease_ft.pt` per un nuovo tentativo
-dal Mac con più foto sane di campo nel riaddestramento (o con GPU, riaddestrando tutta la rete).
+dal Mac con più foto sane di campo (intanto vedi §26) nel riaddestramento (o con GPU, riaddestrando tutta la rete).
 
 **Strategia 4 (mappa dei sintomi).** `scripts/mappa_sintomi.py`: classificatore lineare sui 16x16 pezzetti di
 DINOv2, imparato solo da "sana/malata" (media dei 16 pezzetti più alti). Distingue sana/malata nel 92,9% delle
 foto di controllo. Guardare in più la finestra 8x8 più "malata" (1.540 foto di validazione, modello Y): malattia
 86,4% -> 86,0%, bugwood 76,8% -> 70,7%, PlantDoc 81,4% -> 83,6%, insetti 81,7% -> 80,8%. Come per la zona
 scelta dal colore (§24), la vista stretta perde il contesto della pianta: **non attivata**.
+
+## 26. Spinta verso "sana" + ramo riaddestrato solo per scegliere la malattia (05/12/2026) - pubblicato (Y-FT)
+
+Le foto di prova del Sud con la malattia indicata (inat_sud, inat_med) sono quasi tutte piante sane (574 su 579):
+la loro misura è in pratica la quota di falsi allarmi. Probabilità complete di Y e del ramo fuso su validazione e
+test (`probs_val_test.py`, 7.939 foto): sulla validazione si sceglie la spinta da aggiungere al logaritmo della
+probabilità di "healthy" (0,2) e il ramo resta con il peso 0,25 scelto in §25. Modello web
+(`export_web_model.py --disease-ft models/disease_ft.pt --spinta-sana 0.2`): se l'insieme con la spinta dice
+"sana" vale l'insieme, altrimenti la malattia la sceglie la fusione con il ramo riaddestrato.
+
+| Malattia, stesse foto di prova | Y | Y-FT |
+|---|---|---|
+| totale | 88,13 | **88,94** |
+| PlantDoc | 80,7 | 81,6 |
+| PlantWild | 86,7 | 87,8 |
+| inat_calabria | 89,5 | 90,0 |
+| inat_sud | 88,5 | 88,8 |
+| inat_med | 89,0 | 88,7 |
+| bugwood | 80,4 | 84,1 |
+| aperti | 90,2 | 90,9 |
+| falsi allarmi su piante sane | 10,0% | 9,1% |
+
+Coltura, carenze e insetti invariati. Calibrazione (ECE, malattie) 2,9% -> 2,4%. Ipotesi ricalcolate sul nuovo
+modello (`models/vYd/hypotheses_ft.json`). Il guadagno al Sud nella versione quantizzata è più piccolo che nel
+calcolo dalle probabilità separate (inat_med previsto 90,8): alcune piante sane al limite cambiano risposta.
 
 ## Regole per accettare un nuovo modello
 
