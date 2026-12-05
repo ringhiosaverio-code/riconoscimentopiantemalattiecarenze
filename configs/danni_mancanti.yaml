@@ -1,0 +1,64 @@
+# Danni visibili senza l'insetto che il lettore delle malattie deve riconoscere (scripts/danni_mancanti.py).
+# priorita: 1 = comune nelle colture della Calabria e fotografato spesso dagli agricoltori; 2 = meno frequente.
+# stato: "da fare", "giro AB", "nel modello" (classe pubblicata).
+danni:
+  - nome: "Mine serpentine di mosche minatrici (Liriomyza) su carciofo, orticole e ornamentali"
+    classe: "danno:mine_mosche_minatrici"
+    insetti: ["inat:liriomyza_trifolii", "inat:liriomyza_huidobrensis"]
+    colture: [carciofo, pomodoro, melanzana, peperone, cucurbitacee, lattuga, fagiolo, ornamentali]
+    priorita: 1
+    stato: "giro AB"
+  - nome: "Fumaggine (patina nera sulla melata) su agrumi, olivo e altre colture"
+    classe: "agml_lemon:Sooty Mould"
+    insetti: ["inat:saissetia_oleae", "inat:aleurothrixus_floccosus", "inat:toxoptera_aurantii", "inat:aphis_spiraecola"]
+    colture: [agrumi, olivo, alloro, oleandro]
+    priorita: 1
+    stato: "giro AB (classe esistente con foto di campo nuove)"
+  - nome: "Punture e gallerie della mosca delle olive nelle drupe"
+    classe: "danno:mosca_olive"
+    insetti: ["inat:bactrocera_oleae"]
+    colture: [olivo]
+    priorita: 1
+    stato: "da fare"
+  - nome: "Grappoli rosi e marci da tignoletta dell'uva (Lobesia botrana)"
+    classe: "danno:tignoletta_uva"
+    insetti: ["inat:lobesia_botrana"]
+    colture: [vite]
+    priorita: 1
+    stato: "da fare"
+  - nome: "Mine larghe a chiazza della tignola del pomodoro (Tuta absoluta) in campo"
+    classe: "tomato_leafminer_damage"
+    insetti: ["inat:phthorimaea_absoluta"]
+    colture: [pomodoro, patata, melanzana]
+    priorita: 1
+    stato: "da fare (classe esistente con 1 sola foto di campo)"
+  - nome: "Bordi delle foglie arrossati o ingialliti da cicaline (Empoasca, Jacobiasca, Zygina)"
+    classe: "danno:cicaline"
+    insetti: ["inat:empoasca_vitis"]
+    colture: [vite, pesco, patata, fagiolo]
+    priorita: 1
+    stato: "da fare"
+  - nome: "Bronzatura di fusti e foglie da eriofide rugginoso (Aculops lycopersici)"
+    classe: "danno:eriofide_pomodoro"
+    insetti: ["inat:aculops_lycopersici"]
+    colture: [pomodoro, melanzana, peperone]
+    priorita: 2
+    stato: "da fare"
+  - nome: "Punture e marciumi della mosca della frutta (Ceratitis capitata) su agrumi, pesche, fichi"
+    classe: "danno:mosca_frutta"
+    insetti: ["inat:ceratitis_capitata"]
+    colture: [agrumi, pesco, albicocco, fico, kaki]
+    priorita: 2
+    stato: "da fare"
+  - nome: "Fori con rosura nel tronco e nei rami da rodilegno (Zeuzera pyrina, Cossus cossus)"
+    classe: "danno:rodilegno"
+    insetti: ["inat:zeuzera_pyrina", "inat:cossus_cossus"]
+    colture: [olivo, melo, pero, pesco, noce]
+    priorita: 2
+    stato: "da fare"
+  - nome: "Fori e rosure sulle foglie da larve (nottue, cavolaia, tentredini, tignola delle crucifere)"
+    classe: "danno:rosure_larve"
+    insetti: ["inat:pieris_brassicae", "inat:plutella_xylostella", "inat:autographa_gamma", "inat:athalia_rosae"]
+    colture: [cavoli, lattuga, pomodoro, bietola]
+    priorita: 2
+    stato: "da fare"

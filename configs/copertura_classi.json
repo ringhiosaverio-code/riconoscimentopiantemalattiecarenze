@@ -1,0 +1,7832 @@
+[
+{
+"lettore": "disease",
+"classe": "Apple___Black_rot",
+"nome": "Marciume nero del melo",
+"train": 3075,
+"campo": 101,
+"fonte_principale": "agml_appleleaf9",
+"quota": 0.83,
+"colture_campo": {
+"malus_domestica": 95
+},
+"prova_campo": [
+3,
+8
+],
+"motivi": [
+"riconosciuta 3/8 sulle foto di campo di prova",
+"83% da agml_appleleaf9"
+],
+"priorita": 1
+},
+{
+"lettore": "disease",
+"classe": "Apple___Cedar_apple_rust",
+"nome": "Ruggine del melo (del cedro)",
+"train": 3660,
+"campo": 251,
+"fonte_principale": "agml_appleleaf9",
+"quota": 0.55,
+"colture_campo": {
+"malus_domestica": 251
+},
+"prova_campo": [
+19,
+24
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "Cherry_(including_sour)___Powdery_mildew",
+"nome": "Oidio del ciliegio",
+"train": 742,
+"campo": 25,
+"fonte_principale": "plantvillage",
+"quota": 0.97,
+"colture_campo": {
+"prunus_avium": 25
+},
+"prova_campo": [
+0,
+3
+],
+"motivi": [
+"solo 25 foto di campo",
+"97% da plantvillage"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+"nome": "Cercosporiosi del mais",
+"train": 902,
+"campo": 151,
+"fonte_principale": "osf_cds",
+"quota": 0.44,
+"colture_campo": {
+"zea_mays": 151
+},
+"prova_campo": [
+21,
+24
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "Grape___Black_rot",
+"nome": "Marciume nero della vite",
+"train": 1045,
+"campo": 221,
+"fonte_principale": "plantvillage",
+"quota": 0.79,
+"colture_campo": {
+"vitis_vinifera": 221
+},
+"prova_campo": [
+19,
+20
+],
+"motivi": [
+"79% da plantvillage"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+"nome": "Maculatura fogliare della vite (Isariopsis)",
+"train": 880,
+"campo": 128,
+"fonte_principale": "plantvillage",
+"quota": 0.85,
+"colture_campo": {
+"vitis_vinifera": 128
+},
+"prova_campo": [
+14,
+15
+],
+"motivi": [
+"85% da plantvillage"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "Orange___Haunglongbing_(Citrus_greening)",
+"nome": "Huanglongbing (greening) degli agrumi",
+"train": 4513,
+"campo": 110,
+"fonte_principale": "plantvillage",
+"quota": 0.85,
+"colture_campo": {},
+"prova_campo": [
+13,
+13
+],
+"motivi": [
+"85% da plantvillage",
+"poche foto di campo su citrus_limon (0), citrus_sinensis (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "Strawberry___Leaf_scorch",
+"nome": "Bruciatura fogliare della fragola",
+"train": 800,
+"campo": 32,
+"fonte_principale": "plantvillage",
+"quota": 0.96,
+"colture_campo": {
+"fragaria_ananassa": 32
+},
+"prova_campo": [
+3,
+3
+],
+"motivi": [
+"solo 32 foto di campo",
+"96% da plantvillage"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "Tomato___Leaf_Mold",
+"nome": "Cladosporiosi del pomodoro",
+"train": 1036,
+"campo": 372,
+"fonte_principale": "plantvillage",
+"quota": 0.64,
+"colture_campo": {
+"solanum_lycopersicum": 372
+},
+"prova_campo": [
+26,
+29
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "Tomato___Septoria_leaf_spot",
+"nome": "Septoriosi del pomodoro",
+"train": 3904,
+"campo": 452,
+"fonte_principale": "agml_ccmt",
+"quota": 0.56,
+"colture_campo": {
+"solanum_lycopersicum": 452
+},
+"prova_campo": [
+20,
+34
+],
+"motivi": [
+"riconosciuta 20/34 sulle foto di campo di prova"
+],
+"priorita": 1
+},
+{
+"lettore": "disease",
+"classe": "Tomato___Spider_mites Two-spotted_spider_mite",
+"nome": "Danno da ragnetto rosso sul pomodoro",
+"train": 1174,
+"campo": 2,
+"fonte_principale": "plantvillage",
+"quota": 1.0,
+"colture_campo": {
+"solanum_lycopersicum": 2
+},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 2 foto di campo",
+"100% da plantvillage",
+"poche foto di campo su solanum_lycopersicum (2)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "Tomato___Target_Spot",
+"nome": "Corinesporiosi del pomodoro (target spot)",
+"train": 982,
+"campo": 0,
+"fonte_principale": "plantvillage",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da plantvillage",
+"poche foto di campo su solanum_lycopersicum (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_appleleaf9:Alternaria leaf spot",
+"nome": "Alternariosi del melo (Alternaria mali)",
+"train": 1230,
+"campo": 9,
+"fonte_principale": "agml_pepperfield",
+"quota": 0.99,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 9 foto di campo",
+"99% da agml_pepperfield",
+"poche foto di campo su malus_domestica (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_appleleaf9:Brown spot",
+"nome": "Marssonina del melo (Diplocarpon coronariae)",
+"train": 1224,
+"campo": 0,
+"fonte_principale": "agml_pepperfield",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_pepperfield",
+"poche foto di campo su malus_domestica (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_appleleaf9:Grey spot",
+"nome": "Maculatura grigia del melo",
+"train": 1222,
+"campo": 0,
+"fonte_principale": "agml_pepperfield",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_pepperfield",
+"poche foto di campo su malus_domestica (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_appleleaf9:Mosaic",
+"nome": "Mosaico del melo (virus)",
+"train": 1312,
+"campo": 72,
+"fonte_principale": "agml_pepperfield",
+"quota": 0.95,
+"colture_campo": {
+"malus_domestica": 72
+},
+"prova_campo": [
+8,
+8
+],
+"motivi": [
+"95% da agml_pepperfield"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_appleleaf9:Powdery mildew",
+"nome": "Oidio del melo (Podosphaera leucotricha)",
+"train": 948,
+"campo": 0,
+"fonte_principale": "agml_appleleaf9",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_appleleaf9",
+"poche foto di campo su malus_domestica (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_banana:xamthomonas",
+"nome": "Avvizzimento batterico del banano (Xanthomonas)",
+"train": 652,
+"campo": 0,
+"fonte_principale": "agml_banana",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_banana"
+],
+"priorita": 3
+},
+{
+"lettore": "disease",
+"classe": "agml_brinjalfruit:Brinjal Fruit Creaking",
+"nome": "Spaccature dei frutti di melanzana",
+"train": 160,
+"campo": 0,
+"fonte_principale": "agml_brinjalfruit",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_brinjalfruit",
+"poche foto di campo su solanum_melongena (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_brinjalfruit:Shoot and Fruit Borer",
+"nome": "Danno da piralide dei germogli e dei frutti della melanzana (Leucinodes orbonalis)",
+"train": 581,
+"campo": 0,
+"fonte_principale": "agml_brinjalfruit",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_brinjalfruit",
+"poche foto di campo su solanum_melongena (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_brinjalfruit:Wet Rot",
+"nome": "Marciume molle dei frutti di melanzana",
+"train": 179,
+"campo": 0,
+"fonte_principale": "agml_brinjalfruit",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_brinjalfruit",
+"poche foto di campo su solanum_melongena (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_ccmt:solanum_lycopersicum:leaf blight",
+"nome": "Maculatura fogliare (blight) del pomodoro",
+"train": 1038,
+"campo": 0,
+"fonte_principale": "agml_ccmt",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_ccmt",
+"poche foto di campo su solanum_lycopersicum (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_ccmt:solanum_lycopersicum:leaf curl",
+"nome": "Accartocciamento fogliare del pomodoro",
+"train": 409,
+"campo": 0,
+"fonte_principale": "agml_ccmt",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_ccmt",
+"poche foto di campo su solanum_lycopersicum (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_ccmt:solanum_lycopersicum:verticulium wilt",
+"nome": "Verticilliosi del pomodoro",
+"train": 618,
+"campo": 0,
+"fonte_principale": "agml_ccmt",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_ccmt",
+"poche foto di campo su solanum_lycopersicum (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_ccmt:zea_mays:fall armyworm",
+"nome": "Danno da Spodoptera frugiperda sul mais",
+"train": 229,
+"campo": 0,
+"fonte_principale": "agml_ccmt",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_ccmt"
+],
+"priorita": 3
+},
+{
+"lettore": "disease",
+"classe": "agml_ccmt:zea_mays:grasshoper",
+"nome": "Danno da cavallette sul mais",
+"train": 539,
+"campo": 0,
+"fonte_principale": "agml_ccmt",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_ccmt"
+],
+"priorita": 3
+},
+{
+"lettore": "disease",
+"classe": "agml_ccmt:zea_mays:leaf beetle",
+"nome": "Danno da crisomelidi sul mais",
+"train": 748,
+"campo": 0,
+"fonte_principale": "agml_ccmt",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_ccmt"
+],
+"priorita": 3
+},
+{
+"lettore": "disease",
+"classe": "agml_ccmt:zea_mays:leaf blight",
+"nome": "Maculatura fogliare (blight) del mais",
+"train": 782,
+"campo": 0,
+"fonte_principale": "agml_ccmt",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_ccmt"
+],
+"priorita": 3
+},
+{
+"lettore": "disease",
+"classe": "agml_ccmt:zea_mays:leaf spot",
+"nome": "Macchie fogliari del mais",
+"train": 992,
+"campo": 0,
+"fonte_principale": "agml_ccmt",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_ccmt"
+],
+"priorita": 3
+},
+{
+"lettore": "disease",
+"classe": "agml_ccmt:zea_mays:streak virus",
+"nome": "Striatura del mais (virus MSV)",
+"train": 775,
+"campo": 0,
+"fonte_principale": "agml_ccmt",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_ccmt"
+],
+"priorita": 3
+},
+{
+"lettore": "disease",
+"classe": "agml_chili:cercospora",
+"nome": "Cercosporiosi del peperoncino",
+"train": 147,
+"campo": 25,
+"fonte_principale": "agml_chili",
+"quota": 0.83,
+"colture_campo": {
+"capsicum_annuum": 25
+},
+"prova_campo": [
+1,
+3
+],
+"motivi": [
+"solo 25 foto di campo",
+"83% da agml_chili"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_chili:mites_and_trips",
+"nome": "Danno da acari e tripidi",
+"train": 87,
+"campo": 0,
+"fonte_principale": "agml_chili",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_chili",
+"poche foto di campo su capsicum_annuum (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_citrusfruit:black_spot",
+"nome": "Macchia nera degli agrumi (Phyllosticta citricarpa, organismo da quarantena UE)",
+"train": 349,
+"campo": 0,
+"fonte_principale": "aperti",
+"quota": 0.56,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"poche foto di campo su citrus_limon (0), citrus_sinensis (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_citrusfruit:melanose",
+"nome": "Melanosi degli agrumi (Diaporthe citri)",
+"train": 222,
+"campo": 19,
+"fonte_principale": "aperti",
+"quota": 0.86,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 19 foto di campo",
+"86% da aperti",
+"poche foto di campo su citrus_limon (0), citrus_sinensis (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_citrusfruit:scab",
+"nome": "Ticchiolatura degli agrumi (Elsinoë fawcettii)",
+"train": 274,
+"campo": 58,
+"fonte_principale": "aperti",
+"quota": 0.74,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"74% da aperti",
+"poche foto di campo su citrus_limon (0), citrus_sinensis (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_citrusuat:Citrus_leafminer",
+"nome": "Danno da minatrice serpentina degli agrumi (Phyllocnistis citrella)",
+"train": 314,
+"campo": 34,
+"fonte_principale": "aperti",
+"quota": 0.64,
+"colture_campo": {
+"citrus_sinensis": 34
+},
+"prova_campo": [
+3,
+3
+],
+"motivi": [
+"solo 34 foto di campo",
+"poche foto di campo su citrus_limon (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_citrusuat:Greasy_spot",
+"nome": "Macchia grassa degli agrumi",
+"train": 216,
+"campo": 0,
+"fonte_principale": "aperti",
+"quota": 0.63,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"poche foto di campo su citrus_sinensis (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_citrusuat:Red_scale",
+"nome": "Cocciniglia rossa e suoi esiti sulla foglia",
+"train": 233,
+"campo": 0,
+"fonte_principale": "aperti",
+"quota": 0.55,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"poche foto di campo su citrus_sinensis (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_citrusuat:Texas_mite",
+"nome": "Danno da acaro texano degli agrumi (Eutetranychus banksi)",
+"train": 80,
+"campo": 0,
+"fonte_principale": "agml_citrusuat",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_citrusuat",
+"poche foto di campo su citrus_sinensis (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_eggplant:Insect Pest Disease",
+"nome": "Danno da insetti sulla melanzana",
+"train": 438,
+"campo": 0,
+"fonte_principale": "agml_eggplant",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_eggplant",
+"poche foto di campo su solanum_melongena (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_eggplant:Leaf Spot Disease",
+"nome": "Maculatura fogliare della melanzana",
+"train": 482,
+"campo": 0,
+"fonte_principale": "agml_eggplant",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_eggplant",
+"poche foto di campo su solanum_melongena (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_eggplant:Mosaic Virus Disease",
+"nome": "Mosaico della melanzana",
+"train": 1092,
+"campo": 0,
+"fonte_principale": "agml_eggplant",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_eggplant",
+"poche foto di campo su solanum_melongena (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_eggplant:White Mold Disease",
+"nome": "Muffa bianca della melanzana",
+"train": 51,
+"campo": 0,
+"fonte_principale": "agml_eggplant",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_eggplant",
+"poche foto di campo su solanum_melongena (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_eggplant:Wilt Disease",
+"nome": "Avvizzimento della melanzana",
+"train": 53,
+"campo": 0,
+"fonte_principale": "agml_eggplant",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_eggplant",
+"poche foto di campo su solanum_melongena (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_fig:infected",
+"nome": "Danno da larve defogliatrici del fico (Ficus leaf worm)",
+"train": 1080,
+"campo": 0,
+"fonte_principale": "agml_fig",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_fig",
+"poche foto di campo su ficus_carica (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_grape:Bacterial Leaf Spot",
+"nome": "Maculatura batterica della vite",
+"train": 80,
+"campo": 0,
+"fonte_principale": "agml_grape",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_grape",
+"poche foto di campo su vitis_vinifera (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_lemon:Bacterial Blight",
+"nome": "Batteriosi del limone",
+"train": 285,
+"campo": 0,
+"fonte_principale": "aperti",
+"quota": 0.7,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"70% da aperti",
+"poche foto di campo su citrus_limon (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_lemon:Citrus Canker",
+"nome": "Cancro batterico degli agrumi",
+"train": 832,
+"campo": 308,
+"fonte_principale": "plantwild",
+"quota": 0.37,
+"colture_campo": {},
+"prova_campo": [
+38,
+39
+],
+"motivi": [
+"poche foto di campo su citrus_limon (0), citrus_sinensis (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_lemon:Curl Virus",
+"nome": "Accartocciamento virale del limone",
+"train": 93,
+"campo": 0,
+"fonte_principale": "agml_lemon",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_lemon",
+"poche foto di campo su citrus_limon (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_lemon:Dry Leaf",
+"nome": "Foglia disseccata",
+"train": 347,
+"campo": 0,
+"fonte_principale": "aperti",
+"quota": 0.57,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"poche foto di campo su citrus_limon (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_lemon:Sooty Mould",
+"nome": "Fumaggine",
+"train": 529,
+"campo": 6,
+"fonte_principale": "aperti",
+"quota": 0.76,
+"colture_campo": {},
+"prova_campo": [
+0,
+1
+],
+"motivi": [
+"solo 6 foto di campo",
+"76% da aperti",
+"poche foto di campo su citrus_limon (0), mangifera_indica (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_lemon:Spider Mites",
+"nome": "Danno da acari (ragnetti)",
+"train": 290,
+"campo": 0,
+"fonte_principale": "aperti",
+"quota": 0.68,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"poche foto di campo su citrus_limon (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_onion:Iris yellow virus",
+"nome": "Virus della maculatura gialla dell'iris (IYSV)",
+"train": 225,
+"campo": 0,
+"fonte_principale": "agml_onion",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_onion",
+"poche foto di campo su allium_cepa_tropea (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_onion:Stemphylium leaf blight and collectrichum leaf blight",
+"nome": "Stemfiliosi e antracnosi della cipolla",
+"train": 72,
+"campo": 0,
+"fonte_principale": "agml_onion",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_onion",
+"poche foto di campo su allium_cepa_tropea (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_onion:purple blotch",
+"nome": "Maculatura porpora della cipolla",
+"train": 16,
+"campo": 0,
+"fonte_principale": "agml_onion",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_onion",
+"poche foto di campo su allium_cepa_tropea (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_plum:Insect Hole",
+"nome": "Fori da insetti sulle foglie del susino",
+"train": 515,
+"campo": 0,
+"fonte_principale": "agml_plum",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_plum"
+],
+"priorita": 3
+},
+{
+"lettore": "disease",
+"classe": "agml_pomegranate:Colletotrichum spp",
+"nome": "Antracnosi del melograno (Colletotrichum)",
+"train": 457,
+"campo": 0,
+"fonte_principale": "agml_pomegranate",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_pomegranate"
+],
+"priorita": 3
+},
+{
+"lettore": "disease",
+"classe": "agml_pomegranate:Ectomyelois ceratoniae",
+"nome": "Danno da tignola del carrubo sul melograno (Ectomyelois ceratoniae)",
+"train": 445,
+"campo": 0,
+"fonte_principale": "agml_pomegranate",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_pomegranate"
+],
+"priorita": 3
+},
+{
+"lettore": "disease",
+"classe": "agml_pomegranate:Sunburn",
+"nome": "Scottatura solare del melograno",
+"train": 313,
+"campo": 0,
+"fonte_principale": "agml_pomegranate",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_pomegranate"
+],
+"priorita": 3
+},
+{
+"lettore": "disease",
+"classe": "agml_potato:Bacteria",
+"nome": "Batteriosi della patata",
+"train": 457,
+"campo": 0,
+"fonte_principale": "agml_potato",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_potato",
+"poche foto di campo su solanum_tuberosum (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_potato:Fungi",
+"nome": "Malattie fungine della patata (generiche)",
+"train": 600,
+"campo": 0,
+"fonte_principale": "agml_potato",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_potato",
+"poche foto di campo su solanum_tuberosum (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_potato:Nematode",
+"nome": "Danno da nematodi sulla patata",
+"train": 56,
+"campo": 0,
+"fonte_principale": "agml_potato",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_potato",
+"poche foto di campo su solanum_tuberosum (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_potato:Pest",
+"nome": "Danno da insetti sulla patata",
+"train": 489,
+"campo": 0,
+"fonte_principale": "agml_potato",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_potato",
+"poche foto di campo su solanum_tuberosum (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_potato:Virus",
+"nome": "Virosi della patata",
+"train": 426,
+"campo": 0,
+"fonte_principale": "agml_potato",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_potato",
+"poche foto di campo su solanum_tuberosum (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_tom2024:abiotic-disease-d",
+"nome": "Danno abiotico",
+"train": 63,
+"campo": 0,
+"fonte_principale": "agml_tom2024",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_tom2024"
+],
+"priorita": 3
+},
+{
+"lettore": "disease",
+"classe": "agml_tom2024:alternaria-d",
+"nome": "Alternariosi",
+"train": 409,
+"campo": 0,
+"fonte_principale": "agml_tom2024",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_tom2024",
+"poche foto di campo su allium_cepa_tropea (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_tom2024:alternaria-mite-d",
+"nome": "Alternariosi con acari",
+"train": 8,
+"campo": 0,
+"fonte_principale": "agml_tom2024",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_tom2024",
+"poche foto di campo su solanum_lycopersicum (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_tom2024:bacterial-floundering-d",
+"nome": "Avvizzimento batterico",
+"train": 202,
+"campo": 0,
+"fonte_principale": "agml_tom2024",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_tom2024",
+"poche foto di campo su solanum_lycopersicum (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_tom2024:bulb-blight-d",
+"nome": "Marciume del bulbo",
+"train": 24,
+"campo": 0,
+"fonte_principale": "agml_tom2024",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_tom2024",
+"poche foto di campo su allium_cepa_tropea (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_tom2024:caterpillar-p",
+"nome": "Bruchi (larve di lepidotteri)",
+"train": 705,
+"campo": 0,
+"fonte_principale": "agml_tom2024",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_tom2024",
+"poche foto di campo su allium_cepa_tropea (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_tom2024:curvulariosis-d",
+"nome": "Curvulariosi",
+"train": 209,
+"campo": 0,
+"fonte_principale": "agml_tom2024",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_tom2024"
+],
+"priorita": 3
+},
+{
+"lettore": "disease",
+"classe": "agml_tom2024:fusarium-d",
+"nome": "Fusariosi",
+"train": 606,
+"campo": 0,
+"fonte_principale": "agml_tom2024",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_tom2024",
+"poche foto di campo su allium_cepa_tropea (0), solanum_lycopersicum (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_tom2024:helicoverpa-armigera-p",
+"nome": "Danno da nottua del pomodoro (Helicoverpa armigera)",
+"train": 224,
+"campo": 0,
+"fonte_principale": "agml_tom2024",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_tom2024",
+"poche foto di campo su solanum_lycopersicum (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_tom2024:mite-d",
+"nome": "Danno da acari",
+"train": 312,
+"campo": 0,
+"fonte_principale": "agml_tom2024",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_tom2024",
+"poche foto di campo su solanum_lycopersicum (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_tom2024:spodoptera-frugiperda-a",
+"nome": "Nottua americana del mais, adulto (Spodoptera frugiperda)",
+"train": 494,
+"campo": 0,
+"fonte_principale": "agml_tom2024",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_tom2024"
+],
+"priorita": 3
+},
+{
+"lettore": "disease",
+"classe": "agml_tom2024:spodoptera-frugiperda-p",
+"nome": "Danno da nottua americana del mais, larva (Spodoptera frugiperda)",
+"train": 480,
+"campo": 0,
+"fonte_principale": "agml_tom2024",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_tom2024"
+],
+"priorita": 3
+},
+{
+"lettore": "disease",
+"classe": "agml_tom2024:stripe-d",
+"nome": "Striatura fogliare",
+"train": 1752,
+"campo": 0,
+"fonte_principale": "agml_tom2024",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_tom2024"
+],
+"priorita": 3
+},
+{
+"lettore": "disease",
+"classe": "agml_tom2024:sunburn-d",
+"nome": "Scottatura solare",
+"train": 41,
+"campo": 0,
+"fonte_principale": "agml_tom2024",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_tom2024",
+"poche foto di campo su solanum_lycopersicum (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_tom2024:virosis-d",
+"nome": "Virosi",
+"train": 1397,
+"campo": 0,
+"fonte_principale": "agml_tom2024",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_tom2024",
+"poche foto di campo su allium_cepa_tropea (0), solanum_lycopersicum (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_vegleaf:Anthracnose lesions",
+"nome": "Antracnosi del cetriolo",
+"train": 429,
+"campo": 0,
+"fonte_principale": "agml_vegleaf",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_vegleaf",
+"poche foto di campo su cucumis_sativus (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_vegleaf:Downy mildew",
+"nome": "Peronospora delle brassicacee (cavolfiore, cavolo, broccolo)",
+"train": 547,
+"campo": 133,
+"fonte_principale": "agml_vegleaf",
+"quota": 0.76,
+"colture_campo": {
+"brassica_oleracea_italica": 25
+},
+"prova_campo": [
+8,
+10
+],
+"motivi": [
+"76% da agml_vegleaf"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_vegleaf:Eggplant Cercopora leaf spot",
+"nome": "Cercosporiosi della melanzana",
+"train": 628,
+"campo": 49,
+"fonte_principale": "agml_vegleaf",
+"quota": 0.92,
+"colture_campo": {
+"solanum_melongena": 49
+},
+"prova_campo": [
+2,
+4
+],
+"motivi": [
+"92% da agml_vegleaf"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_vegleaf:Eggplant begomovirus",
+"nome": "Virosi della melanzana (begomovirus)",
+"train": 576,
+"campo": 0,
+"fonte_principale": "agml_vegleaf",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_vegleaf",
+"poche foto di campo su solanum_melongena (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "agml_vegleaf:Tomato leaf curl virus",
+"nome": "Accartocciamento fogliare del pomodoro (begomovirus)",
+"train": 605,
+"campo": 0,
+"fonte_principale": "agml_vegleaf",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_vegleaf",
+"poche foto di campo su solanum_lycopersicum (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "apple_brown_rot",
+"nome": "Monilia del melo",
+"train": 341,
+"campo": 341,
+"fonte_principale": "plantwild",
+"quota": 0.6,
+"colture_campo": {
+"prunus_persica": 139,
+"prunus_domestica": 67
+},
+"prova_campo": [
+33,
+35
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "apple_scab",
+"nome": "Ticchiolatura del melo",
+"train": 5198,
+"campo": 438,
+"fonte_principale": "agml_appleleaf9",
+"quota": 0.83,
+"colture_campo": {
+"malus_domestica": 437
+},
+"prova_campo": [
+35,
+42
+],
+"motivi": [
+"83% da agml_appleleaf9"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "banana_black_sigatoka",
+"nome": "Sigatoka nera del banano",
+"train": 392,
+"campo": 136,
+"fonte_principale": "agml_banana",
+"quota": 0.65,
+"colture_campo": {
+"musa_spp": 136
+},
+"prova_campo": [
+15,
+16
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "banana_panama_disease",
+"nome": "Mal di Panama del banano",
+"train": 52,
+"campo": 52,
+"fonte_principale": "plantwild",
+"quota": 1.0,
+"colture_campo": {
+"musa_spp": 52
+},
+"prova_campo": [
+5,
+6
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "broccoli_alternaria",
+"nome": "Alternaria delle crucifere",
+"train": 152,
+"campo": 152,
+"fonte_principale": "plantwild",
+"quota": 1.0,
+"colture_campo": {
+"brassica_oleracea_italica": 100
+},
+"prova_campo": [
+12,
+17
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "broccoli_black_rot",
+"nome": "Marciume nero delle crucifere",
+"train": 550,
+"campo": 102,
+"fonte_principale": "agml_vegleaf",
+"quota": 0.81,
+"colture_campo": {},
+"prova_campo": [
+16,
+16
+],
+"motivi": [
+"81% da agml_vegleaf",
+"poche foto di campo su brassica_oleracea_italica (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "bw:alternaria_alternata",
+"nome": "Alternariosi (Alternaria alternata: maculatura bruna degli agrumi e di altre colture)",
+"train": 66,
+"campo": 66,
+"fonte_principale": "bugwood",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+2
+],
+"motivi": [
+"foto di campo su 0 colture del Sud"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "bw:colletotrichum_lindemuthianum",
+"nome": "Antracnosi del fagiolo (Colletotrichum lindemuthianum)",
+"train": 36,
+"campo": 36,
+"fonte_principale": "bugwood",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+1,
+1
+],
+"motivi": [
+"solo 36 foto di campo"
+],
+"priorita": 3
+},
+{
+"lettore": "disease",
+"classe": "bw:cryphonectria_parasitica",
+"nome": "Cancro della corteccia del castagno (Cryphonectria parasitica)",
+"train": 225,
+"campo": 225,
+"fonte_principale": "inat_calabria",
+"quota": 0.73,
+"colture_campo": {},
+"prova_campo": [
+126,
+143
+],
+"motivi": [
+"poche foto di campo su castanea_sativa (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "bw:peronospora_destructor",
+"nome": "Peronospora della cipolla (Peronospora destructor)",
+"train": 39,
+"campo": 39,
+"fonte_principale": "bugwood",
+"quota": 0.85,
+"colture_campo": {},
+"prova_campo": [
+1,
+1
+],
+"motivi": [
+"solo 39 foto di campo",
+"poche foto di campo su allium_cepa_tropea (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "bw:phytophthora_capsici",
+"nome": "Marciume del colletto e dei frutti (Phytophthora capsici)",
+"train": 301,
+"campo": 301,
+"fonte_principale": "bugwood",
+"quota": 0.98,
+"colture_campo": {},
+"prova_campo": [
+1,
+2
+],
+"motivi": [
+"foto di campo su 0 colture del Sud"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "bw:stemphylium_vesicarium",
+"nome": "Maculatura bruna del pero e stemfiliosi (Stemphylium vesicarium)",
+"train": 20,
+"campo": 20,
+"fonte_principale": "bugwood",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 20 foto di campo",
+"poche foto di campo su allium_cepa_tropea (0), pyrus_communis (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "bw:verticillium_dahliae",
+"nome": "Verticilliosi (Verticillium dahliae)",
+"train": 44,
+"campo": 44,
+"fonte_principale": "bugwood",
+"quota": 0.59,
+"colture_campo": {},
+"prova_campo": [
+1,
+2
+],
+"motivi": [
+"foto di campo su 0 colture del Sud"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "bw:xanthomonas_fragariae",
+"nome": "Maculatura angolare della fragola (Xanthomonas fragariae)",
+"train": 16,
+"campo": 16,
+"fonte_principale": "bugwood",
+"quota": 1.0,
+"colture_campo": {
+"fragaria_ananassa": 16
+},
+"prova_campo": [
+1,
+1
+],
+"motivi": [
+"solo 16 foto di campo"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "cherry_leaf_spot",
+"nome": "Maculatura fogliare del ciliegio",
+"train": 169,
+"campo": 169,
+"fonte_principale": "plantwild",
+"quota": 0.51,
+"colture_campo": {
+"prunus_avium": 143
+},
+"prova_campo": [
+14,
+14
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "citrus_anthracnose",
+"nome": "Antracnosi degli agrumi",
+"train": 298,
+"campo": 20,
+"fonte_principale": "aperti",
+"quota": 0.66,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 20 foto di campo",
+"poche foto di campo su citrus_limon (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "cucumber_angular_leaf_spot",
+"nome": "Maculatura angolare del cetriolo",
+"train": 150,
+"campo": 150,
+"fonte_principale": "plantwild",
+"quota": 0.99,
+"colture_campo": {
+"cucumis_sativus": 148
+},
+"prova_campo": [
+15,
+17
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "cucurbit_downy_mildew",
+"nome": "Peronospora delle cucurbitacee",
+"train": 775,
+"campo": 327,
+"fonte_principale": "agml_vegleaf",
+"quota": 0.58,
+"colture_campo": {
+"cucurbita_pepo": 37
+},
+"prova_campo": [
+5,
+9
+],
+"motivi": [
+"riconosciuta 5/9 sulle foto di campo di prova",
+"poche foto di campo su cucumis_sativus (0)"
+],
+"priorita": 1
+},
+{
+"lettore": "disease",
+"classe": "danno:afide_lanigero",
+"nome": "Colonie lanose dell'afide lanigero del melo (Eriosoma lanigerum)",
+"train": 39,
+"campo": 39,
+"fonte_principale": "danni",
+"quota": 1.0,
+"colture_campo": {
+"malus_domestica": 39
+},
+"prova_campo": [
+3,
+4
+],
+"motivi": [
+"solo 39 foto di campo"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "danno:afidi",
+"nome": "Colonie di afidi e foglie accartocciate",
+"train": 58,
+"campo": 58,
+"fonte_principale": "danni",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+1,
+5
+],
+"motivi": [
+"riconosciuta 1/5 sulle foto di campo di prova",
+"foto di campo su 0 colture del Sud"
+],
+"priorita": 1
+},
+{
+"lettore": "disease",
+"classe": "danno:aleurodidi",
+"nome": "Colonie di aleurodidi (mosche bianche) sulla pagina inferiore delle foglie",
+"train": 170,
+"campo": 170,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+5,
+5
+],
+"motivi": [
+"foto di campo su 0 colture del Sud"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "danno:carpocapsa_tortrici",
+"nome": "Fori e gallerie nei frutti da carpocapsa e tortrici",
+"train": 23,
+"campo": 23,
+"fonte_principale": "danni",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+2
+],
+"motivi": [
+"solo 23 foto di campo",
+"foto di campo su 0 colture del Sud"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "danno:cimici",
+"nome": "Punture di cimici sui frutti (cimice verde, cimice asiatica)",
+"train": 14,
+"campo": 14,
+"fonte_principale": "danni",
+"quota": 0.86,
+"colture_campo": {},
+"prova_campo": [
+2,
+2
+],
+"motivi": [
+"solo 14 foto di campo",
+"foto di campo su 0 colture del Sud"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "danno:cocciniglie",
+"nome": "Cocciniglie su foglie, rami e frutti (scudetti e corpi cerosi)",
+"train": 278,
+"campo": 278,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {
+"opuntia_ficus_indica": 1
+},
+"prova_campo": [
+6,
+9
+],
+"motivi": [
+"foto di campo su 0 colture del Sud"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "danno:cotonello",
+"nome": "Cotonello e Icerya: masse cerose bianche su rami, foglie e frutti",
+"train": 129,
+"campo": 129,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+3,
+3
+],
+"motivi": [
+"foto di campo su 0 colture del Sud"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "danno:cotonosita_psilla_olivo",
+"nome": "Cotonosità della psilla dell'olivo (Euphyllura olivina)",
+"train": 62,
+"campo": 62,
+"fonte_principale": "danni",
+"quota": 1.0,
+"colture_campo": {
+"olea_europaea": 62
+},
+"prova_campo": [
+7,
+7
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "danno:erinosi_vite",
+"nome": "Erinosi della vite (acaro Colomerus vitis)",
+"train": 190,
+"campo": 190,
+"fonte_principale": "danni",
+"quota": 1.0,
+"colture_campo": {
+"vitis_vinifera": 190
+},
+"prova_campo": [
+25,
+25
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "danno:galle_cinipide_castagno",
+"nome": "Galle del cinipide del castagno (Dryocosmus kuriphilus)",
+"train": 182,
+"campo": 182,
+"fonte_principale": "danni",
+"quota": 0.98,
+"colture_campo": {
+"castanea_sativa": 182
+},
+"prova_campo": [
+23,
+23
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "danno:piralide",
+"nome": "Gallerie della piralide del mais e del peperone (Ostrinia nubilalis)",
+"train": 27,
+"campo": 27,
+"fonte_principale": "danni",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+1,
+1
+],
+"motivi": [
+"solo 27 foto di campo",
+"foto di campo su 0 colture del Sud"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "danno:ragnatele_acari",
+"nome": "Ragnetto rosso: punteggiature, bronzatura e ragnatele sulle foglie",
+"train": 95,
+"campo": 95,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+3,
+4
+],
+"motivi": [
+"foto di campo su 0 colture del Sud"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "danno:tripidi",
+"nome": "Argentature e deformazioni da tripidi",
+"train": 50,
+"campo": 50,
+"fonte_principale": "danni",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+3,
+6
+],
+"motivi": [
+"riconosciuta 3/6 sulle foto di campo di prova",
+"foto di campo su 0 colture del Sud"
+],
+"priorita": 1
+},
+{
+"lettore": "disease",
+"classe": "diamos:pear_leaf_spot",
+"nome": "Maculature fogliari del pero (funghi; specie non indicata dagli autori)",
+"train": 488,
+"campo": 488,
+"fonte_principale": "diamos",
+"quota": 1.0,
+"colture_campo": {
+"pyrus_communis": 488
+},
+"prova_campo": [
+52,
+57
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "diamos:pear_slug",
+"nome": "Danni da limacina del pero (Caliroa cerasi)",
+"train": 373,
+"campo": 373,
+"fonte_principale": "diamos",
+"quota": 1.0,
+"colture_campo": {
+"pyrus_communis": 373
+},
+"prova_campo": [
+43,
+46
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "disturbo_nutrizionale",
+"nome": "Sintomi di carenza nutrizionale (più elementi insieme)",
+"train": 1591,
+"campo": 93,
+"fonte_principale": "aperti",
+"quota": 0.52,
+"colture_campo": {
+"capsicum_annuum": 90,
+"olea_europaea": 2,
+"citrus_sinensis": 1
+},
+"prova_campo": [
+11,
+11
+],
+"motivi": [
+"poche foto di campo su cucumis_sativus (0), solanum_lycopersicum (0), solanum_melongena (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "eggplant_phomopsis_blight",
+"nome": "Marciume a bersaglio della melanzana",
+"train": 168,
+"campo": 39,
+"fonte_principale": "agml_brinjalfruit",
+"quota": 0.77,
+"colture_campo": {
+"solanum_melongena": 39
+},
+"prova_campo": [
+4,
+4
+],
+"motivi": [
+"solo 39 foto di campo",
+"77% da agml_brinjalfruit"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "eggplant_verticillium",
+"nome": "Verticilliosi della melanzana",
+"train": 584,
+"campo": 0,
+"fonte_principale": "agml_vegleaf",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da agml_vegleaf",
+"poche foto di campo su solanum_melongena (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "garlic_rust",
+"nome": "Ruggine dell'aglio",
+"train": 319,
+"campo": 319,
+"fonte_principale": "observation",
+"quota": 0.67,
+"colture_campo": {
+"allium_sativum": 86
+},
+"prova_campo": [
+60,
+64
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "grapevine_downy_mildew",
+"nome": "Peronospora della vite",
+"train": 1294,
+"campo": 418,
+"fonte_principale": "agml_grape",
+"quota": 0.6,
+"colture_campo": {
+"vitis_vinifera": 418
+},
+"prova_campo": [
+33,
+35
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "grapevine_esca",
+"nome": "Mal dell'esca",
+"train": 1410,
+"campo": 244,
+"fonte_principale": "plantvillage",
+"quota": 0.69,
+"colture_campo": {
+"vitis_vinifera": 244
+},
+"prova_campo": [
+27,
+34
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "inat:albugo_candida",
+"nome": "Ruggine bianca delle crucifere (Albugo candida)",
+"train": 194,
+"campo": 194,
+"fonte_principale": "inat_calabria",
+"quota": 0.82,
+"colture_campo": {},
+"prova_campo": [
+5,
+5
+],
+"motivi": [
+"poche foto di campo su brassica_oleracea_italica (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "inat:botrytis_cinerea",
+"nome": "Muffa grigia (Botrytis cinerea)",
+"train": 428,
+"campo": 428,
+"fonte_principale": "bugwood",
+"quota": 0.52,
+"colture_campo": {
+"actinidia_chinensis": 23
+},
+"prova_campo": [
+13,
+25
+],
+"motivi": [
+"riconosciuta 13/25 sulle foto di campo di prova",
+"foto di campo su 1 colture del Sud"
+],
+"priorita": 1
+},
+{
+"lettore": "disease",
+"classe": "inat:cercospora_beticola",
+"nome": "Cercosporiosi della bietola (Cercospora beticola)",
+"train": 94,
+"campo": 94,
+"fonte_principale": "bugwood",
+"quota": 0.88,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "inat:cerotelium_fici",
+"nome": "Ruggine del fico (Cerotelium fici)",
+"train": 9,
+"campo": 9,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 9 foto di campo",
+"poche foto di campo su ficus_carica (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "inat:colletotrichum",
+"nome": "Antracnosi da Colletotrichum (lebbra dell'olivo e di altre colture)",
+"train": 644,
+"campo": 459,
+"fonte_principale": "bugwood",
+"quota": 0.38,
+"colture_campo": {
+"olea_europaea": 15
+},
+"prova_campo": [
+5,
+5
+],
+"motivi": [
+"foto di campo su 1 colture del Sud"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "inat:cucumovirus_cmv",
+"nome": "Mosaico del cetriolo (virus CMV, su molte orticole)",
+"train": 12,
+"campo": 12,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+1,
+2
+],
+"motivi": [
+"solo 12 foto di campo",
+"foto di campo su 0 colture del Sud"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "inat:emaravirus_fici",
+"nome": "Mosaico del fico (virus FMV)",
+"train": 42,
+"campo": 42,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+4,
+4
+],
+"motivi": [
+"poche foto di campo su ficus_carica (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "inat:erwinia_amylovora",
+"nome": "Colpo di fuoco batterico (Erwinia amylovora)",
+"train": 226,
+"campo": 226,
+"fonte_principale": "bugwood",
+"quota": 0.64,
+"colture_campo": {},
+"prova_campo": [
+6,
+8
+],
+"motivi": [
+"poche foto di campo su malus_domestica (0), pyrus_communis (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "inat:erysiphe_corylacearum",
+"nome": "Oidio del nocciolo (Erysiphe corylacearum)",
+"train": 161,
+"campo": 161,
+"fonte_principale": "inat_calabria",
+"quota": 0.96,
+"colture_campo": {
+"corylus_avellana": 5
+},
+"prova_campo": [
+8,
+8
+],
+"motivi": [
+"poche foto di campo su corylus_avellana (5)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "inat:erysiphe_cruciferarum",
+"nome": "Oidio delle crucifere (Erysiphe cruciferarum)",
+"train": 158,
+"campo": 158,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+3,
+4
+],
+"motivi": [
+"poche foto di campo su brassica_oleracea_italica (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "inat:erysiphe_pisi",
+"nome": "Oidio del pisello e delle leguminose (Erysiphe pisi)",
+"train": 170,
+"campo": 170,
+"fonte_principale": "inat_calabria",
+"quota": 0.99,
+"colture_campo": {},
+"prova_campo": [
+5,
+5
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "inat:gymnosporangium_sabinae",
+"nome": "Ruggine del pero (Gymnosporangium sabinae)",
+"train": 721,
+"campo": 721,
+"fonte_principale": "inat_calabria",
+"quota": 0.68,
+"colture_campo": {
+"malus_domestica": 1
+},
+"prova_campo": [
+51,
+51
+],
+"motivi": [
+"poche foto di campo su malus_domestica (1), pyrus_communis (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "inat:peronospora_viciae",
+"nome": "Peronospora della fava e del pisello (Peronospora viciae)",
+"train": 20,
+"campo": 20,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+1
+],
+"motivi": [
+"solo 20 foto di campo"
+],
+"priorita": 3
+},
+{
+"lettore": "disease",
+"classe": "inat:podosphaera_pannosa",
+"nome": "Mal bianco del pesco e della rosa (Podosphaera pannosa)",
+"train": 553,
+"campo": 553,
+"fonte_principale": "inat_calabria",
+"quota": 0.86,
+"colture_campo": {
+"prunus_avium": 2
+},
+"prova_campo": [
+11,
+11
+],
+"motivi": [
+"poche foto di campo su prunus_avium (2), prunus_persica (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "inat:polystigma_rubrum",
+"nome": "Nebbia rossa del susino (Polystigma rubrum)",
+"train": 23,
+"campo": 23,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+3,
+3
+],
+"motivi": [
+"solo 23 foto di campo"
+],
+"priorita": 3
+},
+{
+"lettore": "disease",
+"classe": "inat:pseudomonas_savastanoi",
+"nome": "Rogna (Pseudomonas savastanoi)",
+"train": 345,
+"campo": 345,
+"fonte_principale": "inat_calabria",
+"quota": 0.81,
+"colture_campo": {
+"olea_europaea": 5
+},
+"prova_campo": [
+15,
+19
+],
+"motivi": [
+"poche foto di campo su olea_europaea (5)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "inat:pseudomonas_syringae",
+"nome": "Cancro e maculatura batterica (Pseudomonas syringae)",
+"train": 738,
+"campo": 738,
+"fonte_principale": "inat_calabria",
+"quota": 0.66,
+"colture_campo": {
+"actinidia_chinensis": 38
+},
+"prova_campo": [
+24,
+33
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "inat:ramularia_grevilleana",
+"nome": "Vaiolatura della fragola (Mycosphaerella fragariae)",
+"train": 108,
+"campo": 108,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+5,
+5
+],
+"motivi": [
+"poche foto di campo su fragaria_ananassa (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "inat:sclerotinia_sclerotiorum",
+"nome": "Marciume bianco da Sclerotinia (Sclerotinia sclerotiorum)",
+"train": 323,
+"campo": 323,
+"fonte_principale": "bugwood",
+"quota": 0.86,
+"colture_campo": {
+"solanum_lycopersicum": 1
+},
+"prova_campo": [
+5,
+7
+],
+"motivi": [
+"foto di campo su 0 colture del Sud"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "inat:uromyces_appendiculatus",
+"nome": "Ruggine del fagiolo (Uromyces appendiculatus)",
+"train": 156,
+"campo": 156,
+"fonte_principale": "bugwood",
+"quota": 0.91,
+"colture_campo": {},
+"prova_campo": [
+2,
+3
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "inat:uromyces_viciae_fabae",
+"nome": "Ruggine della fava (Uromyces viciae-fabae)",
+"train": 176,
+"campo": 176,
+"fonte_principale": "inat_calabria",
+"quota": 0.61,
+"colture_campo": {},
+"prova_campo": [
+10,
+10
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "inat:venturia_oleaginea",
+"nome": "Occhio di pavone dell'olivo (Venturia oleaginea)",
+"train": 85,
+"campo": 85,
+"fonte_principale": "inat_calabria",
+"quota": 0.62,
+"colture_campo": {
+"olea_europaea": 74
+},
+"prova_campo": [
+5,
+7
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "inat:venturia_pyrina",
+"nome": "Ticchiolatura del pero (Venturia pyrina)",
+"train": 8,
+"campo": 8,
+"fonte_principale": "inat_calabria",
+"quota": 0.88,
+"colture_campo": {},
+"prova_campo": [
+0,
+1
+],
+"motivi": [
+"solo 8 foto di campo",
+"poche foto di campo su pyrus_communis (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "inat:wilsonomyces_carpophilus",
+"nome": "Corineo delle drupacee (Wilsonomyces carpophilus)",
+"train": 420,
+"campo": 420,
+"fonte_principale": "inat_calabria",
+"quota": 0.83,
+"colture_campo": {},
+"prova_campo": [
+13,
+20
+],
+"motivi": [
+"poche foto di campo su prunus_avium (0), prunus_persica (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "inat:xylella_fastidiosa",
+"nome": "Disseccamento da Xylella fastidiosa",
+"train": 136,
+"campo": 136,
+"fonte_principale": "bugwood",
+"quota": 0.42,
+"colture_campo": {},
+"prova_campo": [
+8,
+13
+],
+"motivi": [
+"foto di campo su 0 colture del Sud"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "lettuce_downy_mildew",
+"nome": "Peronospora della lattuga",
+"train": 167,
+"campo": 167,
+"fonte_principale": "bugwood",
+"quota": 0.46,
+"colture_campo": {
+"lactuca_sativa": 149
+},
+"prova_campo": [
+6,
+9
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "lit:plenodomus_tracheiphilus",
+"nome": "Mal secco degli agrumi (Plenodomus tracheiphilus)",
+"train": 27,
+"campo": 27,
+"fonte_principale": "letteratura",
+"quota": 0.7,
+"colture_campo": {},
+"prova_campo": [
+0,
+1
+],
+"motivi": [
+"solo 27 foto di campo",
+"poche foto di campo su citrus_limon (0), citrus_reticulata (0), citrus_sinensis (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "maize_common_rust",
+"nome": "Ruggine comune del mais",
+"train": 1141,
+"campo": 226,
+"fonte_principale": "plantvillage",
+"quota": 0.73,
+"colture_campo": {
+"zea_mays": 226
+},
+"prova_campo": [
+21,
+25
+],
+"motivi": [
+"73% da plantvillage"
+],
+"priorita": 3
+},
+{
+"lettore": "disease",
+"classe": "maize_northern_leaf_blight",
+"nome": "Elmintosporiosi del mais",
+"train": 1606,
+"campo": 410,
+"fonte_principale": "plantvillage",
+"quota": 0.43,
+"colture_campo": {
+"zea_mays": 410
+},
+"prova_campo": [
+25,
+35
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "mango:cancro_batterico",
+"nome": "Cancro batterico del mango (Xanthomonas)",
+"train": 201,
+"campo": 0,
+"fonte_principale": "aperti",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da aperti",
+"poche foto di campo su mangifera_indica (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "mango:disseccamento",
+"nome": "Disseccamento dei rami del mango (die-back)",
+"train": 211,
+"campo": 0,
+"fonte_principale": "aperti",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da aperti",
+"poche foto di campo su mangifera_indica (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "mango:oidio",
+"nome": "Oidio del mango (Oidium mangiferae)",
+"train": 199,
+"campo": 0,
+"fonte_principale": "aperti",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da aperti",
+"poche foto di campo su mangifera_indica (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "peach_bacterial_spot",
+"nome": "Maculatura batterica del pesco",
+"train": 1626,
+"campo": 24,
+"fonte_principale": "plantvillage",
+"quota": 0.99,
+"colture_campo": {
+"prunus_domestica": 14
+},
+"prova_campo": [
+0,
+1
+],
+"motivi": [
+"solo 24 foto di campo",
+"99% da plantvillage",
+"poche foto di campo su prunus_persica (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "peach_leaf_curl",
+"nome": "Bolla del pesco",
+"train": 882,
+"campo": 882,
+"fonte_principale": "inat_calabria",
+"quota": 0.55,
+"colture_campo": {
+"prunus_persica": 146
+},
+"prova_campo": [
+71,
+71
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "peach_plum_pox",
+"nome": "Vaiolatura (Sharka)",
+"train": 55,
+"campo": 55,
+"fonte_principale": "plantwild",
+"quota": 0.47,
+"colture_campo": {
+"prunus_domestica": 26
+},
+"prova_campo": [
+3,
+3
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "pepper_bacterial_spot",
+"nome": "Maculatura batterica del peperone",
+"train": 3339,
+"campo": 633,
+"fonte_principale": "plantvillage",
+"quota": 0.65,
+"colture_campo": {
+"capsicum_annuum": 278,
+"solanum_lycopersicum": 274
+},
+"prova_campo": [
+32,
+45
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "pepper_powdery_mildew",
+"nome": "Oidio del peperone",
+"train": 200,
+"campo": 32,
+"fonte_principale": "aperti",
+"quota": 0.43,
+"colture_campo": {
+"capsicum_annuum": 22
+},
+"prova_campo": [
+4,
+6
+],
+"motivi": [
+"solo 32 foto di campo"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "phytophthora:colletto",
+"nome": "Gommosi, marciume del colletto e cancri da Phytophthora (agrumi, avocado, kiwi e altre legnose)",
+"train": 15,
+"campo": 15,
+"fonte_principale": "verificate",
+"quota": 0.8,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 15 foto di campo",
+"foto di campo su 0 colture del Sud"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "plantwild:banana anthracnose",
+"nome": "Antracnosi del banano (Colletotrichum musae)",
+"train": 56,
+"campo": 56,
+"fonte_principale": "plantwild",
+"quota": 1.0,
+"colture_campo": {
+"musa_spp": 56
+},
+"prova_campo": [
+7,
+7
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "plantwild:banana bunchy top",
+"nome": "Cima a cespuglio del banano (virus BBTV)",
+"train": 123,
+"campo": 123,
+"fonte_principale": "plantwild",
+"quota": 1.0,
+"colture_campo": {
+"musa_spp": 123
+},
+"prova_campo": [
+15,
+15
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "plantwild:banana cigar end rot",
+"nome": "Marciume a sigaro dei frutti del banano",
+"train": 48,
+"campo": 48,
+"fonte_principale": "plantwild",
+"quota": 1.0,
+"colture_campo": {
+"musa_spp": 48
+},
+"prova_campo": [
+5,
+5
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "plantwild:banana cordana leaf spot",
+"nome": "Cordana del banano",
+"train": 45,
+"campo": 45,
+"fonte_principale": "plantwild",
+"quota": 1.0,
+"colture_campo": {
+"musa_spp": 45
+},
+"prova_campo": [
+4,
+4
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "plantwild:broccoli ring spot",
+"nome": "Maculatura anulare del broccolo (Mycosphaerella brassicicola)",
+"train": 15,
+"campo": 15,
+"fonte_principale": "plantwild",
+"quota": 1.0,
+"colture_campo": {
+"brassica_oleracea_italica": 15
+},
+"prova_campo": [
+0,
+1
+],
+"motivi": [
+"solo 15 foto di campo"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "plantwild:cauliflower bacterial soft rot",
+"nome": "Marciume molle batterico del cavolfiore",
+"train": 31,
+"campo": 31,
+"fonte_principale": "plantwild",
+"quota": 1.0,
+"colture_campo": {
+"brassica_oleracea_italica": 31
+},
+"prova_campo": [
+1,
+2
+],
+"motivi": [
+"solo 31 foto di campo"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "plantwild:corn smut",
+"nome": "Carbone del mais (Ustilago maydis)",
+"train": 162,
+"campo": 162,
+"fonte_principale": "plantwild",
+"quota": 1.0,
+"colture_campo": {
+"zea_mays": 162
+},
+"prova_campo": [
+20,
+20
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "plantwild:cucumber bacterial wilt",
+"nome": "Avvizzimento batterico del cetriolo (Erwinia tracheiphila)",
+"train": 88,
+"campo": 88,
+"fonte_principale": "plantwild",
+"quota": 1.0,
+"colture_campo": {
+"cucumis_sativus": 88
+},
+"prova_campo": [
+7,
+10
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "plantwild:eggplant phytophthora blight",
+"nome": "Peronospora della melanzana (Phytophthora)",
+"train": 27,
+"campo": 27,
+"fonte_principale": "plantwild",
+"quota": 1.0,
+"colture_campo": {
+"solanum_melongena": 27
+},
+"prova_campo": [
+2,
+3
+],
+"motivi": [
+"solo 27 foto di campo"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "plantwild:garlic leaf blight",
+"nome": "Maculatura fogliare dell'aglio",
+"train": 75,
+"campo": 75,
+"fonte_principale": "plantwild",
+"quota": 1.0,
+"colture_campo": {
+"allium_sativum": 75
+},
+"prova_campo": [
+8,
+9
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "plantwild:grape leaf spot",
+"nome": "Maculatura fogliare della vite",
+"train": 65,
+"campo": 65,
+"fonte_principale": "plantwild",
+"quota": 0.98,
+"colture_campo": {
+"vitis_vinifera": 65
+},
+"prova_campo": [
+8,
+11
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "plantwild:grapevine leafroll disease",
+"nome": "Accartocciamento fogliare della vite (virus)",
+"train": 546,
+"campo": 57,
+"fonte_principale": "vinevirus",
+"quota": 0.9,
+"colture_campo": {
+"vitis_vinifera": 57
+},
+"prova_campo": [
+5,
+7
+],
+"motivi": [
+"90% da vinevirus"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "plantwild:lettuce mosaic virus",
+"nome": "Mosaico della lattuga (virus LMV)",
+"train": 33,
+"campo": 33,
+"fonte_principale": "plantwild",
+"quota": 1.0,
+"colture_campo": {
+"lactuca_sativa": 33
+},
+"prova_campo": [
+3,
+3
+],
+"motivi": [
+"solo 33 foto di campo"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "plantwild:peach anthracnose",
+"nome": "Antracnosi del pesco",
+"train": 11,
+"campo": 11,
+"fonte_principale": "plantwild",
+"quota": 1.0,
+"colture_campo": {
+"prunus_persica": 11
+},
+"prova_campo": [
+0,
+1
+],
+"motivi": [
+"solo 11 foto di campo"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "plantwild:peach rust",
+"nome": "Ruggine del pesco",
+"train": 61,
+"campo": 61,
+"fonte_principale": "inat_calabria",
+"quota": 0.38,
+"colture_campo": {
+"prunus_persica": 8
+},
+"prova_campo": [
+1,
+2
+],
+"motivi": [
+"poche foto di campo su prunus_persica (8)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "plantwild:peach scab",
+"nome": "Ticchiolatura (cladosporiosi) del pesco",
+"train": 86,
+"campo": 86,
+"fonte_principale": "plantwild",
+"quota": 0.76,
+"colture_campo": {
+"prunus_persica": 65
+},
+"prova_campo": [
+5,
+6
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "plantwild:plum pocket disease",
+"nome": "Bozzacchioni del susino (Taphrina pruni)",
+"train": 759,
+"campo": 759,
+"fonte_principale": "inat_calabria",
+"quota": 0.62,
+"colture_campo": {
+"prunus_domestica": 47
+},
+"prova_campo": [
+44,
+46
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "plantwild:plum rust",
+"nome": "Ruggine del susino",
+"train": 28,
+"campo": 28,
+"fonte_principale": "plantwild",
+"quota": 1.0,
+"colture_campo": {
+"prunus_domestica": 28
+},
+"prova_campo": [
+3,
+3
+],
+"motivi": [
+"solo 28 foto di campo"
+],
+"priorita": 3
+},
+{
+"lettore": "disease",
+"classe": "plantwild:strawberry anthracnose",
+"nome": "Antracnosi della fragola",
+"train": 51,
+"campo": 51,
+"fonte_principale": "plantwild",
+"quota": 0.94,
+"colture_campo": {
+"fragaria_ananassa": 51
+},
+"prova_campo": [
+5,
+5
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "plantwild:wheat bacterial leaf streak (black chaff)",
+"nome": "Striatura batterica del frumento",
+"train": 91,
+"campo": 91,
+"fonte_principale": "plantwild",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+7,
+11
+],
+"motivi": [
+"poche foto di campo su triticum_durum (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "plantwild:wheat head scab",
+"nome": "Fusariosi della spiga del frumento",
+"train": 253,
+"campo": 253,
+"fonte_principale": "plantwild",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+33,
+34
+],
+"motivi": [
+"poche foto di campo su triticum_durum (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "plantwild:wheat loose smut",
+"nome": "Carbone volante del frumento (Ustilago tritici)",
+"train": 171,
+"campo": 171,
+"fonte_principale": "plantwild",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+21,
+21
+],
+"motivi": [
+"poche foto di campo su triticum_durum (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "plantwild:wheat stem rust",
+"nome": "Ruggine nera del frumento (Puccinia graminis)",
+"train": 112,
+"campo": 112,
+"fonte_principale": "plantwild",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+19,
+20
+],
+"motivi": [
+"poche foto di campo su triticum_durum (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "plantwild:wheat stripe rust",
+"nome": "Ruggine gialla del frumento (Puccinia striiformis)",
+"train": 282,
+"campo": 282,
+"fonte_principale": "plantwild",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+29,
+33
+],
+"motivi": [
+"poche foto di campo su triticum_durum (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "plantwild:zucchini bacterial wilt",
+"nome": "Avvizzimento batterico della zucchina",
+"train": 65,
+"campo": 65,
+"fonte_principale": "plantwild",
+"quota": 1.0,
+"colture_campo": {
+"cucurbita_pepo": 65
+},
+"prova_campo": [
+5,
+8
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "plantwild:zucchini yellow mosaic virus",
+"nome": "Mosaico giallo dello zucchino (virus ZYMV)",
+"train": 88,
+"campo": 88,
+"fonte_principale": "plantwild",
+"quota": 0.89,
+"colture_campo": {
+"cucurbita_pepo": 78
+},
+"prova_campo": [
+8,
+8
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "powdery_mildew_grapevine",
+"nome": "Oidio della vite",
+"train": 409,
+"campo": 83,
+"fonte_principale": "agml_grape",
+"quota": 0.8,
+"colture_campo": {
+"vitis_vinifera": 82
+},
+"prova_campo": [
+1,
+2
+],
+"motivi": [
+"80% da agml_grape"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "tomato_early_blight",
+"nome": "Alternaria del pomodoro",
+"train": 4401,
+"campo": 714,
+"fonte_principale": "agml_potatoblight",
+"quota": 0.46,
+"colture_campo": {
+"solanum_lycopersicum": 370,
+"solanum_tuberosum": 341
+},
+"prova_campo": [
+43,
+62
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "tomato_late_blight",
+"nome": "Peronospora del pomodoro",
+"train": 5266,
+"campo": 902,
+"fonte_principale": "plantvillage",
+"quota": 0.39,
+"colture_campo": {
+"solanum_lycopersicum": 303,
+"solanum_tuberosum": 278
+},
+"prova_campo": [
+40,
+53
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "disease",
+"classe": "tomato_leafminer_damage",
+"nome": "Danno da tignola del pomodoro (Tuta absoluta)",
+"train": 158,
+"campo": 1,
+"fonte_principale": "agml_tuta",
+"quota": 0.89,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 1 foto di campo",
+"89% da agml_tuta",
+"poche foto di campo su solanum_lycopersicum (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "tomato_mosaic_virus",
+"nome": "Mosaico del pomodoro",
+"train": 500,
+"campo": 239,
+"fonte_principale": "plantvillage",
+"quota": 0.52,
+"colture_campo": {
+"solanum_lycopersicum": 231
+},
+"prova_campo": [
+24,
+42
+],
+"motivi": [
+"riconosciuta 24/42 sulle foto di campo di prova"
+],
+"priorita": 1
+},
+{
+"lettore": "disease",
+"classe": "tomato_spotted_wilt",
+"nome": "Avvizzimento maculato (TSWV)",
+"train": 537,
+"campo": 13,
+"fonte_principale": "agml_vegleaf",
+"quota": 0.98,
+"colture_campo": {
+"solanum_lycopersicum": 2
+},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 13 foto di campo",
+"98% da agml_vegleaf",
+"poche foto di campo su solanum_lycopersicum (2)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "tomato_yellow_leaf_curl",
+"nome": "Accartocciamento giallo del pomodoro",
+"train": 4468,
+"campo": 704,
+"fonte_principale": "plantvillage",
+"quota": 0.84,
+"colture_campo": {
+"solanum_lycopersicum": 692
+},
+"prova_campo": [
+40,
+53
+],
+"motivi": [
+"84% da plantvillage"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "wheat_leaf_rust",
+"nome": "Ruggine bruna del frumento",
+"train": 103,
+"campo": 103,
+"fonte_principale": "plantwild",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+11,
+13
+],
+"motivi": [
+"poche foto di campo su triticum_durum (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "wheat_powdery_mildew",
+"nome": "Oidio del frumento",
+"train": 219,
+"campo": 219,
+"fonte_principale": "plantwild",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+25,
+26
+],
+"motivi": [
+"poche foto di campo su triticum_durum (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "wheat_septoria",
+"nome": "Septoriosi del frumento",
+"train": 185,
+"campo": 185,
+"fonte_principale": "plantwild",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+25,
+26
+],
+"motivi": [
+"poche foto di campo su triticum_durum (0)"
+],
+"priorita": 2
+},
+{
+"lettore": "disease",
+"classe": "zucchini_powdery_mildew",
+"nome": "Oidio delle cucurbitacee",
+"train": 2437,
+"campo": 1153,
+"fonte_principale": "plantvillage",
+"quota": 0.53,
+"colture_campo": {
+"cucurbita_pepo": 385,
+"cucumis_sativus": 148
+},
+"prova_campo": [
+73,
+76
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:aculops_lycopersici",
+"nome": "Eriofide rugginoso del pomodoro (Aculops lycopersici) (Aculops lycopersici)",
+"train": 15,
+"campo": 15,
+"fonte_principale": "bugwood",
+"quota": 0.73,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 15 foto di campo"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "inat:acyrthosiphon_pisum",
+"nome": "Afide verde del pisello (Acyrthosiphon pisum) (Acyrthosiphon pisum)",
+"train": 42,
+"campo": 42,
+"fonte_principale": "inat_calabria",
+"quota": 0.6,
+"colture_campo": {},
+"prova_campo": [
+1,
+2
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:adalia_bipunctata",
+"nome": "Coccinella a due punti (predatrice di afidi) (Adalia bipunctata)",
+"train": 173,
+"campo": 173,
+"fonte_principale": "inat_calabria",
+"quota": 0.88,
+"colture_campo": {},
+"prova_campo": [
+4,
+6
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:agriotes",
+"nome": "Elateridi o ferretti (Agriotes) (Agriotes)",
+"train": 688,
+"campo": 164,
+"fonte_principale": "ip102",
+"quota": 0.76,
+"colture_campo": {},
+"prova_campo": [
+5,
+5
+],
+"motivi": [
+"76% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "inat:agrotis_ipsilon",
+"nome": "Nottua dei seminati (Agrotis ipsilon)",
+"train": 692,
+"campo": 187,
+"fonte_principale": "ip102",
+"quota": 0.73,
+"colture_campo": {
+"solanum_lycopersicum": 1
+},
+"prova_campo": [
+5,
+6
+],
+"motivi": [
+"73% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "inat:agrotis_segetum",
+"nome": "Nottua delle messi (Agrotis segetum) (Agrotis segetum)",
+"train": 453,
+"campo": 173,
+"fonte_principale": "ip102",
+"quota": 0.62,
+"colture_campo": {},
+"prova_campo": [
+3,
+4
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:aleurocanthus_spiniferus",
+"nome": "Aleurodide spinoso degli agrumi (Aleurocanthus spiniferus)",
+"train": 462,
+"campo": 59,
+"fonte_principale": "ip102",
+"quota": 0.87,
+"colture_campo": {},
+"prova_campo": [
+1,
+1
+],
+"motivi": [
+"87% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "inat:aleurothrixus_floccosus",
+"nome": "Aleurodide fioccoso degli agrumi (Aleurothrixus floccosus)",
+"train": 220,
+"campo": 220,
+"fonte_principale": "inat_calabria",
+"quota": 0.71,
+"colture_campo": {},
+"prova_campo": [
+1,
+1
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:aleyrodes_proletella",
+"nome": "Aleurodide del cavolo (Aleyrodes proletella) (Aleyrodes proletella)",
+"train": 156,
+"campo": 156,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+1,
+1
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:anagyrus",
+"nome": "Anagiro, parassitoide del cotonello (Anagyrus)",
+"train": 26,
+"campo": 26,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 26 foto di campo"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "inat:anarsia_lineatella",
+"nome": "Anarsia (Anarsia lineatella)",
+"train": 58,
+"campo": 58,
+"fonte_principale": "inat_calabria",
+"quota": 0.57,
+"colture_campo": {},
+"prova_campo": [
+6,
+7
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:anthocoris_nemorum",
+"nome": "Antocoride predatore di psille e afidi (Anthocoris nemorum)",
+"train": 154,
+"campo": 154,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+5,
+8
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:aonidiella_aurantii",
+"nome": "Cocciniglia rossa forte (Aonidiella aurantii)",
+"train": 114,
+"campo": 114,
+"fonte_principale": "inat_calabria",
+"quota": 0.68,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:aphelinidae",
+"nome": "Afelinidi, parassitoidi di aleurodidi, cocciniglie e afidi (pupari e mummie nere) (Aphelinidae)",
+"train": 25,
+"campo": 25,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+2
+],
+"motivi": [
+"solo 25 foto di campo"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "inat:aphidiinae",
+"nome": "Parassitoidi degli afidi (mummie dorate o brune tra gli afidi) (Aphidiinae)",
+"train": 115,
+"campo": 115,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+1,
+1
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:aphidius",
+"nome": "Afidio, parassitoide degli afidi (mummie dorate) (Aphidius)",
+"train": 22,
+"campo": 22,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+2
+],
+"motivi": [
+"solo 22 foto di campo"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "inat:aphidoletes_aphidimyza",
+"nome": "Cecidomia afidofaga (larve arancioni tra gli afidi) (Aphidoletes aphidimyza)",
+"train": 14,
+"campo": 14,
+"fonte_principale": "bugwood",
+"quota": 0.57,
+"colture_campo": {},
+"prova_campo": [
+1,
+1
+],
+"motivi": [
+"solo 14 foto di campo"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "inat:aphis_fabae",
+"nome": "Afide nero della fava (Aphis fabae) (Aphis fabae)",
+"train": 184,
+"campo": 184,
+"fonte_principale": "inat_calabria",
+"quota": 0.92,
+"colture_campo": {},
+"prova_campo": [
+2,
+2
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:aphis_gossypii",
+"nome": "Afide del cotone (Aphis gossypii)",
+"train": 202,
+"campo": 202,
+"fonte_principale": "inat_calabria",
+"quota": 0.86,
+"colture_campo": {},
+"prova_campo": [
+3,
+4
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:aphis_spiraecola",
+"nome": "Afide verde degli agrumi (Aphis spiraecola)",
+"train": 471,
+"campo": 261,
+"fonte_principale": "ip102",
+"quota": 0.45,
+"colture_campo": {},
+"prova_campo": [
+2,
+2
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:archips_podana",
+"nome": "Ricamatrice dei fruttiferi (Archips podana) (Archips podana)",
+"train": 176,
+"campo": 176,
+"fonte_principale": "inat_calabria",
+"quota": 0.96,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:argyrotaenia_ljungiana",
+"nome": "Eulia (Argyrotaenia ljungiana) (Argyrotaenia ljungiana)",
+"train": 162,
+"campo": 162,
+"fonte_principale": "inat_calabria",
+"quota": 0.98,
+"colture_campo": {},
+"prova_campo": [
+3,
+3
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:aromia_bungii",
+"nome": "Cerambice dal collo rosso (Aromia bungii, da quarantena) (Aromia bungii)",
+"train": 174,
+"campo": 174,
+"fonte_principale": "inat_calabria",
+"quota": 0.95,
+"colture_campo": {},
+"prova_campo": [
+4,
+4
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:aspidiotus_nerii",
+"nome": "Cocciniglia bianca dell'oleandro (Aspidiotus nerii) (Aspidiotus nerii)",
+"train": 115,
+"campo": 115,
+"fonte_principale": "inat_calabria",
+"quota": 0.9,
+"colture_campo": {},
+"prova_campo": [
+1,
+1
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:athalia_rosae",
+"nome": "Tentredine delle crucifere (Athalia rosae) (Athalia rosae)",
+"train": 160,
+"campo": 160,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+4,
+4
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:autographa_gamma",
+"nome": "Nottua gamma (Autographa gamma) (Autographa gamma)",
+"train": 172,
+"campo": 172,
+"fonte_principale": "inat_calabria",
+"quota": 0.94,
+"colture_campo": {},
+"prova_campo": [
+6,
+6
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:bactrocera_dorsalis",
+"nome": "Mosca orientale della frutta (Bactrocera dorsalis, da quarantena) (Bactrocera dorsalis)",
+"train": 437,
+"campo": 179,
+"fonte_principale": "ip102",
+"quota": 0.59,
+"colture_campo": {},
+"prova_campo": [
+2,
+2
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:bactrocera_oleae",
+"nome": "Mosca delle olive (Bactrocera oleae)",
+"train": 329,
+"campo": 329,
+"fonte_principale": "inat_calabria",
+"quota": 0.46,
+"colture_campo": {
+"olea_europaea": 7
+},
+"prova_campo": [
+24,
+26
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:bemisia_tabaci",
+"nome": "Mosca bianca del tabacco (Bemisia tabaci)",
+"train": 68,
+"campo": 68,
+"fonte_principale": "bugwood",
+"quota": 0.37,
+"colture_campo": {},
+"prova_campo": [
+3,
+4
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:brachycaudus_helichrysi",
+"nome": "Afide verde del susino (Brachycaudus helichrysi) (Brachycaudus helichrysi)",
+"train": 28,
+"campo": 28,
+"fonte_principale": "inat_calabria",
+"quota": 0.82,
+"colture_campo": {},
+"prova_campo": [
+0,
+1
+],
+"motivi": [
+"solo 28 foto di campo"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "inat:brevicoryne_brassicae",
+"nome": "Afide ceroso del cavolo (Brevicoryne brassicae) (Brevicoryne brassicae)",
+"train": 183,
+"campo": 183,
+"fonte_principale": "inat_calabria",
+"quota": 0.86,
+"colture_campo": {},
+"prova_campo": [
+7,
+9
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:capnodis_tenebrionis",
+"nome": "Capnode (Capnodis tenebrionis)",
+"train": 383,
+"campo": 383,
+"fonte_principale": "observation",
+"quota": 0.54,
+"colture_campo": {},
+"prova_campo": [
+46,
+47
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:ceratitis_capitata",
+"nome": "Mosca mediterranea della frutta (Ceratitis capitata)",
+"train": 512,
+"campo": 512,
+"fonte_principale": "observation",
+"quota": 0.47,
+"colture_campo": {},
+"prova_campo": [
+35,
+36
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:ceroplastes_rusci",
+"nome": "Cocciniglia del fico (Ceroplastes rusci) (Ceroplastes rusci)",
+"train": 248,
+"campo": 248,
+"fonte_principale": "inat_calabria",
+"quota": 0.66,
+"colture_campo": {},
+"prova_campo": [
+2,
+4
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:ceroplastes_sinensis",
+"nome": "Cocciniglia cerosa (Ceroplastes sinensis) (Ceroplastes sinensis)",
+"train": 234,
+"campo": 234,
+"fonte_principale": "inat_calabria",
+"quota": 0.68,
+"colture_campo": {},
+"prova_campo": [
+3,
+3
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:chilocorus_bipustulatus",
+"nome": "Chilocoro, coccinella predatrice di cocciniglie (Chilocorus bipustulatus)",
+"train": 158,
+"campo": 158,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+3,
+3
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:chrysodeixis_chalcites",
+"nome": "Nottua verde delle orticole (Chrysodeixis chalcites) (Chrysodeixis chalcites)",
+"train": 181,
+"campo": 181,
+"fonte_principale": "inat_calabria",
+"quota": 0.94,
+"colture_campo": {},
+"prova_campo": [
+3,
+3
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:chrysomphalus_dictyospermi",
+"nome": "Cocciniglia bianca rossa degli agrumi (Chrysomphalus dictyospermi) (Chrysomphalus dictyospermi)",
+"train": 11,
+"campo": 11,
+"fonte_principale": "inat_calabria",
+"quota": 0.91,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 11 foto di campo"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "inat:chrysoperla_carnea",
+"nome": "Crisopidi (larve e uova su peduncolo) (Chrysopidae)",
+"train": 313,
+"campo": 313,
+"fonte_principale": "inat_calabria",
+"quota": 0.99,
+"colture_campo": {},
+"prova_campo": [
+14,
+17
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:coccinella_septempunctata",
+"nome": "Coccinella a sette punti (predatrice di afidi) (Coccinella septempunctata)",
+"train": 212,
+"campo": 212,
+"fonte_principale": "inat_calabria",
+"quota": 0.71,
+"colture_campo": {},
+"prova_campo": [
+7,
+8
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:coccus_hesperidum",
+"nome": "Cocciniglia mollo (Coccus hesperidum)",
+"train": 322,
+"campo": 322,
+"fonte_principale": "inat_calabria",
+"quota": 0.65,
+"colture_campo": {},
+"prova_campo": [
+6,
+11
+],
+"motivi": [
+"riconosciuta 6/11 sulle foto di campo di prova"
+],
+"priorita": 1
+},
+{
+"lettore": "pest",
+"classe": "inat:colomerus_vitis",
+"nome": "Erinosi della vite (Colomerus vitis) (Colomerus vitis)",
+"train": 268,
+"campo": 167,
+"fonte_principale": "inat_calabria",
+"quota": 0.59,
+"colture_campo": {},
+"prova_campo": [
+9,
+9
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:comstockaspis_perniciosa",
+"nome": "Cocciniglia di San José (Comstockaspis perniciosa) (Comstockaspis perniciosa)",
+"train": 41,
+"campo": 41,
+"fonte_principale": "bugwood",
+"quota": 0.73,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:cornu_aspersum",
+"nome": "Chiocciola (Cornu aspersum) (Cornu aspersum)",
+"train": 213,
+"campo": 213,
+"fonte_principale": "inat_calabria",
+"quota": 0.76,
+"colture_campo": {},
+"prova_campo": [
+3,
+3
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:cossus_cossus",
+"nome": "Rodilegno rosso (Cossus cossus) (Cossus cossus)",
+"train": 157,
+"campo": 157,
+"fonte_principale": "inat_calabria",
+"quota": 0.99,
+"colture_campo": {},
+"prova_campo": [
+6,
+6
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:crioceris_asparagi",
+"nome": "Criocera dell'asparago (Crioceris asparagi) (Crioceris asparagi)",
+"train": 193,
+"campo": 193,
+"fonte_principale": "inat_calabria",
+"quota": 0.83,
+"colture_campo": {},
+"prova_campo": [
+7,
+7
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:cryptoblabes_gnidiella",
+"nome": "Tignola rigata (Cryptoblabes gnidiella)",
+"train": 78,
+"campo": 78,
+"fonte_principale": "inat_calabria",
+"quota": 0.91,
+"colture_campo": {},
+"prova_campo": [
+0,
+1
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:cryptolaemus_montrouzieri",
+"nome": "Criptolemo, coccinella predatrice del cotonello (larve cerose bianche) (Cryptolaemus montrouzieri)",
+"train": 182,
+"campo": 182,
+"fonte_principale": "inat_calabria",
+"quota": 0.92,
+"colture_campo": {},
+"prova_campo": [
+1,
+2
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:curculio_elephas",
+"nome": "Balanino delle castagne (Curculio elephas)",
+"train": 164,
+"campo": 164,
+"fonte_principale": "inat_calabria",
+"quota": 0.99,
+"colture_campo": {},
+"prova_campo": [
+3,
+4
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:cydia_pomonella",
+"nome": "Carpocapsa (Cydia pomonella)",
+"train": 465,
+"campo": 465,
+"fonte_principale": "observation",
+"quota": 0.53,
+"colture_campo": {},
+"prova_campo": [
+29,
+32
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:cydia_splendana",
+"nome": "Tortrice tardiva delle castagne (Cydia splendana)",
+"train": 185,
+"campo": 185,
+"fonte_principale": "inat_calabria",
+"quota": 0.95,
+"colture_campo": {},
+"prova_campo": [
+1,
+2
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:dasineura_oleae",
+"nome": "Cecidomia delle foglie dell'olivo (Dasineura oleae)",
+"train": 9,
+"campo": 9,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 9 foto di campo"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "inat:delia_antiqua",
+"nome": "Mosca della cipolla (Delia antiqua) (Delia antiqua)",
+"train": 18,
+"campo": 18,
+"fonte_principale": "bugwood",
+"quota": 0.94,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 18 foto di campo"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "inat:delia_radicum",
+"nome": "Mosca del cavolo (Delia radicum) (Delia radicum)",
+"train": 12,
+"campo": 12,
+"fonte_principale": "inat_calabria",
+"quota": 0.92,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 12 foto di campo"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "inat:deroceras_reticulatum",
+"nome": "Limaccia grigia (Deroceras reticulatum) (Deroceras reticulatum)",
+"train": 166,
+"campo": 166,
+"fonte_principale": "inat_calabria",
+"quota": 0.93,
+"colture_campo": {},
+"prova_campo": [
+8,
+10
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:dialeurodes_citri",
+"nome": "Aleurodide degli agrumi (Dialeurodes citri)",
+"train": 15,
+"campo": 15,
+"fonte_principale": "bugwood",
+"quota": 0.6,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 15 foto di campo"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "inat:diaphorina_citri",
+"nome": "Psilla asiatica degli agrumi (Diaphorina citri, vettore del greening, da quarantena) (Diaphorina citri)",
+"train": 226,
+"campo": 226,
+"fonte_principale": "inat_calabria",
+"quota": 0.73,
+"colture_campo": {},
+"prova_campo": [
+2,
+4
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:drosophila_suzukii",
+"nome": "Moscerino dei piccoli frutti (Drosophila suzukii)",
+"train": 401,
+"campo": 401,
+"fonte_principale": "observation",
+"quota": 0.56,
+"colture_campo": {},
+"prova_campo": [
+43,
+43
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:dryocosmus_kuriphilus",
+"nome": "Cinipide galligeno del castagno (Dryocosmus kuriphilus)",
+"train": 198,
+"campo": 198,
+"fonte_principale": "inat_calabria",
+"quota": 0.83,
+"colture_campo": {},
+"prova_campo": [
+1,
+1
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:dysaphis_plantaginea",
+"nome": "Afide grigio del melo (Dysaphis plantaginea)",
+"train": 40,
+"campo": 40,
+"fonte_principale": "inat_calabria",
+"quota": 0.62,
+"colture_campo": {},
+"prova_campo": [
+4,
+4
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:empoasca_vitis",
+"nome": "Cicalina verde della vite (Empoasca vitis)",
+"train": 249,
+"campo": 249,
+"fonte_principale": "inat_calabria",
+"quota": 0.64,
+"colture_campo": {},
+"prova_campo": [
+23,
+23
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:encyrtidae",
+"nome": "Encirtidi, parassitoidi di cocciniglie e cotonello (Encyrtidae)",
+"train": 157,
+"campo": 157,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+7,
+7
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:episyrphus_balteatus",
+"nome": "Sirfide (larve predatrici di afidi) (Episyrphus balteatus)",
+"train": 155,
+"campo": 155,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+5,
+5
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:epitrix",
+"nome": "Altiche della patata (Epitrix) (Epitrix)",
+"train": 154,
+"campo": 154,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+6,
+7
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:eriophyes_pyri",
+"nome": "Eriofide vescicoloso del pero (Eriophyes pyri) (Eriophyes pyri)",
+"train": 166,
+"campo": 166,
+"fonte_principale": "inat_calabria",
+"quota": 0.99,
+"colture_campo": {},
+"prova_campo": [
+4,
+4
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:eriosoma_lanigerum",
+"nome": "Afide lanigero del melo (Eriosoma lanigerum)",
+"train": 266,
+"campo": 266,
+"fonte_principale": "inat_calabria",
+"quota": 0.62,
+"colture_campo": {},
+"prova_campo": [
+4,
+4
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:euphyllura_olivina",
+"nome": "Cotonello dell'olivo (Euphyllura olivina)",
+"train": 175,
+"campo": 175,
+"fonte_principale": "inat_calabria",
+"quota": 0.48,
+"colture_campo": {
+"olea_europaea": 3
+},
+"prova_campo": [
+2,
+2
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:eupoecilia_ambiguella",
+"nome": "Tignola della vite (Eupoecilia ambiguella)",
+"train": 61,
+"campo": 61,
+"fonte_principale": "inat_calabria",
+"quota": 0.92,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:exochomus_quadripustulatus",
+"nome": "Esocomo, coccinella predatrice di cocciniglie e afidi (Exochomus quadripustulatus)",
+"train": 165,
+"campo": 165,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+3,
+5
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:forficula_auricularia",
+"nome": "Forficola (Forficula auricularia) (Forficula auricularia)",
+"train": 225,
+"campo": 225,
+"fonte_principale": "inat_calabria",
+"quota": 0.76,
+"colture_campo": {},
+"prova_campo": [
+3,
+3
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:frankliniella_occidentalis",
+"nome": "Tripide occidentale dei fiori (Frankliniella occidentalis)",
+"train": 53,
+"campo": 53,
+"fonte_principale": "bugwood",
+"quota": 0.6,
+"colture_campo": {
+"solanum_lycopersicum": 1
+},
+"prova_campo": [
+2,
+6
+],
+"motivi": [
+"riconosciuta 2/6 sulle foto di campo di prova"
+],
+"priorita": 1
+},
+{
+"lettore": "pest",
+"classe": "inat:gonocerus_acuteangulatus",
+"nome": "Cimice del nocciolo (Gonocerus acuteangulatus) (Gonocerus acuteangulatus)",
+"train": 163,
+"campo": 163,
+"fonte_principale": "inat_calabria",
+"quota": 0.99,
+"colture_campo": {},
+"prova_campo": [
+5,
+5
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:grapholita_funebrana",
+"nome": "Cidia del susino (Grapholita funebrana) (Grapholita funebrana)",
+"train": 174,
+"campo": 174,
+"fonte_principale": "inat_calabria",
+"quota": 0.98,
+"colture_campo": {},
+"prova_campo": [
+1,
+3
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:grapholita_molesta",
+"nome": "Tignola orientale del pesco (Grapholita molesta)",
+"train": 57,
+"campo": 57,
+"fonte_principale": "inat_calabria",
+"quota": 0.56,
+"colture_campo": {},
+"prova_campo": [
+1,
+3
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:halyomorpha_halys",
+"nome": "Cimice asiatica (Halyomorpha halys)",
+"train": 454,
+"campo": 454,
+"fonte_principale": "observation",
+"quota": 0.53,
+"colture_campo": {},
+"prova_campo": [
+56,
+58
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:harmonia_axyridis",
+"nome": "Coccinella arlecchino (predatrice di afidi, adulti e larve) (Harmonia axyridis)",
+"train": 268,
+"campo": 268,
+"fonte_principale": "inat_calabria",
+"quota": 0.63,
+"colture_campo": {},
+"prova_campo": [
+20,
+24
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:helicoverpa_armigera",
+"nome": "Nottua del pomodoro (Helicoverpa armigera)",
+"train": 435,
+"campo": 435,
+"fonte_principale": "observation",
+"quota": 0.54,
+"colture_campo": {},
+"prova_campo": [
+24,
+26
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:hippodamia_variegata",
+"nome": "Coccinella variabile (predatrice di afidi) (Hippodamia variegata)",
+"train": 168,
+"campo": 168,
+"fonte_principale": "inat_calabria",
+"quota": 0.93,
+"colture_campo": {},
+"prova_campo": [
+2,
+6
+],
+"motivi": [
+"riconosciuta 2/6 sulle foto di campo di prova"
+],
+"priorita": 1
+},
+{
+"lettore": "pest",
+"classe": "inat:hoplocampa_flava",
+"nome": "Tentredine del susino (Hoplocampa flava) (Hoplocampa flava)",
+"train": 18,
+"campo": 18,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+1,
+1
+],
+"motivi": [
+"solo 18 foto di campo"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "inat:hyalopterus_pruni",
+"nome": "Afide farinoso del susino (Hyalopterus pruni)",
+"train": 111,
+"campo": 111,
+"fonte_principale": "inat_calabria",
+"quota": 0.93,
+"colture_campo": {},
+"prova_campo": [
+3,
+3
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:hylesinus_oleiperda",
+"nome": "Ilesino dell'olivo (Hylesinus oleiperda) (Hylesinus oleiperda)",
+"train": 8,
+"campo": 8,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+1,
+3
+],
+"motivi": [
+"solo 8 foto di campo"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "inat:icerya_purchasi",
+"nome": "Cocciniglia cotonosa australiana (Icerya purchasi)",
+"train": 648,
+"campo": 221,
+"fonte_principale": "ip102",
+"quota": 0.66,
+"colture_campo": {},
+"prova_campo": [
+6,
+6
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:lepidosaphes_beckii",
+"nome": "Cocciniglia a virgola degli agrumi (Lepidosaphes beckii)",
+"train": 53,
+"campo": 53,
+"fonte_principale": "inat_calabria",
+"quota": 0.91,
+"colture_campo": {},
+"prova_campo": [
+2,
+3
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:leptinotarsa_decemlineata",
+"nome": "Dorifora della patata (Leptinotarsa decemlineata)",
+"train": 481,
+"campo": 481,
+"fonte_principale": "observation",
+"quota": 0.48,
+"colture_campo": {},
+"prova_campo": [
+38,
+39
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:leucoptera_malifoliella",
+"nome": "Cemiostoma (Leucoptera malifoliella) (Leucoptera malifoliella)",
+"train": 118,
+"campo": 118,
+"fonte_principale": "inat_calabria",
+"quota": 0.93,
+"colture_campo": {},
+"prova_campo": [
+4,
+4
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:lichtensia_viburni",
+"nome": "Cocciniglia del viburno sull'olivo (Lichtensia viburni) (Lichtensia viburni)",
+"train": 28,
+"campo": 28,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+2,
+4
+],
+"motivi": [
+"solo 28 foto di campo"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "inat:linepithema_humile",
+"nome": "Formica argentina (Linepithema humile) (Linepithema humile)",
+"train": 195,
+"campo": 195,
+"fonte_principale": "inat_calabria",
+"quota": 0.86,
+"colture_campo": {},
+"prova_campo": [
+2,
+2
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:liriomyza_huidobrensis",
+"nome": "Minatrice serpentina delle orticole (Liriomyza huidobrensis) (Liriomyza huidobrensis)",
+"train": 16,
+"campo": 16,
+"fonte_principale": "bugwood",
+"quota": 0.56,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 16 foto di campo"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "inat:liriomyza_trifolii",
+"nome": "Minatrice fogliare americana (Liriomyza trifolii) (Liriomyza trifolii)",
+"train": 75,
+"campo": 75,
+"fonte_principale": "bugwood",
+"quota": 0.88,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:lobesia_botrana",
+"nome": "Tignoletta della vite (Lobesia botrana)",
+"train": 304,
+"campo": 304,
+"fonte_principale": "inat_calabria",
+"quota": 0.51,
+"colture_campo": {
+"vitis_vinifera": 1
+},
+"prova_campo": [
+12,
+15
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:macrolophus_pygmaeus",
+"nome": "Macrolofo, miride predatore di aleurodidi e tuta (Macrolophus pygmaeus)",
+"train": 48,
+"campo": 48,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:macrosiphum_euphorbiae",
+"nome": "Afide verde della patata (Macrosiphum euphorbiae) (Macrosiphum euphorbiae)",
+"train": 179,
+"campo": 179,
+"fonte_principale": "inat_calabria",
+"quota": 0.88,
+"colture_campo": {},
+"prova_campo": [
+2,
+2
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:mamestra_brassicae",
+"nome": "Nottua del cavolo (Mamestra brassicae) (Mamestra brassicae)",
+"train": 685,
+"campo": 174,
+"fonte_principale": "ip102",
+"quota": 0.75,
+"colture_campo": {},
+"prova_campo": [
+4,
+6
+],
+"motivi": [
+"75% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "inat:metcalfa_pruinosa",
+"nome": "Metcalfa (Metcalfa pruinosa)",
+"train": 423,
+"campo": 423,
+"fonte_principale": "observation",
+"quota": 0.61,
+"colture_campo": {},
+"prova_campo": [
+33,
+35
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:monosteira_unicostata",
+"nome": "Cimicetta del mandorlo (Monosteira unicostata) (Monosteira unicostata)",
+"train": 165,
+"campo": 165,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+3,
+3
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:myzus_cerasi",
+"nome": "Afide nero del ciliegio (Myzus cerasi) (Myzus cerasi)",
+"train": 163,
+"campo": 163,
+"fonte_principale": "inat_calabria",
+"quota": 0.95,
+"colture_campo": {},
+"prova_campo": [
+5,
+5
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:myzus_persicae",
+"nome": "Afide verde del pesco (Myzus persicae)",
+"train": 238,
+"campo": 238,
+"fonte_principale": "bugwood",
+"quota": 0.56,
+"colture_campo": {},
+"prova_campo": [
+1,
+3
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:nabis",
+"nome": "Nabide predatore (Nabis)",
+"train": 166,
+"campo": 166,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+7,
+7
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:nesidiocoris_tenuis",
+"nome": "Nesidiocoris, miride predatore di aleurodidi e tuta (Nesidiocoris tenuis)",
+"train": 76,
+"campo": 76,
+"fonte_principale": "inat_calabria",
+"quota": 0.95,
+"colture_campo": {},
+"prova_campo": [
+1,
+1
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:nezara_viridula",
+"nome": "Cimice verde (Nezara viridula)",
+"train": 278,
+"campo": 278,
+"fonte_principale": "inat_calabria",
+"quota": 0.6,
+"colture_campo": {},
+"prova_campo": [
+3,
+3
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:orgyia_antiqua",
+"nome": "Orgia (Orgyia antiqua) (Orgyia antiqua)",
+"train": 161,
+"campo": 161,
+"fonte_principale": "inat_calabria",
+"quota": 0.93,
+"colture_campo": {},
+"prova_campo": [
+3,
+3
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:orius",
+"nome": "Orius, antocoride predatore di tripidi (Orius)",
+"train": 158,
+"campo": 158,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+6,
+6
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:ostrinia_nubilalis",
+"nome": "Piralide del mais (Ostrinia nubilalis)",
+"train": 1539,
+"campo": 524,
+"fonte_principale": "ip102",
+"quota": 0.66,
+"colture_campo": {},
+"prova_campo": [
+23,
+24
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:otiorhynchus_cribricollis",
+"nome": "Oziorrinco dell'olivo (Otiorhynchus cribricollis)",
+"train": 168,
+"campo": 168,
+"fonte_principale": "inat_calabria",
+"quota": 0.95,
+"colture_campo": {},
+"prova_campo": [
+3,
+3
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:palomena_prasina",
+"nome": "Cimice verde dei boschi (Palomena prasina) (Palomena prasina)",
+"train": 147,
+"campo": 147,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+9,
+9
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:palpita_vitrealis",
+"nome": "Margaronia (Palpita vitrealis)",
+"train": 403,
+"campo": 403,
+"fonte_principale": "observation",
+"quota": 0.58,
+"colture_campo": {},
+"prova_campo": [
+41,
+43
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:pandemis_cerasana",
+"nome": "Pandemis (Pandemis cerasana) (Pandemis cerasana)",
+"train": 167,
+"campo": 167,
+"fonte_principale": "inat_calabria",
+"quota": 0.97,
+"colture_campo": {},
+"prova_campo": [
+2,
+2
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:panonychus_citri",
+"nome": "Ragnetto rosso degli agrumi (Panonychus citri)",
+"train": 228,
+"campo": 12,
+"fonte_principale": "ip102",
+"quota": 0.95,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 12 foto di campo",
+"95% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "inat:parlatoria_oleae",
+"nome": "Cocciniglia grigia dell'olivo (Parlatoria oleae) (Parlatoria oleae)",
+"train": 42,
+"campo": 42,
+"fonte_principale": "bugwood",
+"quota": 0.93,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:philaenus_spumarius",
+"nome": "Sputacchina (vettore di Xylella) (Philaenus spumarius)",
+"train": 398,
+"campo": 398,
+"fonte_principale": "observation",
+"quota": 0.6,
+"colture_campo": {},
+"prova_campo": [
+40,
+42
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:phloeotribus_scarabaeoides",
+"nome": "Fleotribo dell'olivo (Phloeotribus scarabaeoides)",
+"train": 40,
+"campo": 40,
+"fonte_principale": "bugwood",
+"quota": 0.65,
+"colture_campo": {},
+"prova_campo": [
+0,
+1
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:phthorimaea_absoluta",
+"nome": "Tignola del pomodoro (Tuta absoluta) (Phthorimaea absoluta)",
+"train": 249,
+"campo": 249,
+"fonte_principale": "inat_calabria",
+"quota": 0.59,
+"colture_campo": {},
+"prova_campo": [
+22,
+28
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:phthorimaea_operculella",
+"nome": "Tignola della patata (Phthorimaea operculella) (Phthorimaea operculella)",
+"train": 61,
+"campo": 61,
+"fonte_principale": "bugwood",
+"quota": 0.51,
+"colture_campo": {},
+"prova_campo": [
+1,
+5
+],
+"motivi": [
+"riconosciuta 1/5 sulle foto di campo di prova"
+],
+"priorita": 1
+},
+{
+"lettore": "pest",
+"classe": "inat:phyllocnistis_citrella",
+"nome": "Minatrice serpentina degli agrumi (Phyllocnistis citrella)",
+"train": 476,
+"campo": 236,
+"fonte_principale": "ip102",
+"quota": 0.5,
+"colture_campo": {},
+"prova_campo": [
+2,
+2
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:phyllonorycter_blancardella",
+"nome": "Litocollete del melo (Phyllonorycter blancardella) (Phyllonorycter blancardella)",
+"train": 68,
+"campo": 68,
+"fonte_principale": "inat_calabria",
+"quota": 0.97,
+"colture_campo": {},
+"prova_campo": [
+1,
+1
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:phyllotreta",
+"nome": "Altiche delle crucifere (Phyllotreta) (Phyllotreta)",
+"train": 158,
+"campo": 158,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+3,
+3
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:phytoseiidae",
+"nome": "Fitoseidi, acari predatori (Amblyseius, Neoseiulus, Typhlodromus) (Phytoseiidae)",
+"train": 5,
+"campo": 5,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+1
+],
+"motivi": [
+"solo 5 foto di campo"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "inat:pieris_brassicae",
+"nome": "Cavolaia (Pieris brassicae) (Pieris brassicae)",
+"train": 188,
+"campo": 188,
+"fonte_principale": "inat_calabria",
+"quota": 0.85,
+"colture_campo": {
+"brassica_oleracea_italica": 1
+},
+"prova_campo": [
+2,
+2
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:planococcus_citri",
+"nome": "Cotonello degli agrumi (Planococcus citri)",
+"train": 108,
+"campo": 108,
+"fonte_principale": "inat_calabria",
+"quota": 0.45,
+"colture_campo": {},
+"prova_campo": [
+1,
+2
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:planococcus_ficus",
+"nome": "Cocciniglia farinosa della vite (Planococcus ficus)",
+"train": 8,
+"campo": 8,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+1
+],
+"motivi": [
+"solo 8 foto di campo"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "inat:plutella_xylostella",
+"nome": "Tignola delle crucifere (Plutella xylostella) (Plutella xylostella)",
+"train": 232,
+"campo": 232,
+"fonte_principale": "inat_calabria",
+"quota": 0.69,
+"colture_campo": {},
+"prova_campo": [
+8,
+8
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:podisus_maculiventris",
+"nome": "Pentatomide predatore di larve (Podisus maculiventris)",
+"train": 179,
+"campo": 179,
+"fonte_principale": "inat_calabria",
+"quota": 0.9,
+"colture_campo": {},
+"prova_campo": [
+9,
+11
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:pollinia_pollini",
+"nome": "Cocciniglia dell'olivo (Pollinia pollini) (Pollinia pollini)",
+"train": 8,
+"campo": 8,
+"fonte_principale": "bugwood",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+1
+],
+"motivi": [
+"solo 8 foto di campo"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "inat:popillia_japonica",
+"nome": "Coleottero giapponese (Popillia japonica, da quarantena) (Popillia japonica)",
+"train": 382,
+"campo": 382,
+"fonte_principale": "bugwood",
+"quota": 0.59,
+"colture_campo": {},
+"prova_campo": [
+38,
+38
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:prays_oleae",
+"nome": "Tignola dell'olivo (Prays oleae)",
+"train": 59,
+"campo": 59,
+"fonte_principale": "inat_calabria",
+"quota": 0.69,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:propylea_quatuordecimpunctata",
+"nome": "Coccinella a quattordici punti (predatrice di afidi) (Propylea quatuordecimpunctata)",
+"train": 171,
+"campo": 171,
+"fonte_principale": "inat_calabria",
+"quota": 0.92,
+"colture_campo": {},
+"prova_campo": [
+9,
+9
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:pseudaulacaspis_pentagona",
+"nome": "Cocciniglia bianca del pesco (e del kiwi) (Pseudaulacaspis pentagona)",
+"train": 55,
+"campo": 55,
+"fonte_principale": "inat_calabria",
+"quota": 0.62,
+"colture_campo": {},
+"prova_campo": [
+2,
+3
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:rhagoletis_cerasi",
+"nome": "Mosca delle ciliegie (Rhagoletis cerasi)",
+"train": 309,
+"campo": 309,
+"fonte_principale": "inat_calabria",
+"quota": 0.53,
+"colture_campo": {},
+"prova_campo": [
+29,
+30
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:rhynchophorus_ferrugineus",
+"nome": "Punteruolo rosso delle palme (Rhynchophorus ferrugineus)",
+"train": 172,
+"campo": 172,
+"fonte_principale": "inat_calabria",
+"quota": 0.94,
+"colture_campo": {},
+"prova_campo": [
+3,
+4
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:rodolia_cardinalis",
+"nome": "Rodolia, coccinella predatrice dell'Icerya (Rodolia cardinalis)",
+"train": 160,
+"campo": 160,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+3,
+3
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:saissetia_oleae",
+"nome": "Cocciniglia mezzo grano di pepe (Saissetia oleae)",
+"train": 226,
+"campo": 226,
+"fonte_principale": "inat_calabria",
+"quota": 0.66,
+"colture_campo": {
+"olea_europaea": 2
+},
+"prova_campo": [
+14,
+14
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:scaphoideus_titanus",
+"nome": "Cicalina della flavescenza dorata (Scaphoideus titanus)",
+"train": 117,
+"campo": 117,
+"fonte_principale": "inat_calabria",
+"quota": 0.97,
+"colture_campo": {},
+"prova_campo": [
+6,
+7
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:scolytus_rugulosus",
+"nome": "Piccolo scolitide dei fruttiferi (Scolytus rugulosus) (Scolytus rugulosus)",
+"train": 48,
+"campo": 48,
+"fonte_principale": "bugwood",
+"quota": 0.62,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:sphaerophoria_scripta",
+"nome": "Sirfide Sphaerophoria (larve predatrici di afidi) (Sphaerophoria scripta)",
+"train": 169,
+"campo": 169,
+"fonte_principale": "inat_calabria",
+"quota": 0.99,
+"colture_campo": {},
+"prova_campo": [
+2,
+2
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:spodoptera_exigua",
+"nome": "Nottua piccola (Spodoptera exigua) (Spodoptera exigua)",
+"train": 1456,
+"campo": 495,
+"fonte_principale": "ip102",
+"quota": 0.66,
+"colture_campo": {},
+"prova_campo": [
+14,
+18
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:spodoptera_frugiperda",
+"nome": "Nottua americana del mais (Spodoptera frugiperda, da quarantena) (Spodoptera frugiperda)",
+"train": 567,
+"campo": 567,
+"fonte_principale": "inat_calabria",
+"quota": 0.74,
+"colture_campo": {},
+"prova_campo": [
+14,
+15
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:spodoptera_littoralis",
+"nome": "Nottua mediterranea (Spodoptera littoralis) (Spodoptera littoralis)",
+"train": 400,
+"campo": 400,
+"fonte_principale": "observation",
+"quota": 0.54,
+"colture_campo": {
+"solanum_lycopersicum": 2
+},
+"prova_campo": [
+30,
+32
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:stethorus_punctillum",
+"nome": "Stetoro, piccola coccinella predatrice di acari (Stethorus punctillum)",
+"train": 149,
+"campo": 149,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+6,
+6
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:tetranychus_urticae",
+"nome": "Ragnetto rosso comune (Tetranychus urticae)",
+"train": 561,
+"campo": 245,
+"fonte_principale": "ip102",
+"quota": 0.56,
+"colture_campo": {},
+"prova_campo": [
+9,
+15
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:thrips_tabaci",
+"nome": "Tripide della cipolla e del tabacco (Thrips tabaci) (Thrips tabaci)",
+"train": 71,
+"campo": 71,
+"fonte_principale": "bugwood",
+"quota": 0.99,
+"colture_campo": {},
+"prova_campo": [
+0,
+2
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:toxoptera_aurantii",
+"nome": "Afide nero degli agrumi (Toxoptera aurantii)",
+"train": 154,
+"campo": 22,
+"fonte_principale": "ip102",
+"quota": 0.86,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 22 foto di campo",
+"86% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "inat:trialeurodes_vaporariorum",
+"nome": "Mosca bianca delle serre (Trialeurodes vaporariorum)",
+"train": 525,
+"campo": 113,
+"fonte_principale": "ip102",
+"quota": 0.78,
+"colture_campo": {},
+"prova_campo": [
+2,
+5
+],
+"motivi": [
+"riconosciuta 2/5 sulle foto di campo di prova",
+"78% da ip102"
+],
+"priorita": 1
+},
+{
+"lettore": "pest",
+"classe": "inat:trioza_erytreae",
+"nome": "Psilla africana degli agrumi (Trioza erytreae, vettore del greening, da quarantena) (Trioza erytreae)",
+"train": 32,
+"campo": 32,
+"fonte_principale": "inat_calabria",
+"quota": 0.78,
+"colture_campo": {},
+"prova_campo": [
+2,
+5
+],
+"motivi": [
+"riconosciuta 2/5 sulle foto di campo di prova",
+"solo 32 foto di campo"
+],
+"priorita": 1
+},
+{
+"lettore": "pest",
+"classe": "inat:udea_ferrugalis",
+"nome": "Piralide delle orticole (Udea ferrugalis) (Udea ferrugalis)",
+"train": 161,
+"campo": 161,
+"fonte_principale": "inat_calabria",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+7,
+7
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "inat:zeuzera_pyrina",
+"nome": "Rodilegno giallo (Zeuzera pyrina)",
+"train": 392,
+"campo": 392,
+"fonte_principale": "observation",
+"quota": 0.56,
+"colture_campo": {},
+"prova_campo": [
+48,
+48
+],
+"motivi": [],
+"priorita": null
+},
+{
+"lettore": "pest",
+"classe": "ip102_001",
+"nome": "Piralide arrotolatrice delle foglie del riso (Cnaphalocrocis medinalis)",
+"train": 668,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_002",
+"nome": "Bruco defogliatore del riso (Naranga aenescens)",
+"train": 288,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_003",
+"nome": "Mosca minatrice del fusto del riso",
+"train": 152,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_004",
+"nome": "Piralide del riso (Chilo suppressalis)",
+"train": 627,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_005",
+"nome": "Piralide gialla del riso (Scirpophaga incertulas)",
+"train": 293,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_006",
+"nome": "Cecidomia galligena del riso (Orseolia oryzae)",
+"train": 284,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_007",
+"nome": "Mosca del fusto del riso (Chlorops oryzae)",
+"train": 213,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_008",
+"nome": "Cicalina bruna del riso (Nilaparvata lugens)",
+"train": 492,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_009",
+"nome": "Cicalina dal dorso bianco del riso (Sogatella furcifera)",
+"train": 529,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_010",
+"nome": "Piccola cicalina bruna (Laodelphax striatellus)",
+"train": 325,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_011",
+"nome": "Punteruolo acquatico del riso (Lissorhoptrus oryzophilus)",
+"train": 511,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_012",
+"nome": "Cicalina verde del riso (Nephotettix)",
+"train": 229,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_013",
+"nome": "Tripide del riso",
+"train": 91,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_014",
+"nome": "Fitofago delle cariossidi del riso",
+"train": 242,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_015",
+"nome": "Larve di scarabeidi (vermi bianchi)",
+"train": 509,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_016",
+"nome": "Grillotalpa (Gryllotalpa)",
+"train": 986,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_018",
+"nome": "Falena dal margine bianco",
+"train": 82,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_020",
+"nome": "Grande nottua terricola (Agrotis)",
+"train": 292,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_024",
+"nome": "Nottua (Mythimna)",
+"train": 627,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_025",
+"nome": "Afidi",
+"train": 2456,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_026",
+"nome": "Cetonia asiatica (Protaetia brevitarsis)",
+"train": 338,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_027",
+"nome": "Piralide del pesco e del mais (Conogethes punctiferalis)",
+"train": 403,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_028",
+"nome": "Afide della spiga (Sitobion avenae)",
+"train": 384,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_029",
+"nome": "Afide dei cereali (Schizaphis graminum)",
+"train": 179,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_030",
+"nome": "Afide del ciliegio a grappolo e dell'avena (Rhopalosiphum padi)",
+"train": 422,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_031",
+"nome": "Cecidomia del frumento (Sitodiplosis mosellana)",
+"train": 283,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_032",
+"nome": "Acaro dei cereali (Penthaleus major)",
+"train": 133,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_033",
+"nome": "Acaro dei cereali (Petrobia latens)",
+"train": 143,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_034",
+"nome": "Tripide del frumento (Haplothrips tritici)",
+"train": 168,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_035",
+"nome": "Tentredine del frumento (Cephus)",
+"train": 196,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_036",
+"nome": "Mosca minatrice dei cereali (Cerodonta denticornis)",
+"train": 76,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_037",
+"nome": "Mosca della barbabietola (Pegomya)",
+"train": 55,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_038",
+"nome": "Altiche",
+"train": 471,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_041",
+"nome": "Mosche minatrici della barbabietola",
+"train": 179,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_042",
+"nome": "Piralide della barbabietola (Loxostege sticticalis)",
+"train": 160,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_043",
+"nome": "Cleono della barbabietola",
+"train": 182,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_044",
+"nome": "Maggiolino asiatico (Serica orientalis)",
+"train": 104,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_045",
+"nome": "Fitonomo dell'erba medica (Hypera postica)",
+"train": 309,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_046",
+"nome": "Nottua del lino",
+"train": 639,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_047",
+"nome": "Miride dell'erba medica (Adelphocoris lineolatus)",
+"train": 386,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_048",
+"nome": "Ligo (Lygus lineolaris)",
+"train": 484,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_049",
+"nome": "Cavallette e locuste",
+"train": 835,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_050",
+"nome": "Meloide (Lytta polita)",
+"train": 388,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_051",
+"nome": "Meloide delle leguminose (Epicauta)",
+"train": 844,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_052",
+"nome": "Meloidi",
+"train": 1137,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_053",
+"nome": "Afide maculato dell'erba medica (Therioaphis maculata)",
+"train": 148,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_054",
+"nome": "Tripide del ginestrino (Odontothrips loti)",
+"train": 103,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_055",
+"nome": "Tripidi",
+"train": 522,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_056",
+"nome": "Calcide dei semi di erba medica (Bruchophagus roddi)",
+"train": 95,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_057",
+"nome": "Pieride (Pieris canidia)",
+"train": 281,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_058",
+"nome": "Miride verde (Apolygus lucorum)",
+"train": 219,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+1,
+1
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_059",
+"nome": "Limacodidi",
+"train": 840,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_060",
+"nome": "Fillossera della vite (Viteus vitifoliae)",
+"train": 192,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_062",
+"nome": "Acaro falso ragno (Brevipalpus lewisi)",
+"train": 14,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_063",
+"nome": "Crisomelide della vite (Oides decempunctata)",
+"train": 169,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_064",
+"nome": "Acaro tarsonemide (Polyphagotarsonemus latus)",
+"train": 48,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_065",
+"nome": "Cocciniglia farinosa (Pseudococcus comstocki)",
+"train": 183,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_066",
+"nome": "Sesia della vite (Parathrene regalis)",
+"train": 84,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_067",
+"nome": "Sfinge della vite (Ampelophaga)",
+"train": 458,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_068",
+"nome": "Fulgoride maculato (Lycorma delicatula)",
+"train": 3185,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_069",
+"nome": "Cerambicide (Xylotrechus)",
+"train": 690,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_070",
+"nome": "Cicalina verde (Cicadella viridis)",
+"train": 767,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_071",
+"nome": "Miridi",
+"train": 3048,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_073",
+"nome": "Cicalina della vite (Erythroneura apicalis)",
+"train": 42,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_074",
+"nome": "Macaone asiatico degli agrumi (Papilio xuthus)",
+"train": 269,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_076",
+"nome": "Eriofide rugginoso degli agrumi (Phyllocoptruta oleivora)",
+"train": 100,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_078",
+"nome": "Cocciniglia degli agrumi (Unaspis yanonensis)",
+"train": 246,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_079",
+"nome": "Cocciniglia cerosa rossa (Ceroplastes rubens)",
+"train": 145,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_080",
+"nome": "Crisonfalo (Chrysomphalus aonidum)",
+"train": 126,
+"campo": 2,
+"fonte_principale": "ip102",
+"quota": 0.98,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 2 foto di campo",
+"98% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_081",
+"nome": "Cocciniglia nera (Parlatoria ziziphi)",
+"train": 44,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_082",
+"nome": "Cocciniglia farinosa (Nipaecoccus viridis)",
+"train": 59,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_084",
+"nome": "Mosca degli agrumi cinese (Bactrocera minax)",
+"train": 226,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_086",
+"nome": "Mosca degli agrumi giapponese (Bactrocera tsuneonis)",
+"train": 89,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_087",
+"nome": "Nottua asiatica del cotone (Spodoptera litura)",
+"train": 790,
+"campo": 8,
+"fonte_principale": "ip102",
+"quota": 0.99,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 8 foto di campo",
+"99% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_088",
+"nome": "Nottua succhiatrice dei frutti (Adris tyrannus)",
+"train": 184,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_090",
+"nome": "Afide bruno degli agrumi (Toxoptera citricida)",
+"train": 111,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_093",
+"nome": "Tripide del peperoncino (Scirtothrips dorsalis)",
+"train": 480,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_094",
+"nome": "Cecidomia (Dasineura)",
+"train": 300,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_095",
+"nome": "Cicalina flatide (Lawana imitata)",
+"train": 344,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_096",
+"nome": "Cicalina flatide (Salurnis marginella)",
+"train": 292,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_097",
+"nome": "Punteruolo tagliafoglie del mango (Deporaus marginatus)",
+"train": 126,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_098",
+"nome": "Nottua minatrice dei germogli del mango (Chlumetia transversa)",
+"train": 183,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_099",
+"nome": "Cicalina del mango",
+"train": 55,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_100",
+"nome": "Cerambicide del mango (Rhytidodera bowringii)",
+"train": 333,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_101",
+"nome": "Punteruolo del mango (Sternochetus frigidus)",
+"train": 272,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+},
+{
+"lettore": "pest",
+"classe": "ip102_102",
+"nome": "Cicaline",
+"train": 3444,
+"campo": 0,
+"fonte_principale": "ip102",
+"quota": 1.0,
+"colture_campo": {},
+"prova_campo": [
+0,
+0
+],
+"motivi": [
+"solo 0 foto di campo",
+"100% da ip102"
+],
+"priorita": 2
+}
+]

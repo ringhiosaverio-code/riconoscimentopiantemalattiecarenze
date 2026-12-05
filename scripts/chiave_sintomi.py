@@ -1,0 +1,36 @@
+"""Chiave dei sintomi (configs/chiave_sintomi.yaml) per l'app: controlla le etichette contro i lettori pubblicati e
+scrive app/data/chiave_sintomi.json. Le classi assenti dal modello restano nel file (l'app le salta e usa gli
+insetti collegati): così la chiave è pronta per le classi del giro successivo.
+
+Uso: python scripts/chiave_sintomi.py
+"""
+import json
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def costruisci(readers_path=ROOT / "app/data/readers.json", out=ROOT / "app/data/chiave_sintomi.json"):
+    cfg = yaml.safe_load(open(ROOT / "configs/chiave_sintomi.yaml", encoding="utf-8"))
+    R = json.load(open(readers_path, encoding="utf-8"))
+    lab = {h: {c["label"] for c in R[h]["classes"]} for h in ("plant", "disease", "pest") if h in R}
+    avvisi = []
+    for s in cfg["segni"]:
+        for c in s.get("classi", []):
+            if c not in lab["disease"]:
+                avvisi.append(f"{s['id']}: classe {c} non nel modello")
+        for c in s.get("insetti", []):
+            if c not in lab.get("pest", set()):
+                avvisi.append(f"{s['id']}: insetto {c} non nel modello")
+        for c in s.get("colture", []):
+            if c not in lab["plant"] and not c.startswith("altro:"):
+                avvisi.append(f"{s['id']}: coltura {c} non nel lettore della coltura")
+    json.dump({"segni": cfg["segni"]}, open(out, "w", encoding="utf-8"), ensure_ascii=False)
+    return avvisi
+
+
+if __name__ == "__main__":
+    for a in costruisci():
+        print(a)
