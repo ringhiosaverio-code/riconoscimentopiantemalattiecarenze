@@ -22,6 +22,9 @@ ap.add_argument("--with-pest", action="store_true")
 ap.add_argument("--ensemble-dir", default=None, help="cartella con ensemble_<lettore>.pt")
 ap.add_argument("--disease-ft", default=None,
                 help="models/disease_ft.pt (scripts/finetune_disease.py): ramo con gli ultimi blocchi riaddestrati")
+ap.add_argument("--ft-tutto", action="store_true",
+                help="usa la fusione anche quando l'insieme dice 'healthy' (di default vale l'insieme: il ramo "
+                     "riaddestrato dà troppi falsi allarmi sulle piante sane di campo, docs/miglioramento.md §25)")
 ap.add_argument("--pest-ft", default=None, help="models/pest_ft.pt: ramo riaddestrato per gli insetti")
 ap.add_argument("--plantnet", default=None,
                 help="checkpoint Pl@ntNet PlantCLEF 2024 (DINOv2 ViT-B/14 reg4): caratteristiche per i lettori addestrati con lettori_plantnet.py")
@@ -57,7 +60,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from finetune_disease import DiseaseBranch  # noqa: E402
 
-branches, ft_w, split_of = nn.ModuleDict(), {}, {}
+branches, ft_w, split_of, sano_idx = nn.ModuleDict(), {}, {}, {}
 for h, f in (("disease", args.disease_ft), ("pest", args.pest_ft)):
     if not f or h not in heads:
         continue
@@ -67,6 +70,7 @@ for h, f in (("disease", args.disease_ft), ("pest", args.pest_ft)):
     b = DiseaseBranch(net.backbones[0], len(ft["classes"]), split_at=ft["split_at"])
     b.load_state_dict(ft["state"])
     branches[h], ft_w[h], split_of[h] = b.eval(), ft["fusion_weight"], ft["split_at"]
+    sano_idx[h] = None if args.ft_tutto or "healthy" not in ft["classes"] else list(ft["classes"]).index("healthy")
     print(f"{h}: ramo riaddestrato dal blocco {ft['split_at']}, peso nella fusione {ft['fusion_weight']}")
 
 
@@ -132,7 +136,12 @@ class Web(nn.Module):
             if h in self.ft_branches:
                 pf = torch.softmax(self.ft_branches[h](tok_at[split_of[h]], fe), dim=1)
                 w = ft_w[h]
-                p = torch.softmax(w * pf.clamp_min(1e-9).log() + (1 - w) * p.clamp_min(1e-9).log(), dim=1)
+                pm = torch.softmax(w * pf.clamp_min(1e-9).log() + (1 - w) * p.clamp_min(1e-9).log(), dim=1)
+                if sano_idx[h] is None:
+                    p = pm
+                else:  # se l'insieme dice "sana" resta la sua risposta; altrimenti il ramo sceglie la malattia
+                    sana = (p.argmax(1, keepdim=True) == sano_idx[h]).to(p.dtype)
+                    p = sana * p + (1 - sana) * pm
             outs.append(p)
         return tuple(outs)
 
