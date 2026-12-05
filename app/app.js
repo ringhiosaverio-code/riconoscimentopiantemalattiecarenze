@@ -638,6 +638,91 @@
     return '<div class="dif"><h4>Come intervenire, passo per passo</h4><ol class="passi">' + passi.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ol></div>';
   }
 
+  // Dosi per l'appezzamento: dal catalogo Gowan (dose a ettaro o a ettolitro dell'uso registrato su coltura e
+  // avversità) e dai dati del campo (ettari, acqua per ettaro, botte) calcola quanto prodotto serve in tutto,
+  // per ettaro e per ogni botte. Calcolo aritmetico: l'etichetta prevale sempre.
+  var DOSI_KEY = 'plantcare-dosi-campo';
+  function usoCatalogo(u) {
+    if (!DATA.cat || !CS) return null;
+    var pi = CS.prodotti[u.prodotto], ci = CS.colture[u.coltura] ? CS.colture[u.coltura].i : -1, best = null;
+    if (pi == null || ci < 0) return null;
+    DATA.cat.usi.forEach(function (x) {
+      if (x.p !== pi || x.c !== ci || !(x.ha || x.hl)) return;
+      var stesso = DATA.cat.testi[x.a] === u.avversita;
+      if (!best || (stesso && !best.stesso)) best = { x: x, stesso: stesso };
+    });
+    return best ? best.x : null;
+  }
+  function dosiBlock(usi) {
+    var righe = usi.map(function (u) { var x = usoCatalogo(u); return x ? { u: u, x: x } : null; }).filter(Boolean);
+    if (!righe.length) return '';
+    var h = '<div class="dif dosi-calc"><h4>Calcola le dosi per il tuo appezzamento</h4>' +
+      '<div class="row"><label>Superficie (ettari)<input class="dc-ha" type="number" min="0" step="any" inputmode="decimal" placeholder="es. 2,5"></label>' +
+      '<label>Acqua per ettaro (litri)<input class="dc-acqua" type="number" min="0" step="any" inputmode="decimal" placeholder="es. 1000"></label>' +
+      '<label>Botte (litri)<input class="dc-botte" type="number" min="0" step="any" inputmode="decimal" placeholder="es. 1000"></label></div>' +
+      '<p class="muted">1 ettaro = 10.000 m². Acqua per ettaro: di solito 800-1500 l sulle arboree a volume normale, 400-800 l sulle orticole; usa quella della tua taratura.</p>' +
+      '<div class="dc-out"></div><script type="application/json" class="dc-dati">' + JSON.stringify(righe.map(function (r) {
+        return { n: r.u.prodotto, c: r.u.coltura, a: DATA.cat.testi[r.x.a] || r.u.avversita, ha: r.x.ha || null, hl: r.x.hl || null, phi: r.x.phi, nmax: r.x.n_max || null, i: DATA.cat.usi.indexOf(r.x) };
+      })).replace(/</g, '\\u003c') + '</script></div>';
+    return h;
+  }
+  var KG = { 'kg/ha': ['kg', 1], 'g/ha': ['kg', 0.001], 'l/ha': ['l', 1], 'ml/ha': ['l', 0.001], 'kg/hl': ['kg', 1], 'g/hl': ['kg', 0.001], 'l/hl': ['l', 1], 'ml/hl': ['l', 0.001] };
+  function qta(v, u) {  // v in kg o litri
+    var r = function (x, d) { var f = Math.pow(10, d); return Math.round(x * f) / f; };
+    if (v < 1) return fmtN(r(v * 1000, v * 1000 < 10 ? 1 : 0)) + (u === 'kg' ? ' g' : ' ml');
+    return fmtN(r(v, v < 10 ? 2 : 1)) + ' ' + (u === 'kg' ? 'kg' : 'l');
+  }
+  function calcDosi(box) {
+    var dati = JSON.parse(box.querySelector('.dc-dati').textContent), out = box.querySelector('.dc-out');
+    var ha = num(box.querySelector('.dc-ha').value), acqua = num(box.querySelector('.dc-acqua').value), botte = num(box.querySelector('.dc-botte').value);
+    try { localStorage.setItem(DOSI_KEY, JSON.stringify({ ha: ha, acqua: acqua, botte: botte })); } catch (e) { /* senza memoria va bene lo stesso */ }
+    if (!(ha > 0) || !(acqua > 0)) { out.innerHTML = '<p class="muted">Scrivi ettari e acqua per ettaro: le quantità compaiono qui.</p>'; return; }
+    var vol = ha * acqua, nb = botte > 0 ? Math.ceil(vol / botte - 1e-9) : null, ultima = nb ? vol - (nb - 1) * botte : null;
+    var h = '<p><strong>Acqua in tutto: ' + fmtN(Math.round(vol)) + ' litri</strong>' + (nb ? ' = ' + nb + (nb === 1 ? ' botte' : ' botti') + ' da ' + fmtN(botte) + ' l' +
+      (nb > 1 && Math.abs(ultima - botte) > 1 ? ' (l\'ultima con ' + fmtN(Math.round(ultima)) + ' l)' : '') : '') +
+      (botte > 0 ? '; una botte piena tratta ' + fmtN(Math.round(botte / acqua * 100) / 100) + ' ha.' : '.') + '</p>';
+    h += '<p class="muted">Su ' + esc(dati[0].c) + ', per ' + esc(dati[0].a) + '. Dose minima e massima di etichetta.</p>';
+    dati.forEach(function (d, k) {
+      var usaHa = !!d.ha, r = d.ha || d.hl, cv = KG[r[2]];
+      if (!cv) return;
+      var lo = (r[3] ? r[1] : r[0]) * cv[1], hi = r[1] * cv[1];
+      var perHa = function (x) { return usaHa ? x : x * acqua / 100; };
+      var perBotte = function (x) { return usaHa ? x * botte / acqua : x * botte / 100; };
+      var rng = function (f) { var a = f(lo), b = f(hi); return a === b ? qta(a, cv[0]) : qta(a, cv[0]) + ' – ' + qta(b, cv[0]); };
+      var nota = [];
+      if (d.phi != null) nota.push('intervallo di sicurezza ' + (d.phi === 0 ? 'non necessario' : d.phi + ' giorni'));
+      if (d.nmax) nota.push('al massimo ' + d.nmax + ' trattamenti');
+      if (d.a !== dati[0].a) nota.push('uso: ' + d.a);
+      h += '<div class="dc-prod"><p><strong>' + esc(d.n) + '</strong> <span class="muted">' + esc([d.hl ? doseTxt(d.hl) : null, d.ha ? doseTxt(d.ha) : null].filter(Boolean).join(' · ')) + '</span></p>' +
+        '<div class="dc-num"><div><span class="muted">Tutto l\'appezzamento</span><strong>' + rng(function (x) { return perHa(x) * ha; }) + '</strong></div>' +
+        (botte > 0 ? '<div><span class="muted">Ogni botte piena</span><strong>' + rng(perBotte) + '</strong></div>' : '') +
+        '<div><span class="muted">Per ettaro</span><strong>' + rng(perHa) + '</strong></div></div>' +
+        (nota.length ? '<p class="muted">' + esc(nota.join('; ')) + '</p>' : '') +
+        '<p><button type="button" class="secondary dc-botte-go" data-k="' + k + '">Prepara la botte con ' + esc(d.n) + '</button></p></div>';
+    });
+    h += '<p class="muted">Usa <strong>un prodotto per trattamento</strong> (alterna i gruppi FRAC/IRAC). Dose minima e massima sono quelle dell\'etichetta per questa coltura: ' +
+      'la dose a ettaro va rispettata con qualunque volume d\'acqua. ' + esc(Sprayer.LEGAL_NOTE) + '</p>';
+    out.innerHTML = h;
+    Array.prototype.forEach.call(out.querySelectorAll('.dc-botte-go'), function (b) {
+      b.addEventListener('click', function () {
+        var d = dati[Number(b.getAttribute('data-k'))], r = d.ha || d.hl, t = TO_TANK[r[2]];
+        fillTank([{ name: d.n, dose: Math.round((r[3] ? r[1] : r[0]) * t[1] * 1000) / 1000, unit: t[0], label_max: Math.round(r[1] * t[1] * 1000) / 1000, uso: d.i }],
+          d.c, { botte: botte || null, acqua: acqua });
+      });
+    });
+  }
+  function wireDosi(root) {
+    var mem = {};
+    try { mem = JSON.parse(localStorage.getItem(DOSI_KEY) || '{}') || {}; } catch (e) { mem = {}; }
+    Array.prototype.forEach.call((root || document).querySelectorAll('.dosi-calc'), function (box) {
+      if (mem.ha) box.querySelector('.dc-ha').value = mem.ha;
+      if (mem.acqua) box.querySelector('.dc-acqua').value = mem.acqua;
+      if (mem.botte) box.querySelector('.dc-botte').value = mem.botte;
+      Array.prototype.forEach.call(box.querySelectorAll('input'), function (i) { i.addEventListener('input', function () { calcDosi(box); }); });
+      calcDosi(box);
+    });
+  }
+
   function difesaBlock(head, label, crop, plantGuess) {
     var D = DATA.difesa, e = D && D.classi[head + '|' + label];
     if (!e) return '';
@@ -709,6 +794,7 @@
           h += '</details>';
         }
         h += '<p class="muted">' + esc(g.fonte) + ', consultato il ' + esc(g.consultato) + '. ' + esc(g.avvertenza) + ' Per prodotti di altre aziende consulta la banca dati dei prodotti fitosanitari del Ministero della Salute.</p></div>';
+        h += dosiBlock(order.slice(0, 6).map(function (n) { return byP[n].p; }));
       }
     });
     var C = D.coadiuvanti;
@@ -983,8 +1069,8 @@
     passi.push(['Segni dell\'agente', c2]);
     // 3. cause possibili (insetto, malattie, carenza), con la compatibilità con la coltura
     var ip = [];
-    if (o.ci && !o.ci.utile && (o.insettoSicuro || o.conflitto)) ip.push({ nome: o.ci.name, p: o.pIns, causa: /acar|ragnet/i.test(o.ci.name) ? 'acaro' : 'insetto' });
-    if (o.daVerificare) ip.push({ nome: o.daVerificare.ci.name, p: o.daVerificare.p, causa: /acar|eriofid|erinos/i.test(o.daVerificare.ci.name) ? 'acaro' : 'insetto' });
+    if (o.ci && !o.ci.utile && (o.insettoSicuro || o.conflitto)) ip.push({ nome: o.ci.name, label: o.ci.label, p: o.pIns, causa: /acar|ragnet/i.test(o.ci.name) ? 'acaro' : 'insetto' });
+    if (o.daVerificare) ip.push({ nome: o.daVerificare.ci.name, label: o.daVerificare.ci.label, p: o.daVerificare.p, causa: /acar|eriofid|erinos/i.test(o.daVerificare.ci.name) ? 'acaro' : 'insetto' });
     if (!(o.insettoSicuro && !o.conflitto)) top(res.disease, 3).forEach(function (x) {
       var c = D[x[1]];
       if (x[0] < 0.1 || c.cause === 'sano') return;
@@ -992,7 +1078,7 @@
       var pc = cropK && c.per_coltura && c.per_coltura[cropK];  // classe generica: nome e scheda della coltura (es. PSA sul kiwi)
       // organismo da quarantena assente in Europa (lista EPPO A1): un agronomo prima esclude le cause comuni simili
       var og = c.reg != null && DATA.lab ? DATA.lab.organismi_regolamentati[c.reg] : null, assente = !!(og && /^A1/.test(og.lista_eppo || ''));
-      ip.push({ nome: pc ? pc.name : c.name, p: x[0], causa: CAUSA_LETTORE[c.cause] || null, fuori: fuori, card: (pc && pc.card) || c.card,
+      ip.push({ nome: pc ? pc.name : c.name, label: c.label, p: x[0], causa: CAUSA_LETTORE[c.cause] || null, fuori: fuori, card: (pc && pc.card) || c.card,
         assente: assente, reg: c.reg, nota: assente ? 'organismo da quarantena assente in Italia e in Europa: prima escludi le cause simili' : null });
     });
     var tf = res.deficiency ? top(res.deficiency, 1)[0] : null;
@@ -1002,7 +1088,7 @@
       // il marciume apicale (calcio) riguarda i frutti di pomodoro, peperone, melanzana e cucurbitacee
       var CALCIO = ['solanum_lycopersicum', 'capsicum_annuum', 'solanum_melongena', 'cucurbita_pepo', 'cucumis_sativus', 'malus_domestica'];
       var fuoriC = /calcio/.test(fl) && cropK && CALCIO.indexOf(cropK) < 0;
-      ip.push({ nome: F[tf[1]].name, p: pc, causa: 'nutrizionale', fuori: fuoriC, nota: fuoriC ? 'il marciume apicale da calcio riguarda pomodoro, peperone, melanzana, cucurbitacee (e la butteratura amara del melo): improbabile su ' + nomeP(cropK) : null });
+      ip.push({ nome: F[tf[1]].name, label: fl, p: pc, causa: 'nutrizionale', fuori: fuoriC, nota: fuoriC ? 'il marciume apicale da calcio riguarda pomodoro, peperone, melanzana, cucurbitacee (e la butteratura amara del melo): improbabile su ' + nomeP(cropK) : null });
     }
     // l'agronomo mette prima le cause compatibili con la coltura, poi le altre
     ip.sort(function (a, b) { return (a.fuori ? 1 : 0) - (b.fuori ? 1 : 0) || b.p - a.p; });
@@ -1131,6 +1217,29 @@
       c5 = 'diagnosi <strong>non certa</strong>: la più probabile è ' + esc(d0.nome) + ' (' + pct(d0.p) + '), ma le altre cause del passo 3 non sono escluse.';
       c6 = 'non trattare a caso: fai i controlli del passo 4; se restano dubbi, fotografa da vicino la parte colpita (anche il rovescio della foglia) o porta un campione al tecnico o al laboratorio.';
     }
+    // perché: da cosa è dedotta la diagnosi (foto, coltura, indizi), in parole semplici sotto l'esito
+    var perche = [], SCH = (DATA.quizTips || {}).schede || {}, nfP = res.nFoto || 1;
+    var segniDi = function (x) {
+      var sc = x.label && SCH[x.label], os = organo && x.card && x.card.organ_symptoms && x.card.organ_symptoms[organo];
+      return (sc && sc.guarda) || os || (x.card && x.card.symptoms) || (sc && sc.descrizione) || '';
+    };
+    var princ = o.ci && !o.conflitto && (o.insettoSicuro || o.ci.utile) ? { nome: o.ci.name, label: o.ci.label, p: o.pIns, causa: 'insetto', insetto: true } : (piantaSana || assentePrima ? null : d0);
+    if (piantaSana) perche.push('<strong>Dalla foto:</strong> il riconoscimento delle immagini non trova macchie, muffe, deformazioni, ingiallimenti o insetti tipici di una causa nota: «pianta sana» vale ' + pct(sana[0]) + (nfP > 1 ? ', unendo ' + nfP + ' foto' : '') + '.');
+    else if (princ) {
+      var come = princ.insetto ? 'il lettore degli insetti riconosce forma, colore e dimensioni di ' :
+        princ.causa === 'insetto' || princ.causa === 'acaro' ? 'il lettore delle malattie riconosce i danni tipici di ' :
+        princ.causa === 'nutrizionale' ? 'il lettore delle carenze riconosce il disegno di ingiallimenti e necrosi tipico di ' :
+        'il lettore delle malattie riconosce l\'aspetto delle lesioni (forma, colore, bordi, muffe) tipico di ';
+      perche.push('<strong>Dalla foto:</strong> ' + come + '<strong>' + esc(princ.nome) + '</strong> (' + pct(princ.p) + ')' + (nfP > 1 ? ', unendo ' + nfP + ' foto' : '') + '.');
+      var sg = segniDi(princ);
+      if (sg) perche.push('<strong>Segni di questa causa</strong> (controlla che ci siano davvero sulla tua pianta): ' + esc(sg));
+      else if (princ.causa && CONTROLLI[princ.causa]) perche.push('<strong>Come confermarlo:</strong> ' + CONTROLLI[princ.causa]);
+      var alt2 = ip.filter(function (x) { return x.nome !== princ.nome; })[0];
+      if (alt2) perche.push('<strong>Seconda ipotesi:</strong> ' + esc(alt2.nome) + ' (' + pct(alt2.p) + ')' + (alt2.p < princ.p / 2 ? ', molto meno probabile.' : ', non esclusa: guarda «Come distinguerle in campo» nel ragionamento.'));
+      if (cropK && !princ.insetto && princ.causa !== 'nutrizionale') perche.push(princ.fuori ? '<strong>Coltura:</strong> ' + esc(princ.nome) + ' di solito non è segnalata su ' + esc(nomeP(cropK)) + ': per questo è meno sicura.' : '<strong>Coltura:</strong> ' + c1 + ' La causa è compatibile con questa coltura.');
+      else perche.push('<strong>Coltura:</strong> ' + c1);
+    } else perche.push('<strong>Coltura:</strong> ' + c1);
+    indizi.forEach(function (t) { perche.push('<strong>Indizio:</strong> ' + t); });
     passi.push(['Conclusione', c5]);
     passi.push(['Cosa fare', c6]);
     // esito in alto, in parole semplici (cosa ha la pianta e cosa fare); i passi del ragionamento si aprono sotto
@@ -1138,7 +1247,9 @@
     var maiusc = function (t) { return t.replace(/^((?:<[^>]+>)*)(\S)/, function (m, a, b) { return a + b.toUpperCase(); }); };
     var etichetta = { sano: 'Nessun problema', malato: 'Problema riconosciuto', dubbio: 'Da confermare' }[tono];
     var h = '<div class="reader sintesi"><div class="verdetto ' + tono + '"><span class="v-tag">' + etichetta + '</span>' +
-      '<div class="v-cosa">' + maiusc(pulisci(c5)) + '</div><div class="v-fare"><strong>Cosa fare:</strong> ' + pulisci(c6) + '</div></div>' +
+      '<div class="v-cosa">' + maiusc(pulisci(c5)) + '</div>' +
+      (perche.length ? '<div class="v-perche"><strong>Perché lo dico e da cosa:</strong><ul>' + perche.map(function (t) { return '<li>' + pulisci(t) + '</li>'; }).join('') + '</ul></div>' : '') +
+      '<div class="v-fare"><strong>Cosa fare:</strong> ' + pulisci(c6) + '</div></div>' +
       '<details class="more ragion"' + (tono === 'dubbio' ? ' open' : '') + '><summary>Come ci arriva: il ragionamento dell\'agronomo in ' + passi.length + ' passi</summary><ol class="passi">';
     passi.forEach(function (x) { h += '<li><strong>' + x[0] + ':</strong> ' + pulisci(x[1]) + '</li>'; });
     h += '</ol></details>' + (o.ci && !o.ci.utile && (o.insettoSicuro || o.conflitto) ? simili(o.ci) : '');
@@ -1333,6 +1444,7 @@
     });
     if ($('go-tank2')) $('go-tank2').addEventListener('click', function (ev) { ev.preventDefault(); showTab('tank'); });
     wireConsLinks($('out'));
+    wireDosi($('out'));
     wireContrib();
   }
 
