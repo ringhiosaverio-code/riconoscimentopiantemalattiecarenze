@@ -25,6 +25,9 @@ ap.add_argument("--disease-ft", default=None,
 ap.add_argument("--ft-tutto", action="store_true",
                 help="usa la fusione anche quando l'insieme dice 'healthy' (di default vale l'insieme: il ramo "
                      "riaddestrato dà troppi falsi allarmi sulle piante sane di campo, docs/miglioramento.md §25)")
+ap.add_argument("--spinta-sana", type=float, default=0.0,
+                help="aggiunge questo valore al logaritmo della probabilità di 'healthy' del lettore delle malattie "
+                     "(scelto sulla validazione: meno falsi allarmi sulle piante sane di campo, docs/miglioramento.md §26)")
 ap.add_argument("--pest-ft", default=None, help="models/pest_ft.pt: ramo riaddestrato per gli insetti")
 ap.add_argument("--plantnet", default=None,
                 help="checkpoint Pl@ntNet PlantCLEF 2024 (DINOv2 ViT-B/14 reg4): caratteristiche per i lettori addestrati con lettori_plantnet.py")
@@ -34,6 +37,7 @@ args = ap.parse_args()
 
 net, ck = load_readers(Path(args.checkpoint))
 heads = [h for h in ("plant", "disease", "deficiency", "pest") if h in net.heads and (h != "pest" or args.with_pest)]
+classes_of = {h: list(ck["readers"][h]["classes"]) for h in heads}
 
 
 from plantcare.readers import Reader
@@ -133,10 +137,20 @@ class Web(nn.Module):
                 p = torch.softmax(p.clamp_min(1e-9).log() / temps[h], dim=1)
             else:
                 p = torch.softmax(self.heads[h](f), dim=1)
+            spinta = None
+            if h == "disease" and args.spinta_sana and "healthy" in classes_of[h]:
+                spinta = torch.zeros(1, len(classes_of[h]))
+                spinta[0, classes_of[h].index("healthy")] = args.spinta_sana
+                if h not in self.ft_branches:
+                    p = torch.softmax(p.clamp_min(1e-9).log() + spinta, dim=1)
             if h in self.ft_branches:
                 pf = torch.softmax(self.ft_branches[h](tok_at[split_of[h]], fe), dim=1)
                 w = ft_w[h]
-                pm = torch.softmax(w * pf.clamp_min(1e-9).log() + (1 - w) * p.clamp_min(1e-9).log(), dim=1)
+                lm = w * pf.clamp_min(1e-9).log() + (1 - w) * p.clamp_min(1e-9).log()
+                if spinta is not None:
+                    lm = lm + spinta
+                    p = torch.softmax(p.clamp_min(1e-9).log() + spinta, dim=1)
+                pm = torch.softmax(lm, dim=1)
                 if sano_idx[h] is None:
                     p = pm
                 else:  # se l'insieme dice "sana" resta la sua risposta; altrimenti il ramo sceglie la malattia
