@@ -701,6 +701,30 @@ Coltura, carenze e insetti invariati. Calibrazione (ECE, malattie) 2,9% -> 2,4%.
 modello (`models/vYd/hypotheses_ft.json`). Il guadagno al Sud nella versione quantizzata è più piccolo che nel
 calcolo dalle probabilità separate (inat_med previsto 90,8): alcune piante sane al limite cambiano risposta.
 
+## 27. Giro AA: etichette sospette tolte dall'addestramento (05/12/2026) - non pubblicato
+
+Le 1.561 foto di train con l'etichetta della malattia sospetta (`scripts/giri/etichette_sospette.py`: la
+predizione cade in un gruppo di malattie diverso da quello dell'etichetta; controllo a vista a campione) perdono
+solo l'etichetta della malattia (`importers.togli_etichette_sospette`). Si riaddestra e distilla solo il lettore
+delle malattie; coltura, insetti e carenze restano quelli della v21, stesso modello web (ramo riaddestrato +
+spinta "sana" 0,2). Prova sulle stesse foto (`manifest_v2_Z.csv`).
+
+| Malattia, stesse foto di prova | v21 | AA |
+|---|---|---|
+| totale | **88,94** | 88,68 |
+| PlantDoc | **81,6** | 81,4 |
+| inat_calabria | **89,9** | 88,4 |
+| inat_sud | 88,8 | **89,9** |
+| inat_med | **88,7** | 87,3 |
+| bugwood | 84,1 | **86,8** |
+| foto verificate | 55,9 | **58,1** |
+| viti con virus (vinevirus) | **96,1** | 94,8 |
+| mendeley_pk | **88,2** | 85,3 |
+
+Non pubblicato: due prove di campo del Sud (inat_calabria, inat_med) perdono più di un punto (regola 1). Molte
+etichette "sospette" erano giuste: il modello sbagliava proprio sui casi difficili, che così spariscono
+dall'addestramento. Le etichette da correggere vanno guardate a vista una per una, non tolte in blocco.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:

@@ -141,7 +141,7 @@ parassiti:  # insetti e acari
   - {taxon: "Argyrotaenia ljungiana", nome: "Eulia (Argyrotaenia ljungiana)", gruppo: melo}
   - {taxon: "Pandemis cerasana", nome: "Pandemis (Pandemis cerasana)", gruppo: melo}
   - {taxon: "Archips podana", nome: "Ricamatrice dei fruttiferi (Archips podana)", gruppo: melo}
-  - {taxon: "Operophthera brumata", nome: "Falena invernale o cheimatobia (Operophthera brumata)", gruppo: melo}
+  - {taxon: "Operophtera brumata", nome: "Falena invernale o cheimatobia (Operophtera brumata)", gruppo: melo}
   - {taxon: "Grapholita funebrana", nome: "Cidia del susino (Grapholita funebrana)", gruppo: pesco}
   - {taxon: "Hoplocampa flava", nome: "Tentredine del susino (Hoplocampa flava)", gruppo: pesco}
   - {taxon: "Scolytus rugulosus", nome: "Piccolo scolitide dei fruttiferi (Scolytus rugulosus)", gruppo: pesco}
@@ -160,7 +160,7 @@ parassiti:  # insetti e acari
   - {taxon: "Aspidiotus nerii", nome: "Cocciniglia bianca dell'oleandro (Aspidiotus nerii)", gruppo: agrumi}
   - {taxon: "Parlatoria pergandii", nome: "Cocciniglia grigia degli agrumi (Parlatoria pergandii)", gruppo: agrumi}
   - {taxon: "Chrysomphalus dictyospermi", nome: "Cocciniglia bianca rossa degli agrumi (Chrysomphalus dictyospermi)", gruppo: agrumi}
-  - {taxon: "Calocoris trivialis", nome: "Cimicetta verde degli agrumi (Calocoris trivialis)", gruppo: agrumi}
+  - {taxon: "Closterotomus trivialis", nome: "Cimicetta verde degli agrumi (Calocoris trivialis)", gruppo: agrumi}
   - {taxon: "Linepithema humile", nome: "Formica argentina (Linepithema humile)", gruppo: agrumi}
   - {taxon: "Trioza erytreae", nome: "Psilla africana degli agrumi (Trioza erytreae, vettore del greening, da quarantena)", gruppo: agrumi}
   - {taxon: "Diaphorina citri", nome: "Psilla asiatica degli agrumi (Diaphorina citri, vettore del greening, da quarantena)", gruppo: agrumi}
@@ -213,6 +213,15 @@ parassiti:  # insetti e acari
   - {taxon: "Aphidiinae", nome: "Parassitoidi degli afidi (mummie dorate o brune tra gli afidi)", gruppo: utili, utile: true}
   - {taxon: "Aphelinidae", nome: "Afelinidi, parassitoidi di aleurodidi, cocciniglie e afidi (pupari e mummie nere)", gruppo: utili, utile: true}
   - {taxon: "Encyrtidae", nome: "Encirtidi, parassitoidi di cocciniglie e cotonello", gruppo: utili, utile: true}
+  # giro AC (05/12/2026): avversità del Disciplinare della Calabria senza classe (docs/classi_mancanti.md)
+  - {taxon: "Prays citri", nome: "Tignola della zagara", gruppo: agrumi}
+  - {taxon: "Noctua fimbriata", nome: "Nottua primaverile della vite", gruppo: vite}
+  - {taxon: "Anthonomus rubi", nome: "Antonomo della fragola", gruppo: fragola}
+  - {taxon: "Archips rosana", nome: "Cacoecia, ricamatrice delle rosacee (Archips rosana)", gruppo: pesco}
+  - {taxon: "Recurvaria nanella", nome: "Tignola delle gemme delle drupacee", gruppo: pesco}
+  - {taxon: "Phytoptus avellanae", nome: "Eriofide delle gemme del nocciolo (gemme ingrossate)", gruppo: nocciolo}
+  - {taxon: "Closterotomus norvegicus", nome: "Calocoride (Calocoris norvegicus)", gruppo: fava}
+  - {taxon: "Parahypopta caestrum", nome: "Ipopta dell'asparago", gruppo: cipolla}
 
 malattie:
   - {taxon: "Venturia oleaginea", nome: "Occhio di pavone dell'olivo", gruppo: olivo, causa: fungo}
@@ -317,3 +326,6 @@ addestramento_malattie:
   - {taxon: "Cucumovirus cmv", classe: "inat:cucumovirus_cmv", coltura: ""}
   - {taxon: "Venturia pyrina", classe: "inat:venturia_pyrina", coltura: ""}
   - {taxon: "Phyllactinia taurica", classe: pepper_powdery_mildew, coltura: ""}
+  # giro AC (05/12/2026): cancri rameali del Disciplinare della Calabria senza classe (docs/classi_mancanti.md)
+  - {taxon: "Neonectria ditissima", classe: "inat:neonectria_ditissima", coltura: ""}
+  - {taxon: "Cytospora", classe: "inat:cytospora", coltura: ""}

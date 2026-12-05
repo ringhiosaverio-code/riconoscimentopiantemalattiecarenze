@@ -1019,10 +1019,33 @@ def import_danni(seed: int = 42) -> list[ManifestRow]:
     for f in json.load(open(man, encoding="utf-8")):
         if not (DATA / f["path"]).exists():
             continue
-        h = zlib.crc32(f"{seed}:danni:{f['path']}".encode()) % 100
+        # "gruppo" (osservazione di iNaturalist, documento di Bugwood): foto dello stesso gruppo nello stesso split
+        h = zlib.crc32(f"{seed}:danni:{f.get('gruppo') or f['path']}".encode()) % 100
         split = "test" if h < 10 else ("val" if h < 20 else "train")
         rows.append(ManifestRow(path=f["path"], source="danni", split=split, plant=f.get("pianta", ""),
                                 disease=f["classe"], organ=""))
+    return rows
+
+
+FUMAGGINE = "agml_lemon:Sooty Mould"
+
+
+def import_fumaggine(seed: int = 42) -> list[ManifestRow]:
+    """Fumaggine di campo (scripts/import_fumaggine.py): foto di iNaturalist con foglie, rami e frutti coperti
+    dalla patina nera, scelte a vista una per una (configs/verificate_fumaggine.json). Nel train la fumaggine
+    era quasi solo su foglie di mango e limoni ritagliati: sugli agrumi in campo non veniva riconosciuta.
+    Classe della fumaggine già nel modello; split per osservazione (10% test, 10% val)."""
+    elenco = ROOT / "configs" / "verificate_fumaggine.json"
+    if not elenco.exists():
+        return []
+    rows = []
+    for f in json.load(open(elenco, encoding="utf-8")):
+        if not (DATA / f["path"]).exists():
+            continue
+        h = zlib.crc32(f"{seed}:fumaggine:{f.get('gruppo') or f['path']}".encode()) % 100
+        split = "test" if h < 10 else ("val" if h < 20 else "train")
+        rows.append(ManifestRow(path=f["path"], source="fumaggine", split=split, plant=f.get("pianta", ""),
+                                disease=FUMAGGINE, organ=""))
     return rows
 
 
@@ -1072,6 +1095,46 @@ def append_source(name: str, rows: list[ManifestRow]) -> int:
             w.writerows({k: asdict(r).get(k, "") for k in MANIFEST_COLUMNS} for r in rows)
         tmp.replace(path)
     return len(rows)
+
+
+def aggiungi_righe(rows: list[ManifestRow], path: Path | None = None) -> int:
+    """Aggiunge al manifest solo le righe nuove (stessa foto e stessa fonte non ancora presenti), senza
+    toccare le altre: le foto di prova e le correzioni già fatte restano come sono (giro AB)."""
+    from dataclasses import asdict
+    from plantcare.data.pipeline import MANIFEST_COLUMNS
+    path = path or DATA / "processed" / "manifest_v2.csv"
+    old = list(csv.DictReader(open(path, encoding="utf-8")))
+    have = {(r["path"], r["source"]) for r in old}
+    new = [asdict(r) for r in rows if (r.path, r.source) not in have]
+    tmp = path.with_suffix(".tmp")
+    with open(tmp, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=MANIFEST_COLUMNS)
+        w.writeheader()
+        w.writerows(old)
+        w.writerows({k: r.get(k, "") for k in MANIFEST_COLUMNS} for r in new)
+    tmp.replace(path)
+    return len(new)
+
+
+def aggiorna_colonie(path: Path | None = None) -> int:
+    """Dà la classe del lettore delle malattie (configs/colonie_inat.json: colonie, fumaggine) alle foto di
+    inat_calabria che non ne hanno ancora una, senza reimportare la fonte. Restituisce le righe cambiate."""
+    from plantcare.data.pipeline import MANIFEST_COLUMNS
+    path = path or DATA / "processed" / "manifest_v2.csv"
+    col = {p: c for c, ps in json.load(open(ROOT / "configs" / "colonie_inat.json", encoding="utf-8")).items() for p in ps}
+    rows, n = [], 0
+    for r in csv.DictReader(open(path, encoding="utf-8")):
+        if r["source"] == "inat_calabria" and not r.get("disease") and r["path"] in col:
+            r["disease"] = col[r["path"]]
+            n += 1
+        rows.append(r)
+    tmp = path.with_suffix(".tmp")
+    with open(tmp, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=MANIFEST_COLUMNS)
+        w.writeheader()
+        w.writerows(rows)
+    tmp.replace(path)
+    return n
 
 
 def applica_correzioni(path: Path | None = None) -> tuple[int, int]:

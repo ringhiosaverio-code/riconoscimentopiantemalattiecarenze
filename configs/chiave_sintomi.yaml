@@ -1,6 +1,6 @@
 # Chiave dei sintomi: segni che si vedono a occhio (o con una lente) e che bastano, da soli, a indirizzare la
 # diagnosi. L'app li chiede quando il lettore delle malattie è incerto, oppure se l'utente apre la chiave.
-# "Sì" porta la classe in testa (probabilità almeno 75%); "No" la abbassa (×0,2). Se la classe non è nel modello
+# "Sì" porta la classe in testa (probabilità almeno 85%: il segno visto è tipico della causa); "No" la abbassa (×0,2). Se la classe non è nel modello
 # pubblicato, la risposta vale per l'insetto (lettore degli insetti, difesa contro l'insetto).
 #   classi: etichette del lettore delle malattie; l'app usa la prima compatibile con la coltura (crops), altrimenti
 #           la più probabile per il modello

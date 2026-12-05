@@ -42,6 +42,7 @@
   getJSON('difesa.json').then(function (d) { DATA.difesa = d; }).catch(function () { DATA.difesa = null; });
   getJSON('carenze.json').then(function (d) { DATA.carenze = d; }).catch(function () { DATA.carenze = {}; });
   getJSON('danni_insetti.json').then(function (d) { DATA.danni = d; }).catch(function () { DATA.danni = {}; });
+  getJSON('chiave_sintomi.json').then(function (d) { DATA.chiave = d; }).catch(function () { DATA.chiave = null; });
   getJSON('note_legno.json').then(function (d) { DATA.noteLegno = d; }).catch(function () { DATA.noteLegno = []; });
   getJSON('valutazione.json').then(function (d) { DATA.val = d; if ($('info-val')) $('info-val').innerHTML = valHtml(); }).catch(function () { DATA.val = null; });
   // catalogo Gowan per Consigli e Botte (usi registrati, etichette, programmi, Disciplinare, stato UE)
@@ -1277,6 +1278,7 @@
     }
     if (anamnesi.insetti === 'si') indizi.push('vedi insetti con la lente: il danno da insetto è confermato' + (td1Real(res) >= 0.3 ? ', ma controlla anche le macchie: una malattia può esserci insieme.' : '.'));
     if (anamnesi.insetti === 'no') indizi.push('nessun insetto o acaro con la lente: le cause da insetti sono escluse.');
+    (res._chiave || []).forEach(function (t) { indizi.push(esc(t)); });  // risposte alla chiave dei sintomi
     if (indizi.length) passi.push(['Indizi (dalle tue risposte e dal periodo dell\'anno)', '<ul>' + indizi.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>']);
     var sana = top(res.disease, 1)[0], sanaC = D[sana[1]];
     var piantaSana = sanaC.cause === 'sano' && sana[0] >= THRESHOLD && !o.insettoSicuro && anamnesi.insetti !== 'si' && !(o.ci && o.ci.utile);
@@ -1399,11 +1401,80 @@
       dom('foglie', 'Su quali foglie sono i sintomi?', [['vecchie', 'Vecchie (in basso)'], ['giovani', 'Giovani (in alto)'], ['tutte', 'Tutte']]) +
       dom('meteo', 'Com\'è stato il tempo negli ultimi 7-10 giorni?', [['pioggia', 'Piovoso o umido'], ['caldo', 'Caldo e secco'], ['freddo', 'Freddo o gelate']]) +
       '<p class="muted">Tocca di nuovo una risposta per toglierla.</p></details></div>';
+    // chiave dei sintomi: ordine fisso sulla risposta del modello (lastRes), aperta se il modello è incerto
+    var segni = segniChiave(lastRes || res), risposte = segni.filter(function (x) { return anamnesi['k_' + x.s.id]; }).length;
+    if (segni.length) h += '<div class="anam"><details class="anamnesi chiave"' + (risposte || top((lastRes || res).disease, 1)[0][0] < THRESHOLD ? ' open' : '') +
+      '><summary><strong>Chiave dei sintomi: che cosa vedi sulla pianta?</strong></summary>' +
+      '<p class="muted">Guarda la pianta da vicino (anche il rovescio delle foglie) e rispondi solo se sei sicuro. «Sì» porta in testa la causa di quel segno, «No» la rende meno probabile.</p>' +
+      segni.slice(0, 8).map(function (x) { return dom('k_' + x.s.id, x.s.domanda, [['si', 'Sì'], ['no', 'No']]); }).join('') +
+      '<p class="muted">Tocca di nuovo una risposta per toglierla.</p></details></div>';
     return h;
   }
 
   // anamnesi: le domande che fa un agronomo oltre a guardare la foto (azzerate a ogni nuova analisi)
   var anamnesi = {}, lastRes = null, lastSecs = 0;
+
+  // chiave dei sintomi (configs/chiave_sintomi.yaml): segni che si vedono a occhio e bastano a indirizzare la
+  // diagnosi (patina nera che si toglie, gallerie nella foglia, polvere bianca...). Le risposte stanno
+  // nell'anamnesi con il prefisso "k_": «Sì» porta la causa del segno ad almeno l'85% (diagnosi sicura), «No» la moltiplica per 0,2.
+  function alzaClasse(p, k, min) {  // la classe k ad almeno min, le altre in proporzione nel resto
+    var t = Math.max(p[k], min), resto = 1 - p[k], f = resto > 1e-9 ? (1 - t) / resto : 0;
+    return p.map(function (x, i) { return i === k ? t : x * f; });
+  }
+  function abbassaClassi(p, ks, f) {
+    var q = p.map(function (x, i) { return ks.indexOf(i) >= 0 ? x * f : x; }), s = q.reduce(function (a, b) { return a + b; }, 0);
+    return s > 0 ? q.map(function (x) { return x / s; }) : p;
+  }
+  function indiciDi(head, labels) {
+    var C = DATA.readers[head] ? DATA.readers[head].classes : [];
+    return (labels || []).map(function (l) { return C.findIndex(function (c) { return c.label === l; }); }).filter(function (i) { return i >= 0; });
+  }
+  function colturaDi(res) {  // coltura indicata dall'utente o, se sicura, quella del lettore della coltura
+    if (res.crop) return res.crop;
+    var t = res.plant ? top(res.plant, 1)[0] : null;
+    return t && t[0] >= THRESHOLD ? DATA.readers.plant.classes[t[1]].label : null;
+  }
+  function segniChiave(res) {  // segni della coltura, prima quelli delle cause più probabili per il modello
+    if (!DATA.chiave || !DATA.chiave.segni || !res.disease) return [];
+    var crop = colturaDi(res);
+    return DATA.chiave.segni.filter(function (s) { return !crop || !s.colture || !s.colture.length || s.colture.indexOf(crop) >= 0; })
+      .map(function (s) {
+        var p = 0;
+        indiciDi('disease', s.classi).forEach(function (i) { p = Math.max(p, res.disease[i]); });
+        if (res.pest) indiciDi('pest', s.insetti).forEach(function (i) { p = Math.max(p, 0.5 * res.pest[i]); });
+        return { s: s, p: p };
+      }).sort(function (a, b) { return b.p - a.p; });
+  }
+  function applicaChiave(res) {
+    if (!DATA.chiave || !DATA.chiave.segni || !res.disease) return res;
+    var out = Object.assign({}, res), D = DATA.readers.disease.classes, crop = colturaDi(res), note = [];
+    var sani = D.map(function (c, i) { return c.cause === 'sano' ? i : -1; }).filter(function (i) { return i >= 0; });
+    DATA.chiave.segni.forEach(function (s) {
+      var r = anamnesi['k_' + s.id];
+      if (r !== 'si' && r !== 'no') return;
+      var ks = indiciDi('disease', s.classi);
+      // tra le cause del segno, prima quelle compatibili con la coltura, poi la più probabile per il modello
+      var comp = ks.filter(function (i) { var cc = D[i].crops; return !crop || !cc || !cc.length || cc.indexOf(crop) >= 0; });
+      var pool = (comp.length ? comp : ks).slice().sort(function (a, b) { return out.disease[b] - out.disease[a]; });
+      if (r === 'si' && pool.length) {
+        out.disease = alzaClasse(out.disease, pool[0], 0.85);
+        note.push('hai visto ' + s.breve + '. ' + s.nota);
+      } else if (r === 'si' && out.pest) {  // il danno non è ancora tra le classi del modello: vale per l'insetto che lo fa
+        var P = DATA.readers.pest.classes, osp = function (i) { return !crop || !P[i].ospiti || !P[i].ospiti.length || P[i].ospiti.indexOf(crop) >= 0 ? 1 : 0; };
+        var ins = indiciDi('pest', s.insetti).sort(function (a, b) { return osp(b) - osp(a) || out.pest[b] - out.pest[a]; });
+        if (ins.length) {
+          out.pest = alzaClasse(out.pest, ins[0], 0.85);
+          out.disease = abbassaClassi(out.disease, sani, 0.2);
+          note.push('hai visto ' + s.breve + '. ' + s.nota);
+        }
+      } else if (r === 'no' && ks.length) {
+        out.disease = abbassaClassi(out.disease, ks, 0.2);
+        note.push('non c\'è ' + s.breve + ': ' + (ks.length > 1 ? 'le cause che lo producono sono meno probabili.' : D[ks[0]].name + ' è meno probabile.'));
+      }
+    });
+    out._chiave = note;
+    return out;
+  }
   // classe generica con nome e scheda specifici per la coltura (es. Pseudomonas syringae sul kiwi = PSA)
   function perColtura(c, crop) {
     var pc = crop && c && c.per_coltura && c.per_coltura[crop];
@@ -1412,6 +1483,7 @@
 
   function render(res, secs) {
     lastRes = res; lastSecs = secs;
+    res = applicaChiave(res);  // risposte alla chiave dei sintomi (lastRes resta la risposta del modello)
     var organ = $('organ').value, h = '<section class="card"><h2>Risultato</h2>';
     var answers = {}, crop = res.crop, dset = null;
     // insetto riconosciuto con sicurezza (colonie, uova, forme giovanili, adulti): guida la diagnosi, perché il
@@ -1532,7 +1604,7 @@
     h += '<p><button type="button" class="secondary" id="go-tank">Prepara la botte</button> <button type="button" class="secondary" id="condividi">Condividi la diagnosi</button></p><p class="muted" id="condividi-esito"></p>';
     var unsure = HEADS.some(function (hd) { return !answers[hd]; });
     lastPred = {};
-    HEADS.concat(res.pest ? ['pest'] : []).forEach(function (hd) { lastPred[hd] = top(res[hd], 3).map(function (x) { return { label: DATA.readers[hd].classes[x[1]].label, p: Math.round(x[0] * 1e4) / 1e4 }; }); });
+    HEADS.concat(lastRes.pest ? ['pest'] : []).forEach(function (hd) { lastPred[hd] = top(lastRes[hd], 3).map(function (x) { return { label: DATA.readers[hd].classes[x[1]].label, p: Math.round(x[0] * 1e4) / 1e4 }; }); });
     h += contribForm(unsure, answers);
     h += '<p class="muted">Analisi in ' + secs.toFixed(1) + ' s sul dispositivo. Strumento di supporto alla decisione: per virus, viroidi, batteri e nematodi serve la conferma di laboratorio.</p></section>';
     $('out').innerHTML = h;

@@ -85,6 +85,16 @@ plants:
   # --- priorità 3: interesse locale in Calabria ---
   - {id: allium_cepa_tropea, common: "Cipolla rossa di Tropea", family: Amaryllidaceae, priority: 3, zone: calabria}
   - {id: capsicum_annuum_peperoncino, common: "Peperoncino calabrese", family: Solanaceae, priority: 3, zone: calabria}
+  # giro AC (05/12/2026): orticole del Disciplinare della Calabria
+  - {id: foeniculum_vulgare, common: "Finocchio", family: Apiaceae, priority: 1, zone: italia}
+  - {id: cucumis_melo, common: "Melone", family: Cucurbitaceae, priority: 1, zone: italia}
+  - {id: citrullus_lanatus, common: "Cocomero (anguria)", family: Cucurbitaceae, priority: 1, zone: italia}
+  - {id: phaseolus_vulgaris, common: "Fagiolo e fagiolino", family: Fabaceae, priority: 1, zone: italia}
+  - {id: vicia_faba, common: "Fava", family: Fabaceae, priority: 2, zone: italia}
+  - {id: pisum_sativum, common: "Pisello", family: Fabaceae, priority: 2, zone: italia}
+  - {id: cichorium_spp, common: "Cicoria, radicchio e indivia", family: Asteraceae, priority: 2, zone: italia}
+  - {id: eruca_vesicaria, common: "Rucola", family: Brassicaceae, priority: 2, zone: italia}
+  - {id: asparagus_officinalis, common: "Asparago", family: Asparagaceae, priority: 2, zone: italia}
   # Estendibile: aggiungere qui nuove colture senza modificare il codice.
 
 # ---------------------------------------------------------------
@@ -1214,7 +1224,7 @@ insects:
     role: phytophagous
     order: Hemiptera
     family: Aleyrodidae
-    hosts: [solanum_lycopersicum, capsicum_annuum, capsicum_annuum_peperoncino, cucumis_sativus, cucurbita_pepo, solanum_melongena, lactuca_sativa, fragaria_ananassa]
+    hosts: [solanum_lycopersicum, capsicum_annuum, capsicum_annuum_peperoncino, cucumis_sativus, cucurbita_pepo, solanum_melongena, lactuca_sativa, fragaria_ananassa, cucumis_melo, eruca_vesicaria]
     organs: [leaf]
   - id: bemisia_tabaci
     common: Aleurode del tabacco
@@ -1222,7 +1232,7 @@ insects:
     role: phytophagous
     order: Hemiptera
     family: Aleyrodidae
-    hosts: [solanum_lycopersicum, capsicum_annuum, capsicum_annuum_peperoncino, cucumis_sativus, cucurbita_pepo, solanum_melongena]
+    hosts: [solanum_lycopersicum, capsicum_annuum, capsicum_annuum_peperoncino, cucumis_sativus, cucurbita_pepo, solanum_melongena, eruca_vesicaria]
     organs: [leaf]
     note: Vettore di virus (es. TYLCV, ToCV)
   - id: thrips_frankliniella
@@ -1231,7 +1241,7 @@ insects:
     role: phytophagous
     order: Thysanoptera
     family: Thripidae
-    hosts: [solanum_lycopersicum, capsicum_annuum, capsicum_annuum_peperoncino, solanum_melongena, fragaria_ananassa, cucumis_sativus]
+    hosts: [solanum_lycopersicum, capsicum_annuum, capsicum_annuum_peperoncino, solanum_melongena, fragaria_ananassa, cucumis_sativus, cucumis_melo, cichorium_spp, eruca_vesicaria]
     organs: [flower, fruit, leaf]
     note: Vettore del TSWV
   - id: helicoverpa_armigera
@@ -1240,7 +1250,7 @@ insects:
     role: phytophagous
     order: Lepidoptera
     family: Noctuidae
-    hosts: [solanum_lycopersicum, capsicum_annuum, capsicum_annuum_peperoncino, solanum_melongena, cucurbita_pepo, zea_mays]
+    hosts: [solanum_lycopersicum, capsicum_annuum, capsicum_annuum_peperoncino, solanum_melongena, cucurbita_pepo, zea_mays, cichorium_spp]
     organs: [fruit, leaf]
   - id: spodoptera_littoralis
     common: Nottua egiziana del cotone
@@ -1248,7 +1258,7 @@ insects:
     role: phytophagous
     order: Lepidoptera
     family: Noctuidae
-    hosts: [solanum_lycopersicum, solanum_melongena, capsicum_annuum, cucurbita_pepo, zea_mays]
+    hosts: [solanum_lycopersicum, solanum_melongena, capsicum_annuum, cucurbita_pepo, zea_mays, cichorium_spp]
     organs: [leaf, fruit]
   - id: liriomyza_trifolii
     common: Minatore fogliare
@@ -1256,7 +1266,7 @@ insects:
     role: phytophagous
     order: Diptera
     family: Agromyzidae
-    hosts: [solanum_lycopersicum, capsicum_annuum, solanum_melongena, cucumis_sativus, cucurbita_pepo, lactuca_sativa]
+    hosts: [solanum_lycopersicum, capsicum_annuum, solanum_melongena, cucumis_sativus, cucurbita_pepo, lactuca_sativa, cucumis_melo, cichorium_spp]
     organs: [leaf]
   - id: macrosiphum_euphorbiae
     common: Afide della patata
@@ -1273,7 +1283,7 @@ insects:
     role: phytophagous
     order: Hemiptera
     family: Aphididae
-    hosts: [cucumis_sativus, cucurbita_pepo, capsicum_annuum, capsicum_annuum_peperoncino, solanum_melongena, citrus_sinensis, citrus_limon, citrus_reticulata, citrus_bergamia, lactuca_sativa, fragaria_ananassa, passiflora_edulis]
+    hosts: [cucumis_sativus, cucurbita_pepo, capsicum_annuum, capsicum_annuum_peperoncino, solanum_melongena, citrus_sinensis, citrus_limon, citrus_reticulata, citrus_bergamia, lactuca_sativa, fragaria_ananassa, passiflora_edulis, cucumis_melo, citrullus_lanatus]
     organs: [leaf, flower]
     note: Vettore di virus
   - id: aphid_myzus_persicae
@@ -1282,9 +1292,37 @@ insects:
     role: phytophagous
     order: Hemiptera
     family: Aphididae
-    hosts: [prunus_persica, lactuca_sativa, capsicum_annuum, capsicum_annuum_peperoncino, solanum_tuberosum, solanum_lycopersicum, brassica_oleracea_italica]
+    hosts: [prunus_persica, lactuca_sativa, capsicum_annuum, capsicum_annuum_peperoncino, solanum_tuberosum, solanum_lycopersicum, brassica_oleracea_italica, cichorium_spp, eruca_vesicaria]
     organs: [leaf]
     note: Vettore di molti virus
+  # giro AC (05/12/2026): fitofagi delle orticole nuove del lettore della coltura (Disciplinare della Calabria)
+  - id: aphid_aphis_fabae
+    common: Afide nero della fava
+    scientific: Aphis fabae
+    role: phytophagous
+    order: Hemiptera
+    family: Aphididae
+    hosts: [vicia_faba, phaseolus_vulgaris, pisum_sativum]
+    organs: [leaf, stem, flower]
+    note: Colonie nere fitte sugli apici e sui germogli; vettore di virus
+  - id: aphid_hyadaphis_foeniculi
+    common: Afide del finocchio
+    scientific: Hyadaphis foeniculi
+    role: phytophagous
+    order: Hemiptera
+    family: Aphididae
+    hosts: [foeniculum_vulgare]
+    organs: [leaf, flower]
+    note: Colonie grigio-verdi su foglie e ombrelle, con melata
+  - id: crioceris_asparagi
+    common: Criocere dell'asparago
+    scientific: Crioceris asparagi
+    role: phytophagous
+    order: Coleoptera
+    family: Chrysomelidae
+    hosts: [asparagus_officinalis]
+    organs: [leaf, stem]
+    note: Adulti rossi e neri con macchie gialle; le larve rodono i cladodi dei turioni lasciati crescere
   - id: colorado_beetle
     common: Dorifora della patata
     scientific: Leptinotarsa decemlineata
@@ -1340,7 +1378,7 @@ insects:
     role: phytophagous
     order: Thysanoptera
     family: Thripidae
-    hosts: [allium_cepa_tropea, allium_sativum]
+    hosts: [allium_cepa_tropea, allium_sativum, cichorium_spp, eruca_vesicaria]
     organs: [leaf]
     note: Rigature argentate sulle foglie
   - id: delia_antiqua
@@ -1357,7 +1395,7 @@ insects:
     role: phytophagous
     order: Hemiptera
     family: Aphididae
-    hosts: [brassica_oleracea_italica]
+    hosts: [brassica_oleracea_italica, eruca_vesicaria]
     organs: [leaf, inflorescence]
   - id: plutella_xylostella
     common: Tignola del cavolo
@@ -1389,7 +1427,7 @@ insects:
     role: phytophagous
     order: Coleoptera
     family: Chrysomelidae
-    hosts: [brassica_oleracea_italica]
+    hosts: [brassica_oleracea_italica, eruca_vesicaria]
     organs: [leaf]
     note: Fori rotondi sulle foglie
   - id: delia_radicum
@@ -1696,7 +1734,7 @@ insects:
     hosts: [cynara_cardunculus]
     organs: [leaf, inflorescence]
   - {id: philaenus_spumarius, common: "Sputacchina (vettore della Xylella)", scientific: "Philaenus spumarius", role: phytophagous, order: Hemiptera, family: Aphrophoridae, hosts: [olea_europaea], organs: [branch, leaf], note: "Unico vettore accertato in natura della Xylella nella regione EPPO (EPPO datasheet)"}
-  - {id: tetranychus_urticae, common: "Ragnetto rosso", scientific: "Tetranychus urticae", role: phytophagous, group: acaro, order: Acari, family: Tetranychidae, hosts: [citrus_sinensis, citrus_limon, citrus_reticulata, citrus_bergamia, solanum_lycopersicum, capsicum_annuum, capsicum_annuum_peperoncino, solanum_melongena, prunus_avium, fragaria_ananassa, corylus_avellana], organs: [leaf, fruit], note: "Acaro, non insetto: incluso perché fitofago dannoso"}
+  - {id: tetranychus_urticae, common: "Ragnetto rosso", scientific: "Tetranychus urticae", role: phytophagous, group: acaro, order: Acari, family: Tetranychidae, hosts: [citrus_sinensis, citrus_limon, citrus_reticulata, citrus_bergamia, solanum_lycopersicum, capsicum_annuum, capsicum_annuum_peperoncino, solanum_melongena, prunus_avium, fragaria_ananassa, corylus_avellana, cucumis_melo, citrullus_lanatus, phaseolus_vulgaris, eruca_vesicaria], organs: [leaf, fruit], note: "Acaro, non insetto: incluso perché fitofago dannoso"}
   - {id: panonychus_citri, common: "Ragno rosso degli agrumi", scientific: "Panonychus citri", role: phytophagous, group: acaro, order: Acari, family: Tetranychidae, hosts: [citrus_sinensis, citrus_limon, citrus_reticulata, citrus_bergamia], organs: [leaf, fruit], note: "Acaro, non insetto: incluso perché fitofago dannoso"}
   - {id: panonychus_ulmi, common: "Ragno rosso del melo", scientific: "Panonychus ulmi", role: phytophagous, group: acaro, order: Acari, family: Tetranychidae, hosts: [malus_domestica, vitis_vinifera, pyrus_communis, prunus_persica, corylus_avellana], organs: [leaf], note: "Acaro, non insetto: incluso perché fitofago dannoso"}
   - {id: polyphagotarsonemus_latus, common: "Acaro tarsonemide", scientific: "Polyphagotarsonemus latus", role: phytophagous, group: acaro, order: Acari, family: Tarsonemidae, hosts: [solanum_melongena, capsicum_annuum, capsicum_annuum_peperoncino], organs: [leaf, fruit], note: "Acaro, non insetto: incluso perché fitofago dannoso"}

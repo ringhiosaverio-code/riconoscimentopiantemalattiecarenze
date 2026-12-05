@@ -43,6 +43,10 @@ NUOVE = {
     "acca_sellowiana": "Acca sellowiana", "diospyros_kaki": "Diospyros kaki", "eriobotrya_japonica": "Eriobotrya japonica",
     "prunus_dulcis": "Prunus dulcis", "prunus_armeniaca": "Prunus armeniaca", "ceratonia_siliqua": "Ceratonia siliqua",
     "pistacia_vera": "Pistacia vera",
+    # giro AC (05/12/2026): colture del Disciplinare della Calabria che il lettore non conosceva (docs/classi_mancanti.md)
+    "foeniculum_vulgare": "Foeniculum vulgare", "cucumis_melo": "Cucumis melo", "citrullus_lanatus": "Citrullus lanatus",
+    "phaseolus_vulgaris": "Phaseolus vulgaris", "vicia_faba": "Vicia faba", "pisum_sativum": "Pisum sativum",
+    "cichorium_spp": "Cichorium", "eruca_vesicaria": "Eruca vesicaria", "asparagus_officinalis": "Asparagus officinalis",
 }
 DIFFICILI = [
     "the underside of a leaf seen from below", "the pale underside of leaves with visible veins",

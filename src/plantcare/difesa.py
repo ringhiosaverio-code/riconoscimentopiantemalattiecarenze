@@ -46,6 +46,7 @@ CROPS = {
     "cucurbita_pepo": ([], ["Zucchino", "Cucurbitacee"]),
     "cucumis_sativus": ([], ["Cetriolo", "Cucurbitacee"]),
     "brassica_oleracea_italica": (["CAVOLO A INFIORESCENZA"], ["Cavolo broccolo", "Cavolfiore", "Cavoli"]),
+    "lactuca_sativa": (["LATTUGA"], ["Lattuga"]),
     "actinidia_chinensis": (["ACTINIDIA"], ["Actinidia"]),
     "corylus_avellana": (["NOCCIOLO"], ["Nocciolo"]),
     "cynara_cardunculus": (["CARCIOFO"], ["Carciofo"]),

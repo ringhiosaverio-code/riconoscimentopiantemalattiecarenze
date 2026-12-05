@@ -10,6 +10,8 @@ data/raw/
 data/processed/
 # file dei contributi esportati dall'app (foto e provincia): restano fuori dal repository
 data/contributi_in/
+# foto di prova dell'utente (scripts/prova_utente.py): restano sul computer, nel repository solo l'elenco
+data/prova_utente/
 models/*.pt
 models/*.onnx
 runs/

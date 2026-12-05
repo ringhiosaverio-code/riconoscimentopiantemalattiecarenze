@@ -75,3 +75,8 @@ malattie:
   - {sci: "Exserohilum turcicum", classe: "maize_northern_leaf_blight", coltura: zea_mays, ospite: "(?i)zea|corn|maize"}
   - {sci: "Botryosphaeria obtusa", classe: "Apple___Black_rot", coltura: malus_domestica, ospite: "(?i)malus|apple"}
   - {sci: "Fulvia fulva", classe: "Tomato___Leaf_Mold", coltura: solanum_lycopersicum, ospite: "(?i)lycopersic|tomato"}
+  # giro AC (05/12/2026): avversità del Disciplinare della Calabria senza classe, con poche foto su iNaturalist
+  - {sci: "Pectobacterium carotovorum", classe: "bw:pectobacterium_carotovorum", coltura: "", nuova: true}
+  - {sci: "Pseudomonas cichorii", classe: "bw:pseudomonas_cichorii", coltura: "", nuova: true}
+  - {sci: "Ralstonia solanacearum", classe: "bw:ralstonia_solanacearum", coltura: "", nuova: true}
+  - {sci: "Neonectria ditissima", classe: "inat:neonectria_ditissima", coltura: ""}

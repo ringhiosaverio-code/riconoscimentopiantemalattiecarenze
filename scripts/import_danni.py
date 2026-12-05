@@ -136,8 +136,12 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     scelte = json.load(open(ROOT / "configs" / "verificate_danni_inat.json"))
     rows = []
+    scelte_mine = ROOT / "configs" / "verificate_mine.json"
+    mine_ok = {x["path"] for x in json.load(open(scelte_mine, encoding="utf-8"))} if scelte_mine.exists() else None
     for cls, (bw_sp, views, inat_sp, coltura) in CLASSI.items():
         r = bugwood(cls, bw_sp, views, args.max) + inat(cls, inat_sp, scelte)
+        if cls == "danno:mine_mosche_minatrici" and mine_ok is not None:  # solo le foto scelte a vista
+            r = [x for x in r if x["path"] in mine_ok]
         for x in r:
             x["pianta"] = coltura
         print(f"  {cls}: {len(r)} foto", flush=True)
@@ -147,6 +151,12 @@ def main():
         x["pianta"] = ERINOSI[2]
     print(f"  {ERINOSI[0]}: {len(r)} foto", flush=True)
     rows += r
+    # mine di mosche minatrici: foto di iNaturalist e Bugwood scelte a vista una per una (giro AB)
+    if scelte_mine.exists():
+        have = {x["path"] for x in rows}
+        r = [x for x in json.load(open(scelte_mine, encoding="utf-8")) if x["path"] not in have and (ROOT / "data" / x["path"]).exists()]
+        print(f"  mine verificate: {len(r)} foto", flush=True)
+        rows += r
     json.dump(rows, open(OUT / "manifest.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("totale", len(rows))
 

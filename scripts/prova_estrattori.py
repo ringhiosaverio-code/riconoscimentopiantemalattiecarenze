@@ -28,7 +28,7 @@ import improve_readers as ir  # noqa: E402
 from plantcare import readers as rd  # noqa: E402
 
 CAMPO = {"plantdoc", "plantwild", "inat_calabria", "verificate", "aperti", "danni", "bugwood", "observation",
-         "fieldvitis", "diamos", "vinevirus", "contributi", "inatag", "letteratura", "emiliaromagna", "inat_sud", "inat_med", "mendeley_pk", "osf_cds"}
+         "fieldvitis", "diamos", "vinevirus", "contributi", "inatag", "letteratura", "emiliaromagna", "inat_sud", "inat_med", "mendeley_pk", "osf_cds", "fumaggine"}
 CAP = {"train": 20, "val": 8}  # foto per (fonte, classe): le foto di test delle fonti di campo restano tutte
 TEST_ALTRE = 8
 

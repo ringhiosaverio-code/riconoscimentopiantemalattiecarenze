@@ -1,0 +1,1353 @@
+{
+ "conteggi": {
+  "collegata": 314,
+  "collegamento mancante": 138,
+  "classe mancante": 71,
+  "coltura mancante": 182
+ },
+ "mancanti": [
+  {
+   "agente": "didymella bryoniae",
+   "tipo": "malattia",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 2,
+   "colture": [
+    "COCOMERO",
+    "MELONE"
+   ],
+   "colture_primarie": [
+    "COCOMERO",
+    "MELONE"
+   ],
+   "avversita": [
+    "Cancro gommoso (Didymella bryoniae)"
+   ]
+  },
+  {
+   "agente": "nectria galligena",
+   "tipo": "malattia",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 2,
+   "colture": [
+    "MELO",
+    "PERO"
+   ],
+   "colture_primarie": [
+    "MELO",
+    "PERO"
+   ],
+   "avversita": [
+    "Cancri e disseccamenti Rameali (Nectria galligena)",
+    "Cancri e disseccamenti rameali (Nectria galligena)"
+   ]
+  },
+  {
+   "agente": "phomopsis viticola",
+   "tipo": "malattia",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 2,
+   "colture": [
+    "VITE DA TAVOLA",
+    "VITE DA VINO"
+   ],
+   "colture_primarie": [
+    "VITE DA TAVOLA",
+    "VITE DA VINO"
+   ],
+   "avversita": [
+    "Escoriosi (Phomopsis viticola)"
+   ]
+  },
+  {
+   "agente": "erwinia carotovora, pseudomonas cichorii",
+   "tipo": "malattia",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 4,
+   "colture": [
+    "CICORIA",
+    "INDIVIA RICCIA E SCAROLA",
+    "LATTUGA",
+    "RADICCHIO"
+   ],
+   "colture_primarie": [
+    "LATTUGA"
+   ],
+   "avversita": [
+    "(Pseudomonas cichorii, Erwinia carotovora subsp. Carotovora)",
+    "(Pseudomonas cichorii, Erwinia carotovora)"
+   ]
+  },
+  {
+   "agente": "antonomo",
+   "tipo": "insetto o acaro",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "FRAGOLA UNIFERA E RIFIORENTE"
+   ],
+   "colture_primarie": [
+    "FRAGOLA UNIFERA E RIFIORENTE"
+   ],
+   "avversita": [
+    "Antonomo"
+   ]
+  },
+  {
+   "agente": "archips machlopis",
+   "tipo": "insetto o acaro",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "CILIEGIO"
+   ],
+   "colture_primarie": [
+    "CILIEGIO"
+   ],
+   "avversita": [
+    "Cacoecia (Archips machlopis)"
+   ]
+  },
+  {
+   "agente": "archips rosana, archips rosanus, operophthera brumata, recurvaria nanella",
+   "tipo": "insetto o acaro",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "ALBICOCCO"
+   ],
+   "colture_primarie": [
+    "ALBICOCCO"
+   ],
+   "avversita": [
+    "Tignola delle gemme (Recurvaria nanella) Cheimatobia o Falena (Operophthera brumata) Archips rosana (Archips rosanus)"
+   ]
+  },
+  {
+   "agente": "botrytis allii, botrytis squamosa",
+   "tipo": "malattia",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "CIPOLLA"
+   ],
+   "colture_primarie": [
+    "CIPOLLA"
+   ],
+   "avversita": [
+    "Botrite (Botrytis squamosa, Botrytis allii)"
+   ]
+  },
+  {
+   "agente": "calepitrimerus vitis",
+   "tipo": "insetto o acaro",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "VITE DA TAVOLA"
+   ],
+   "colture_primarie": [
+    "VITE DA TAVOLA"
+   ],
+   "avversita": [
+    "Acariosi della vite (Calepitrimerus vitis)"
+   ]
+  },
+  {
+   "agente": "calepitrimerus vitis, eriophyes erineus",
+   "tipo": "insetto o acaro",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "VITE DA VINO"
+   ],
+   "colture_primarie": [
+    "VITE DA VINO"
+   ],
+   "avversita": [
+    "Acariosi della vite (Calepitrimerus vitis – Eriophyes erineus)"
+   ]
+  },
+  {
+   "agente": "calocoris norvegicus",
+   "tipo": "insetto o acaro",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "FAGIOLINO"
+   ],
+   "colture_primarie": [
+    "FAGIOLINO"
+   ],
+   "avversita": [
+    "Calocoride (Calocoris norvegicus)"
+   ]
+  },
+  {
+   "agente": "calocoris trivialis",
+   "tipo": "insetto o acaro",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "AGRUMI"
+   ],
+   "colture_primarie": [
+    "AGRUMI"
+   ],
+   "avversita": [
+    "Cimicetta verde (Calocoris trivialis)"
+   ]
+  },
+  {
+   "agente": "cytospora *, fusicoccum amygdali",
+   "tipo": "malattia",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "PESCO"
+   ],
+   "colture_primarie": [
+    "PESCO"
+   ],
+   "avversita": [
+    "Cancri rameali (Fusicoccum amygdali, Cytospora spp.)"
+   ]
+  },
+  {
+   "agente": "cytospora corylicola",
+   "tipo": "malattia",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "NOCCIOLO"
+   ],
+   "colture_primarie": [
+    "NOCCIOLO"
+   ],
+   "avversita": [
+    "Mal dello stacco ed altre malattie del legno (Cytospora corylicola)"
+   ]
+  },
+  {
+   "agente": "depressaria erinacella",
+   "tipo": "insetto o acaro",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "CARCIOFO"
+   ],
+   "colture_primarie": [
+    "CARCIOFO"
+   ],
+   "avversita": [
+    "Depressaria (Depressaria erinacella)"
+   ]
+  },
+  {
+   "agente": "drepanothrips reuteri",
+   "tipo": "insetto o acaro",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "VITE DA TAVOLA"
+   ],
+   "colture_primarie": [
+    "VITE DA TAVOLA"
+   ],
+   "avversita": [
+    "Tripide della vite (Drepanothrips reuteri)"
+   ]
+  },
+  {
+   "agente": "empoasca decedens",
+   "tipo": "insetto o acaro",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "AGRUMI"
+   ],
+   "colture_primarie": [
+    "AGRUMI"
+   ],
+   "avversita": [
+    "Fetola (Empoasca decedens)"
+   ]
+  },
+  {
+   "agente": "erwinia carotovora",
+   "tipo": "malattia",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "FINOCCHIO"
+   ],
+   "colture_primarie": [
+    "FINOCCHIO"
+   ],
+   "avversita": [
+    "Marciume batterico (Erwinia carotovora subsp. caratovora)"
+   ]
+  },
+  {
+   "agente": "fusarium solani",
+   "tipo": "malattia",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "PATATA"
+   ],
+   "colture_primarie": [
+    "PATATA"
+   ],
+   "avversita": [
+    "Marciume secco (Fusarium solani)"
+   ]
+  },
+  {
+   "agente": "fusicoccum amygdali",
+   "tipo": "malattia",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "MANDORLO"
+   ],
+   "colture_primarie": [
+    "MANDORLO"
+   ],
+   "avversita": [
+    "Cancro dei nodi (Fusicoccum amygdali)"
+   ]
+  },
+  {
+   "agente": "gleosporiosi",
+   "tipo": "malattia",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "NOCCIOLO"
+   ],
+   "colture_primarie": [
+    "NOCCIOLO"
+   ],
+   "avversita": [
+    "Gleosporiosi (Gloesporium Coryli)"
+   ]
+  },
+  {
+   "agente": "gloeosporium *",
+   "tipo": "malattia",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "PERO"
+   ],
+   "colture_primarie": [
+    "PERO"
+   ],
+   "avversita": [
+    "Marciumi (Gloeosporium spp)"
+   ]
+  },
+  {
+   "agente": "gloesporium album, neofabrea vagabunda",
+   "tipo": "malattia",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "MELO"
+   ],
+   "colture_primarie": [
+    "MELO"
+   ],
+   "avversita": [
+    "Marciumi (Gloesporium album, Neofabrea vagabunda)"
+   ]
+  },
+  {
+   "agente": "gortyna xanthenes",
+   "tipo": "insetto o acaro",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "CARCIOFO"
+   ],
+   "colture_primarie": [
+    "CARCIOFO"
+   ],
+   "avversita": [
+    "Gortina (Gortyna xanthenes)"
+   ]
+  },
+  {
+   "agente": "mycocentrospora cladosporioides",
+   "tipo": "malattia",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "OLIVO"
+   ],
+   "colture_primarie": [
+    "OLIVO"
+   ],
+   "avversita": [
+    "Cercosporiosi o Piombatura (Mycocentrospora cladosporioides)"
+   ]
+  },
+  {
+   "agente": "noctua fimbriata",
+   "tipo": "insetto o acaro",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "VITE DA VINO"
+   ],
+   "colture_primarie": [
+    "VITE DA VINO"
+   ],
+   "avversita": [
+    "Nottue primaverili Noctua fimbriata e altre"
+   ]
+  },
+  {
+   "agente": "phoma exigua",
+   "tipo": "malattia",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "PATATA"
+   ],
+   "colture_primarie": [
+    "PATATA"
+   ],
+   "avversita": [
+    "Cancrena secca (Phoma exigua)"
+   ]
+  },
+  {
+   "agente": "phomopsis cinerascens",
+   "tipo": "malattia",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "FICO"
+   ],
+   "colture_primarie": [
+    "FICO"
+   ],
+   "avversita": [
+    "Cancro Rameale (Phomopsis cinerascens)"
+   ]
+  },
+  {
+   "agente": "phytocoptella avellanae",
+   "tipo": "insetto o acaro",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "NOCCIOLO"
+   ],
+   "colture_primarie": [
+    "NOCCIOLO"
+   ],
+   "avversita": [
+    "Eriofide delle gemme (Phytocoptella avellanae)"
+   ]
+  },
+  {
+   "agente": "prays citri",
+   "tipo": "insetto o acaro",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "AGRUMI"
+   ],
+   "colture_primarie": [
+    "AGRUMI"
+   ],
+   "avversita": [
+    "Tignola della zagara (Prays citri)"
+   ]
+  },
+  {
+   "agente": "ralstonia solanacearum",
+   "tipo": "malattia",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "PATATA"
+   ],
+   "colture_primarie": [
+    "PATATA"
+   ],
+   "avversita": [
+    "Avvizzimento batterico o marciume bruno Ralstonia solanacearum)"
+   ]
+  },
+  {
+   "agente": "ramularia foeniculi",
+   "tipo": "malattia",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "FINOCCHIO"
+   ],
+   "colture_primarie": [
+    "FINOCCHIO"
+   ],
+   "avversita": [
+    "Ramularia (Ramularia foeniculi)"
+   ]
+  },
+  {
+   "agente": "tristeza",
+   "tipo": "malattia",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "AGRUMI"
+   ],
+   "colture_primarie": [
+    "AGRUMI"
+   ],
+   "avversita": [
+    "Tristeza (CTV)"
+   ]
+  },
+  {
+   "agente": "vitrescenza ipertrofica",
+   "tipo": "malattia",
+   "priorita": 1,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "POMODORO IN PIENO CAMPO"
+   ],
+   "colture_primarie": [
+    "POMODORO IN PIENO CAMPO"
+   ],
+   "avversita": [
+    "FITOPLASMI STOLBUR (Vitrescenza ipertrofica"
+   ]
+  },
+  {
+   "agente": "",
+   "tipo": "malattia",
+   "priorita": 2,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "PISELLO"
+   ],
+   "colture_primarie": [],
+   "avversita": [
+    "(PSBMV)"
+   ]
+  },
+  {
+   "agente": "ascochyta *",
+   "tipo": "malattia",
+   "priorita": 2,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "PISELLO"
+   ],
+   "colture_primarie": [],
+   "avversita": [
+    "Peronospora e Antracnosi (Peronospora pisi, Ascochyta spp.)"
+   ]
+  },
+  {
+   "agente": "botrytis fabae",
+   "tipo": "malattia",
+   "priorita": 2,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "FAVA"
+   ],
+   "colture_primarie": [],
+   "avversita": [
+    "Botrite (Botrytis fabae, B. cinerea)"
+   ]
+  },
+  {
+   "agente": "erwinia chrisanthemi, erwinia stewartii",
+   "tipo": "malattia",
+   "priorita": 2,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "MAIS"
+   ],
+   "colture_primarie": [],
+   "avversita": [
+    "(Erwinia stewartii, Erwinia chrisanthemi)"
+   ]
+  },
+  {
+   "agente": "erwinia chrysanthemi",
+   "tipo": "malattia",
+   "priorita": 2,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "PATATA DOLCE"
+   ],
+   "colture_primarie": [],
+   "avversita": [
+    "BATTERIOSI DELLA PATATA Erwinia chrysanthemi pv. Chrysanthemi"
+   ]
+  },
+  {
+   "agente": "gibberella zeae",
+   "tipo": "malattia",
+   "priorita": 2,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "MAIS"
+   ],
+   "colture_primarie": [],
+   "avversita": [
+    "Marciume del fusto (Gibberella zeae)"
+   ]
+  },
+  {
+   "agente": "hydrellia griseola",
+   "tipo": "insetto o acaro",
+   "priorita": 2,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "RISO"
+   ],
+   "colture_primarie": [],
+   "avversita": [
+    "Ditteri Efidridi (Hydrellia griseola)"
+   ]
+  },
+  {
+   "agente": "hypopta caestrum",
+   "tipo": "insetto o acaro",
+   "priorita": 2,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "ASPARAGO"
+   ],
+   "colture_primarie": [],
+   "avversita": [
+    "Ipopta (Hypopta caestrum)"
+   ]
+  },
+  {
+   "agente": "mycosphaerella pinodes",
+   "tipo": "malattia",
+   "priorita": 2,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "FAVA"
+   ],
+   "colture_primarie": [],
+   "avversita": [
+    "Ascochitosi (Mycosphaerella pinodes)"
+   ]
+  },
+  {
+   "agente": "oidio, ruggine",
+   "tipo": "malattia",
+   "priorita": 2,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "ORZO"
+   ],
+   "colture_primarie": [],
+   "avversita": [
+    "Oidio, Ruggine"
+   ]
+  },
+  {
+   "agente": "oulema melanopa",
+   "tipo": "insetto o acaro",
+   "priorita": 2,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "FARRO"
+   ],
+   "colture_primarie": [],
+   "avversita": [
+    "Lema (Oulema melanopa)"
+   ]
+  },
+  {
+   "agente": "pyrenofhora teres",
+   "tipo": "malattia",
+   "priorita": 2,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "ORZO"
+   ],
+   "colture_primarie": [],
+   "avversita": [
+    "Maculatura reticolare (Pyrenofhora teres)"
+   ]
+  },
+  {
+   "agente": "pyricularia oryzae",
+   "tipo": "malattia",
+   "priorita": 2,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "RISO"
+   ],
+   "colture_primarie": [],
+   "avversita": [
+    "Brusone (Pyricularia oryzae)"
+   ]
+  },
+  {
+   "agente": "septoria nodorum",
+   "tipo": "malattia",
+   "priorita": 2,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "ORZO"
+   ],
+   "colture_primarie": [],
+   "avversita": [
+    "Septoria (Septoria nodorum)"
+   ]
+  },
+  {
+   "agente": "virus del nanismo maculato del mais",
+   "tipo": "malattia",
+   "priorita": 2,
+   "visibile": true,
+   "righe": 1,
+   "colture": [
+    "MAIS"
+   ],
+   "colture_primarie": [],
+   "avversita": [
+    "Virus del nanismo maculato del mais (MDMV) Virus del nanismo giallo dell'orzo ( BYDV)"
+   ]
+  },
+  {
+   "agente": "meloidogyne *",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 17,
+   "colture": [
+    "ALBICOCCO",
+    "COCOMERO",
+    "FINOCCHIO",
+    "FRAGOLA UNIFERA E RIFIORENTE",
+    "LATTUGA",
+    "MANDORLO",
+    "MELANZANA",
+    "MELONE",
+    "PATATA DOLCE",
+    "PEPERONE",
+    "PESCO",
+    "POMODORO IN COLTURA PROTETTA",
+    "POMODORO IN PIENO CAMPO"
+   ],
+   "colture_primarie": [
+    "ALBICOCCO",
+    "COCOMERO",
+    "FINOCCHIO",
+    "FRAGOLA UNIFERA E RIFIORENTE",
+    "LATTUGA",
+    "MANDORLO",
+    "MELANZANA",
+    "MELONE",
+    "PEPERONE",
+    "PESCO",
+    "POMODORO IN COLTURA PROTETTA",
+    "POMODORO IN PIENO CAMPO"
+   ],
+   "avversita": [
+    "NEMATODI A CISTI Meloidogyne sp.",
+    "Nematodi galligeni ( Meloidogyne spp.)",
+    "Nematodi galligeni (Meloidogyne spp)",
+    "Nematodi galligeni (Meloidogyne spp.)"
+   ]
+  },
+  {
+   "agente": "agriolimax *, cantareus aperta, helicella variabilis, helix *, limax *",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 7,
+   "colture": [
+    "CARCIOFO",
+    "CAVOLO A FOGLIA",
+    "CAVOLO A INFIORESCENZA",
+    "CAVOLO A TESTA",
+    "CAVOLO RAPA",
+    "FRAGOLA UNIFERA E RIFIORENTE",
+    "RUCOLA"
+   ],
+   "colture_primarie": [
+    "CARCIOFO",
+    "CAVOLO A INFIORESCENZA",
+    "FRAGOLA UNIFERA E RIFIORENTE"
+   ],
+   "avversita": [
+    "Chiocciole e Limacce (Helix spp., Helicella variabilis, Cantareus aperta, Limax spp., Agriolimax spp.)",
+    "Limacce (Helix spp., Cantareus aperta, Helicella variabilis, Limax spp., (Agriolimax spp.)",
+    "Limacce (Helix spp., Cantareus aperta, Helicella variabilis, Limax spp., Agriolimax spp.)",
+    "Limacce Helix spp., Cantareus aperta, Helicella variabilis, Limax spp., Agriolimax spp.)"
+   ]
+  },
+  {
+   "agente": "afidi, elateridi e nottue",
+   "tipo": "insetto o acaro",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 2,
+   "colture": [
+    "MELONE",
+    "POMODORO IN COLTURA PROTETTA"
+   ],
+   "colture_primarie": [
+    "MELONE",
+    "POMODORO IN COLTURA PROTETTA"
+   ],
+   "avversita": [
+    "Afidi, Elateridi e Nottue"
+   ]
+  },
+  {
+   "agente": "aspergillus *, penicillium *",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 2,
+   "colture": [
+    "VITE DA TAVOLA",
+    "VITE DA VINO"
+   ],
+   "colture_primarie": [
+    "VITE DA TAVOLA",
+    "VITE DA VINO"
+   ],
+   "avversita": [
+    "Marciume degli acini (Penicillium spp., Aspergillus spp.)"
+   ]
+  },
+  {
+   "agente": "afidi elateridi",
+   "tipo": "insetto o acaro",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 4,
+   "colture": [
+    "CICORIA",
+    "INDIVIA RICCIA E SCAROLA",
+    "POMODORO IN PIENO CAMPO",
+    "RADICCHIO"
+   ],
+   "colture_primarie": [
+    "POMODORO IN PIENO CAMPO"
+   ],
+   "avversita": [
+    "Afidi Elateridi"
+   ]
+  },
+  {
+   "agente": "helix *, limax *",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 4,
+   "colture": [
+    "CICORIA",
+    "INDIVIA RICCIA E SCAROLA",
+    "LATTUGA",
+    "RADICCHIO"
+   ],
+   "colture_primarie": [
+    "LATTUGA"
+   ],
+   "avversita": [
+    "Limacce (Limax spp., Helix spp.)",
+    "Lumache e limacce (Helix spp., Limax spp.)"
+   ]
+  },
+  {
+   "agente": "pythium *",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 4,
+   "colture": [
+    "CAVOLO A FOGLIA",
+    "CAVOLO A INFIORESCENZA",
+    "CAVOLO A TESTA",
+    "INDIVIA RICCIA E SCAROLA"
+   ],
+   "colture_primarie": [
+    "CAVOLO A INFIORESCENZA"
+   ],
+   "avversita": [
+    "Marciumi radicali (Pythium spp.)",
+    "Moria delle piantine (Pythium sp).",
+    "Moria delle piantine (Pythium spp.)",
+    "Pythium (Pythium spp)"
+   ]
+  },
+  {
+   "agente": "rhizoctonia solani",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 2,
+   "colture": [
+    "PATATA",
+    "PATATA DOLCE"
+   ],
+   "colture_primarie": [
+    "PATATA"
+   ],
+   "avversita": [
+    "RIZOTTONIOSI DELLA PATATA Rhizoctonia solani",
+    "Rizottoniosi (Rhizoctonia solani)"
+   ]
+  },
+  {
+   "agente": "armillaria *",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 1,
+   "colture": [
+    "CILIEGIO"
+   ],
+   "colture_primarie": [
+    "CILIEGIO"
+   ],
+   "avversita": [
+    "Marciume radicale Armillaria spp"
+   ]
+  },
+  {
+   "agente": "armillaria mellea, rosellinia necatrix",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 1,
+   "colture": [
+    "MANDORLO"
+   ],
+   "colture_primarie": [
+    "MANDORLO"
+   ],
+   "avversita": [
+    "Marciumi Radicali (Rosellinia necatrix e Armillaria mellea)"
+   ]
+  },
+  {
+   "agente": "carie",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 1,
+   "colture": [
+    "OLIVO"
+   ],
+   "colture_primarie": [
+    "OLIVO"
+   ],
+   "avversita": [
+    "Carie"
+   ]
+  },
+  {
+   "agente": "ditylenchus dipsaci",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 1,
+   "colture": [
+    "CIPOLLA"
+   ],
+   "colture_primarie": [
+    "CIPOLLA"
+   ],
+   "avversita": [
+    "Nematodi fogliari (Ditylenchus dipsaci)"
+   ]
+  },
+  {
+   "agente": "globodera pallida, globodera rostochiensis",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 1,
+   "colture": [
+    "PATATA"
+   ],
+   "colture_primarie": [
+    "PATATA"
+   ],
+   "avversita": [
+    "Nematodi a cisti (Globodera rostochiensis, Globodera pallida)"
+   ]
+  },
+  {
+   "agente": "lumache e limacce",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 1,
+   "colture": [
+    "AGRUMI"
+   ],
+   "colture_primarie": [
+    "AGRUMI"
+   ],
+   "avversita": [
+    "Lumache e limacce"
+   ]
+  },
+  {
+   "agente": "meloidogine *",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 1,
+   "colture": [
+    "MELOGRANO"
+   ],
+   "colture_primarie": [
+    "MELOGRANO"
+   ],
+   "avversita": [
+    "Nematodi galligeni (Meloidogine spp)"
+   ]
+  },
+  {
+   "agente": "meloidogyne *, pratylenchus *",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 1,
+   "colture": [
+    "CARCIOFO"
+   ],
+   "colture_primarie": [
+    "CARCIOFO"
+   ],
+   "avversita": [
+    "Nematodi galligeni (Meloidogyne spp.) Nematodi da lesioni (Pratylenchus spp.)"
+   ]
+  },
+  {
+   "agente": "moria delle piantine",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 1,
+   "colture": [
+    "LATTUGA"
+   ],
+   "colture_primarie": [
+    "LATTUGA"
+   ],
+   "avversita": [
+    "Moria delle piantine (Pythium)"
+   ]
+  },
+  {
+   "agente": "patogeni tellurici",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 1,
+   "colture": [
+    "FRAGOLA UNIFERA E RIFIORENTE"
+   ],
+   "colture_primarie": [
+    "FRAGOLA UNIFERA E RIFIORENTE"
+   ],
+   "avversita": [
+    "Patogeni tellurici"
+   ]
+  },
+  {
+   "agente": "plusia gamma, scotia segetum, scotia ypsilon",
+   "tipo": "insetto o acaro",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 1,
+   "colture": [
+    "CARCIOFO"
+   ],
+   "colture_primarie": [
+    "CARCIOFO"
+   ],
+   "avversita": [
+    "Nottue (Scotia ypsilon, Scotia segetum, Plusia gamma)"
+   ]
+  },
+  {
+   "agente": "pyrenochaeta lycopersici",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 1,
+   "colture": [
+    "POMODORO IN PIENO CAMPO"
+   ],
+   "colture_primarie": [
+    "POMODORO IN PIENO CAMPO"
+   ],
+   "avversita": [
+    "Marciumi radicali (Pyrenochaeta lycopersici)"
+   ]
+  },
+  {
+   "agente": "pyrenochaeta lycopersici, radice suberosa",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 1,
+   "colture": [
+    "POMODORO IN COLTURA PROTETTA"
+   ],
+   "colture_primarie": [
+    "POMODORO IN COLTURA PROTETTA"
+   ],
+   "avversita": [
+    "Radice suberosa Pyrenochaeta lycopersici"
+   ]
+  },
+  {
+   "agente": "pythium *, rhizoctonia solani",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 1,
+   "colture": [
+    "FINOCCHIO"
+   ],
+   "colture_primarie": [
+    "FINOCCHIO"
+   ],
+   "avversita": [
+    "Moria delle piantine (Pythium spp.) Rizottoniosi (Rhizoctonia solani)"
+   ]
+  },
+  {
+   "agente": "tilletia *",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 2,
+   "colture": [
+    "FARRO",
+    "FRUMENTO"
+   ],
+   "colture_primarie": [],
+   "avversita": [
+    "Carie ( Tilletia spp.)",
+    "Carie (Tilletia spp.)"
+   ]
+  },
+  {
+   "agente": "chironomus *, cricotopus *",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 1,
+   "colture": [
+    "RISO"
+   ],
+   "colture_primarie": [],
+   "avversita": [
+    "Ditteri Chironomidi (Chironomus spp., Cricotopus spp.)"
+   ]
+  },
+  {
+   "agente": "delia platura",
+   "tipo": "insetto o acaro",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 1,
+   "colture": [
+    "ASPARAGO"
+   ],
+   "colture_primarie": [],
+   "avversita": [
+    "Mosca grigia (Delia platura)"
+   ]
+  },
+  {
+   "agente": "diabrotica virgifera",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 1,
+   "colture": [
+    "MAIS"
+   ],
+   "colture_primarie": [],
+   "avversita": [
+    "Diabrotica (Diabrotica virgifera)"
+   ]
+  },
+  {
+   "agente": "limacce e lumache",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 1,
+   "colture": [
+    "ASPARAGO"
+   ],
+   "colture_primarie": [],
+   "avversita": [
+    "Limacce e Lumache"
+   ]
+  },
+  {
+   "agente": "pratylenchus thornei",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 1,
+   "colture": [
+    "FARRO"
+   ],
+   "colture_primarie": [],
+   "avversita": [
+    "(Pratylenchus thornei)"
+   ]
+  },
+  {
+   "agente": "pythium tracheiphilum",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 1,
+   "colture": [
+    "RADICCHIO"
+   ],
+   "colture_primarie": [],
+   "avversita": [
+    "Tracheopitiosi (Pythium tracheiphilum)"
+   ]
+  },
+  {
+   "agente": "rhizoctonia violacea",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 1,
+   "colture": [
+    "ASPARAGO"
+   ],
+   "colture_primarie": [],
+   "avversita": [
+    "Mal vinato (Rhizoctonia violacea)"
+   ]
+  },
+  {
+   "agente": "roditori",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 1,
+   "colture": [
+    "CAVOLO RAPA"
+   ],
+   "colture_primarie": [],
+   "avversita": [
+    "Roditori"
+   ]
+  },
+  {
+   "agente": "triops cancriformis",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 1,
+   "colture": [
+    "RISO"
+   ],
+   "colture_primarie": [],
+   "avversita": [
+    "CROSTACEI Coppette (Triops cancriformis)"
+   ]
+  },
+  {
+   "agente": "vermi vermi di risaia",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 1,
+   "colture": [
+    "RISO"
+   ],
+   "colture_primarie": [],
+   "avversita": [
+    "VERMI Vermi di risaia (Anellidi)"
+   ]
+  },
+  {
+   "agente": "virosi dei cereali",
+   "tipo": "malattia",
+   "priorita": 3,
+   "visibile": false,
+   "righe": 1,
+   "colture": [
+    "ORZO"
+   ],
+   "colture_primarie": [],
+   "avversita": [
+    "Virosi dei cereali"
+   ]
+  }
+ ]
+}

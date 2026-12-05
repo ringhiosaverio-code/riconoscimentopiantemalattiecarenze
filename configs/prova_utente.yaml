@@ -1,0 +1,22 @@
+# Foto di prova dell'utente: casi reali in cui l'app ha sbagliato. Le foto stanno in data/prova_utente/ (fuori dal
+# repository) e non entrano mai nell'addestramento. A ogni giro scripts/prova_utente.py le passa al modello nuovo e a
+# quello pubblicato: il modello nuovo si pubblica solo se non ne sbaglia di più (docs/miglioramento.md, regole).
+#   coltura: etichetta del lettore della coltura (vuoto = non si controlla)
+#   malattia / insetto: etichette accettate per il lettore delle malattie e per quello degli insetti (la prima
+#   risposta del lettore deve essere una di queste; vuoto = non si controlla)
+casi:
+  - foto: limone_fumaggine_1.jpg
+    data: 2026-12-05
+    nota: "Limone con foglie e frutti coperti di fumaggine; l'app non la riconosceva."
+    coltura: citrus_limon
+    malattia: ["agml_lemon:Sooty Mould"]
+  - foto: limone_fumaggine_2.jpg
+    data: 2026-12-05
+    nota: "Limone con fumaggine sulle foglie; l'app non la riconosceva."
+    coltura: citrus_limon
+    malattia: ["agml_lemon:Sooty Mould"]
+  - foto: carciofo_mine.jpg
+    data: 2026-12-05
+    nota: "Carciofo con mine serpentine di mosche minatrici (Liriomyza); l'app non riconosceva il danno."
+    coltura: cynara_cardunculus
+    malattia: ["danno:mine_mosche_minatrici"]

@@ -456,6 +456,13 @@ def main() -> None:
     # danni da insetti, malattie trasmesse da vettori e fumaggine: collegamento con il lettore degli insetti
     json.dump(load_yaml(ROOT / "configs" / "danni_insetti.yaml")["collegamenti"],
               open(APP / "data" / "danni_insetti.json", "w", encoding="utf-8"), ensure_ascii=False)
+    # chiave dei sintomi (configs/chiave_sintomi.yaml): segni visibili a occhio per i casi incerti
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("chiave_sintomi", ROOT / "scripts" / "chiave_sintomi.py")
+    chiave = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(chiave)
+    for a in chiave.costruisci(APP / "data" / "readers.json", APP / "data" / "chiave_sintomi.json"):
+        print("chiave dei sintomi:", a)
 
     # --- organi, regole della botte, fonti ---
     organs = [{"id": k, "label": v["label"]} for k, v in tax.plant_organs.items()]

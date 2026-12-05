@@ -13,7 +13,7 @@ ospiti:
   inat:parlatoria_pergandii: [citrus_limon, citrus_reticulata, citrus_sinensis]
   inat:trioza_erytreae: [citrus_limon, citrus_reticulata, citrus_sinensis]
   inat:diaphorina_citri: [citrus_limon, citrus_reticulata, citrus_sinensis]
-  inat:calocoris_trivialis: [citrus_limon, citrus_reticulata, citrus_sinensis, olea_europaea]
+  inat:closterotomus_trivialis: [citrus_limon, citrus_reticulata, citrus_sinensis, olea_europaea]
   inat:bactrocera_oleae: [olea_europaea]
   inat:prays_oleae: [olea_europaea]
   inat:euphyllura_olivina: [olea_europaea]
