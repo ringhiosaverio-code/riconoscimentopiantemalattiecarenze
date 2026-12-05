@@ -1153,3 +1153,25 @@ def applica_sinonimi(path: Path | None = None) -> int:
     if n:
         _scrivi_manifest(path, rows)
     return n
+
+
+def togli_etichette_sospette(path: Path | None = None) -> int:
+    """Strategia 5 (docs/miglioramento.md §27): nelle foto di train elencate in configs/etichette_sospette.csv
+    (scripts/giri/etichette_sospette.py, controllate a campione a vista) toglie solo l'etichetta della malattia;
+    la foto resta per gli altri lettori. Restituisce quante etichette ha tolto."""
+    from plantcare.data.pipeline import MANIFEST_COLUMNS
+    path = path or DATA / "processed" / "manifest_v2.csv"
+    sos = {r["path"] for r in csv.DictReader(open(ROOT / "configs" / "etichette_sospette.csv", encoding="utf-8"))}
+    rows, tolte = [], 0
+    for r in csv.DictReader(open(path, encoding="utf-8")):
+        if r["split"] == "train" and r["path"] in sos and r.get("disease"):
+            r["disease"] = ""
+            tolte += 1
+        rows.append(r)
+    tmp = path.with_suffix(".tmp")
+    with open(tmp, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=MANIFEST_COLUMNS)
+        w.writeheader()
+        w.writerows({k: r.get(k, "") for k in MANIFEST_COLUMNS} for r in rows)
+    tmp.replace(path)
+    return tolte

@@ -1,0 +1,1562 @@
+path,source,etichetta,proposta,p_etichetta,p_proposta
+raw/plantvillage/raw/color/Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot/6c67e4a1-25ee-4c6c-bca5-effa33d24065___RS_GLSp 4680.JPG,plantvillage,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,maize_northern_leaf_blight,0.030,0.969
+raw/plantvillage/raw/color/Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot/c7c98f44-a2a9-4c74-9cff-b0d31e5e05b1___RS_GLSp 4503.JPG,plantvillage,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,maize_northern_leaf_blight,0.032,0.967
+raw/plantvillage/raw/color/Corn_(maize)___Northern_Leaf_Blight/050342b4-44fa-4fba-8c56-88e3b575a78e___RS_NLB 3887.JPG,plantvillage,maize_northern_leaf_blight,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,0.027,0.972
+raw/plantvillage/raw/color/Corn_(maize)___Northern_Leaf_Blight/bd00b453-4675-428d-ad49-ade22d21ae9d___RS_NLB 3787.JPG,plantvillage,maize_northern_leaf_blight,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,0.027,0.973
+raw/plantvillage/raw/color/Corn_(maize)___Northern_Leaf_Blight/11b9b0d7-738b-407b-8ca4-4c6500e6aebd___RS_NLB 3892.JPG,plantvillage,maize_northern_leaf_blight,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,0.034,0.966
+raw/plantvillage/raw/color/Corn_(maize)___healthy/dcac2db4-95f4-4209-97fc-bccef6b0acca___R.S_HL 5537 copy 2.jpg,plantvillage,healthy,agml_tom2024:stripe-d,0.011,0.903
+raw/plantvillage/raw/color/Orange___Haunglongbing_(Citrus_greening)/1a3a5d93-5025-473f-9ac2-5f963e50c5f9___UF.Citrus_HLB_Lab 0692.JPG,plantvillage,Orange___Haunglongbing_(Citrus_greening),agml_citrusuat:Texas_mite,0.018,0.706
+raw/plantvillage/raw/color/Peach___healthy/24c89fad-d815-438f-b9ab-9c3bee306217___Rutg._HL 3512.JPG,plantvillage,healthy,peach_bacterial_spot,0.045,0.939
+"raw/plantvillage/raw/color/Pepper,_bell___Bacterial_spot/ead27319-4073-490e-80a0-08e916bbc1f2___JR_B.Spot 9084.JPG",plantvillage,pepper_bacterial_spot,Orange___Haunglongbing_(Citrus_greening),0.023,0.915
+raw/plantvillage/raw/color/Tomato___Early_blight/7a259d3d-cca4-4041-88ec-d3140cd96f25___RS_Erly.B 7415.JPG,plantvillage,tomato_early_blight,tomato_late_blight,0.039,0.955
+raw/plantvillage/raw/color/Tomato___Late_blight/4ae26730-1f0b-4f49-aad5-774f0ed4df35___GHLB2 Leaf 8621.JPG,plantvillage,tomato_late_blight,tomato_yellow_leaf_curl,0.017,0.941
+raw/plantvillage/raw/color/Tomato___Late_blight/67bb7136-ae93-4839-853b-26e6cbf868f6___GHLB2 Leaf 105.JPG,plantvillage,tomato_late_blight,Tomato___Leaf_Mold,0.032,0.912
+raw/plantvillage/raw/color/Tomato___Septoria_leaf_spot/9e2cb710-5520-47b7-a32f-e50d566c8637___Matt.S_CG 2860.JPG,plantvillage,Tomato___Septoria_leaf_spot,pepper_bacterial_spot,0.010,0.981
+raw/plantvillage/raw/color/Tomato___Septoria_leaf_spot/81a351b1-d582-4910-b950-dec00c579058___Matt.S_CG 6425.JPG,plantvillage,Tomato___Septoria_leaf_spot,pepper_bacterial_spot,0.019,0.743
+raw/plantvillage/raw/color/Tomato___Septoria_leaf_spot/84836cba-6362-4e3b-b86c-d84f91d186ce___JR_Sept.L.S 2499.JPG,plantvillage,Tomato___Septoria_leaf_spot,Tomato___Target_Spot,0.002,0.993
+raw/plantvillage/raw/color/Tomato___Target_Spot/1c051bf2-9fb9-4d1f-b5c3-d813c0278aca___Com.G_TgS_FL 9683.JPG,plantvillage,Tomato___Target_Spot,Tomato___Spider_mites Two-spotted_spider_mite,0.020,0.919
+raw/plantvillage/raw/color/Tomato___Target_Spot/3f56fdf7-aa72-42e5-9add-2ecdf310a32f___Com.G_TgS_FL 7959.JPG,plantvillage,Tomato___Target_Spot,Tomato___Septoria_leaf_spot,0.011,0.946
+raw/plantvillage/raw/color/Tomato___Target_Spot/69d0f54b-059c-4a3a-97a9-43089e661cb0___Com.G_TgS_FL 9835.JPG,plantvillage,Tomato___Target_Spot,Tomato___Spider_mites Two-spotted_spider_mite,0.018,0.947
+raw/plantvillage/raw/color/Tomato___Tomato_Yellow_Leaf_Curl_Virus/2115630a-7a72-4865-a218-3a70142d360c___UF.GRC_YLCV_Lab 08471.JPG,plantvillage,tomato_yellow_leaf_curl,Tomato___Septoria_leaf_spot,0.034,0.780
+raw/plantvillage/raw/color/Tomato___Tomato_Yellow_Leaf_Curl_Virus/6f407e70-a20b-4efa-a156-13dd33eaf0ec___UF.GRC_YLCV_Lab 08427.JPG,plantvillage,tomato_yellow_leaf_curl,pepper_bacterial_spot,0.010,0.774
+raw/plantvillage/raw/color/Tomato___Tomato_Yellow_Leaf_Curl_Virus/8a92e970-1eb5-43f1-852e-2778ddde1503___UF.GRC_YLCV_Lab 08437.JPG,plantvillage,tomato_yellow_leaf_curl,tomato_early_blight,0.047,0.884
+raw/plantvillage/raw/color/Tomato___healthy/bad3b814-de59-4c37-8f47-00ed153f7e4f___RS_HL 0214.JPG,plantvillage,healthy,Tomato___Target_Spot,0.029,0.871
+raw/plantvillage/raw/color/Tomato___healthy/fb0f6e2b-1f21-406f-83d3-2c6236d47ca0___RS_HL 0042.JPG,plantvillage,healthy,Tomato___Spider_mites Two-spotted_spider_mite,0.001,0.822
+external/images/plantdoc/train/35_0.jpg,plantdoc,tomato_late_blight,tomato_early_blight,0.004,0.987
+external/images/plantdoc/train/81_0.jpg,plantdoc,tomato_mosaic_virus,Tomato___Leaf_Mold,0.008,0.946
+external/images/plantdoc/train/85_0.jpg,plantdoc,healthy,inat:colletotrichum,0.043,0.845
+external/images/plantdoc/train/88_0.jpg,plantdoc,pepper_bacterial_spot,tomato_early_blight,0.020,0.811
+external/images/plantdoc/train/106_1.jpg,plantdoc,tomato_early_blight,pepper_bacterial_spot,0.013,0.972
+external/images/plantdoc/train/127_2.jpg,plantdoc,healthy,inat:podosphaera_pannosa,0.015,0.915
+external/images/plantdoc/train/160_1.jpg,plantdoc,tomato_yellow_leaf_curl,pepper_bacterial_spot,0.020,0.960
+external/images/plantdoc/train/278_1.jpg,plantdoc,pepper_bacterial_spot,tomato_mosaic_virus,0.015,0.790
+external/images/plantdoc/train/284_0.jpg,plantdoc,healthy,agml_lemon:Dry Leaf,0.011,0.705
+external/images/plantdoc/train/284_2.jpg,plantdoc,healthy,apple_scab,0.025,0.747
+external/images/plantdoc/train/389_0.jpg,plantdoc,maize_northern_leaf_blight,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,0.010,0.915
+external/images/plantdoc/train/417_0.jpg,plantdoc,Tomato___Septoria_leaf_spot,tomato_early_blight,0.033,0.922
+external/images/plantdoc/train/417_2.jpg,plantdoc,Tomato___Septoria_leaf_spot,tomato_early_blight,0.019,0.857
+external/images/plantdoc/train/437_8.jpg,plantdoc,healthy,zucchini_powdery_mildew,0.007,0.877
+external/images/plantdoc/train/498_4.jpg,plantdoc,Tomato___Leaf_Mold,pepper_bacterial_spot,0.041,0.775
+external/images/plantdoc/train/659_0.jpg,plantdoc,Tomato___Leaf_Mold,healthy,0.001,0.987
+external/images/plantdoc/train/662_1.jpg,plantdoc,pepper_bacterial_spot,Tomato___Leaf_Mold,0.001,0.734
+external/images/plantdoc/train/673_1.jpg,plantdoc,Tomato___Leaf_Mold,tomato_late_blight,0.023,0.881
+external/images/plantdoc/train/673_6.jpg,plantdoc,Tomato___Leaf_Mold,tomato_mosaic_virus,0.004,0.748
+external/images/plantdoc/train/673_8.jpg,plantdoc,Tomato___Leaf_Mold,healthy,0.037,0.746
+external/images/plantdoc/train/693_1.jpg,plantdoc,apple_scab,Tomato___Septoria_leaf_spot,0.043,0.711
+external/images/plantdoc/train/730_2.jpg,plantdoc,apple_scab,healthy,0.047,0.710
+external/images/plantdoc/train/739_0.jpg,plantdoc,Tomato___Leaf_Mold,healthy,0.047,0.740
+external/images/plantdoc/train/881_0.jpg,plantdoc,pepper_bacterial_spot,broccoli_alternaria,0.002,0.859
+external/images/plantdoc/train/960_11.jpg,plantdoc,healthy,pepper_bacterial_spot,0.015,0.963
+external/images/plantdoc/train/1012_4.jpg,plantdoc,pepper_bacterial_spot,Tomato___Septoria_leaf_spot,0.041,0.868
+external/images/plantdoc/train/1063_2.jpg,plantdoc,pepper_bacterial_spot,Tomato___Septoria_leaf_spot,0.024,0.762
+external/images/plantdoc/train/1097_2.jpg,plantdoc,healthy,pepper_bacterial_spot,0.037,0.917
+external/images/plantdoc/train/1288_0.jpg,plantdoc,zucchini_powdery_mildew,grapevine_downy_mildew,0.005,0.794
+external/images/plantdoc/train/1340_0.jpg,plantdoc,Tomato___Leaf_Mold,tomato_mosaic_virus,0.044,0.736
+external/images/plantdoc/train/1366_0.jpg,plantdoc,pepper_bacterial_spot,broccoli_alternaria,0.006,0.749
+external/images/plantdoc/train/1393_0.jpg,plantdoc,apple_scab,healthy,0.001,0.978
+external/images/plantdoc/train/1450_1.jpg,plantdoc,maize_northern_leaf_blight,Tomato___Septoria_leaf_spot,0.003,0.983
+external/images/plantdoc/train/1532_0.jpg,plantdoc,pepper_bacterial_spot,tomato_early_blight,0.027,0.785
+external/images/plantdoc/train/1746_0.jpg,plantdoc,tomato_early_blight,Tomato___Septoria_leaf_spot,0.045,0.860
+external/images/plantdoc/train/1752_0.jpg,plantdoc,pepper_bacterial_spot,tomato_early_blight,0.047,0.894
+external/images/plantdoc/train/1752_1.jpg,plantdoc,pepper_bacterial_spot,Tomato___Septoria_leaf_spot,0.001,0.977
+external/images/plantdoc/train/1752_4.jpg,plantdoc,pepper_bacterial_spot,Tomato___Septoria_leaf_spot,0.001,0.995
+external/images/plantdoc/train/1779_2.jpg,plantdoc,Tomato___Septoria_leaf_spot,tomato_early_blight,0.004,0.993
+external/images/plantdoc/train/1784_0.jpg,plantdoc,Tomato___Leaf_Mold,tomato_late_blight,0.004,0.983
+external/images/plantdoc/train/1838_3.jpg,plantdoc,healthy,apple_scab,0.005,0.887
+external/images/plantdoc/train/1838_5.jpg,plantdoc,healthy,tomato_early_blight,0.002,0.933
+external/images/plantdoc/train/1859_0.jpg,plantdoc,pepper_bacterial_spot,Tomato___Septoria_leaf_spot,0.040,0.911
+external/images/plantdoc/train/1871_0.jpg,plantdoc,healthy,tomato_mosaic_virus,0.018,0.710
+external/images/plantdoc/train/1871_1.jpg,plantdoc,healthy,tomato_mosaic_virus,0.003,0.962
+external/images/plantdoc/train/1871_6.jpg,plantdoc,healthy,tomato_yellow_leaf_curl,0.000,0.963
+external/images/plantdoc/train/1902_5.jpg,plantdoc,healthy,apple_brown_rot,0.008,0.704
+external/images/plantdoc/train/1962_17.jpg,plantdoc,tomato_yellow_leaf_curl,Tomato___Leaf_Mold,0.047,0.737
+external/images/plantdoc/train/2017_9.jpg,plantdoc,healthy,Tomato___Leaf_Mold,0.001,0.963
+external/images/plantdoc/train/2043_1.jpg,plantdoc,Grape___Black_rot,healthy,0.018,0.946
+external/images/plantdoc/train/2058_3.jpg,plantdoc,Tomato___Septoria_leaf_spot,tomato_early_blight,0.014,0.981
+external/images/plantdoc/train/2083_3.jpg,plantdoc,tomato_early_blight,tomato_late_blight,0.042,0.949
+external/images/plantdoc/train/2124_2.jpg,plantdoc,healthy,apple_scab,0.017,0.783
+external/images/plantdoc/train/2141_0.jpg,plantdoc,pepper_bacterial_spot,Tomato___Septoria_leaf_spot,0.016,0.943
+external/images/plantdoc/train/2261_1.jpg,plantdoc,apple_scab,healthy,0.041,0.956
+external/images/plantdoc/train/2368_4.jpg,plantdoc,Tomato___Septoria_leaf_spot,tomato_early_blight,0.003,0.867
+external/images/plantdoc/train/2480_2.jpg,plantdoc,healthy,apple_scab,0.001,0.986
+external/images/plantdoc/train/2493_4.jpg,plantdoc,apple_scab,cherry_leaf_spot,0.008,0.984
+external/images/plantdoc/train/2493_8.jpg,plantdoc,apple_scab,pepper_bacterial_spot,0.003,0.958
+external/images/plantdoc/train/2610_6.jpg,plantdoc,healthy,pepper_bacterial_spot,0.048,0.895
+external/images/plantdoc/train/2735_0.jpg,plantdoc,tomato_early_blight,tomato_late_blight,0.024,0.975
+external/images/plantdoc/train/2746_0.jpg,plantdoc,tomato_yellow_leaf_curl,tomato_mosaic_virus,0.021,0.961
+external/images/plantdoc/train/2772_1.jpg,plantdoc,tomato_mosaic_virus,tomato_yellow_leaf_curl,0.007,0.985
+external/images/plantdoc/train/2777_2.jpg,plantdoc,Tomato___Septoria_leaf_spot,tomato_early_blight,0.012,0.980
+external/images/plantdoc/train/2863_0.jpg,plantdoc,maize_northern_leaf_blight,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,0.004,0.927
+external/images/plantdoc/train/2876_11.jpg,plantdoc,tomato_yellow_leaf_curl,tomato_mosaic_virus,0.048,0.888
+external/images/plantdoc/train/2967_0.jpg,plantdoc,Tomato___Septoria_leaf_spot,tomato_early_blight,0.005,0.966
+external/images/plantdoc/train/2975_2.jpg,plantdoc,tomato_early_blight,tomato_late_blight,0.024,0.975
+external/images/plantdoc/train/3022_0.jpg,plantdoc,maize_common_rust,plantwild:wheat stripe rust,0.000,0.914
+external/images/plantdoc/train/3104_0.jpg,plantdoc,tomato_mosaic_virus,healthy,0.001,0.750
+external/images/plantdoc/train/3120_0.jpg,plantdoc,pepper_bacterial_spot,Tomato___Septoria_leaf_spot,0.010,0.987
+external/images/plantdoc/train/3160_0.jpg,plantdoc,zucchini_powdery_mildew,powdery_mildew_grapevine,0.018,0.950
+external/images/plantdoc/train/3231_5.jpg,plantdoc,tomato_mosaic_virus,Tomato___Leaf_Mold,0.019,0.846
+external/images/plantdoc/train/3305_4.jpg,plantdoc,tomato_late_blight,tomato_early_blight,0.002,0.995
+external/images/plantdoc/train/3362_0.jpg,plantdoc,pepper_bacterial_spot,Tomato___Septoria_leaf_spot,0.001,0.998
+external/images/plantdoc/train/3386_0.jpg,plantdoc,Tomato___Spider_mites Two-spotted_spider_mite,tomato_early_blight,0.000,0.938
+external/images/plantdoc/train/3435_0.jpg,plantdoc,tomato_early_blight,tomato_late_blight,0.002,0.998
+external/images/plantdoc/train/3505_0.jpg,plantdoc,tomato_late_blight,tomato_early_blight,0.006,0.982
+external/images/plantdoc/train/3717_1.jpg,plantdoc,maize_northern_leaf_blight,agml_ccmt:zea_mays:leaf spot,0.009,0.893
+external/images/plantdoc/train/3855_0.jpg,plantdoc,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,maize_northern_leaf_blight,0.001,0.953
+external/images/plantdoc/train/3945_2.jpg,plantdoc,Tomato___Leaf_Mold,tomato_late_blight,0.003,0.984
+external/images/plantdoc/train/3978_3.jpg,plantdoc,tomato_early_blight,tomato_late_blight,0.046,0.952
+external/images/plantdoc/train/4006_0.jpg,plantdoc,apple_scab,healthy,0.005,0.982
+external/images/plantdoc/train/4157_3.jpg,plantdoc,tomato_yellow_leaf_curl,healthy,0.040,0.958
+external/images/plantdoc/train/4235_0.jpg,plantdoc,healthy,grapevine_downy_mildew,0.040,0.941
+external/images/plantdoc/train/4271_0.jpg,plantdoc,healthy,grapevine_downy_mildew,0.046,0.952
+external/images/plantdoc/train/4290_7.jpg,plantdoc,tomato_early_blight,pepper_bacterial_spot,0.001,0.954
+external/images/plantdoc/train/4348_0.jpg,plantdoc,Tomato___Leaf_Mold,tomato_yellow_leaf_curl,0.010,0.944
+external/images/plantdoc/train/4348_2.jpg,plantdoc,Tomato___Leaf_Mold,tomato_yellow_leaf_curl,0.048,0.910
+external/images/plantdoc/train/4348_3.jpg,plantdoc,Tomato___Leaf_Mold,tomato_yellow_leaf_curl,0.000,0.989
+external/images/plantdoc/train/4353_0.jpg,plantdoc,maize_common_rust,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,0.004,0.946
+external/images/plantdoc/train/4385_3.jpg,plantdoc,tomato_mosaic_virus,tomato_yellow_leaf_curl,0.026,0.945
+external/images/plantdoc/train/4401_2.jpg,plantdoc,tomato_early_blight,pepper_bacterial_spot,0.026,0.868
+external/images/plantdoc/train/4470_0.jpg,plantdoc,healthy,tomato_yellow_leaf_curl,0.021,0.785
+external/images/plantdoc/train/4500_0.jpg,plantdoc,pepper_bacterial_spot,healthy,0.011,0.986
+external/images/plantdoc/train/4500_3.jpg,plantdoc,pepper_bacterial_spot,healthy,0.048,0.951
+external/images/plantdoc/train/4562_1.jpg,plantdoc,tomato_early_blight,healthy,0.019,0.903
+external/images/plantdoc/train/4589_0.jpg,plantdoc,maize_northern_leaf_blight,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,0.048,0.758
+external/images/plantdoc/train/4608_0.jpg,plantdoc,Tomato___Septoria_leaf_spot,pepper_bacterial_spot,0.030,0.893
+external/images/plantdoc/train/4612_0.jpg,plantdoc,maize_northern_leaf_blight,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,0.047,0.950
+external/images/plantdoc/train/4628_3.jpg,plantdoc,tomato_mosaic_virus,tomato_yellow_leaf_curl,0.021,0.944
+external/images/plantdoc/train/4706_6.jpg,plantdoc,pepper_bacterial_spot,tomato_early_blight,0.009,0.964
+external/images/plantdoc/train/4718_0.jpg,plantdoc,Tomato___Leaf_Mold,healthy,0.027,0.840
+external/images/plantdoc/train/4912_0.jpg,plantdoc,Apple___Cedar_apple_rust,apple_scab,0.020,0.971
+external/images/plantdoc/train/4962_0.jpg,plantdoc,Tomato___Septoria_leaf_spot,pepper_bacterial_spot,0.025,0.883
+external/images/plantdoc/train/4982_9.jpg,plantdoc,pepper_bacterial_spot,healthy,0.005,0.961
+external/images/plantdoc/train/5077_11.jpg,plantdoc,healthy,inat:colletotrichum,0.008,0.785
+external/images/plantdoc/train/5113_0.jpg,plantdoc,zucchini_powdery_mildew,grapevine_downy_mildew,0.008,0.811
+external/images/plantdoc/train/5119_0.jpg,plantdoc,apple_scab,Apple___Cedar_apple_rust,0.014,0.984
+external/images/plantdoc/train/5182_1.jpg,plantdoc,Tomato___Leaf_Mold,tomato_yellow_leaf_curl,0.002,0.944
+external/images/plantdoc/train/5331_8.jpg,plantdoc,Tomato___Leaf_Mold,tomato_yellow_leaf_curl,0.032,0.948
+external/images/plantdoc/train/5331_9.jpg,plantdoc,Tomato___Leaf_Mold,tomato_yellow_leaf_curl,0.024,0.969
+external/images/plantdoc/train/5331_11.jpg,plantdoc,Tomato___Leaf_Mold,tomato_yellow_leaf_curl,0.029,0.968
+external/images/plantdoc/train/5331_18.jpg,plantdoc,Tomato___Leaf_Mold,tomato_yellow_leaf_curl,0.043,0.950
+external/images/plantdoc/train/5386_0.jpg,plantdoc,healthy,pepper_bacterial_spot,0.011,0.982
+external/images/plantdoc/train/5499_0.jpg,plantdoc,healthy,tomato_yellow_leaf_curl,0.008,0.956
+external/images/plantdoc/train/5553_0.jpg,plantdoc,tomato_early_blight,Tomato___Septoria_leaf_spot,0.010,0.970
+external/images/plantdoc/train/5581_0.jpg,plantdoc,tomato_early_blight,Tomato___Septoria_leaf_spot,0.032,0.872
+external/images/plantdoc/train/5681_1.jpg,plantdoc,tomato_early_blight,pepper_bacterial_spot,0.022,0.727
+external/images/plantdoc/train/5685_0.jpg,plantdoc,tomato_early_blight,tomato_late_blight,0.000,1.000
+external/images/plantdoc/train/5708_0.jpg,plantdoc,tomato_early_blight,tomato_late_blight,0.003,0.996
+external/images/plantdoc/train/5799_2.jpg,plantdoc,tomato_late_blight,Tomato___Septoria_leaf_spot,0.009,0.762
+external/images/plantdoc/train/5900_1.jpg,plantdoc,pepper_bacterial_spot,tomato_early_blight,0.033,0.961
+external/images/plantdoc/train/5941_0.jpg,plantdoc,tomato_mosaic_virus,cucumber_angular_leaf_spot,0.004,0.953
+external/images/plantdoc/train/6000_1.jpg,plantdoc,Tomato___Leaf_Mold,tomato_early_blight,0.002,0.739
+external/images/plantdoc/train/6045_11.jpg,plantdoc,healthy,pepper_bacterial_spot,0.002,0.896
+external/images/plantdoc/train/6112_0.jpg,plantdoc,tomato_early_blight,tomato_late_blight,0.020,0.978
+external/images/plantdoc/train/6112_1.jpg,plantdoc,tomato_early_blight,tomato_late_blight,0.023,0.976
+external/images/plantdoc/train/6163_2.jpg,plantdoc,Tomato___Leaf_Mold,tomato_mosaic_virus,0.020,0.829
+external/images/plantdoc/train/6173_0.jpg,plantdoc,Apple___Cedar_apple_rust,apple_scab,0.002,0.982
+external/images/plantdoc/train/6173_1.jpg,plantdoc,Apple___Cedar_apple_rust,apple_scab,0.001,0.754
+external/images/plantdoc/train/6216_1.jpg,plantdoc,healthy,tomato_mosaic_virus,0.029,0.871
+external/images/plantdoc/train/6275_0.jpg,plantdoc,Tomato___Leaf_Mold,tomato_late_blight,0.002,0.894
+external/images/plantdoc/train/6296_3.jpg,plantdoc,tomato_early_blight,agml_tom2024:mite-d,0.013,0.862
+external/images/plantdoc/train/6339_1.jpg,plantdoc,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,maize_northern_leaf_blight,0.038,0.950
+external/images/plantdoc/train/6339_2.jpg,plantdoc,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,maize_northern_leaf_blight,0.002,0.981
+external/images/plantdoc/train/6465_5.jpg,plantdoc,tomato_mosaic_virus,pepper_bacterial_spot,0.036,0.774
+external/images/plantdoc/train/6495_0.jpg,plantdoc,tomato_mosaic_virus,tomato_yellow_leaf_curl,0.039,0.871
+external/images/plantdoc/train/6495_2.jpg,plantdoc,tomato_mosaic_virus,tomato_yellow_leaf_curl,0.043,0.836
+external/images/plantdoc/train/6498_0.jpg,plantdoc,healthy,pepper_bacterial_spot,0.001,0.784
+external/images/plantdoc/train/6500_2.jpg,plantdoc,pepper_bacterial_spot,tomato_early_blight,0.033,0.857
+external/images/plantdoc/train/6500_4.jpg,plantdoc,pepper_bacterial_spot,Tomato___Septoria_leaf_spot,0.034,0.902
+external/images/plantdoc/train/6509_0.jpg,plantdoc,Tomato___Leaf_Mold,tomato_mosaic_virus,0.040,0.878
+external/images/plantdoc/train/6586_5.jpg,plantdoc,Tomato___Septoria_leaf_spot,pepper_bacterial_spot,0.034,0.780
+external/images/plantdoc/train/6618_0.jpg,plantdoc,pepper_bacterial_spot,Tomato___Septoria_leaf_spot,0.026,0.814
+external/images/plantdoc/train/6647_2.jpg,plantdoc,healthy,apple_scab,0.002,0.859
+external/images/plantdoc/train/6663_6.jpg,plantdoc,tomato_yellow_leaf_curl,healthy,0.041,0.806
+external/images/plantdoc/train/6720_0.jpg,plantdoc,tomato_early_blight,tomato_late_blight,0.006,0.993
+external/images/plantdoc/train/6727_0.jpg,plantdoc,tomato_early_blight,tomato_late_blight,0.010,0.989
+external/images/plantdoc/train/6853_1.jpg,plantdoc,Tomato___Septoria_leaf_spot,Tomato___Leaf_Mold,0.009,0.857
+external/images/plantdoc/train/6881_0.jpg,plantdoc,Grape___Black_rot,grapevine_downy_mildew,0.034,0.868
+external/images/plantdoc/train/6911_0.jpg,plantdoc,tomato_late_blight,tomato_early_blight,0.014,0.815
+external/images/plantdoc/train/6911_4.jpg,plantdoc,tomato_late_blight,agml_tom2024:virosis-d,0.037,0.727
+external/images/plantdoc/train/6950_0.jpg,plantdoc,pepper_bacterial_spot,Tomato___Septoria_leaf_spot,0.027,0.968
+external/images/plantdoc/train/7211_1.jpg,plantdoc,Tomato___Septoria_leaf_spot,tomato_early_blight,0.020,0.968
+external/images/plantdoc/train/7217_0.jpg,plantdoc,Tomato___Leaf_Mold,tomato_yellow_leaf_curl,0.007,0.905
+external/images/plantdoc/train/7220_2.jpg,plantdoc,pepper_bacterial_spot,tomato_mosaic_virus,0.002,0.945
+external/images/plantdoc/train/7326_6.jpg,plantdoc,tomato_late_blight,healthy,0.011,0.928
+external/images/plantdoc/train/7386_7.jpg,plantdoc,tomato_mosaic_virus,tomato_yellow_leaf_curl,0.008,0.984
+external/images/plantdoc/train/7397_0.jpg,plantdoc,pepper_bacterial_spot,tomato_late_blight,0.001,0.874
+external/images/plantdoc/train/7458_7.jpg,plantdoc,healthy,apple_scab,0.035,0.788
+external/images/plantdoc/train/7458_9.jpg,plantdoc,healthy,Apple___Cedar_apple_rust,0.006,0.711
+external/images/plantdoc/train/7474_1.jpg,plantdoc,tomato_early_blight,tomato_yellow_leaf_curl,0.030,0.924
+external/images/plantdoc/train/7573_0.jpg,plantdoc,tomato_late_blight,tomato_early_blight,0.046,0.934
+external/images/plantdoc/train/7620_4.jpg,plantdoc,tomato_early_blight,pepper_bacterial_spot,0.003,0.946
+external/images/plantdoc/train/7657_2.jpg,plantdoc,pepper_bacterial_spot,tomato_early_blight,0.004,0.783
+external/images/plantdoc/train/7663_0.jpg,plantdoc,Tomato___Leaf_Mold,tomato_yellow_leaf_curl,0.001,0.989
+external/images/plantdoc/train/7685_3.jpg,plantdoc,healthy,tomato_mosaic_virus,0.007,0.883
+external/images/plantdoc/train/7709_0.jpg,plantdoc,tomato_early_blight,tomato_late_blight,0.023,0.948
+external/images/plantdoc/train/7709_1.jpg,plantdoc,tomato_early_blight,tomato_late_blight,0.015,0.958
+external/images/plantdoc/train/7709_3.jpg,plantdoc,tomato_early_blight,Tomato___Leaf_Mold,0.022,0.776
+external/images/plantdoc/train/7709_5.jpg,plantdoc,tomato_early_blight,tomato_late_blight,0.047,0.777
+external/images/plantdoc/train/7743_0.jpg,plantdoc,pepper_bacterial_spot,tomato_early_blight,0.003,0.931
+external/images/plantdoc/train/7750_1.jpg,plantdoc,pepper_bacterial_spot,Tomato___Septoria_leaf_spot,0.021,0.968
+external/images/plantdoc/train/7818_0.jpg,plantdoc,Tomato___Septoria_leaf_spot,Apple___Cedar_apple_rust,0.008,0.707
+external/images/plantdoc/train/7866_0.jpg,plantdoc,Tomato___Septoria_leaf_spot,Tomato___Leaf_Mold,0.000,0.700
+external/images/plantdoc/train/7881_0.jpg,plantdoc,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,maize_northern_leaf_blight,0.014,0.978
+external/images/plantdoc/train/7910_0.jpg,plantdoc,tomato_mosaic_virus,Tomato___Leaf_Mold,0.001,0.980
+external/images/plantdoc/train/7912_10.jpg,plantdoc,healthy,pepper_bacterial_spot,0.005,0.828
+external/images/plantdoc/train/8007_0.jpg,plantdoc,Tomato___Spider_mites Two-spotted_spider_mite,Tomato___Leaf_Mold,0.000,0.953
+external/images/plantdoc/train/8026_3.jpg,plantdoc,tomato_early_blight,healthy,0.022,0.856
+external/images/plantdoc/train/8034_0.jpg,plantdoc,tomato_late_blight,Tomato___Septoria_leaf_spot,0.000,0.707
+external/images/plantdoc/train/8046_6.jpg,plantdoc,tomato_early_blight,Tomato___Septoria_leaf_spot,0.002,0.968
+external/images/plantdoc/train/8046_12.jpg,plantdoc,tomato_early_blight,Tomato___Septoria_leaf_spot,0.039,0.945
+external/images/plantdoc/train/8072_1.jpg,plantdoc,tomato_early_blight,pepper_bacterial_spot,0.003,0.907
+external/images/plantdoc/train/8279_0.jpg,plantdoc,maize_northern_leaf_blight,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,0.003,0.997
+external/images/plantdoc/train/8295_2.jpg,plantdoc,tomato_late_blight,Tomato___Leaf_Mold,0.030,0.755
+external/images/plantdoc/train/8326_0.jpg,plantdoc,tomato_early_blight,tomato_late_blight,0.029,0.970
+external/images/plantdoc/train/8326_2.jpg,plantdoc,tomato_early_blight,tomato_late_blight,0.018,0.962
+external/images/plantdoc/train/8326_3.jpg,plantdoc,tomato_early_blight,tomato_late_blight,0.043,0.954
+external/images/plantdoc/train/8338_0.jpg,plantdoc,healthy,plantwild:grape leaf spot,0.020,0.757
+external/images/plantdoc/train/8344_7.jpg,plantdoc,tomato_late_blight,Tomato___Leaf_Mold,0.004,0.872
+external/images/plantdoc/train/8372_7.jpg,plantdoc,healthy,pepper_bacterial_spot,0.012,0.968
+external/images/plantdoc/train/8372_17.jpg,plantdoc,healthy,pepper_bacterial_spot,0.047,0.866
+external/images/plantdoc/train/8467_0.jpg,plantdoc,pepper_bacterial_spot,tomato_early_blight,0.023,0.707
+external/images/agml_lemon/train/001155.jpg,agml_lemon,agml_lemon:Sooty Mould,healthy,0.012,0.847
+external/images/agml_eggplant/train/000030.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.029,0.861
+external/images/agml_eggplant/train/000096.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.020,0.876
+external/images/agml_eggplant/train/000172.jpg,agml_eggplant,healthy,agml_eggplant:Leaf Spot Disease,0.004,0.713
+external/images/agml_eggplant/train/000181.jpg,agml_eggplant,healthy,agml_eggplant:Leaf Spot Disease,0.018,0.942
+external/images/agml_eggplant/train/000189.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.043,0.775
+external/images/agml_eggplant/train/000225.jpg,agml_eggplant,healthy,agml_eggplant:Leaf Spot Disease,0.048,0.936
+external/images/agml_eggplant/train/000232.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.031,0.931
+external/images/agml_eggplant/train/000296.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.039,0.914
+external/images/agml_eggplant/train/000325.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.009,0.981
+external/images/agml_eggplant/train/000326.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.020,0.864
+external/images/agml_eggplant/train/000332.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.043,0.951
+external/images/agml_eggplant/train/000417.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.017,0.879
+external/images/agml_eggplant/train/000418.jpg,agml_eggplant,healthy,agml_eggplant:White Mold Disease,0.028,0.882
+external/images/agml_eggplant/train/000423.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.005,0.990
+external/images/agml_eggplant/train/000426.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.048,0.755
+external/images/agml_eggplant/train/000431.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.009,0.935
+external/images/agml_eggplant/train/000444.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.016,0.978
+external/images/agml_eggplant/train/000502.jpg,agml_eggplant,healthy,agml_eggplant:Leaf Spot Disease,0.019,0.798
+external/images/agml_eggplant/train/000503.jpg,agml_eggplant,healthy,agml_eggplant:White Mold Disease,0.003,0.843
+external/images/agml_eggplant/train/000527.jpg,agml_eggplant,healthy,agml_eggplant:Leaf Spot Disease,0.038,0.821
+external/images/agml_eggplant/train/000532.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.032,0.922
+external/images/agml_eggplant/train/000557.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.006,0.919
+external/images/agml_eggplant/train/000562.jpg,agml_eggplant,healthy,agml_eggplant:Leaf Spot Disease,0.033,0.724
+external/images/agml_eggplant/train/000604.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.003,0.960
+external/images/agml_eggplant/train/000647.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.012,0.970
+external/images/agml_eggplant/train/000696.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.005,0.985
+external/images/agml_eggplant/train/000697.jpg,agml_eggplant,healthy,agml_eggplant:Insect Pest Disease,0.006,0.985
+external/images/agml_eggplant/train/000712.jpg,agml_eggplant,healthy,agml_eggplant:Insect Pest Disease,0.012,0.978
+external/images/agml_eggplant/train/000753.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.005,0.974
+external/images/agml_eggplant/train/000759.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.042,0.893
+external/images/agml_eggplant/train/000781.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.003,0.969
+external/images/agml_eggplant/train/000806.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.029,0.910
+external/images/agml_eggplant/train/000848.jpg,agml_eggplant,healthy,agml_eggplant:White Mold Disease,0.005,0.824
+external/images/agml_eggplant/train/000895.jpg,agml_eggplant,healthy,agml_eggplant:Leaf Spot Disease,0.023,0.755
+external/images/agml_eggplant/train/000905.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.028,0.903
+external/images/agml_eggplant/train/000935.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.001,0.980
+external/images/agml_eggplant/train/000936.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.014,0.911
+external/images/agml_eggplant/train/000938.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.018,0.861
+external/images/agml_eggplant/train/000977.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.023,0.814
+external/images/agml_eggplant/train/001030.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.015,0.970
+external/images/agml_eggplant/train/001046.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.005,0.958
+external/images/agml_eggplant/train/001067.jpg,agml_eggplant,healthy,agml_eggplant:Insect Pest Disease,0.001,0.735
+external/images/agml_eggplant/train/001092.jpg,agml_eggplant,healthy,agml_eggplant:Leaf Spot Disease,0.004,0.944
+external/images/agml_eggplant/train/001112.jpg,agml_eggplant,healthy,agml_eggplant:Leaf Spot Disease,0.018,0.807
+external/images/agml_eggplant/train/001121.jpg,agml_eggplant,healthy,agml_eggplant:Insect Pest Disease,0.001,0.793
+external/images/agml_eggplant/train/001136.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.005,0.905
+external/images/agml_eggplant/train/001200.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.010,0.954
+external/images/agml_eggplant/train/001223.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.006,0.901
+external/images/agml_eggplant/train/001240.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.007,0.971
+external/images/agml_eggplant/train/001276.jpg,agml_eggplant,healthy,agml_eggplant:Leaf Spot Disease,0.002,0.973
+external/images/agml_eggplant/train/001286.jpg,agml_eggplant,healthy,agml_eggplant:Wilt Disease,0.012,0.927
+external/images/agml_eggplant/train/001292.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.033,0.834
+external/images/agml_eggplant/train/001293.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.035,0.742
+external/images/agml_eggplant/train/001307.jpg,agml_eggplant,healthy,agml_eggplant:Mosaic Virus Disease,0.042,0.915
+external/images/agml_eggplant/train/001326.jpg,agml_eggplant,healthy,agml_eggplant:Leaf Spot Disease,0.047,0.885
+external/images/agml_eggplant/train/001451.jpg,agml_eggplant,agml_eggplant:White Mold Disease,agml_eggplant:Mosaic Virus Disease,0.022,0.749
+external/images/agml_eggplant/train/001455.jpg,agml_eggplant,agml_eggplant:White Mold Disease,agml_eggplant:Leaf Spot Disease,0.012,0.782
+external/images/agml_eggplant/train/001460.jpg,agml_eggplant,agml_eggplant:White Mold Disease,agml_eggplant:Mosaic Virus Disease,0.002,0.926
+external/images/agml_eggplant/train/001464.jpg,agml_eggplant,agml_eggplant:White Mold Disease,agml_eggplant:Mosaic Virus Disease,0.004,0.986
+external/images/agml_eggplant/train/001465.jpg,agml_eggplant,agml_eggplant:White Mold Disease,agml_eggplant:Leaf Spot Disease,0.001,0.951
+external/images/agml_eggplant/train/001472.jpg,agml_eggplant,agml_eggplant:White Mold Disease,agml_eggplant:Mosaic Virus Disease,0.010,0.724
+external/images/agml_eggplant/train/001485.jpg,agml_eggplant,agml_eggplant:White Mold Disease,healthy,0.035,0.812
+external/images/agml_eggplant/train/001513.jpg,agml_eggplant,agml_eggplant:White Mold Disease,agml_eggplant:Mosaic Virus Disease,0.009,0.922
+external/images/agml_eggplant/train/001565.jpg,agml_eggplant,agml_eggplant:Leaf Spot Disease,agml_eggplant:Mosaic Virus Disease,0.001,0.994
+external/images/agml_eggplant/train/001570.jpg,agml_eggplant,agml_eggplant:Leaf Spot Disease,tomato_late_blight,0.012,0.958
+external/images/agml_eggplant/train/001578.jpg,agml_eggplant,agml_eggplant:Leaf Spot Disease,agml_eggplant:Insect Pest Disease,0.041,0.927
+external/images/agml_eggplant/train/001732.jpg,agml_eggplant,agml_eggplant:Leaf Spot Disease,agml_eggplant:Wilt Disease,0.005,0.993
+external/images/agml_eggplant/train/001893.jpg,agml_eggplant,agml_eggplant:Leaf Spot Disease,agml_eggplant:Insect Pest Disease,0.009,0.985
+external/images/agml_eggplant/train/001900.jpg,agml_eggplant,agml_eggplant:Leaf Spot Disease,agml_eggplant:Insect Pest Disease,0.009,0.987
+external/images/agml_eggplant/train/001909.jpg,agml_eggplant,agml_eggplant:Leaf Spot Disease,agml_eggplant:Mosaic Virus Disease,0.033,0.954
+external/images/agml_eggplant/train/001919.jpg,agml_eggplant,agml_eggplant:Leaf Spot Disease,agml_eggplant:Wilt Disease,0.001,0.992
+external/images/agml_eggplant/train/001950.jpg,agml_eggplant,agml_eggplant:Leaf Spot Disease,agml_eggplant:Insect Pest Disease,0.048,0.850
+external/images/agml_eggplant/train/001976.jpg,agml_eggplant,agml_eggplant:Leaf Spot Disease,agml_eggplant:Wilt Disease,0.009,0.734
+external/images/agml_eggplant/train/001997.jpg,agml_eggplant,agml_eggplant:Leaf Spot Disease,agml_eggplant:Insect Pest Disease,0.012,0.974
+external/images/agml_eggplant/train/002002.jpg,agml_eggplant,agml_eggplant:Leaf Spot Disease,agml_eggplant:Insect Pest Disease,0.045,0.860
+external/images/agml_eggplant/train/002009.jpg,agml_eggplant,agml_eggplant:Leaf Spot Disease,agml_eggplant:Mosaic Virus Disease,0.019,0.971
+external/images/agml_eggplant/train/002042.jpg,agml_eggplant,agml_eggplant:Leaf Spot Disease,agml_eggplant:Insect Pest Disease,0.042,0.958
+external/images/agml_eggplant/train/002043.jpg,agml_eggplant,agml_eggplant:Leaf Spot Disease,agml_eggplant:Insect Pest Disease,0.002,0.998
+external/images/agml_eggplant/train/002055.jpg,agml_eggplant,agml_eggplant:Leaf Spot Disease,agml_eggplant:Insect Pest Disease,0.031,0.743
+external/images/agml_eggplant/train/002060.jpg,agml_eggplant,agml_eggplant:Leaf Spot Disease,agml_eggplant:Mosaic Virus Disease,0.038,0.816
+external/images/agml_eggplant/train/002088.jpg,agml_eggplant,agml_eggplant:Leaf Spot Disease,agml_eggplant:Mosaic Virus Disease,0.013,0.931
+external/images/agml_eggplant/train/002104.jpg,agml_eggplant,agml_eggplant:Leaf Spot Disease,agml_eggplant:Mosaic Virus Disease,0.029,0.963
+external/images/agml_eggplant/train/002110.jpg,agml_eggplant,agml_eggplant:Leaf Spot Disease,agml_eggplant:Wilt Disease,0.005,0.987
+external/images/agml_eggplant/train/002118.jpg,agml_eggplant,agml_eggplant:Wilt Disease,agml_eggplant:Leaf Spot Disease,0.032,0.918
+external/images/agml_eggplant/train/002124.jpg,agml_eggplant,agml_eggplant:Wilt Disease,agml_eggplant:Leaf Spot Disease,0.028,0.966
+external/images/agml_eggplant/train/002145.jpg,agml_eggplant,agml_eggplant:Wilt Disease,agml_eggplant:Leaf Spot Disease,0.007,0.824
+external/images/agml_eggplant/train/002147.jpg,agml_eggplant,agml_eggplant:Wilt Disease,agml_eggplant:Mosaic Virus Disease,0.002,0.992
+external/images/agml_eggplant/train/002158.jpg,agml_eggplant,agml_eggplant:Wilt Disease,agml_eggplant:Mosaic Virus Disease,0.000,0.915
+external/images/agml_eggplant/train/002196.jpg,agml_eggplant,agml_eggplant:Mosaic Virus Disease,agml_eggplant:Leaf Spot Disease,0.048,0.712
+external/images/agml_eggplant/train/002204.jpg,agml_eggplant,agml_eggplant:Mosaic Virus Disease,agml_eggplant:Leaf Spot Disease,0.013,0.830
+external/images/agml_eggplant/train/002252.jpg,agml_eggplant,agml_eggplant:Mosaic Virus Disease,agml_eggplant:Leaf Spot Disease,0.049,0.909
+external/images/agml_eggplant/train/002254.jpg,agml_eggplant,agml_eggplant:Mosaic Virus Disease,agml_eggplant:Leaf Spot Disease,0.025,0.887
+external/images/agml_eggplant/train/002426.jpg,agml_eggplant,agml_eggplant:Mosaic Virus Disease,agml_eggplant:Leaf Spot Disease,0.038,0.956
+external/images/agml_eggplant/train/002636.jpg,agml_eggplant,agml_eggplant:Mosaic Virus Disease,agml_eggplant:Insect Pest Disease,0.007,0.982
+external/images/agml_eggplant/train/002667.jpg,agml_eggplant,agml_eggplant:Mosaic Virus Disease,agml_eggplant:Insect Pest Disease,0.039,0.858
+external/images/agml_eggplant/train/002810.jpg,agml_eggplant,agml_eggplant:Mosaic Virus Disease,agml_eggplant:Leaf Spot Disease,0.025,0.973
+external/images/agml_eggplant/train/002817.jpg,agml_eggplant,agml_eggplant:Mosaic Virus Disease,agml_eggplant:Leaf Spot Disease,0.000,0.972
+external/images/agml_eggplant/train/003225.jpg,agml_eggplant,agml_eggplant:Mosaic Virus Disease,agml_eggplant:Insect Pest Disease,0.012,0.864
+external/images/agml_eggplant/train/003420.jpg,agml_eggplant,agml_eggplant:Mosaic Virus Disease,agml_eggplant:Leaf Spot Disease,0.023,0.863
+external/images/agml_eggplant/train/003438.jpg,agml_eggplant,agml_eggplant:Mosaic Virus Disease,agml_eggplant:Leaf Spot Disease,0.026,0.815
+external/images/agml_eggplant/train/003457.jpg,agml_eggplant,agml_eggplant:Mosaic Virus Disease,agml_eggplant:White Mold Disease,0.035,0.912
+external/images/agml_eggplant/train/003498.jpg,agml_eggplant,agml_eggplant:Mosaic Virus Disease,agml_eggplant:White Mold Disease,0.024,0.821
+external/images/agml_eggplant/train/003606.jpg,agml_eggplant,agml_eggplant:Insect Pest Disease,agml_eggplant:Leaf Spot Disease,0.001,0.865
+external/images/agml_eggplant/train/003655.jpg,agml_eggplant,agml_eggplant:Insect Pest Disease,agml_eggplant:Leaf Spot Disease,0.022,0.969
+external/images/agml_eggplant/train/003672.jpg,agml_eggplant,agml_eggplant:Insect Pest Disease,agml_eggplant:Mosaic Virus Disease,0.008,0.911
+external/images/agml_eggplant/train/003728.jpg,agml_eggplant,agml_eggplant:Insect Pest Disease,agml_eggplant:Mosaic Virus Disease,0.006,0.944
+external/images/agml_eggplant/train/003732.jpg,agml_eggplant,agml_eggplant:Insect Pest Disease,agml_eggplant:Leaf Spot Disease,0.046,0.774
+external/images/agml_eggplant/train/003813.jpg,agml_eggplant,agml_eggplant:Insect Pest Disease,agml_eggplant:Leaf Spot Disease,0.029,0.969
+external/images/agml_eggplant/train/003918.jpg,agml_eggplant,agml_eggplant:Insect Pest Disease,agml_eggplant:Leaf Spot Disease,0.023,0.969
+external/images/agml_eggplant/train/003942.jpg,agml_eggplant,agml_eggplant:Insect Pest Disease,agml_eggplant:Mosaic Virus Disease,0.002,0.942
+external/images/agml_eggplant/train/003946.jpg,agml_eggplant,agml_eggplant:Insect Pest Disease,agml_eggplant:Leaf Spot Disease,0.049,0.939
+external/images/agml_eggplant/train/003956.jpg,agml_eggplant,agml_eggplant:Insect Pest Disease,agml_eggplant:Leaf Spot Disease,0.048,0.719
+external/images/agml_eggplant/train/004018.jpg,agml_eggplant,agml_eggplant:Insect Pest Disease,agml_eggplant:Mosaic Virus Disease,0.000,0.864
+external/images/agml_eggplant/train/004055.jpg,agml_eggplant,agml_eggplant:Insect Pest Disease,agml_eggplant:Leaf Spot Disease,0.043,0.772
+external/images/agml_eggplant/train/004061.jpg,agml_eggplant,agml_eggplant:Insect Pest Disease,agml_eggplant:Mosaic Virus Disease,0.026,0.752
+external/images/agml_eggplant/train/004065.jpg,agml_eggplant,agml_eggplant:Insect Pest Disease,healthy,0.023,0.865
+external/images/agml_tom2024/train/000000.jpg,agml_tom2024,agml_tom2024:alternaria-d,agml_tom2024:fusarium-d,0.000,0.997
+external/images/agml_tom2024/train/000032.jpg,agml_tom2024,agml_tom2024:alternaria-d,healthy,0.001,0.946
+external/images/agml_tom2024/train/000090.jpg,agml_tom2024,agml_tom2024:alternaria-d,agml_tom2024:fusarium-d,0.008,0.991
+external/images/agml_tom2024/train/000103.jpg,agml_tom2024,agml_tom2024:alternaria-d,agml_tom2024:fusarium-d,0.004,0.991
+external/images/agml_tom2024/train/000208.jpg,agml_tom2024,agml_tom2024:alternaria-d,agml_tom2024:fusarium-d,0.032,0.891
+external/images/agml_tom2024/train/000263.jpg,agml_tom2024,agml_tom2024:alternaria-d,agml_tom2024:fusarium-d,0.039,0.959
+external/images/agml_tom2024/train/000338.jpg,agml_tom2024,agml_tom2024:alternaria-d,agml_tom2024:fusarium-d,0.010,0.989
+external/images/agml_tom2024/train/000340.jpg,agml_tom2024,agml_tom2024:alternaria-d,agml_tom2024:fusarium-d,0.005,0.994
+external/images/agml_tom2024/train/000344.jpg,agml_tom2024,agml_tom2024:alternaria-d,agml_tom2024:fusarium-d,0.000,0.992
+external/images/agml_tom2024/train/000384.jpg,agml_tom2024,agml_tom2024:alternaria-d,agml_tom2024:fusarium-d,0.038,0.961
+external/images/agml_tom2024/train/000400.jpg,agml_tom2024,agml_tom2024:alternaria-d,agml_tom2024:virosis-d,0.000,0.992
+external/images/agml_tom2024/train/000420.jpg,agml_tom2024,agml_tom2024:alternaria-d,agml_tom2024:fusarium-d,0.015,0.952
+external/images/agml_tom2024/train/000504.jpg,agml_tom2024,agml_tom2024:alternaria-d,agml_tom2024:mite-d,0.030,0.920
+external/images/agml_tom2024/train/000699.jpg,agml_tom2024,agml_tom2024:fusarium-d,agml_tom2024:alternaria-d,0.023,0.903
+external/images/agml_tom2024/train/000769.jpg,agml_tom2024,agml_tom2024:fusarium-d,agml_tom2024:alternaria-d,0.004,0.989
+external/images/agml_tom2024/train/000912.jpg,agml_tom2024,agml_tom2024:fusarium-d,healthy,0.021,0.885
+external/images/agml_tom2024/train/001197.jpg,agml_tom2024,agml_tom2024:fusarium-d,agml_tom2024:alternaria-d,0.032,0.905
+external/images/agml_tom2024/train/001270.jpg,agml_tom2024,agml_tom2024:fusarium-d,agml_tom2024:alternaria-d,0.002,0.970
+external/images/agml_tom2024/train/001348.jpg,agml_tom2024,agml_tom2024:caterpillar-p,agml_tom2024:spodoptera-frugiperda-p,0.004,0.996
+external/images/agml_tom2024/train/001612.jpg,agml_tom2024,agml_tom2024:caterpillar-p,agml_tom2024:alternaria-d,0.000,0.996
+external/images/agml_tom2024/train/001658.jpg,agml_tom2024,agml_tom2024:caterpillar-p,agml_tom2024:spodoptera-frugiperda-p,0.045,0.953
+external/images/agml_tom2024/train/002452.jpg,agml_tom2024,healthy,agml_tom2024:fusarium-d,0.026,0.856
+external/images/agml_tom2024/train/002454.jpg,agml_tom2024,healthy,agml_tom2024:fusarium-d,0.022,0.976
+external/images/agml_tom2024/train/002556.jpg,agml_tom2024,healthy,agml_tom2024:alternaria-d,0.012,0.743
+external/images/agml_tom2024/train/002617.jpg,agml_tom2024,healthy,agml_tom2024:fusarium-d,0.008,0.946
+external/images/agml_tom2024/train/002633.jpg,agml_tom2024,healthy,agml_tom2024:fusarium-d,0.020,0.907
+external/images/agml_tom2024/train/003048.jpg,agml_tom2024,tomato_leafminer_damage,tomato_early_blight,0.006,0.874
+external/images/agml_tom2024/train/003049.jpg,agml_tom2024,tomato_leafminer_damage,agml_tom2024:mite-d,0.005,0.762
+external/images/agml_tom2024/train/003052.jpg,agml_tom2024,tomato_leafminer_damage,agml_tom2024:helicoverpa-armigera-p,0.019,0.708
+external/images/agml_tom2024/train/003054.jpg,agml_tom2024,tomato_leafminer_damage,agml_tom2024:helicoverpa-armigera-p,0.031,0.939
+external/images/agml_tom2024/train/003055.jpg,agml_tom2024,tomato_leafminer_damage,agml_tom2024:helicoverpa-armigera-p,0.034,0.890
+external/images/agml_tom2024/train/003077.jpg,agml_tom2024,agml_tom2024:sunburn-d,tomato_late_blight,0.016,0.909
+external/images/agml_tom2024/train/003083.jpg,agml_tom2024,agml_tom2024:sunburn-d,tomato_late_blight,0.038,0.919
+external/images/agml_tom2024/train/003175.jpg,agml_tom2024,tomato_early_blight,agml_tom2024:virosis-d,0.026,0.863
+external/images/agml_tom2024/train/003210.jpg,agml_tom2024,tomato_early_blight,healthy,0.025,0.713
+external/images/agml_tom2024/train/003224.jpg,agml_tom2024,tomato_early_blight,agml_tom2024:bacterial-floundering-d,0.017,0.912
+external/images/agml_tom2024/train/003250.jpg,agml_tom2024,tomato_early_blight,disturbo_nutrizionale,0.000,0.726
+external/images/agml_tom2024/train/003258.jpg,agml_tom2024,tomato_early_blight,agml_tom2024:helicoverpa-armigera-p,0.009,0.987
+external/images/agml_tom2024/train/003355.jpg,agml_tom2024,tomato_early_blight,healthy,0.033,0.899
+external/images/agml_tom2024/train/003376.jpg,agml_tom2024,tomato_early_blight,agml_tom2024:mite-d,0.022,0.971
+external/images/agml_tom2024/train/003392.jpg,agml_tom2024,tomato_early_blight,agml_tom2024:helicoverpa-armigera-p,0.049,0.949
+external/images/agml_tom2024/train/003423.jpg,agml_tom2024,tomato_early_blight,healthy,0.004,0.934
+external/images/agml_tom2024/train/003429.jpg,agml_tom2024,tomato_early_blight,agml_tom2024:helicoverpa-armigera-p,0.017,0.930
+external/images/agml_tom2024/train/003450.jpg,agml_tom2024,agml_tom2024:helicoverpa-armigera-p,agml_tom2024:spodoptera-frugiperda-p,0.022,0.877
+external/images/agml_tom2024/train/003590.jpg,agml_tom2024,agml_tom2024:helicoverpa-armigera-p,agml_brinjalfruit:Brinjal Fruit Creaking,0.002,0.748
+external/images/agml_tom2024/train/003704.jpg,agml_tom2024,agml_tom2024:helicoverpa-armigera-p,agml_brinjalfruit:Brinjal Fruit Creaking,0.001,0.941
+external/images/agml_tom2024/train/003715.jpg,agml_tom2024,agml_tom2024:alternaria-mite-d,tomato_early_blight,0.000,0.930
+external/images/agml_tom2024/train/003716.jpg,agml_tom2024,agml_tom2024:alternaria-mite-d,Tomato___Septoria_leaf_spot,0.029,0.777
+external/images/agml_tom2024/train/003723.jpg,agml_tom2024,agml_tom2024:fusarium-d,agml_tom2024:bacterial-floundering-d,0.029,0.880
+external/images/agml_tom2024/train/003727.jpg,agml_tom2024,agml_tom2024:fusarium-d,agml_tom2024:mite-d,0.000,0.945
+external/images/agml_tom2024/train/003781.jpg,agml_tom2024,disturbo_nutrizionale,tomato_early_blight,0.036,0.875
+external/images/agml_tom2024/train/003787.jpg,agml_tom2024,agml_tom2024:mite-d,agml_tom2024:virosis-d,0.006,0.930
+external/images/agml_tom2024/train/003804.jpg,agml_tom2024,agml_tom2024:mite-d,agml_tom2024:fusarium-d,0.000,0.858
+external/images/agml_tom2024/train/003855.jpg,agml_tom2024,agml_tom2024:mite-d,agml_tom2024:virosis-d,0.012,0.988
+external/images/agml_tom2024/train/003861.jpg,agml_tom2024,agml_tom2024:mite-d,agml_tom2024:virosis-d,0.005,0.729
+external/images/agml_tom2024/train/003870.jpg,agml_tom2024,agml_tom2024:mite-d,healthy,0.019,0.744
+external/images/agml_tom2024/train/003879.jpg,agml_tom2024,agml_tom2024:mite-d,agml_tom2024:virosis-d,0.010,0.743
+external/images/agml_tom2024/train/003914.jpg,agml_tom2024,agml_tom2024:mite-d,tomato_leafminer_damage,0.036,0.757
+external/images/agml_tom2024/train/003918.jpg,agml_tom2024,agml_tom2024:mite-d,agml_tom2024:alternaria-d,0.002,0.877
+external/images/agml_tom2024/train/003941.jpg,agml_tom2024,agml_tom2024:mite-d,Tomato___Leaf_Mold,0.028,0.854
+external/images/agml_tom2024/train/003959.jpg,agml_tom2024,agml_tom2024:mite-d,agml_tom2024:virosis-d,0.016,0.964
+external/images/agml_tom2024/train/003977.jpg,agml_tom2024,agml_tom2024:mite-d,agml_tom2024:bacterial-floundering-d,0.029,0.952
+external/images/agml_tom2024/train/004012.jpg,agml_tom2024,agml_tom2024:mite-d,agml_tom2024:bacterial-floundering-d,0.000,0.821
+external/images/agml_tom2024/train/004034.jpg,agml_tom2024,agml_tom2024:mite-d,agml_tom2024:virosis-d,0.005,0.899
+external/images/agml_tom2024/train/004091.jpg,agml_tom2024,agml_tom2024:mite-d,agml_tom2024:virosis-d,0.019,0.803
+external/images/agml_tom2024/train/004145.jpg,agml_tom2024,agml_tom2024:mite-d,tomato_early_blight,0.036,0.738
+external/images/agml_tom2024/train/004153.jpg,agml_tom2024,agml_tom2024:mite-d,Apple___Cedar_apple_rust,0.001,0.741
+external/images/agml_tom2024/train/004231.jpg,agml_tom2024,agml_tom2024:bacterial-floundering-d,healthy,0.006,0.962
+external/images/agml_tom2024/train/004233.jpg,agml_tom2024,agml_tom2024:bacterial-floundering-d,tomato_early_blight,0.043,0.772
+external/images/agml_tom2024/train/004266.jpg,agml_tom2024,agml_tom2024:bacterial-floundering-d,agml_tom2024:virosis-d,0.010,0.978
+external/images/agml_tom2024/train/004333.jpg,agml_tom2024,agml_tom2024:bacterial-floundering-d,agml_tom2024:virosis-d,0.042,0.845
+external/images/agml_tom2024/train/004488.jpg,agml_tom2024,healthy,agml_tom2024:virosis-d,0.004,0.770
+external/images/agml_tom2024/train/004633.jpg,agml_tom2024,healthy,agml_tom2024:virosis-d,0.002,0.992
+external/images/agml_tom2024/train/004648.jpg,agml_tom2024,healthy,agml_tom2024:virosis-d,0.023,0.893
+external/images/agml_tom2024/train/004699.jpg,agml_tom2024,healthy,agml_tom2024:virosis-d,0.004,0.954
+external/images/agml_tom2024/train/004998.jpg,agml_tom2024,healthy,agml_tom2024:bacterial-floundering-d,0.008,0.863
+external/images/agml_tom2024/train/005693.jpg,agml_tom2024,healthy,agml_tom2024:sunburn-d,0.030,0.966
+external/images/agml_tom2024/train/005764.jpg,agml_tom2024,disturbo_nutrizionale,tomato_early_blight,0.004,0.797
+external/images/agml_tom2024/train/005769.jpg,agml_tom2024,disturbo_nutrizionale,agml_tom2024:sunburn-d,0.043,0.721
+external/images/agml_tom2024/train/005789.jpg,agml_tom2024,disturbo_nutrizionale,tomato_late_blight,0.028,0.787
+external/images/agml_tom2024/train/005805.jpg,agml_tom2024,disturbo_nutrizionale,tomato_early_blight,0.019,0.902
+external/images/agml_tom2024/train/005825.jpg,agml_tom2024,disturbo_nutrizionale,eggplant_phomopsis_blight,0.022,0.878
+external/images/agml_tom2024/train/005843.jpg,agml_tom2024,disturbo_nutrizionale,agml_tom2024:helicoverpa-armigera-p,0.025,0.810
+external/images/agml_tom2024/train/005844.jpg,agml_tom2024,disturbo_nutrizionale,tomato_late_blight,0.010,0.977
+external/images/agml_tom2024/train/005849.jpg,agml_tom2024,disturbo_nutrizionale,tomato_early_blight,0.008,0.861
+external/images/agml_tom2024/train/005850.jpg,agml_tom2024,disturbo_nutrizionale,agml_tom2024:sunburn-d,0.000,1.000
+external/images/agml_tom2024/train/005876.jpg,agml_tom2024,disturbo_nutrizionale,tomato_late_blight,0.028,0.923
+external/images/agml_tom2024/train/005986.jpg,agml_tom2024,agml_tom2024:virosis-d,agml_tom2024:mite-d,0.011,0.851
+external/images/agml_tom2024/train/006342.jpg,agml_tom2024,agml_tom2024:virosis-d,tomato_yellow_leaf_curl,0.001,0.754
+external/images/agml_tom2024/train/006367.jpg,agml_tom2024,agml_tom2024:virosis-d,tomato_yellow_leaf_curl,0.032,0.864
+external/images/agml_tom2024/train/006387.jpg,agml_tom2024,agml_tom2024:virosis-d,agml_tom2024:mite-d,0.025,0.971
+external/images/agml_tom2024/train/006528.jpg,agml_tom2024,agml_tom2024:virosis-d,agml_tom2024:bacterial-floundering-d,0.020,0.961
+external/images/agml_tom2024/train/006681.jpg,agml_tom2024,agml_tom2024:virosis-d,healthy,0.000,0.762
+external/images/agml_tom2024/train/006746.jpg,agml_tom2024,agml_tom2024:virosis-d,tomato_yellow_leaf_curl,0.027,0.899
+external/images/agml_tom2024/train/006917.jpg,agml_tom2024,agml_tom2024:virosis-d,agml_tom2024:mite-d,0.049,0.908
+external/images/agml_tom2024/train/006927.jpg,agml_tom2024,agml_tom2024:virosis-d,tomato_early_blight,0.008,0.857
+external/images/agml_tom2024/train/007056.jpg,agml_tom2024,agml_tom2024:virosis-d,agml_tom2024:bacterial-floundering-d,0.013,0.968
+external/images/agml_tom2024/train/007162.jpg,agml_tom2024,agml_tom2024:virosis-d,agml_tom2024:bacterial-floundering-d,0.029,0.769
+external/images/agml_tom2024/train/007214.jpg,agml_tom2024,agml_tom2024:virosis-d,healthy,0.026,0.861
+external/images/agml_tom2024/train/007312.jpg,agml_tom2024,agml_tom2024:virosis-d,healthy,0.030,0.897
+external/images/agml_tom2024/train/007441.jpg,agml_tom2024,tomato_late_blight,tomato_early_blight,0.028,0.843
+external/images/agml_tom2024/train/007447.jpg,agml_tom2024,tomato_late_blight,disturbo_nutrizionale,0.031,0.867
+external/images/agml_tom2024/train/007449.jpg,agml_tom2024,tomato_late_blight,agml_tom2024:helicoverpa-armigera-p,0.016,0.932
+external/images/agml_tom2024/train/007481.jpg,agml_tom2024,tomato_late_blight,disturbo_nutrizionale,0.013,0.784
+external/images/agml_tom2024/train/007490.jpg,agml_tom2024,tomato_late_blight,agml_tom2024:mite-d,0.004,0.978
+external/images/agml_tom2024/train/008805.jpg,agml_tom2024,agml_tom2024:stripe-d,healthy,0.044,0.883
+external/images/agml_tom2024/train/009469.jpg,agml_tom2024,agml_tom2024:stripe-d,agml_ccmt:zea_mays:streak virus,0.013,0.776
+external/images/agml_tom2024/train/009686.jpg,agml_tom2024,agml_tom2024:aphids-p,danno:aleurodidi,0.002,0.930
+external/images/agml_tom2024/train/009691.jpg,agml_tom2024,maize_northern_leaf_blight,agml_tom2024:curvulariosis-d,0.001,0.998
+external/images/agml_tom2024/train/009712.jpg,agml_tom2024,maize_northern_leaf_blight,agml_tom2024:curvulariosis-d,0.017,0.978
+external/images/agml_tom2024/train/009788.jpg,agml_tom2024,maize_northern_leaf_blight,agml_tom2024:abiotic-disease-d,0.000,0.999
+external/images/agml_tom2024/train/009810.jpg,agml_tom2024,maize_northern_leaf_blight,agml_tom2024:spodoptera-frugiperda-a,0.044,0.834
+external/images/agml_tom2024/train/010011.jpg,agml_tom2024,agml_tom2024:spodoptera-frugiperda-a,healthy,0.011,0.899
+external/images/agml_tom2024/train/010143.jpg,agml_tom2024,agml_tom2024:spodoptera-frugiperda-a,agml_tom2024:spodoptera-frugiperda-p,0.001,0.992
+external/images/agml_tom2024/train/010209.jpg,agml_tom2024,agml_tom2024:spodoptera-frugiperda-a,healthy,0.013,0.961
+external/images/agml_tom2024/train/010295.jpg,agml_tom2024,agml_tom2024:spodoptera-frugiperda-a,agml_tom2024:spodoptera-frugiperda-p,0.023,0.974
+external/images/agml_tom2024/train/010299.jpg,agml_tom2024,agml_tom2024:spodoptera-frugiperda-a,agml_tom2024:spodoptera-frugiperda-p,0.002,0.858
+external/images/agml_tom2024/train/010348.jpg,agml_tom2024,agml_tom2024:spodoptera-frugiperda-a,agml_tom2024:spodoptera-frugiperda-p,0.032,0.940
+external/images/agml_tom2024/train/010409.jpg,agml_tom2024,agml_tom2024:spodoptera-frugiperda-a,agml_tom2024:spodoptera-frugiperda-p,0.001,0.988
+external/images/agml_tom2024/train/010420.jpg,agml_tom2024,agml_tom2024:spodoptera-frugiperda-a,healthy,0.005,0.982
+external/images/agml_tom2024/train/010501.jpg,agml_tom2024,maize_common_rust,agml_tom2024:stripe-d,0.001,0.981
+external/images/agml_tom2024/train/010543.jpg,agml_tom2024,maize_common_rust,agml_tom2024:curvulariosis-d,0.023,0.973
+external/images/agml_tom2024/train/010569.jpg,agml_tom2024,healthy,agml_tom2024:stripe-d,0.046,0.947
+external/images/agml_tom2024/train/010672.jpg,agml_tom2024,healthy,agml_tom2024:abiotic-disease-d,0.012,0.945
+external/images/agml_tom2024/train/010692.jpg,agml_tom2024,healthy,maize_common_rust,0.019,0.804
+external/images/agml_tom2024/train/010696.jpg,agml_tom2024,healthy,agml_tom2024:stripe-d,0.027,0.956
+external/images/agml_tom2024/train/010724.jpg,agml_tom2024,healthy,agml_tom2024:spodoptera-frugiperda-a,0.019,0.777
+external/images/agml_tom2024/train/010779.jpg,agml_tom2024,healthy,agml_tom2024:stripe-d,0.021,0.924
+external/images/agml_tom2024/train/011177.jpg,agml_tom2024,agml_tom2024:curvulariosis-d,wheat_septoria,0.013,0.806
+external/images/agml_tom2024/train/011203.jpg,agml_tom2024,agml_tom2024:curvulariosis-d,maize_common_rust,0.020,0.977
+external/images/agml_tom2024/train/011269.jpg,agml_tom2024,agml_tom2024:curvulariosis-d,agml_tom2024:stripe-d,0.004,0.985
+external/images/agml_tom2024/train/011304.jpg,agml_tom2024,agml_tom2024:curvulariosis-d,maize_northern_leaf_blight,0.035,0.962
+external/images/agml_tom2024/train/011604.jpg,agml_tom2024,agml_tom2024:spodoptera-frugiperda-p,agml_tom2024:spodoptera-frugiperda-a,0.024,0.946
+external/images/agml_tom2024/train/012007.jpg,agml_tom2024,agml_tom2024:abiotic-disease-d,agml_tom2024:stripe-d,0.000,0.994
+external/images/agml_tom2024/train/012018.jpg,agml_tom2024,agml_tom2024:abiotic-disease-d,maize_northern_leaf_blight,0.022,0.951
+external/images/agml_tom2024/train/012045.jpg,agml_tom2024,agml_tom2024:abiotic-disease-d,agml_tom2024:spodoptera-frugiperda-p,0.000,1.000
+external/images/agml_onion/train/000053.jpg,agml_onion,healthy,agml_onion:Iris yellow virus,0.012,0.971
+external/images/agml_onion/train/000109.jpg,agml_onion,healthy,agml_onion:Iris yellow virus,0.004,0.987
+external/images/agml_onion/train/000129.jpg,agml_onion,healthy,agml_onion:Stemphylium leaf blight and collectrichum leaf blight,0.030,0.896
+external/images/agml_onion/train/000133.jpg,agml_onion,healthy,agml_onion:Stemphylium leaf blight and collectrichum leaf blight,0.009,0.956
+external/images/agml_onion/train/000151.jpg,agml_onion,healthy,agml_onion:Iris yellow virus,0.008,0.978
+external/images/agml_onion/train/000157.jpg,agml_onion,healthy,agml_onion:Iris yellow virus,0.037,0.958
+external/images/agml_onion/train/000160.jpg,agml_onion,healthy,agml_onion:Iris yellow virus,0.008,0.913
+external/images/agml_onion/train/000208.jpg,agml_onion,healthy,agml_onion:Stemphylium leaf blight and collectrichum leaf blight,0.002,0.994
+external/images/agml_onion/train/000255.jpg,agml_onion,healthy,agml_onion:Iris yellow virus,0.024,0.929
+external/images/agml_onion/train/000314.jpg,agml_onion,healthy,agml_onion:Stemphylium leaf blight and collectrichum leaf blight,0.014,0.981
+external/images/agml_onion/train/000316.jpg,agml_onion,healthy,agml_onion:Iris yellow virus,0.031,0.912
+external/images/agml_onion/train/000332.jpg,agml_onion,healthy,agml_onion:Stemphylium leaf blight and collectrichum leaf blight,0.028,0.926
+external/images/agml_onion/train/000366.jpg,agml_onion,healthy,agml_onion:Iris yellow virus,0.008,0.964
+external/images/agml_onion/train/000426.jpg,agml_onion,agml_onion:Stemphylium leaf blight and collectrichum leaf blight,healthy,0.001,0.988
+external/images/agml_onion/train/000429.jpg,agml_onion,agml_onion:Stemphylium leaf blight and collectrichum leaf blight,agml_onion:Iris yellow virus,0.011,0.892
+external/images/agml_onion/train/000456.jpg,agml_onion,agml_onion:Stemphylium leaf blight and collectrichum leaf blight,agml_onion:Iris yellow virus,0.000,1.000
+external/images/agml_onion/train/000476.jpg,agml_onion,agml_onion:Stemphylium leaf blight and collectrichum leaf blight,agml_onion:Iris yellow virus,0.029,0.859
+external/images/agml_onion/train/000519.jpg,agml_onion,agml_onion:purple blotch,agml_onion:Iris yellow virus,0.037,0.911
+external/images/agml_onion/train/000524.jpg,agml_onion,agml_onion:purple blotch,agml_onion:Iris yellow virus,0.006,0.951
+external/images/agml_onion/train/000528.jpg,agml_onion,agml_onion:purple blotch,agml_onion:Iris yellow virus,0.003,0.971
+external/images/agml_onion/train/000592.jpg,agml_onion,agml_onion:Iris yellow virus,agml_onion:Stemphylium leaf blight and collectrichum leaf blight,0.013,0.738
+external/images/agml_onion/train/000704.jpg,agml_onion,agml_onion:Iris yellow virus,agml_onion:Stemphylium leaf blight and collectrichum leaf blight,0.025,0.973
+external/images/agml_onion/train/000724.jpg,agml_onion,agml_onion:Iris yellow virus,healthy,0.035,0.956
+external/images/agml_onion/train/000742.jpg,agml_onion,agml_onion:Iris yellow virus,healthy,0.022,0.967
+external/images/agml_onion/train/000758.jpg,agml_onion,agml_onion:Iris yellow virus,healthy,0.044,0.922
+external/images/agml_chili/train/000005.jpg,agml_chili,healthy,disturbo_nutrizionale,0.022,0.841
+external/images/agml_chili/train/000028.jpg,agml_chili,healthy,agml_chili:mites_and_trips,0.022,0.966
+external/images/agml_chili/train/000037.jpg,agml_chili,healthy,agml_chili:mites_and_trips,0.047,0.953
+external/images/agml_chili/train/000040.jpg,agml_chili,healthy,agml_chili:mites_and_trips,0.004,0.990
+external/images/agml_chili/train/000044.jpg,agml_chili,healthy,agml_chili:cercospora,0.017,0.859
+external/images/agml_chili/train/000048.jpg,agml_chili,healthy,agml_chili:cercospora,0.000,0.962
+external/images/agml_chili/train/000061.jpg,agml_chili,healthy,agml_chili:cercospora,0.030,0.806
+external/images/agml_chili/train/000219.jpg,agml_chili,disturbo_nutrizionale,agml_chili:mites_and_trips,0.011,0.947
+external/images/agml_chili/train/000231.jpg,agml_chili,disturbo_nutrizionale,agml_chili:cercospora,0.012,0.987
+external/images/agml_chili/train/000239.jpg,agml_chili,disturbo_nutrizionale,agml_chili:mites_and_trips,0.038,0.734
+external/images/agml_chili/train/000243.jpg,agml_chili,disturbo_nutrizionale,agml_chili:mites_and_trips,0.033,0.891
+external/images/agml_chili/train/000244.jpg,agml_chili,disturbo_nutrizionale,agml_chili:mites_and_trips,0.026,0.745
+external/images/agml_chili/train/000251.jpg,agml_chili,disturbo_nutrizionale,agml_chili:mites_and_trips,0.006,0.992
+external/images/agml_chili/train/000254.jpg,agml_chili,disturbo_nutrizionale,agml_chili:cercospora,0.009,0.989
+external/images/agml_chili/train/000282.jpg,agml_chili,agml_chili:mites_and_trips,disturbo_nutrizionale,0.001,0.715
+external/images/agml_chili/train/000288.jpg,agml_chili,agml_chili:mites_and_trips,agml_chili:cercospora,0.032,0.964
+external/images/agml_chili/train/000301.jpg,agml_chili,agml_chili:mites_and_trips,disturbo_nutrizionale,0.035,0.845
+external/images/agml_chili/train/000310.jpg,agml_chili,agml_chili:mites_and_trips,agml_chili:cercospora,0.004,0.987
+external/images/agml_chili/train/000328.jpg,agml_chili,agml_chili:mites_and_trips,disturbo_nutrizionale,0.020,0.878
+external/images/agml_chili/train/000386.jpg,agml_chili,agml_chili:cercospora,agml_chili:mites_and_trips,0.037,0.920
+external/images/agml_chili/train/000413.jpg,agml_chili,agml_chili:cercospora,disturbo_nutrizionale,0.024,0.963
+external/images/agml_chili/train/000432.jpg,agml_chili,agml_chili:cercospora,disturbo_nutrizionale,0.028,0.942
+external/images/agml_chili/train/000459.jpg,agml_chili,agml_chili:cercospora,disturbo_nutrizionale,0.012,0.984
+external/images/agml_chili/train/000524.jpg,agml_chili,agml_chili:cercospora,disturbo_nutrizionale,0.005,0.866
+external/images/agml_grape/train/000498.jpg,agml_grape,healthy,grapevine_downy_mildew,0.007,0.772
+external/images/agml_grape/train/001254.jpg,agml_grape,powdery_mildew_grapevine,agml_grape:Bacterial Leaf Spot,0.029,0.968
+external/images/agml_grape/train/001598.jpg,agml_grape,powdery_mildew_grapevine,grapevine_downy_mildew,0.002,0.732
+external/images/agml_grape/train/001607.jpg,agml_grape,powdery_mildew_grapevine,grapevine_downy_mildew,0.002,0.727
+external/images/agml_grape/train/001658.jpg,agml_grape,powdery_mildew_grapevine,grapevine_downy_mildew,0.009,0.981
+external/images/agml_grape/train/002591.jpg,agml_grape,grapevine_downy_mildew,powdery_mildew_grapevine,0.037,0.957
+external/images/agml_banana/train/000057.jpg,agml_banana,agml_banana:xamthomonas,banana_black_sigatoka,0.031,0.918
+external/images/agml_banana/train/000278.jpg,agml_banana,agml_banana:xamthomonas,banana_black_sigatoka,0.043,0.956
+external/images/agml_banana/train/000535.jpg,agml_banana,agml_banana:xamthomonas,banana_black_sigatoka,0.049,0.802
+external/images/agml_banana/train/000666.jpg,agml_banana,agml_banana:xamthomonas,banana_black_sigatoka,0.036,0.858
+external/images/agml_banana/train/000708.jpg,agml_banana,agml_banana:xamthomonas,healthy,0.028,0.925
+external/images/agml_banana/train/000873.jpg,agml_banana,healthy,agml_banana:xamthomonas,0.005,0.993
+external/images/agml_banana/train/000904.jpg,agml_banana,healthy,agml_banana:xamthomonas,0.026,0.969
+external/images/agml_banana/train/000906.jpg,agml_banana,healthy,agml_banana:xamthomonas,0.043,0.933
+external/images/agml_banana/train/000919.jpg,agml_banana,healthy,agml_banana:xamthomonas,0.037,0.877
+external/images/agml_banana/train/000930.jpg,agml_banana,healthy,banana_black_sigatoka,0.027,0.915
+external/images/agml_banana/train/000936.jpg,agml_banana,healthy,agml_banana:xamthomonas,0.017,0.982
+external/images/agml_banana/train/000985.jpg,agml_banana,banana_black_sigatoka,agml_banana:xamthomonas,0.047,0.874
+external/images/agml_banana/train/000994.jpg,agml_banana,banana_black_sigatoka,agml_banana:xamthomonas,0.015,0.961
+external/images/agml_banana/train/001098.jpg,agml_banana,banana_black_sigatoka,agml_banana:xamthomonas,0.002,0.884
+external/images/agml_banana/train/001114.jpg,agml_banana,banana_black_sigatoka,agml_banana:xamthomonas,0.012,0.987
+external/images/agml_banana/train/001264.jpg,agml_banana,banana_black_sigatoka,agml_banana:xamthomonas,0.043,0.943
+external/images/agml_tuta/train/000030.jpg,agml_tuta,healthy,tomato_leafminer_damage,0.049,0.945
+external/images/agml_tuta/train/000243.jpg,agml_tuta,healthy,tomato_leafminer_damage,0.017,0.972
+external/images/agml_tuta/train/000271.jpg,agml_tuta,healthy,tomato_leafminer_damage,0.039,0.955
+external/images/agml_tuta/train/000292.jpg,agml_tuta,tomato_leafminer_damage,healthy,0.016,0.954
+external/images/agml_tuta/train/000311.jpg,agml_tuta,tomato_leafminer_damage,pepper_bacterial_spot,0.003,0.754
+external/images/agml_potato/train/000052.jpg,agml_potato,agml_potato:Pest,agml_potato:Virus,0.012,0.926
+external/images/agml_potato/train/000057.jpg,agml_potato,agml_potato:Pest,agml_potato:Nematode,0.004,0.991
+external/images/agml_potato/train/000067.jpg,agml_potato,agml_potato:Pest,agml_potato:Fungi,0.042,0.935
+external/images/agml_potato/train/000100.jpg,agml_potato,agml_potato:Pest,tomato_late_blight,0.000,0.716
+external/images/agml_potato/train/000150.jpg,agml_potato,agml_potato:Pest,agml_potato:Nematode,0.017,0.861
+external/images/agml_potato/train/000377.jpg,agml_potato,agml_potato:Pest,agml_potato:Fungi,0.004,0.786
+external/images/agml_potato/train/000419.jpg,agml_potato,agml_potato:Pest,agml_potato:Virus,0.049,0.864
+external/images/agml_potato/train/000449.jpg,agml_potato,agml_potato:Pest,tomato_late_blight,0.003,0.719
+external/images/agml_potato/train/000477.jpg,agml_potato,agml_potato:Pest,agml_potato:Virus,0.039,0.844
+external/images/agml_potato/train/000541.jpg,agml_potato,agml_potato:Pest,agml_potato:Nematode,0.002,0.862
+external/images/agml_potato/train/000661.jpg,agml_potato,healthy,agml_potato:Virus,0.014,0.977
+external/images/agml_potato/train/000663.jpg,agml_potato,healthy,agml_potato:Virus,0.025,0.936
+external/images/agml_potato/train/000689.jpg,agml_potato,healthy,agml_potato:Fungi,0.036,0.853
+external/images/agml_potato/train/000734.jpg,agml_potato,healthy,agml_potato:Virus,0.011,0.973
+external/images/agml_potato/train/000745.jpg,agml_potato,healthy,agml_potato:Virus,0.018,0.849
+external/images/agml_potato/train/000763.jpg,agml_potato,healthy,agml_potato:Virus,0.041,0.889
+external/images/agml_potato/train/000979.jpg,agml_potato,tomato_late_blight,agml_potato:Fungi,0.005,0.968
+external/images/agml_potato/train/001038.jpg,agml_potato,tomato_late_blight,agml_potato:Fungi,0.022,0.938
+external/images/agml_potato/train/001066.jpg,agml_potato,tomato_late_blight,agml_potato:Fungi,0.017,0.958
+external/images/agml_potato/train/001096.jpg,agml_potato,tomato_late_blight,agml_potato:Fungi,0.018,0.979
+external/images/agml_potato/train/001225.jpg,agml_potato,agml_potato:Nematode,agml_potato:Fungi,0.002,0.937
+external/images/agml_potato/train/001761.jpg,agml_potato,agml_potato:Bacteria,agml_potato:Virus,0.011,0.904
+external/images/agml_potato/train/001908.jpg,agml_potato,agml_potato:Fungi,agml_potato:Virus,0.038,0.826
+external/images/agml_potato/train/001956.jpg,agml_potato,agml_potato:Fungi,agml_potato:Pest,0.000,0.989
+external/images/agml_potato/train/002007.jpg,agml_potato,agml_potato:Fungi,tomato_late_blight,0.011,0.850
+external/images/agml_potato/train/002039.jpg,agml_potato,agml_potato:Fungi,tomato_late_blight,0.000,0.977
+external/images/agml_potato/train/002126.jpg,agml_potato,agml_potato:Fungi,tomato_late_blight,0.030,0.938
+external/images/agml_potato/train/002136.jpg,agml_potato,agml_potato:Fungi,agml_potato:Pest,0.018,0.976
+external/images/agml_potato/train/002167.jpg,agml_potato,agml_potato:Fungi,agml_potato:Pest,0.046,0.805
+external/images/agml_potato/train/002191.jpg,agml_potato,agml_potato:Fungi,tomato_early_blight,0.011,0.719
+external/images/agml_potato/train/002213.jpg,agml_potato,agml_potato:Fungi,agml_potato:Nematode,0.016,0.983
+external/images/agml_potato/train/002332.jpg,agml_potato,agml_potato:Fungi,tomato_late_blight,0.004,0.949
+external/images/agml_potato/train/002342.jpg,agml_potato,agml_potato:Fungi,agml_potato:Pest,0.041,0.954
+external/images/agml_potato/train/002447.jpg,agml_potato,agml_potato:Fungi,tomato_late_blight,0.022,0.852
+external/images/agml_potato/train/002607.jpg,agml_potato,agml_potato:Virus,healthy,0.038,0.786
+external/images/agml_potato/train/002717.jpg,agml_potato,agml_potato:Virus,healthy,0.008,0.889
+external/images/agml_potato/train/002801.jpg,agml_potato,agml_potato:Virus,healthy,0.016,0.745
+external/images/agml_potato/train/003063.jpg,agml_potato,agml_potato:Virus,healthy,0.004,0.835
+external/images/agml_appleleaf9/train/001195.jpg,agml_appleleaf9,Apple___Black_rot,apple_scab,0.022,0.967
+external/images/agml_appleleaf9/train/003358.jpg,agml_appleleaf9,Apple___Black_rot,Apple___Cedar_apple_rust,0.022,0.974
+external/images/agml_appleleaf9/train/004427.jpg,agml_appleleaf9,healthy,apple_scab,0.002,0.983
+external/images/agml_appleleaf9/train/004541.jpg,agml_appleleaf9,healthy,apple_scab,0.027,0.915
+external/images/agml_appleleaf9/train/004569.jpg,agml_appleleaf9,healthy,apple_scab,0.018,0.942
+external/images/agml_appleleaf9/train/004790.jpg,agml_appleleaf9,healthy,apple_scab,0.018,0.933
+external/images/agml_appleleaf9/train/004849.jpg,agml_appleleaf9,healthy,apple_scab,0.047,0.831
+external/images/agml_appleleaf9/train/005853.jpg,agml_appleleaf9,agml_appleleaf9:Powdery mildew,apple_scab,0.010,0.865
+external/images/agml_appleleaf9/train/007133.jpg,agml_appleleaf9,Apple___Cedar_apple_rust,agml_appleleaf9:Grey spot,0.003,0.861
+external/images/agml_appleleaf9/train/007189.jpg,agml_appleleaf9,Apple___Cedar_apple_rust,apple_scab,0.014,0.944
+external/images/agml_appleleaf9/train/007414.jpg,agml_appleleaf9,Apple___Cedar_apple_rust,apple_scab,0.038,0.947
+external/images/agml_appleleaf9/train/007758.jpg,agml_appleleaf9,Apple___Cedar_apple_rust,apple_scab,0.005,0.975
+external/images/agml_appleleaf9/train/008572.jpg,agml_appleleaf9,Apple___Cedar_apple_rust,healthy,0.012,0.920
+external/images/agml_appleleaf9/train/010282.jpg,agml_appleleaf9,apple_scab,agml_appleleaf9:Powdery mildew,0.041,0.881
+external/images/agml_appleleaf9/train/010324.jpg,agml_appleleaf9,apple_scab,Apple___Black_rot,0.025,0.954
+external/images/agml_appleleaf9/train/012814.jpg,agml_appleleaf9,apple_scab,Apple___Black_rot,0.045,0.943
+external/images/agml_plum/train/000236.jpg,agml_plum,healthy,agml_appleleaf9:Mosaic,0.024,0.953
+external/images/agml_plum/train/000670.jpg,agml_plum,healthy,agml_lemon:Spider Mites,0.022,0.789
+external/images/agml_pomegranate/train/000200.jpg,agml_pomegranate,agml_pomegranate:Colletotrichum spp,agml_pomegranate:Ectomyelois ceratoniae,0.005,0.995
+external/images/agml_pomegranate/train/000226.jpg,agml_pomegranate,agml_pomegranate:Colletotrichum spp,agml_pomegranate:Ectomyelois ceratoniae,0.006,0.992
+external/images/agml_pomegranate/train/000444.jpg,agml_pomegranate,agml_pomegranate:Colletotrichum spp,healthy,0.005,0.991
+external/images/agml_pomegranate/train/000456.jpg,agml_pomegranate,agml_pomegranate:Colletotrichum spp,agml_pomegranate:Sunburn,0.044,0.949
+external/images/agml_pomegranate/train/000554.jpg,agml_pomegranate,agml_pomegranate:Colletotrichum spp,agml_pomegranate:Sunburn,0.031,0.964
+external/images/agml_pomegranate/train/001286.jpg,agml_pomegranate,agml_pomegranate:Ectomyelois ceratoniae,agml_pomegranate:Colletotrichum spp,0.038,0.944
+external/images/agml_pomegranate/train/001289.jpg,agml_pomegranate,agml_pomegranate:Ectomyelois ceratoniae,agml_pomegranate:Colletotrichum spp,0.028,0.963
+external/images/agml_pomegranate/train/001358.jpg,agml_pomegranate,agml_pomegranate:Ectomyelois ceratoniae,agml_pomegranate:Colletotrichum spp,0.018,0.951
+external/images/agml_pomegranate/train/001772.jpg,agml_pomegranate,agml_pomegranate:Ectomyelois ceratoniae,agml_pomegranate:Colletotrichum spp,0.016,0.984
+external/images/agml_fig/train/000191.jpg,agml_fig,healthy,agml_fig:infected,0.031,0.960
+external/images/agml_fig/train/000318.jpg,agml_fig,healthy,agml_fig:infected,0.013,0.985
+external/images/agml_fig/train/000337.jpg,agml_fig,healthy,agml_fig:infected,0.027,0.966
+external/images/agml_fig/train/000363.jpg,agml_fig,healthy,agml_fig:infected,0.043,0.939
+external/images/agml_fig/train/000628.jpg,agml_fig,healthy,agml_fig:infected,0.025,0.973
+external/images/agml_fig/train/000677.jpg,agml_fig,healthy,agml_fig:infected,0.031,0.928
+external/images/agml_fig/train/000885.jpg,agml_fig,healthy,zucchini_powdery_mildew,0.031,0.873
+external/images/agml_citrusfruit/train/000005.jpg,agml_citrusfruit,agml_citrusfruit:black_spot,Orange___Haunglongbing_(Citrus_greening),0.009,0.982
+external/images/agml_citrusfruit/train/000074.jpg,agml_citrusfruit,agml_citrusfruit:black_spot,Orange___Haunglongbing_(Citrus_greening),0.022,0.877
+external/images/agml_citrusfruit/train/000165.jpg,agml_citrusfruit,agml_citrusfruit:black_spot,Orange___Haunglongbing_(Citrus_greening),0.030,0.955
+external/images/agml_citrusfruit/train/000168.jpg,agml_citrusfruit,agml_citrusfruit:black_spot,Orange___Haunglongbing_(Citrus_greening),0.000,0.998
+external/images/agml_citrusfruit/train/000179.jpg,agml_citrusfruit,agml_citrusfruit:melanose,healthy,0.000,0.982
+external/images/agml_citrusfruit/train/000183.jpg,agml_citrusfruit,agml_citrusfruit:melanose,agml_lemon:Citrus Canker,0.000,0.893
+external/images/agml_citrusfruit/train/000187.jpg,agml_citrusfruit,agml_lemon:Citrus Canker,agml_citrusfruit:black_spot,0.034,0.832
+external/images/agml_citrusfruit/train/000216.jpg,agml_citrusfruit,agml_lemon:Citrus Canker,Orange___Haunglongbing_(Citrus_greening),0.008,0.835
+external/images/agml_citrusfruit/train/000292.jpg,agml_citrusfruit,agml_lemon:Citrus Canker,Orange___Haunglongbing_(Citrus_greening),0.007,0.809
+external/images/agml_citrusfruit/train/000443.jpg,agml_citrusfruit,Orange___Haunglongbing_(Citrus_greening),agml_citrusfruit:black_spot,0.043,0.914
+external/images/agml_citrusfruit/train/000467.jpg,agml_citrusfruit,Orange___Haunglongbing_(Citrus_greening),agml_citrusfruit:black_spot,0.011,0.976
+external/images/agml_citrusfruit/train/000554.jpg,agml_citrusfruit,healthy,Orange___Haunglongbing_(Citrus_greening),0.022,0.929
+external/images/agml_citrusfruit/train/000563.jpg,agml_citrusfruit,healthy,Orange___Haunglongbing_(Citrus_greening),0.032,0.886
+external/images/agml_citrusfruit/train/000568.jpg,agml_citrusfruit,healthy,Orange___Haunglongbing_(Citrus_greening),0.049,0.831
+external/images/agml_citrusfruit/train/000610.jpg,agml_citrusfruit,agml_citrusfruit:black_spot,agml_lemon:Citrus Canker,0.041,0.915
+external/images/agml_citrusfruit/train/000617.jpg,agml_citrusfruit,agml_citrusfruit:black_spot,agml_lemon:Citrus Canker,0.000,0.996
+external/images/agml_citrusfruit/train/000619.jpg,agml_citrusfruit,agml_citrusfruit:black_spot,agml_lemon:Citrus Canker,0.007,0.720
+external/images/agml_citrusfruit/train/000620.jpg,agml_citrusfruit,agml_citrusfruit:black_spot,agml_lemon:Citrus Canker,0.021,0.781
+external/images/agml_citrusfruit/train/000712.jpg,agml_citrusfruit,Orange___Haunglongbing_(Citrus_greening),agml_lemon:Citrus Canker,0.034,0.887
+external/images/agml_citrusfruit/train/000714.jpg,agml_citrusfruit,Orange___Haunglongbing_(Citrus_greening),agml_citrusfruit:scab,0.004,0.755
+external/images/agml_citrusfruit/train/000735.jpg,agml_citrusfruit,agml_citrusfruit:scab,healthy,0.002,0.783
+external/images/agml_potatoblight/train/earlyblt/02256.jpg,agml_potatoblight,tomato_early_blight,tomato_late_blight,0.018,0.969
+external/images/agml_potatoblight/train/earlyblt/02354.jpg,agml_potatoblight,tomato_early_blight,tomato_late_blight,0.006,0.932
+external/images/agml_potatoblight/train/lateblt/01344.jpg,agml_potatoblight,tomato_late_blight,healthy,0.000,0.998
+external/images/agml_potatoblight/train/lateblt/01706.jpg,agml_potatoblight,tomato_late_blight,tomato_early_blight,0.016,0.854
+external/images/agml_brinjalfruit/train/000241.jpg,agml_brinjalfruit,healthy,agml_brinjalfruit:Shoot and Fruit Borer,0.033,0.944
+external/images/agml_brinjalfruit/train/000427.jpg,agml_brinjalfruit,healthy,agml_brinjalfruit:Shoot and Fruit Borer,0.023,0.886
+external/images/agml_brinjalfruit/train/000449.jpg,agml_brinjalfruit,healthy,tomato_late_blight,0.034,0.709
+external/images/agml_brinjalfruit/train/000552.jpg,agml_brinjalfruit,eggplant_phomopsis_blight,agml_brinjalfruit:Shoot and Fruit Borer,0.018,0.979
+external/images/agml_brinjalfruit/train/000553.jpg,agml_brinjalfruit,eggplant_phomopsis_blight,agml_brinjalfruit:Wet Rot,0.004,0.995
+external/images/agml_brinjalfruit/train/000559.jpg,agml_brinjalfruit,eggplant_phomopsis_blight,agml_brinjalfruit:Wet Rot,0.039,0.929
+external/images/agml_brinjalfruit/train/000566.jpg,agml_brinjalfruit,eggplant_phomopsis_blight,agml_brinjalfruit:Wet Rot,0.036,0.897
+external/images/agml_brinjalfruit/train/000577.jpg,agml_brinjalfruit,eggplant_phomopsis_blight,agml_brinjalfruit:Wet Rot,0.044,0.954
+external/images/agml_brinjalfruit/train/000590.jpg,agml_brinjalfruit,eggplant_phomopsis_blight,agml_brinjalfruit:Wet Rot,0.007,0.992
+external/images/agml_brinjalfruit/train/000604.jpg,agml_brinjalfruit,eggplant_phomopsis_blight,agml_brinjalfruit:Wet Rot,0.041,0.951
+external/images/agml_brinjalfruit/train/000605.jpg,agml_brinjalfruit,eggplant_phomopsis_blight,agml_brinjalfruit:Shoot and Fruit Borer,0.019,0.721
+external/images/agml_brinjalfruit/train/000606.jpg,agml_brinjalfruit,eggplant_phomopsis_blight,agml_brinjalfruit:Wet Rot,0.005,0.987
+external/images/agml_brinjalfruit/train/000634.jpg,agml_brinjalfruit,eggplant_phomopsis_blight,agml_brinjalfruit:Shoot and Fruit Borer,0.003,0.985
+external/images/agml_brinjalfruit/train/000637.jpg,agml_brinjalfruit,eggplant_phomopsis_blight,agml_brinjalfruit:Shoot and Fruit Borer,0.026,0.961
+external/images/agml_brinjalfruit/train/000650.jpg,agml_brinjalfruit,eggplant_phomopsis_blight,agml_brinjalfruit:Shoot and Fruit Borer,0.007,0.992
+external/images/agml_brinjalfruit/train/000660.jpg,agml_brinjalfruit,eggplant_phomopsis_blight,agml_brinjalfruit:Wet Rot,0.015,0.959
+external/images/agml_brinjalfruit/train/000772.jpg,agml_brinjalfruit,agml_brinjalfruit:Wet Rot,eggplant_phomopsis_blight,0.010,0.973
+external/images/agml_brinjalfruit/train/000774.jpg,agml_brinjalfruit,agml_brinjalfruit:Wet Rot,eggplant_phomopsis_blight,0.033,0.966
+external/images/agml_brinjalfruit/train/000797.jpg,agml_brinjalfruit,agml_brinjalfruit:Wet Rot,eggplant_phomopsis_blight,0.015,0.982
+external/images/agml_brinjalfruit/train/000811.jpg,agml_brinjalfruit,agml_brinjalfruit:Wet Rot,eggplant_phomopsis_blight,0.012,0.979
+external/images/agml_brinjalfruit/train/000840.jpg,agml_brinjalfruit,agml_brinjalfruit:Wet Rot,eggplant_phomopsis_blight,0.027,0.971
+external/images/agml_brinjalfruit/train/000885.jpg,agml_brinjalfruit,agml_brinjalfruit:Wet Rot,eggplant_phomopsis_blight,0.004,0.988
+external/images/agml_brinjalfruit/train/000998.jpg,agml_brinjalfruit,agml_brinjalfruit:Brinjal Fruit Creaking,agml_brinjalfruit:Shoot and Fruit Borer,0.001,0.998
+external/images/agml_brinjalfruit/train/001145.jpg,agml_brinjalfruit,agml_brinjalfruit:Shoot and Fruit Borer,healthy,0.005,0.990
+external/images/agml_brinjalfruit/train/001179.jpg,agml_brinjalfruit,agml_brinjalfruit:Shoot and Fruit Borer,eggplant_phomopsis_blight,0.012,0.975
+external/images/agml_brinjalfruit/train/001263.jpg,agml_brinjalfruit,agml_brinjalfruit:Shoot and Fruit Borer,agml_brinjalfruit:Brinjal Fruit Creaking,0.032,0.962
+external/images/agml_brinjalfruit/train/001396.jpg,agml_brinjalfruit,agml_brinjalfruit:Shoot and Fruit Borer,eggplant_phomopsis_blight,0.002,0.891
+external/images/agml_brinjalfruit/train/001740.jpg,agml_brinjalfruit,agml_brinjalfruit:Shoot and Fruit Borer,healthy,0.022,0.959
+external/images/agml_brinjalfruit/train/001805.jpg,agml_brinjalfruit,agml_brinjalfruit:Shoot and Fruit Borer,eggplant_phomopsis_blight,0.037,0.960
+external/images/agml_ccmt/train/014225.jpg,agml_ccmt,agml_ccmt:zea_mays:fall armyworm,agml_ccmt:zea_mays:streak virus,0.000,0.997
+external/images/agml_ccmt/train/014275.jpg,agml_ccmt,agml_ccmt:zea_mays:fall armyworm,agml_tom2024:spodoptera-frugiperda-p,0.011,0.980
+external/images/agml_ccmt/train/014566.jpg,agml_ccmt,agml_ccmt:zea_mays:grasshoper,agml_ccmt:zea_mays:leaf beetle,0.016,0.977
+external/images/agml_ccmt/train/015021.jpg,agml_ccmt,healthy,agml_ccmt:zea_mays:leaf spot,0.047,0.935
+external/images/agml_ccmt/train/015079.jpg,agml_ccmt,healthy,agml_ccmt:zea_mays:leaf spot,0.029,0.955
+external/images/agml_ccmt/train/015173.jpg,agml_ccmt,healthy,agml_ccmt:zea_mays:leaf spot,0.019,0.973
+external/images/agml_ccmt/train/015752.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf beetle,agml_ccmt:zea_mays:fall armyworm,0.011,0.880
+external/images/agml_ccmt/train/015849.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf beetle,agml_ccmt:zea_mays:grasshoper,0.011,0.970
+external/images/agml_ccmt/train/015959.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf beetle,agml_ccmt:zea_mays:fall armyworm,0.003,0.921
+external/images/agml_ccmt/train/016259.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf blight,agml_ccmt:zea_mays:leaf spot,0.031,0.964
+external/images/agml_ccmt/train/016372.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf blight,agml_ccmt:zea_mays:streak virus,0.006,0.944
+external/images/agml_ccmt/train/016439.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf blight,agml_ccmt:zea_mays:streak virus,0.018,0.708
+external/images/agml_ccmt/train/016457.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf blight,agml_ccmt:zea_mays:leaf spot,0.038,0.960
+external/images/agml_ccmt/train/016571.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf blight,inat:sclerotinia_sclerotiorum,0.045,0.718
+external/images/agml_ccmt/train/016817.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf blight,agml_ccmt:zea_mays:leaf spot,0.007,0.937
+external/images/agml_ccmt/train/016821.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf blight,agml_ccmt:zea_mays:leaf spot,0.040,0.932
+external/images/agml_ccmt/train/016873.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf blight,agml_ccmt:zea_mays:streak virus,0.005,0.754
+external/images/agml_ccmt/train/017020.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf blight,agml_ccmt:zea_mays:leaf spot,0.031,0.966
+external/images/agml_ccmt/train/017026.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf blight,agml_ccmt:zea_mays:leaf spot,0.005,0.989
+external/images/agml_ccmt/train/017031.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf blight,agml_ccmt:zea_mays:leaf spot,0.025,0.971
+external/images/agml_ccmt/train/017108.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf blight,agml_ccmt:zea_mays:streak virus,0.006,0.992
+external/images/agml_ccmt/train/017128.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf blight,agml_ccmt:zea_mays:streak virus,0.046,0.942
+external/images/agml_ccmt/train/017131.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf blight,agml_ccmt:zea_mays:streak virus,0.012,0.982
+external/images/agml_ccmt/train/017474.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf spot,agml_ccmt:zea_mays:leaf blight,0.014,0.975
+external/images/agml_ccmt/train/017602.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf spot,agml_ccmt:zea_mays:fall armyworm,0.005,0.993
+external/images/agml_ccmt/train/017729.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf spot,agml_ccmt:zea_mays:leaf blight,0.043,0.941
+external/images/agml_ccmt/train/017785.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf spot,agml_ccmt:zea_mays:leaf blight,0.005,0.995
+external/images/agml_ccmt/train/017806.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf spot,agml_ccmt:zea_mays:leaf blight,0.035,0.960
+external/images/agml_ccmt/train/017854.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf spot,agml_ccmt:zea_mays:leaf blight,0.020,0.712
+external/images/agml_ccmt/train/017933.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf spot,agml_ccmt:zea_mays:leaf beetle,0.001,0.989
+external/images/agml_ccmt/train/018008.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf spot,agml_ccmt:zea_mays:leaf blight,0.003,0.722
+external/images/agml_ccmt/train/018010.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf spot,agml_ccmt:zea_mays:leaf blight,0.041,0.923
+external/images/agml_ccmt/train/018039.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf spot,agml_ccmt:zea_mays:streak virus,0.048,0.918
+external/images/agml_ccmt/train/018043.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf spot,agml_ccmt:zea_mays:leaf blight,0.033,0.964
+external/images/agml_ccmt/train/018220.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf spot,agml_ccmt:zea_mays:leaf blight,0.000,0.997
+external/images/agml_ccmt/train/018224.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf spot,agml_ccmt:zea_mays:leaf blight,0.000,0.995
+external/images/agml_ccmt/train/018280.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf spot,agml_ccmt:zea_mays:leaf blight,0.006,0.906
+external/images/agml_ccmt/train/018309.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf spot,agml_ccmt:zea_mays:leaf blight,0.012,0.965
+external/images/agml_ccmt/train/018320.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf spot,agml_ccmt:zea_mays:leaf blight,0.049,0.860
+external/images/agml_ccmt/train/018357.jpg,agml_ccmt,agml_ccmt:zea_mays:leaf spot,agml_ccmt:zea_mays:streak virus,0.019,0.968
+external/images/agml_ccmt/train/018440.jpg,agml_ccmt,agml_ccmt:zea_mays:streak virus,agml_ccmt:zea_mays:leaf spot,0.022,0.967
+external/images/agml_ccmt/train/018565.jpg,agml_ccmt,agml_ccmt:zea_mays:streak virus,agml_ccmt:zea_mays:leaf spot,0.014,0.783
+external/images/agml_ccmt/train/018611.jpg,agml_ccmt,agml_ccmt:zea_mays:streak virus,agml_ccmt:zea_mays:leaf blight,0.002,0.771
+external/images/agml_ccmt/train/018626.jpg,agml_ccmt,agml_ccmt:zea_mays:streak virus,agml_ccmt:zea_mays:leaf blight,0.032,0.827
+external/images/agml_ccmt/train/018630.jpg,agml_ccmt,agml_ccmt:zea_mays:streak virus,agml_ccmt:zea_mays:leaf blight,0.026,0.803
+external/images/agml_ccmt/train/018813.jpg,agml_ccmt,agml_ccmt:zea_mays:streak virus,agml_ccmt:zea_mays:leaf spot,0.040,0.930
+external/images/agml_ccmt/train/018853.jpg,agml_ccmt,agml_ccmt:zea_mays:streak virus,agml_ccmt:zea_mays:leaf spot,0.003,0.930
+external/images/agml_ccmt/train/018902.jpg,agml_ccmt,agml_ccmt:zea_mays:streak virus,agml_ccmt:zea_mays:leaf blight,0.019,0.764
+external/images/agml_ccmt/train/018963.jpg,agml_ccmt,agml_ccmt:zea_mays:streak virus,agml_ccmt:zea_mays:leaf blight,0.035,0.781
+external/images/agml_ccmt/train/019346.jpg,agml_ccmt,agml_ccmt:zea_mays:streak virus,agml_ccmt:zea_mays:fall armyworm,0.018,0.772
+external/images/agml_ccmt/train/019371.jpg,agml_ccmt,agml_ccmt:zea_mays:streak virus,agml_ccmt:zea_mays:leaf spot,0.007,0.785
+external/images/agml_ccmt/train/019376.jpg,agml_ccmt,agml_ccmt:zea_mays:streak virus,agml_ccmt:zea_mays:leaf spot,0.041,0.848
+external/images/agml_ccmt/train/019557.jpg,agml_ccmt,healthy,agml_ccmt:solanum_lycopersicum:leaf curl,0.037,0.944
+external/images/agml_ccmt/train/019868.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf blight,Tomato___Septoria_leaf_spot,0.028,0.959
+external/images/agml_ccmt/train/019916.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf blight,agml_ccmt:solanum_lycopersicum:verticulium wilt,0.050,0.843
+external/images/agml_ccmt/train/019993.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf blight,agml_ccmt:solanum_lycopersicum:verticulium wilt,0.007,0.713
+external/images/agml_ccmt/train/020075.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf blight,Tomato___Septoria_leaf_spot,0.019,0.882
+external/images/agml_ccmt/train/020171.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf blight,agml_ccmt:solanum_lycopersicum:leaf curl,0.024,0.772
+external/images/agml_ccmt/train/020239.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf blight,agml_ccmt:solanum_lycopersicum:leaf curl,0.003,0.990
+external/images/agml_ccmt/train/020326.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf blight,Tomato___Septoria_leaf_spot,0.021,0.879
+external/images/agml_ccmt/train/020540.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf blight,agml_ccmt:solanum_lycopersicum:verticulium wilt,0.010,0.979
+external/images/agml_ccmt/train/020542.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf blight,agml_ccmt:solanum_lycopersicum:verticulium wilt,0.011,0.965
+external/images/agml_ccmt/train/020574.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf blight,agml_ccmt:solanum_lycopersicum:verticulium wilt,0.006,0.994
+external/images/agml_ccmt/train/020579.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf blight,agml_ccmt:solanum_lycopersicum:verticulium wilt,0.032,0.964
+external/images/agml_ccmt/train/020889.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf blight,agml_ccmt:solanum_lycopersicum:leaf curl,0.012,0.867
+external/images/agml_ccmt/train/020953.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf blight,agml_ccmt:solanum_lycopersicum:verticulium wilt,0.016,0.919
+external/images/agml_ccmt/train/021052.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf blight,agml_ccmt:solanum_lycopersicum:leaf curl,0.002,0.767
+external/images/agml_ccmt/train/021075.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf blight,agml_ccmt:solanum_lycopersicum:leaf curl,0.015,0.915
+external/images/agml_ccmt/train/021078.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf blight,agml_ccmt:solanum_lycopersicum:verticulium wilt,0.010,0.979
+external/images/agml_ccmt/train/021111.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf blight,agml_ccmt:solanum_lycopersicum:verticulium wilt,0.003,0.879
+external/images/agml_ccmt/train/021118.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf blight,agml_ccmt:solanum_lycopersicum:verticulium wilt,0.001,0.953
+external/images/agml_ccmt/train/021125.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf blight,Tomato___Septoria_leaf_spot,0.017,0.843
+external/images/agml_ccmt/train/021157.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf curl,agml_ccmt:solanum_lycopersicum:leaf blight,0.021,0.858
+external/images/agml_ccmt/train/021252.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf curl,Tomato___Septoria_leaf_spot,0.005,0.955
+external/images/agml_ccmt/train/021315.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf curl,agml_ccmt:solanum_lycopersicum:verticulium wilt,0.044,0.758
+external/images/agml_ccmt/train/021330.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf curl,agml_ccmt:solanum_lycopersicum:leaf blight,0.028,0.897
+external/images/agml_ccmt/train/021343.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf curl,agml_ccmt:solanum_lycopersicum:leaf blight,0.014,0.719
+external/images/agml_ccmt/train/021378.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf curl,healthy,0.022,0.962
+external/images/agml_ccmt/train/021448.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf curl,Tomato___Septoria_leaf_spot,0.034,0.913
+external/images/agml_ccmt/train/021453.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf curl,healthy,0.000,0.995
+external/images/agml_ccmt/train/021543.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf curl,agml_ccmt:solanum_lycopersicum:verticulium wilt,0.002,0.877
+external/images/agml_ccmt/train/021594.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:leaf curl,agml_ccmt:solanum_lycopersicum:verticulium wilt,0.000,0.924
+external/images/agml_ccmt/train/021714.jpg,agml_ccmt,Tomato___Septoria_leaf_spot,agml_ccmt:solanum_lycopersicum:verticulium wilt,0.004,0.931
+external/images/agml_ccmt/train/021716.jpg,agml_ccmt,Tomato___Septoria_leaf_spot,agml_ccmt:solanum_lycopersicum:verticulium wilt,0.005,0.986
+external/images/agml_ccmt/train/021726.jpg,agml_ccmt,Tomato___Septoria_leaf_spot,agml_ccmt:solanum_lycopersicum:leaf curl,0.001,0.880
+external/images/agml_ccmt/train/021803.jpg,agml_ccmt,Tomato___Septoria_leaf_spot,agml_ccmt:solanum_lycopersicum:leaf blight,0.018,0.814
+external/images/agml_ccmt/train/021819.jpg,agml_ccmt,Tomato___Septoria_leaf_spot,agml_ccmt:solanum_lycopersicum:leaf curl,0.036,0.886
+external/images/agml_ccmt/train/022116.jpg,agml_ccmt,Tomato___Septoria_leaf_spot,agml_ccmt:solanum_lycopersicum:verticulium wilt,0.024,0.964
+external/images/agml_ccmt/train/022346.jpg,agml_ccmt,Tomato___Septoria_leaf_spot,agml_ccmt:solanum_lycopersicum:verticulium wilt,0.027,0.915
+external/images/agml_ccmt/train/022632.jpg,agml_ccmt,Tomato___Septoria_leaf_spot,agml_ccmt:solanum_lycopersicum:leaf blight,0.019,0.962
+external/images/agml_ccmt/train/023052.jpg,agml_ccmt,Tomato___Septoria_leaf_spot,agml_ccmt:solanum_lycopersicum:leaf blight,0.014,0.881
+external/images/agml_ccmt/train/023137.jpg,agml_ccmt,Tomato___Septoria_leaf_spot,agml_ccmt:solanum_lycopersicum:leaf curl,0.012,0.931
+external/images/agml_ccmt/train/023170.jpg,agml_ccmt,Tomato___Septoria_leaf_spot,agml_ccmt:solanum_lycopersicum:verticulium wilt,0.010,0.871
+external/images/agml_ccmt/train/023353.jpg,agml_ccmt,Tomato___Septoria_leaf_spot,agml_ccmt:solanum_lycopersicum:verticulium wilt,0.001,0.709
+external/images/agml_ccmt/train/023540.jpg,agml_ccmt,Tomato___Septoria_leaf_spot,agml_ccmt:solanum_lycopersicum:leaf blight,0.043,0.910
+external/images/agml_ccmt/train/023616.jpg,agml_ccmt,Tomato___Septoria_leaf_spot,agml_ccmt:solanum_lycopersicum:leaf blight,0.024,0.959
+external/images/agml_ccmt/train/023666.jpg,agml_ccmt,Tomato___Septoria_leaf_spot,agml_ccmt:solanum_lycopersicum:leaf curl,0.004,0.985
+external/images/agml_ccmt/train/023800.jpg,agml_ccmt,Tomato___Septoria_leaf_spot,agml_ccmt:solanum_lycopersicum:verticulium wilt,0.046,0.777
+external/images/agml_ccmt/train/023844.jpg,agml_ccmt,Tomato___Septoria_leaf_spot,agml_ccmt:solanum_lycopersicum:verticulium wilt,0.001,0.980
+external/images/agml_ccmt/train/024076.jpg,agml_ccmt,Tomato___Septoria_leaf_spot,agml_ccmt:solanum_lycopersicum:leaf curl,0.003,0.839
+external/images/agml_ccmt/train/024143.jpg,agml_ccmt,Tomato___Septoria_leaf_spot,agml_ccmt:solanum_lycopersicum:leaf blight,0.030,0.958
+external/images/agml_ccmt/train/024212.jpg,agml_ccmt,Tomato___Septoria_leaf_spot,agml_ccmt:solanum_lycopersicum:verticulium wilt,0.039,0.896
+external/images/agml_ccmt/train/024314.jpg,agml_ccmt,Tomato___Septoria_leaf_spot,agml_ccmt:solanum_lycopersicum:verticulium wilt,0.021,0.943
+external/images/agml_ccmt/train/024337.jpg,agml_ccmt,Tomato___Septoria_leaf_spot,agml_ccmt:solanum_lycopersicum:leaf curl,0.000,0.988
+external/images/agml_ccmt/train/024382.jpg,agml_ccmt,Tomato___Septoria_leaf_spot,agml_ccmt:solanum_lycopersicum:verticulium wilt,0.001,0.996
+external/images/agml_ccmt/train/024389.jpg,agml_ccmt,Tomato___Septoria_leaf_spot,agml_ccmt:solanum_lycopersicum:verticulium wilt,0.010,0.798
+external/images/agml_ccmt/train/024496.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:verticulium wilt,agml_ccmt:solanum_lycopersicum:leaf blight,0.011,0.936
+external/images/agml_ccmt/train/024530.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:verticulium wilt,agml_ccmt:solanum_lycopersicum:leaf blight,0.027,0.895
+external/images/agml_ccmt/train/024620.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:verticulium wilt,Tomato___Septoria_leaf_spot,0.023,0.940
+external/images/agml_ccmt/train/024747.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:verticulium wilt,agml_ccmt:solanum_lycopersicum:leaf curl,0.004,0.862
+external/images/agml_ccmt/train/024776.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:verticulium wilt,Tomato___Septoria_leaf_spot,0.040,0.883
+external/images/agml_ccmt/train/024800.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:verticulium wilt,Tomato___Septoria_leaf_spot,0.040,0.828
+external/images/agml_ccmt/train/025051.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:verticulium wilt,agml_ccmt:solanum_lycopersicum:leaf curl,0.034,0.956
+external/images/agml_ccmt/train/025113.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:verticulium wilt,Tomato___Septoria_leaf_spot,0.012,0.785
+external/images/agml_ccmt/train/025140.jpg,agml_ccmt,agml_ccmt:solanum_lycopersicum:verticulium wilt,agml_ccmt:solanum_lycopersicum:leaf curl,0.000,0.997
+external/images/agml_pepperfield/train/001954.jpg,agml_pepperfield,agml_appleleaf9:Brown spot,agml_appleleaf9:Grey spot,0.045,0.839
+external/images/agml_pepperfield/train/003287.jpg,agml_pepperfield,agml_appleleaf9:Brown spot,agml_appleleaf9:Grey spot,0.011,0.987
+external/images/agml_pepperfield/train/006794.jpg,agml_pepperfield,agml_appleleaf9:Grey spot,Apple___Cedar_apple_rust,0.037,0.916
+external/images/agml_pepperfield/train/006813.jpg,agml_pepperfield,agml_appleleaf9:Grey spot,agml_appleleaf9:Alternaria leaf spot,0.010,0.927
+external/images/agml_pepperfield/train/007449.jpg,agml_pepperfield,agml_appleleaf9:Grey spot,Apple___Cedar_apple_rust,0.001,0.993
+external/images/agml_pepperfield/train/008011.jpg,agml_pepperfield,agml_appleleaf9:Grey spot,agml_appleleaf9:Alternaria leaf spot,0.005,0.993
+external/images/agml_pepperfield/train/009138.jpg,agml_pepperfield,agml_appleleaf9:Grey spot,agml_appleleaf9:Alternaria leaf spot,0.049,0.919
+external/images/agml_pepperfield/train/009647.jpg,agml_pepperfield,agml_appleleaf9:Grey spot,Apple___Cedar_apple_rust,0.035,0.794
+external/images/agml_pepperfield/train/016360.jpg,agml_pepperfield,Apple___Cedar_apple_rust,agml_appleleaf9:Grey spot,0.044,0.846
+external/images/agml_pepperfield/train/018275.jpg,agml_pepperfield,Apple___Cedar_apple_rust,agml_appleleaf9:Alternaria leaf spot,0.014,0.943
+external/images/agml_pepperfield/train/018643.jpg,agml_pepperfield,Apple___Cedar_apple_rust,agml_appleleaf9:Alternaria leaf spot,0.030,0.970
+external/images/agml_pepperfield/train/019091.jpg,agml_pepperfield,Apple___Cedar_apple_rust,agml_appleleaf9:Alternaria leaf spot,0.025,0.974
+external/images/agml_pepperfield/train/023222.jpg,agml_pepperfield,agml_appleleaf9:Alternaria leaf spot,Apple___Cedar_apple_rust,0.016,0.980
+external/images/agml_pepperfield/train/024655.jpg,agml_pepperfield,agml_appleleaf9:Alternaria leaf spot,Apple___Cedar_apple_rust,0.007,0.993
+external/images/agml_pepperfield/train/024964.jpg,agml_pepperfield,agml_appleleaf9:Alternaria leaf spot,Apple___Cedar_apple_rust,0.002,0.996
+external/images/agml_pepperfield/train/025230.jpg,agml_pepperfield,agml_appleleaf9:Alternaria leaf spot,Apple___Cedar_apple_rust,0.003,0.991
+external/images/agml_pepperfield/train/025717.jpg,agml_pepperfield,agml_appleleaf9:Alternaria leaf spot,agml_appleleaf9:Grey spot,0.010,0.980
+external/images/plantwild/train/000012.jpg,plantwild,Apple___Black_rot,inat:wilsonomyces_carpophilus,0.032,0.782
+external/images/plantwild/train/000025.jpg,plantwild,Apple___Black_rot,apple_scab,0.003,0.938
+external/images/plantwild/train/000032.jpg,plantwild,Apple___Black_rot,Apple___Cedar_apple_rust,0.017,0.936
+external/images/plantwild/train/000049.jpg,plantwild,Apple___Black_rot,apple_scab,0.018,0.833
+external/images/plantwild/train/000053.jpg,plantwild,Apple___Black_rot,inat:colletotrichum,0.003,0.943
+external/images/plantwild/train/000068.jpg,plantwild,Apple___Black_rot,apple_scab,0.012,0.986
+external/images/plantwild/train/000132.jpg,plantwild,agml_appleleaf9:Mosaic,apple_scab,0.013,0.819
+external/images/plantwild/train/000142.jpg,plantwild,agml_appleleaf9:Mosaic,inat:podosphaera_pannosa,0.032,0.958
+external/images/plantwild/train/000163.jpg,plantwild,agml_appleleaf9:Mosaic,Apple___Cedar_apple_rust,0.047,0.850
+external/images/plantwild/train/000167.jpg,plantwild,agml_appleleaf9:Mosaic,plantwild:zucchini yellow mosaic virus,0.000,0.986
+external/images/plantwild/train/000175.jpg,plantwild,Apple___Cedar_apple_rust,apple_scab,0.001,0.711
+external/images/plantwild/train/000194.jpg,plantwild,Apple___Cedar_apple_rust,apple_scab,0.000,0.843
+external/images/plantwild/train/000219.jpg,plantwild,Apple___Cedar_apple_rust,apple_scab,0.005,0.751
+external/images/plantwild/train/000228.jpg,plantwild,Apple___Cedar_apple_rust,agml_appleleaf9:Mosaic,0.007,0.805
+external/images/plantwild/train/000247.jpg,plantwild,Apple___Cedar_apple_rust,Apple___Black_rot,0.005,0.791
+external/images/plantwild/train/000271.jpg,plantwild,Apple___Cedar_apple_rust,inat:gymnosporangium_sabinae,0.005,0.987
+external/images/plantwild/train/000307.jpg,plantwild,Apple___Cedar_apple_rust,Apple___Black_rot,0.002,0.740
+external/images/plantwild/train/000314.jpg,plantwild,apple_scab,agml_appleleaf9:Grey spot,0.014,0.748
+external/images/plantwild/train/000342.jpg,plantwild,apple_scab,Apple___Black_rot,0.004,0.930
+external/images/plantwild/train/000360.jpg,plantwild,apple_scab,Apple___Cedar_apple_rust,0.024,0.931
+external/images/plantwild/train/000363.jpg,plantwild,apple_scab,Apple___Cedar_apple_rust,0.000,0.997
+external/images/plantwild/train/000371.jpg,plantwild,apple_scab,cherry_leaf_spot,0.000,0.953
+external/images/plantwild/train/000372.jpg,plantwild,apple_scab,Apple___Cedar_apple_rust,0.001,0.821
+external/images/plantwild/train/000404.jpg,plantwild,apple_scab,cherry_leaf_spot,0.012,0.928
+external/images/plantwild/train/000438.jpg,plantwild,apple_scab,pepper_bacterial_spot,0.020,0.882
+external/images/plantwild/train/000441.jpg,plantwild,apple_scab,apple_brown_rot,0.001,0.961
+external/images/plantwild/train/000543.jpg,plantwild,apple_scab,cherry_leaf_spot,0.014,0.893
+external/images/plantwild/train/000563.jpg,plantwild,plantwild:banana anthracnose,plantwild:banana cigar end rot,0.014,0.880
+external/images/plantwild/train/000586.jpg,plantwild,plantwild:banana anthracnose,plantwild:banana cigar end rot,0.014,0.891
+external/images/plantwild/train/000658.jpg,plantwild,banana_black_sigatoka,plantwild:banana bunchy top,0.010,0.966
+external/images/plantwild/train/000663.jpg,plantwild,banana_black_sigatoka,plantwild:banana cordana leaf spot,0.030,0.966
+external/images/plantwild/train/000671.jpg,plantwild,banana_black_sigatoka,banana_panama_disease,0.029,0.921
+external/images/plantwild/train/000704.jpg,plantwild,banana_black_sigatoka,plantwild:banana cordana leaf spot,0.022,0.976
+external/images/plantwild/train/000708.jpg,plantwild,banana_black_sigatoka,plantwild:banana cordana leaf spot,0.007,0.988
+external/images/plantwild/train/000927.jpg,plantwild,plantwild:banana bunchy top,plantwild:wheat bacterial leaf streak (black chaff),0.005,0.730
+external/images/plantwild/train/000975.jpg,plantwild,plantwild:banana cigar end rot,plantwild:banana anthracnose,0.044,0.956
+external/images/plantwild/train/000979.jpg,plantwild,plantwild:banana cigar end rot,plantwild:banana anthracnose,0.035,0.962
+external/images/plantwild/train/000994.jpg,plantwild,plantwild:banana cigar end rot,plantwild:banana anthracnose,0.026,0.973
+external/images/plantwild/train/001007.jpg,plantwild,plantwild:banana cigar end rot,healthy,0.001,0.975
+external/images/plantwild/train/001028.jpg,plantwild,plantwild:banana cordana leaf spot,banana_black_sigatoka,0.002,0.997
+external/images/plantwild/train/001043.jpg,plantwild,plantwild:banana cordana leaf spot,inat:colletotrichum,0.001,0.926
+external/images/plantwild/train/001048.jpg,plantwild,plantwild:banana cordana leaf spot,banana_black_sigatoka,0.006,0.991
+external/images/plantwild/train/001100.jpg,plantwild,banana_panama_disease,banana_black_sigatoka,0.000,0.999
+external/images/plantwild/train/001158.jpg,plantwild,pepper_bacterial_spot,agml_chili:cercospora,0.024,0.971
+external/images/plantwild/train/001319.jpg,plantwild,agml_chili:cercospora,pepper_bacterial_spot,0.035,0.907
+external/images/plantwild/train/001326.jpg,plantwild,agml_chili:cercospora,pepper_bacterial_spot,0.000,0.966
+external/images/plantwild/train/001327.jpg,plantwild,agml_chili:cercospora,tomato_early_blight,0.040,0.777
+external/images/plantwild/train/001328.jpg,plantwild,agml_chili:cercospora,pepper_bacterial_spot,0.004,0.968
+external/images/plantwild/train/001335.jpg,plantwild,agml_chili:cercospora,pepper_bacterial_spot,0.040,0.953
+external/images/plantwild/train/001392.jpg,plantwild,broccoli_alternaria,plantwild:broccoli ring spot,0.007,0.989
+external/images/plantwild/train/001398.jpg,plantwild,broccoli_alternaria,plantwild:broccoli ring spot,0.003,0.992
+external/images/plantwild/train/001403.jpg,plantwild,broccoli_alternaria,plantwild:broccoli ring spot,0.031,0.957
+external/images/plantwild/train/001417.jpg,plantwild,broccoli_alternaria,plantwild:broccoli ring spot,0.002,0.991
+external/images/plantwild/train/001422.jpg,plantwild,broccoli_alternaria,cucurbit_downy_mildew,0.024,0.710
+external/images/plantwild/train/001423.jpg,plantwild,broccoli_alternaria,cucurbit_downy_mildew,0.028,0.857
+external/images/plantwild/train/001430.jpg,plantwild,broccoli_alternaria,plantwild:cauliflower bacterial soft rot,0.022,0.977
+external/images/plantwild/train/001443.jpg,plantwild,agml_vegleaf:Downy mildew,broccoli_black_rot,0.035,0.837
+external/images/plantwild/train/001448.jpg,plantwild,agml_vegleaf:Downy mildew,grapevine_downy_mildew,0.000,1.000
+external/images/plantwild/train/001461.jpg,plantwild,agml_vegleaf:Downy mildew,lettuce_downy_mildew,0.000,1.000
+external/images/plantwild/train/001463.jpg,plantwild,agml_vegleaf:Downy mildew,tomato_late_blight,0.014,0.775
+external/images/plantwild/train/001464.jpg,plantwild,agml_vegleaf:Downy mildew,lettuce_downy_mildew,0.002,0.926
+external/images/plantwild/train/001469.jpg,plantwild,plantwild:broccoli ring spot,broccoli_alternaria,0.026,0.968
+external/images/plantwild/train/001470.jpg,plantwild,plantwild:broccoli ring spot,broccoli_alternaria,0.002,0.878
+external/images/plantwild/train/001472.jpg,plantwild,plantwild:broccoli ring spot,broccoli_alternaria,0.000,0.997
+external/images/plantwild/train/001473.jpg,plantwild,plantwild:broccoli ring spot,broccoli_alternaria,0.000,0.996
+external/images/plantwild/train/001474.jpg,plantwild,plantwild:broccoli ring spot,broccoli_alternaria,0.003,0.713
+external/images/plantwild/train/001475.jpg,plantwild,plantwild:broccoli ring spot,broccoli_alternaria,0.001,0.946
+external/images/plantwild/train/001476.jpg,plantwild,plantwild:broccoli ring spot,broccoli_alternaria,0.031,0.902
+external/images/plantwild/train/001477.jpg,plantwild,plantwild:broccoli ring spot,broccoli_alternaria,0.000,0.981
+external/images/plantwild/train/001478.jpg,plantwild,plantwild:broccoli ring spot,broccoli_alternaria,0.001,0.997
+external/images/plantwild/train/001479.jpg,plantwild,plantwild:broccoli ring spot,broccoli_alternaria,0.011,0.939
+external/images/plantwild/train/001480.jpg,plantwild,plantwild:broccoli ring spot,broccoli_alternaria,0.000,0.976
+external/images/plantwild/train/001481.jpg,plantwild,plantwild:broccoli ring spot,broccoli_alternaria,0.023,0.925
+external/images/plantwild/train/001482.jpg,plantwild,plantwild:broccoli ring spot,broccoli_alternaria,0.041,0.931
+external/images/plantwild/train/001498.jpg,plantwild,broccoli_alternaria,tomato_late_blight,0.000,0.869
+external/images/plantwild/train/001542.jpg,plantwild,broccoli_alternaria,tomato_early_blight,0.007,0.874
+external/images/plantwild/train/001543.jpg,plantwild,broccoli_alternaria,tomato_early_blight,0.000,0.776
+external/images/plantwild/train/001713.jpg,plantwild,agml_vegleaf:Downy mildew,broccoli_alternaria,0.002,0.790
+external/images/plantwild/train/001791.jpg,plantwild,broccoli_alternaria,plantwild:cauliflower bacterial soft rot,0.001,0.998
+external/images/plantwild/train/001793.jpg,plantwild,broccoli_alternaria,plantwild:cauliflower bacterial soft rot,0.014,0.970
+external/images/plantwild/train/001796.jpg,plantwild,broccoli_alternaria,plantwild:grape leaf spot,0.005,0.779
+external/images/plantwild/train/001799.jpg,plantwild,broccoli_alternaria,plantwild:cauliflower bacterial soft rot,0.004,0.887
+external/images/plantwild/train/001800.jpg,plantwild,broccoli_alternaria,plantwild:cauliflower bacterial soft rot,0.003,0.996
+external/images/plantwild/train/001803.jpg,plantwild,broccoli_alternaria,plantwild:broccoli ring spot,0.009,0.986
+external/images/plantwild/train/001804.jpg,plantwild,broccoli_alternaria,plantwild:cauliflower bacterial soft rot,0.025,0.974
+external/images/plantwild/train/001851.jpg,plantwild,plantwild:cauliflower bacterial soft rot,broccoli_alternaria,0.011,0.988
+external/images/plantwild/train/001860.jpg,plantwild,cherry_leaf_spot,inat:wilsonomyces_carpophilus,0.019,0.942
+external/images/plantwild/train/001867.jpg,plantwild,cherry_leaf_spot,inat:wilsonomyces_carpophilus,0.023,0.904
+external/images/plantwild/train/001924.jpg,plantwild,cherry_leaf_spot,Apple___Cedar_apple_rust,0.001,0.730
+external/images/plantwild/train/001932.jpg,plantwild,cherry_leaf_spot,Grape___Black_rot,0.000,0.874
+external/images/plantwild/train/001936.jpg,plantwild,cherry_leaf_spot,apple_scab,0.008,0.807
+external/images/plantwild/train/001952.jpg,plantwild,cherry_leaf_spot,broccoli_alternaria,0.001,0.831
+external/images/plantwild/train/001954.jpg,plantwild,cherry_leaf_spot,inat:wilsonomyces_carpophilus,0.032,0.898
+external/images/plantwild/train/001959.jpg,plantwild,Cherry_(including_sour)___Powdery_mildew,inat:podosphaera_pannosa,0.001,0.976
+external/images/plantwild/train/001960.jpg,plantwild,Cherry_(including_sour)___Powdery_mildew,inat:podosphaera_pannosa,0.001,0.968
+external/images/plantwild/train/001963.jpg,plantwild,Cherry_(including_sour)___Powdery_mildew,agml_appleleaf9:Powdery mildew,0.003,0.718
+external/images/plantwild/train/001964.jpg,plantwild,Cherry_(including_sour)___Powdery_mildew,cherry_leaf_spot,0.028,0.946
+external/images/plantwild/train/001965.jpg,plantwild,Cherry_(including_sour)___Powdery_mildew,agml_appleleaf9:Powdery mildew,0.019,0.977
+external/images/plantwild/train/001969.jpg,plantwild,Cherry_(including_sour)___Powdery_mildew,inat:podosphaera_pannosa,0.000,1.000
+external/images/plantwild/train/001975.jpg,plantwild,Cherry_(including_sour)___Powdery_mildew,zucchini_powdery_mildew,0.000,0.996
+external/images/plantwild/train/001985.jpg,plantwild,Cherry_(including_sour)___Powdery_mildew,inat:podosphaera_pannosa,0.004,0.996
+external/images/plantwild/train/001987.jpg,plantwild,Cherry_(including_sour)___Powdery_mildew,zucchini_powdery_mildew,0.000,0.998
+external/images/plantwild/train/002011.jpg,plantwild,agml_lemon:Citrus Canker,inat:wilsonomyces_carpophilus,0.030,0.944
+external/images/plantwild/train/002136.jpg,plantwild,agml_lemon:Citrus Canker,inat:uromyces_viciae_fabae,0.007,0.966
+external/images/plantwild/train/002170.jpg,plantwild,agml_lemon:Citrus Canker,agml_citrusuat:Citrus_leafminer,0.007,0.993
+external/images/plantwild/train/002312.jpg,plantwild,agml_lemon:Citrus Canker,agml_citrusuat:Citrus_leafminer,0.006,0.937
+external/images/plantwild/train/002414.jpg,plantwild,Orange___Haunglongbing_(Citrus_greening),healthy,0.031,0.936
+external/images/plantwild/train/002443.jpg,plantwild,Orange___Haunglongbing_(Citrus_greening),healthy,0.050,0.811
+external/images/plantwild/train/002455.jpg,plantwild,Orange___Haunglongbing_(Citrus_greening),agml_lemon:Citrus Canker,0.037,0.794
+external/images/plantwild/train/002465.jpg,plantwild,Orange___Haunglongbing_(Citrus_greening),healthy,0.043,0.904
+external/images/plantwild/train/002510.jpg,plantwild,Orange___Haunglongbing_(Citrus_greening),healthy,0.028,0.910
+external/images/plantwild/train/002519.jpg,plantwild,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,maize_northern_leaf_blight,0.007,0.929
+external/images/plantwild/train/002527.jpg,plantwild,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,maize_northern_leaf_blight,0.008,0.808
+external/images/plantwild/train/002546.jpg,plantwild,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,maize_northern_leaf_blight,0.026,0.855
+external/images/plantwild/train/002575.jpg,plantwild,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,maize_northern_leaf_blight,0.011,0.972
+external/images/plantwild/train/002728.jpg,plantwild,maize_common_rust,maize_northern_leaf_blight,0.001,0.969
+external/images/plantwild/train/002765.jpg,plantwild,maize_common_rust,garlic_rust,0.031,0.941
+external/images/plantwild/train/003173.jpg,plantwild,cucumber_angular_leaf_spot,zucchini_powdery_mildew,0.008,0.816
+external/images/plantwild/train/003235.jpg,plantwild,cucumber_angular_leaf_spot,cucurbit_downy_mildew,0.022,0.963
+external/images/plantwild/train/003236.jpg,plantwild,cucumber_angular_leaf_spot,cucurbit_downy_mildew,0.005,0.993
+external/images/plantwild/train/003238.jpg,plantwild,cucumber_angular_leaf_spot,cucurbit_downy_mildew,0.008,0.991
+external/images/plantwild/train/003255.jpg,plantwild,cucumber_angular_leaf_spot,cucurbit_downy_mildew,0.029,0.910
+external/images/plantwild/train/003256.jpg,plantwild,cucumber_angular_leaf_spot,cucurbit_downy_mildew,0.034,0.904
+external/images/plantwild/train/003293.jpg,plantwild,plantwild:cucumber bacterial wilt,tomato_late_blight,0.050,0.751
+external/images/plantwild/train/003310.jpg,plantwild,plantwild:cucumber bacterial wilt,plantwild:zucchini bacterial wilt,0.028,0.934
+external/images/plantwild/train/003311.jpg,plantwild,plantwild:cucumber bacterial wilt,plantwild:zucchini bacterial wilt,0.047,0.947
+external/images/plantwild/train/003315.jpg,plantwild,plantwild:cucumber bacterial wilt,plantwild:zucchini bacterial wilt,0.034,0.960
+external/images/plantwild/train/003317.jpg,plantwild,plantwild:cucumber bacterial wilt,plantwild:zucchini bacterial wilt,0.002,0.988
+external/images/plantwild/train/003323.jpg,plantwild,plantwild:cucumber bacterial wilt,plantwild:zucchini bacterial wilt,0.012,0.986
+external/images/plantwild/train/003328.jpg,plantwild,plantwild:cucumber bacterial wilt,plantwild:zucchini bacterial wilt,0.017,0.976
+external/images/plantwild/train/003330.jpg,plantwild,plantwild:cucumber bacterial wilt,plantwild:zucchini bacterial wilt,0.046,0.763
+external/images/plantwild/train/003337.jpg,plantwild,plantwild:cucumber bacterial wilt,plantwild:zucchini bacterial wilt,0.002,0.880
+external/images/plantwild/train/003340.jpg,plantwild,plantwild:cucumber bacterial wilt,plantwild:zucchini bacterial wilt,0.010,0.989
+external/images/plantwild/train/003342.jpg,plantwild,plantwild:cucumber bacterial wilt,plantwild:zucchini bacterial wilt,0.001,0.997
+external/images/plantwild/train/003346.jpg,plantwild,plantwild:cucumber bacterial wilt,plantwild:zucchini bacterial wilt,0.007,0.982
+external/images/plantwild/train/003358.jpg,plantwild,plantwild:cucumber bacterial wilt,plantwild:zucchini bacterial wilt,0.018,0.951
+external/images/plantwild/train/003520.jpg,plantwild,zucchini_powdery_mildew,grapevine_downy_mildew,0.012,0.767
+external/images/plantwild/train/003593.jpg,plantwild,agml_vegleaf:Eggplant Cercopora leaf spot,plantwild:grape leaf spot,0.001,0.779
+external/images/plantwild/train/003605.jpg,plantwild,agml_vegleaf:Eggplant Cercopora leaf spot,eggplant_phomopsis_blight,0.001,0.858
+external/images/plantwild/train/003606.jpg,plantwild,agml_vegleaf:Eggplant Cercopora leaf spot,inat:cercospora_beticola,0.002,0.994
+external/images/plantwild/train/003607.jpg,plantwild,agml_vegleaf:Eggplant Cercopora leaf spot,pepper_bacterial_spot,0.040,0.726
+external/images/plantwild/train/003610.jpg,plantwild,agml_vegleaf:Eggplant Cercopora leaf spot,pepper_bacterial_spot,0.005,0.927
+external/images/plantwild/train/003622.jpg,plantwild,eggplant_phomopsis_blight,plantwild:eggplant phytophthora blight,0.003,0.937
+external/images/plantwild/train/003658.jpg,plantwild,plantwild:eggplant phytophthora blight,tomato_late_blight,0.001,0.978
+external/images/plantwild/train/003663.jpg,plantwild,plantwild:eggplant phytophthora blight,eggplant_phomopsis_blight,0.014,0.881
+external/images/plantwild/train/003669.jpg,plantwild,plantwild:eggplant phytophthora blight,bw:phytophthora_capsici,0.042,0.712
+external/images/plantwild/train/003673.jpg,plantwild,plantwild:eggplant phytophthora blight,tomato_late_blight,0.001,0.959
+external/images/plantwild/train/003713.jpg,plantwild,plantwild:garlic leaf blight,agml_tom2024:fusarium-d,0.033,0.951
+external/images/plantwild/train/003742.jpg,plantwild,plantwild:garlic leaf blight,agml_tom2024:alternaria-d,0.032,0.896
+external/images/plantwild/train/003743.jpg,plantwild,plantwild:garlic leaf blight,wheat_septoria,0.025,0.907
+external/images/plantwild/train/003770.jpg,plantwild,plantwild:garlic leaf blight,maize_northern_leaf_blight,0.019,0.870
+external/images/plantwild/train/003778.jpg,plantwild,plantwild:garlic leaf blight,wheat_septoria,0.013,0.984
+external/images/plantwild/train/003806.jpg,plantwild,garlic_rust,maize_common_rust,0.005,0.991
+external/images/plantwild/train/003820.jpg,plantwild,garlic_rust,maize_common_rust,0.015,0.977
+external/images/plantwild/train/003857.jpg,plantwild,garlic_rust,plantwild:wheat stripe rust,0.027,0.928
+external/images/plantwild/train/003866.jpg,plantwild,garlic_rust,plantwild:wheat stripe rust,0.000,0.999
+external/images/plantwild/train/003869.jpg,plantwild,garlic_rust,plantwild:wheat stripe rust,0.010,0.883
+external/images/plantwild/train/003880.jpg,plantwild,garlic_rust,wheat_leaf_rust,0.005,0.867
+external/images/plantwild/train/003884.jpg,plantwild,garlic_rust,plantwild:wheat stripe rust,0.021,0.886
+external/images/plantwild/train/003888.jpg,plantwild,garlic_rust,plantwild:garlic leaf blight,0.021,0.853
+external/images/plantwild/train/003944.jpg,plantwild,Grape___Black_rot,inat:colletotrichum,0.027,0.860
+external/images/plantwild/train/003957.jpg,plantwild,Grape___Black_rot,inat:colletotrichum,0.006,0.919
+external/images/plantwild/train/004132.jpg,plantwild,grapevine_downy_mildew,plantwild:grape leaf spot,0.028,0.939
+external/images/plantwild/train/004240.jpg,plantwild,grapevine_downy_mildew,powdery_mildew_grapevine,0.024,0.965
+external/images/plantwild/train/004285.jpg,plantwild,plantwild:grape leaf spot,grapevine_downy_mildew,0.005,0.875
+external/images/plantwild/train/004292.jpg,plantwild,plantwild:grape leaf spot,healthy,0.013,0.887
+external/images/plantwild/train/004293.jpg,plantwild,plantwild:grape leaf spot,grapevine_downy_mildew,0.029,0.816
+external/images/plantwild/train/004302.jpg,plantwild,plantwild:grape leaf spot,grapevine_downy_mildew,0.005,0.965
+external/images/plantwild/train/004305.jpg,plantwild,plantwild:grape leaf spot,grapevine_esca,0.005,0.909
+external/images/plantwild/train/004321.jpg,plantwild,plantwild:grape leaf spot,grapevine_downy_mildew,0.002,0.779
+external/images/plantwild/train/004332.jpg,plantwild,plantwild:grape leaf spot,grapevine_downy_mildew,0.004,0.905
+external/images/plantwild/train/004342.jpg,plantwild,plantwild:grape leaf spot,Grape___Black_rot,0.009,0.893
+external/images/plantwild/train/004345.jpg,plantwild,plantwild:grape leaf spot,Grape___Leaf_blight_(Isariopsis_Leaf_Spot),0.001,0.997
+external/images/plantwild/train/004361.jpg,plantwild,plantwild:grape leaf spot,Grape___Black_rot,0.013,0.802
+external/images/plantwild/train/004366.jpg,plantwild,plantwild:grape leaf spot,broccoli_alternaria,0.002,0.810
+external/images/plantwild/train/004380.jpg,plantwild,plantwild:grapevine leafroll disease,plantwild:grape leaf spot,0.010,0.916
+external/images/plantwild/train/004388.jpg,plantwild,plantwild:grapevine leafroll disease,healthy,0.003,0.923
+external/images/plantwild/train/004485.jpg,plantwild,lettuce_downy_mildew,agml_vegleaf:Downy mildew,0.026,0.918
+external/images/plantwild/train/004486.jpg,plantwild,lettuce_downy_mildew,inat:sclerotinia_sclerotiorum,0.038,0.953
+external/images/plantwild/train/004487.jpg,plantwild,lettuce_downy_mildew,inat:botrytis_cinerea,0.038,0.872
+external/images/plantwild/train/004529.jpg,plantwild,lettuce_downy_mildew,tomato_yellow_leaf_curl,0.018,0.716
+external/images/plantwild/train/004547.jpg,plantwild,plantwild:lettuce mosaic virus,lettuce_downy_mildew,0.005,0.959
+external/images/plantwild/train/004558.jpg,plantwild,plantwild:lettuce mosaic virus,plantwild:zucchini yellow mosaic virus,0.000,0.896
+external/images/plantwild/train/004576.jpg,plantwild,plantwild:peach anthracnose,apple_scab,0.000,0.815
+external/images/plantwild/train/004578.jpg,plantwild,plantwild:peach anthracnose,inat:colletotrichum,0.000,0.914
+external/images/plantwild/train/004581.jpg,plantwild,plantwild:peach anthracnose,apple_brown_rot,0.003,0.876
+external/images/plantwild/train/004582.jpg,plantwild,plantwild:peach anthracnose,apple_brown_rot,0.019,0.959
+external/images/plantwild/train/004943.jpg,plantwild,plantwild:peach rust,peach_leaf_curl,0.021,0.748
+external/images/plantwild/train/005027.jpg,plantwild,peach_bacterial_spot,cherry_leaf_spot,0.002,0.910
+external/images/plantwild/train/005029.jpg,plantwild,peach_bacterial_spot,inat:colletotrichum,0.002,0.864
+external/images/plantwild/train/005037.jpg,plantwild,peach_bacterial_spot,inat:wilsonomyces_carpophilus,0.000,0.996
+external/images/plantwild/train/005123.jpg,plantwild,plantwild:plum pocket disease,healthy,0.003,0.941
+external/images/plantwild/train/005128.jpg,plantwild,plantwild:plum pocket disease,apple_brown_rot,0.036,0.916
+external/images/plantwild/train/005218.jpg,plantwild,plantwild:plum rust,Apple___Cedar_apple_rust,0.000,0.783
+external/images/plantwild/train/005237.jpg,plantwild,plantwild:plum rust,healthy,0.000,0.805
+external/images/plantwild/train/005245.jpg,plantwild,tomato_early_blight,agml_potato:Fungi,0.045,0.879
+external/images/plantwild/train/005254.jpg,plantwild,tomato_early_blight,tomato_late_blight,0.039,0.943
+external/images/plantwild/train/005270.jpg,plantwild,tomato_early_blight,tomato_late_blight,0.000,1.000
+external/images/plantwild/train/005335.jpg,plantwild,tomato_early_blight,tomato_late_blight,0.016,0.983
+external/images/plantwild/train/005595.jpg,plantwild,powdery_mildew_grapevine,grapevine_downy_mildew,0.003,0.986
+external/images/plantwild/train/005622.jpg,plantwild,plantwild:strawberry anthracnose,Strawberry___Leaf_scorch,0.000,0.796
+external/images/plantwild/train/005631.jpg,plantwild,plantwild:strawberry anthracnose,inat:botrytis_cinerea,0.030,0.714
+external/images/plantwild/train/005723.jpg,plantwild,pepper_bacterial_spot,tomato_early_blight,0.004,0.770
+external/images/plantwild/train/005749.jpg,plantwild,pepper_bacterial_spot,Tomato___Septoria_leaf_spot,0.018,0.815
+external/images/plantwild/train/005759.jpg,plantwild,pepper_bacterial_spot,Tomato___Septoria_leaf_spot,0.008,0.845
+external/images/plantwild/train/005770.jpg,plantwild,pepper_bacterial_spot,tomato_early_blight,0.022,0.823
+external/images/plantwild/train/005773.jpg,plantwild,pepper_bacterial_spot,tomato_late_blight,0.006,0.949
+external/images/plantwild/train/005778.jpg,plantwild,pepper_bacterial_spot,Tomato___Septoria_leaf_spot,0.034,0.745
+external/images/plantwild/train/005780.jpg,plantwild,pepper_bacterial_spot,healthy,0.021,0.939
+external/images/plantwild/train/005790.jpg,plantwild,pepper_bacterial_spot,Tomato___Septoria_leaf_spot,0.017,0.973
+external/images/plantwild/train/005803.jpg,plantwild,pepper_bacterial_spot,peach_bacterial_spot,0.003,0.808
+external/images/plantwild/train/005804.jpg,plantwild,pepper_bacterial_spot,plantwild:grape leaf spot,0.049,0.779
+external/images/plantwild/train/005814.jpg,plantwild,pepper_bacterial_spot,Tomato___Septoria_leaf_spot,0.003,0.989
+external/images/plantwild/train/005816.jpg,plantwild,pepper_bacterial_spot,Tomato___Septoria_leaf_spot,0.005,0.862
+external/images/plantwild/train/005841.jpg,plantwild,tomato_early_blight,agml_chili:cercospora,0.039,0.785
+external/images/plantwild/train/005878.jpg,plantwild,tomato_early_blight,tomato_late_blight,0.006,0.735
+external/images/plantwild/train/005935.jpg,plantwild,tomato_early_blight,plantwild:grape leaf spot,0.032,0.887
+external/images/plantwild/train/005953.jpg,plantwild,tomato_early_blight,disturbo_nutrizionale,0.027,0.729
+external/images/plantwild/train/005962.jpg,plantwild,tomato_early_blight,Tomato___Septoria_leaf_spot,0.048,0.754
+external/images/plantwild/train/005972.jpg,plantwild,tomato_early_blight,Tomato___Septoria_leaf_spot,0.011,0.977
+external/images/plantwild/train/006007.jpg,plantwild,tomato_late_blight,Tomato___Leaf_Mold,0.015,0.944
+external/images/plantwild/train/006223.jpg,plantwild,Tomato___Leaf_Mold,tomato_late_blight,0.016,0.834
+external/images/plantwild/train/006285.jpg,plantwild,tomato_mosaic_virus,tomato_yellow_leaf_curl,0.019,0.815
+external/images/plantwild/train/006287.jpg,plantwild,tomato_mosaic_virus,tomato_yellow_leaf_curl,0.044,0.903
+external/images/plantwild/train/006293.jpg,plantwild,tomato_mosaic_virus,tomato_yellow_leaf_curl,0.026,0.973
+external/images/plantwild/train/006307.jpg,plantwild,tomato_mosaic_virus,plantwild:lettuce mosaic virus,0.001,0.912
+external/images/plantwild/train/006309.jpg,plantwild,tomato_mosaic_virus,tomato_yellow_leaf_curl,0.003,0.862
+external/images/plantwild/train/006317.jpg,plantwild,tomato_mosaic_virus,pepper_bacterial_spot,0.046,0.823
+external/images/plantwild/train/006329.jpg,plantwild,tomato_mosaic_virus,tomato_yellow_leaf_curl,0.017,0.942
+external/images/plantwild/train/006354.jpg,plantwild,Tomato___Septoria_leaf_spot,pepper_bacterial_spot,0.027,0.725
+external/images/plantwild/train/006356.jpg,plantwild,Tomato___Septoria_leaf_spot,tomato_early_blight,0.003,0.910
+external/images/plantwild/train/006359.jpg,plantwild,Tomato___Septoria_leaf_spot,Tomato___Leaf_Mold,0.024,0.714
+external/images/plantwild/train/006371.jpg,plantwild,Tomato___Septoria_leaf_spot,tomato_early_blight,0.002,0.948
+external/images/plantwild/train/006378.jpg,plantwild,Tomato___Septoria_leaf_spot,tomato_early_blight,0.005,0.928
+external/images/plantwild/train/006394.jpg,plantwild,Tomato___Septoria_leaf_spot,tomato_early_blight,0.009,0.968
+external/images/plantwild/train/006405.jpg,plantwild,Tomato___Septoria_leaf_spot,tomato_early_blight,0.040,0.947
+external/images/plantwild/train/006423.jpg,plantwild,Tomato___Septoria_leaf_spot,tomato_early_blight,0.024,0.785
+external/images/plantwild/train/006447.jpg,plantwild,tomato_yellow_leaf_curl,tomato_mosaic_virus,0.002,0.993
+external/images/plantwild/train/006448.jpg,plantwild,tomato_yellow_leaf_curl,Tomato___Leaf_Mold,0.005,0.745
+external/images/plantwild/train/006457.jpg,plantwild,tomato_yellow_leaf_curl,tomato_mosaic_virus,0.027,0.809
+external/images/plantwild/train/006462.jpg,plantwild,tomato_yellow_leaf_curl,agml_tom2024:virosis-d,0.031,0.919
+external/images/plantwild/train/006525.jpg,plantwild,plantwild:wheat bacterial leaf streak (black chaff),plantwild:wheat stripe rust,0.000,0.962
+external/images/plantwild/train/006556.jpg,plantwild,plantwild:wheat bacterial leaf streak (black chaff),wheat_septoria,0.021,0.954
+external/images/plantwild/train/006557.jpg,plantwild,plantwild:wheat bacterial leaf streak (black chaff),wheat_septoria,0.032,0.965
+external/images/plantwild/train/006562.jpg,plantwild,plantwild:wheat bacterial leaf streak (black chaff),wheat_septoria,0.027,0.973
+external/images/plantwild/train/006572.jpg,plantwild,plantwild:wheat bacterial leaf streak (black chaff),wheat_septoria,0.019,0.911
+external/images/plantwild/train/006580.jpg,plantwild,plantwild:wheat bacterial leaf streak (black chaff),plantwild:wheat head scab,0.032,0.908
+external/images/plantwild/train/006582.jpg,plantwild,plantwild:wheat bacterial leaf streak (black chaff),wheat_septoria,0.027,0.964
+external/images/plantwild/train/006584.jpg,plantwild,plantwild:wheat bacterial leaf streak (black chaff),plantwild:wheat stripe rust,0.029,0.817
+external/images/plantwild/train/006594.jpg,plantwild,plantwild:wheat bacterial leaf streak (black chaff),wheat_powdery_mildew,0.003,0.733
+external/images/plantwild/train/006595.jpg,plantwild,plantwild:wheat bacterial leaf streak (black chaff),maize_common_rust,0.000,0.700
+external/images/plantwild/train/006608.jpg,plantwild,plantwild:wheat bacterial leaf streak (black chaff),plantwild:wheat head scab,0.030,0.947
+external/images/plantwild/train/006612.jpg,plantwild,plantwild:wheat bacterial leaf streak (black chaff),plantwild:wheat stripe rust,0.003,0.979
+external/images/plantwild/train/006624.jpg,plantwild,plantwild:wheat bacterial leaf streak (black chaff),plantwild:wheat head scab,0.006,0.994
+external/images/plantwild/train/006626.jpg,plantwild,plantwild:wheat bacterial leaf streak (black chaff),plantwild:wheat head scab,0.045,0.954
+external/images/plantwild/train/006629.jpg,plantwild,plantwild:wheat bacterial leaf streak (black chaff),plantwild:wheat loose smut,0.008,0.975
+external/images/plantwild/train/006965.jpg,plantwild,wheat_leaf_rust,maize_common_rust,0.019,0.825
+external/images/plantwild/train/006976.jpg,plantwild,wheat_leaf_rust,wheat_septoria,0.002,0.902
+external/images/plantwild/train/006998.jpg,plantwild,wheat_leaf_rust,plantwild:wheat stripe rust,0.016,0.933
+external/images/plantwild/train/007000.jpg,plantwild,wheat_leaf_rust,plantwild:wheat stripe rust,0.024,0.703
+external/images/plantwild/train/007024.jpg,plantwild,wheat_leaf_rust,plantwild:wheat stripe rust,0.009,0.960
+external/images/plantwild/train/007033.jpg,plantwild,wheat_leaf_rust,garlic_rust,0.000,0.999
+external/images/plantwild/train/007070.jpg,plantwild,wheat_leaf_rust,maize_common_rust,0.024,0.799
+external/images/plantwild/train/007085.jpg,plantwild,wheat_leaf_rust,plantwild:wheat stripe rust,0.001,0.921
+external/images/plantwild/train/007087.jpg,plantwild,wheat_leaf_rust,plantwild:wheat stem rust,0.016,0.982
+external/images/plantwild/train/007133.jpg,plantwild,plantwild:wheat loose smut,inat:colletotrichum,0.009,0.868
+external/images/plantwild/train/007230.jpg,plantwild,plantwild:wheat loose smut,wheat_powdery_mildew,0.000,0.988
+external/images/plantwild/train/007302.jpg,plantwild,plantwild:wheat loose smut,plantwild:wheat head scab,0.000,1.000
+external/images/plantwild/train/007420.jpg,plantwild,wheat_powdery_mildew,plantwild:wheat bacterial leaf streak (black chaff),0.033,0.851
+external/images/plantwild/train/007459.jpg,plantwild,wheat_powdery_mildew,wheat_septoria,0.043,0.829
+external/images/plantwild/train/007495.jpg,plantwild,wheat_powdery_mildew,plantwild:wheat head scab,0.006,0.891
+external/images/plantwild/train/007516.jpg,plantwild,wheat_powdery_mildew,wheat_septoria,0.027,0.869
+external/images/plantwild/train/007520.jpg,plantwild,wheat_powdery_mildew,wheat_septoria,0.043,0.829
+external/images/plantwild/train/007576.jpg,plantwild,wheat_septoria,plantwild:wheat stripe rust,0.003,0.931
+external/images/plantwild/train/007590.jpg,plantwild,wheat_septoria,plantwild:wheat stripe rust,0.001,0.890
+external/images/plantwild/train/007591.jpg,plantwild,wheat_septoria,plantwild:wheat stripe rust,0.000,0.997
+external/images/plantwild/train/007635.jpg,plantwild,wheat_septoria,plantwild:wheat stem rust,0.007,0.863
+external/images/plantwild/train/007640.jpg,plantwild,wheat_septoria,plantwild:wheat bacterial leaf streak (black chaff),0.050,0.802
+external/images/plantwild/train/007660.jpg,plantwild,wheat_septoria,plantwild:wheat stripe rust,0.027,0.926
+external/images/plantwild/train/007682.jpg,plantwild,wheat_septoria,maize_common_rust,0.009,0.954
+external/images/plantwild/train/007706.jpg,plantwild,wheat_septoria,plantwild:wheat bacterial leaf streak (black chaff),0.041,0.952
+external/images/plantwild/train/007729.jpg,plantwild,wheat_septoria,wheat_leaf_rust,0.037,0.839
+external/images/plantwild/train/007744.jpg,plantwild,wheat_septoria,plantwild:wheat bacterial leaf streak (black chaff),0.014,0.984
+external/images/plantwild/train/007770.jpg,plantwild,wheat_septoria,plantwild:wheat bacterial leaf streak (black chaff),0.028,0.907
+external/images/plantwild/train/007833.jpg,plantwild,plantwild:wheat stem rust,plantwild:wheat bacterial leaf streak (black chaff),0.039,0.854
+external/images/plantwild/train/007859.jpg,plantwild,plantwild:wheat stem rust,wheat_leaf_rust,0.003,0.924
+external/images/plantwild/train/007860.jpg,plantwild,plantwild:wheat stem rust,bw:cryphonectria_parasitica,0.045,0.858
+external/images/plantwild/train/007912.jpg,plantwild,plantwild:wheat stem rust,plantwild:wheat head scab,0.000,0.915
+external/images/plantwild/train/008007.jpg,plantwild,plantwild:wheat stripe rust,maize_common_rust,0.042,0.946
+external/images/plantwild/train/008029.jpg,plantwild,plantwild:wheat stripe rust,plantwild:wheat bacterial leaf streak (black chaff),0.008,0.945
+external/images/plantwild/train/008095.jpg,plantwild,plantwild:wheat stripe rust,plantwild:wheat head scab,0.006,0.736
+external/images/plantwild/train/008127.jpg,plantwild,plantwild:wheat stripe rust,wheat_leaf_rust,0.005,0.948
+external/images/plantwild/train/008239.jpg,plantwild,plantwild:wheat stripe rust,wheat_leaf_rust,0.018,0.911
+external/images/plantwild/train/008244.jpg,plantwild,plantwild:wheat stripe rust,wheat_leaf_rust,0.028,0.919
+external/images/plantwild/train/008276.jpg,plantwild,plantwild:wheat stripe rust,wheat_leaf_rust,0.009,0.952
+external/images/plantwild/train/008300.jpg,plantwild,plantwild:wheat stripe rust,wheat_leaf_rust,0.015,0.970
+external/images/plantwild/train/008317.jpg,plantwild,plantwild:zucchini bacterial wilt,plantwild:cucumber bacterial wilt,0.032,0.956
+external/images/plantwild/train/008322.jpg,plantwild,plantwild:zucchini bacterial wilt,plantwild:cucumber bacterial wilt,0.049,0.942
+external/images/plantwild/train/008323.jpg,plantwild,plantwild:zucchini bacterial wilt,plantwild:cucumber bacterial wilt,0.041,0.938
+external/images/plantwild/train/008326.jpg,plantwild,plantwild:zucchini bacterial wilt,plantwild:cucumber bacterial wilt,0.003,0.865
+external/images/plantwild/train/008330.jpg,plantwild,plantwild:zucchini bacterial wilt,plantwild:cucumber bacterial wilt,0.034,0.847
+external/images/plantwild/train/008338.jpg,plantwild,plantwild:zucchini bacterial wilt,plantwild:cucumber bacterial wilt,0.001,0.957
+external/images/plantwild/train/008343.jpg,plantwild,plantwild:zucchini bacterial wilt,plantwild:cucumber bacterial wilt,0.005,0.993
+external/images/plantwild/train/008352.jpg,plantwild,plantwild:zucchini bacterial wilt,plantwild:cucumber bacterial wilt,0.000,0.998
+external/images/plantwild/train/008363.jpg,plantwild,plantwild:zucchini bacterial wilt,plantwild:cucumber bacterial wilt,0.004,0.792
+external/images/plantwild/train/008365.jpg,plantwild,plantwild:zucchini bacterial wilt,plantwild:cucumber bacterial wilt,0.001,0.996
+external/images/plantwild/train/008366.jpg,plantwild,plantwild:zucchini bacterial wilt,plantwild:cucumber bacterial wilt,0.001,0.879
+external/images/plantwild/train/008388.jpg,plantwild,plantwild:zucchini bacterial wilt,plantwild:cucumber bacterial wilt,0.001,0.947
+external/images/plantwild/train/008397.jpg,plantwild,cucurbit_downy_mildew,zucchini_powdery_mildew,0.005,0.988
+external/images/plantwild/train/008410.jpg,plantwild,cucurbit_downy_mildew,agml_vegleaf:Downy mildew,0.000,0.994
+external/images/plantwild/train/008414.jpg,plantwild,cucurbit_downy_mildew,grapevine_downy_mildew,0.002,0.888
+external/images/plantwild/train/008423.jpg,plantwild,cucurbit_downy_mildew,zucchini_powdery_mildew,0.049,0.771
+external/images/plantwild/train/008428.jpg,plantwild,cucurbit_downy_mildew,cucumber_angular_leaf_spot,0.038,0.938
+external/images/plantwild/train/008523.jpg,plantwild,zucchini_powdery_mildew,cucurbit_downy_mildew,0.012,0.816
+external/images/plantwild/train/008699.jpg,plantwild,plantwild:zucchini yellow mosaic virus,plantwild:cucumber bacterial wilt,0.022,0.920
+external/images/plantwild/train/008743.jpg,plantwild,plantwild:zucchini yellow mosaic virus,cucumber_angular_leaf_spot,0.004,0.913
+external/images/fieldvitis/train/00010.jpg,fieldvitis,Grape___Black_rot,healthy,0.038,0.869
+external/images/fieldvitis/train/00014.jpg,fieldvitis,Grape___Black_rot,healthy,0.047,0.752
+external/images/fieldvitis/train/00017.jpg,fieldvitis,Grape___Black_rot,Grape___Leaf_blight_(Isariopsis_Leaf_Spot),0.022,0.868
+external/images/fieldvitis/train/00256.jpg,fieldvitis,healthy,Grape___Black_rot,0.033,0.816
+external/images/fieldvitis/train/00415.jpg,fieldvitis,Grape___Leaf_blight_(Isariopsis_Leaf_Spot),grapevine_esca,0.026,0.959
+external/images/fieldvitis/train/00437.jpg,fieldvitis,Grape___Leaf_blight_(Isariopsis_Leaf_Spot),grapevine_esca,0.001,0.994
+external/images/fieldvitis/train/00455.jpg,fieldvitis,Grape___Leaf_blight_(Isariopsis_Leaf_Spot),grapevine_esca,0.032,0.872
+external/images/fieldvitis/train/00490.jpg,fieldvitis,Grape___Leaf_blight_(Isariopsis_Leaf_Spot),grapevine_esca,0.000,0.997
+external/images/diamos/healthy/h28.jpg,diamos,healthy,diamos:pear_leaf_spot,0.042,0.850
+external/images/diamos/slug/u1277.jpg,diamos,diamos:pear_slug,diamos:pear_leaf_spot,0.032,0.965
+external/images/diamos/slug/u1328.jpg,diamos,diamos:pear_slug,diamos:pear_leaf_spot,0.008,0.992
+external/images/diamos/slug/u1449.jpg,diamos,diamos:pear_slug,diamos:pear_leaf_spot,0.009,0.991
+external/images/diamos/slug/u1622.jpg,diamos,diamos:pear_slug,diamos:pear_leaf_spot,0.010,0.989
+external/images/diamos/slug/u2612.jpg,diamos,diamos:pear_slug,diamos:pear_leaf_spot,0.017,0.980
+external/images/diamos/slug/u2720.jpg,diamos,diamos:pear_slug,diamos:pear_leaf_spot,0.022,0.973
+external/images/diamos/slug/u2732.jpg,diamos,diamos:pear_slug,diamos:pear_leaf_spot,0.045,0.954
+external/images/diamos/slug/u2736.jpg,diamos,diamos:pear_slug,diamos:pear_leaf_spot,0.044,0.939
+external/images/diamos/slug/u2828.jpg,diamos,diamos:pear_slug,diamos:pear_leaf_spot,0.011,0.988
+external/images/diamos/slug/u2921.jpg,diamos,diamos:pear_slug,diamos:pear_leaf_spot,0.011,0.978
+external/images/diamos/slug/u2989.jpg,diamos,diamos:pear_slug,diamos:pear_leaf_spot,0.033,0.966
+external/images/diamos/slug/u3013.jpg,diamos,diamos:pear_slug,diamos:pear_leaf_spot,0.017,0.983
+external/images/diamos/slug/u327.jpg,diamos,diamos:pear_slug,diamos:pear_leaf_spot,0.017,0.983
+external/images/diamos/slug/u398.jpg,diamos,diamos:pear_slug,diamos:pear_leaf_spot,0.021,0.962
+external/images/diamos/slug/u532.jpg,diamos,diamos:pear_slug,diamos:pear_leaf_spot,0.037,0.963
+external/images/diamos/slug/u794.jpg,diamos,diamos:pear_slug,diamos:pear_leaf_spot,0.028,0.967
+external/images/diamos/spot/u1308.jpg,diamos,diamos:pear_leaf_spot,diamos:pear_slug,0.049,0.949
+external/images/diamos/spot/u1516.jpg,diamos,diamos:pear_leaf_spot,diamos:pear_slug,0.000,0.999
+external/images/diamos/spot/u2201.jpg,diamos,diamos:pear_leaf_spot,diamos:pear_slug,0.002,0.997
+external/images/diamos/spot/u2203.jpg,diamos,diamos:pear_leaf_spot,diamos:pear_slug,0.039,0.960
+external/images/observation/uromyces_viciae_fabae/5005841850.jpg,observation,inat:uromyces_viciae_fabae,inat:erysiphe_pisi,0.013,0.982
+external/images/observation/podosphaera_xanthii/6602510359.jpg,observation,zucchini_powdery_mildew,healthy,0.002,0.841
+external/images/observation/podosphaera_xanthii/5840739151.jpg,observation,zucchini_powdery_mildew,inat:uromyces_viciae_fabae,0.022,0.858
+external/images/observation/podosphaera_xanthii/5841090614.jpg,observation,zucchini_powdery_mildew,danno:ragnatele_acari,0.013,0.829
+external/images/observation/puccinia_allii/6447849357.jpg,observation,garlic_rust,inat:colletotrichum,0.036,0.931
+external/images/observation/puccinia_allii/3995301763.jpg,observation,garlic_rust,healthy,0.042,0.947
+external/images/observation/gymnosporangium_sabinae/6604878842.jpg,observation,inat:gymnosporangium_sabinae,inat:polystigma_rubrum,0.013,0.737
+external/images/observation/tranzschelia_discolor/4460970864.jpg,observation,plantwild:peach rust,cherry_leaf_spot,0.014,0.977
+external/images/observation/capnodium/4459897329.jpg,observation,agml_lemon:Sooty Mould,agml_citrusuat:Greasy_spot,0.000,0.949
+external/images/observation/erysiphe_necator/4956484843.jpg,observation,powdery_mildew_grapevine,danno:ragnatele_acari,0.032,0.763
+external/images/observation/erysiphe_necator/6602194230.jpg,observation,powdery_mildew_grapevine,zucchini_powdery_mildew,0.004,0.912
+external/images/observation/erysiphe_necator/3725994839.jpg,observation,powdery_mildew_grapevine,plantwild:grapevine leafroll disease,0.000,0.981
+external/images/emiliaromagna/cancro-batterico-o-maculatura-batterica-delle-drupacee/lesioni-vescicolose.jpg,emiliaromagna,peach_bacterial_spot,plantwild:peach scab,0.001,0.702
+external/images/emiliaromagna/cancro-della-corteccia-del-castagno/pianta-infetta-c-parasitica.jpg,emiliaromagna,bw:cryphonectria_parasitica,healthy,0.002,0.936
+external/images/emiliaromagna/cancro-batterico-o-maculatura-batterica-delle-drupacee/rametto-800.jpg,emiliaromagna,peach_bacterial_spot,apple_brown_rot,0.007,0.704
+external/images/emiliaromagna/peronospora-delle-liliacee/grave-attacco-di-peronospora-su-cipolla-da-seme.jpg,emiliaromagna,bw:peronospora_destructor,healthy,0.008,0.770
+external/images/emiliaromagna/peronospora-delle-liliacee/particolare-del-sintomo-su-scapo-fiorale-di-cipolla.jpg,emiliaromagna,bw:peronospora_destructor,healthy,0.001,0.821
+external/images/emiliaromagna/cancro-batterico-o-maculatura-batterica-delle-drupacee/susino-frutti-800.jpg,emiliaromagna,peach_bacterial_spot,inat:colletotrichum,0.013,0.891
+external/images/emiliaromagna/cancro-batterico-o-maculatura-batterica-delle-drupacee/macchie-necrotice.jpg,emiliaromagna,peach_bacterial_spot,apple_scab,0.011,0.712
+external/images/emiliaromagna/cancro-batterico-o-maculatura-batterica-delle-drupacee/cancro-susino.jpg,emiliaromagna,peach_bacterial_spot,inat:erwinia_amylovora,0.005,0.710
+external/images/emiliaromagna/cancro-batterico-o-maculatura-batterica-delle-drupacee/maculature-foglie-frutti.jpg,emiliaromagna,peach_bacterial_spot,inat:wilsonomyces_carpophilus,0.006,0.805
+external/pdf_figure/img_malsecco_sicilia/x-006-008.ppm,letteratura,lit:plenodomus_tracheiphilus,Orange___Haunglongbing_(Citrus_greening),0.000,0.974
+external/pdf_figure/img_malsecco_sicilia/x-006-009.ppm,letteratura,lit:plenodomus_tracheiphilus,Orange___Haunglongbing_(Citrus_greening),0.000,0.882
+external/images/eppo_quiz/DEUTTR/14801.jpg,letteratura,lit:plenodomus_tracheiphilus,healthy,0.027,0.954
+external/images/eppo_quiz/DEUTTR/517.jpg,letteratura,lit:plenodomus_tracheiphilus,inat:colletotrichum,0.009,0.839
+external/images/eppo_quiz/PSDMAK/1396.jpg,letteratura,inat:pseudomonas_syringae,healthy,0.028,0.900
+external/images/arsac/12893.png,letteratura,grapevine_downy_mildew,powdery_mildew_grapevine,0.005,0.978
+external/images/danni/galle_cinipide_castagno/bw5454367.jpg,danni,danno:galle_cinipide_castagno,bw:verticillium_dahliae,0.001,0.806
+external/images/danni/afide_lanigero/bw5209062.jpg,danni,danno:afide_lanigero,peach_leaf_curl,0.000,0.763
+external/images/danni/afide_lanigero/bw1496454.jpg,danni,danno:afide_lanigero,inat:sclerotinia_sclerotiorum,0.025,0.882
+external/images/danni/afide_lanigero/bw1634368.jpg,danni,danno:afide_lanigero,inat:pseudomonas_savastanoi,0.003,0.960
+external/images/danni/afidi/bw1440116.jpg,danni,danno:afidi,danno:tripidi,0.020,0.724
+external/images/danni/afidi/bw1326232.jpg,danni,danno:afidi,peach_leaf_curl,0.026,0.787
+external/images/danni/afidi/bw1549198.jpg,danni,danno:afidi,danno:ragnatele_acari,0.002,0.990
+external/images/danni/afidi/bw1549231.jpg,danni,danno:afidi,inat:botrytis_cinerea,0.030,0.823
+external/images/danni/afidi/bw1549323.jpg,danni,danno:afidi,danno:ragnatele_acari,0.006,0.991
+external/images/danni/tripidi/bw0660069.jpg,danni,danno:tripidi,cucurbit_downy_mildew,0.003,0.870
+external/images/danni/tripidi/bw5530355.jpg,danni,danno:tripidi,inat:colletotrichum,0.009,0.789
+external/images/danni/carpocapsa_tortrici/bw5511572.jpg,danni,danno:carpocapsa_tortrici,apple_scab,0.005,0.905
+external/images/danni/carpocapsa_tortrici/bw5521407.jpg,danni,danno:carpocapsa_tortrici,apple_scab,0.042,0.943
+external/images/danni/carpocapsa_tortrici/bw1236184.jpg,danni,danno:carpocapsa_tortrici,apple_scab,0.006,0.937
+external/images/danni/carpocapsa_tortrici/bw1234036.jpg,danni,danno:carpocapsa_tortrici,peach_leaf_curl,0.003,0.849
+external/images/danni/carpocapsa_tortrici/bw0177009.jpg,danni,danno:carpocapsa_tortrici,apple_brown_rot,0.030,0.835
+external/images/danni/piralide/bw5444701.jpg,danni,danno:piralide,agml_ccmt:zea_mays:leaf beetle,0.005,0.845
+external/images/danni/piralide/bw5492292.jpg,danni,danno:piralide,plantwild:wheat loose smut,0.016,0.852
+external/images/danni/piralide/bw5492297.jpg,danni,danno:piralide,plantwild:corn smut,0.001,0.995
+external/images/danni/piralide/bw1600040.jpg,danni,danno:piralide,bw:verticillium_dahliae,0.001,0.771
+external/images/danni/piralide/bw1857040.jpg,danni,danno:piralide,inat:colletotrichum,0.000,0.981
+external/images/inat_sud/olea_europaea/557311394.jpg,inat_sud,healthy,inat:pseudomonas_savastanoi,0.013,0.946
+external/images/inat_sud/prunus_dulcis/62462117.jpg,inat_sud,healthy,plantwild:plum pocket disease,0.015,0.980
+external/images/inat_sud/brassica_oleracea_italica/221187916.jpg,inat_sud,healthy,danno:cocciniglie,0.000,0.762
+external/images/inat_sud/malus_domestica/588127511.jpg,inat_sud,healthy,apple_scab,0.022,0.702
+external/images/inat_sud/citrus_limon/44784418.jpg,inat_sud,healthy,Orange___Haunglongbing_(Citrus_greening),0.037,0.940
+external/images/inat_sud/citrus_limon/359959441.jpg,inat_sud,healthy,Orange___Haunglongbing_(Citrus_greening),0.036,0.952
+external/images/inat_sud/citrus_sinensis/305729182.jpg,inat_sud,healthy,Orange___Haunglongbing_(Citrus_greening),0.025,0.864
+external/images/inat_sud/prunus_domestica/736324512.jpg,inat_sud,healthy,apple_scab,0.026,0.960
+external/images/inat_sud/malus_domestica/324384574.jpg,inat_sud,healthy,Apple___Black_rot,0.014,0.946
+external/images/inat_sud/prunus_avium/442609638.jpg,inat_sud,healthy,inat:wilsonomyces_carpophilus,0.007,0.991
+external/images/inat_sud/prunus_avium/275858898.jpg,inat_sud,healthy,inat:wilsonomyces_carpophilus,0.037,0.956
+external/images/inat_sud/prunus_avium/574391105.jpg,inat_sud,healthy,inat:wilsonomyces_carpophilus,0.016,0.869
+external/images/inat_sud/prunus_dulcis/491262197.jpg,inat_sud,healthy,peach_leaf_curl,0.028,0.900
+external/images/inat_sud/prunus_dulcis/616103267.jpg,inat_sud,healthy,plantwild:plum pocket disease,0.038,0.916
+external/images/inat_sud/diospyros_kaki/587266295.jpg,inat_sud,healthy,inat:botrytis_cinerea,0.007,0.905
+external/images/inat_sud/cucurbita_pepo/76490477.jpg,inat_sud,healthy,zucchini_powdery_mildew,0.030,0.945
+external/images/inat_med/allium_cepa_tropea/260687541.jpg,inat_med,healthy,plantwild:garlic leaf blight,0.042,0.868
+external/images/inat_med/allium_sativum/377384857.jpg,inat_med,healthy,plantwild:garlic leaf blight,0.002,0.861
+external/images/inat_med/brassica_oleracea_italica/617017255.jpg,inat_med,healthy,plantwild:cauliflower bacterial soft rot,0.022,0.765
+external/images/inat_med/corylus_avellana/767124410.jpg,inat_med,healthy,inat:erysiphe_corylacearum,0.030,0.970
+external/images/inat_med/cucumis_sativus/620939401.jpg,inat_med,healthy,agml_tom2024:virosis-d,0.002,0.959
+external/images/inat_med/cucumis_sativus/659613620.jpg,inat_med,healthy,cucurbit_downy_mildew,0.027,0.778
+external/images/inat_med/ficus_carica/763779890.jpg,inat_med,healthy,bw:cryphonectria_parasitica,0.017,0.941
+external/images/inat_med/fragaria_ananassa/484507872.jpg,inat_med,healthy,inat:botrytis_cinerea,0.032,0.714
+external/images/inat_med/lactuca_sativa/590665113.jpg,inat_med,healthy,plantwild:lettuce mosaic virus,0.007,0.950
+external/images/inat_med/malus_domestica/731256878.jpg,inat_med,healthy,plantwild:plum pocket disease,0.041,0.892
+external/images/inat_med/persea_americana/728322068.jpg,inat_med,healthy,inat:colletotrichum,0.023,0.771
+external/images/inat_med/prunus_domestica/708851020.jpg,inat_med,healthy,plantwild:plum pocket disease,0.006,0.929
+external/images/inat_med/prunus_persica/670492013.jpg,inat_med,healthy,apple_brown_rot,0.045,0.907
+external/images/inat_med/vitis_vinifera/756009402.jpg,inat_med,healthy,powdery_mildew_grapevine,0.028,0.846
+external/images/inat_med/pistacia_vera/635547905.jpg,inat_med,healthy,inat:pseudomonas_savastanoi,0.002,0.700
+external/images/inat_med/castanea_sativa/745593785.jpg,inat_med,healthy,danno:galle_cinipide_castagno,0.001,0.998
+external/images/inat_med/cucurbita_pepo/161748777.jpg,inat_med,healthy,zucchini_powdery_mildew,0.047,0.760
+external/images/inat_med/musa_spp/710172022.jpg,inat_med,healthy,plantwild:banana cigar end rot,0.037,0.927
+external/images/inat_med/musa_spp/715548126.jpg,inat_med,healthy,plantwild:banana bunchy top,0.048,0.949
+external/images/inat_med/musa_spp/748473247.jpg,inat_med,healthy,plantwild:banana cigar end rot,0.010,0.905
+external/images/mendeley_pomodoro_pk/Tomato_leaf_yellow_curl_virus/IMG_20251102_154334.jpg,mendeley_pk,tomato_yellow_leaf_curl,healthy,0.012,0.740
+external/images/mendeley_pomodoro_pk/Tomato_Early_blight_leaf/IMG-20240812-WA0407.jpg,mendeley_pk,tomato_early_blight,tomato_late_blight,0.021,0.959
+external/images/mendeley_pomodoro_pk/Tomato_Early_blight_leaf/IMG_20251102_154710.jpg,mendeley_pk,tomato_early_blight,agml_tom2024:mite-d,0.025,0.887
+external/images/mendeley_pomodoro_pk/Tomato_Septoria_leaf_spot/5454635393351680.jpeg.jpg,mendeley_pk,Tomato___Septoria_leaf_spot,pepper_bacterial_spot,0.035,0.763
+external/images/osf_cds/gls/gls_81.jpg,osf_cds,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,maize_northern_leaf_blight,0.040,0.885
+external/images/inat_calabria/albugo_candida/449402895.jpg,inat_calabria,inat:albugo_candida,agml_vegleaf:Downy mildew,0.017,0.948
+external/images/inat_calabria/alternaria_solani/432095703.jpg,inat_calabria,tomato_early_blight,inat:colletotrichum,0.002,0.967
+external/images/inat_calabria/alternaria_solani/218363615.jpg,inat_calabria,tomato_early_blight,disturbo_nutrizionale,0.000,0.992
+external/images/inat_calabria/aspidiotus_nerii/568105049.jpg,inat_calabria,danno:cocciniglie,danno:aleurodidi,0.049,0.841
+external/images/inat_calabria/bemisia_tabaci/89429882.jpg,inat_calabria,danno:aleurodidi,healthy,0.006,0.900
+external/images/inat_calabria/bemisia_tabaci/53880586.jpg,inat_calabria,danno:aleurodidi,pepper_powdery_mildew,0.005,0.905
+external/images/inat_calabria/blumeriella_jaapii/391162081.jpg,inat_calabria,cherry_leaf_spot,inat:wilsonomyces_carpophilus,0.003,0.996
+external/images/inat_calabria/blumeriella_jaapii/289736121.jpg,inat_calabria,cherry_leaf_spot,inat:wilsonomyces_carpophilus,0.035,0.960
+external/images/inat_calabria/blumeriella_jaapii/83481279.jpg,inat_calabria,cherry_leaf_spot,healthy,0.026,0.823
+external/images/inat_calabria/blumeriella_jaapii/78736560.jpg,inat_calabria,cherry_leaf_spot,inat:wilsonomyces_carpophilus,0.004,0.777
+external/images/inat_calabria/botrytis_cinerea/352435865.jpg,inat_calabria,inat:botrytis_cinerea,inat:colletotrichum,0.007,0.982
+external/images/inat_calabria/botrytis_cinerea/62592923.jpg,inat_calabria,inat:botrytis_cinerea,inat:sclerotinia_sclerotiorum,0.006,0.986
+external/images/inat_calabria/colletotrichum/688358671.jpg,inat_calabria,inat:colletotrichum,bw:cryphonectria_parasitica,0.036,0.950
+external/images/inat_calabria/colletotrichum/620473667.jpg,inat_calabria,inat:colletotrichum,healthy,0.001,0.994
+external/images/inat_calabria/colletotrichum/348778902.jpg,inat_calabria,inat:colletotrichum,inat:wilsonomyces_carpophilus,0.003,0.777
+external/images/inat_calabria/colletotrichum/288429888.jpg,inat_calabria,inat:colletotrichum,healthy,0.035,0.870
+external/images/inat_calabria/colletotrichum/289155994.jpg,inat_calabria,inat:colletotrichum,inat:pseudomonas_syringae,0.006,0.961
+external/images/inat_calabria/colletotrichum/188174318.jpg,inat_calabria,inat:colletotrichum,inat:wilsonomyces_carpophilus,0.018,0.819
+external/images/inat_calabria/colletotrichum/185617790.jpg,inat_calabria,inat:colletotrichum,garlic_rust,0.017,0.731
+external/images/inat_calabria/colletotrichum/169060313.jpg,inat_calabria,inat:colletotrichum,healthy,0.000,0.817
+external/images/inat_calabria/colletotrichum/102634216.jpg,inat_calabria,inat:colletotrichum,inat:pseudomonas_syringae,0.019,0.898
+external/images/inat_calabria/cryphonectria_parasitica/443245314.jpg,inat_calabria,bw:cryphonectria_parasitica,danno:cocciniglie,0.028,0.732
+external/images/inat_calabria/cucumovirus_cmv/395896640.jpg,inat_calabria,inat:cucumovirus_cmv,bw:phytophthora_capsici,0.001,0.740
+external/images/inat_calabria/cucumovirus_cmv/313806560.jpg,inat_calabria,inat:cucumovirus_cmv,agml_appleleaf9:Mosaic,0.019,0.869
+external/images/inat_calabria/cucumovirus_cmv/108068858.jpg,inat_calabria,inat:cucumovirus_cmv,healthy,0.000,0.944
+external/images/inat_calabria/erysiphe_cruciferarum/756648677.jpg,inat_calabria,inat:erysiphe_cruciferarum,zucchini_powdery_mildew,0.041,0.737
+external/images/inat_calabria/erysiphe_cruciferarum/751810610.jpg,inat_calabria,inat:erysiphe_cruciferarum,cucurbit_downy_mildew,0.014,0.759
+external/images/inat_calabria/erysiphe_cruciferarum/750747097.jpg,inat_calabria,inat:erysiphe_cruciferarum,healthy,0.024,0.743
+external/images/inat_calabria/erysiphe_cruciferarum/747040405.jpg,inat_calabria,inat:erysiphe_cruciferarum,healthy,0.001,0.953
+external/images/inat_calabria/erysiphe_cruciferarum/707913880.jpg,inat_calabria,inat:erysiphe_cruciferarum,inat:podosphaera_pannosa,0.003,0.991
+external/images/inat_calabria/erysiphe_cruciferarum/699547828.jpg,inat_calabria,inat:erysiphe_cruciferarum,zucchini_powdery_mildew,0.022,0.922
+external/images/inat_calabria/gymnosporangium_sabinae/752287694.jpg,inat_calabria,inat:gymnosporangium_sabinae,apple_scab,0.037,0.782
+external/images/inat_calabria/hyaloperonospora_parasitica/591993480.jpg,inat_calabria,agml_vegleaf:Downy mildew,inat:albugo_candida,0.001,0.998
+external/images/inat_calabria/hyaloperonospora_parasitica/543570673.jpg,inat_calabria,agml_vegleaf:Downy mildew,inat:albugo_candida,0.018,0.980
+external/images/inat_calabria/hyaloperonospora_parasitica/543547403.jpg,inat_calabria,agml_vegleaf:Downy mildew,inat:albugo_candida,0.008,0.992
+external/images/inat_calabria/hyaloperonospora_parasitica/521515255.jpg,inat_calabria,agml_vegleaf:Downy mildew,inat:albugo_candida,0.012,0.988
+external/images/inat_calabria/hyaloperonospora_parasitica/379008789.jpg,inat_calabria,agml_vegleaf:Downy mildew,inat:albugo_candida,0.014,0.980
+external/images/inat_calabria/hyaloperonospora_parasitica/313913587.jpg,inat_calabria,agml_vegleaf:Downy mildew,grapevine_downy_mildew,0.025,0.841
+external/images/inat_calabria/hyaloperonospora_parasitica/227517656.jpg,inat_calabria,agml_vegleaf:Downy mildew,zucchini_powdery_mildew,0.028,0.712
+external/images/inat_calabria/icerya_purchasi/759357765.jpg,inat_calabria,danno:cotonello,danno:cocciniglie,0.031,0.967
+external/images/inat_calabria/icerya_purchasi/749880200.jpg,inat_calabria,danno:cotonello,inat:sclerotinia_sclerotiorum,0.004,0.984
+external/images/inat_calabria/phyllactinia_taurica/475213458.jpg,inat_calabria,pepper_powdery_mildew,cucurbit_downy_mildew,0.029,0.748
+external/images/inat_calabria/phyllactinia_taurica/341194634.jpg,inat_calabria,pepper_powdery_mildew,agml_tom2024:alternaria-d,0.009,0.703
+external/images/inat_calabria/phyllactinia_taurica/209874473.jpg,inat_calabria,pepper_powdery_mildew,inat:wilsonomyces_carpophilus,0.000,0.744
+external/images/inat_calabria/phytophthora_infestans/210189002.jpg,inat_calabria,tomato_late_blight,tomato_early_blight,0.028,0.707
+external/images/inat_calabria/planococcus_citri/181482752.jpg,inat_calabria,danno:cotonello,inat:sclerotinia_sclerotiorum,0.019,0.975
+external/images/inat_calabria/plasmopara_viticola/439829143.jpg,inat_calabria,grapevine_downy_mildew,lettuce_downy_mildew,0.025,0.826
+external/images/inat_calabria/plasmopara_viticola/100839431.jpg,inat_calabria,grapevine_downy_mildew,plantwild:grapevine leafroll disease,0.001,0.769
+external/images/inat_calabria/podosphaera_pannosa/603923383.jpg,inat_calabria,inat:podosphaera_pannosa,zucchini_powdery_mildew,0.023,0.902
+external/images/inat_calabria/podosphaera_xanthii/695011722.jpg,inat_calabria,zucchini_powdery_mildew,inat:erysiphe_cruciferarum,0.047,0.821
+external/images/inat_calabria/pseudomonas_savastanoi/336490227.jpg,inat_calabria,inat:pseudomonas_savastanoi,healthy,0.001,0.973
+external/images/inat_calabria/pseudomonas_syringae/546449965.jpg,inat_calabria,inat:pseudomonas_syringae,healthy,0.009,0.941
+external/images/inat_calabria/pseudoperonospora_cubensis/214719610.jpg,inat_calabria,cucurbit_downy_mildew,plantwild:cucumber bacterial wilt,0.019,0.924
+external/images/inat_calabria/puccinia_allii/505911200.jpg,inat_calabria,garlic_rust,agml_citrusfruit:melanose,0.004,0.874
+external/images/inat_calabria/sclerotinia_sclerotiorum/637352239.jpg,inat_calabria,inat:sclerotinia_sclerotiorum,inat:colletotrichum,0.004,0.726
+external/images/inat_calabria/taphrina_pruni/652951001.jpg,inat_calabria,plantwild:plum pocket disease,healthy,0.015,0.740
+external/images/inat_calabria/taphrina_pruni/290113006.jpg,inat_calabria,plantwild:plum pocket disease,peach_leaf_curl,0.000,0.999
+external/images/inat_calabria/tetranychus_urticae/554141459.jpg,inat_calabria,danno:ragnatele_acari,inat:sclerotinia_sclerotiorum,0.030,0.836
+external/images/inat_calabria/tetranychus_urticae/425087181.jpg,inat_calabria,danno:ragnatele_acari,zucchini_powdery_mildew,0.035,0.771
+external/images/inat_calabria/tetranychus_urticae/423994173.jpg,inat_calabria,danno:ragnatele_acari,Tomato___Septoria_leaf_spot,0.045,0.832
+external/images/inat_calabria/tranzschelia_discolor/659034906.jpg,inat_calabria,plantwild:peach rust,inat:botrytis_cinerea,0.001,0.781
+external/images/inat_calabria/tranzschelia_discolor/1306314.jpg,inat_calabria,plantwild:peach rust,cherry_leaf_spot,0.005,0.756
+external/images/inat_calabria/uromyces_viciae_fabae/275204509.jpg,inat_calabria,inat:uromyces_viciae_fabae,plantwild:banana anthracnose,0.003,0.839
+external/images/inat_calabria/venturia_carpophila/197727255.jpg,inat_calabria,plantwild:peach scab,inat:wilsonomyces_carpophilus,0.039,0.929
+external/images/inat_calabria/venturia_pyrina/222816416.jpg,inat_calabria,inat:venturia_pyrina,inat:colletotrichum,0.003,0.788
+external/images/inat_calabria/wilsonomyces_carpophilus/644092659.jpg,inat_calabria,inat:wilsonomyces_carpophilus,healthy,0.013,0.780
+external/images/inat_calabria/wilsonomyces_carpophilus/546793141.jpg,inat_calabria,inat:wilsonomyces_carpophilus,cherry_leaf_spot,0.028,0.966
+external/images/inat_calabria/wilsonomyces_carpophilus/464147493.jpg,inat_calabria,inat:wilsonomyces_carpophilus,inat:colletotrichum,0.005,0.981
+external/images/inat_calabria/wilsonomyces_carpophilus/318165278.jpg,inat_calabria,inat:wilsonomyces_carpophilus,apple_scab,0.001,0.786
+external/images/inat_calabria/wilsonomyces_carpophilus/99612668.jpg,inat_calabria,inat:wilsonomyces_carpophilus,healthy,0.008,0.980
+external/images/inat_calabria/xylella_fastidiosa/701240621.jpg,inat_calabria,inat:xylella_fastidiosa,healthy,0.004,0.859
+external/images/inat_calabria/xylella_fastidiosa/595655713.jpg,inat_calabria,inat:xylella_fastidiosa,inat:colletotrichum,0.000,0.912
+external/images/inat_calabria/xylella_fastidiosa/594293811.jpg,inat_calabria,inat:xylella_fastidiosa,agml_vegleaf:Eggplant Cercopora leaf spot,0.010,0.853
+external/images/inat_calabria/xylella_fastidiosa/429024113.jpg,inat_calabria,inat:xylella_fastidiosa,inat:colletotrichum,0.001,0.913
+external/images/bugwood/erwinia_amylovora/1634261.jpg,bugwood,inat:erwinia_amylovora,inat:pseudomonas_syringae,0.011,0.715
+external/images/bugwood/erwinia_amylovora/1496138.jpg,bugwood,inat:erwinia_amylovora,bw:cryphonectria_parasitica,0.048,0.807
+external/images/bugwood/erwinia_amylovora/1254072.jpg,bugwood,inat:erwinia_amylovora,inat:pseudomonas_syringae,0.018,0.741
+external/images/bugwood/erwinia_amylovora/5221021.jpg,bugwood,inat:erwinia_amylovora,inat:colletotrichum,0.035,0.774
+external/images/bugwood/erwinia_amylovora/5221047.jpg,bugwood,inat:erwinia_amylovora,healthy,0.011,0.737
+external/images/bugwood/erwinia_amylovora/5268035.jpg,bugwood,inat:erwinia_amylovora,healthy,0.017,0.892
+external/images/bugwood/erwinia_amylovora/5511713.jpg,bugwood,inat:erwinia_amylovora,inat:botrytis_cinerea,0.022,0.934
+external/images/bugwood/botrytis_cinerea/1634043.jpg,bugwood,inat:botrytis_cinerea,bw:alternaria_alternata,0.001,0.905
+external/images/bugwood/botrytis_cinerea/5360610.jpg,bugwood,inat:botrytis_cinerea,inat:sclerotinia_sclerotiorum,0.038,0.815
+external/images/bugwood/botrytis_cinerea/5427718.jpg,bugwood,inat:botrytis_cinerea,inat:sclerotinia_sclerotiorum,0.001,0.980
+external/images/bugwood/botrytis_cinerea/5492368.jpg,bugwood,inat:botrytis_cinerea,inat:sclerotinia_sclerotiorum,0.034,0.965
+external/images/bugwood/botrytis_cinerea/5607091.jpg,bugwood,inat:botrytis_cinerea,inat:colletotrichum,0.027,0.826
+external/images/bugwood/botrytis_cinerea/1573933.jpg,bugwood,inat:botrytis_cinerea,bw:phytophthora_capsici,0.021,0.875
+external/images/bugwood/botrytis_cinerea/5562399.jpg,bugwood,inat:botrytis_cinerea,inat:colletotrichum,0.045,0.710
+external/images/bugwood/botrytis_cinerea/5538856.jpg,bugwood,inat:botrytis_cinerea,apple_brown_rot,0.018,0.982
+external/images/bugwood/botrytis_cinerea/5408691.jpg,bugwood,inat:botrytis_cinerea,inat:sclerotinia_sclerotiorum,0.005,0.888
+external/images/bugwood/botrytis_cinerea/1525224.jpg,bugwood,inat:botrytis_cinerea,inat:sclerotinia_sclerotiorum,0.012,0.954
+external/images/bugwood/botrytis_cinerea/1496543.jpg,bugwood,inat:botrytis_cinerea,inat:colletotrichum,0.022,0.912
+external/images/bugwood/botrytis_cinerea/1563064.jpg,bugwood,inat:botrytis_cinerea,tomato_late_blight,0.032,0.833
+external/images/bugwood/xylella_fastidiosa/4822051.jpg,bugwood,inat:xylella_fastidiosa,inat:erwinia_amylovora,0.003,0.988
+external/images/bugwood/xylella_fastidiosa/1262025.jpg,bugwood,inat:xylella_fastidiosa,Orange___Haunglongbing_(Citrus_greening),0.000,0.963
+external/images/bugwood/xylella_fastidiosa/1262026.jpg,bugwood,inat:xylella_fastidiosa,Orange___Haunglongbing_(Citrus_greening),0.011,0.807
+external/images/bugwood/xylella_fastidiosa/1262028.jpg,bugwood,inat:xylella_fastidiosa,healthy,0.006,0.801
+external/images/bugwood/xylella_fastidiosa/5383163.jpg,bugwood,inat:xylella_fastidiosa,healthy,0.004,0.970
+external/images/bugwood/pseudomonas_syringae_pv_syringae/5609978.jpg,bugwood,inat:pseudomonas_syringae,inat:wilsonomyces_carpophilus,0.000,0.918
+external/images/bugwood/pseudomonas_syringae_pv_syringae/5609977.jpg,bugwood,inat:pseudomonas_syringae,inat:wilsonomyces_carpophilus,0.001,0.933
+external/images/bugwood/pseudomonas_syringae_pv_syringae/5487758.jpg,bugwood,inat:pseudomonas_syringae,cucurbit_downy_mildew,0.002,0.897
+external/images/bugwood/pseudomonas_syringae_pv_syringae/5487757.jpg,bugwood,inat:pseudomonas_syringae,cucurbit_downy_mildew,0.048,0.899
+external/images/bugwood/pseudomonas_syringae_pv_syringae/5487755.jpg,bugwood,inat:pseudomonas_syringae,cucurbit_downy_mildew,0.000,0.727
+external/images/bugwood/pseudomonas_syringae_pv_syringae/5363925.jpg,bugwood,inat:pseudomonas_syringae,inat:uromyces_appendiculatus,0.001,0.853
+external/images/bugwood/pseudomonas_syringae_pv_syringae/5626139.jpg,bugwood,inat:pseudomonas_syringae,plantwild:wheat bacterial leaf streak (black chaff),0.003,0.798
+external/images/bugwood/pseudomonas_syringae_pv_syringae/5626137.jpg,bugwood,inat:pseudomonas_syringae,plantwild:wheat bacterial leaf streak (black chaff),0.001,0.927
+external/images/bugwood/pseudomonas_syringae_pv_syringae/5626136.jpg,bugwood,inat:pseudomonas_syringae,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,0.017,0.853
+external/images/bugwood/colletotrichum_acutatum/5435601.jpg,bugwood,inat:colletotrichum,inat:sclerotinia_sclerotiorum,0.003,0.988
+external/images/bugwood/colletotrichum_acutatum/1263080.jpg,bugwood,inat:colletotrichum,healthy,0.007,0.914
+external/images/bugwood/colletotrichum_gloeosporioides/5492259.jpg,bugwood,inat:colletotrichum,inat:botrytis_cinerea,0.031,0.820
+external/images/bugwood/colletotrichum_gloeosporioides/5549083.jpg,bugwood,inat:colletotrichum,inat:wilsonomyces_carpophilus,0.002,0.973
+external/images/bugwood/colletotrichum_gloeosporioides/5573598.jpg,bugwood,inat:colletotrichum,agml_pomegranate:Colletotrichum spp,0.001,0.997
+external/images/bugwood/colletotrichum_gloeosporioides/1577131.jpg,bugwood,inat:colletotrichum,bw:phytophthora_capsici,0.017,0.881
+external/images/bugwood/colletotrichum_gloeosporioides/5222048.jpg,bugwood,inat:colletotrichum,inat:erwinia_amylovora,0.000,0.981
+external/images/bugwood/colletotrichum_gloeosporioides/5408856.jpg,bugwood,inat:colletotrichum,apple_scab,0.001,0.896
+external/images/bugwood/colletotrichum_gloeosporioides/5403531.jpg,bugwood,inat:colletotrichum,inat:botrytis_cinerea,0.031,0.850
+external/images/bugwood/colletotrichum_gloeosporioides/5531777.jpg,bugwood,inat:colletotrichum,inat:pseudomonas_savastanoi,0.001,0.784
+external/images/bugwood/colletotrichum_gloeosporioides/5573642.jpg,bugwood,inat:colletotrichum,inat:uromyces_appendiculatus,0.011,0.865
+external/images/bugwood/colletotrichum_gloeosporioides/5407868.jpg,bugwood,inat:colletotrichum,plantwild:peach anthracnose,0.002,0.993
+external/images/bugwood/colletotrichum_gloeosporioides/1234169.jpg,bugwood,inat:colletotrichum,plantwild:peach anthracnose,0.017,0.976
+external/images/bugwood/colletotrichum_gloeosporioides/1234168.jpg,bugwood,inat:colletotrichum,Apple___Black_rot,0.039,0.831
+external/images/bugwood/colletotrichum_gloeosporioides/2171075.jpg,bugwood,inat:colletotrichum,inat:pseudomonas_savastanoi,0.001,0.792
+external/images/bugwood/colletotrichum_gloeosporioides/1496343.jpg,bugwood,inat:colletotrichum,pepper_bacterial_spot,0.043,0.871
+external/images/bugwood/colletotrichum_gloeosporioides/1496332.jpg,bugwood,inat:colletotrichum,healthy,0.000,0.971
+external/images/bugwood/wilsonomyces_carpophilus/5610508.jpg,bugwood,inat:wilsonomyces_carpophilus,peach_leaf_curl,0.019,0.978
+external/images/bugwood/plasmopara_viticola/1495081.jpg,bugwood,grapevine_downy_mildew,powdery_mildew_grapevine,0.004,0.771
+external/images/bugwood/erysiphe_necator/1495076.jpg,bugwood,powdery_mildew_grapevine,grapevine_downy_mildew,0.037,0.727
+external/images/bugwood/erysiphe_necator/1495074.jpg,bugwood,powdery_mildew_grapevine,wheat_septoria,0.000,0.856
+external/images/bugwood/phytophthora_infestans/5616986.jpg,bugwood,tomato_late_blight,inat:botrytis_cinerea,0.002,0.710
+external/images/bugwood/phytophthora_infestans/5257068.jpg,bugwood,tomato_late_blight,inat:botrytis_cinerea,0.013,0.966
+external/images/bugwood/phytophthora_infestans/5628625.jpg,bugwood,tomato_late_blight,tomato_yellow_leaf_curl,0.014,0.874
+external/images/bugwood/phytophthora_infestans/1574951.jpg,bugwood,tomato_late_blight,bw:phytophthora_capsici,0.021,0.783
+external/images/bugwood/sclerotinia_sclerotiorum/5628368.jpg,bugwood,inat:sclerotinia_sclerotiorum,inat:botrytis_cinerea,0.003,0.944
+external/images/bugwood/sclerotinia_sclerotiorum/5628367.jpg,bugwood,inat:sclerotinia_sclerotiorum,inat:botrytis_cinerea,0.012,0.828
+external/images/bugwood/sclerotinia_sclerotiorum/5628365.jpg,bugwood,inat:sclerotinia_sclerotiorum,agml_brinjalfruit:Wet Rot,0.005,0.786
+external/images/bugwood/sclerotinia_sclerotiorum/5027028.jpg,bugwood,inat:sclerotinia_sclerotiorum,inat:botrytis_cinerea,0.036,0.951
+external/images/bugwood/sclerotinia_sclerotiorum/5623605.jpg,bugwood,inat:sclerotinia_sclerotiorum,inat:uromyces_appendiculatus,0.000,0.845
+external/images/bugwood/sclerotinia_sclerotiorum/5337057.jpg,bugwood,inat:sclerotinia_sclerotiorum,inat:botrytis_cinerea,0.044,0.848
+external/images/bugwood/sclerotinia_sclerotiorum/5628398.jpg,bugwood,inat:sclerotinia_sclerotiorum,grapevine_downy_mildew,0.010,0.972
+external/images/bugwood/sclerotinia_sclerotiorum/5628565.jpg,bugwood,inat:sclerotinia_sclerotiorum,inat:erysiphe_cruciferarum,0.005,0.755
+external/images/bugwood/sclerotinia_sclerotiorum/5623595.jpg,bugwood,inat:sclerotinia_sclerotiorum,bw:phytophthora_capsici,0.042,0.780
+external/images/bugwood/sclerotinia_sclerotiorum/5628835.jpg,bugwood,inat:sclerotinia_sclerotiorum,inat:botrytis_cinerea,0.004,0.994
+external/images/bugwood/sclerotinia_sclerotiorum/5628827.jpg,bugwood,inat:sclerotinia_sclerotiorum,inat:botrytis_cinerea,0.027,0.971
+external/images/bugwood/venturia_carpophila/1492175.jpg,bugwood,plantwild:peach scab,inat:colletotrichum,0.016,0.744
+external/images/bugwood/pseudoperonospora_cubensis/5506263.jpg,bugwood,cucurbit_downy_mildew,broccoli_alternaria,0.002,0.962
+external/images/bugwood/pseudoperonospora_cubensis/5602836.jpg,bugwood,cucurbit_downy_mildew,healthy,0.003,0.892
+external/images/bugwood/pseudoperonospora_cubensis/5480009.jpg,bugwood,cucurbit_downy_mildew,zucchini_powdery_mildew,0.033,0.855
+external/images/bugwood/pseudoperonospora_cubensis/5602326.jpg,bugwood,cucurbit_downy_mildew,healthy,0.026,0.962
+external/images/bugwood/podosphaera_pannosa/1492050.jpg,bugwood,inat:podosphaera_pannosa,inat:botrytis_cinerea,0.013,0.941
+external/images/bugwood/podosphaera_pannosa/5573824.jpg,bugwood,inat:podosphaera_pannosa,inat:botrytis_cinerea,0.000,0.957
+external/images/bugwood/podosphaera_pannosa/5608505.jpg,bugwood,inat:podosphaera_pannosa,plantwild:peach rust,0.004,0.891
+external/images/bugwood/venturia_inaequalis/2174021.jpg,bugwood,apple_scab,inat:colletotrichum,0.012,0.781
+external/images/bugwood/venturia_inaequalis/5532659.jpg,bugwood,apple_scab,inat:colletotrichum,0.004,0.974
+external/images/bugwood/venturia_inaequalis/5532660.jpg,bugwood,apple_scab,inat:colletotrichum,0.014,0.845
+external/images/bugwood/venturia_inaequalis/1496080.jpg,bugwood,apple_scab,inat:colletotrichum,0.002,0.835
+external/images/bugwood/venturia_inaequalis/2178054.jpg,bugwood,apple_scab,inat:colletotrichum,0.000,0.930
+external/images/bugwood/venturia_inaequalis/5608961.jpg,bugwood,apple_scab,inat:erwinia_amylovora,0.011,0.703
+external/images/bugwood/blumeriella_jaapii/5484509.jpg,bugwood,cherry_leaf_spot,inat:wilsonomyces_carpophilus,0.025,0.732
+external/images/bugwood/bremia_lactucae/5608208.jpg,bugwood,lettuce_downy_mildew,healthy,0.002,0.806
+external/images/bugwood/monilinia_fructicola/5609980.jpg,bugwood,apple_brown_rot,healthy,0.000,0.995
+external/images/bugwood/monilinia_fructicola/5335073.jpg,bugwood,apple_brown_rot,inat:sclerotinia_sclerotiorum,0.004,0.958
+external/images/bugwood/monilinia_fructicola/1492036.jpg,bugwood,apple_brown_rot,inat:sclerotinia_sclerotiorum,0.031,0.795
+external/images/bugwood/diaporthe_citri/5531857.jpg,bugwood,agml_citrusfruit:melanose,inat:colletotrichum,0.000,0.984
+external/images/bugwood/diaporthe_citri/5473707.jpg,bugwood,agml_citrusfruit:melanose,Orange___Haunglongbing_(Citrus_greening),0.028,0.750
+external/images/bugwood/verticillium_dahliae/1634203.jpg,bugwood,bw:verticillium_dahliae,inat:erwinia_amylovora,0.015,0.834
+external/images/bugwood/verticillium_dahliae/5619680.jpg,bugwood,bw:verticillium_dahliae,bw:cryphonectria_parasitica,0.001,0.775
+external/images/bugwood/verticillium_dahliae/1634200.jpg,bugwood,bw:verticillium_dahliae,inat:erwinia_amylovora,0.039,0.717
+external/images/bugwood/verticillium_dahliae/5365934.jpg,bugwood,bw:verticillium_dahliae,plantwild:cucumber bacterial wilt,0.003,0.776
+external/images/bugwood/verticillium_dahliae/5365935.jpg,bugwood,bw:verticillium_dahliae,bw:phytophthora_capsici,0.022,0.770
+external/images/bugwood/phytophthora_capsici/1577909.jpg,bugwood,bw:phytophthora_capsici,plantwild:eggplant phytophthora blight,0.017,0.806
+external/images/bugwood/phytophthora_capsici/1577163.jpg,bugwood,bw:phytophthora_capsici,plantwild:eggplant phytophthora blight,0.009,0.938
+external/images/bugwood/phytophthora_capsici/5481835.jpg,bugwood,bw:phytophthora_capsici,inat:sclerotinia_sclerotiorum,0.030,0.894
+external/images/bugwood/phytophthora_capsici/5481817.jpg,bugwood,bw:phytophthora_capsici,inat:colletotrichum,0.011,0.740
+external/images/bugwood/colletotrichum_lindemuthianum/5598929.jpg,bugwood,bw:colletotrichum_lindemuthianum,inat:uromyces_appendiculatus,0.017,0.741
+external/images/bugwood/colletotrichum_lindemuthianum/5598927.jpg,bugwood,bw:colletotrichum_lindemuthianum,pepper_bacterial_spot,0.014,0.781
+external/images/bugwood/colletotrichum_lindemuthianum/5358878.jpg,bugwood,bw:colletotrichum_lindemuthianum,inat:pseudomonas_syringae,0.003,0.758
+external/images/bugwood/colletotrichum_lindemuthianum/5358877.jpg,bugwood,bw:colletotrichum_lindemuthianum,inat:uromyces_appendiculatus,0.003,0.943
+external/images/bugwood/colletotrichum_lindemuthianum/5358876.jpg,bugwood,bw:colletotrichum_lindemuthianum,inat:uromyces_appendiculatus,0.004,0.894
+external/images/bugwood/colletotrichum_lindemuthianum/2175016.jpg,bugwood,bw:colletotrichum_lindemuthianum,inat:colletotrichum,0.003,0.978
+external/images/bugwood/stemphylium_vesicarium/5531434.jpg,bugwood,bw:stemphylium_vesicarium,inat:colletotrichum,0.034,0.910
+external/images/bugwood/xanthomonas_fragariae/0660025.jpg,bugwood,bw:xanthomonas_fragariae,Strawberry___Leaf_scorch,0.007,0.950
+external/images/bugwood/alternaria_alternata/5358421.jpg,bugwood,bw:alternaria_alternata,cucurbit_downy_mildew,0.022,0.958
+external/images/bugwood/alternaria_alternata/5610512.jpg,bugwood,bw:alternaria_alternata,inat:wilsonomyces_carpophilus,0.002,0.950
+external/images/bugwood/alternaria_alternata/5610511.jpg,bugwood,bw:alternaria_alternata,inat:wilsonomyces_carpophilus,0.025,0.956
+external/images/bugwood/alternaria_alternata/5628319.jpg,bugwood,bw:alternaria_alternata,inat:colletotrichum,0.038,0.899
+external/images/bugwood/alternaria_alternata/1573423.jpg,bugwood,bw:alternaria_alternata,tomato_early_blight,0.013,0.827
+external/images/bugwood/alternaria_alternata/5358873.jpg,bugwood,bw:alternaria_alternata,inat:uromyces_appendiculatus,0.000,0.780
+external/images/bugwood/alternaria_alternata/5384610.jpg,bugwood,bw:alternaria_alternata,inat:sclerotinia_sclerotiorum,0.011,0.718
+external/images/bugwood/uromyces_appendiculatus/5365346.jpg,bugwood,inat:uromyces_appendiculatus,inat:sclerotinia_sclerotiorum,0.019,0.959
+external/images/bugwood/uromyces_appendiculatus/5629551.jpg,bugwood,inat:uromyces_appendiculatus,broccoli_alternaria,0.000,0.971
+external/images/bugwood/uromyces_appendiculatus/5358386.jpg,bugwood,inat:uromyces_appendiculatus,bw:phytophthora_capsici,0.001,0.714
+external/images/bugwood/uromyces_appendiculatus/5361410.jpg,bugwood,inat:uromyces_appendiculatus,inat:pseudomonas_syringae,0.039,0.804
+external/images/bugwood/cercospora_beticola/5608202.jpg,bugwood,inat:cercospora_beticola,plantwild:lettuce mosaic virus,0.043,0.784
+external/images/bugwood/venturia_pyrina/5537322.jpg,bugwood,inat:venturia_pyrina,inat:colletotrichum,0.019,0.892
+external/images/bugwood/alternaria_solani/5223088.jpg,bugwood,tomato_early_blight,inat:sclerotinia_sclerotiorum,0.001,0.890
+external/images/bugwood/alternaria_solani/1573854.jpg,bugwood,tomato_early_blight,Tomato___Septoria_leaf_spot,0.012,0.951
+external/images/bugwood/alternaria_solani/5605400.jpg,bugwood,tomato_early_blight,tomato_late_blight,0.003,0.757
+external/images/bugwood/alternaria_solani/5369143.jpg,bugwood,tomato_early_blight,cucurbit_downy_mildew,0.001,0.969
+external/images/bugwood/alternaria_solani/5632428.jpg,bugwood,tomato_early_blight,tomato_yellow_leaf_curl,0.003,0.732
+external/images/bugwood/alternaria_solani/1634005.jpg,bugwood,tomato_early_blight,tomato_late_blight,0.016,0.940
+external/images/bugwood/alternaria_solani/5627161.jpg,bugwood,tomato_early_blight,agml_brinjalfruit:Wet Rot,0.005,0.809
+external/images/bugwood/alternaria_solani/5627162.jpg,bugwood,tomato_early_blight,disturbo_nutrizionale,0.042,0.814
+external/images/bugwood/septoria_lycopersici/5505724.jpg,bugwood,Tomato___Septoria_leaf_spot,inat:botrytis_cinerea,0.000,0.968
+external/images/bugwood/septoria_lycopersici/5368789.jpg,bugwood,Tomato___Septoria_leaf_spot,agml_potato:Bacteria,0.000,0.715
+external/images/bugwood/xanthomonas_vesicatoria/5260020.jpg,bugwood,pepper_bacterial_spot,tomato_early_blight,0.016,0.778
+external/images/bugwood/xanthomonas_vesicatoria/5360973.jpg,bugwood,pepper_bacterial_spot,tomato_late_blight,0.014,0.871
+external/images/bugwood/xanthomonas_vesicatoria/1634021.jpg,bugwood,pepper_bacterial_spot,bw:phytophthora_capsici,0.004,0.900
+external/images/bugwood/cercospora_zeae_maydis/5607346.jpg,bugwood,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,maize_northern_leaf_blight,0.000,0.999
+external/images/bugwood/exserohilum_turcicum/5585604.jpg,bugwood,maize_northern_leaf_blight,agml_ccmt:zea_mays:leaf blight,0.013,0.983
+external/images/bugwood/botryosphaeria_obtusa/5368722.jpg,bugwood,Apple___Black_rot,inat:wilsonomyces_carpophilus,0.033,0.753
+external/images/bugwood/botryosphaeria_obtusa/1496112.jpg,bugwood,Apple___Black_rot,Apple___Cedar_apple_rust,0.018,0.968
+external/images/bugwood/botryosphaeria_obtusa/1496115.jpg,bugwood,Apple___Black_rot,inat:colletotrichum,0.020,0.844
+external/images/bugwood/botryosphaeria_obtusa/1496359.jpg,bugwood,Apple___Black_rot,apple_scab,0.004,0.985
+external/images/bugwood/botryosphaeria_obtusa/1496373.jpg,bugwood,Apple___Black_rot,apple_scab,0.001,0.981
+external/images/bugwood/botryosphaeria_obtusa/1496382.jpg,bugwood,Apple___Black_rot,apple_scab,0.001,0.987
+external/images/bugwood/botryosphaeria_obtusa/5549165.jpg,bugwood,Apple___Black_rot,inat:wilsonomyces_carpophilus,0.009,0.907
+external/images/bugwood/fulvia_fulva/5487927.jpg,bugwood,Tomato___Leaf_Mold,Tomato___Septoria_leaf_spot,0.000,0.834
+external/images/bugwood/fulvia_fulva/2177059.jpg,bugwood,Tomato___Leaf_Mold,inat:sclerotinia_sclerotiorum,0.007,0.701
+external/images/aperti/plasmopara_es_no/4aeb1df6c1d7e41e.jpg,aperti,healthy,grapevine_downy_mildew,0.021,0.976
+external/images/aperti/plasmopara_es_no/8b732220f9d78e3f.jpg,aperti,healthy,grapevine_downy_mildew,0.048,0.753
+external/images/aperti/olid_cetriolo/e51518d6be06c4e4.jpg,aperti,healthy,disturbo_nutrizionale,0.005,0.995
+external/images/aperti/olid_cetriolo/495abc421df36bc7.jpg,aperti,healthy,disturbo_nutrizionale,0.008,0.992
+external/images/aperti/olid_cetriolo/ec2008c72bba1f00.jpg,aperti,healthy,disturbo_nutrizionale,0.035,0.961
+external/images/aperti/olid_cetriolo/dd1a318a3ad0b40a.jpg,aperti,healthy,disturbo_nutrizionale,0.022,0.973
+external/images/aperti/olid_cetriolo/35669f26bccd2766.jpg,aperti,healthy,disturbo_nutrizionale,0.030,0.967
+external/images/aperti/olid_cetriolo/9cc708c967566cdd.jpg,aperti,healthy,disturbo_nutrizionale,0.036,0.962
+external/images/aperti/olid_cetriolo/edb4d21ec117ce7d.jpg,aperti,healthy,disturbo_nutrizionale,0.026,0.973
+external/images/aperti/olid_cetriolo/1127219e94615bb2.jpg,aperti,healthy,disturbo_nutrizionale,0.006,0.993
+external/images/aperti/olid_pomodoro_1/e86b9e9202f7a4a7.jpg,aperti,healthy,disturbo_nutrizionale,0.024,0.974
+external/images/aperti/olid_pomodoro_1/fffd29f9c0bc119e.jpg,aperti,healthy,disturbo_nutrizionale,0.013,0.984
+external/images/aperti/olid_pomodoro_1/5d0e16cf8aba566b.jpg,aperti,healthy,disturbo_nutrizionale,0.029,0.969
+external/images/aperti/olid_pomodoro_1/702a33b6ba392100.jpg,aperti,healthy,disturbo_nutrizionale,0.018,0.979
+external/images/aperti/olid_melanzana_1/ed1b50b0bbb04b09.jpg,aperti,healthy,disturbo_nutrizionale,0.045,0.942
+external/images/aperti/olid_melanzana_1/62014c977c38f17c.jpg,aperti,healthy,disturbo_nutrizionale,0.047,0.935
+external/images/aperti/olid_melanzana_1/e09ddfce4819a3d0.jpg,aperti,healthy,disturbo_nutrizionale,0.016,0.984
+external/images/aperti/olid_melanzana_1/e19a19309c151b73.jpg,aperti,healthy,disturbo_nutrizionale,0.031,0.954
+external/images/aperti/olid_melanzana_1/067b863e8794a3a2.jpg,aperti,healthy,disturbo_nutrizionale,0.015,0.980
+external/images/aperti/olid_melanzana_1/824b0a749a7afe72.jpg,aperti,healthy,disturbo_nutrizionale,0.005,0.995
+external/images/aperti/olid_melanzana_1/18e1b9d58baa85c6.jpg,aperti,healthy,disturbo_nutrizionale,0.045,0.951
+external/images/aperti/olid_melanzana_1/e8dac31b3ba85d3c.jpg,aperti,healthy,disturbo_nutrizionale,0.025,0.973
+external/images/aperti/olid_melanzana_3/d4c4371d88b81f8a.jpg,aperti,disturbo_nutrizionale,healthy,0.044,0.951
+external/images/aperti/esca_marche/f92256fe-db13-4482-ae9d-7f850be497ce.jpg,aperti,healthy,grapevine_downy_mildew,0.009,0.940
+external/images/aperti/esca_marche/6bbd628c-2b5f-4a26-a341-11f0bbd76a3e.jpg,aperti,healthy,grapevine_downy_mildew,0.002,0.949
+external/images/aperti/limone_bd/fa7d94fd-57f9-4396-83c4-63a15880bb3c.jpg,aperti,Orange___Haunglongbing_(Citrus_greening),citrus_anthracnose,0.005,0.956
+external/images/aperti/limone_bd/7e31ca65-99f3-4593-afb5-cb3ee018fd2a.jpg,aperti,Orange___Haunglongbing_(Citrus_greening),agml_citrusfruit:melanose,0.015,0.855
+external/images/aperti/limone_bd/cd22aa0a-745f-4a14-a957-67675a0723b3.jpg,aperti,Orange___Haunglongbing_(Citrus_greening),citrus_anthracnose,0.008,0.960
+external/images/aperti/limone_bd/a458ddf3-6149-4875-b271-6ab7cce7f70e.jpg,aperti,Orange___Haunglongbing_(Citrus_greening),agml_citrusfruit:melanose,0.026,0.734
+external/images/aperti/limone_bd/79ad80eb-f3b2-4906-899f-51908f8933f7.jpg,aperti,Orange___Haunglongbing_(Citrus_greening),agml_citrusfruit:melanose,0.049,0.836
+external/images/aperti/limone_bd/fc6924d5-5496-4d5f-b656-c78be073188b.jpg,aperti,Orange___Haunglongbing_(Citrus_greening),agml_citrusfruit:melanose,0.020,0.760
+external/images/aperti/limone_bd/6c929920-c953-4fa7-ba9a-7d7172991f18.jpg,aperti,Orange___Haunglongbing_(Citrus_greening),agml_citrusuat:Citrus_leafminer,0.042,0.931
+external/images/aperti/limone_bd/2e19aceb-9e95-4233-9262-2755c56fc4c7.jpg,aperti,Orange___Haunglongbing_(Citrus_greening),healthy,0.046,0.873
+external/images/aperti/limone_bd/080a55f0-1e67-470b-b7d6-8405a86d886a.jpg,aperti,Orange___Haunglongbing_(Citrus_greening),agml_lemon:Bacterial Blight,0.016,0.961
+external/images/aperti/limone_bd/67e8b5c5-65c1-410e-aca0-7b4094a75d34.jpg,aperti,Orange___Haunglongbing_(Citrus_greening),agml_lemon:Dry Leaf,0.008,0.991
+external/images/aperti/limone_bd/eb57fb26-da00-4f05-a830-554e0c7973da.jpg,aperti,agml_citrusfruit:black_spot,agml_lemon:Dry Leaf,0.003,0.997
+external/images/aperti/limone_bd/42ab7fbf-fedf-43af-b390-f1edc86d5213.jpg,aperti,agml_citrusfruit:black_spot,agml_lemon:Dry Leaf,0.009,0.990
+external/images/aperti/limone_bd/0362818d-1b4b-4b6b-9818-65856f496493.jpg,aperti,agml_citrusfruit:black_spot,agml_lemon:Bacterial Blight,0.025,0.871
+external/images/aperti/limone_bd/c914520d-cbb8-4bb9-921c-be62f5de9f1c.jpg,aperti,agml_citrusfruit:black_spot,agml_citrusfruit:melanose,0.023,0.954
+external/images/aperti/limone_bd/a5fd72c5-08a7-4eb4-9d63-35e29a860711.jpg,aperti,agml_citrusfruit:black_spot,agml_lemon:Dry Leaf,0.021,0.928
+external/images/aperti/limone_bd/b5a7717f-3094-4d6f-bec1-4364f53e903b.jpg,aperti,agml_citrusfruit:black_spot,agml_lemon:Dry Leaf,0.007,0.988
+external/images/aperti/limone_bd/33af71ee-88d2-4f9a-bbc9-6163d7448773.jpg,aperti,agml_citrusfruit:black_spot,agml_lemon:Dry Leaf,0.020,0.871
+external/images/aperti/limone_bd/d3a15170-5a47-476c-82f7-f6f030202a56.jpg,aperti,agml_citrusfruit:black_spot,healthy,0.020,0.972
+external/images/aperti/limone_bd/8706ff13-e739-416e-9bdd-502bb07276d4.jpg,aperti,agml_citrusfruit:black_spot,agml_citrusfruit:melanose,0.003,0.985
+external/images/aperti/limone_bd/b9b7472a-670d-44c6-9c41-b02b687ab415.jpg,aperti,agml_citrusfruit:black_spot,agml_lemon:Citrus Canker,0.008,0.808
+external/images/aperti/limone_bd/2d3f8873-c3e6-474e-a5ac-33a5ec68e29b.jpg,aperti,agml_citrusfruit:black_spot,agml_citrusfruit:melanose,0.003,0.987
+external/images/aperti/limone_bd/5a0f7311-ddfc-445d-92e3-a8d30f8e16a9.jpg,aperti,agml_citrusfruit:black_spot,healthy,0.018,0.977
+external/images/aperti/limone_bd/e683f02a-1e5c-432e-b8bb-213503fd28c9.jpg,aperti,agml_citrusfruit:black_spot,agml_lemon:Dry Leaf,0.027,0.973
+external/images/aperti/limone_bd/83fac6df-1cfe-4b3f-a815-9b3e7394c241.jpg,aperti,agml_citrusfruit:black_spot,agml_citrusfruit:melanose,0.025,0.936
+external/images/aperti/limone_bd/df6e571f-fc21-41a6-b963-2b8fdb99cc49.jpg,aperti,agml_citrusfruit:black_spot,agml_citrusuat:Citrus_leafminer,0.000,0.738
+external/images/aperti/limone_bd/9eeec0f1-3858-4018-9c47-4cbd02c4e41a.jpg,aperti,agml_citrusfruit:black_spot,agml_citrusfruit:melanose,0.001,0.974
+external/images/aperti/limone_bd/3eb10946-29b9-4d23-9071-4ec2c9eccd84.jpg,aperti,agml_citrusfruit:black_spot,agml_lemon:Dry Leaf,0.032,0.966
+external/images/aperti/limone_bd/39e0aeee-be87-42b1-9021-9acf821ad95a.jpg,aperti,agml_citrusfruit:melanose,Orange___Haunglongbing_(Citrus_greening),0.002,0.981
+external/images/aperti/limone_bd/43935b1a-da5e-41e2-9f24-2b310d7983cd.jpg,aperti,agml_citrusfruit:melanose,Orange___Haunglongbing_(Citrus_greening),0.013,0.731
+external/images/aperti/limone_bd/0156bd2f-d315-4a0b-8972-c34258bc1db8.jpg,aperti,agml_citrusfruit:melanose,agml_lemon:Dry Leaf,0.027,0.895
+external/images/aperti/limone_bd/95490bf9-96f8-4cc0-b21f-ff85c55d1b6f.jpg,aperti,agml_citrusfruit:melanose,agml_lemon:Bacterial Blight,0.009,0.952
+external/images/aperti/limone_bd/d551f787-6765-429f-ad2f-02722f0afe94.jpg,aperti,agml_citrusfruit:melanose,agml_lemon:Bacterial Blight,0.003,0.978
+external/images/aperti/limone_bd/e07e7919-47c1-48fc-92b8-93f47d229c32.jpg,aperti,agml_citrusfruit:melanose,agml_lemon:Dry Leaf,0.012,0.933
+external/images/aperti/limone_bd/968658ae-2ab6-4585-a7a2-ee87ca895ac1.jpg,aperti,agml_citrusfruit:melanose,Orange___Haunglongbing_(Citrus_greening),0.042,0.876
+external/images/aperti/limone_bd/38b6b2f8-82bc-4584-bd68-a684bb39ee4d.jpg,aperti,agml_citrusuat:Citrus_leafminer,agml_lemon:Spider Mites,0.000,0.999
+external/images/aperti/limone_bd/dcfea3a0-f5ac-40b6-94d6-9635859d27b6.jpg,aperti,agml_citrusuat:Citrus_leafminer,agml_lemon:Bacterial Blight,0.021,0.850
+external/images/aperti/limone_bd/48cdc083-0425-4a1f-8d20-3709d1e91137.jpg,aperti,agml_citrusuat:Citrus_leafminer,agml_lemon:Citrus Canker,0.036,0.829
+external/images/aperti/limone_bd/de14e9d6-66c8-4a91-93f4-cfefe6b10b46.jpg,aperti,agml_citrusuat:Citrus_leafminer,agml_lemon:Bacterial Blight,0.035,0.820
+external/images/aperti/limone_bd/f9858e14-befd-441d-90d6-6ec69455548b.jpg,aperti,agml_citrusuat:Citrus_leafminer,Orange___Haunglongbing_(Citrus_greening),0.004,0.789
+external/images/aperti/limone_bd/4182d22c-1e67-4142-a141-32f13bf8747f.jpg,aperti,agml_citrusuat:Citrus_leafminer,citrus_anthracnose,0.032,0.828
+external/images/aperti/limone_bd/2ec04fc8-ccfb-43ac-925c-e0a471207a1f.jpg,aperti,agml_citrusuat:Citrus_leafminer,agml_lemon:Curl Virus,0.032,0.869
+external/images/aperti/limone_bd/d38ffeab-1e87-4b3a-acd9-6c4ee903c078.jpg,aperti,agml_citrusuat:Citrus_leafminer,Orange___Haunglongbing_(Citrus_greening),0.008,0.983
+external/images/aperti/limone_bd/eb66bc6a-58d7-4683-afca-b5c10ff69019.jpg,aperti,agml_citrusuat:Citrus_leafminer,Orange___Haunglongbing_(Citrus_greening),0.047,0.907
+external/images/aperti/limone_bd/dbbe9aa6-9dc8-4ca5-ba92-6f2b79d0e4e1.jpg,aperti,agml_citrusuat:Citrus_leafminer,agml_lemon:Bacterial Blight,0.008,0.749
+external/images/aperti/limone_bd/56f97a3d-0a49-46fc-8717-2274f75f75e2.jpg,aperti,agml_lemon:Bacterial Blight,agml_citrusfruit:black_spot,0.020,0.913
+external/images/aperti/limone_bd/03dd1ce0-d3b0-498a-aa98-555056858eec.jpg,aperti,agml_lemon:Bacterial Blight,citrus_anthracnose,0.012,0.830
+external/images/aperti/limone_bd/a7a13799-efc1-4f5c-979d-c9ec21396f60.jpg,aperti,agml_lemon:Bacterial Blight,citrus_anthracnose,0.012,0.830
+external/images/aperti/limone_bd/fc40ee63-db06-41a8-892f-8f91b15eed7f.jpg,aperti,agml_lemon:Citrus Canker,agml_citrusuat:Citrus_leafminer,0.031,0.935
+external/images/aperti/limone_bd/5441d37e-99d3-47bc-b35b-762221c683bb.jpg,aperti,agml_lemon:Citrus Canker,agml_citrusuat:Citrus_leafminer,0.033,0.780
+external/images/aperti/limone_bd/de2b5437-23e7-44f2-9878-dfd25cb116df.jpg,aperti,agml_lemon:Citrus Canker,citrus_anthracnose,0.029,0.960
+external/images/aperti/limone_bd/26351294-3eb3-4390-bb62-d02c75d53288.jpg,aperti,agml_lemon:Citrus Canker,citrus_anthracnose,0.022,0.955
+external/images/aperti/limone_bd/44411f45-1b37-4393-98ff-7d243634d634.jpg,aperti,agml_lemon:Citrus Canker,Orange___Haunglongbing_(Citrus_greening),0.026,0.957
+external/images/aperti/limone_bd/00cfad56-22d6-4555-b19a-594be9bb68ca.jpg,aperti,agml_lemon:Citrus Canker,citrus_anthracnose,0.031,0.967
+external/images/aperti/limone_bd/979fb7a3-11a1-49be-a054-2d0fd8bbd8ca.jpg,aperti,agml_lemon:Citrus Canker,citrus_anthracnose,0.006,0.981
+external/images/aperti/limone_bd/2528f1db-34e4-4a08-838c-e34a31dddfac.jpg,aperti,agml_lemon:Citrus Canker,agml_citrusfruit:melanose,0.015,0.922
+external/images/aperti/limone_bd/b0e73b58-8f2f-4192-9d93-443707045bf1.jpg,aperti,agml_lemon:Citrus Canker,citrus_anthracnose,0.037,0.789
+external/images/aperti/limone_bd/06a62856-0144-41e7-90de-a1f3860cb58a.jpg,aperti,agml_lemon:Citrus Canker,agml_appleleaf9:Grey spot,0.028,0.725
+external/images/aperti/limone_bd/4d11e461-904b-473e-bf9f-d1c5ef2f886a.jpg,aperti,agml_lemon:Citrus Canker,agml_citrusuat:Citrus_leafminer,0.033,0.927
+external/images/aperti/limone_bd/d0a94bbe-0a19-4505-a591-650db808bdc3.jpg,aperti,agml_lemon:Citrus Canker,citrus_anthracnose,0.027,0.897
+external/images/aperti/limone_bd/6ebfdb2b-6f96-40f7-aa39-320dc7d7da59.jpg,aperti,agml_lemon:Citrus Canker,Orange___Haunglongbing_(Citrus_greening),0.003,0.733
+external/images/aperti/limone_bd/9eb0e2c0-8fd1-4612-ba76-b5d2c9a4c557.jpg,aperti,agml_lemon:Citrus Canker,citrus_anthracnose,0.008,0.988
+external/images/aperti/limone_bd/826b82f2-2117-4aaf-be6e-3b2eced1f106.jpg,aperti,agml_lemon:Citrus Canker,agml_citrusfruit:black_spot,0.022,0.890
+external/images/aperti/limone_bd/5e114802-f938-4eec-a71f-597d23b45b0d.jpg,aperti,agml_lemon:Dry Leaf,agml_citrusfruit:black_spot,0.037,0.905
+external/images/aperti/limone_bd/c2066d41-64e6-4bcb-8644-c117216fb6dd.jpg,aperti,agml_lemon:Dry Leaf,agml_citrusfruit:melanose,0.002,0.969
+external/images/aperti/limone_bd/df7681a8-a165-49cc-bf29-2be7bc4b979f.jpg,aperti,agml_lemon:Dry Leaf,agml_citrusfruit:black_spot,0.013,0.862
+external/images/aperti/limone_bd/b4719437-f374-457f-8485-f9a307f3c126.jpg,aperti,agml_lemon:Dry Leaf,citrus_anthracnose,0.014,0.977
+external/images/aperti/limone_bd/bd0f4028-637e-440e-93b7-7efbc149d525.jpg,aperti,agml_lemon:Dry Leaf,agml_citrusfruit:melanose,0.002,0.968
+external/images/aperti/limone_bd/8fb90400-d6a6-4743-9b24-93e1042115cc.jpg,aperti,agml_lemon:Spider Mites,agml_lemon:Bacterial Blight,0.006,0.939
+external/images/aperti/limone_bd/83dd6a20-1b02-4948-b7ec-79a35d7edc2f.jpg,aperti,citrus_anthracnose,Orange___Haunglongbing_(Citrus_greening),0.000,0.985
+external/images/aperti/limone_bd/594c1b25-35cd-4655-ac11-5d4ebf2106d3.jpg,aperti,citrus_anthracnose,agml_lemon:Dry Leaf,0.007,0.938
+external/images/aperti/limone_bd/8be50867-045f-4f32-8619-236229954c99.jpg,aperti,citrus_anthracnose,agml_citrusuat:Citrus_leafminer,0.029,0.912
+external/images/aperti/limone_bd/67c220f6-3483-4241-9a6e-633360aa1925.jpg,aperti,citrus_anthracnose,agml_lemon:Dry Leaf,0.017,0.716
+external/images/aperti/limone_bd/e35e5afa-ea55-49dd-a7d1-200fa233804f.jpg,aperti,citrus_anthracnose,Orange___Haunglongbing_(Citrus_greening),0.027,0.771
+external/images/aperti/limone_bd/7bc7f986-a71f-4bcf-a644-70bf95bb8514.jpg,aperti,citrus_anthracnose,agml_citrusuat:Citrus_leafminer,0.037,0.948
+external/images/aperti/limone_bd/d1ed11eb-1305-4f0c-83d7-0aa383608062.jpg,aperti,citrus_anthracnose,agml_lemon:Citrus Canker,0.034,0.964
+external/images/aperti/limone_bd/d22f1efb-2560-4156-a28b-e0968676ad41.jpg,aperti,citrus_anthracnose,agml_lemon:Bacterial Blight,0.024,0.759
+external/images/aperti/limone_bd/a07b8c82-1235-4d93-902b-06e19eb38619.jpg,aperti,healthy,Orange___Haunglongbing_(Citrus_greening),0.012,0.948
+external/images/aperti/limone_bd/f1f0ec54-d12c-4c1e-9852-ee582708941c.jpg,aperti,healthy,Orange___Haunglongbing_(Citrus_greening),0.006,0.876
+external/images/aperti/limone_bd/5d7eda82-0c78-4d18-9104-5bf7260ce308.jpg,aperti,healthy,Orange___Haunglongbing_(Citrus_greening),0.007,0.902
