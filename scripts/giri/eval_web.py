@@ -30,7 +30,7 @@ for r in rows: by[r['source']].append(r)
 ip = defaultdict(list)
 for r in by['ip102']: ip[r['pest']].append(r)
 sets = {'plantdoc': by['plantdoc'], 'plantwild': by['plantwild'], 'inatag': by['inatag'],
-        'plantvillage': rng.sample(by['plantvillage'], 400),
+        'plantvillage': rng.sample(by['plantvillage'], min(400, len(by['plantvillage']))),
         'ip102': [x for _, v in sorted(ip.items()) for x in rng.sample(v, min(25, len(v)))],
         'inat_calabria': rng.sample(by['inat_calabria'], min(700, len(by['inat_calabria']))),
         'fieldvitis': by['fieldvitis'], 'contributi': by['contributi'],
