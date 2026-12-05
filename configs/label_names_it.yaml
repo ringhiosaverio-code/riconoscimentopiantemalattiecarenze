@@ -157,6 +157,7 @@
 "danno:carpocapsa_tortrici": "Fori e gallerie nei frutti da carpocapsa e tortrici"
 "danno:cimici": "Punture di cimici sui frutti (cimice verde, cimice asiatica)"
 "danno:piralide": "Gallerie della piralide del mais e del peperone (Ostrinia nubilalis)"
+"danno:mine_mosche_minatrici": "Mine serpentine di mosche minatrici (Liriomyza) su carciofo, orticole e ornamentali"
 "danno:erinosi_vite": "Erinosi della vite (acaro Colomerus vitis)"
 # colonie sulle foglie e sui rami (foto iNaturalist scelte con CLIP e verificate a vista, configs/colonie_inat.json)
 "danno:aleurodidi": "Colonie di aleurodidi (mosche bianche) sulla pagina inferiore delle foglie"

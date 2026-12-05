@@ -86,6 +86,8 @@ collegamenti:
     {tipo: danno, insetti: ["inat:nezara_viridula", "inat:halyomorpha_halys"], nota: "Punture con macchie chiare o suberose e deformazioni dei frutti: cimice verde o cimice asiatica."}
   danno:piralide:
     {tipo: danno, insetti: ["inat:ostrinia_nubilalis"], nota: "Fori e gallerie con rosura in fusti, pannocchie e bacche di peperone: piralide."}
+  danno:mine_mosche_minatrici:
+    {tipo: danno, insetti: ["inat:liriomyza_trifolii", "inat:liriomyza_huidobrensis"], nota: "Gallerie sottili e tortuose, biancastre o giallastre, che si allargano verso la fine, con una linea scura di escrementi dentro: larve di mosche minatrici (Liriomyza) su carciofo, orticole e ornamentali. Le mine larghe a chiazza su pomodoro e patata sono invece della tignola Tuta absoluta."}
   danno:erinosi_vite:
     {tipo: danno, insetti: ["inat:colomerus_vitis"], nota: "Bollosità sulla pagina superiore e feltro biancastro poi rossiccio sotto: acaro eriofide Colomerus vitis. Di solito non serve trattare: lo zolfo usato contro l'oidio lo tiene già sotto controllo."}
   danno:aleurodidi:

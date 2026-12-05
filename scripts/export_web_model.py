@@ -64,17 +64,22 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from finetune_disease import DiseaseBranch  # noqa: E402
 
-branches, ft_w, split_of, sano_idx = nn.ModuleDict(), {}, {}, {}
+branches, ft_w, split_of, sano_idx, ft_idx = nn.ModuleDict(), {}, {}, {}, {}
 for h, f in (("disease", args.disease_ft), ("pest", args.pest_ft)):
     if not f or h not in heads:
         continue
     ft = torch.load(f, map_location="cpu", weights_only=False)
-    if list(ft["classes"]) != list(ck["readers"][h]["classes"]):
-        raise SystemExit(f"{h}: classi del ramo riaddestrato diverse da quelle del checkpoint")
+    ck_cls = list(ck["readers"][h]["classes"])
+    if not set(ft["classes"]) <= set(ck_cls):
+        raise SystemExit(f"{h}: il ramo riaddestrato ha classi che il checkpoint non ha")
+    # classi nuove dei lettori che il ramo non conosce: per quelle la fusione usa solo l'insieme
+    ft_idx[h] = None if list(ft["classes"]) == ck_cls else torch.tensor([ck_cls.index(c) for c in ft["classes"]])
+    if ft_idx[h] is not None:
+        print(f"{h}: {len(ck_cls) - len(ft['classes'])} classi nuove fuori dal ramo riaddestrato (vale l'insieme)")
     b = DiseaseBranch(net.backbones[0], len(ft["classes"]), split_at=ft["split_at"])
     b.load_state_dict(ft["state"])
     branches[h], ft_w[h], split_of[h] = b.eval(), ft["fusion_weight"], ft["split_at"]
-    sano_idx[h] = None if args.ft_tutto or "healthy" not in ft["classes"] else list(ft["classes"]).index("healthy")
+    sano_idx[h] = None if args.ft_tutto or "healthy" not in ft["classes"] else ck_cls.index("healthy")
     print(f"{h}: ramo riaddestrato dal blocco {ft['split_at']}, peso nella fusione {ft['fusion_weight']}")
 
 
@@ -144,9 +149,11 @@ class Web(nn.Module):
                 if h not in self.ft_branches:
                     p = torch.softmax(p.clamp_min(1e-9).log() + spinta, dim=1)
             if h in self.ft_branches:
-                pf = torch.softmax(self.ft_branches[h](tok_at[split_of[h]], fe), dim=1)
+                lf = torch.softmax(self.ft_branches[h](tok_at[split_of[h]], fe), dim=1).clamp_min(1e-9).log()
+                if ft_idx[h] is not None:
+                    lf = p.clamp_min(1e-9).log().index_copy(1, ft_idx[h], lf)
                 w = ft_w[h]
-                lm = w * pf.clamp_min(1e-9).log() + (1 - w) * p.clamp_min(1e-9).log()
+                lm = w * lf + (1 - w) * p.clamp_min(1e-9).log()
                 if spinta is not None:
                     lm = lm + spinta
                     p = torch.softmax(p.clamp_min(1e-9).log() + spinta, dim=1)

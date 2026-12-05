@@ -40,6 +40,9 @@ CLASSI = {
     "danno:cimici": (["Nezara viridula", "Halyomorpha halys"], ("damage",), [], ""),
     "danno:piralide": (["Ostrinia nubilalis"], ("damage",), [], ""),
     "agml_citrusuat:Citrus_leafminer": (["Phyllocnistis citrella"], ("damage", "symptom"), [], "citrus_sinensis"),
+    # 05/12/2026: mine serpentine su carciofo, orticole e ornamentali (prima c'erano solo Tuta e minatrice degli agrumi)
+    "danno:mine_mosche_minatrici": (["Liriomyza trifolii", "Liriomyza huidobrensis", "Liriomyza sativae", "Liriomyza bryoniae"],
+                                    ("damage", "symptom"), [], ""),
 }
 ERINOSI = ("danno:erinosi_vite", "79f2wmdpmr", "vitis_vinifera")
 
