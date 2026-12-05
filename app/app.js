@@ -653,17 +653,38 @@
     });
     return best ? best.x : null;
   }
-  function dosiBlock(usi) {
-    var righe = usi.map(function (u) { var x = usoCatalogo(u); return x ? { u: u, x: x } : null; }).filter(Boolean);
+  function rigaUso(i, nome, coltura) {
+    var x = DATA.cat.usi[i];
+    return x && (x.ha || x.hl) ? { n: nome, c: coltura, a: DATA.cat.testi[x.a], ha: x.ha || null, hl: x.hl || null, phi: x.phi, nmax: x.n_max || null, i: i } : null;
+  }
+  // dose dal catalogo di altri fornitori ("400-500 g/hl", "25 kg/ha") nello stesso formato delle dosi Gowan
+  function doseAltri(t) {
+    var m = /^\s*(\d+(?:[.,]\d+)?)(?:\s*-\s*(\d+(?:[.,]\d+)?))?\s*(g|kg|ml|l)\/(hl|ha)\s*$/i.exec(t || '');
+    if (!m) return null;
+    var a = parseFloat(m[1].replace(',', '.')), b = m[2] ? parseFloat(m[2].replace(',', '.')) : a;
+    return [a, b, m[3].toLowerCase() + '/' + m[4].toLowerCase()];
+  }
+  function rigaAltri(g, coltura) {
+    var r = doseAltri(g.dose);
+    if (!r) return null;
+    var o = { n: g.nome, c: coltura, a: 'dose indicativa del catalogo ' + g.fornitore, ha: /ha$/.test(r[2]) ? r : null, hl: /hl$/.test(r[2]) ? r : null,
+      phi: null, nmax: null, i: null, fornitore: g.fornitore, zolfo: /zolfo/.test(g.sostanza), polvere: /VENTILATO|SULFURENE/i.test(g.nome) };
+    o.form = o.polvere ? 'OTHER' : /^m?l\//.test(r[2]) ? 'SC' : 'WP';
+    return o;
+  }
+  function dosiBlock(usi, altri) {
+    var righe = usi.map(function (u) { var x = usoCatalogo(u); return x ? rigaUso(DATA.cat.usi.indexOf(x), u.prodotto, u.coltura) : null; }).filter(Boolean);
+    var c0 = righe.length ? righe[0].c : (usi[0] && usi[0].coltura) || '';
+    return dosiBox(righe.concat((altri || []).map(function (g) { return rigaAltri(g, c0); }).filter(Boolean)));
+  }
+  function dosiBox(righe) {
     if (!righe.length) return '';
     var h = '<div class="dif dosi-calc"><h4>Calcola le dosi per il tuo appezzamento</h4>' +
       '<div class="row"><label>Superficie (ettari)<input class="dc-ha" type="number" min="0" step="any" inputmode="decimal" placeholder="es. 2,5"></label>' +
       '<label>Acqua per ettaro (litri)<input class="dc-acqua" type="number" min="0" step="any" inputmode="decimal" placeholder="es. 1000"></label>' +
       '<label>Botte (litri)<input class="dc-botte" type="number" min="0" step="any" inputmode="decimal" placeholder="es. 1000"></label></div>' +
       '<p class="muted">1 ettaro = 10.000 m². Acqua per ettaro: di solito 800-1500 l sulle arboree a volume normale, 400-800 l sulle orticole; usa quella della tua taratura.</p>' +
-      '<div class="dc-out"></div><script type="application/json" class="dc-dati">' + JSON.stringify(righe.map(function (r) {
-        return { n: r.u.prodotto, c: r.u.coltura, a: DATA.cat.testi[r.x.a] || r.u.avversita, ha: r.x.ha || null, hl: r.x.hl || null, phi: r.x.phi, nmax: r.x.n_max || null, i: DATA.cat.usi.indexOf(r.x) };
-      })).replace(/</g, '\\u003c') + '</script></div>';
+      '<div class="dc-out"></div><script type="application/json" class="dc-dati">' + JSON.stringify(righe).replace(/</g, '\\u003c') + '</script></div>';
     return h;
   }
   var KG = { 'kg/ha': ['kg', 1], 'g/ha': ['kg', 0.001], 'l/ha': ['l', 1], 'ml/ha': ['l', 0.001], 'kg/hl': ['kg', 1], 'g/hl': ['kg', 0.001], 'l/hl': ['l', 1], 'ml/hl': ['l', 0.001] };
@@ -681,7 +702,8 @@
     var h = '<p><strong>Acqua in tutto: ' + fmtN(Math.round(vol)) + ' litri</strong>' + (nb ? ' = ' + nb + (nb === 1 ? ' botte' : ' botti') + ' da ' + fmtN(botte) + ' l' +
       (nb > 1 && Math.abs(ultima - botte) > 1 ? ' (l\'ultima con ' + fmtN(Math.round(ultima)) + ' l)' : '') : '') +
       (botte > 0 ? '; una botte piena tratta ' + fmtN(Math.round(botte / acqua * 100) / 100) + ' ha.' : '.') + '</p>';
-    h += '<p class="muted">Su ' + esc(dati[0].c) + ', per ' + esc(dati[0].a) + '. Dose minima e massima di etichetta.</p>';
+    var a0 = (dati.filter(function (d) { return !d.fornitore; })[0] || dati[0]).a;
+    h += '<p class="muted">Su ' + esc(dati[0].c) + ', per ' + esc(a0) + '. Dose minima e massima di etichetta.</p>';
     dati.forEach(function (d, k) {
       var usaHa = !!d.ha, r = d.ha || d.hl, cv = KG[r[2]];
       if (!cv) return;
@@ -692,13 +714,15 @@
       var nota = [];
       if (d.phi != null) nota.push('intervallo di sicurezza ' + (d.phi === 0 ? 'non necessario' : d.phi + ' giorni'));
       if (d.nmax) nota.push('al massimo ' + d.nmax + ' trattamenti');
-      if (d.a !== dati[0].a) nota.push('uso: ' + d.a);
-      h += '<div class="dc-prod"><p><strong>' + esc(d.n) + '</strong> <span class="muted">' + esc([d.hl ? doseTxt(d.hl) : null, d.ha ? doseTxt(d.ha) : null].filter(Boolean).join(' · ')) + '</span></p>' +
+      if (d.a !== a0) nota.push(d.fornitore ? d.a + ': verifica in etichetta coltura, avversità e intervallo di sicurezza' : 'uso: ' + d.a);
+      if (d.polvere) nota.push('zolfo in polvere: si distribuisce a secco con l\'impolveratrice, senza acqua');
+      if (d.zolfo) nota.push('lo zolfo con temperature sopra 30 °C può bruciare foglie e frutti: tratta nelle ore fresche');
+      h += '<div class="dc-prod"><p><strong>' + esc(d.n) + '</strong>' + (d.fornitore ? ' <span class="muted">(' + esc(d.fornitore) + ')</span>' : '') + ' <span class="muted">' + esc([d.hl ? doseTxt(d.hl) : null, d.ha ? doseTxt(d.ha) : null].filter(Boolean).join(' · ')) + '</span></p>' +
         '<div class="dc-num"><div><span class="muted">Tutto l\'appezzamento</span><strong>' + rng(function (x) { return perHa(x) * ha; }) + '</strong></div>' +
-        (botte > 0 ? '<div><span class="muted">Ogni botte piena</span><strong>' + rng(perBotte) + '</strong></div>' : '') +
+        (botte > 0 && !d.polvere ? '<div><span class="muted">Ogni botte piena</span><strong>' + rng(perBotte) + '</strong></div>' : '') +
         '<div><span class="muted">Per ettaro</span><strong>' + rng(perHa) + '</strong></div></div>' +
         (nota.length ? '<p class="muted">' + esc(nota.join('; ')) + '</p>' : '') +
-        '<p><button type="button" class="secondary dc-botte-go" data-k="' + k + '">Prepara la botte con ' + esc(d.n) + '</button></p></div>';
+        (d.polvere ? '</div>' : '<p><button type="button" class="secondary dc-botte-go" data-k="' + k + '">Prepara la botte con ' + esc(d.n) + '</button></p></div>');
     });
     h += '<p class="muted">Usa <strong>un prodotto per trattamento</strong> (alterna i gruppi FRAC/IRAC). Dose minima e massima sono quelle dell\'etichetta per questa coltura: ' +
       'la dose a ettaro va rispettata con qualunque volume d\'acqua. ' + esc(Sprayer.LEGAL_NOTE) + '</p>';
@@ -706,7 +730,8 @@
     Array.prototype.forEach.call(out.querySelectorAll('.dc-botte-go'), function (b) {
       b.addEventListener('click', function () {
         var d = dati[Number(b.getAttribute('data-k'))], r = d.ha || d.hl, t = TO_TANK[r[2]];
-        fillTank([{ name: d.n, dose: Math.round((r[3] ? r[1] : r[0]) * t[1] * 1000) / 1000, unit: t[0], label_max: Math.round(r[1] * t[1] * 1000) / 1000, uso: d.i }],
+        fillTank([{ name: d.n, dose: Math.round((r[3] ? r[1] : r[0]) * t[1] * 1000) / 1000, unit: t[0], label_max: Math.round(r[1] * t[1] * 1000) / 1000,
+          uso: d.i == null ? undefined : d.i, formulation: d.form || undefined }],
           d.c, { botte: botte || null, acqua: acqua });
       });
     });
@@ -723,6 +748,83 @@
     });
   }
 
+  // Fase della coltura: dal mese si propone la fase più probabile (arboree e cereali del Sud; le orticole
+  // dipendono dalla data di trapianto e restano da scegliere) e i prodotti si ordinano con le regole di Consigli
+  // (finestre BBCH dell'etichetta, programma Gowan, fioritura e api). I prodotti di altri fornitori non hanno
+  // finestre di fase nel catalogo: si mostrano con la dose indicativa e l'avviso di controllare l'etichetta.
+  var MESE_BBCH = { frutta: [0, 0, 10, 55, 65, 73, 77, 83, 85, 91, 93, 0], cereali: [25, 28, 33, 51, 65, 85, 89, null, null, 5, 10, 13] };
+  function faseDelMese(fasi, gruppo) {
+    var t = MESE_BBCH[gruppo], b = t ? t[new Date().getMonth()] : null;
+    if (b == null) return null;
+    var dentro = fasi.filter(function (f) { return f.bbch && b >= f.bbch[0] && b <= f.bbch[1]; })[0];
+    if (dentro) return dentro.id;
+    var mid = function (f) { return f.bbch ? Math.abs((f.bbch[0] + f.bbch[1]) / 2 - b) : 999; };
+    return fasi.slice().sort(function (a, c) { return mid(a) - mid(c); })[0].id;
+  }
+  function faseBlock(hit, altri) {
+    if (!CS || !hit || !CS.colture[hit.c]) return '';
+    var fasi;
+    try { fasi = Consigli.fasi(CS, hit.c); } catch (e) { return ''; }
+    var gruppo = DATA.cat.colture[CS.colture[hit.c].i].gruppo, def = faseDelMese(fasi, gruppo);
+    var h = '<div class="dif fase-box"><h4>Quale prodotto usare adesso: fase della coltura</h4>' +
+      '<label>Fase di ' + esc(hit.c.toLowerCase()) + '<select class="fs-sel"><option value="">Non so, tutte le fasi</option>' +
+      fasi.map(function (f) {
+        return '<option value="' + esc(f.id) + '"' + (f.id === def ? ' selected' : '') + '>' + esc(f.nome) +
+          (f.bbch ? ' (BBCH ' + f.bbch[0] + '-' + f.bbch[1] + ')' : '') + '</option>';
+      }).join('') + '</select></label>' +
+      '<p class="muted">' + (def ? 'Proposta dal mese di oggi: cambiala se la tua coltura è avanti o indietro.' : 'Scegli la fase: per le orticole dipende dalla data di trapianto o semina.') + '</p>' +
+      '<div class="fs-out"></div><script type="application/json" class="fs-dati">' +
+      JSON.stringify({ c: hit.c, a: hit.id, altri: altri || [] }).replace(/</g, '\\u003c') + '</script></div>';
+    return h;
+  }
+  function calcFase(box) {
+    var d = JSON.parse(box.querySelector('.fs-dati').textContent), fase = box.querySelector('.fs-sel').value || null, out = box.querySelector('.fs-out');
+    var r;
+    try { r = Consigli.ordina(CS, { coltura: d.c, avversita: d.a, fase: fase, situazione: 'primi_sintomi', disciplinare: false, ambito: null }); } catch (e) { out.innerHTML = ''; return; }
+    var h = '';
+    if (r.scelti.length) {
+      h += '<p><strong>' + (fase ? 'Adatti in questa fase' : 'Adatti') + ', in ordine di preferenza:</strong></p><ol>' + r.scelti.slice(0, 5).map(function (s) {
+        var m = s.motivi.filter(function (x) { return x.peso > 0; }).slice(0, 2).map(function (x) { return x.testo; });
+        return '<li><strong>' + esc(s.prodotto) + '</strong>' + (m.length ? ' <span class="muted">— ' + esc(m.join('; ')) + '</span>' : '') +
+          (s.avvisi.length ? '<br><span class="warn-t">' + esc(s.avvisi.join(' ')) + '</span>' : '') + '</li>';
+      }).join('') + '</ol>';
+      if (r.alternanza.length > 1) h += '<p class="muted">Per alternare i gruppi di resistenza: ' + esc(r.alternanza.join(' → ')) + '.</p>';
+    } else h += '<p class="warn">Nessun prodotto Gowan registrato per questa avversità è ammesso nella fase scelta.</p>';
+    if (fase && r.esclusi.length) h += '<details><summary>Non adatti in questa fase (' + r.esclusi.length + ')</summary><ul>' +
+      r.esclusi.map(function (x) { return '<li>' + esc(x.prodotto) + ': ' + esc(x.motivo) + '</li>'; }).join('') + '</ul></details>';
+    if (d.altri.length) h += '<p><strong>Altri fornitori (Mormino):</strong> ' + d.altri.map(function (g) { return esc(g.nome) + ' (' + esc(g.sostanza) + ', ' + esc(g.dose) + ')'; }).join(', ') +
+      '. <span class="muted">Il catalogo del fornitore non indica le fasi: controlla in etichetta stadi ammessi e intervallo di sicurezza; rame e zolfo vanno evitati in fioritura sulle colture sensibili e lo zolfo sopra 30 °C.</span></p>';
+    var righe = r.scelti.slice(0, 5).map(function (s) { return rigaUso(s.uso, s.prodotto, d.c); }).filter(Boolean)
+      .concat(d.altri.map(function (g) { return rigaAltri(g, d.c); }).filter(Boolean));
+    out.innerHTML = h + dosiBox(righe);
+    wireDosi(out);
+  }
+  function wireFasi(root) {
+    Array.prototype.forEach.call((root || document).querySelectorAll('.fase-box'), function (box) {
+      box.querySelector('.fs-sel').addEventListener('change', function () { calcFase(box); });
+      calcFase(box);
+    });
+  }
+
+  // Carenza riconosciuta: concime Gowan con dose e programma (configs/carenze), poi i concimi Mormino e AIFAR
+  function carenzaBlock(label, nome) {
+    var K = (DATA.carenze || {})[label], cz = concimiPer(label);
+    if (!K && !cz.length) return '';
+    var h = '<details class="reader" open><summary><strong>Concimi per: ' + esc(nome) + '</strong></summary>';
+    if (K && K.prodotto) {
+      h += '<div class="dif"><p><strong>' + esc(K.prodotto) + '</strong>' + (K.forma ? ' — ' + esc(K.forma) : '') + '</p>' +
+        (K.dose ? '<p>Dose: ' + esc(K.dose) + '</p>' : '') +
+        (K.curativo ? '<p>Ai primi sintomi: ' + K.curativo.n + ' applicazioni ogni ' + K.curativo.intervallo + ' giorni' +
+          (K.preventivo ? '; per prevenire: ' + K.preventivo.n + ' applicazioni ogni ' + K.preventivo.intervallo + ' giorni dalle prime fasi vegetative' : '') + '.</p>' : '') +
+        (K.avvisi || []).map(function (a) { return '<p class="muted">' + esc(a) + '</p>'; }).join('') +
+        (K.fonte ? '<p class="muted">Fonte: ' + esc(K.fonte) + '</p>' : '') + '</div>';
+    }
+    if (cz.length) h += '<div class="dif"><p><strong>Altri fornitori:</strong></p><ul>' + cz.map(function (c) {
+      return '<li><a href="' + esc(c.pagina) + '" target="_blank" rel="noopener">' + esc(c.nome) + '</a> (' + esc(c.fonte) + ') — ' + esc(c.contenuto || '') + '</li>';
+    }).join('') + '</ul><p class="muted">Il catalogo online del fornitore non riporta le dosi: usa quella dell\'etichetta. ' +
+      'Prima di concimare conferma la carenza con l\'analisi fogliare o del terreno: sintomi simili vengono da freddo, ristagni, radici danneggiate o pH del terreno.</p></div>';
+    return h + '</details>';
+  }
   function difesaBlock(head, label, crop, plantGuess) {
     var D = DATA.difesa, e = D && D.classi[head + '|' + label];
     if (!e) return '';
@@ -735,7 +837,7 @@
     var fd = D.fonti.disciplinare, g = D.fonti.gowan;
     var h = '<details class="reader" open><summary><strong>Difesa: cosa prevedono le norme e i prodotti</strong></summary>';
     pick.forEach(function (k) {
-      var ent = e[k];
+      var ent = e[k], altriK = [], visti = {};
       ent.r.forEach(function (i) {
         var r = D.righe[i], by = { biologico: [], naturale: [], sintesi: [] };
         r.sostanze.forEach(function (x) {
@@ -755,6 +857,7 @@
           esc(r.rimosse.map(function (x) { return typeof x === 'string' ? x : x.s + ' (c\'era nella versione di ' + x.v + ')'; }).join(', ')) + '. Prima di usare scorte di magazzino verifica l\'autorizzazione del prodotto.</p>';
         if (r.sostanze.some(function (x) { return /rame/i.test(x.s); }) && D.rame[r.coltura]) h += '<p class="muted">' + esc(D.rame[r.coltura]) + '</p>';
         var alt = altriPerRiga(r);
+        alt.forEach(function (g) { if (!visti[g.nome]) { visti[g.nome] = 1; altriK.push(g); } });
         if (alt.length) h += '<p><strong>Anche da altri fornitori (Mormino):</strong> ' + alt.map(function (g) {
           return '<a href="' + esc(g.pagina) + '" target="_blank" rel="noopener">' + esc(g.nome) + '</a> (' + esc(g.sostanza) + ', ' + esc(g.dose) + ' indicativi)'; }).join(', ') +
           '. <span class="muted">Dal catalogo del fornitore: verifica in etichetta che l\'avversità sia indicata.</span></p>';
@@ -794,8 +897,9 @@
           h += '</details>';
         }
         h += '<p class="muted">' + esc(g.fonte) + ', consultato il ' + esc(g.consultato) + '. ' + esc(g.avvertenza) + ' Per prodotti di altre aziende consulta la banca dati dei prodotti fitosanitari del Ministero della Salute.</p></div>';
-        h += dosiBlock(order.slice(0, 6).map(function (n) { return byP[n].p; }));
-      }
+        var fb = rk ? faseBlock(rk.hit, altriK) : '';
+        h += fb || dosiBlock(order.slice(0, 6).map(function (n) { return byP[n].p; }), altriK);
+      } else if (altriK.length) h += dosiBlock([{ coltura: plantName(k) }], altriK);
     });
     var C = D.coadiuvanti;
     if (C && C.prodotti && C.prodotti.length) {
@@ -894,15 +998,41 @@
   }
 
   // Lettore degli insetti: separato dagli altri, perché ha senso solo se la foto mostra un insetto.
-  function pestBlock(probs, open, cropUsata) {
+  // Insetto dedotto dai sintomi: classi di danno riconosciute dal lettore delle malattie (configs/danni_insetti.yaml)
+  // e, tra gli insetti che causano quel danno, quelli che vivono sulla coltura, in ordine di probabilità del lettore.
+  function insettoDaiSintomi(probs, disease, crop) {
+    var L = DATA.danni, D = DATA.readers.disease, P = DATA.readers.pest;
+    if (!L || !disease || !P) return null;
+    var ix = pestIndex(), best = null;
+    top(disease, 3).forEach(function (x) {
+      var c = D.classes[x[1]], e = L[c.label];
+      if (best || !e || e.tipo !== 'danno' || x[0] < 0.3) return;
+      var ins = e.insetti.filter(function (l) { return l in ix; }).map(function (l) {
+        var pc = P.classes[ix[l]], ospite = !crop || !pc.ospiti || !pc.ospiti.length || pc.ospiti.indexOf(crop) >= 0;
+        return { label: l, name: pc.name, p: (probs ? probs[ix[l]] : 0) + 1e-3, ospite: ospite };
+      }).sort(function (a, b) { return (b.ospite ? 1 : 0) - (a.ospite ? 1 : 0) || b.p - a.p; });
+      if (ins.length) best = { danno: c.name, pd: x[0], nota: e.nota || '', ins: ins };
+    });
+    return best;
+  }
+  function pestBlock(probs, open, cropUsata, disease) {
     var R = DATA.readers.pest;
     if (!R || !probs) return '';
     var t = top(probs, 3), ok = t[0][0] >= THRESHOLD;
+    var crop = $('crop').value || cropUsata || null, ds = ok ? null : insettoDaiSintomi(probs, disease, crop);
     // Il lettore non sa dire se nella foto c'è un insetto: su una foglia sana risponde comunque.
-    // Per questo resta chiuso, salvo quando i sintomi indicano insetti o acari.
-    var h = '<details class="reader"' + (open ? ' open' : '') + '><summary><strong>Lettore di insetti e acari: ' + esc(ok ? R.classes[t[0][1]].name : 'non determinabile') +
-      '</strong> <span class="muted">(solo se la foto mostra l\'insetto)</span></summary>' +
-      '<p class="muted">Vale solo se la foto mostra un insetto o un acaro, non i suoi danni.</p>';
+    // Per questo resta chiuso, salvo quando i sintomi indicano insetti o acari. Se la foto mostra solo il danno,
+    // l'insetto si deduce dal danno riconosciuto dal lettore delle malattie.
+    var titolo = ok ? R.classes[t[0][1]].name : ds ? 'dai sintomi, probabile ' + ds.ins[0].name : 'non determinabile';
+    var h = '<details class="reader"' + (open || ds ? ' open' : '') + '><summary><strong>Lettore di insetti e acari: ' + esc(titolo) +
+      '</strong> <span class="muted">(dall\'insetto nella foto o dai suoi danni)</span></summary>' +
+      '<p class="muted">Riconosce l\'insetto se la foto lo mostra; se mostra solo i danni, lo deduce dai sintomi riconosciuti dal lettore delle malattie.</p>';
+    if (ds) {
+      h += '<div class="dif"><p><strong>Dai sintomi:</strong> ' + esc(ds.danno) + ' (' + pct(ds.pd) + '). ' + esc(ds.nota) + '</p>' +
+        '<p>Insetti che causano questo danno' + (crop ? ' su questa coltura' : '') + ': ' + esc(ds.ins.filter(function (i) { return i.ospite; }).slice(0, 4).map(function (i) { return i.name; }).join(', ') || ds.ins[0].name) + '.</p>' +
+        '<p class="muted">Per confermare cerca l\'insetto (larve nelle gallerie, adulti, uova) e fotografalo da vicino.</p></div>' +
+        difesaBlock('pest', ds.ins[0].label, crop, null);
+    }
     var c0 = R.classes[t[0][1]];
     if (ok && c0.reg != null && DATA.lab) h += regNote(DATA.lab.organismi_regolamentati[c0.reg], t[0][0], 'Se la foto mostra davvero questo insetto: ');
     if (ok && c0.utile) h += '<p class="ok"><strong>Insetto utile (entomofago):</strong> si nutre di parassiti o li parassitizza. Non trattare: proteggilo, evitando insetticidi ad ampio spettro.</p>';
@@ -1385,7 +1515,7 @@
     var lk = dannoInsetto ? { html: '', open: true } : linkBlock(res, crop, answers.plant && answers.plant.label);
     h += lk.html;
     if (insettoSicuro && crop) h += coerenzaOspiti(ci, res, crop);  // coltura indicata che non ospita l'insetto
-    h += pestBlock(res.pest, (cz.pests || 0) >= 0.3 || lk.open || insettoSicuro || conflitto, cropUsata);
+    h += pestBlock(res.pest, (cz.pests || 0) >= 0.3 || lk.open || insettoSicuro || conflitto, cropUsata, dannoInsetto ? null : res.disease);
     if (res.pest) h += '<div class="reader"><p><button type="button" class="secondary" id="zone-pest">Cerca più insetti nella foto (analisi per zone)</button></p>' +
       '<p class="muted">Il lettore degli insetti dà una risposta per volta: con più parassiti nella stessa foto (es. aleurodidi e cocciniglie) l\'analisi per zone li cerca in ogni parte dell\'immagine.</p><div id="zone-out"></div></div>';
     // laboratorio: cause possibili, quante ipotesi, organismi regolamentati tra le malattie più probabili
@@ -1397,6 +1527,7 @@
     if (cropNow && organ) h += woodNote(cropNow, organ);
     var td = top(res.disease, 1)[0], dc = DATA.readers.disease.classes[td[1]];
     if (!dannoInsetto && td[0] >= THRESHOLD && dc.cause !== 'sano') h += difesaBlock('disease', dc.label, crop, answers.plant && answers.plant.label);
+    if (answers.deficiency && !/nessun/i.test(answers.deficiency.label)) h += carenzaBlock(answers.deficiency.label, answers.deficiency.name);
     h += referto(answers, organ);
     h += '<p><button type="button" class="secondary" id="go-tank">Prepara la botte</button> <button type="button" class="secondary" id="condividi">Condividi la diagnosi</button></p><p class="muted" id="condividi-esito"></p>';
     var unsure = HEADS.some(function (hd) { return !answers[hd]; });
@@ -1444,7 +1575,7 @@
     });
     if ($('go-tank2')) $('go-tank2').addEventListener('click', function (ev) { ev.preventDefault(); showTab('tank'); });
     wireConsLinks($('out'));
-    wireDosi($('out'));
+    wireDosi($('out')); wireFasi($('out'));
     wireContrib();
   }
 
