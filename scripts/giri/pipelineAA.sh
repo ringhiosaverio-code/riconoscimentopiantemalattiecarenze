@@ -15,8 +15,8 @@ step() { local name=$1; shift; if [ -f "$ST/$name.done" ]; then log "già fatto:
   log "inizio: $name"; "$@" || { log "ERRORE $name"; exit 1; }; touch "$ST/$name.done"; log "fatto: $name"; }
 step cartelle bash -c 'for d in vAA vAA_distillato vAAd; do mkdir -p /dev/shm/$d; [ -e models/$d ] || ln -s /dev/shm/$d models/$d; done'
 step pulizia python3 -c "from plantcare.data.importers import togli_etichette_sospette; print(togli_etichette_sospette())"
-step lettori env LETTORI_OUT=vAA python3 scripts/lettori_plantnet.py --teste disease
-step distilla env DISTILLA_PN=1 DISTILLA_OUT=vAA_distillato DISTILLA_MAESTRI=disease=models/vAA python3 scripts/distilla_lettori.py --teste disease --allievi 3
+step lettori env SELEZIONE_DA=data/processed/manifest_v2_Z.csv LETTORI_OUT=vAA python3 scripts/lettori_plantnet.py --teste disease
+step distilla env SELEZIONE_DA=data/processed/manifest_v2_Z.csv DISTILLA_PN=1 DISTILLA_OUT=vAA_distillato DISTILLA_MAESTRI=disease=models/vAA python3 scripts/distilla_lettori.py --teste disease --allievi 3
 step checkpoint bash -c "mkdir -p models/vAAd/$R && cp models/vAA_distillato/ensemble_disease.pt models/vAAd/ && cp models/vYd/ensemble_{pest,plant,deficiency}.pt models/vAAd/ && python3 scripts/giri/patch_ck.py 'models/vM/$R/readers.pt' 'models/vAAd/$R/readers.pt' models/vAAd && cp 'models/vM/$R/report.json' models/vAAd/$R/ && cp models/vYd/improve_results.json models/vAAd/"
 # temperatura come in Y: 0,7 scelta sulla validazione (docs/miglioramento.md §22)
 step temperatura python3 -c "import torch; p='models/vAAd/ensemble_disease.pt'; e=torch.load(p, weights_only=False); print(e['temperature'], '-> 0.7'); e['temperature']=0.7; torch.save(e, p)"

@@ -85,7 +85,11 @@ def main():
     global TESTE
     TESTE = [t for t in args.teste.split(",") if t]
     rows, feats = ir.load()
-    idx = eb.selezione(rows)
+    if os.environ.get("SELEZIONE_DA"):  # come in lettori_plantnet.py
+        from plantcare.data.pipeline import read_manifest
+        idx = eb.selezione(read_manifest(ROOT / os.environ["SELEZIONE_DA"]))
+    else:
+        idx = eb.selezione(rows)
     sub = [rows[i] for i in idx]
     d = np.load(ROOT / "data/processed/features_bioclip_224.npz", allow_pickle=True)["d"].item()
     fb = np.stack([d[r["path"]] for r in sub]).astype(np.float32)
