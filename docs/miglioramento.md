@@ -647,6 +647,35 @@ ne ha più bisogno. La zona aiuta su PlantDoc (+0,9) e sugli insetti di Calabria
 guadagno); il codice resta in `app.js` (`VISTE`, `zonaSintomo`). Il passo successivo è un rivelatore delle
 macchie addestrato (dal Mac). Attiva invece la richiesta mirata di un'altra foto quando la risposta è incerta.
 
+## 25. Riaddestramento della parte che "vede" (DINOv2 dal blocco 6) e mappa dei sintomi (05/12/2026) - non pubblicati
+
+**Strategia 6.** `scripts/finetune_disease.py --split-at 6`: gli ultimi 6 blocchi di DINOv2-S e un lettore
+riaddestrati sulle malattie (foto di campo pesate di più), fusi con l'insieme di Y (peso 0,25 scelto sulla
+validazione). Al computer il test malattie sale da 88,5% a 89,1% (calibrazione 1,9% -> 1,4%). Nella versione web,
+sulle stesse foto di prova di Y (manifest_v2_Z):
+
+| Malattia | Y | ramo fuso | misto (sana da Y) |
+|---|---|---|---|
+| inat_sud | 88,5 | 82,9 | 87,5 |
+| inat_med | 89,0 | 80,5 | 87,3 |
+| inat_calabria | 89,4 | 90,5 | - |
+| PlantDoc | 80,7 | 80,9 | - |
+| PlantWild | 86,7 | 87,8 | - |
+| bugwood | 80,4 | 85,2 | - |
+
+Il ramo riaddestrato segna come malate molte piante sane di campo (tutte le perdite su inat_sud/inat_med sono
+"healthy"). La variante "mista" (`export_web_model.py`, default: se l'insieme dice "healthy" vale l'insieme) sul
+calcolo dalle risposte salvate non perdeva nulla al Sud, ma nella versione quantizzata 8 foto sane al limite
+(sana 0,45 contro malattia 0,44) cambiano risposta, e per costruzione non può guadagnare nulla sulle foto sane.
+Le prove del Sud non migliorano: **non pubblicato**. Il ramo resta in `models/disease_ft.pt` per un nuovo tentativo
+dal Mac con più foto sane di campo nel riaddestramento (o con GPU, riaddestrando tutta la rete).
+
+**Strategia 4 (mappa dei sintomi).** `scripts/mappa_sintomi.py`: classificatore lineare sui 16x16 pezzetti di
+DINOv2, imparato solo da "sana/malata" (media dei 16 pezzetti più alti). Distingue sana/malata nel 92,9% delle
+foto di controllo. Guardare in più la finestra 8x8 più "malata" (1.540 foto di validazione, modello Y): malattia
+86,4% -> 86,0%, bugwood 76,8% -> 70,7%, PlantDoc 81,4% -> 83,6%, insetti 81,7% -> 80,8%. Come per la zona
+scelta dal colore (§24), la vista stretta perde il contesto della pianta: **non attivata**.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
