@@ -20,3 +20,8 @@ casi:
     nota: "Carciofo con mine serpentine di mosche minatrici (Liriomyza); l'app non riconosceva il danno."
     coltura: cynara_cardunculus
     malattia: ["danno:mine_mosche_minatrici"]
+  - foto: limone_fumaggine_3.jpg
+    data: 2026-12-06
+    nota: "Limone in vaso con foglie coperte di fumaggine e cocciniglie; l'app diceva mal bianco del pesco e della rosa (coltura riconosciuta ma non usata per filtrare le malattie)."
+    coltura: citrus_limon
+    malattia: ["agml_lemon:Sooty Mould"]

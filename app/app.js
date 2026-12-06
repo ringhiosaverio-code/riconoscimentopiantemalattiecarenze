@@ -438,7 +438,7 @@
         aggiungiFoto = false;
         res = unisciFoto(serieFoto);
         res.crop = $('crop').value || null;
-        if (res.crop) res.disease = cropMask(res.disease, res.crop);
+        applicaColtura(res);
         render(res, (performance.now() - t0) / 1000);
       });
     }).catch(function (e) {
@@ -492,6 +492,20 @@
       }).catch(function (e) { box.innerHTML = '<p class="warn">Analisi per zone non riuscita: ' + esc(e.message || e) + '</p>'; });
     };
     img.src = lastPhoto;
+  }
+
+  // Prima la coltura, poi le malattie: con la coltura indicata dall'utente o riconosciuta con sicurezza dalla foto
+  // (almeno COLTURA_FOTO) restano solo le malattie possibili su quella coltura (es. su limone niente mal bianco del
+  // pesco). Sotto la soglia la coltura è incerta e le malattie restano tutte, ordinate dal ragionamento.
+  var COLTURA_FOTO = 0.9;
+  function applicaColtura(res) {
+    var crop = res.crop;
+    if (!crop && res.plant) {
+      var t = top(res.plant, 1)[0];
+      if (t[0] >= COLTURA_FOTO) { crop = DATA.readers.plant.classes[t[1]].label; res.cropFoto = crop; }
+    }
+    if (crop) res.disease = cropMask(res.disease, crop);
+    return res;
   }
 
   // Coltura indicata dall'utente: probabilità delle malattie ristrette a quelle viste su quella coltura
@@ -1171,7 +1185,7 @@
     var tpl = top(res.plant, 1)[0], cropK = null, c1;
     if (o.crop) { cropK = o.crop; c1 = esc(nomeP(o.crop)) + ', indicata da te.'; }
     else if (o.dedotta && o.dedotta.cambiata) { cropK = o.dedotta.cls.label; c1 = esc(o.dedotta.nome) + (o.dedotta.gruppo ? ' (' + esc(o.dedotta.gruppo) + ')' : '') + ': l\'insetto riconosciuto vive solo su ' + esc(o.dedotta.ospitiNomi.join(', ')) + ' (il lettore della coltura proponeva ' + esc(P[tpl[1]].name) + ', ma sbaglia con foglie viste dal rovescio o coperte di insetti).'; }
-    else if (tpl[0] >= 0.9) { cropK = P[tpl[1]].label; c1 = esc(P[tpl[1]].name) + ', riconosciuta dalla foto (' + pct(tpl[0]) + ').'; }
+    else if (tpl[0] >= 0.9) { cropK = P[tpl[1]].label; c1 = esc(P[tpl[1]].name) + ', riconosciuta dalla foto (' + pct(tpl[0]) + ')' + (res.cropFoto ? ': considero solo le malattie che colpiscono ' + esc(P[tpl[1]].name) + ' (se è un\'altra coltura, indicala nel menu «Coltura»).' : '.'); }
     else if (tpl[0] >= THRESHOLD) { cropK = P[tpl[1]].label; c1 = 'probabilmente ' + esc(P[tpl[1]].name) + ' (' + pct(tpl[0]) + '): se è un\'altra, indicala nel menu «Coltura» e ripeti l\'analisi.'; }
     else c1 = 'incerta (' + top(res.plant, 3).map(function (x) { return esc(P[x[1]].name) + ' ' + pct(x[0]); }).join(', ') + '): indicala nel menu «Coltura» e ripeti l\'analisi, la diagnosi diventa più precisa.';
     var cropSicura = !!(o.crop || (o.dedotta && o.dedotta.cambiata) || tpl[0] >= 0.9);
@@ -1619,7 +1633,7 @@
     });
     if ($('reset-foto')) $('reset-foto').addEventListener('click', function () {
       serieFoto = serieFoto.slice(-1); var r = unisciFoto(serieFoto); r.crop = $('crop').value || null;
-      if (r.crop) r.disease = cropMask(r.disease, r.crop); render(r, lastSecs);
+      applicaColtura(r); render(r, lastSecs);
     });
     [].forEach.call(document.querySelectorAll('#out .anam button[data-k]'), function (b) {
       b.addEventListener('click', function () {
