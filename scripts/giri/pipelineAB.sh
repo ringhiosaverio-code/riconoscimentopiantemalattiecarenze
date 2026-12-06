@@ -9,6 +9,7 @@
 # e carenze restano quelli di Y. Stesso modello web della v21 (ramo riaddestrato + spinta 'sana' 0,2).
 cd /home/user/riconoscimentopiantemalattiecarenze
 export PYTHONPATH=src
+export TMPDIR=/dev/shm/tmp; mkdir -p $TMPDIR
 ST=/home/user/pipeline_stateAB; mkdir -p $ST
 S=/tmp/claude-0/-home-user-riconoscimentopiantemalattiecarenze/927de4e7-2a96-5935-963f-52f8480defbe/scratchpad
 R='readers_vit_small_patch14_dinov2+efficientnet_b0'
