@@ -30,3 +30,8 @@ casi:
     nota: "Limone in controluce con cocciniglie (scudetti ed esuvie bianche) e fumaggine sulle foglie; il lettore della coltura diceva avocado."
     coltura: citrus_limon
     malattia: ["danno:cocciniglie", "agml_lemon:Sooty Mould"]
+  - foto: limone_cocciniglia_fumaggine_2.jpg
+    data: 2026-12-06
+    nota: "Limone in controluce con scudetti ed esuvie bianche di cocciniglie e puntini di fumaggine; l'app diceva sana o macchia grassa."
+    coltura: citrus_limon
+    malattia: ["danno:cocciniglie", "agml_lemon:Sooty Mould"]

@@ -759,6 +759,20 @@ Stesse foto di prova della v21 (manifest di Z, classi gemelle unite), modello we
   verificate malattie -1,07, danni coltura -1,64. Modello web: lettori di AD, lettore degli insetti di AC, carenze di Y,
   ramo riaddestrato v21 (peso 0,25), spinta 'sana' 0,2.
 
+### Riquadri: foto intera per la coltura, riquadri per i sintomi (06/12/2026) - non adottato
+
+Prova su 794 foto di prova di campo (250 sane, 544 malate; manifest di Z), modello v22: foto intera e 9 riquadri
+sovrapposti (griglia 3×3, lato metà del lato corto).
+- Se la foto intera dice "sana" e i riquadri vedono una malattia (voto di 1-3 riquadri, soglia 0,5-0,8): le piante sane
+  riconosciute scendono da 92,4% a 79,6-92,0%, le malate restano 85,7%. Solo 6 foto malate su 544 erano dette sane
+  dalla foto intera, e per 1 sola almeno un riquadro dava la classe giusta: più falsi allarmi, nessun guadagno.
+- Media fissa foto intera + riquadri (peso 0,5): 87,8% → 89,3% sulla singola vista centrale, ma l'app già media 4 viste
+  (sezione 24) e i riquadri costerebbero 9 analisi in più per foto.
+- Sulla foto dell'utente (limone in controluce con cocciniglie e fumaggine) 3 riquadri su 9 vedono "macchia grassa degli
+  agrumi" (puntini scuri simili): il problema è che il modello non conosce la fumaggine leggera e gli scudetti piccoli
+  visti da vicino. Rimedio previsto: nel prossimo riaddestramento aggiungere ritagli ingranditi delle foto di
+  fumaggine e cocciniglie verificate.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
