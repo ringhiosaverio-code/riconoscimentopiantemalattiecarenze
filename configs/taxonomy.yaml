@@ -698,6 +698,41 @@ diseases:
       stem: "Lesioni scure con essudato gommoso alla base del fusto"
       fruit: "Marciume con piccoli corpi scuri (picnidi)"
       leaf: "Macchie a bordo netto e scuro sulle foglie"
+  # giro AC (05/12/2026): avversità del Disciplinare della Calabria senza classe
+  - id: cytospora_canker
+    common: "Citosporosi (cancri rameali da Cytospora)"
+    pathogen_type: fungal
+    agent: "Cytospora spp. (Valsa, Leucostoma; C. corylicola sul nocciolo)"
+    hosts: [prunus_persica, prunus_dulcis, prunus_armeniaca, prunus_avium, prunus_domestica, corylus_avellana, malus_domestica, pyrus_communis, olea_europaea]
+    organs: [branch, trunk]
+    symptoms: "Cancri bruni infossati su rami e branche, spesso con gomma sulle drupacee; sulla corteccia morta piccoli rilievi da cui, con l'umidità, escono cirri arancioni"
+    organ_symptoms:
+      branch: "Rami che seccano con le foglie appassite ancora attaccate; corteccia morta con puntini e cirri arancioni"
+      trunk: "Cancri allungati, infossati, con gommosi sulle drupacee"
+  - id: bacterial_soft_rot
+    common: "Marciume molle batterico"
+    pathogen_type: bacterial
+    agent: "Pectobacterium carotovorum (Erwinia carotovora) e specie affini"
+    hosts: [solanum_tuberosum, lactuca_sativa, cichorium_spp, foeniculum_vulgare, brassica_oleracea_italica, allium_cepa_tropea, capsicum_annuum, solanum_lycopersicum, cucumis_melo]
+    organs: [stem, leaf, fruit, tuber, bulb]
+    symptoms: "Tessuti acquosi che in poche ore diventano molli e viscidi, con odore sgradevole"
+    organ_symptoms:
+      tuber: "Marciume molle crema o bruno con odore sgradevole, la buccia resta integra"
+      stem: "Base del fusto nera e molle (gamba nera della patata), fusto cavo"
+      leaf: "Foglie del cespo (lattuga, cicoria, finocchio) che marciscono molli dall'interno"
+      fruit: "Frutti molli e acquosi che collassano"
+      bulb: "Bulbi molli e maleodoranti"
+  - id: potato_brown_rot
+    common: "Avvizzimento batterico e marciume bruno (Ralstonia solanacearum)"
+    pathogen_type: bacterial
+    agent: "Ralstonia solanacearum (organismo da quarantena UE)"
+    hosts: [solanum_tuberosum, solanum_lycopersicum, solanum_melongena, capsicum_annuum]
+    organs: [whole_plant, stem, tuber]
+    symptoms: "Piante che appassiscono all'improvviso, prima nelle ore calde, con foglie ancora verdi; vasi del fusto bruni"
+    organ_symptoms:
+      whole_plant: "Appassimento rapido di tutta la pianta con foglie ancora verdi che pendono"
+      stem: "Vasi bruni; un pezzo di fusto tagliato messo in acqua rilascia filamenti lattiginosi"
+      tuber: "Anello vascolare bruno; dagli occhi e dal punto di attacco esce un essudato biancastro"
   - id: pepper_bacterial_spot
     common: "Maculatura batterica del peperone"
     pathogen_type: bacterial

@@ -60,5 +60,10 @@ ospiti:
   inat:athalia_rosae: [brassica_oleracea_italica]
   inat:delia_antiqua: [allium_cepa_tropea, allium_sativum]
   inat:rhynchophorus_ferrugineus: [altro:palma]
+  # giro AC (05/12/2026)
+  inat:prays_citri: [citrus_limon, citrus_reticulata, citrus_sinensis]
+  inat:anthonomus_rubi: [fragaria_ananassa, altro:lampone]
+  inat:phytoptus_avellanae: [corylus_avellana]
+  inat:parahypopta_caestrum: [asparagus_officinalis]
   ip102_089: [citrus_limon, citrus_reticulata, citrus_sinensis]
   ip102_090: [citrus_limon, citrus_reticulata, citrus_sinensis]

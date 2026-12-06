@@ -205,3 +205,11 @@ organismi_regolamentati:
     tipo: eppo
     lista_eppo: "Lista di allerta (dal 2024)"
     classi: {disease: ["agml_citrusuat:Texas_mite"]}
+  - eppo: RALSSL
+    organismo: "Ralstonia solanacearum (avvizzimento batterico e marciume bruno della patata)"
+    ue: "Organismo da quarantena UE, Reg. (UE) 2019/2072 Allegato II B (presente in parte dell'UE)"
+    tipo: quarantena
+    lista_eppo: "A2"
+    classi: {disease: ["bw:ralstonia_solanacearum"]}
+    analisi: "Prova in campo: un pezzo di fusto tagliato messo in un bicchiere d'acqua rilascia filamenti lattiginosi. Conferma in laboratorio (isolamento su terreno selettivo, test sierologici o molecolari): il sospetto va segnalato al Servizio fitosanitario regionale."
+    fonti: [eppo_categorizzazione]

@@ -157,6 +157,10 @@ labels:
   "bw:phytophthora_capsici": fungo
   "bw:peronospora_destructor": fungo
   "bw:cryphonectria_parasitica": fungo
+  # giro AC (05/12/2026)
+  "inat:cytospora": fungo
+  "bw:pectobacterium_carotovorum": batterio
+  "bw:ralstonia_solanacearum": batterio
   # danni da insetti e acari (scripts/import_danni.py)
   "danno:galle_cinipide_castagno": insetto
   "danno:cotonosita_psilla_olivo": insetto

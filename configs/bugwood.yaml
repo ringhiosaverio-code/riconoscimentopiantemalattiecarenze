@@ -77,6 +77,4 @@ malattie:
   - {sci: "Fulvia fulva", classe: "Tomato___Leaf_Mold", coltura: solanum_lycopersicum, ospite: "(?i)lycopersic|tomato"}
   # giro AC (05/12/2026): avversità del Disciplinare della Calabria senza classe, con poche foto su iNaturalist
   - {sci: "Pectobacterium carotovorum", classe: "bw:pectobacterium_carotovorum", coltura: "", nuova: true}
-  - {sci: "Pseudomonas cichorii", classe: "bw:pseudomonas_cichorii", coltura: "", nuova: true}
   - {sci: "Ralstonia solanacearum", classe: "bw:ralstonia_solanacearum", coltura: "", nuova: true}
-  - {sci: "Neonectria ditissima", classe: "inat:neonectria_ditissima", coltura: ""}

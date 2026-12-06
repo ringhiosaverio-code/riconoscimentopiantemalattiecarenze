@@ -191,3 +191,7 @@
 "mango:cancro_batterico": "Cancro batterico del mango (Xanthomonas)"
 "mango:disseccamento": "Disseccamento dei rami del mango (die-back)"
 "sintomi_di_carenza": "Sintomi di carenza nutrizionale (più elementi insieme)"
+# giro AC (05/12/2026): avversità del Disciplinare della Calabria senza classe (docs/classi_mancanti.md)
+"inat:cytospora": "Citosporosi, cancri rameali da Cytospora (drupacee, nocciolo, pomacee, olivo)"
+"bw:pectobacterium_carotovorum": "Marciume molle batterico (Pectobacterium carotovorum, ex Erwinia carotovora)"
+"bw:ralstonia_solanacearum": "Avvizzimento batterico e marciume bruno (Ralstonia solanacearum, da quarantena)"

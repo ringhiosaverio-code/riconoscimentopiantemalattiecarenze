@@ -327,5 +327,4 @@ addestramento_malattie:
   - {taxon: "Venturia pyrina", classe: "inat:venturia_pyrina", coltura: ""}
   - {taxon: "Phyllactinia taurica", classe: pepper_powdery_mildew, coltura: ""}
   # giro AC (05/12/2026): cancri rameali del Disciplinare della Calabria senza classe (docs/classi_mancanti.md)
-  - {taxon: "Neonectria ditissima", classe: "inat:neonectria_ditissima", coltura: ""}
   - {taxon: "Cytospora", classe: "inat:cytospora", coltura: ""}

@@ -56,3 +56,7 @@ ospiti:
   mango:oidio: [mangifera_indica]
   mango:cancro_batterico: [mangifera_indica]
   mango:disseccamento: [mangifera_indica]
+  # giro AC (05/12/2026): schede EPPO e CABI, Disciplinare della Calabria
+  inat:cytospora: [prunus_persica, prunus_dulcis, prunus_armeniaca, prunus_avium, prunus_domestica, corylus_avellana, malus_domestica, pyrus_communis, olea_europaea]
+  bw:pectobacterium_carotovorum: [solanum_tuberosum, lactuca_sativa, cichorium_spp, foeniculum_vulgare, brassica_oleracea_italica, allium_cepa_tropea, capsicum_annuum, solanum_lycopersicum, solanum_melongena, cucurbita_pepo, cucumis_sativus, cucumis_melo, cynara_cardunculus]
+  bw:ralstonia_solanacearum: [solanum_tuberosum, solanum_lycopersicum, solanum_melongena, capsicum_annuum]

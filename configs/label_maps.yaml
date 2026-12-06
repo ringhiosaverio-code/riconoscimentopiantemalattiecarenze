@@ -86,6 +86,10 @@ altre:
   "agml_lemon:Sooty Mould": sooty_mould
   "bw:verticillium_dahliae": olive_verticillium_wilt_poly
   "phytophthora:colletto": citrus_gummosis
+  # giro AC (05/12/2026)
+  "inat:cytospora": cytospora_canker
+  "bw:pectobacterium_carotovorum": bacterial_soft_rot
+  "bw:ralstonia_solanacearum": potato_brown_rot
 # Classi generiche (più ospiti): sulla coltura indicata o riconosciuta prendono il nome e la scheda specifici.
 per_coltura:
   "inat:pseudomonas_syringae":
