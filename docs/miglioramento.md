@@ -725,6 +725,31 @@ Non pubblicato: due prove di campo del Sud (inat_calabria, inat_med) perdono pi�
 etichette "sospette" erano giuste: il modello sbagliava proprio sui casi difficili, che così spariscono
 dall'addestramento. Le etichette da correggere vanno guardate a vista una per una, non tolte in blocco.
 
+## 28. Giri AB e AC: mine, fumaggine di campo e avversità del Sud senza classe (06/12/2026) - non pubblicati
+
+Stesse foto di prova della v21 (manifest di Z, classi gemelle unite), modello web quantizzato.
+
+| | coltura | malattie | carenze | insetti |
+|---|---|---|---|---|
+| v21 (pubblicata) | 94,23 | 88,94 | 72,60 | 72,19 |
+| AB (solo malattie) | 94,23 | 88,71 | 72,60 | 72,19 |
+| AC (malattie, insetti, coltura) | 94,37 | 89,05 | 72,60 | 72,40 |
+
+- **AB** (mine serpentine come classe nuova, fumaggine di campo): mine riconosciute al 92% (24 foto nuove),
+  fumaggine di campo 67% (v21: 0%), carciofo dell'utente riconosciuto. Non pubblicato: sulle foto verificate a vista
+  il lettore delle malattie perde 3,2 punti (3 foto su 93), oltre i 2 ammessi.
+- **AC** (dati di AB + 10 insetti e acari, Cytospora, Pectobacterium, Ralstonia, 9 colture): meglio della v21 in
+  media; insetti nuovi 95% (297 foto), Cytospora 82% (11 foto, prova + validazione). Non pubblicato:
+  Pectobacterium e Ralstonia riconosciuti solo al 26% (23 foto; soglia 75%) e le 9 colture nuove non sono entrate
+  nel lettore della coltura (scripts/lettori_plantnet.py teneva solo le colture del giro T; ora si aggiungono con
+  COLTURE_NUOVE).
+- Neonectria ditissima e Pseudomonas cichorii non sono entrati: foto di boschi del Nord America e di piante
+  ornamentali in laboratorio (configs/verificate_AC.json, nota).
+- Esportazione: le classi del ramo riaddestrato unite in seguito a un'altra (configs/sinonimi_malattie.yaml) ora
+  sommano le loro probabilità (prima l'esportazione si fermava).
+- Le due foto di limone con fumaggine dell'utente restano sbagliate in AB e AC (fumaggine al 3° posto).
+- Giro AD: AC senza i due batteri, con le colture nuove nel lettore della coltura e il lettore degli insetti di AC.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:

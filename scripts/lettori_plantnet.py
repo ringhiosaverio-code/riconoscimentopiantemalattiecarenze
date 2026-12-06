@@ -83,6 +83,7 @@ def main():
         rws, Xh = sub, X
         if head == "plant":  # come in improve_readers: solo le colture del lettore
             noti = set(torch.load(ROOT / "models/vTd/ensemble_plant.pt", weights_only=False)["classes"])
+            noti |= set(os.environ.get("COLTURE_NUOVE", "").split(",")) - {""}  # colture aggiunte dopo T (giro AD)
             rws, Xh = dati_coltura(rows, feats)
             rws = [dict(r, plant=r["plant"] if r.get("plant") in noti else "") for r in rws]
             print("coltura:", Xh.shape, flush=True)
