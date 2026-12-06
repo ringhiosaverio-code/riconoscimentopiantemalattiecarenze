@@ -725,7 +725,7 @@ Non pubblicato: due prove di campo del Sud (inat_calabria, inat_med) perdono pi�
 etichette "sospette" erano giuste: il modello sbagliava proprio sui casi difficili, che così spariscono
 dall'addestramento. Le etichette da correggere vanno guardate a vista una per una, non tolte in blocco.
 
-## 28. Giri AB e AC: mine, fumaggine di campo e avversità del Sud senza classe (06/12/2026) - non pubblicati
+## 28. Giri AB, AC e AD: mine, fumaggine di campo e avversità del Sud senza classe (06/12/2026) - AD pubblicato (v22)
 
 Stesse foto di prova della v21 (manifest di Z, classi gemelle unite), modello web quantizzato.
 
@@ -734,6 +734,7 @@ Stesse foto di prova della v21 (manifest di Z, classi gemelle unite), modello we
 | v21 (pubblicata) | 94,23 | 88,94 | 72,60 | 72,19 |
 | AB (solo malattie) | 94,23 | 88,71 | 72,60 | 72,19 |
 | AC (malattie, insetti, coltura) | 94,37 | 89,05 | 72,60 | 72,40 |
+| **AD = v22** (AC senza i due batteri, colture nuove) | 94,14 | 88,96 | 72,60 | 72,40 |
 
 - **AB** (mine serpentine come classe nuova, fumaggine di campo): mine riconosciute al 92% (24 foto nuove),
   fumaggine di campo 67% (v21: 0%), carciofo dell'utente riconosciuto. Non pubblicato: sulle foto verificate a vista
@@ -749,6 +750,14 @@ Stesse foto di prova della v21 (manifest di Z, classi gemelle unite), modello we
   sommano le loro probabilità (prima l'esportazione si fermava).
 - Le due foto di limone con fumaggine dell'utente restano sbagliate in AB e AC (fumaggine al 3° posto).
 - Giro AD: AC senza i due batteri, con le colture nuove nel lettore della coltura e il lettore degli insetti di AC.
+- **AD** (pubblicato come v22): 8 colture nuove riconosciute al 94% (529 foto di prova e validazione; la fava non è
+  entrata: mancano le caratteristiche Pl@ntNet delle sue foto), insetti nuovi 95%, Cytospora 91% (11 foto), mine
+  e carciofo dell'utente riconosciuti (1/3 foto dell'utente contro 0/3). Due regole non rispettate, eccezione
+  accettata dall'utente (06/12/2026) in cambio delle classi nuove: colture del Sud -0,75 (inat_sud) e -0,87 punti
+  (inat_med), perché il lettore sceglie fra 8 colture in più; insetti sulle foto verificate -2,44 punti (1 foto su 41).
+  Perdite fra 1 e 2 punti (ammesse con classi nuove riconosciute oltre il 75%): vinevirus -1,29, observation -1,07,
+  verificate malattie -1,07, danni coltura -1,64. Modello web: lettori di AD, lettore degli insetti di AC, carenze di Y,
+  ramo riaddestrato v21 (peso 0,25), spinta 'sana' 0,2.
 
 ## Regole per accettare un nuovo modello
 

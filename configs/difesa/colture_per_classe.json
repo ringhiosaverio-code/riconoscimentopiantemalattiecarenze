@@ -298,6 +298,21 @@
 "bw:cryphonectria_parasitica": [
 "castanea_sativa"
 ],
+"bw:pectobacterium_carotovorum": [
+"allium_cepa_tropea",
+"brassica_oleracea_italica",
+"capsicum_annuum",
+"cichorium_spp",
+"cucumis_melo",
+"cucumis_sativus",
+"cucurbita_pepo",
+"cynara_cardunculus",
+"foeniculum_vulgare",
+"lactuca_sativa",
+"solanum_lycopersicum",
+"solanum_melongena",
+"solanum_tuberosum"
+],
 "bw:peronospora_destructor": [
 "allium_cepa_tropea",
 "allium_sativum"
@@ -308,6 +323,12 @@
 "cucurbita_pepo",
 "solanum_lycopersicum",
 "solanum_melongena"
+],
+"bw:ralstonia_solanacearum": [
+"capsicum_annuum",
+"solanum_lycopersicum",
+"solanum_melongena",
+"solanum_tuberosum"
 ],
 "bw:stemphylium_vesicarium": [
 "allium_cepa_tropea",
@@ -614,6 +635,17 @@
 "solanum_lycopersicum",
 "solanum_melongena"
 ],
+"inat:cytospora": [
+"corylus_avellana",
+"malus_domestica",
+"olea_europaea",
+"prunus_armeniaca",
+"prunus_avium",
+"prunus_domestica",
+"prunus_dulcis",
+"prunus_persica",
+"pyrus_communis"
+],
 "inat:elsinoe_ampelina": [
 "vitis_vinifera"
 ],
@@ -836,11 +868,6 @@
 ],
 "powdery_mildew_grapevine": [
 "vitis_vinifera"
-],
-"sintomi_di_carenza": [
-"cucumis_sativus",
-"solanum_lycopersicum",
-"solanum_melongena"
 ],
 "tomato_early_blight": [
 "solanum_lycopersicum",
