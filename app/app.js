@@ -505,7 +505,29 @@
       if (t[0] >= COLTURA_FOTO) { crop = DATA.readers.plant.classes[t[1]].label; res.cropFoto = crop; }
     }
     if (crop) res.disease = cropMask(res.disease, crop);
+    else res.cropIndizi = colturaDaIndizi(res);
     return res;
+  }
+  // coltura incerta (sotto COLTURA_FOTO): un insetto o una malattia di poche colture (al massimo 3), abbastanza
+  // probabile, che non vive sulla coltura proposta ma su un'altra tra quelle possibili, indica quest'ultima
+  // (es. foglie di limone in controluce prese per avocado, con l'aleurodide fioccoso che vive solo sugli agrumi)
+  function colturaDaIndizi(res) {
+    if (!res.plant) return null;
+    var P = DATA.readers.plant.classes, vista = P[top(res.plant, 1)[0][1]].label, indizi = [];
+    if (res.pest) DATA.readers.pest.classes.forEach(function (c, i) {
+      if (res.pest[i] >= 0.15 && c.ospiti && c.ospiti.length && c.ospiti.length <= 3 && !c.utile) indizi.push({ c: c, p: res.pest[i], ospiti: c.ospiti });
+    });
+    DATA.readers.disease.classes.forEach(function (c, i) {
+      if (res.disease[i] >= 0.25 && c.crops && c.crops.length && c.crops.length <= 3 && c.cause !== 'sano') indizi.push({ c: c, p: res.disease[i], ospiti: c.crops });
+    });
+    indizi.sort(function (a, b) { return b.p - a.p; });
+    for (var k = 0; k < indizi.length; k++) {
+      var x = indizi[k];
+      if (x.ospiti.indexOf(vista) >= 0) return null;  // l'indizio più forte è compatibile con la coltura vista
+      var alt = top(res.plant, 10).filter(function (t) { return t[0] >= 0.03 && x.ospiti.indexOf(P[t[1]].label) >= 0; })[0];
+      if (alt) return { label: P[alt[1]].label, nome: P[alt[1]].name, p: alt[0], da: x.c.name, pDa: x.p };
+    }
+    return null;
   }
 
   // Coltura indicata dall'utente: probabilità delle malattie ristrette a quelle viste su quella coltura
@@ -1185,6 +1207,7 @@
     var tpl = top(res.plant, 1)[0], cropK = null, c1;
     if (o.crop) { cropK = o.crop; c1 = esc(nomeP(o.crop)) + ', indicata da te.'; }
     else if (o.dedotta && o.dedotta.cambiata) { cropK = o.dedotta.cls.label; c1 = esc(o.dedotta.nome) + (o.dedotta.gruppo ? ' (' + esc(o.dedotta.gruppo) + ')' : '') + ': l\'insetto riconosciuto vive solo su ' + esc(o.dedotta.ospitiNomi.join(', ')) + ' (il lettore della coltura proponeva ' + esc(P[tpl[1]].name) + ', ma sbaglia con foglie viste dal rovescio o coperte di insetti).'; }
+    else if (res.cropIndizi) { cropK = res.cropIndizi.label; c1 = 'probabilmente ' + esc(res.cropIndizi.nome) + ': il lettore della coltura proponeva ' + esc(P[tpl[1]].name) + ' (' + pct(tpl[0]) + '), ma ' + esc(res.cropIndizi.da) + ' (' + pct(res.cropIndizi.pDa) + ') non vive su ' + esc(P[tpl[1]].name) + '. Se è un\'altra coltura, indicala nel menu «Coltura».'; }
     else if (tpl[0] >= 0.9) { cropK = P[tpl[1]].label; c1 = esc(P[tpl[1]].name) + ', riconosciuta dalla foto (' + pct(tpl[0]) + ')' + (res.cropFoto ? ': considero solo le malattie che colpiscono ' + esc(P[tpl[1]].name) + ' (se è un\'altra coltura, indicala nel menu «Coltura»).' : '.'); }
     else if (tpl[0] >= THRESHOLD) { cropK = P[tpl[1]].label; c1 = 'probabilmente ' + esc(P[tpl[1]].name) + ' (' + pct(tpl[0]) + '): se è un\'altra, indicala nel menu «Coltura» e ripeti l\'analisi.'; }
     else c1 = 'incerta (' + top(res.plant, 3).map(function (x) { return esc(P[x[1]].name) + ' ' + pct(x[0]); }).join(', ') + '): indicala nel menu «Coltura» e ripeti l\'analisi, la diagnosi diventa più precisa.';
@@ -1445,6 +1468,7 @@
   }
   function colturaDi(res) {  // coltura indicata dall'utente o, se sicura, quella del lettore della coltura
     if (res.crop) return res.crop;
+    if (res.cropIndizi) return res.cropIndizi.label;
     var t = res.plant ? top(res.plant, 1)[0] : null;
     return t && t[0] >= THRESHOLD ? DATA.readers.plant.classes[t[1]].label : null;
   }
