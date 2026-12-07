@@ -1,7 +1,7 @@
 {
 "fonte": "EU Pesticides Database, sostanze attive (Commissione europea, DG SANTE)",
 "url": "https://ec.europa.eu/food/plant/pesticides/eu-pesticides-database/start/screen/active-substances",
-"scaricato": "2026-11-26",
+"scaricato": "2026-12-07",
 "sostanze": {
 "(3E)-dec-3-en-2-one": {
 "stato": "Pending",
@@ -3204,9 +3204,9 @@
 "id": 485
 },
 "Buprofezin": {
-"stato": "Approved",
+"stato": "Not approved",
 "approvazione": "01/02/2011",
-"scadenza": "15/03/2027",
+"scadenza": "02/12/2026",
 "candidata_sostituzione": false,
 "basso_rischio": false,
 "base": false,
@@ -3280,7 +3280,7 @@
 "candidata_sostituzione": false,
 "basso_rischio": true,
 "base": false,
-"regolamenti": "Reg. (EU) 2015/543",
+"regolamenti": "Decision (EU) 2026/2639; Reg. (EU) 2015/543",
 "id": 1185
 },
 "Cadusafos (aka ebufos)": {
@@ -6720,7 +6720,7 @@
 "candidata_sostituzione": false,
 "basso_rischio": true,
 "base": false,
-"regolamenti": "Reg. (EU) 2015/1166; Reg. (EU) No 540/2011",
+"regolamenti": "Decision (EU) 2026/2639; Reg. (EU) 2015/1166; Reg. (EU) No 540/2011",
 "id": 23
 },
 "Ferric pyrophosphate": {
@@ -8210,7 +8210,7 @@
 "candidata_sostituzione": false,
 "basso_rischio": true,
 "base": false,
-"regolamenti": "Reg. (EU) 2015/306; Reg. (EU) No 540/2011",
+"regolamenti": "Decision (EU) 2026/2639; Reg. (EU) 2015/306; Reg. (EU) No 540/2011",
 "id": 938
 },
 "Isazofos": {
@@ -10650,7 +10650,7 @@
 "candidata_sostituzione": false,
 "basso_rischio": true,
 "base": false,
-"regolamenti": "Reg. (EU) 2015/1176; Reg. (EU) No 540/2011",
+"regolamenti": "Decision (EU) 2026/2639; Reg. (EU) 2015/1176; Reg. (EU) No 540/2011",
 "id": 1187
 },
 "Pepper dust extraction residue (PDER)": {
@@ -14220,7 +14220,7 @@
 "candidata_sostituzione": false,
 "basso_rischio": true,
 "base": false,
-"regolamenti": "Reg. (EU) 2016/951; Reg. (EU) No 540/2011",
+"regolamenti": "Decision (EUà 2026/2639; Reg. (EU) 2016/951; Reg. (EU) No 540/2011",
 "id": 1205
 },
 "Trichoderma gamsii (formerly T. viride) strain ICC080": {
