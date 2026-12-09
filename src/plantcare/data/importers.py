@@ -1049,6 +1049,26 @@ def import_fumaggine(seed: int = 42) -> list[ManifestRow]:
     return rows
 
 
+def import_agrumi_campo(seed: int = 42) -> list[ManifestRow]:
+    """Agrumi in campo con cocciniglie, cotonello o fumaggine (scripts/import_cocciniglie_agrumi.py): foto di
+    iNaturalist (licenze aperte) di rami e foglie sulla pianta, spesso in controluce, scelte a vista una per una
+    (configs/verificate_AF.json). I ritagli del giro AE non bastavano per le foglie viste sulla pianta.
+    Classe del danno dal gruppo dell'insetto (o fumaggine se la patina nera domina), insetto se è fra le classi
+    del lettore, coltura solo se certa. Split per autore della foto (10% test, 10% val), come inat_calabria."""
+    elenco = ROOT / "configs" / "verificate_AF.json"
+    if not elenco.exists():
+        return []
+    rows = []
+    for f in json.load(open(elenco, encoding="utf-8")):
+        if not (DATA / f["path"]).exists():
+            continue
+        h = zlib.crc32(f"{seed}:{f['user']}".encode()) % 100
+        split = "test" if h < 10 else ("val" if h < 20 else "train")
+        rows.append(ManifestRow(path=f["path"], source="agrumi_campo", split=split, plant=f.get("pianta", ""),
+                                disease=f["disease"], pest=f.get("pest", ""), organ=""))
+    return rows
+
+
 def import_verificate() -> list[ManifestRow]:
     """Foto da bollettini, PDF, tesi e articoli verificate a vista una per una
     (data/external/verificate/*.json, una lista per fonte). Split per documento: un quarto dei documenti

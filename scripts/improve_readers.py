@@ -23,6 +23,8 @@ FIELD = {"plantdoc": 3.0, "inatag": 3.0, "plantwild": 3.0, "inat_calabria": 2.0,
          "vinevirus": 2.0, "letteratura": 3.0, "verificate": 2.0, "aperti": 2.0, "danni": 2.0, "inat_colture": 2.0, "fumaggine": 2.0,
          # ritagli ingranditi delle foto di addestramento (giro AE): sintomi piccoli visti da vicino
          "ritagli": 2.0,
+         # agrumi in campo con cocciniglie, cotonello e fumaggine, sulla pianta e in controluce (giro AF)
+         "agrumi_campo": 3.0,
          # piante sane del Sud che il modello V dava per malate (fiori, frutti, piante intere): falsi allarmi da evitare
          "inat_sud": 3.0,
          # le stesse colture nel resto del Mediterraneo (Spagna, Grecia, Israele, Sardegna...), verificate allo stesso modo
