@@ -773,7 +773,7 @@ sovrapposti (griglia 3×3, lato metà del lato corto).
   visti da vicino. Rimedio previsto: nel prossimo riaddestramento aggiungere ritagli ingranditi delle foto di
   fumaggine e cocciniglie verificate.
 
-## 29. Giro AE: ritagli ingranditi dei sintomi piccoli (09/12/2026) - non pubblicato
+## 29. Giro AE: ritagli ingranditi dei sintomi piccoli (09/12/2026) - pubblicato (v23)
 
 Dalle sole foto di addestramento del giro AD, 9 riquadri per foto (griglia 3x3, lato metà del lato corto), scelti
 con la v22 (`scripts/giri/ritagli_AE.py`, `scripts/giri/pipelineAE.sh`): fumaggine, cocciniglie (danno),
@@ -794,7 +794,12 @@ grassa 90% -> 100%, agrumi sani 99% -> 99% (nessun falso allarme in più). Ma su
 scendono di 0,6 punti (circa 6 foto su 948: la regola chiede che migliorino) e la foto dell'utente (limone in
 controluce con cocciniglie e fumaggine) resta "sana"; nei riquadri resta "macchia grassa". I ritagli vengono quasi
 tutti da foto di foglie staccate su fondo bianco (dataset del limone) o da foto ravvicinate di iNaturalist: non
-somigliano a foglie in controluce sulla pianta. Non pubblicato. I lettori restano in `models/vAEd`.
+somigliano a foglie in controluce sulla pianta. I lettori sono in `models/vAEd`.
+
+**Pubblicato come v23** (09/12/2026), con eccezione accettata dall'utente: malattie sulle prove del Sud -0,6
+punti, foto dell'utente invariate; in cambio i sintomi piccoli inquadrati da vicino (cocciniglie, fumaggine,
+macchia grassa) sono riconosciuti molto meglio e sulle foto intere le altre misure salgono o restano uguali.
+Modello web: lettori di AE, carenze di Y, ramo riaddestrato v21, spinta 'sana' 0,2 (`scripts/giri/pubblicaAE.sh`).
 
 ## Regole per accettare un nuovo modello
 
