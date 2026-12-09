@@ -17,7 +17,7 @@ export COLTURE_NUOVE=foeniculum_vulgare,cucumis_melo,citrullus_lanatus,phaseolus
 log() { echo "[$(date -u +%H:%M)] $*"; }
 step() { local name=$1; shift; if [ -f "$ST/$name.done" ]; then log "già fatto: $name"; return 0; fi
   log "inizio: $name"; "$@" || { log "ERRORE $name"; exit 1; }; touch "$ST/$name.done"; log "fatto: $name"; }
-step aspetta_ritagli bash -c "while pgrep -f \"python3 scripts/giri/ritagli_AE.py\" >/dev/null; do sleep 60; done"
+step aspetta_ritagli bash -c "while pgrep -f \"python3 scripts/giri/[r]itagli_AE.py\" >/dev/null; do sleep 60; done"
 step ritagli python3 scripts/giri/ritagli_AE.py $S/webAD/plantcare.onnx $S/webAD/readers.json
 step cartelle bash -c 'for d in vAE vAE_distillato; do mkdir -p /dev/shm/$d; [ -e models/$d ] || ln -s /dev/shm/$d models/$d; done; mkdir -p models/vAEd'
 step manifest python3 -c "
