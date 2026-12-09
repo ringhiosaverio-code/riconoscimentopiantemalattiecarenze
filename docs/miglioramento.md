@@ -801,6 +801,47 @@ punti, foto dell'utente invariate; in cambio i sintomi piccoli inquadrati da vic
 macchia grassa) sono riconosciuti molto meglio e sulle foto intere le altre misure salgono o restano uguali.
 Modello web: lettori di AE, carenze di Y, ramo riaddestrato v21, spinta 'sana' 0,2 (`scripts/giri/pubblicaAE.sh`).
 
+## 30. Giro AF: agrumi in campo con cocciniglie, cotonello e fumaggine da iNaturalist (09/12/2026) - rispetta le regole, in pubblicazione
+
+L'utente non ha foto di campo da dare: le foto si cercano in rete. Fonte: osservazioni di iNaturalist con licenza
+aperta (CC0, CC BY, CC BY-NC; al massimo 8 osservazioni per autore), in tre ricerche: cocciniglie (Coccoidea) con
+"citrus", "limone", "arancio"... nella descrizione o nei tag; agrumi (genere Citrus) con "cocciniglia", "fumaggine",
+"melata", "sooty"...; funghi della fumaggine (Capnodiaceae) con "citrus", "limone"... Saltate le osservazioni già
+presenti in altre fonti (`scripts/import_cocciniglie_agrumi.py`). 2.775 candidate. Molte cocciniglie
+erano su edera, eucalipto o papaya: il lettore della coltura (agrumi almeno 0,3) le ha ridotte a 327, e il
+controllo a vista ha dato lo stesso giudizio. CLIP ha ordinato le candidate (in alto foglie di agrumi sulla pianta con
+insetti e patina nera, in basso primi piani di un insetto, frutti, piante intere), tenendo conto anche della
+somiglianza con le foto dell'utente; le foto dell'utente servono solo a quest'ordine e non entrano mai
+nell'addestramento.
+
+Controllo a vista, foto per foto, su fogli di miniature e poi più grandi per i dubbi (`scripts/giri/verificate_AF.py`):
+scartate le foto in cui l'insetto non si vede alla dimensione letta dal modello, le foglie staccate su fondo
+uniforme, le foto al microscopio, i primi piani di un solo insetto e i doppioni (dhash). Restano 236 foto di rami,
+foglie e frutti sulla pianta, spesso in controluce (`configs/verificate_AF.json`, fonte `agrumi_campo`, peso 3):
+122 cocciniglie (danno), 110 cotonello (Icerya, pseudococcidi, ortezie), 4 fumaggine. L'insetto si aggiunge solo
+quando la specie è già nel lettore degli insetti, la coltura solo quando la ricerca la indica e il modello la
+conferma. Divise per autore della foto: 192 addestramento, 26 validazione, 18 prova. Riaddestrati malattie,
+insetti e coltura (`scripts/giri/pipelineAF.sh`).
+
+| | v23 (AE) | AF |
+|---|---|---|
+| Foto di prova (manifest Z): coltura / malattie / insetti | 94,3 / 89,1 / 72,6 | 94,4 / 89,1 / 72,3 |
+| Foto di campo (tutte tranne PlantVillage e IP102): coltura / malattie / insetti | 93,9 / 88,6 / 89,4 | 93,9 / 88,5 / 89,3 |
+| PlantDoc e contributi: coltura / malattie | 93,2 / 81,7 | 92,7 / 81,9 |
+| Prove del Sud (inat_sud, inat_med, inat_calabria, danni, verificate): coltura / malattie / insetti | 93,8 / 85,1 / 84,5 | 93,8 / **86,0** / 84,1 |
+| Agrumi in campo, 18 foto di prova nuove: malattie | 77,8 (14/18) | 83,3 (15/18) |
+| Ritagli delle foto di prova: coltura / malattie / insetti | 99,1 / 97,0 / 89,8 | 99,3 / 97,2 / 88,0 |
+| ECE malattie / insetti / coltura (prime risposte) | 2,4 / 4,9 / 1,1% | **2,0** / 4,8 / 1,0% |
+| Foto dell'utente giuste (una sola vista) | 1/6 | 1/6 |
+
+Il modello rispetta le regole: sul test di campo nessun lettore perde più di 1 punto (PlantDoc coltura -0,4),
+le malattie del Sud recuperano la perdita del giro AE (+0,9, verificate +5,4), la calibrazione migliora, il test
+complessivo resta uguale. Insetti del Sud -0,4 (circa 2 foto su 560). Le 18 foto di prova nuove sono poche: una
+foto in più giusta vale 5,6 punti. La fumaggine resta il punto debole (4 foto sole: in rete quasi tutte le foto di
+fumaggine sugli agrumi sono primi piani di foglie staccate). Sulle foto dell'utente, con una sola vista: limone con
+cocciniglie e fumaggine, cocciniglie 29% -> 40% (avocado resta prima coltura, limone 3% -> 14%); la seconda foto
+resta "sana" e la coltura passa da limone ad arancio. I lettori sono in `models/vAFd`.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
