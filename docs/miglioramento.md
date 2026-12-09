@@ -773,6 +773,29 @@ sovrapposti (griglia 3×3, lato metà del lato corto).
   visti da vicino. Rimedio previsto: nel prossimo riaddestramento aggiungere ritagli ingranditi delle foto di
   fumaggine e cocciniglie verificate.
 
+## 29. Giro AE: ritagli ingranditi dei sintomi piccoli (09/12/2026) - non pubblicato
+
+Dalle sole foto di addestramento del giro AD, 9 riquadri per foto (griglia 3x3, lato metà del lato corto), scelti
+con la v22 (`scripts/giri/ritagli_AE.py`, `scripts/giri/pipelineAE.sh`): fumaggine, cocciniglie (danno),
+cocciniglia rossa, macchia grassa, 13 specie di cocciniglie e agrumi sani. 5.818 ritagli di addestramento (fonte
+`ritagli`, peso 2), 805 ritagli delle foto di prova solo per misurare. Riaddestrati malattie, insetti e coltura.
+
+| | v22 (AD) | AE |
+|---|---|---|
+| Foto di prova (manifest Z): coltura / malattie / insetti | 94,1 / 89,0 / 72,4 | 94,3 / 89,1 / 72,6 |
+| Foto di campo: coltura / malattie / insetti | 93,6 / 87,7 / 89,0 | 93,9 / 87,9 / 89,4 |
+| Prove del Sud (inat_sud, inat_med, inat_calabria, danni, verificate): coltura / malattie / insetti | 93,4 / 85,7 / 83,6 | 93,8 / **85,1** / 84,5 |
+| Ritagli delle foto di prova: coltura / malattie / insetti | 94,1 / 86,2 / 85,6 | 99,1 / 97,0 / 89,8 |
+| ECE malattie (prime risposte) | 1,8% | 2,4% |
+| Foto dell'utente giuste | 1/6 | 1/6 |
+
+Sui ritagli di prova: cocciniglie (danno) 73% -> 95%, cocciniglia rossa 72% -> 97%, fumaggine 88% -> 96%, macchia
+grassa 90% -> 100%, agrumi sani 99% -> 99% (nessun falso allarme in più). Ma sulle foto intere del Sud le malattie
+scendono di 0,6 punti (circa 6 foto su 948: la regola chiede che migliorino) e la foto dell'utente (limone in
+controluce con cocciniglie e fumaggine) resta "sana"; nei riquadri resta "macchia grassa". I ritagli vengono quasi
+tutti da foto di foglie staccate su fondo bianco (dataset del limone) o da foto ravvicinate di iNaturalist: non
+somigliano a foglie in controluce sulla pianta. Non pubblicato. I lettori restano in `models/vAEd`.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
