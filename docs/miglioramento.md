@@ -801,7 +801,7 @@ punti, foto dell'utente invariate; in cambio i sintomi piccoli inquadrati da vic
 macchia grassa) sono riconosciuti molto meglio e sulle foto intere le altre misure salgono o restano uguali.
 Modello web: lettori di AE, carenze di Y, ramo riaddestrato v21, spinta 'sana' 0,2 (`scripts/giri/pubblicaAE.sh`).
 
-## 30. Giro AF: agrumi in campo con cocciniglie, cotonello e fumaggine da iNaturalist (09/12/2026) - rispetta le regole, in pubblicazione
+## 30. Giro AF: agrumi in campo con cocciniglie, cotonello e fumaggine da iNaturalist (09/12/2026) - pubblicato (v24)
 
 L'utente non ha foto di campo da dare: le foto si cercano in rete. Fonte: osservazioni di iNaturalist con licenza
 aperta (CC0, CC BY, CC BY-NC; al massimo 8 osservazioni per autore), in tre ricerche: cocciniglie (Coccoidea) con
@@ -841,6 +841,19 @@ foto in più giusta vale 5,6 punti. La fumaggine resta il punto debole (4 foto s
 fumaggine sugli agrumi sono primi piani di foglie staccate). Sulle foto dell'utente, con una sola vista: limone con
 cocciniglie e fumaggine, cocciniglie 29% -> 40% (avocado resta prima coltura, limone 3% -> 14%); la seconda foto
 resta "sana" e la coltura passa da limone ad arancio. I lettori sono in `models/vAFd`.
+
+Nell'app (browser, con i riquadri dei sintomi), v23 -> AF sulle 6 foto dell'utente:
+- limone con cocciniglie e fumaggine: da "diagnosi non certa, cocciniglie 30%" a "problema riconosciuto: danno da
+  insetti 74%, cocciniglie 55%"; la coltura resta avocado (89% -> 62%, limone 17%);
+- limone con cocciniglie e fumaggine, seconda foto: macchia grassa 27% -> 24% (resta sbagliata), coltura limone
+  68% -> arancio 62% (peggiora);
+- limone con fumaggine 1: da aleurodidi 29% (fumaggine seconda) a fumaggine 25% prima risposta;
+- limone con fumaggine 3: fumaggine 20% -> 32%; limone con fumaggine 2: melanosi 50% in tutti e due (sbagliata);
+- carciofo con mine: giusta in tutti e due.
+Malattia giusta come prima risposta: 3/6 -> 4/6.
+
+**Pubblicato come v24** (09/12/2026): rispetta le regole. Modello web: lettori di AF, carenze di Y, ramo
+riaddestrato v21, spinta 'sana' 0,2 (`scripts/giri/pubblicaAF.sh`).
 
 ## Regole per accettare un nuovo modello
 
