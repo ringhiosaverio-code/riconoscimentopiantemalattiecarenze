@@ -60,7 +60,21 @@ BW_RIETICHETTA.update({n: A for n in ["5445174", "5445175", "5520930", "5520931"
 BW_RIETICHETTA.update({n: F for n in ["0177076", "1263007"]})
 OSPITE = {"citrus x limon": "citrus_limon", "citrus x sinensis": "citrus_sinensis", "citrus reticulata": "citrus_reticulata"}
 
-ARTICOLI = {}  # file del pannello -> malattia (compilato dopo averli guardati)
+MEL = "agml_citrusfruit:melanose"
+# figure di articoli aperti (CC BY): pannello -> malattia. 10.3390/s23208519 (fumaggine sulla chioma degli agrumi),
+# 10.3390/plants14121771 (melanosi del limone in campo: frutti, foglie, rametti; esclusi i pannelli di laboratorio),
+# 10.3389/fpls.2025.1686997 (pannello D: fumaggine su litchi)
+ARTICOLI = {
+    "PMC10610784_sensors_23_08519_g001_jpg_0.jpg": F,
+    "PMC12196801_plants_14_01771_g003_jpg_0.jpg": MEL,
+    "PMC12196801_plants_14_01771_g003_jpg_1.jpg": MEL,
+    "PMC12196801_plants_14_01771_g003_jpg_2.jpg": MEL,
+    "PMC12196801_plants_14_01771_g003_jpg_3.jpg": MEL,
+    "PMC12196801_plants_14_01771_g003_jpg_4.jpg": MEL,
+    "PMC12196801_plants_14_01771_g003_jpg_5.jpg": MEL,
+    "PMC12196801_plants_14_01771_g003_jpg_7.jpg": MEL,
+    "PMC12614459_fpls_16_1686997_g001_jpg_3.jpg": F,
+}
 
 
 def dhash(p):
@@ -128,8 +142,8 @@ def main():
         if d:
             scartate.append((nome, d)); continue
         out.append({"path": salva(src, "articolo_" + nome), "fonte": "agrumi_articoli", "doi": f["doi"],
-                    "url": f"https://doi.org/{f['doi']}", "licenza": f["licenza"], "didascalia": f["didascalia"][:300],
-                    "disease": dis, "pest": "", "pianta": ""})
+                    "url": f"https://doi.org/{f['doi']}", "licenza": f["licenza"] or "CC BY 4.0", "didascalia": f["didascalia"][:300],
+                    "disease": dis, "pest": "", "pianta": "citrus_limon" if f["doi"] == "10.3390/plants14121771" else ""})
     json.dump(out, open(ROOT / "configs" / "verificate_AG.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     from collections import Counter
     print(len(out), "voci:", Counter((o["fonte"], o["disease"]) for o in out))

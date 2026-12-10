@@ -1,0 +1,756 @@
+[
+ {
+  "path": "external/images/agrumi_ag/web_ArancioEFumaggine.jpg",
+  "fonte": "agrumi_web",
+  "url": "https://www.verdevero.it/cocciniglia/",
+  "licenza": "foto del sito, solo addestramento (non ridistribuita)",
+  "disease": "agml_lemon:Sooty Mould",
+  "pest": "",
+  "pianta": "citrus_sinensis"
+ },
+ {
+  "path": "external/images/agrumi_ag/web_Cocciniglia.jpg",
+  "fonte": "agrumi_web",
+  "url": "https://www.verdevero.it/cocciniglia/",
+  "licenza": "foto del sito, solo addestramento (non ridistribuita)",
+  "disease": "danno:cocciniglie",
+  "pest": "",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/agrumi_ag/web_CoccinigliaEZagare-1.jpg",
+  "fonte": "agrumi_web",
+  "url": "https://www.verdevero.it/cocciniglia/",
+  "licenza": "foto del sito, solo addestramento (non ridistribuita)",
+  "disease": "danno:cocciniglie",
+  "pest": "",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/agrumi_ag/web_cocciniglia-degli-agrumi-rg8vzpry9itwcp36jgn54zyeodje0wpkpca25nuhrk.jpg",
+  "fonte": "agrumi_web",
+  "url": "https://www.verdevero.it/cocciniglia/",
+  "licenza": "foto del sito, solo addestramento (non ridistribuita)",
+  "disease": "danno:cocciniglie",
+  "pest": "",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/agrumi_ag/web_afidi-limone-lemon-aphid.jpg",
+  "fonte": "agrumi_web",
+  "url": "https://www.coltivobio.com/malattie-insetti-del-limone-riconoscimento-immagini/",
+  "licenza": "foto del sito, solo addestramento (non ridistribuita)",
+  "disease": "danno:afidi",
+  "pest": "",
+  "pianta": "citrus_limon"
+ },
+ {
+  "path": "external/images/agrumi_ag/web_aleurocanthus-aleurodide-spinoso-agrumi-limone.jpg",
+  "fonte": "agrumi_web",
+  "url": "https://www.coltivobio.com/malattie-insetti-del-limone-riconoscimento-immagini/",
+  "licenza": "foto del sito, solo addestramento (non ridistribuita)",
+  "disease": "danno:aleurodidi",
+  "pest": "inat:aleurocanthus_spiniferus",
+  "pianta": "citrus_limon"
+ },
+ {
+  "path": "external/images/agrumi_ag/web_anthracnose-of-citrus-citrus-1576506360.jpg",
+  "fonte": "agrumi_web",
+  "url": "https://www.coltivobio.com/malattie-insetti-del-limone-riconoscimento-immagini/",
+  "licenza": "foto del sito, solo addestramento (non ridistribuita)",
+  "disease": "citrus_anthracnose",
+  "pest": "",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/agrumi_ag/web_cocciniglia-bassa-agrumi.jpg",
+  "fonte": "agrumi_web",
+  "url": "https://www.coltivobio.com/malattie-insetti-del-limone-riconoscimento-immagini/",
+  "licenza": "foto del sito, solo addestramento (non ridistribuita)",
+  "disease": "danno:cocciniglie",
+  "pest": "",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/agrumi_ag/web_cocciniglia-cotonosa-limone-e1754944967875.jpg",
+  "fonte": "agrumi_web",
+  "url": "https://www.coltivobio.com/malattie-insetti-del-limone-riconoscimento-immagini/",
+  "licenza": "foto del sito, solo addestramento (non ridistribuita)",
+  "disease": "danno:cotonello",
+  "pest": "inat:icerya_purchasi",
+  "pianta": "citrus_limon"
+ },
+ {
+  "path": "external/images/agrumi_ag/web_coupe-branche.jpg",
+  "fonte": "agrumi_web",
+  "url": "https://www.coltivobio.com/malattie-insetti-del-limone-riconoscimento-immagini/",
+  "licenza": "foto del sito, solo addestramento (non ridistribuita)",
+  "disease": "lit:plenodomus_tracheiphilus",
+  "pest": "",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/agrumi_ag/web_eleurodide-fioccoso.jpg",
+  "fonte": "agrumi_web",
+  "url": "https://www.coltivobio.com/malattie-insetti-del-limone-riconoscimento-immagini/",
+  "licenza": "foto del sito, solo addestramento (non ridistribuita)",
+  "disease": "danno:aleurodidi",
+  "pest": "inat:aleurothrixus_floccosus",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/agrumi_ag/web_minatrice-serpentina-agrumi.jpg",
+  "fonte": "agrumi_web",
+  "url": "https://www.coltivobio.com/malattie-insetti-del-limone-riconoscimento-immagini/",
+  "licenza": "foto del sito, solo addestramento (non ridistribuita)",
+  "disease": "agml_citrusuat:Citrus_leafminer",
+  "pest": "inat:phyllocnistis_citrella",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/agrumi_ag/web_oozing-trunk-scaled-1.jpg",
+  "fonte": "agrumi_web",
+  "url": "https://www.coltivobio.com/malattie-insetti-del-limone-riconoscimento-immagini/",
+  "licenza": "foto del sito, solo addestramento (non ridistribuita)",
+  "disease": "phytophthora:colletto",
+  "pest": "",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/agrumi_ag/bugwood_5120005.jpg",
+  "fonte": "agrumi_bugwood",
+  "url": "https://www.insectimages.org/browse/detail.cfm?imgnum=5120005",
+  "autore": "United States National Collection of Scale Insects Photographs , USDA Agricultural Research Service, Bugwood.org",
+  "licenza": "Bugwood.org, uso non commerciale con citazione",
+  "taxon": "Aonidiella citrina",
+  "disease": "danno:cocciniglie",
+  "pest": "",
+  "pianta": "citrus_sinensis"
+ },
+ {
+  "path": "external/images/agrumi_ag/bugwood_1635264.jpg",
+  "fonte": "agrumi_bugwood",
+  "url": "https://www.insectimages.org/browse/detail.cfm?imgnum=1635264",
+  "autore": "John .A. Davidson, Univ. Md, College Pk, Bugwood.org",
+  "licenza": "Bugwood.org, uso non commerciale con citazione",
+  "taxon": "Chrysomphalus aonidum",
+  "disease": "danno:cocciniglie",
+  "pest": "",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/agrumi_ag/bugwood_1635265.jpg",
+  "fonte": "agrumi_bugwood",
+  "url": "https://www.insectimages.org/browse/detail.cfm?imgnum=1635265",
+  "autore": "John .A. Davidson, Univ. Md, College Pk, Bugwood.org",
+  "licenza": "Bugwood.org, uso non commerciale con citazione",
+  "taxon": "Chrysomphalus aonidum",
+  "disease": "danno:cocciniglie",
+  "pest": "",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/agrumi_ag/bugwood_5449499.jpg",
+  "fonte": "agrumi_bugwood",
+  "url": "https://www.insectimages.org/browse/detail.cfm?imgnum=5449499",
+  "autore": "Pedro Torrent Chocarro, Bugwood.org",
+  "licenza": "Bugwood.org, uso non commerciale con citazione",
+  "taxon": "Chrysomphalus aonidum",
+  "disease": "danno:cocciniglie",
+  "pest": "",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/agrumi_ag/bugwood_5447491.jpg",
+  "fonte": "agrumi_bugwood",
+  "url": "https://www.insectimages.org/browse/detail.cfm?imgnum=5447491",
+  "autore": "Pedro Torrent Chocarro, Bugwood.org",
+  "licenza": "Bugwood.org, uso non commerciale con citazione",
+  "taxon": "Chrysomphalus aonidum",
+  "disease": "danno:cocciniglie",
+  "pest": "",
+  "pianta": "citrus_sinensis"
+ },
+ {
+  "path": "external/images/agrumi_ag/bugwood_1635086.jpg",
+  "fonte": "agrumi_bugwood",
+  "url": "https://www.insectimages.org/browse/detail.cfm?imgnum=1635086",
+  "autore": "John .A. Davidson, Univ. Md, College Pk, Bugwood.org",
+  "licenza": "Bugwood.org, uso non commerciale con citazione",
+  "taxon": "Lepidosaphes gloverii",
+  "disease": "danno:cocciniglie",
+  "pest": "",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/agrumi_ag/bugwood_1635087.jpg",
+  "fonte": "agrumi_bugwood",
+  "url": "https://www.insectimages.org/browse/detail.cfm?imgnum=1635087",
+  "autore": "John .A. Davidson, Univ. Md, College Pk, Bugwood.org",
+  "licenza": "Bugwood.org, uso non commerciale con citazione",
+  "taxon": "Lepidosaphes gloverii",
+  "disease": "danno:cocciniglie",
+  "pest": "",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/agrumi_ag/bugwood_1635088.jpg",
+  "fonte": "agrumi_bugwood",
+  "url": "https://www.insectimages.org/browse/detail.cfm?imgnum=1635088",
+  "autore": "John .A. Davidson, Univ. Md, College Pk, Bugwood.org",
+  "licenza": "Bugwood.org, uso non commerciale con citazione",
+  "taxon": "Lepidosaphes gloverii",
+  "disease": "danno:cocciniglie",
+  "pest": "",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/agrumi_ag/bugwood_1635089.jpg",
+  "fonte": "agrumi_bugwood",
+  "url": "https://www.insectimages.org/browse/detail.cfm?imgnum=1635089",
+  "autore": "John .A. Davidson, Univ. Md, College Pk, Bugwood.org",
+  "licenza": "Bugwood.org, uso non commerciale con citazione",
+  "taxon": "Lepidosaphes gloverii",
+  "disease": "danno:cocciniglie",
+  "pest": "",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/agrumi_ag/bugwood_5112024.jpg",
+  "fonte": "agrumi_bugwood",
+  "url": "https://www.insectimages.org/browse/detail.cfm?imgnum=5112024",
+  "autore": "United States National Collection of Scale Insects Photographs , USDA Agricultural Research Service, Bugwood.org",
+  "licenza": "Bugwood.org, uso non commerciale con citazione",
+  "taxon": "Coccus pseudomagnoliarum",
+  "disease": "danno:cocciniglie",
+  "pest": "",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/agrumi_ag/bugwood_5112025.jpg",
+  "fonte": "agrumi_bugwood",
+  "url": "https://www.insectimages.org/browse/detail.cfm?imgnum=5112025",
+  "autore": "United States National Collection of Scale Insects Photographs , USDA Agricultural Research Service, Bugwood.org",
+  "licenza": "Bugwood.org, uso non commerciale con citazione",
+  "taxon": "Coccus pseudomagnoliarum",
+  "disease": "danno:cocciniglie",
+  "pest": "",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/agrumi_ag/bugwood_5112026.jpg",
+  "fonte": "agrumi_bugwood",
+  "url": "https://www.insectimages.org/browse/detail.cfm?imgnum=5112026",
+  "autore": "United States National Collection of Scale Insects Photographs , USDA Agricultural Research Service, Bugwood.org",
+  "licenza": "Bugwood.org, uso non commerciale con citazione",
+  "taxon": "Coccus pseudomagnoliarum",
+  "disease": "danno:cocciniglie",
+  "pest": "",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/agrumi_ag/bugwood_5112029.jpg",
+  "fonte": "agrumi_bugwood",
+  "url": "https://www.insectimages.org/browse/detail.cfm?imgnum=5112029",
+  "autore": "United States National Collection of Scale Insects Photographs , USDA Agricultural Research Service, Bugwood.org",
+  "licenza": "Bugwood.org, uso non commerciale con citazione",
+  "taxon": "Coccus pseudomagnoliarum",
+  "disease": "danno:cocciniglie",
+  "pest": "",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/agrumi_ag/bugwood_5439638.jpg",
+  "fonte": "agrumi_bugwood",
+  "url": "https://www.insectimages.org/browse/detail.cfm?imgnum=5439638",
+  "autore": "Chazz Hesselein, Alabama Cooperative Extension System, Bugwood.org",
+  "licenza": "Bugwood.org, uso non commerciale con citazione",
+  "taxon": "Aleurocanthus woglumi",
+  "disease": "danno:aleurodidi",
+  "pest": "",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/agrumi_ag/bugwood_5439641.jpg",
+  "fonte": "agrumi_bugwood",
+  "url": "https://www.insectimages.org/browse/detail.cfm?imgnum=5439641",
+  "autore": "Chazz Hesselein, Alabama Cooperative Extension System, Bugwood.org",
+  "licenza": "Bugwood.org, uso non commerciale con citazione",
+  "taxon": "Aleurocanthus woglumi",
+  "disease": "danno:aleurodidi",
+  "pest": "",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/agrumi_ag/bugwood_5439642.jpg",
+  "fonte": "agrumi_bugwood",
+  "url": "https://www.insectimages.org/browse/detail.cfm?imgnum=5439642",
+  "autore": "Chazz Hesselein, Alabama Cooperative Extension System, Bugwood.org",
+  "licenza": "Bugwood.org, uso non commerciale con citazione",
+  "taxon": "Aleurocanthus woglumi",
+  "disease": "danno:aleurodidi",
+  "pest": "",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/agrumi_ag/bugwood_5439643.jpg",
+  "fonte": "agrumi_bugwood",
+  "url": "https://www.insectimages.org/browse/detail.cfm?imgnum=5439643",
+  "autore": "Chazz Hesselein, Alabama Cooperative Extension System, Bugwood.org",
+  "licenza": "Bugwood.org, uso non commerciale con citazione",
+  "taxon": "Aleurocanthus woglumi",
+  "disease": "danno:aleurodidi",
+  "pest": "",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/agrumi_ag/bugwood_5439644.jpg",
+  "fonte": "agrumi_bugwood",
+  "url": "https://www.insectimages.org/browse/detail.cfm?imgnum=5439644",
+  "autore": "Chazz Hesselein, Alabama Cooperative Extension System, Bugwood.org",
+  "licenza": "Bugwood.org, uso non commerciale con citazione",
+  "taxon": "Aleurocanthus woglumi",
+  "disease": "danno:aleurodidi",
+  "pest": "",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/agrumi_ag/bugwood_5384434.jpg",
+  "fonte": "agrumi_bugwood",
+  "url": "https://www.insectimages.org/browse/detail.cfm?imgnum=5384434",
+  "autore": "Natalie Hummel, Louisiana State University AgCenter, Bugwood.org",
+  "licenza": "Bugwood.org, uso non commerciale con citazione",
+  "taxon": "Aleurocanthus woglumi",
+  "disease": "danno:aleurodidi",
+  "pest": "",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/aonidiella_aurantii/5485856.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cocciniglie",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/lepidosaphes_beckii/5118093.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cocciniglie",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/coccus_hesperidum/5122084.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cocciniglie",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/coccus_hesperidum/5122085.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cocciniglie",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/ceroplastes_sinensis/5114006.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cocciniglie",
+  "pianta": "citrus_limon"
+ },
+ {
+  "path": "external/images/bugwood/icerya_purchasi/5521104.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/icerya_purchasi/5521106.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/icerya_purchasi/5511812.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": "citrus_limon"
+ },
+ {
+  "path": "external/images/bugwood/icerya_purchasi/5511813.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": "citrus_limon"
+ },
+ {
+  "path": "external/images/bugwood/icerya_purchasi/5597490.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": "citrus_limon"
+ },
+ {
+  "path": "external/images/bugwood/icerya_purchasi/5597491.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": "citrus_limon"
+ },
+ {
+  "path": "external/images/bugwood/icerya_purchasi/5597492.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": "citrus_limon"
+ },
+ {
+  "path": "external/images/bugwood/icerya_purchasi/5597493.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": "citrus_limon"
+ },
+ {
+  "path": "external/images/bugwood/icerya_purchasi/5597494.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": "citrus_limon"
+ },
+ {
+  "path": "external/images/bugwood/icerya_purchasi/5597495.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": "citrus_limon"
+ },
+ {
+  "path": "external/images/bugwood/icerya_purchasi/5597496.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": "citrus_limon"
+ },
+ {
+  "path": "external/images/bugwood/icerya_purchasi/5597497.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": "citrus_limon"
+ },
+ {
+  "path": "external/images/bugwood/icerya_purchasi/5597498.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": "citrus_limon"
+ },
+ {
+  "path": "external/images/bugwood/icerya_purchasi/5597499.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": "citrus_limon"
+ },
+ {
+  "path": "external/images/bugwood/icerya_purchasi/5623817.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": "citrus_limon"
+ },
+ {
+  "path": "external/images/bugwood/icerya_purchasi/5523332.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/icerya_purchasi/5523334.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/icerya_purchasi/5523338.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/icerya_purchasi/5523339.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/icerya_purchasi/5523340.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/icerya_purchasi/5523341.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/icerya_purchasi/5523342.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/icerya_purchasi/5523343.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/icerya_purchasi/5523344.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/icerya_purchasi/5633890.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/icerya_purchasi/5633891.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/planococcus_citri/5574654.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/planococcus_citri/5574655.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/planococcus_citri/5574656.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/planococcus_citri/5574657.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/planococcus_citri/5574658.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/planococcus_citri/5574659.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/planococcus_citri/5574660.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/planococcus_citri/5574661.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:cotonello",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/aleurothrixus_floccosus/5445174.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:aleurodidi",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/aleurothrixus_floccosus/5445175.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:aleurodidi",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/aleurothrixus_floccosus/5520930.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:aleurodidi",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/aleurothrixus_floccosus/5520931.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:aleurodidi",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/aleurothrixus_floccosus/5520932.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:aleurodidi",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/aleurothrixus_floccosus/5393369.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "danno:aleurodidi",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/aleurocanthus_spiniferus/0177076.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "agml_lemon:Sooty Mould",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/bugwood/aleurocanthus_spiniferus/1263007.jpg",
+  "rietichetta": true,
+  "fonte": "bugwood",
+  "disease": "agml_lemon:Sooty Mould",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/agrumi_ag/articolo_PMC10610784_sensors_23_08519_g001_jpg_0.jpg",
+  "fonte": "agrumi_articoli",
+  "doi": "10.3390/s23208519",
+  "url": "https://doi.org/10.3390/s23208519",
+  "licenza": "CC BY 4.0",
+  "didascalia": "Sooty mold infection build-up on the surface of citrus leaves.",
+  "disease": "agml_lemon:Sooty Mould",
+  "pest": "",
+  "pianta": ""
+ },
+ {
+  "path": "external/images/agrumi_ag/articolo_PMC12196801_plants_14_01771_g003_jpg_0.jpg",
+  "fonte": "agrumi_articoli",
+  "doi": "10.3390/plants14121771",
+  "url": "https://doi.org/10.3390/plants14121771",
+  "licenza": "CC BY 4.0",
+  "didascalia": "Symptomatology and pathogenicity assessment of citrus melanose caused by D. citri. (A,B) Field symptoms on fruits with characteristic melanized punctate lesions (0.3–1 mm diam). (C,D) Leaf lesions under natural infection. (E,F) Twigs symptoms observed in orchard conditions. (G) Artificially inoculat",
+  "disease": "agml_citrusfruit:melanose",
+  "pest": "",
+  "pianta": "citrus_limon"
+ },
+ {
+  "path": "external/images/agrumi_ag/articolo_PMC12196801_plants_14_01771_g003_jpg_1.jpg",
+  "fonte": "agrumi_articoli",
+  "doi": "10.3390/plants14121771",
+  "url": "https://doi.org/10.3390/plants14121771",
+  "licenza": "CC BY 4.0",
+  "didascalia": "Symptomatology and pathogenicity assessment of citrus melanose caused by D. citri. (A,B) Field symptoms on fruits with characteristic melanized punctate lesions (0.3–1 mm diam). (C,D) Leaf lesions under natural infection. (E,F) Twigs symptoms observed in orchard conditions. (G) Artificially inoculat",
+  "disease": "agml_citrusfruit:melanose",
+  "pest": "",
+  "pianta": "citrus_limon"
+ },
+ {
+  "path": "external/images/agrumi_ag/articolo_PMC12196801_plants_14_01771_g003_jpg_2.jpg",
+  "fonte": "agrumi_articoli",
+  "doi": "10.3390/plants14121771",
+  "url": "https://doi.org/10.3390/plants14121771",
+  "licenza": "CC BY 4.0",
+  "didascalia": "Symptomatology and pathogenicity assessment of citrus melanose caused by D. citri. (A,B) Field symptoms on fruits with characteristic melanized punctate lesions (0.3–1 mm diam). (C,D) Leaf lesions under natural infection. (E,F) Twigs symptoms observed in orchard conditions. (G) Artificially inoculat",
+  "disease": "agml_citrusfruit:melanose",
+  "pest": "",
+  "pianta": "citrus_limon"
+ },
+ {
+  "path": "external/images/agrumi_ag/articolo_PMC12196801_plants_14_01771_g003_jpg_3.jpg",
+  "fonte": "agrumi_articoli",
+  "doi": "10.3390/plants14121771",
+  "url": "https://doi.org/10.3390/plants14121771",
+  "licenza": "CC BY 4.0",
+  "didascalia": "Symptomatology and pathogenicity assessment of citrus melanose caused by D. citri. (A,B) Field symptoms on fruits with characteristic melanized punctate lesions (0.3–1 mm diam). (C,D) Leaf lesions under natural infection. (E,F) Twigs symptoms observed in orchard conditions. (G) Artificially inoculat",
+  "disease": "agml_citrusfruit:melanose",
+  "pest": "",
+  "pianta": "citrus_limon"
+ },
+ {
+  "path": "external/images/agrumi_ag/articolo_PMC12196801_plants_14_01771_g003_jpg_4.jpg",
+  "fonte": "agrumi_articoli",
+  "doi": "10.3390/plants14121771",
+  "url": "https://doi.org/10.3390/plants14121771",
+  "licenza": "CC BY 4.0",
+  "didascalia": "Symptomatology and pathogenicity assessment of citrus melanose caused by D. citri. (A,B) Field symptoms on fruits with characteristic melanized punctate lesions (0.3–1 mm diam). (C,D) Leaf lesions under natural infection. (E,F) Twigs symptoms observed in orchard conditions. (G) Artificially inoculat",
+  "disease": "agml_citrusfruit:melanose",
+  "pest": "",
+  "pianta": "citrus_limon"
+ },
+ {
+  "path": "external/images/agrumi_ag/articolo_PMC12196801_plants_14_01771_g003_jpg_5.jpg",
+  "fonte": "agrumi_articoli",
+  "doi": "10.3390/plants14121771",
+  "url": "https://doi.org/10.3390/plants14121771",
+  "licenza": "CC BY 4.0",
+  "didascalia": "Symptomatology and pathogenicity assessment of citrus melanose caused by D. citri. (A,B) Field symptoms on fruits with characteristic melanized punctate lesions (0.3–1 mm diam). (C,D) Leaf lesions under natural infection. (E,F) Twigs symptoms observed in orchard conditions. (G) Artificially inoculat",
+  "disease": "agml_citrusfruit:melanose",
+  "pest": "",
+  "pianta": "citrus_limon"
+ },
+ {
+  "path": "external/images/agrumi_ag/articolo_PMC12196801_plants_14_01771_g003_jpg_7.jpg",
+  "fonte": "agrumi_articoli",
+  "doi": "10.3390/plants14121771",
+  "url": "https://doi.org/10.3390/plants14121771",
+  "licenza": "CC BY 4.0",
+  "didascalia": "Symptomatology and pathogenicity assessment of citrus melanose caused by D. citri. (A,B) Field symptoms on fruits with characteristic melanized punctate lesions (0.3–1 mm diam). (C,D) Leaf lesions under natural infection. (E,F) Twigs symptoms observed in orchard conditions. (G) Artificially inoculat",
+  "disease": "agml_citrusfruit:melanose",
+  "pest": "",
+  "pianta": "citrus_limon"
+ },
+ {
+  "path": "external/images/agrumi_ag/articolo_PMC12614459_fpls_16_1686997_g001_jpg_3.jpg",
+  "fonte": "agrumi_articoli",
+  "doi": "10.3389/fpls.2025.1686997",
+  "url": "https://doi.org/10.3389/fpls.2025.1686997",
+  "licenza": "CC BY 4.0",
+  "didascalia": "Litchi pests and diseases. (A) Dasineura (B) Anthracnose (C) Algal spot (D) Sooty mold (E) Ulcer disease.",
+  "disease": "agml_lemon:Sooty Mould",
+  "pest": "",
+  "pianta": ""
+ }
+]
