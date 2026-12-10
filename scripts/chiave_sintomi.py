@@ -1,5 +1,6 @@
 """Chiave dei sintomi (configs/chiave_sintomi.yaml) per l'app: controlla le etichette contro i lettori pubblicati e
-scrive app/data/chiave_sintomi.json (segni, domande sulla coltura, regola della melata). Le classi assenti dal modello restano nel file (l'app le salta e usa gli
+scrive app/data/chiave_sintomi.json (segni, domande sulla coltura, regola della melata, danni attribuiti
+all'insetto giusto). Le classi assenti dal modello restano nel file (l'app le salta e usa gli
 insetti collegati): così la chiave è pronta per le classi del giro successivo.
 
 Uso: python scripts/chiave_sintomi.py
@@ -38,7 +39,18 @@ def costruisci(readers_path=ROOT / "app/data/readers.json", out=ROOT / "app/data
     for c in m.get("insetti", []):
         if c not in lab.get("pest", set()):
             avvisi.append(f"melata: insetto {c} non nel modello")
-    json.dump({"segni": cfg["segni"], "coltura": cfg.get("coltura", []), "melata": m},
+    for t in cfg.get("trasferimenti", []):
+        for c in (t["da"], t["a"]):
+            if c not in lab["disease"]:
+                avvisi.append(f"trasferimento: classe {c} non nel modello")
+        for c in t.get("insetti", []):
+            if c not in lab.get("pest", set()):
+                avvisi.append(f"trasferimento: insetto {c} non nel modello")
+        for c in t.get("colture", []):
+            if c not in lab["plant"]:
+                avvisi.append(f"trasferimento: coltura {c} non nel lettore della coltura")
+    json.dump({"segni": cfg["segni"], "coltura": cfg.get("coltura", []), "melata": m,
+               "trasferimenti": cfg.get("trasferimenti", [])},
               open(out, "w", encoding="utf-8"), ensure_ascii=False)
     return avvisi
 

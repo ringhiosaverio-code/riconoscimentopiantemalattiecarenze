@@ -6,6 +6,9 @@
    3. Melata: cocciniglie molli, cotonello, aleurodidi, afidi e psille producono melata, su cui cresce la fumaggine;
       se il lettore degli insetti li vede, la fumaggine diventa più probabile (le cocciniglie a scudetto non fanno
       melata e non contano). Non si applica se la prima risposta è già la colonia dell'insetto (la causa da curare).
+   4. Danno attribuito all'insetto giusto: una classe generica passa a quella della coltura se la coltura è nota o
+      il lettore degli insetti vede l'insetto (mine serpentine sugli agrumi: minatrice degli agrumi, non mosche
+      minatrici, che sugli agrumi non ci sono).
    Funzioni pure su vettori di probabilità: le usa app.js e le provano i test con node. */
 (function (root) {
   'use strict';
@@ -102,7 +105,24 @@
     return { disease: norm(pDisease.map(function (x, i) { return ks.indexOf(i) >= 0 ? x * f : x; })), indizio: e, applicata: true };
   }
 
+  // trasferimenti (cfg = lista): la probabilità della classe "da" passa tutta alla classe "a" se la coltura è tra
+  // quelle indicate o se gli insetti indicati superano la soglia nel lettore degli insetti
+  function applicaTrasferimenti(cfg, pDisease, dLabels, pPest, pLabels, crop) {
+    var p = pDisease.slice(), fatti = [];
+    (cfg || []).forEach(function (t) {
+      var da = dLabels.indexOf(t.da), a = dLabels.indexOf(t.a);
+      if (da < 0 || a < 0 || p[da] <= 0) return;
+      var ins = pPest ? somma(indici(pLabels, t.insetti).map(function (i) { return pPest[i]; })) : 0;
+      var perColtura = !!crop && (t.colture || []).indexOf(crop) >= 0;
+      if (!perColtura && ins < (t.soglia || 0.5)) return;
+      fatti.push({ da: t.da, a: t.a, quota: p[da], insetto: ins, coltura: perColtura, nota: t.nota || '' });
+      p[a] += p[da]; p[da] = 0;
+    });
+    return { disease: p, fatti: fatti };
+  }
+
   var api = { incerto: incerto, domandaDecisiva: domandaDecisiva, domandaColtura: domandaColtura,
-              applicaColtura: applicaColtura, indizioMelata: indizioMelata, applicaMelata: applicaMelata };
+              applicaColtura: applicaColtura, indizioMelata: indizioMelata, applicaMelata: applicaMelata,
+              applicaTrasferimenti: applicaTrasferimenti };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Domande = api;
 })(this);

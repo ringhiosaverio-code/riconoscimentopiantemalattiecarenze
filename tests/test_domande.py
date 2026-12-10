@@ -1,4 +1,5 @@
-"""Domande da agronomo (app/domande.js): domanda decisiva, domande sulla coltura, regola della melata."""
+"""Domande da agronomo (app/domande.js): domanda decisiva, domande sulla coltura, regola della melata, danno
+attribuito all'insetto giusto."""
 import json
 import shutil
 import subprocess
@@ -79,6 +80,25 @@ def test_melata_alza_la_fumaggine_solo_con_indizio_e_coltura_compatibile():
     assert js(f"Q.indizioMelata({json.dumps(MEL)}, {json.dumps(p)}, {json.dumps(DLAB)}, null, [])") == pytest.approx(0.05)
 
 
+TRASF = [{"da": "mine_mosche", "a": "minatrice_agrumi", "colture": ["citrus_limon"], "insetti": ["phyllocnistis"],
+          "soglia": 0.5, "nota": "n"}]
+DL = ["mine_mosche", "minatrice_agrumi", "sana"]
+
+
+def test_mine_sugli_agrumi_passano_alla_minatrice_degli_agrumi():
+    # il lettore degli insetti vede la minatrice degli agrumi: tutta la quota passa
+    r = js(f"Q.applicaTrasferimenti({json.dumps(TRASF)}, [0.6, 0.1, 0.3], {json.dumps(DL)}, [0.8, 0.2], "
+           f"['phyllocnistis', 'liriomyza'], null)")
+    assert r["disease"] == pytest.approx([0.0, 0.7, 0.3]) and r["fatti"][0]["coltura"] is False
+    # coltura agrumi nota: passa anche senza il lettore degli insetti
+    r = js(f"Q.applicaTrasferimenti({json.dumps(TRASF)}, [0.6, 0.1, 0.3], {json.dumps(DL)}, null, [], 'citrus_limon')")
+    assert r["disease"] == pytest.approx([0.0, 0.7, 0.3]) and r["fatti"][0]["coltura"] is True
+    # carciofo con Liriomyza: nessun cambio
+    r = js(f"Q.applicaTrasferimenti({json.dumps(TRASF)}, [0.6, 0.1, 0.3], {json.dumps(DL)}, [0.1, 0.9], "
+           f"['phyllocnistis', 'liriomyza'], 'cynara_cardunculus')")
+    assert r["disease"] == pytest.approx([0.6, 0.1, 0.3]) and r["fatti"] == []
+
+
 def test_chiave_pubblicata_ha_coltura_e_melata():
     K = json.load(open(APP / "data" / "chiave_sintomi.json", encoding="utf-8"))
     R = json.load(open(APP / "data" / "readers.json", encoding="utf-8"))
@@ -88,3 +108,5 @@ def test_chiave_pubblicata_ha_coltura_e_melata():
     assert set(K["melata"]["classi"]) <= malattie and set(K["melata"]["danni"]) <= malattie
     ids = {s["id"] for s in K["segni"]}
     assert {"patina_nera", "puntini_ruvidi", "macchia_grassa"} <= ids
+    for t in K["trasferimenti"]:
+        assert {t["da"], t["a"]} <= malattie and set(t["colture"]) <= piante

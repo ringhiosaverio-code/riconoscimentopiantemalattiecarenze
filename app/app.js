@@ -1539,6 +1539,13 @@
           note.push('i lettori vedono insetti che producono melata (cocciniglie molli, cotonello, aleurodidi o afidi, ' + pct(am.indizio) + '): sulla melata cresce la fumaggine, che diventa più probabile');
       }
     }
+    // danno attribuito all'insetto giusto (mine serpentine sugli agrumi: minatrice degli agrumi)
+    if (Q && DATA.chiave.trasferimenti) {
+      var at = Q.applicaTrasferimenti(DATA.chiave.trasferimenti, out.disease, D.map(lab), out.pest,
+        res.pest ? DATA.readers.pest.classes.map(lab) : [], crop);
+      out.disease = at.disease;
+      at.fatti.forEach(function (f) { if (f.quota >= 0.05 && f.nota) note.push(f.nota); });
+    }
     var sani = D.map(function (c, i) { return c.cause === 'sano' ? i : -1; }).filter(function (i) { return i >= 0; });
     DATA.chiave.segni.forEach(function (s) {
       var r = anamnesi['k_' + s.id];

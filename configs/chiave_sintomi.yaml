@@ -175,3 +175,16 @@ melata:
   danni: {"danno:cotonello": 1.0, "danno:aleurodidi": 1.0, "danno:afidi": 1.0, "danno:cocciniglie": 0.5}
   soglia: 0.3
   fattore: 2.0
+
+# Danno attribuito all'insetto giusto: una classe "generica" del lettore delle malattie passa a quella della coltura
+# quando la coltura è una di quelle indicate o il lettore degli insetti vede l'insetto (somma oltre la soglia).
+# Mine serpentine sugli agrumi: le fa solo la minatrice serpentina degli agrumi (Phyllocnistis citrella); le mosche
+# minatrici (Liriomyza) non attaccano gli agrumi. Sul banco di prova agrumi (configs/banco_agrumi.json) 14 foto di
+# mine di Phyllocnistis su 28 erano date come mosche minatrici, con il lettore degli insetti che vedeva Phyllocnistis.
+trasferimenti:
+  - da: "danno:mine_mosche_minatrici"
+    a: "agml_citrusuat:Citrus_leafminer"
+    colture: ["citrus_limon", "citrus_sinensis", "citrus_reticulata"]
+    insetti: ["inat:phyllocnistis_citrella"]
+    soglia: 0.5
+    nota: "le mine serpentine sugli agrumi sono della minatrice serpentina degli agrumi (Phyllocnistis citrella): le mosche minatrici non attaccano gli agrumi"
