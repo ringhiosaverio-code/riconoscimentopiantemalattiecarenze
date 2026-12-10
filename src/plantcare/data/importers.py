@@ -1105,6 +1105,18 @@ def rietichetta_agrumi_ag(rows: list[dict]) -> int:
     return n
 
 
+def import_mandarini() -> list[ManifestRow]:
+    """Giro AI (scripts/mandarini_inat.py): foto di mandarino in campo da iNaturalist (Citrus deliciosa, licenze
+    aperte, verificate a vista), per il lettore della coltura che scambiava il mandarino per l'arancio. Escluse
+    osservazioni e autori del banco di prova degli agrumi. Solo train; la malattia resta vuota (non si sa)."""
+    elenco = DATA / "external" / "mandarini" / "elenco.json"
+    if not elenco.exists():
+        return []
+    return [ManifestRow(path=f["path"], source="mandarini", split="train", plant="citrus_reticulata",
+                        disease="", pest="", deficiency="", organ="")
+            for f in json.load(open(elenco, encoding="utf-8")) if (DATA / f["path"]).exists()]
+
+
 def import_trapianti_ah() -> list[ManifestRow]:
     """Giro AH (scripts/trapianti_AH.py): fumaggine vera spostata su foglie sane di agrumi in campo. Foto di
     destinazione e di partenza sono tutte di addestramento, quindi anche queste: solo train, fuori dal quiz.
