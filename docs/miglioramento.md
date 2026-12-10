@@ -962,6 +962,42 @@ risposta su "limone con fumaggine 1" (5,8% -> 10,2%, una sola vista). Nel browse
 con cocciniglie il modello vede una pianta sana; la domanda sulla coltura porta il limone (giusto) e la risposta
 diventa "pianta sana", come scegliendo Limone nel menu. Le domande non correggono quello che il modello non vede.
 
+## 33. Banco di prova degli agrumi e mine sugli agrumi (10/12/2026)
+
+Le foto di prova avevano solo una ventina di agrumi in campo con sintomi: troppo poche per misurare. Il banco
+(`configs/banco_agrumi.json`, `scripts/banco_agrumi.py` per la ricerca, `scripts/giri/manifest_banco.py` per il
+manifest) raccoglie 133 foto di campo di iNaturalist con licenza aperta, una per osservazione, di 124 autori,
+scelte a vista una per una tra 385 candidate. Sono escluse in partenza le osservazioni e le foto già usate e tutti
+gli autori di foto di agrumi dell'addestramento. Servono solo per misurare: non entrano mai nell'addestramento.
+
+| Contenuto | Foto |
+|---|---|
+| Agrumi sani da vicino (limone, mandarino, arancio) | 38 |
+| Cocciniglie in colonia (Ceroplastes, Saissetia, Chrysomphalus) | 30 |
+| Mine della minatrice serpentina degli agrumi | 28 |
+| Aleurodidi in colonia (Aleurocanthus, Aleurothrixus, Paraleyrodes) | 14 |
+| Cotonello in colonia (Icerya, Pseudococcus) | 7 |
+| Insetti singoli ben visibili (solo l'insetto) | 16 |
+
+Scartate: insetti su fondo bianco o righello, singoli esemplari minuscoli, cocciniglie su ospiti chiaramente non
+agrumi quando erano singole, foto da lontano. Molte colonie sono su fico, oleandro o piante d'appartamento:
+l'etichetta della coltura resta vuota (si misura solo il danno e l'insetto). Manca la fumaggine: su iNaturalist
+non ci sono altre osservazioni utilizzabili oltre a quelle già nell'addestramento.
+
+v25 sul banco (`eval_web.py`, SINONIMI=1): malattia o danno 76,1% (89/117), insetti 86,8% (66/76), coltura
+18,8% (3/16: il mandarino è quasi sempre dato come arancio, 10 su 13). Errori principali:
+- 14 mine di Phyllocnistis su 28 date come "mine di mosche minatrici (Liriomyza)", che sugli agrumi non ci sono,
+  mentre il lettore degli insetti vedeva la minatrice degli agrumi in 28 foto su 29;
+- 5 agrumi sani su 38 dati come greening (HLB): falsi allarmi su foglie con riflessi o ingiallimenti leggeri;
+- Ceroplastes sinensis confusa con C. rusci (3) e con classi di IP102 (2).
+
+Nuova regola nell'app (`trasferimenti` in `configs/chiave_sintomi.yaml`, `applicaTrasferimenti` in
+`app/domande.js`): se la coltura è un agrume o il lettore degli insetti vede Phyllocnistis (almeno 0,5), la
+quota delle mosche minatrici passa alla minatrice degli agrumi, con la nota "le mosche minatrici non attaccano gli
+agrumi". Banco: malattia 76,1% -> 87,2% (102/117); nessun cambio sulle foto di prova Z (nessuna foto con mine di
+mosche minatrici vede Phyllocnistis). Provato nel browser su due foto del banco: "Minatrice serpentina degli
+agrumi" con la nota.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
