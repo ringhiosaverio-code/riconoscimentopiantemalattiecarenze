@@ -1069,6 +1069,42 @@ def import_agrumi_campo(seed: int = 42) -> list[ManifestRow]:
     return rows
 
 
+def import_agrumi_ag() -> list[ManifestRow]:
+    """Giro AG (scripts/giri/verificate_AG.py, configs/verificate_AG.json): agrumi con fumaggine, cocciniglie,
+    cotonello e aleurodidi scelti a vista dalle pagine indicate dall'utente (fonte agrumi_web, solo addestramento,
+    fuori dal quiz), da Bugwood (agrumi_bugwood) e da figure di articoli aperti con DOI (agrumi_articoli).
+    Sono poche: tutte nel train. Le voci "rietichetta" (foto Bugwood già presenti) si applicano con
+    rietichetta_agrumi_ag."""
+    elenco = ROOT / "configs" / "verificate_AG.json"
+    if not elenco.exists():
+        return []
+    rows = []
+    for f in json.load(open(elenco, encoding="utf-8")):
+        if f.get("rietichetta") or not (DATA / f["path"]).exists():
+            continue
+        rows.append(ManifestRow(path=f["path"], source=f["fonte"], split="train", plant=f.get("pianta", ""),
+                                disease=f["disease"], pest=f.get("pest", ""), organ=""))
+    return rows
+
+
+def rietichetta_agrumi_ag(rows: list[dict]) -> int:
+    """Foto Bugwood di agrumi già nel train con il solo insetto: si aggiunge la classe del danno (colonie sulla
+    pianta) o la fumaggine, e la coltura quando l'ospite è certo (configs/verificate_AG.json). Solo righe di train."""
+    elenco = ROOT / "configs" / "verificate_AG.json"
+    if not elenco.exists():
+        return 0
+    voci = {f["path"]: f for f in json.load(open(elenco, encoding="utf-8")) if f.get("rietichetta")}
+    n = 0
+    for r in rows:
+        f = voci.get(r["path"])
+        if f and r["split"] == "train":
+            r["disease"] = f["disease"]
+            if f.get("pianta") and not r.get("plant"):
+                r["plant"] = f["pianta"]
+            n += 1
+    return n
+
+
 def import_verificate() -> list[ManifestRow]:
     """Foto da bollettini, PDF, tesi e articoli verificate a vista una per una
     (data/external/verificate/*.json, una lista per fonte). Split per documento: un quarto dei documenti

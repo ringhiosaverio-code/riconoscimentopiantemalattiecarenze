@@ -116,6 +116,7 @@ def cmd_import_external(args: argparse.Namespace) -> int:
     steps.append(("danni", im.import_danni))
     steps.append(("fumaggine", im.import_fumaggine))
     steps.append(("agrumi_campo", im.import_agrumi_campo))
+    steps.append(("agrumi_ag", im.import_agrumi_ag))
     steps.append(("contributi", im.contribution_rows))
     for name, fn in steps:
         if args.only and name not in args.only:
