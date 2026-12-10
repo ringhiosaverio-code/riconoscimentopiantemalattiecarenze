@@ -855,6 +855,77 @@ Malattia giusta come prima risposta: 3/6 -> 4/6.
 **Pubblicato come v24** (09/12/2026): rispetta le regole. Modello web: lettori di AF, carenze di Y, ramo
 riaddestrato v21, spinta 'sana' 0,2 (`scripts/giri/pubblicaAF.sh`).
 
+## 31. Giro AG: foto dei siti indicati dall'utente, Bugwood e articoli con DOI (10/12/2026) - pubblicato (v25)
+
+L'utente ha indicato quattro pagine sulle avversità degli agrumi (coltivobio.com, perfarelalbero.it, verdevero.it,
+antikaofficinabotanika.it) e ha chiesto altre fonti verificate (università, articoli con DOI). Le pagine sono state
+lette dopo aver aggiunto i quattro siti alla rete consentita dell'ambiente (con approvazione dell'utente).
+- coltivobio.com: 9 foto su limone e agrumi (cocciniglie, cotonello Icerya, aleurodidi, afidi, minatrice,
+  antracnosi, mal secco in sezione del ramo, gommosi). Scartate le vedute del frutteto da lontano (mal secco,
+  tristeza), il primo piano di un solo insetto, lo schema del ragnetto e la clorosi ferrica (il lettore delle carenze
+  non si riaddestra in questo giro).
+- verdevero.it: 4 foto (cocciniglie con fumaggine su foglie e frutti di arancio).
+- perfarelalbero.it: non letta, il sito risponde con la verifica anti-bot di Cloudflare (non si aggira).
+- antikaofficinabotanika.it: non usata, le descrizioni delle immagini indicano foto generate al computer, che
+  insegnerebbero sintomi finti.
+Le foto di questi siti non hanno licenza aperta: servono solo all'addestramento, non sono in git, non vanno nel quiz
+dell'app (fonte `agrumi_web`, fuori da `QUIZ_SOURCES`).
+
+Fonti verificate aggiunte:
+- Bugwood (University of Georgia, foto di specialisti): 19 foto nuove di agrumi (fonte `agrumi_bugwood`):
+  13 cocciniglie (Aonidiella citrina, Chrysomphalus aonidum, Lepidosaphes gloverii, Coccus pseudomagnoliarum) e
+  6 aleurodidi (Aleurocanthus woglumi). In più 47 foto Bugwood di agrumi già nell'addestramento con il solo insetto
+  ricevono anche l'etichetta del danno: 34 cotonello (Icerya, Planococcus citri), 6 aleurodidi, 5 cocciniglie,
+  2 fumaggine sulla chioma.
+- Articoli ad accesso aperto (CC BY 4.0) cercati con Europe PMC (`scripts/articoli_agrumi_AG.py`): fumaggine,
+  melata e 18 specie di cocciniglie, aleurodidi e afidi con "citrus". 862 articoli, 5.313 figure, 194 con
+  didascalia adatta, 186 pannelli con CLIP "foto di campo" almeno 0,5, controllati a vista: tenuti 9 pannelli
+  (fonte `agrumi_articoli`): fumaggine sulla chioma di agrumi
+  ([10.3390/s23208519](https://doi.org/10.3390/s23208519)), melanosi del limone in campo su frutti, foglie e
+  rametti ([10.3390/plants14121771](https://doi.org/10.3390/plants14121771)), fumaggine su litchi
+  ([10.3389/fpls.2025.1686997](https://doi.org/10.3389/fpls.2025.1686997)).
+- Scartati i dataset universitari su Mendeley Data ([8d9fv6kpt3](https://data.mendeley.com/datasets/8d9fv6kpt3/2),
+  1.592 foto di fumaggine del limone, 250 già usate; [643f5bbc2t](https://data.mendeley.com/datasets/643f5bbc2t/5);
+  [54r883j5zr](https://data.mendeley.com/datasets/54r883j5zr)): foglie staccate su carta bianca a 256 pixel, come i
+  ritagli del giro AE che non hanno aiutato sulle foto dell'utente.
+
+In tutto 41 foto nuove (tutte addestramento) e 47 rietichettate (`scripts/giri/verificate_AG.py`,
+`configs/verificate_AG.json`); nessun doppione (dhash) con le 25.727 foto di agrumi e colture vicine già presenti.
+Peso 3 per siti e articoli, 2 per Bugwood. Riaddestrati malattie, insetti e coltura (`scripts/giri/pipelineAG.sh`).
+
+| | v24 (AF) | AG |
+|---|---|---|
+| Foto di prova (manifest Z): coltura / malattie / insetti | 94,4 / 89,1 / 72,3 | 94,2 / 89,1 / 72,4 |
+| Foto di campo (tutte tranne PlantVillage e IP102): coltura / malattie / insetti | 93,9 / 88,5 / 89,3 | 93,7 / 88,5 / 89,2 |
+| PlantDoc e contributi: coltura / malattie | 92,7 / 81,9 | 92,5 / 81,5 |
+| Prove del Sud: coltura / malattie / insetti | 93,8 / 86,0 / 84,1 | 93,9 / 86,2 / 83,9 |
+| Agrumi in campo, 18 foto di prova del giro AF: malattie | 83,3 (15/18) | 77,8 (14/18) |
+| Ritagli delle foto di prova: coltura / malattie / insetti | 99,3 / 97,2 / 88,0 | 99,1 / 96,9 / 88,0 |
+| ECE malattie / insetti / coltura (prime risposte) | 2,0 / 4,8 / 1,0% | **1,9 / 4,3** / 1,1% |
+| Foto dell'utente giuste (una sola vista) | 1/6 | **2/6** |
+
+Il modello rispetta le regole: PlantDoc e contributi perdono meno di 1 punto (malattie -0,4), le malattie del Sud
+salgono (+0,2), il test complessivo resta uguale, la calibrazione migliora (insetti 4,8 -> 4,3%). La foto di agrumi
+persa è un quasi pareggio (cocciniglie 8,2% contro sana 8,8%). Sulle foto dell'utente, con una sola vista: limone
+con cocciniglie e fumaggine riconosciuto come limone (avocado 66% -> limone 55%), cocciniglie prima malattia;
+fumaggine sale nelle foto di limone con fumaggine (2,6 -> 5,8%, 1,4 -> 3,1%) ma non è ancora prima. I lettori sono
+in `models/vAGd`.
+
+Nell'app (browser, con i riquadri dei sintomi), v24 -> AG sulle 6 foto dell'utente:
+- limone con cocciniglie e fumaggine: resta "problema riconosciuto", ora dal lettore degli insetti (cocciniglie;
+  più probabile Icerya 60%, da confermare con la lente); la coltura passa da avocado 62% a incerta (avocado 46%,
+  limone 44%);
+- limone con cocciniglie e fumaggine, seconda foto: da "macchia grassa 24%" (sbagliata) a "diagnosi non possibile da
+  questa foto"; la coltura torna limone (arancio 62% -> limone 53%);
+- limone con fumaggine 1: fumaggine 25% -> 41% (seconda ipotesi aleurodidi, che producono melata);
+- limone con fumaggine 3: fumaggine 32% in tutti e due; limone con fumaggine 2: melanosi 50% -> 30% (resta
+  sbagliata, meno sicura);
+- carciofo con mine: giusta in tutti e due.
+Malattia giusta come prima risposta: 4/6 in tutti e due, nessuna risposta sbagliata in più; coltura giusta 4/6 -> 5/6.
+
+**Pubblicato come v25** (10/12/2026): rispetta le regole. Modello web: lettori di AG, carenze di Y, ramo
+riaddestrato v21, spinta 'sana' 0,2 (`scripts/giri/pubblicaAG.sh`).
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
