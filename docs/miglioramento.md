@@ -998,6 +998,11 @@ agrumi". Banco: malattia 76,1% -> 87,2% (102/117); nessun cambio sulle foto di p
 mosche minatrici vede Phyllocnistis). Provato nel browser su due foto del banco: "Minatrice serpentina degli
 agrumi" con la nota.
 
+Nuovo segno nella chiave per i falsi allarmi di greening: "chiazze gialle irregolari, diverse a destra e a sinistra
+della nervatura centrale, con nervature ingrossate" (sintomo tipico dell'HLB; le carenze danno disegni simmetrici).
+Con la domanda decisiva (utente sincero, `simula_domande`): foto di prova Z, agrumi 757 -> 772 giuste (prima del
+nuovo segno 766; 44 domande invece di 29); banco, agrumi 23 -> 30 su 44 (domanda a caso: 24).
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:

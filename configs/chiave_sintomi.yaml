@@ -134,6 +134,16 @@ segni:
     classi: ["agml_citrusuat:Greasy_spot"]
     nota: "È macchia grassa (Zasmidium citri-griseum): fa cadere le foglie in inverno; si controlla con trattamenti rameici o oli in estate, come indicato dal Disciplinare."
     colture: [citrus_limon, citrus_sinensis, citrus_reticulata]
+  # greening (HLB): sul banco di prova agrumi 5 agrumi sani su 38 erano dati come greening; la domanda decisiva lo
+  # separa dalla foglia sana. Sintomo tipico (scheda EPPO, Catara et al. 2015): chiazze gialle asimmetriche rispetto
+  # alla nervatura centrale; le carenze di zinco o manganese danno invece disegni simmetrici tra le nervature.
+  - id: chiazze_asimmetriche
+    domanda: "Le foglie hanno chiazze gialle irregolari, diverse a destra e a sinistra della nervatura centrale (non un disegno uguale sui due lati), con nervature ingrossate e foglie dure?"
+    breve: "chiazze gialle asimmetriche con nervature ingrossate"
+    classi: ["Orange___Haunglongbing_(Citrus_greening)"]
+    insetti: ["inat:diaphorina_citri", "inat:trioza_erytreae"]
+    nota: "Possibile greening (HLB, Candidatus Liberibacter): organismo da quarantena, non segnalato in Italia; serve il laboratorio. Raccogli foglie sintomatiche e avvisa il Servizio fitosanitario. Se il disegno giallo è uguale sui due lati è più probabile una carenza (zinco, manganese, magnesio)."
+    colture: [citrus_limon, citrus_sinensis, citrus_reticulata]
 
 # Domande sulla coltura: caratteri che si vedono sulla pianta, chiesti quando il lettore della coltura è incerto
 # tra due colture dell'elenco "fra" e il segno ne indica una sola. «Sì» moltiplica per 4 le colture "si" e divide
