@@ -926,6 +926,42 @@ Malattia giusta come prima risposta: 4/6 in tutti e due, nessuna risposta sbagli
 **Pubblicato come v25** (10/12/2026): rispetta le regole. Modello web: lettori di AG, carenze di Y, ramo
 riaddestrato v21, spinta 'sana' 0,2 (`scripts/giri/pubblicaAG.sh`).
 
+## 32. L'app fa una domanda decisiva, come un agronomo (10/12/2026)
+
+Quando il modello è incerto (prima risposta sotto il 60% o seconda almeno al 25%), in alto nel risultato compare
+«Una domanda decide»: la domanda della chiave dei sintomi che separa meglio le cause più probabili (punteggio =
+la minore tra la probabilità delle prime cause che hanno quel segno e quella delle altre, `app/domande.js`).
+Esempio: fumaggine o melanosi, "la patina nera si toglie strofinando?". Un tocco aggiorna la diagnosi come nella
+chiave («Sì» porta la causa ad almeno l'85%, «No» la moltiplica per 0,2); se resta incerta compare la domanda
+successiva. Le risposte restano nel riquadro e si tolgono toccando di nuovo.
+
+Novità nella chiave (`configs/chiave_sintomi.yaml`):
+- due segni: puntini bruni in rilievo e ruvidi che non si tolgono (melanosi), macchie gialle sopra e brune unte
+  sotto (macchia grassa);
+- domande sulla coltura quando il lettore è incerto tra due agrumi: germogli e boccioli rossastri (limone),
+  frutti ovali con la punta (limone), foglie piccole e strette con frutti che si sbucciano con le dita (mandarino);
+  «Sì» moltiplica per 4 le colture con il segno e divide per 4 le altre, «No» il contrario;
+- regola della melata: cocciniglie molli e cotonose, aleurodidi, afidi e psille producono melata, su cui cresce
+  la fumaggine. Se il lettore degli insetti li vede (somma almeno 0,3) o il lettore delle malattie vede le loro
+  colonie (le cocciniglie contano la metà, perché le diaspine non fanno melata), la fumaggine è moltiplicata per
+  1 + 2 × indizio. Non si applica se la prima risposta è già la colonia dell'insetto (la causa da curare).
+
+Simulazione sulle foto di prova (`scripts/giri/simula_domande.py` e `.js`, modello v25, probabilità complete,
+utente che risponde secondo l'etichetta vera):
+
+| | Giuste senza domanda | Con la domanda decisiva | Con una domanda a caso della chiave |
+|---|---|---|---|
+| Agrumi (826 foto, 59 incerte, domanda trovata per 29) | 756 | **766** | 758 |
+| Altre colture con danni da insetti (153 foto, 30 incerte, 19 domande) | 131 | **137** | 133 |
+| Coltura degli agrumi (778 foto, domanda per 35) | 735 | **746** | - |
+
+La regola della melata non cambia nessuna risposta sulle foto di prova (dopo la correzione per le colonie: prima
+trasformava in fumaggine la foto con aleurodidi di un utente). Sulle 6 foto dell'utente porta la fumaggine prima
+risposta su "limone con fumaggine 1" (5,8% -> 10,2%, una sola vista). Nel browser, su "limone con fumaggine 2"
+(melanosi 30%): "No" ai puntini ruvidi, poi "Sì" alla patina nera -> fumaggine 88,5%. Limite: sulla seconda foto
+con cocciniglie il modello vede una pianta sana; la domanda sulla coltura porta il limone (giusto) e la risposta
+diventa "pianta sana", come scegliendo Limone nel menu. Le domande non correggono quello che il modello non vede.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:

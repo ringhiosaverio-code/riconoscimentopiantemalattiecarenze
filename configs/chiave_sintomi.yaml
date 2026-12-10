@@ -122,3 +122,56 @@ segni:
     classi: ["lit:plenodomus_tracheiphilus"]
     nota: "È il mal secco degli agrumi (Plenodomus tracheiphilus): il fungo entra da ferite con il freddo umido; si potano e bruciano i rami colpiti, disinfettando gli attrezzi."
     colture: [citrus_limon, citrus_sinensis, citrus_reticulata]
+  - id: puntini_ruvidi
+    domanda: "Su foglie, rametti o frutti ci sono tanti puntini bruno-nerastri in rilievo, ruvidi al tatto come carta vetrata, che NON si tolgono strofinando (a volte in strisce, come colature)?"
+    breve: "puntini bruni in rilievo e ruvidi che non si tolgono"
+    classi: ["agml_citrusfruit:melanose"]
+    nota: "È melanosi (Diaporthe citri): il fungo vive sui rametti secchi e le piogge lo portano su foglie e frutti giovani. Si potano i rametti secchi; il danno è soprattutto estetico sui frutti."
+    colture: [citrus_limon, citrus_sinensis, citrus_reticulata]
+  - id: macchia_grassa
+    domanda: "Sulle foglie vecchie ci sono macchie gialle sulla pagina superiore e, sotto, macchie brune lucide e leggermente rialzate, come unte, che non si tolgono strofinando?"
+    breve: "macchie gialle sopra e brune unte sotto la foglia"
+    classi: ["agml_citrusuat:Greasy_spot"]
+    nota: "È macchia grassa (Zasmidium citri-griseum): fa cadere le foglie in inverno; si controlla con trattamenti rameici o oli in estate, come indicato dal Disciplinare."
+    colture: [citrus_limon, citrus_sinensis, citrus_reticulata]
+
+# Domande sulla coltura: caratteri che si vedono sulla pianta, chiesti quando il lettore della coltura è incerto
+# tra due colture dell'elenco "fra" e il segno ne indica una sola. «Sì» moltiplica per 4 le colture "si" e divide
+# per 4 le altre colture "fra"; «No» il contrario. Le risposte stanno nell'anamnesi con il prefisso "c_".
+# Fonte: caratteri botanici delle specie (Citrus limon, C. sinensis, C. reticulata).
+coltura:
+  - id: germogli_rossi
+    domanda: "I germogli nuovi e i boccioli dei fiori sono rossastri o violacei?"
+    breve: "germogli e boccioli rossastri"
+    si: [citrus_limon]
+    fra: [citrus_limon, citrus_sinensis, citrus_reticulata]
+    nota: "nel limone germogli giovani e boccioli sono tinti di rosso-viola; in arancio e mandarino sono verdi e i boccioli bianchi."
+  - id: frutti_umbone
+    domanda: "I frutti (anche verdi) sono ovali, con una punta all'estremità?"
+    breve: "frutti ovali con la punta"
+    si: [citrus_limon]
+    fra: [citrus_limon, citrus_sinensis, citrus_reticulata]
+    nota: "il frutto del limone è ovale con un umbone (la punta); arancia e mandarino sono tondi o schiacciati."
+  - id: foglie_piccole
+    domanda: "Le foglie sono piccole e strette (lunghe 4-7 cm) e i frutti, schiacciati, si sbucciano con le dita?"
+    breve: "foglie piccole e strette, frutti che si sbucciano con le dita"
+    si: [citrus_reticulata]
+    fra: [citrus_limon, citrus_sinensis, citrus_reticulata]
+    nota: "il mandarino (e la clementina) ha foglie più piccole e strette e frutti schiacciati dalla buccia che si stacca facilmente."
+
+# Melata: insetti che la producono (cocciniglie molli e cotonose, aleurodidi, afidi, psille). Sulla melata cresce la
+# fumaggine: se il lettore degli insetti li vede (somma delle probabilità) o il lettore delle malattie vede le loro
+# colonie (danni, pesati), la fumaggine è moltiplicata per 1 + fattore × indizio, quando l'indizio supera la soglia.
+# Le cocciniglie a scudetto (diaspine: Aonidiella, Chrysomphalus, Lepidosaphes, Parlatoria) non fanno melata: la
+# classe danno:cocciniglie le comprende, per questo pesa la metà. Fattore e soglia scelti sulle foto di prova
+# (scripts/giri/simula_domande.py).
+melata:
+  classi: ["agml_lemon:Sooty Mould"]
+  insetti: ["inat:coccus_hesperidum", "inat:saissetia_oleae", "inat:ceroplastes_sinensis", "inat:ceroplastes_rusci",
+            "inat:icerya_purchasi", "inat:planococcus_citri", "inat:planococcus_ficus", "inat:aleurothrixus_floccosus",
+            "inat:dialeurodes_citri", "inat:aleurocanthus_spiniferus", "inat:trialeurodes_vaporariorum",
+            "inat:toxoptera_aurantii", "inat:aphis_spiraecola", "inat:aphis_gossypii", "inat:aphis_fabae",
+            "inat:diaphorina_citri", "inat:trioza_erytreae"]
+  danni: {"danno:cotonello": 1.0, "danno:aleurodidi": 1.0, "danno:afidi": 1.0, "danno:cocciniglie": 0.5}
+  soglia: 0.3
+  fattore: 2.0

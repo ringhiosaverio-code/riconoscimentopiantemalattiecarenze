@@ -1,0 +1,108 @@
+/* Domande da agronomo per i casi incerti (configs/chiave_sintomi.yaml, verificate da tests/test_domande.py).
+   1. Domanda decisiva: tra i segni della chiave, quello che separa meglio le cause più probabili per il modello
+      (es. fumaggine o melanosi: "la patina nera si toglie strofinando?"). Si mostra in alto, con un tocco.
+   2. Domande sulla coltura: caratteri che si vedono sulla pianta (germogli rossastri nel limone, foglie piccole
+      nel mandarino) quando il lettore della coltura è incerto tra due agrumi.
+   3. Melata: cocciniglie molli, cotonello, aleurodidi, afidi e psille producono melata, su cui cresce la fumaggine;
+      se il lettore degli insetti li vede, la fumaggine diventa più probabile (le cocciniglie a scudetto non fanno
+      melata e non contano). Non si applica se la prima risposta è già la colonia dell'insetto (la causa da curare).
+   Funzioni pure su vettori di probabilità: le usa app.js e le provano i test con node. */
+(function (root) {
+  'use strict';
+
+  function somma(p) { return p.reduce(function (a, b) { return a + b; }, 0); }
+  function norm(p) { var s = somma(p); return s > 0 ? p.map(function (x) { return x / s; }) : p; }
+  function ordine(p, k) {
+    return p.map(function (x, i) { return [x, i]; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, k);
+  }
+  function indici(labels, scelte) {
+    return (scelte || []).map(function (l) { return labels.indexOf(l); }).filter(function (i) { return i >= 0; });
+  }
+
+  // il modello è incerto: prima risposta sotto il 60% o seconda almeno al 25% (come «Risposta incerta» nell'app)
+  function incerto(p) {
+    var t = ordine(p, 2);
+    return t[0][0] < 0.6 || (t.length > 1 && t[1][0] >= 0.25);
+  }
+
+  // segno che separa meglio le prime cause: la sua massa tra le prime 3 (con almeno il 5%) e la massa delle altre
+  // devono essere entrambe grandi; punteggio = la minore delle due. Segni già risposti esclusi.
+  function domandaDecisiva(segni, pDisease, labels, risposte, minimo) {
+    risposte = risposte || {};
+    var prime = ordine(pDisease, 3).filter(function (x) { return x[0] >= 0.05; }), best = null;
+    if (prime.length < 2 && !(prime.length === 1 && prime[0][0] < 0.6)) return null;
+    (segni || []).forEach(function (s) {
+      if (risposte['k_' + s.id]) return;
+      var ks = indici(labels, s.classi);
+      if (!ks.length) return;
+      var dentro = 0, fuori = 0;
+      prime.forEach(function (x) { if (ks.indexOf(x[1]) >= 0) dentro += x[0]; else fuori += x[0]; });
+      if (prime.length === 1) fuori = 1 - prime[0][0];  // una sola causa, incerta: il segno la conferma o no
+      var punti = Math.min(dentro, fuori);
+      if (dentro > 0 && (!best || punti > best.punti)) best = { segno: s, punti: punti, dentro: dentro, fuori: fuori };
+    });
+    return best && best.punti >= (minimo || 0.08) ? best : null;
+  }
+
+  // domanda sulla coltura quando le prime due colture sono tra quelle della domanda e il segno ne indica una sola
+  function domandaColtura(domande, pPlant, labels, risposte, soglia) {
+    risposte = risposte || {};
+    var t = ordine(pPlant, 2);
+    if (t.length < 2 || t[0][0] >= (soglia || 0.9) || t[1][0] < 0.05) return null;
+    var a = labels[t[0][1]], b = labels[t[1][1]], best = null;
+    (domande || []).forEach(function (q) {
+      if (risposte['c_' + q.id] || best) return;
+      var fra = q.fra || [];
+      if (fra.indexOf(a) < 0 || fra.indexOf(b) < 0) return;
+      if ((q.si.indexOf(a) >= 0) !== (q.si.indexOf(b) >= 0)) best = { domanda: q, tra: [a, b] };
+    });
+    return best;
+  }
+
+  // risposte alle domande sulla coltura: «Sì» moltiplica per 4 le colture con il segno e divide per 4 le altre
+  // tra cui la domanda distingue; «No» il contrario
+  function applicaColtura(domande, pPlant, labels, risposte) {
+    var p = pPlant.slice(), note = [];
+    (domande || []).forEach(function (q) {
+      var r = (risposte || {})['c_' + q.id];
+      if (r !== 'si' && r !== 'no') return;
+      var f = r === 'si' ? 4 : 0.25;
+      p = norm(p.map(function (x, i) {
+        var l = labels[i];
+        if (q.si.indexOf(l) >= 0) return x * f;
+        if ((q.fra || []).indexOf(l) >= 0) return x / f;
+        return x;
+      }));
+      note.push((r === 'si' ? 'hai visto ' : 'non ci sono ') + q.breve + ': ' + q.nota);
+    });
+    return { plant: p, note: note };
+  }
+
+  // forza dell'indizio melata (0-1): la più alta tra la somma degli insetti che fanno melata nel lettore degli
+  // insetti e i danni da insetti con melata nel lettore delle malattie (pesati: le cocciniglie solo in parte)
+  function indizioMelata(cfg, pDisease, dLabels, pPest, pLabels) {
+    if (!cfg) return 0;
+    var ins = pPest ? somma(indici(pLabels, cfg.insetti).map(function (i) { return pPest[i]; })) : 0;
+    var dan = 0;
+    Object.keys(cfg.danni || {}).forEach(function (l) { var i = dLabels.indexOf(l); if (i >= 0) dan += cfg.danni[l] * pDisease[i]; });
+    return Math.min(1, Math.max(ins, dan));
+  }
+
+  // la fumaggine (classi di cfg.classi) moltiplicata per 1 + fattore × indizio, se l'indizio supera la soglia e la
+  // coltura è compatibile con la fumaggine (crops della classe) o non nota
+  function applicaMelata(cfg, pDisease, dLabels, dCrops, pPest, pLabels, crop) {
+    var e = indizioMelata(cfg, pDisease, dLabels, pPest, pLabels);
+    if (!cfg || e < (cfg.soglia || 0.3)) return { disease: pDisease, indizio: e, applicata: false };
+    // la prima risposta è già la colonia di un insetto con melata: la causa da curare è l'insetto, non si cambia
+    var prima = dLabels[ordine(pDisease, 1)[0][1]];
+    if (Object.prototype.hasOwnProperty.call(cfg.danni || {}, prima)) return { disease: pDisease, indizio: e, applicata: false };
+    var ks = indici(dLabels, cfg.classi).filter(function (i) { var c = dCrops[i]; return !crop || !c || !c.length || c.indexOf(crop) >= 0; });
+    if (!ks.length) return { disease: pDisease, indizio: e, applicata: false };
+    var f = 1 + (cfg.fattore || 2) * e;
+    return { disease: norm(pDisease.map(function (x, i) { return ks.indexOf(i) >= 0 ? x * f : x; })), indizio: e, applicata: true };
+  }
+
+  var api = { incerto: incerto, domandaDecisiva: domandaDecisiva, domandaColtura: domandaColtura,
+              applicaColtura: applicaColtura, indizioMelata: indizioMelata, applicaMelata: applicaMelata };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Domande = api;
+})(this);

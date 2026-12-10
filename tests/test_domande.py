@@ -1,0 +1,90 @@
+"""Domande da agronomo (app/domande.js): domanda decisiva, domande sulla coltura, regola della melata."""
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+APP = Path(__file__).resolve().parents[1] / "app"
+pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="node non disponibile")
+
+
+def js(expr):
+    script = f"const Q=require({json.dumps(str(APP / 'domande.js'))});console.log(JSON.stringify({expr}))"
+    return json.loads(subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout)
+
+
+SEGNI = [
+    {"id": "patina_nera", "classi": ["fum"]},
+    {"id": "puntini_ruvidi", "classi": ["mel"]},
+    {"id": "muffa", "classi": ["bot"]},
+]
+LAB = ["fum", "mel", "bot", "sana"]
+
+
+def test_domanda_decisiva_separa_le_prime_due_cause():
+    d = js(f"Q.domandaDecisiva({json.dumps(SEGNI)}, [0.40, 0.35, 0.02, 0.23], {json.dumps(LAB)}, {{}})")
+    assert d["segno"]["id"] in ("patina_nera", "puntini_ruvidi")
+    assert d["punti"] >= 0.35
+    # già risposta: si passa all'altra
+    d2 = js(f"Q.domandaDecisiva({json.dumps(SEGNI)}, [0.40, 0.35, 0.02, 0.23], {json.dumps(LAB)}, "
+            f"{{k_{d['segno']['id']}: 'si'}})")
+    assert d2["segno"]["id"] != d["segno"]["id"]
+
+
+def test_nessuna_domanda_se_le_cause_non_sono_nella_chiave():
+    assert js(f"Q.domandaDecisiva({json.dumps(SEGNI)}, [0.01, 0.01, 0.01, 0.97], {json.dumps(LAB)}, {{}})") is None
+
+
+def test_incerto():
+    assert js("Q.incerto([0.5, 0.3, 0.2])") is True
+    assert js("Q.incerto([0.9, 0.05, 0.05])") is False
+    assert js("Q.incerto([0.62, 0.3, 0.08])") is True
+
+
+COLT = [{"id": "germogli_rossi", "si": ["limone"], "fra": ["limone", "arancio", "mandarino"], "breve": "germogli rossi",
+         "nota": "nel limone sono rossi"}]
+PLAB = ["limone", "arancio", "mandarino", "avocado"]
+
+
+def test_domanda_coltura_e_risposta():
+    d = js(f"Q.domandaColtura({json.dumps(COLT)}, [0.45, 0.40, 0.05, 0.10], {json.dumps(PLAB)}, {{}}, 0.9)")
+    assert d["domanda"]["id"] == "germogli_rossi" and set(d["tra"]) == {"limone", "arancio"}
+    si = js(f"Q.applicaColtura({json.dumps(COLT)}, [0.45, 0.40, 0.05, 0.10], {json.dumps(PLAB)}, {{c_germogli_rossi: 'si'}})")
+    no = js(f"Q.applicaColtura({json.dumps(COLT)}, [0.45, 0.40, 0.05, 0.10], {json.dumps(PLAB)}, {{c_germogli_rossi: 'no'}})")
+    assert si["plant"][0] > 0.8 and no["plant"][1] > si["plant"][1]
+    assert abs(sum(si["plant"]) - 1) < 1e-6 and si["note"]
+    # avocado non è tra le colture della domanda: nessuna domanda
+    assert js(f"Q.domandaColtura({json.dumps(COLT)}, [0.5, 0.05, 0.05, 0.40], {json.dumps(PLAB)}, {{}}, 0.9)") is None
+
+
+MEL = {"classi": ["fum"], "insetti": ["coccus"], "danni": {"cocc": 0.5}, "soglia": 0.3, "fattore": 2}
+DLAB = ["fum", "mel", "cocc", "sana"]
+
+
+def test_melata_alza_la_fumaggine_solo_con_indizio_e_coltura_compatibile():
+    p = [0.2, 0.4, 0.1, 0.3]
+    con = js(f"Q.applicaMelata({json.dumps(MEL)}, {json.dumps(p)}, {json.dumps(DLAB)}, [['limone'],[],[],[]], [0.6, 0.4], ['coccus', 'altro'], 'limone')")
+    assert con["applicata"] and con["disease"][0] > 0.2 and abs(sum(con["disease"]) - 1) < 1e-6
+    senza = js(f"Q.applicaMelata({json.dumps(MEL)}, {json.dumps(p)}, {json.dumps(DLAB)}, [['limone'],[],[],[]], [0.1, 0.9], ['coccus', 'altro'], 'limone')")
+    assert not senza["applicata"] and senza["disease"] == p
+    # coltura non compatibile con la fumaggine
+    altra = js(f"Q.applicaMelata({json.dumps(MEL)}, {json.dumps(p)}, {json.dumps(DLAB)}, [['limone'],[],[],[]], [0.6, 0.4], ['coccus', 'altro'], 'vite')")
+    assert not altra["applicata"]
+    # prima risposta già la colonia dell'insetto: non si cambia
+    col = js(f"Q.applicaMelata({json.dumps(MEL)}, [0.2, 0.1, 0.6, 0.1], {json.dumps(DLAB)}, [['limone'],[],[],[]], [0.6, 0.4], ['coccus', 'altro'], 'limone')")
+    assert not col["applicata"]
+    # cocciniglie nel lettore delle malattie pesano la metà: 0.1 * 0.5 sotto soglia
+    assert js(f"Q.indizioMelata({json.dumps(MEL)}, {json.dumps(p)}, {json.dumps(DLAB)}, null, [])") == pytest.approx(0.05)
+
+
+def test_chiave_pubblicata_ha_coltura_e_melata():
+    K = json.load(open(APP / "data" / "chiave_sintomi.json", encoding="utf-8"))
+    R = json.load(open(APP / "data" / "readers.json", encoding="utf-8"))
+    piante = {c["label"] for c in R["plant"]["classes"]}
+    malattie = {c["label"] for c in R["disease"]["classes"]}
+    assert K["coltura"] and all(set(q["si"]) <= piante and set(q["fra"]) <= piante for q in K["coltura"])
+    assert set(K["melata"]["classi"]) <= malattie and set(K["melata"]["danni"]) <= malattie
+    ids = {s["id"] for s in K["segni"]}
+    assert {"patina_nera", "puntini_ruvidi", "macchia_grassa"} <= ids

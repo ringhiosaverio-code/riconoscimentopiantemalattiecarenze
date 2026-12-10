@@ -1208,7 +1208,7 @@
     if (o.crop) { cropK = o.crop; c1 = esc(nomeP(o.crop)) + ', indicata da te.'; }
     else if (o.dedotta && o.dedotta.cambiata) { cropK = o.dedotta.cls.label; c1 = esc(o.dedotta.nome) + (o.dedotta.gruppo ? ' (' + esc(o.dedotta.gruppo) + ')' : '') + ': l\'insetto riconosciuto vive solo su ' + esc(o.dedotta.ospitiNomi.join(', ')) + ' (il lettore della coltura proponeva ' + esc(P[tpl[1]].name) + ', ma sbaglia con foglie viste dal rovescio o coperte di insetti).'; }
     else if (res.cropIndizi) { cropK = res.cropIndizi.label; c1 = 'probabilmente ' + esc(res.cropIndizi.nome) + ': il lettore della coltura proponeva ' + esc(P[tpl[1]].name) + ' (' + pct(tpl[0]) + '), ma ' + esc(res.cropIndizi.da) + ' (' + pct(res.cropIndizi.pDa) + ') non vive su ' + esc(P[tpl[1]].name) + '. Se è un\'altra coltura, indicala nel menu «Coltura».'; }
-    else if (tpl[0] >= 0.9) { cropK = P[tpl[1]].label; c1 = esc(P[tpl[1]].name) + ', riconosciuta dalla foto (' + pct(tpl[0]) + ')' + (res.cropFoto ? ': considero solo le malattie che colpiscono ' + esc(P[tpl[1]].name) + ' (se è un\'altra coltura, indicala nel menu «Coltura»).' : '.'); }
+    else if (tpl[0] >= 0.9) { cropK = P[tpl[1]].label; c1 = esc(P[tpl[1]].name) + (res._colturaRisposta ? ', dalla foto e dalle tue risposte (' : ', riconosciuta dalla foto (') + pct(tpl[0]) + ')' + (res.cropFoto ? ': considero solo le malattie che colpiscono ' + esc(P[tpl[1]].name) + ' (se è un\'altra coltura, indicala nel menu «Coltura»).' : '.'); }
     else if (tpl[0] >= THRESHOLD) { cropK = P[tpl[1]].label; c1 = 'probabilmente ' + esc(P[tpl[1]].name) + ' (' + pct(tpl[0]) + '): se è un\'altra, indicala nel menu «Coltura» e ripeti l\'analisi.'; }
     else c1 = 'incerta (' + top(res.plant, 3).map(function (x) { return esc(P[x[1]].name) + ' ' + pct(x[0]); }).join(', ') + '): indicala nel menu «Coltura» e ripeti l\'analisi, la diagnosi diventa più precisa.';
     var cropSicura = !!(o.crop || (o.dedotta && o.dedotta.cambiata) || tpl[0] >= 0.9);
@@ -1483,9 +1483,62 @@
         return { s: s, p: p };
       }).sort(function (a, b) { return b.p - a.p; });
   }
+  // «Una domanda decide» (app/domande.js): in alto, la domanda della chiave che separa meglio le cause più
+  // probabili e, se il lettore della coltura è incerto tra due agrumi, una domanda sulla coltura. Le domande
+  // sulla coltura già risposte restano visibili (si tolgono toccando di nuovo); quelle sui segni anche nella chiave.
+  function domandeDecisive(res) {
+    var Q = window.Domande;
+    if (!Q || !DATA.chiave || !res.disease) return '';
+    var lab = function (c) { return c.label; }, righe = [];
+    var riga = function (k, testo) {
+      return '<div class="anam"><p><strong>' + esc(testo) + '</strong></p><div class="opts">' + [['si', 'Sì'], ['no', 'No']].map(function (x) {
+        return '<button type="button" data-k="' + k + '" data-v="' + x[0] + '"' + (anamnesi[k] === x[0] ? ' class="ok"' : '') + '>' + x[1] + '</button>';
+      }).join('') + '</div></div>';
+    };
+    // risposte già date (coltura e segni): restano qui, si cambiano o si tolgono toccando di nuovo
+    (DATA.chiave.coltura || []).forEach(function (q) { if (anamnesi['c_' + q.id]) righe.push(riga('c_' + q.id, q.domanda)); });
+    DATA.chiave.segni.forEach(function (s) { if (anamnesi['k_' + s.id]) righe.push(riga('k_' + s.id, s.domanda)); });
+    if (!res.crop && !(lastRes && lastRes.cropFoto) && res.plant) {
+      var P = DATA.readers.plant.classes, dc = Q.domandaColtura(DATA.chiave.coltura, res.plant, P.map(lab), anamnesi, COLTURA_FOTO);
+      if (dc) {
+        var nomeDi = function (l) { var c = P.filter(function (x) { return x.label === l; })[0]; return c ? c.name : l; };
+        righe.push(riga('c_' + dc.domanda.id, 'Coltura: ' + nomeDi(dc.tra[0]) + ' o ' + nomeDi(dc.tra[1]) + '? ' + dc.domanda.domanda));
+      }
+    }
+    if (Q.incerto(res.disease)) {
+      var dd = Q.domandaDecisiva(segniChiave(res).map(function (x) { return x.s; }), res.disease, DATA.readers.disease.classes.map(lab), anamnesi);
+      if (dd) righe.push(riga('k_' + dd.segno.id, dd.segno.domanda));
+    }
+    if (!righe.length) return '';
+    return '<div class="card domanda"><p><strong>Una domanda decide.</strong> Guarda la pianta da vicino e rispondi solo se sei sicuro: la diagnosi si aggiorna subito.</p>' +
+      righe.join('') + '</div>';
+  }
   function applicaChiave(res) {
     if (!DATA.chiave || !DATA.chiave.segni || !res.disease) return res;
-    var out = Object.assign({}, res), D = DATA.readers.disease.classes, crop = colturaDi(res), note = [];
+    var out = Object.assign({}, res), D = DATA.readers.disease.classes, note = [], Q = window.Domande;
+    var lab = function (c) { return c.label; };
+    // domande sulla coltura (app/domande.js): solo se la coltura non è indicata dall'utente né sicura dalla foto
+    if (Q && !res.crop && !res.cropFoto && res.plant && DATA.chiave.coltura) {
+      var PL = DATA.readers.plant.classes.map(lab), ac = Q.applicaColtura(DATA.chiave.coltura, res.plant, PL, anamnesi);
+      if (ac.note.length) {
+        out.plant = ac.plant; out._colturaRisposta = true; note = note.concat(ac.note);
+        var tc = top(out.plant, 1)[0];
+        if (tc[0] >= COLTURA_FOTO) { out.cropFoto = PL[tc[1]]; out.disease = cropMask(out.disease, out.cropFoto); out.cropIndizi = null; }
+        else out.cropIndizi = colturaDaIndizi(out);
+      }
+    }
+    var crop = colturaDi(out);
+    // melata: insetti che la producono, visti dai lettori, rendono più probabile la fumaggine (regola da agronomo)
+    if (Q && DATA.chiave.melata) {
+      var am = Q.applicaMelata(DATA.chiave.melata, out.disease, D.map(lab), D.map(function (c) { return c.crops || []; }),
+        out.pest, res.pest ? DATA.readers.pest.classes.map(lab) : [], crop);
+      if (am.applicata) {
+        out.disease = am.disease;
+        var fi = D.findIndex(function (c) { return DATA.chiave.melata.classi.indexOf(c.label) >= 0; });
+        if (fi >= 0 && top(out.disease, 2).some(function (x) { return x[1] === fi; }))
+          note.push('i lettori vedono insetti che producono melata (cocciniglie molli, cotonello, aleurodidi o afidi, ' + pct(am.indizio) + '): sulla melata cresce la fumaggine, che diventa più probabile');
+      }
+    }
     var sani = D.map(function (c, i) { return c.cause === 'sano' ? i : -1; }).filter(function (i) { return i >= 0; });
     DATA.chiave.segni.forEach(function (s) {
       var r = anamnesi['k_' + s.id];
@@ -1554,6 +1607,7 @@
     if (ci && !ci.ospiti && !ci.gruppo) ci = Object.assign({}, ci, { ospiti: ospitiDaNome(ci.name) });
     if (insettoSicuro && !conflitto && !ci.utile && !crop && ci.ospiti && ci.ospiti.length) dedotta = colturaDaInsetto(ci, res);
     h += ragionamento(res, { crop: crop, dedotta: dedotta, ci: ci, pIns: tp ? tp[0] : 0, insettoSicuro: insettoSicuro, conflitto: conflitto, daVerificare: daVerificare });
+    if (!insettoSicuro || conflitto) h += domandeDecisive(res);
     if (conflitto) insettoSicuro = false;
     // risposta incerta: in alto, quale altra foto della stessa pianta aiuterebbe di più (strategia "più foto")
     var nfo = res.nFoto || 1, t2 = top(res.disease, 2), DC = DATA.readers.disease.classes;
