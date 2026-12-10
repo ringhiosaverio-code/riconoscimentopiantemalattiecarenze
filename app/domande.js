@@ -9,6 +9,9 @@
    4. Danno attribuito all'insetto giusto: una classe generica passa a quella della coltura se la coltura è nota o
       il lettore degli insetti vede l'insetto (mine serpentine sugli agrumi: minatrice degli agrumi, non mosche
       minatrici, che sugli agrumi non ci sono).
+   5. Lettura a riquadri: se il modello è incerto, la foto si guarda anche a pezzi (9 riquadri, metà del lato corto);
+      se un riquadro vede come prima risposta una causa che ha un segno nella chiave e che non è la prima della foto
+      intera (es. fumaggine su poche foglie), l'app chiede quel segno. Il riquadro non decide: decide la risposta.
    Funzioni pure su vettori di probabilità: le usa app.js e le provano i test con node. */
 (function (root) {
   'use strict';
@@ -121,7 +124,26 @@
     return { disease: p, fatti: fatti };
   }
 
-  var api = { incerto: incerto, domandaDecisiva: domandaDecisiva, domandaColtura: domandaColtura,
+  // domanda dai riquadri (riquadri = [{nome, disease}], già filtrati per la coltura): solo se la foto intera è
+  // incerta; la causa vista da un riquadro (prima risposta, almeno "soglia") non deve essere la prima della foto
+  // intera e deve avere un segno non ancora risposto, che si veda anche su un pezzo di foglia (non i segni con
+  // riquadri: false, come il disegno sui due lati della foglia del greening). Si sceglie il riquadro più sicuro.
+  function domandaRiquadri(segni, pDisease, riquadri, labels, risposte, soglia) {
+    risposte = risposte || {};
+    if (!riquadri || !riquadri.length || !incerto(pDisease)) return null;
+    var primo = ordine(pDisease, 1)[0][1], best = null;
+    riquadri.forEach(function (r) {
+      var t = ordine(r.disease, 1)[0];
+      if (!t || t[0] < (soglia || 0.5) || t[1] === primo) return;
+      (segni || []).forEach(function (s) {
+        if (s.riquadri === false || risposte['k_' + s.id] || (s.classi || []).indexOf(labels[t[1]]) < 0) return;
+        if (!best || t[0] > best.p) best = { segno: s, classe: labels[t[1]], p: t[0], riquadro: r.nome };
+      });
+    });
+    return best;
+  }
+
+  var api = { incerto: incerto, domandaRiquadri: domandaRiquadri, domandaDecisiva: domandaDecisiva, domandaColtura: domandaColtura,
               applicaColtura: applicaColtura, indizioMelata: indizioMelata, applicaMelata: applicaMelata,
               applicaTrasferimenti: applicaTrasferimenti };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Domande = api;

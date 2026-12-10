@@ -1,5 +1,5 @@
 """Domande da agronomo (app/domande.js): domanda decisiva, domande sulla coltura, regola della melata, danno
-attribuito all'insetto giusto."""
+attribuito all'insetto giusto, domanda dai riquadri."""
 import json
 import shutil
 import subprocess
@@ -97,6 +97,27 @@ def test_mine_sugli_agrumi_passano_alla_minatrice_degli_agrumi():
     r = js(f"Q.applicaTrasferimenti({json.dumps(TRASF)}, [0.6, 0.1, 0.3], {json.dumps(DL)}, [0.1, 0.9], "
            f"['phyllocnistis', 'liriomyza'], 'cynara_cardunculus')")
     assert r["disease"] == pytest.approx([0.6, 0.1, 0.3]) and r["fatti"] == []
+
+
+def test_domanda_dai_riquadri():
+    # foto intera incerta (prima la sana al 40%), un riquadro vede la fumaggine al 70%: si chiede la patina nera
+    riq = [{"nome": "in alto a destra", "disease": [0.7, 0.1, 0.1, 0.1]},
+           {"nome": "al centro", "disease": [0.2, 0.1, 0.1, 0.6]}]
+    r = js(f"Q.domandaRiquadri({json.dumps(SEGNI)}, [0.05, 0.3, 0.25, 0.4], {json.dumps(riq)}, {json.dumps(LAB)}, {{}}, 0.5)")
+    assert r["segno"]["id"] == "patina_nera" and r["riquadro"] == "in alto a destra" and r["p"] == pytest.approx(0.7)
+    # foto intera sicura: nessuna domanda (i riquadri non si guardano)
+    assert js(f"Q.domandaRiquadri({json.dumps(SEGNI)}, [0.02, 0.03, 0.05, 0.9], {json.dumps(riq)}, {json.dumps(LAB)}, {{}}, 0.5)") is None
+    # il riquadro vede la stessa prima causa della foto intera, o sotto soglia, o segno già risposto: nessuna domanda
+    assert js(f"Q.domandaRiquadri({json.dumps(SEGNI)}, [0.45, 0.3, 0.15, 0.1], {json.dumps(riq)}, {json.dumps(LAB)}, {{}}, 0.5)") is None
+    assert js(f"Q.domandaRiquadri({json.dumps(SEGNI)}, [0.05, 0.3, 0.25, 0.4], {json.dumps(riq)}, {json.dumps(LAB)}, {{}}, 0.8)") is None
+    assert js(f"Q.domandaRiquadri({json.dumps(SEGNI)}, [0.05, 0.3, 0.25, 0.4], {json.dumps(riq)}, {json.dumps(LAB)}, "
+              f"{{k_patina_nera: 'no'}}, 0.5)") is None
+    # segno che si giudica solo sulla foglia intera (riquadri: false): nessuna domanda
+    segni_interi = [dict(s, riquadri=False) if s["id"] == "patina_nera" else s for s in SEGNI]
+    assert js(f"Q.domandaRiquadri({json.dumps(segni_interi)}, [0.05, 0.3, 0.25, 0.4], {json.dumps(riq)}, {json.dumps(LAB)}, {{}}, 0.5)") is None
+    # la causa del riquadro non ha segni nella chiave: nessuna domanda
+    riq2 = [{"nome": "in basso", "disease": [0.1, 0.1, 0.1, 0.7]}]
+    assert js(f"Q.domandaRiquadri({json.dumps(SEGNI)}, [0.05, 0.5, 0.35, 0.1], {json.dumps(riq2)}, {json.dumps(LAB)}, {{}}, 0.5)") is None
 
 
 def test_chiave_pubblicata_ha_coltura_e_melata():

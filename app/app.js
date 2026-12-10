@@ -352,8 +352,9 @@
   function unisciFoto(serie) {
     if (serie.length === 1) return Object.assign({}, serie[0], { nFoto: 1 });
     var out = { nFoto: serie.length, perFoto: serie };
+    out.riquadri = [].concat.apply([], serie.map(function (r) { return r.riquadri || []; }));
     Object.keys(serie[0]).forEach(function (hd) {
-      if (!Array.isArray(serie[0][hd])) return;
+      if (!Array.isArray(serie[0][hd]) || hd === 'riquadri') return;
       var k = serie[0][hd].length, v = [];
       for (var i = 0; i < k; i++) {
         var vals = serie.map(function (r) { return r[hd][i]; });
@@ -411,6 +412,31 @@
     if (VISTE.zona && !sq) { var z = zonaSintomo(source, w, h); v.push(z || c70); }
     return v;
   }
+  // Lettura a riquadri per le malattie: griglia 3×3 di quadrati di lato metà del lato corto (misura in
+  // docs/miglioramento.md, sezione 35). Ogni riquadro passa dal modello come la foto intera (con lo specchio).
+  var RIQUADRI = { attivo: false, lato: 0.5, griglia: 3, soglia: 0.5 };  // attivo dopo la misura completa
+  function zoneMalattia(w, h) {
+    var s = Math.min(w, h) * RIQUADRI.lato, G = RIQUADRI.griglia, out = [];
+    var righe = ['in alto', 'al centro', 'in basso'], colonne = ['a sinistra', 'al centro', 'a destra'];
+    for (var j = 0; j < G; j++) for (var i = 0; i < G; i++) {
+      var nome = righe[j] === 'al centro' && colonne[i] === 'al centro' ? 'al centro' : righe[j] + ' ' + colonne[i];
+      out.push({ x: (w - s) * i / (G - 1), y: (h - s) * j / (G - 1), s: s, nome: nome });
+    }
+    return out;
+  }
+  function leggiRiquadri(sess, source, w, h) {
+    var t0 = performance.now(), out = [];
+    return zoneMalattia(w, h).reduce(function (pr, z) {
+      return pr.then(function () {
+        return sess.run({ image: toTensor(source, w, h, z) }).then(function (outs) {
+          if (!outs.disease) return;
+          var o = outs.disease.data, k = o.length / 2, v = [];
+          for (var i = 0; i < k; i++) v.push((o[i] + o[k + i]) / 2);
+          out.push({ nome: z.nome, disease: v });
+        });
+      });
+    }, Promise.resolve()).then(function () { out.secondi = (performance.now() - t0) / 1000; return out; });
+  }
   function analyze(source, w, h, sq) {
     lastPhoto = keepPhoto(source, w, h);
     $('out').innerHTML = '<div class="card">Analisi in corso…</div>';
@@ -436,10 +462,24 @@
         // l'insetto può comparire in una sola foto.
         if (aggiungiFoto && serieFoto.length) serieFoto.push(res); else { serieFoto = [res]; anamnesi = {}; }
         aggiungiFoto = false;
+        var foto = res, secs = (performance.now() - t0) / 1000;
         res = unisciFoto(serieFoto);
         res.crop = $('crop').value || null;
         applicaColtura(res);
-        render(res, (performance.now() - t0) / 1000);
+        render(res, secs);
+        // incerto: la foto si guarda anche a riquadri (app/domande.js, punto 5); il risultato si aggiorna dopo
+        if (RIQUADRI.attivo && window.Domande && window.Domande.incerto(res.disease)) {
+          var mostrato = lastRes, stato = $('out').querySelector('.card');
+          if (stato) stato.insertAdjacentHTML('beforeend', '<p class="muted" id="riq-stato">Guardo la foto da vicino, a riquadri…</p>');
+          return leggiRiquadri(s, source, w, h).then(function (riq) {
+            foto.riquadri = riq;
+            if (lastRes !== mostrato) return;  // nel frattempo è partita un'altra analisi
+            var r2 = unisciFoto(serieFoto);
+            r2.crop = $('crop').value || null;
+            applicaColtura(r2);
+            render(r2, secs + riq.secondi);
+          }).catch(function () { var e2 = $('riq-stato'); if (e2) e2.remove(); });
+        }
       });
     }).catch(function (e) {
       $('prog').hidden = true;
@@ -1505,9 +1545,19 @@
         righe.push(riga('c_' + dc.domanda.id, 'Coltura: ' + nomeDi(dc.tra[0]) + ' o ' + nomeDi(dc.tra[1]) + '? ' + dc.domanda.domanda));
       }
     }
+    var DLab = DATA.readers.disease.classes.map(lab), segniC = segniChiave(res).map(function (x) { return x.s; }), dd = null;
     if (Q.incerto(res.disease)) {
-      var dd = Q.domandaDecisiva(segniChiave(res).map(function (x) { return x.s; }), res.disease, DATA.readers.disease.classes.map(lab), anamnesi);
+      dd = Q.domandaDecisiva(segniC, res.disease, DLab, anamnesi);
       if (dd) righe.push(riga('k_' + dd.segno.id, dd.segno.domanda));
+    }
+    if (res.riquadri && res.riquadri.length && Q.domandaRiquadri) {  // una parte della foto vede un altro segno della chiave
+      var cr = colturaDi(res), riq = res.riquadri.map(function (r) { return { nome: r.nome, disease: cr ? cropMask(r.disease, cr) : r.disease }; });
+      var dr = Q.domandaRiquadri(segniC.filter(function (s) { return !dd || s.id !== dd.segno.id; }), res.disease, riq, DLab, anamnesi, RIQUADRI.soglia);
+      if (dr) {
+        var cl = DATA.readers.disease.classes[DLab.indexOf(dr.classe)];
+        righe.push(riga('k_' + dr.segno.id, 'Guardando da vicino una parte della foto (' + dr.riquadro + ') vedo segni di «' +
+          (cl ? perColtura(cl, cr).name : dr.classe) + '». ' + dr.segno.domanda));
+      }
     }
     if (!righe.length) return '';
     return '<div class="card domanda"><p><strong>Una domanda decide.</strong> Guarda la pianta da vicino e rispondi solo se sei sicuro: la diagnosi si aggiorna subito.</p>' +

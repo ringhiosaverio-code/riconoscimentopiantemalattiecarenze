@@ -6,6 +6,8 @@
 #           la più probabile per il modello
 #   insetti: etichette del lettore degli insetti che causano il segno (per la difesa se la classe manca)
 #   colture: etichette della coltura a cui si applica la domanda (vuoto = tutte)
+#   riquadri: false se il segno si giudica solo sulla foglia o sul ramo interi (disegno sui due lati della foglia,
+#     rami secchi): la domanda dai riquadri dell'app non lo chiede
 # Fonti dei segni: schede delle avversità del Disciplinare di produzione integrata della Calabria e schede
 # fitopatologiche dei servizi fitosanitari regionali (descrizioni dei sintomi).
 segni:
@@ -122,6 +124,7 @@ segni:
     classi: ["lit:plenodomus_tracheiphilus"]
     nota: "È il mal secco degli agrumi (Plenodomus tracheiphilus): il fungo entra da ferite con il freddo umido; si potano e bruciano i rami colpiti, disinfettando gli attrezzi."
     colture: [citrus_limon, citrus_sinensis, citrus_reticulata]
+    riquadri: false
   - id: puntini_ruvidi
     domanda: "Su foglie, rametti o frutti ci sono tanti puntini bruno-nerastri in rilievo, ruvidi al tatto come carta vetrata, che NON si tolgono strofinando (a volte in strisce, come colature)?"
     breve: "puntini bruni in rilievo e ruvidi che non si tolgono"
@@ -144,6 +147,7 @@ segni:
     insetti: ["inat:diaphorina_citri", "inat:trioza_erytreae"]
     nota: "Possibile greening (HLB, Candidatus Liberibacter): organismo da quarantena, non segnalato in Italia; serve il laboratorio. Raccogli foglie sintomatiche e avvisa il Servizio fitosanitario. Se il disegno giallo è uguale sui due lati è più probabile una carenza (zinco, manganese, magnesio)."
     colture: [citrus_limon, citrus_sinensis, citrus_reticulata]
+    riquadri: false
 
 # Domande sulla coltura: caratteri che si vedono sulla pianta, chiesti quando il lettore della coltura è incerto
 # tra due colture dell'elenco "fra" e il segno ne indica una sola. «Sì» moltiplica per 4 le colture "si" e divide
