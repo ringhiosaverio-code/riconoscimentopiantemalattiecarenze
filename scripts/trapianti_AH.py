@@ -1,21 +1,21 @@
-"""Giro AH: sintomi veri trapiantati su foglie sane di agrumi in campo (solo addestramento).
+"""Giro AH: fumaggine vera trapiantata su foglie sane di agrumi in campo (solo addestramento).
 
-In rete ci sono poche foto di fumaggine e cocciniglie su agrumi in campo, mentre abbiamo centinaia di foto di agrumi
-sani in campo (iNaturalist, addestramento) e molte foto di fumaggine e cocciniglie fatte da vicino o su fondo
-bianco. Qui si prendono i sintomi veri dalle seconde e si mettono sulle prime: non si inventa nulla, si sposta un
-sintomo vero su una foglia vera.
-- Fumaggine: dalle foto di fumaggine dell'addestramento si ritagliano tasselli dove la patina nera copre quasi tutto
-  (scuro e poco saturo, dentro la foglia). Sulla foglia sana si disegna una zona irregolare (rumore sfumato, solo
-  dentro la foglia, dal 15 al 60% della foglia) e la si riempie con il tassello, adattato alla luce della foto.
-  La fumaggine è uno strato sopra la foglia: sovrapporlo è fisicamente sensato.
-- Cocciniglie e cotonello: dai ritagli e dalle foto di campo dell'addestramento si staccano i singoli insetti
-  (macchie compatte non verdi, o bianche per il cotonello, circondate da foglia verde) e si incollano a gruppi sulla
-  foglia sana, alla grandezza vera (1-3,5% della larghezza della foto).
-Etichette: la malattia del sintomo, la coltura della foto sana (specie di iNaturalist), l'insetto della foto da
-cui vengono gli insetti se noto. Le foto di destinazione e di partenza sono tutte di addestramento: le foto di
-prova, di validazione e del banco non sono mai toccate.
+In rete ci sono poche foto di fumaggine su agrumi in campo, mentre abbiamo centinaia di foto di agrumi sani in campo
+(iNaturalist, addestramento) e molte foto di fumaggine fatte da vicino. Qui si prende la patina vera dalle seconde e
+la si mette sulle prime: non si inventa nulla, si sposta un sintomo vero su una foglia vera. La fumaggine è uno
+strato sopra la foglia: sovrapporlo è fisicamente sensato.
+- Foglie: il colore da solo unisce tutta la chioma in una macchia (prove 1-3: patina su chiome intere, finta); le
+  foglie si separano con lo spartiacque sui bordi di luminosità e si tengono solo quelle con forma da foglia.
+- Patina: tasselli quasi tutti neri e opachi dalle foto di fumaggine di campo dell'addestramento; su 1-2 foglie una
+  zona irregolare (30-95% della foglia) riempita col tassello adattato alla foglia, con la luce della foto e un poco
+  delle nervature sotto. Si scartano le foto in cui la patina copre meno del 2% della foto (invisibile).
+- Cocciniglie e cotonello: provati (insetti staccati e incollati a gruppi), ma alla grandezza vera sono puntini
+  invisibili o sembrano buchi: etichettare così foglie in pratica sane insegnerebbe falsi allarmi. Il codice resta,
+  ma di norma se ne fanno 0.
+Etichette: fumaggine e la coltura della foto sana (specie di iNaturalist). Foto di destinazione e di partenza sono
+tutte di addestramento: le foto di prova, di validazione e del banco non sono mai toccate.
 
-Uso: python scripts/trapianti_AH.py [--n-fumaggine 360 --n-cocciniglie 240 --n-cotonello 120 --seme 0]
+Uso: python scripts/trapianti_AH.py [--n-fumaggine 360 --seme 0]
 Uscita: data/external/images/trapianti_AH/*.jpg e data/external/trapianti_AH/elenco.json
 """
 import argparse
@@ -59,25 +59,56 @@ def verde(im):
 
 
 def foglie_singole(im):
-    """Foglie riconoscibili una per una: parti della maschera verde (erosa) grandi, compatte (area / involucro
-    convesso almeno 0,85) e allungate come una foglia (rapporto dei lati 1,3-5). Restituisce (maschera, lunghezza)."""
-    m = verde(im)
-    H, W = m.shape
-    er = cv2.erode(m.astype(np.uint8), np.ones((7, 7), np.uint8))
-    n, lab, st, _ = cv2.connectedComponentsWithStats(er, 8)
+    """Foglie riconoscibili una per una. Il colore da solo unisce tutta la chioma in una macchia: qui si separano le
+    foglie con lo spartiacque (watershed) sui bordi di luminosità, partendo dall'interno liscio delle foglie (verde e
+    con gradiente basso). Si tengono le parti compatte (area / involucro convesso almeno 0,88), allungate come una
+    foglia (lati 1,4-4,5), piene come un'ellisse, lisce dentro (non siepi o erba) e con il contorno regolare.
+    Restituisce [(maschera, lunghezza)]."""
+    H, W = im.shape[:2]
+    h, s, v = hsv01(im)
+    m = ((h >= 65) & (h <= 175) & (s >= 0.15) & (v >= 0.12)).astype(np.uint8)
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    if m.sum() < 0.05 * H * W:
+        return []
+    L = cv2.GaussianBlur(cv2.cvtColor(im, cv2.COLOR_BGR2LAB)[..., 0].astype(np.float32), (0, 0), 1.5 * max(H, W) / 512)
+    g = np.hypot(cv2.Sobel(L, cv2.CV_32F, 1, 0), cv2.Sobel(L, cv2.CV_32F, 0, 1))
+    soglia = np.quantile(g[m > 0], 0.55)
+    k = max(3, round(5 * max(H, W) / 512)) | 1
+    inner = cv2.erode(((m > 0) & (g < soglia)).astype(np.uint8), np.ones((k, k), np.uint8))
+    n, mk, st, _ = cv2.connectedComponentsWithStats(inner, 8)
+    markers = np.zeros((H, W), np.int32)
+    markers[cv2.dilate(m, np.ones((3, 3), np.uint8)) == 0] = 1
+    k2 = 2
+    for c in range(1, n):
+        if st[c, 4] >= 0.002 * H * W:
+            markers[mk == c] = k2
+            k2 += 1
+    ws = cv2.watershed(im, markers)
     out = []
-    for k in range(1, n):
-        if st[k, 4] < 0.03 * H * W:
+    for c in range(2, k2):
+        comp = cv2.morphologyEx(((ws == c) & (m > 0)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((k, k), np.uint8))
+        area = comp.sum()
+        if not 0.01 * H * W <= area <= 0.3 * H * W:
             continue
-        comp = (lab == k).astype(np.uint8)
         cs, _ = cv2.findContours(comp, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-        c = max(cs, key=cv2.contourArea)
-        hull = cv2.contourArea(cv2.convexHull(c)) + 1e-6
-        (_, _), (a, b), _ = cv2.minAreaRect(c)
+        cnt = max(cs, key=cv2.contourArea)
+        ca = cv2.contourArea(cnt)
+        hull = cv2.contourArea(cv2.convexHull(cnt)) + 1e-6
+        (_, _), (a, b), _ = cv2.minAreaRect(cnt)
         lung, larg = max(a, b), max(1.0, min(a, b))
-        if cv2.contourArea(c) / hull >= 0.85 and 1.3 <= lung / larg <= 5:
-            fm = cv2.dilate(comp, np.ones((7, 7), np.uint8)).astype(bool) & m
-            out.append((fm, lung))
+        giro = cv2.arcLength(cv2.approxPolyDP(cnt, 0.004 * cv2.arcLength(cnt, True), True), True)
+        if not (ca / hull >= 0.88 and 1.4 <= lung / larg <= 4.5 and ca / (a * b + 1e-6) >= 0.6
+                and giro ** 2 / (4 * np.pi * ca + 1e-6) <= 2.2):
+            continue
+        bordo = ((cnt[:, 0, 0] <= 2) | (cnt[:, 0, 1] <= 2) | (cnt[:, 0, 0] >= W - 3) | (cnt[:, 0, 1] >= H - 3)).mean()
+        if bordo > 0.25 or lung < 0.12 * max(H, W):  # pezzi tagliati dal bordo, foglie troppo piccole
+            continue
+        fm = np.zeros((H, W), np.uint8)
+        cv2.drawContours(fm, [cnt], -1, 1, -1)
+        dentro = cv2.erode(fm, np.ones((k, k), np.uint8)) > 0
+        if dentro.sum() == 0 or np.median(g[dentro]) > soglia:  # superficie ruvida: siepe, erba, chioma lontana
+            continue
+        out.append((fm.astype(bool) & (m > 0), lung))
     return out
 
 
@@ -124,28 +155,37 @@ def zona(foglia, lung, copertura, rng):
 
 
 def metti_fumaggine(im, tassello, rng):
+    """Patina vera su 1-2 foglie singole: per ogni foglia una zona irregolare (30-95% della foglia) riempita con il
+    tassello vero adattato al riquadro della foglia (girato a caso), con la luce della foto e un poco delle nervature
+    della foglia sotto (la patina è sottile)."""
     foglie = foglie_singole(im)
     if not foglie:
         return None
     H, W = im.shape[:2]
-    idx = rng.permutation(len(foglie))[:int(rng.integers(1, 3))]
     a = np.zeros((H, W), np.float32)
-    for i in idx:
-        fm, lung = foglie[i]
-        a = np.maximum(a, zona(fm, lung, rng.uniform(0.3, 0.9), rng))
-    if a.mean() < 0.01:
-        return None
-    a = a * rng.uniform(0.85, 0.97)
-    # un solo tassello vero, stirato sulla zona (niente cuciture), più una grana fine
-    ys, xs = np.nonzero(a > 0.05)
-    y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
-    t = tassello if rng.random() < 0.5 else tassello[:, ::-1]
     tex = np.zeros((H, W, 3), np.float32)
-    tex[y0:y1, x0:x1] = cv2.resize(t, (x1 - x0, y1 - y0), interpolation=cv2.INTER_CUBIC)
-    grana = cv2.GaussianBlur(rng.normal(0, 1, (H, W)).astype(np.float32), (0, 0), 0.8) * max(4.0, t.std()) * 0.6
-    tex = tex + grana[..., None]
+    for i in rng.permutation(len(foglie))[:int(rng.integers(1, 3))]:
+        fm, lung = foglie[i]
+        z = zona(fm, lung, rng.uniform(0.3, 0.95), rng) * rng.uniform(0.85, 0.97)
+        ys, xs = np.nonzero(z > 0.02)
+        if len(ys) == 0:
+            continue
+        y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+        t = np.rot90(tassello, int(rng.integers(0, 4)))
+        t = t if rng.random() < 0.5 else t[:, ::-1]
+        nuovo = z > a
+        blocco = np.zeros((H, W, 3), np.float32)
+        blocco[y0:y1, x0:x1] = cv2.resize(np.ascontiguousarray(t), (x1 - x0, y1 - y0), interpolation=cv2.INTER_CUBIC)
+        tex[nuovo] = blocco[nuovo]
+        a = np.maximum(a, z)
+    if a.mean() < 0.02:  # patina troppo piccola per vederla
+        return None
+    grana = cv2.GaussianBlur(rng.normal(0, 1, (H, W)).astype(np.float32), (0, 0), 0.8) * max(4.0, tassello.std()) * 0.5
+    grigio = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.float32)
+    nervature = grigio - cv2.GaussianBlur(grigio, (0, 0), 3)  # dettagli fini della foglia che restano visibili
+    tex = tex + (grana + 0.3 * nervature)[..., None]
     # luce della foto: la luminosità locale della foglia modula lo strato (ombre e riflessi restano)
-    lum = cv2.GaussianBlur(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.float32), (0, 0), W / 60)
+    lum = cv2.GaussianBlur(grigio, (0, 0), W / 60)
     rif = np.median(lum[a > 0.05]) + 1e-3
     tex = np.clip(tex * np.clip(lum / rif, 0.5, 1.8)[..., None] ** 0.7, 0, 255)
     out = im.astype(np.float32) * (1 - a[..., None]) + tex * a[..., None]
@@ -257,8 +297,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", default=str(DATA / "processed" / "manifest_v2_AG.csv"))
     ap.add_argument("--n-fumaggine", type=int, default=360)
-    ap.add_argument("--n-cocciniglie", type=int, default=240)
-    ap.add_argument("--n-cotonello", type=int, default=120)
+    ap.add_argument("--n-cocciniglie", type=int, default=0)
+    ap.add_argument("--n-cotonello", type=int, default=0)
     ap.add_argument("--seme", type=int, default=0)
     a = ap.parse_args()
     rng = np.random.default_rng(a.seme)
@@ -276,8 +316,8 @@ def main():
     sani = [r for r in sani if punti.get(r["path"], 0) >= 0.5]
     print("foto sane da vicino", len(sani), "fumaggine", len(fum), "cocciniglie", len(cocc), "cotonello", len(coto), flush=True)
     tas = tasselli_fumaggine(fum, random)
-    gc = staccati(cocc, False, random)
-    gw = staccati(coto, True, random)
+    gc = staccati(cocc, False, random) if a.n_cocciniglie else []
+    gw = staccati(coto, True, random) if a.n_cotonello else []
     print("tasselli", len(tas), "gruppi di cocciniglie", len(gc), "gruppi di cotonello", len(gw), flush=True)
     OUT_IMG.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -288,7 +328,9 @@ def main():
     def genera(n, tipo):
         fatti = 0
         while fatti < n:
-            r = next(coda)
+            r = next(coda, None)
+            if r is None:  # finite le foto sane (ognuna si usa al più 3 volte)
+                break
             im = leggi(DATA / r["path"])
             if im is None:
                 continue

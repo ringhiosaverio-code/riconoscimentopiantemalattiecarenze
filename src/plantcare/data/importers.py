@@ -1105,6 +1105,17 @@ def rietichetta_agrumi_ag(rows: list[dict]) -> int:
     return n
 
 
+def import_trapianti_ah() -> list[ManifestRow]:
+    """Giro AH (scripts/trapianti_AH.py): fumaggine vera spostata su foglie sane di agrumi in campo. Foto di
+    destinazione e di partenza sono tutte di addestramento, quindi anche queste: solo train, fuori dal quiz."""
+    elenco = DATA / "external" / "trapianti_AH" / "elenco.json"
+    if not elenco.exists():
+        return []
+    return [ManifestRow(path=f["path"], source="trapianti_AH", split="train", plant=f.get("pianta", ""),
+                        disease=f["disease"], pest=f.get("pest", ""), organ="")
+            for f in json.load(open(elenco, encoding="utf-8")) if (DATA / f["path"]).exists()]
+
+
 def import_verificate() -> list[ManifestRow]:
     """Foto da bollettini, PDF, tesi e articoli verificate a vista una per una
     (data/external/verificate/*.json, una lista per fonte). Split per documento: un quarto dei documenti
