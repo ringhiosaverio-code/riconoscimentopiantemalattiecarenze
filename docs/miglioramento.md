@@ -1003,6 +1003,49 @@ della nervatura centrale, con nervature ingrossate" (sintomo tipico dell'HLB; le
 Con la domanda decisiva (utente sincero, `simula_domande`): foto di prova Z, agrumi 757 -> 772 giuste (prima del
 nuovo segno 766; 44 domande invece di 29); banco, agrumi 23 -> 30 su 44 (domanda a caso: 24).
 
+## 34. Giro AH: fumaggine vera trapiantata su foglie sane di agrumi (10/12/2026) - non pubblicato
+
+Idea: le foto di fumaggine su agrumi sono poche; si prendono foto di agrumi sani già nell'addestramento e ci si
+"trapianta" sopra la patina di foto vere di fumaggine (`scripts/trapianti_AH.py`, fonte `trapianti_AH`).
+Senza modelli esterni (i pesi di SAM non sono scaricabili da qui), le singole foglie si separano con lo
+spartiacque (watershed) sul gradiente della luminosità, partendo dagli interni verdi e lisci, e si tengono solo le
+regioni a forma di foglia (piene, ellittiche, non toccano il bordo). Su 1-2 foglie si applica un tassello di
+fumaggine vera, ruotato e adattato alla foglia, con grana e nervature della foglia sotto. Le prime tre prove
+(maschera per colore) mettevano la patina su chiome intere; la quarta separa le foglie e circa metà delle 217
+immagini (106 limone, 82 arancio, 29 mandarino, da 119 foto sane diverse) sembra vera.
+Cocciniglie e cotonello trapiantati sono stati scartati prima dell'addestramento: alla grandezza vera erano
+invisibili o sembravano buchi.
+
+Riaddestrati solo i lettori di malattia e coltura (`scripts/giri/pipelineAH.sh`); insetti e carenze come v25.
+
+| misura | v25 (AG) | AH |
+|---|---|---|
+| test complessivo Z, malattia | 89,1 | 88,8 |
+| campo, malattia | 88,5 | 88,2 |
+| Sud, malattia | 86,2 | 85,7 |
+| Sud, coltura | 93,9 | 93,4 |
+| PlantDoc + contributi, malattia | 81,5 | 81,0 |
+| PlantDoc + contributi, coltura | 92,5 | 93,6 |
+| ECE malattia / coltura | 1,85 / 1,12 | 1,87 / 0,95 |
+| agrumi di campo (prova AF), malattia | 77,8 (18) | 83,3 (18) |
+| banco agrumi, malattia (senza regole dell'app) | 76,1 (117) | 70,9 (117) |
+| banco agrumi, sani riconosciuti sani | 32/38 | 26/38 |
+| foto dell'utente | 2/6 | 4/6 |
+
+Le prove del Sud non migliorano (malattia -0,5) e sul banco aumentano i falsi allarmi: la fumaggine sale su quasi
+tutti gli agrumi sani (probabilità 0,10-0,54 invece di quasi 0). Le due foto in più dell'utente riconosciute
+(fumaggine su limone) vengono dalla stessa spinta generale verso la fumaggine, non da un riconoscimento migliore.
+Non pubblicato.
+
+Perché non funziona: il modello vede le foto attraverso descrittori globali (DINOv2, BioCLIP, Pl@ntNet) che non
+cambiano molto per una macchia locale. Nei descrittori di BioCLIP un trapianto somiglia alla sua foto sana di
+partenza (coseno mediano 0,90) molto più che alla foto di fumaggine da cui viene la patina (0,30). Il lettore
+riceve quindi coppie quasi identiche con etichette diverse (sano e fumaggine) e impara a spostare tutti gli
+agrumi sani verso la fumaggine. Un trapianto potrebbe servire solo se la patina occupa gran parte
+dell'immagine (ritaglio sulla foglia trapiantata) o con un modello che guarda le parti della foto; resta da
+provare. Per ora la fumaggine su agrumi resta affidata alla catena insetto -> melata -> fumaggine e alla domanda
+decisiva nell'app (§32).
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:

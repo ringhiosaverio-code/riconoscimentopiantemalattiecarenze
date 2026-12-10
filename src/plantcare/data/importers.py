@@ -1107,7 +1107,8 @@ def rietichetta_agrumi_ag(rows: list[dict]) -> int:
 
 def import_trapianti_ah() -> list[ManifestRow]:
     """Giro AH (scripts/trapianti_AH.py): fumaggine vera spostata su foglie sane di agrumi in campo. Foto di
-    destinazione e di partenza sono tutte di addestramento, quindi anche queste: solo train, fuori dal quiz."""
+    destinazione e di partenza sono tutte di addestramento, quindi anche queste: solo train, fuori dal quiz.
+    Usato solo da scripts/giri/pipelineAH.sh: il giro AH non è stato pubblicato (docs/miglioramento.md §34)."""
     elenco = DATA / "external" / "trapianti_AH" / "elenco.json"
     if not elenco.exists():
         return []
