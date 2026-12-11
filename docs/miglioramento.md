@@ -1080,6 +1080,46 @@ dell'arancio nelle foto di campo. Il giro AJ (`scripts/giri/pipelineAJ.sh`) prov
 peso 0,7 (`PESO_MANDARINI`). Nell'app la domanda sulla coltura (§32, "foglie piccole", "frutti con l'umbone",
 "germogli rossi") resta il modo per separare mandarino, arancio e limone quando la coltura è incerta.
 
+## 36. L'app guarda la foto da vicino, a riquadri (11/12/2026)
+
+Il giro AH (§34) ha mostrato che il modello, guardando la foto intera, non vede una macchia locale come la
+fumaggine su poche foglie. Senza riaddestrare nulla, l'app ora legge anche 9 riquadri della foto (griglia 3×3 di
+quadrati con lato metà del lato corto), ognuno passato al modello come una foto intera con il suo specchio.
+Sulle foto dell'utente un riquadro vede la fumaggine come prima malattia (0,69 in limone_fumaggine_1 e _3) anche
+quando la foto intera dice altro.
+
+Dai riquadri non si cambia mai la risposta da soli: provata come regola automatica, la lettura a riquadri dava
+troppi falsi allarmi. Diventa invece una domanda (`domandaRiquadri` in `app/domande.js`), fatta solo se la foto
+è incerta (prima malattia sotto 0,6 o seconda almeno 0,25): se un riquadro vede con probabilità ≥ 0,5 una
+malattia diversa dalla prima, l'app chiede il segno corrispondente della chiave dei sintomi ("Guardando da
+vicino una parte della foto (in alto a destra) vedo segni di «Fumaggine». Vedi una patina nera che si toglie
+strofinando?"). Le risposte valgono come quelle della chiave: "sì" porta la classe a 0,85, "no" abbassa le
+classi del segno. Non si chiede per i segni che si vedono solo sulla pianta intera (`riquadri: false` in
+`configs/chiave_sintomi.yaml`: mal secco, chiazze asimmetriche del greening). Se c'è anche la domanda decisiva
+(§32), si fa prima quella. I riquadri si leggono dopo aver mostrato il risultato ("Guardo la foto da vicino, a
+riquadri…"), quindi l'attesa iniziale non cambia; il telefono impiega qualche secondo in più solo per le foto
+incerte.
+
+Misura con il modello pubblicato (v25) su 1266 foto con la malattia nota (agrumi del test senza PlantVillage,
+fumaggine, un campione di altre colture, banco degli agrumi, foto dell'utente), simulando nell'ordine dell'app
+maschera della coltura, catena della melata, trasferimenti, domanda decisiva e domanda dai riquadri, con un
+utente che risponde secondo la verità:
+
+| gruppo | foto | regole | + domanda decisiva | + domanda dai riquadri | domande dai riquadri |
+|---|---|---|---|---|---|
+| agrumi | 666 | 601 | 616 | 616 | 16 (sì 0) |
+| fumaggine | 82 | 76 | 76 | 77 | 2 (sì 1) |
+| altre colture | 100 | 81 | 82 | 82 | 1 (sì 0) |
+| banco agrumi | 117 | 102 | 107 | 108 | 5 (sì 1) |
+| foto dell'utente | 5 | 3 | 3 | 4 | 3 (sì 2) |
+
+Tre foto in più giuste (una fumaggine presa per septoria, una cocciniglia del banco presa per cancro, la foto
+limone_fumaggine_2 dell'utente presa per melanosi), nessuna persa; la domanda in più si fa su circa il 2% delle
+foto di agrumi senza fumaggine e sull'1% delle altre colture. Con soglia 0,4 le domande salgono (20 sugli agrumi)
+senza guadagni in più; con 0,6 si perde la foto dell'utente. Attiva con soglia 0,5 (`RIQUADRI` in `app/app.js`).
+Il riquadro che chiede più spesso a vuoto è la fumaggine su foglie di agrumi con altre malattie: una risposta
+"no" la abbassa e non fa danni.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:

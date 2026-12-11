@@ -413,8 +413,9 @@
     return v;
   }
   // Lettura a riquadri per le malattie: griglia 3×3 di quadrati di lato metà del lato corto (misura in
-  // docs/miglioramento.md, sezione 35). Ogni riquadro passa dal modello come la foto intera (con lo specchio).
-  var RIQUADRI = { attivo: false, lato: 0.5, griglia: 3, soglia: 0.5 };  // attivo dopo la misura completa
+  // docs/miglioramento.md, sezione 36). Ogni riquadro passa dal modello come la foto intera (con lo specchio).
+  // Solo per le foto incerte; la domanda si fa se un riquadro vede un'altra malattia con probabilità ≥ soglia.
+  var RIQUADRI = { attivo: true, lato: 0.5, griglia: 3, soglia: 0.5 };
   function zoneMalattia(w, h) {
     var s = Math.min(w, h) * RIQUADRI.lato, G = RIQUADRI.griglia, out = [];
     var righe = ['in alto', 'al centro', 'in basso'], colonne = ['a sinistra', 'al centro', 'a destra'];
@@ -1560,7 +1561,8 @@
       }
     }
     if (!righe.length) return '';
-    return '<div class="card domanda"><p><strong>Una domanda decide.</strong> Guarda la pianta da vicino e rispondi solo se sei sicuro: la diagnosi si aggiorna subito.</p>' +
+    return '<div class="card domanda"><p><strong>' + (righe.length > 1 ? 'Poche domande decidono.' : 'Una domanda decide.') +
+      '</strong> Guarda la pianta da vicino e rispondi solo se sei sicuro: la diagnosi si aggiorna subito.</p>' +
       righe.join('') + '</div>';
   }
   function applicaChiave(res) {
