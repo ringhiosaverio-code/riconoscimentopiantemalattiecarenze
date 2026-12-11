@@ -1169,7 +1169,25 @@ hanno foto simili nella banca. Non pubblicato. Prove sulle caratteristiche (vali
 confermare): una temperatura dopo la media non basta (ECE migliore 2,6-3,2%); usare il voto solo quando la foto
 più simile è quasi uguale (coseno 0,85-0,95) toglie anche il guadagno, che viene dai vicini a media somiglianza;
 una spinta sul logaritmo, p = softmax(log p + 0,5 x voto), tiene la calibrazione (ECE 1,4%) e dà +0,5 punti sulle
-foto di campo e +0,7 su PlantDoc. Il giro AL la misura nel modello web.
+foto di campo e +0,7 su PlantDoc. Il giro AL la misura nel modello web (scripts/export_web_model.py
+--peso-vicini 0.5, scripts/giri/pipelineAL.sh):
+
+| prova | v25 | AL |
+|---|---|---|
+| malattie, test Z | 89,1 | 89,2 |
+| foto di campo | 88,5 | 88,6 |
+| Sud | 86,2 | 86,6 |
+| PlantDoc + contributi | 81,5 | 81,5 |
+| ECE malattie | 1,85 | 1,52 |
+| banco agrumi | 76,1 | 76,9 |
+| banco vite (malattia) | 66,2 | 67,5 |
+| ritagli, agrumi di campo AF | uguali | uguali |
+| foto dell'utente | 2/6 | 1/6 |
+| peso del modello | 256 MB | 302 MB |
+
+Calibrazione migliore, ma il guadagno sul test Z (+0,1, 4 foto) è sotto il rumore e l'insieme dei primi vicini
+aggiunge 46 MB da scaricare; sulle foto dell'utente la mina del carciofo passa seconda per poco (0,138 contro
+0,160). Non pubblicato. La memoria di foto torna utile se la banca cresce con foto di campo nuove (giro AM).
 
 **Banchi di campo per olivo, vite e pomodoro.** Come il banco degli agrumi (§33): osservazioni di iNaturalist con
 licenza aperta, escluse le osservazioni, le foto e gli autori già nell'addestramento (scripts/banco_colture.py),
