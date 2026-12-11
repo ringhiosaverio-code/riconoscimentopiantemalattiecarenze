@@ -11,7 +11,9 @@ import argparse
 from pathlib import Path
 
 import torch
+import numpy as np
 import torch.nn as nn
+import torch.nn.functional as F
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,6 +36,10 @@ ap.add_argument("--spinta-sana", type=float, default=0.0,
 ap.add_argument("--pest-ft", default=None, help="models/pest_ft.pt: ramo riaddestrato per gli insetti")
 ap.add_argument("--plantnet", default=None,
                 help="checkpoint Pl@ntNet PlantCLEF 2024 (DINOv2 ViT-B/14 reg4): caratteristiche per i lettori addestrati con lettori_plantnet.py")
+ap.add_argument("--vicini", default=None,
+                help="cartella con vicini_<testa>.npz (scripts/banca_vicini.py): memoria di foto di campo unita ai lettori")
+ap.add_argument("--peso-vicini", type=float, default=0.35)
+ap.add_argument("--k-vicini", type=int, default=10)
 ap.add_argument("--bioclip", action="store_true",
                 help="aggiunge l'estrattore BioCLIP (ViT-B/16): i lettori con ingresso più largo ricevono anche le sue caratteristiche")
 args = ap.parse_args()
@@ -107,9 +113,24 @@ CLIPN = (torch.tensor([0.48145466, 0.4578275, 0.40821073]).view(1, 3, 1, 1),
          torch.tensor([0.26862954, 0.26130258, 0.27577711]).view(1, 3, 1, 1))
 
 
+banche = {}
+if args.vicini:
+    for h in heads:
+        f = Path(args.vicini) / f"vicini_{h}.npz"
+        if f.exists():
+            z = np.load(f)
+            if list(z["classi"]) != classes_of[h]:
+                raise SystemExit(f"{h}: classi della banca dei vicini diverse da quelle del checkpoint")
+            banche[h] = (torch.from_numpy(z["X"].astype(np.float32)), torch.from_numpy(z["y"].astype(np.int64)))
+            print(f"{h}: memoria di {len(z['y'])} foto di campo, peso {args.peso_vicini}, k={args.k_vicini}")
+
+
 class Web(nn.Module):
     def __init__(self):
         super().__init__()
+        for h, (bx, by) in banche.items():
+            self.register_buffer(f"banca_{h}", bx.T.contiguous())  # (dim, N): la MatMul viene quantizzata per colonna
+            self.register_buffer(f"etich_{h}", by)
         self.bioclip = bioclip
         self.plantnet = plantnet
         self.backbones = net.backbones
@@ -177,6 +198,14 @@ class Web(nn.Module):
                 else:  # se l'insieme dice "sana" resta la sua risposta; altrimenti il ramo sceglie la malattia
                     sana = (p.argmax(1, keepdim=True) == sano_idx[h]).to(p.dtype)
                     p = sana * p + (1 - sana) * pm
+            if h in banche and fb is not None and self.plantnet is not None:
+                # memoria di foto: voto delle k foto di campo più simili (coseno su BioCLIP + Pl@ntNet), temperatura 0,05
+                q = torch.cat([fb, fp], dim=1)
+                q = q / q.norm(dim=1, keepdim=True)
+                v, j = torch.topk(q @ getattr(self, f"banca_{h}"), args.k_vicini, dim=1)
+                w = torch.softmax(v / 0.05, dim=1)
+                pk = (F.one_hot(getattr(self, f"etich_{h}")[j], len(classes_of[h])).to(w.dtype) * w.unsqueeze(-1)).sum(1)
+                p = (1 - args.peso_vicini) * p + args.peso_vicini * pk
             outs.append(p)
         return tuple(outs)
 
