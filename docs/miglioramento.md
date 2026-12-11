@@ -1145,6 +1145,64 @@ aiutano di più: mosaico (9 foto), puntini neri della septoriosi (6), macchie un
 sigaro (5), antracnosi (5). Le risposte salvate hanno solo le prime 3 classi per lettore: il resto della
 probabilità è diviso in parti uguali, quindi la misura è approssimata.
 
+## 38. Memoria di foto, banchi di olivo, vite e pomodoro, domanda decisiva più ampia (11/12/2026)
+
+**Memoria di foto (giro AK, non pubblicato).** Accanto ai lettori, il modello web cerca le 10 foto di campo di
+addestramento più simili alla foto dell'utente (coseno su BioCLIP + Pl@ntNet, 35.569 foto, scripts/banca_vicini.py)
+e unisce il loro voto al lettore delle malattie (scripts/export_web_model.py --vicini). Il modello int8 passa da
+256 a 302 MB. Prima prova (giro AK): media 0,65 lettori + 0,35 vicini.
+
+| misura (malattia) | v25 | AK |
+|---|---|---|
+| test Z | 89,1 | 89,6 |
+| campo | 88,5 | 89,0 |
+| Sud | 86,2 | 87,2 |
+| PlantDoc + contributi | 81,5 | 82,1 |
+| ECE | 1,85 | **6,42** |
+| banco agrumi | 76,1 | 76,1 |
+| foto dell'utente | 2/6 | **0/6** |
+
+Accuratezza in salita, ma il modello diventa troppo prudente (la media con un voto quasi tutto su una classe
+abbassa la prima risposta quando i vicini non sono d'accordo: tra 0,6 e 0,8 di sicurezza è giusto l'84% delle
+volte) e le foto dell'utente peggiorano: le foto di fumaggine su limone vanno verso greening e mal bianco, che
+hanno foto simili nella banca. Non pubblicato. Prove sulle caratteristiche (validazione per scegliere, prova per
+confermare): una temperatura dopo la media non basta (ECE migliore 2,6-3,2%); usare il voto solo quando la foto
+più simile è quasi uguale (coseno 0,85-0,95) toglie anche il guadagno, che viene dai vicini a media somiglianza;
+una spinta sul logaritmo, p = softmax(log p + 0,5 x voto), tiene la calibrazione (ECE 1,4%) e dà +0,5 punti sulle
+foto di campo e +0,7 su PlantDoc. Il giro AL la misura nel modello web.
+
+**Banchi di campo per olivo, vite e pomodoro.** Come il banco degli agrumi (§33): osservazioni di iNaturalist con
+licenza aperta, escluse le osservazioni, le foto e gli autori già nell'addestramento (scripts/banco_colture.py),
+scelte a vista una per una: 223 foto su 316 candidate (configs/banco_colture.json, data/processed/
+manifest_banco_colture.csv con scripts/giri/manifest_banco.py banco_colture). Tolte le foto lontane o confuse e
+quelle su altre piante: su iNaturalist il marciume nero della vite (Phyllosticta ampelicida) è spesso sulla vite
+del Canada (Parthenocissus), la rogna dell'olivo (Pseudomonas savastanoi) sull'oleandro e sul frassino, Xylella su
+querce e altre piante. Modello pubblicato (v25), risposta diretta del modello:
+
+| banco | foto | coltura | malattia | insetti |
+|---|---|---|---|---|
+| olivo | 58 | 100% (39) | 100% (39) | 79% (19, mosca dell'olivo) |
+| vite | 103 | 94% (80) | **66%** (80) | 100% (46, tignoletta, scafoideo, eriofide) |
+| pomodoro | 62 | 97% (30) | 87% (30) | 84% (32, nottua gialla, tuta) |
+
+Il punto debole è la vite: oidio riconosciuto 4 volte su 16 (scambiato con la peronospora e con l'oidio delle
+cucurbitacee; 3 foto di vite con oidio sono lette come zucchino), erinosi 14 su 23 (scambiata con la peronospora).
+
+**Domanda decisiva più ampia.** La domanda decisiva (§32) si faceva solo con il modello incerto (prima risposta
+sotto il 60% o seconda al 25%). Sulle foto di vite sbagliate la peronospora era spesso al 68-94% con l'oidio o
+l'erinosi seconde al 7-16%. Ora la domanda si fa anche quando la seconda causa arriva almeno al 10%
+(app/domande.js secondaCausa). Simulatore dell'app con le risposte salvate della v25 (utente che risponde secondo
+la verità):
+
+| prova | prima | dopo | domande |
+|---|---|---|---|
+| test Z (4348 foto) | 3885 | 3910 (+25, nessuna persa) | dal 7% all'11% delle foto |
+| banco vite | 59/80 | 62/80 | 16 -> 28 |
+| banco pomodoro | 27/30 | 29/30 | 3 -> 7 |
+| banco olivo | 39/39 | 39/39 | 0 -> 2 |
+
+Con la soglia al 5% si guadagnano 38 foto ma la domanda si fa sul 15% delle foto: troppe per chi è in campo.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:

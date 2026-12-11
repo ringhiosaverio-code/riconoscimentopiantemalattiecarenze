@@ -38,7 +38,8 @@ ap.add_argument("--plantnet", default=None,
                 help="checkpoint Pl@ntNet PlantCLEF 2024 (DINOv2 ViT-B/14 reg4): caratteristiche per i lettori addestrati con lettori_plantnet.py")
 ap.add_argument("--vicini", default=None,
                 help="cartella con vicini_<testa>.npz (scripts/banca_vicini.py): memoria di foto di campo unita ai lettori")
-ap.add_argument("--peso-vicini", type=float, default=0.35)
+ap.add_argument("--peso-vicini", type=float, default=0.5,
+                help="spinta del voto dei vicini sul logaritmo delle probabilità: p = softmax(log p + peso * voto)")
 ap.add_argument("--k-vicini", type=int, default=10)
 ap.add_argument("--bioclip", action="store_true",
                 help="aggiunge l'estrattore BioCLIP (ViT-B/16): i lettori con ingresso più largo ricevono anche le sue caratteristiche")
@@ -199,13 +200,15 @@ class Web(nn.Module):
                     sana = (p.argmax(1, keepdim=True) == sano_idx[h]).to(p.dtype)
                     p = sana * p + (1 - sana) * pm
             if h in banche and fb is not None and self.plantnet is not None:
-                # memoria di foto: voto delle k foto di campo più simili (coseno su BioCLIP + Pl@ntNet), temperatura 0,05
+                # memoria di foto: voto delle k foto di campo più simili (coseno su BioCLIP + Pl@ntNet), temperatura 0,05,
+                # come spinta sul logaritmo (la media lineare 0,65/0,35 del giro AK rendeva il modello troppo prudente:
+                # ECE della malattia 6,4%; la spinta 0,5 tiene la calibrazione, docs/miglioramento.md §38)
                 q = torch.cat([fb, fp], dim=1)
                 q = q / q.norm(dim=1, keepdim=True)
                 v, j = torch.topk(q @ getattr(self, f"banca_{h}"), args.k_vicini, dim=1)
                 w = torch.softmax(v / 0.05, dim=1)
                 pk = (F.one_hot(getattr(self, f"etich_{h}")[j], len(classes_of[h])).to(w.dtype) * w.unsqueeze(-1)).sum(1)
-                p = (1 - args.peso_vicini) * p + args.peso_vicini * pk
+                p = torch.softmax(p.clamp_min(1e-9).log() + args.peso_vicini * pk, dim=1)
             outs.append(p)
         return tuple(outs)
 

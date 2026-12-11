@@ -1,6 +1,7 @@
 /* Domande da agronomo per i casi incerti (configs/chiave_sintomi.yaml, verificate da tests/test_domande.py).
    1. Domanda decisiva: tra i segni della chiave, quello che separa meglio le cause più probabili per il modello
       (es. fumaggine o melanosi: "la patina nera si toglie strofinando?"). Si mostra in alto, con un tocco.
+      Si chiede quando il modello è incerto o la seconda causa arriva almeno al 10% (oidio o peronospora della vite).
    2. Domande sulla coltura: caratteri che si vedono sulla pianta (germogli rossastri nel limone, foglie piccole
       nel mandarino) quando il lettore della coltura è incerto tra due agrumi.
    3. Melata: cocciniglie molli, cotonello, aleurodidi, afidi e psille producono melata, su cui cresce la fumaggine;
@@ -29,6 +30,14 @@
   function incerto(p) {
     var t = ordine(p, 2);
     return t[0][0] < 0.6 || (t.length > 1 && t[1][0] >= 0.25);
+  }
+
+  // c'è una seconda causa da escludere: modello incerto, oppure seconda causa almeno al 10% anche con la prima
+  // sopra il 60% (docs/miglioramento.md §38: test Z +25 risposte giuste su 4348, nessuna persa; banchi di vite e
+  // pomodoro +3 e +2; domande dal 7% all'11% delle foto)
+  function secondaCausa(p) {
+    var t = ordine(p, 2);
+    return incerto(p) || (t.length > 1 && t[1][0] >= 0.10);
   }
 
   // segno che separa meglio le prime cause: la sua massa tra le prime 3 (con almeno il 5%) e la massa delle altre
@@ -143,7 +152,7 @@
     return best;
   }
 
-  var api = { incerto: incerto, domandaRiquadri: domandaRiquadri, domandaDecisiva: domandaDecisiva, domandaColtura: domandaColtura,
+  var api = { incerto: incerto, secondaCausa: secondaCausa, domandaRiquadri: domandaRiquadri, domandaDecisiva: domandaDecisiva, domandaColtura: domandaColtura,
               applicaColtura: applicaColtura, indizioMelata: indizioMelata, applicaMelata: applicaMelata,
               applicaTrasferimenti: applicaTrasferimenti };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Domande = api;

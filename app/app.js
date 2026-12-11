@@ -1547,7 +1547,7 @@
       }
     }
     var DLab = DATA.readers.disease.classes.map(lab), segniC = segniChiave(res).map(function (x) { return x.s; }), dd = null;
-    if (Q.incerto(res.disease)) {
+    if (Q.secondaCausa(res.disease)) {
       dd = Q.domandaDecisiva(segniC, res.disease, DLab, anamnesi);
       if (dd) righe.push(riga('k_' + dd.segno.id, dd.segno.domanda));
     }

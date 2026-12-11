@@ -44,6 +44,13 @@ def test_incerto():
     assert js("Q.incerto([0.62, 0.3, 0.08])") is True
 
 
+def test_seconda_causa():
+    # anche con la prima sopra il 60% si chiede se la seconda causa arriva al 10% (oidio o peronospora della vite)
+    assert js("Q.secondaCausa([0.68, 0.16, 0.16])") is True
+    assert js("Q.secondaCausa([0.85, 0.09, 0.06])") is False
+    assert js("Q.secondaCausa([0.5, 0.3, 0.2])") is True
+
+
 COLT = [{"id": "germogli_rossi", "si": ["limone"], "fra": ["limone", "arancio", "mandarino"], "breve": "germogli rossi",
          "nota": "nel limone sono rossi"}]
 PLAB = ["limone", "arancio", "mandarino", "avocado"]
