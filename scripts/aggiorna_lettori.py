@@ -4,7 +4,9 @@ Riaddestrare da zero l'insieme e gli allievi cambia molte risposte anche dove i 
 189 foto di validazione e prova perse e 150 riprese, quasi tutte su classi lontane da quelle nuove). Qui si parte
 dagli allievi pubblicati e si continua l'addestramento per poche epoche, con un tasso basso, imitando:
 - sulle foto già note, le risposte degli allievi pubblicati (non dimenticare);
-- sulle foto nuove (--fonti), il maestro riaddestrato con quelle foto (models/<--maestro-nuovo>), più l'etichetta.
+- sulle foto nuove (--fonti), il maestro riaddestrato con quelle foto (models/<--maestro-nuovo>), più l'etichetta;
+  con --maestro-nuovo etichetta, senza maestro: 0,8 all'etichetta e 0,2 alle risposte degli allievi pubblicati
+  (giro AO: un maestro riaddestrato da zero costa ore e cambia le risposte altrove).
 È la distillazione di scripts/distilla_lettori.py con un altro punto di partenza e un altro maestro.
 
 Uso: PLANTNET_FEATS=features_plantnet_sintomi_224 PYTHONPATH=src python scripts/aggiorna_lettori.py \
@@ -94,12 +96,17 @@ def main():
     for head in args.teste.split(","):
         hd = rd.prepare_head(sub, X, head)
         ck, studs = dl.carica(ROOT / args.base / f"ensemble_{head}.pt", X.shape[1])
-        _, nuovo = dl.carica(ROOT / args.maestro_nuovo / f"ensemble_{head}.pt", X.shape[1])
+        nuovo = None if args.maestro_nuovo == "etichetta" else \
+            dl.carica(ROOT / args.maestro_nuovo / f"ensemble_{head}.pt", X.shape[1])[1]
         assert list(ck["classes"]) == list(hd.classes), head
         nuove = torch.tensor([s in fonti for s in hd.sources["train"]])
         with torch.no_grad():
             tp = F.softmax(ir.probs(studs, hd.X["train"]).clamp_min(1e-9).log() / 2.0, 1)
-            tn = F.softmax(ir.probs(nuovo, hd.X["train"][nuove]).clamp_min(1e-9).log() / 2.0, 1)
+            if nuovo is None:
+                y = torch.as_tensor(np.asarray(hd.y["train"]))[nuove]
+                tn = 0.8 * F.one_hot(y, len(hd.classes)).float() + 0.2 * tp[nuove]
+            else:
+                tn = F.softmax(ir.probs(nuovo, hd.X["train"][nuove]).clamp_min(1e-9).log() / 2.0, 1)
         tp[nuove] = tn
         H = hd.classes.index("healthy") if head == "disease" else None
         t0 = float(ck["temperature"])
