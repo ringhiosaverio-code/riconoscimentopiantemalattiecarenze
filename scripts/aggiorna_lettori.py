@@ -1,0 +1,119 @@
+"""Aggiornare i lettori pubblicati con foto nuove senza riaddestrarli da zero (giro AN, 11/12/2026).
+
+Riaddestrare da zero l'insieme e gli allievi cambia molte risposte anche dove i dati non sono cambiati (giro AM:
+189 foto di validazione e prova perse e 150 riprese, quasi tutte su classi lontane da quelle nuove). Qui si parte
+dagli allievi pubblicati e si continua l'addestramento per poche epoche, con un tasso basso, imitando:
+- sulle foto già note, le risposte degli allievi pubblicati (non dimenticare);
+- sulle foto nuove (--fonti), il maestro riaddestrato con quelle foto (models/<--maestro-nuovo>), più l'etichetta.
+È la distillazione di scripts/distilla_lettori.py con un altro punto di partenza e un altro maestro.
+
+Uso: PLANTNET_FEATS=features_plantnet_sintomi_224 PYTHONPATH=src python scripts/aggiorna_lettori.py \
+       --base models/vAGd --maestro-nuovo models/vAM --fonti vite_inat --manifest data/processed/manifest_v2_AM.csv \
+       --out models/vANd --teste disease,pest
+"""
+import argparse
+import sys
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import improve_readers as ir  # noqa: E402
+import estrai_bioclip as eb  # noqa: E402
+import distilla_lettori as dl  # noqa: E402
+import lettori_plantnet as lp  # noqa: E402
+from plantcare import readers as rd  # noqa: E402
+from plantcare.data.pipeline import read_manifest  # noqa: E402
+
+LAB = {"plantvillage", "ip102"}
+SUD = {"inat_sud", "inat_med", "inat_calabria", "danni", "verificate"}
+
+
+def aggiorna(m, hd, tp, nuove, epochs, lr, T=2.0, alpha=0.7, seed=0):
+    counts = torch.bincount(hd.y["train"], minlength=len(hd.classes)).float().clamp(min=1)
+    cw = (counts.sum() / counts).sqrt(); cw = cw / cw.mean()
+    sw = torch.tensor([ir.FIELD.get(s, 1.0) for s in hd.sources["train"]])
+    X, y = hd.X["train"], hd.y["train"]
+    opt = torch.optim.AdamW(m.parameters(), lr=lr, weight_decay=1e-4)
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs)
+    g = torch.Generator().manual_seed(seed)
+    # le foto nuove sono poche: si ripetono in ogni epoca come un ventesimo dei passi (altrimenti 555 su 130 mila)
+    idx_nuove = nuove.nonzero().squeeze(1)
+    for _ in range(epochs):
+        m.train(); perm = torch.randperm(len(X), generator=g)
+        for i in range(0, len(X), 512):
+            b = perm[i:i + 512]
+            if len(idx_nuove):
+                b = torch.cat([b, idx_nuove[torch.randint(len(idx_nuove), (26,), generator=g)]])
+            out = m(X[b])
+            kd = F.kl_div(F.log_softmax(out / T, 1), tp[b], reduction="none").sum(1) * T * T
+            ce = F.cross_entropy(out, y[b], weight=cw, label_smoothing=0.05, reduction="none")
+            loss = ((alpha * kd + (1 - alpha) * ce) * sw[b]).mean()
+            opt.zero_grad(); loss.backward(); opt.step()
+        sched.step()
+    m.eval()
+    return m
+
+
+def misura(nome, p, hd, split, H):
+    y, src = hd.y[split], np.array(hd.sources[split])
+    pr = (p.clamp_min(1e-9).log() + (0.2 * F.one_hot(torch.tensor(H), p.shape[1]) if H is not None else 0)).argmax(1)
+    ok = (pr == y).float()
+    campo = torch.tensor([s not in LAB for s in src]); sud = torch.tensor([s in SUD for s in src])
+    print(f"  {nome:8s} {split:4s} tutte={100*ok.mean():.2f} campo={100*ok[campo].mean():.2f} "
+          f"sud={100*ok[sud].mean():.2f}", flush=True)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--base", required=True)
+    ap.add_argument("--maestro-nuovo", required=True)
+    ap.add_argument("--fonti", required=True)
+    ap.add_argument("--manifest", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--teste", default="disease,pest")
+    ap.add_argument("--epoche", type=int, default=6)
+    ap.add_argument("--lr", type=float, default=2e-4)
+    args = ap.parse_args()
+    fonti = set(args.fonti.split(","))
+    rows = read_manifest(ROOT / args.manifest)
+    paths = [ROOT / "data" / r["path"] for r in rows]
+    feats = np.concatenate([rd.extract_features(paths, b, ROOT / f"data/processed/features_{b}_224")
+                            for b in ("vit_small_patch14_dinov2.lvd142m", "efficientnet_b0")], axis=1)
+    idx = eb.selezione(rows); sub = [rows[i] for i in idx]
+    d = np.load(ROOT / "data/processed/features_bioclip_224.npz", allow_pickle=True)["d"].item()
+    fb = np.stack([d[r["path"]] for r in sub]).astype(np.float32)
+    fb = fb / np.linalg.norm(fb, axis=1, keepdims=True) * 10
+    fp = lp.carica_pn([str(ROOT / "data" / r["path"]) for r in sub])
+    fp = fp / (np.linalg.norm(fp, axis=1, keepdims=True) + 1e-6) * 10
+    X = np.concatenate([feats[idx], fb, fp], 1)
+    out = ROOT / args.out; out.mkdir(parents=True, exist_ok=True)
+    for head in args.teste.split(","):
+        hd = rd.prepare_head(sub, X, head)
+        ck, studs = dl.carica(ROOT / args.base / f"ensemble_{head}.pt", X.shape[1])
+        _, nuovo = dl.carica(ROOT / args.maestro_nuovo / f"ensemble_{head}.pt", X.shape[1])
+        assert list(ck["classes"]) == list(hd.classes), head
+        nuove = torch.tensor([s in fonti for s in hd.sources["train"]])
+        with torch.no_grad():
+            tp = F.softmax(ir.probs(studs, hd.X["train"]).clamp_min(1e-9).log() / 2.0, 1)
+            tn = F.softmax(ir.probs(nuovo, hd.X["train"][nuove]).clamp_min(1e-9).log() / 2.0, 1)
+        tp[nuove] = tn
+        H = hd.classes.index("healthy") if head == "disease" else None
+        t0 = float(ck["temperature"])
+        with torch.no_grad():
+            for split in ("val", "test"):
+                misura("prima", F.softmax(ir.probs(studs, hd.X[split]).clamp_min(1e-9).log() / t0, 1), hd, split, H)
+        print(f"== {head}: {int(nuove.sum())} foto nuove, {len(studs)} allievi", flush=True)
+        studs = [aggiorna(m, hd, tp, nuove, args.epoche, args.lr, seed=s) for s, m in enumerate(studs)]
+        with torch.no_grad():
+            for split in ("val", "test"):
+                misura("dopo", F.softmax(ir.probs(studs, hd.X[split]).clamp_min(1e-9).log() / t0, 1), hd, split, H)
+        torch.save({"models": [m.state_dict() for m in studs], "temperature": t0, "classes": hd.classes},
+                   out / f"ensemble_{head}.pt")
+
+
+if __name__ == "__main__":
+    main()
