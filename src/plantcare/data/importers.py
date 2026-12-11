@@ -1117,6 +1117,19 @@ def import_mandarini() -> list[ManifestRow]:
             for f in json.load(open(elenco, encoding="utf-8")) if (DATA / f["path"]).exists()]
 
 
+def import_vite_inat() -> list[ManifestRow]:
+    """Giro AM (scripts/vite_inat.py): foto di campo di oidio, erinosi e marciume nero della vite da iNaturalist
+    (licenze aperte, grado "ricerca"), con la vite riconosciuta dal lettore della coltura e scelte a vista. Escluse
+    osservazioni e autori dei banchi di prova. Solo train; per l'erinosi anche l'acaro (Colomerus vitis)."""
+    elenco = DATA / "external" / "vite_inat" / "elenco.json"
+    if not elenco.exists():
+        return []
+    return [ManifestRow(path=f["path"], source="vite_inat", split="train", plant="vitis_vinifera",
+                        disease=f["tipo"], pest="inat:colomerus_vitis" if f["tipo"] == "danno:erinosi_vite" else "",
+                        deficiency="", organ="")
+            for f in json.load(open(elenco, encoding="utf-8")) if (DATA / f["path"]).exists()]
+
+
 def import_trapianti_ah() -> list[ManifestRow]:
     """Giro AH (scripts/trapianti_AH.py): fumaggine vera spostata su foglie sane di agrumi in campo. Foto di
     destinazione e di partenza sono tutte di addestramento, quindi anche queste: solo train, fuori dal quiz.
