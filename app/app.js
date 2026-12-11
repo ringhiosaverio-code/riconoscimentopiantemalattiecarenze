@@ -1324,8 +1324,10 @@
     });
     var tf = res.deficiency ? top(res.deficiency, 1)[0] : null;
     if (tf && tf[0] >= THRESHOLD && !/nessun/i.test(F[tf[1]].label)) {
-      // il lettore delle carenze ha una scala sua: conta solo per quanto il lettore delle malattie lascia spiegare
-      var pc = tf[0] * (1 - td1Real(res)), fl = F[tf[1]].label;
+      // il lettore delle carenze ha una scala sua: conta solo per quanto il lettore delle malattie lascia spiegare,
+      // compresi i danni di insetti e acari che riconosce (erinosi della vite: prima la carenza di potassio al 99%)
+      var spiegato = 0; res.disease.forEach(function (q, i) { if (D[i].cause !== 'sano' && q > spiegato) spiegato = q; });
+      var pc = tf[0] * (1 - spiegato), fl = F[tf[1]].label;
       // il marciume apicale (calcio) riguarda i frutti di pomodoro, peperone, melanzana e cucurbitacee
       var CALCIO = ['solanum_lycopersicum', 'capsicum_annuum', 'solanum_melongena', 'cucurbita_pepo', 'cucumis_sativus', 'malus_domestica'];
       var fuoriC = /calcio/.test(fl) && cropK && CALCIO.indexOf(cropK) < 0;
