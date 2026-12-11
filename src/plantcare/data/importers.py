@@ -1130,6 +1130,19 @@ def import_vite_inat() -> list[ManifestRow]:
             for f in json.load(open(elenco, encoding="utf-8")) if (DATA / f["path"]).exists()]
 
 
+def import_sud_inat() -> list[ManifestRow]:
+    """Giro AO (scripts/sud_inat.py): foto di campo di muffa grigia, Colletotrichum, corineo, Sclerotinia, rogna e
+    occhio di pavone dell'olivo e colpo di fuoco da iNaturalist (licenze aperte, anche "da identificare" ma solo con
+    i sintomi tipici chiari, scelte a vista). Escluse osservazioni e autori dei banchi di prova. Un autore su quattro
+    in prova, gli altri in train; fuori dal quiz. Coltura solo per l'olivo (per le altre l'ospite è vario)."""
+    elenco = DATA / "external" / "sud_inat" / "elenco.json"
+    if not elenco.exists():
+        return []
+    return [ManifestRow(path=f["path"], source="sud_inat", split=f["split"], plant=f["plant"], disease=f["tipo"],
+                        pest="", deficiency="", organ="")
+            for f in json.load(open(elenco, encoding="utf-8")) if (DATA / f["path"]).exists()]
+
+
 def import_trapianti_ah() -> list[ManifestRow]:
     """Giro AH (scripts/trapianti_AH.py): fumaggine vera spostata su foglie sane di agrumi in campo. Foto di
     destinazione e di partenza sono tutte di addestramento, quindi anche queste: solo train, fuori dal quiz.

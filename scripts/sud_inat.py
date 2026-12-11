@@ -14,6 +14,9 @@ pubblicato legge coltura e malattia di ogni foto (--ospite) e ogni foto si contr
 
 Uso: python scripts/sud_inat.py            -> data/external/sud_inat/candidate.json, foto in images/sud_inat/
      python scripts/sud_inat.py --ospite ONNX READERS
+     python scripts/sud_inat.py --elenco DECISIONI.json -> data/external/sud_inat/elenco.json (importers.import_sud_inat)
+DECISIONI.json: {photo_id: true/false} dal controllo a vista. Un autore su quattro (scelto a caso, fisso) va in
+prova, così si misura il guadagno su foto mai viste; gli altri in train.
 """
 import argparse
 import json
@@ -125,11 +128,31 @@ def ospite(onnx_path, readers_path):
     print("malattia giusta per il modello:", sum(p.get("malattia") == p["tipo"] for p in cand), "su", len(cand), flush=True)
 
 
+def elenco(decisioni):
+    import hashlib
+    d = json.load(open(decisioni, encoding="utf-8"))
+    cand = json.load(open(OUT / "candidate.json", encoding="utf-8"))
+    tieni = [p for p in cand if d.get(str(p["photo_id"]))]
+    olivo = {"inat:pseudomonas_savastanoi", "inat:venturia_oleaginea"}
+    out = []
+    for p in tieni:
+        prova = int(hashlib.md5(p["user"].encode()).hexdigest(), 16) % 4 == 0
+        out.append({"path": p["path"], "tipo": p["tipo"], "split": "test" if prova else "train",
+                    "plant": "olea_europaea" if p["tipo"] in olivo else "", "photo_id": p["photo_id"],
+                    "osservazione": p["osservazione"], "user": p["user"], "license": p["license"],
+                    "attribution": p["attribution"], "url": p["url"], "taxon": p["taxon"], "grado": p["grado"]})
+    json.dump(out, open(OUT / "elenco.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    print("elenco", len(out), Counter((p["tipo"], p["split"]) for p in out), flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ospite", nargs=2, metavar=("ONNX", "READERS"))
+    ap.add_argument("--elenco", metavar="DECISIONI")
     a = ap.parse_args()
-    if a.ospite:
+    if a.elenco:
+        elenco(a.elenco)
+    elif a.ospite:
         ospite(*a.ospite)
     else:
         scarica()
