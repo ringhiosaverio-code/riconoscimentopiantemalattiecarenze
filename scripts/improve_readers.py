@@ -6,6 +6,7 @@ Varianti confrontate sul test (complessivo e foto di campo):
   insieme   : media di 5 MLP con semi diversi (e pesatura del campo)
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -29,8 +30,9 @@ FIELD = {"plantdoc": 3.0, "inatag": 3.0, "plantwild": 3.0, "inat_calabria": 2.0,
          "agrumi_web": 3.0, "agrumi_articoli": 3.0, "agrumi_bugwood": 2.0,
          # giro AH: fumaggine vera trapiantata su foglie sane di agrumi in campo (sintetiche: peso basso)
          "trapianti_AH": 1.0,
-         # giro AI: mandarini in campo da iNaturalist (Citrus deliciosa), come inat_colture
-         "mandarini": 2.0,
+         # giro AI: mandarini in campo da iNaturalist (Citrus deliciosa); 2.0 come inat_colture spostava arance
+         # e limoni sul mandarino (docs/miglioramento.md §35), il giro AJ prova un peso più basso
+         "mandarini": float(os.environ.get("PESO_MANDARINI", "2.0")),
          # piante sane del Sud che il modello V dava per malate (fiori, frutti, piante intere): falsi allarmi da evitare
          "inat_sud": 3.0,
          # le stesse colture nel resto del Mediterraneo (Spagna, Grecia, Israele, Sardegna...), verificate allo stesso modo

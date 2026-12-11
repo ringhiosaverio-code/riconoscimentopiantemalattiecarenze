@@ -1046,6 +1046,40 @@ dell'immagine (ritaglio sulla foglia trapiantata) o con un modello che guarda le
 provare. Per ora la fumaggine su agrumi resta affidata alla catena insetto -> melata -> fumaggine e alla domanda
 decisiva nell'app (§32).
 
+## 35. Giro AI: foto vere di mandarino in campo (11/12/2026) - non pubblicato
+
+Sul banco degli agrumi (§33) la v25 riconosceva il mandarino in 3 foto su 16 e lo scambiava per arancio in 10.
+Nell'addestramento c'erano solo 173 foto di campo di mandarino (147 iNaturalist/inatag, 25 inat_colture, 1
+inat_med) contro migliaia di arancio e limone. Su iNaturalist il mandarino coltivato è quasi tutto sotto
+*Citrus deliciosa* (taxon 765426, circa 11 000 osservazioni) e non sotto *Citrus reticulata* (circa 200); le
+piante coltivate sono per lo più "casual", quindi `scripts/mandarini_inat.py` scarica sia le osservazioni
+"research" sia quelle "casual" coltivate con almeno un'identificazione concorde, al massimo 3 per autore e 2 per
+osservazione, escludendo autori e osservazioni del banco e foto già usate. CLIP ordina le foto (foglie e frutti
+vicini contro alberi lontani, silhouette, cartelli); delle 500 migliori, guardate a vista in 11 fogli, ne restano
+443 di 358 autori (fonte `mandarini`, solo train; licenze cc-by-nc 411, cc-by 25, cc0 7). Scartate 57: alberi
+lontani o al buio, silhouette, un frutto simile al limone.
+
+Riaddestrato solo il lettore della coltura (`scripts/giri/pipelineAI.sh`, peso delle foto di mandarino 2,0 come
+inat_colture); malattie, insetti e carenze come v25.
+
+| misura (coltura) | v25 (AG) | AI |
+|---|---|---|
+| test complessivo Z | 94,2 | 93,9 |
+| campo | 93,7 | 93,4 |
+| Sud | 93,9 | 93,3 |
+| PlantDoc + contributi | 92,5 | 91,9 |
+| ECE | 1,12 | 1,26 |
+| banco agrumi | 3/16 | 6/16 |
+| foto dell'utente (coltura e malattia giuste) | 2/6 | 1/6 |
+
+Il mandarino sale (banco 3 -> 6 su 16; nel test Z 4 mandarini in più presi giusti), ma arance e limoni passano al
+mandarino: nel test Z 6 arance e 4 limoni prima giusti ora sono "mandarino", sul banco anche i 2 limoni giusti
+diventano mandarino, e una foto di limone dell'utente passa ad avocado. Le prove del Sud peggiorano di 0,6 punti:
+non pubblicato. Con le foto nuove il mandarino passa da 173 a 616 foto di campo e, con il peso 2,0, conta più
+dell'arancio nelle foto di campo. Il giro AJ (`scripts/giri/pipelineAJ.sh`) prova lo stesso addestramento con
+peso 0,7 (`PESO_MANDARINI`). Nell'app la domanda sulla coltura (§32, "foglie piccole", "frutti con l'umbone",
+"germogli rossi") resta il modo per separare mandarino, arancio e limone quando la coltura è incerta.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
