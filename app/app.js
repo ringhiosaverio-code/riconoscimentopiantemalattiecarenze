@@ -1194,6 +1194,8 @@
     [/tignol|carpocapsa|cidia|lobesia|grapholita/i, 'Piccole farfalle (tignole e carpocapse)'],
     [/bactrocera|ceratitis|rhagoletis|mosca (mediterranea |orientale )?della frutta|mosca delle (olive|ciliegie)|mosca degli agrumi/i, 'Mosche della frutta (tefritidi)']];
   var SOLO_DANNO = /eriofide|erinosi|cecidomi|galligen|acariosi|tarsonem/i;
+  // acaro o galligeno -> classe del suo danno nel lettore delle malattie
+  var DANNO_DI = { 'inat:colomerus_vitis': 'danno:erinosi_vite', 'inat:dryocosmus_kuriphilus': 'danno:galle_cinipide_castagno' };
   function gruppoDiInsetto(c) {
     if (c.utile) return null;
     for (var i = 0; i < GRUPPI_INSETTI.length; i++) if (GRUPPI_INSETTI[i][0].test(c.name)) return GRUPPI_INSETTI[i][1];
@@ -1292,13 +1294,24 @@
     if (o.ci && o.ci.utile) c2 = 'insetto utile: ' + esc(o.ci.name) + ' (' + pct(o.pIns) + '). È un alleato: si nutre di parassiti o li parassitizza.';
     else if (o.conflitto) c2 = 'il lettore degli insetti propone ' + esc(o.ci.name) + ' (' + pct(o.pIns) + '), ma i sintomi possono essere anche di una malattia: va confermato guardando se ci sono insetti.';
     else if (o.insettoSicuro) c2 = 'nella foto si riconosce ' + esc(o.ci.name) + ' (' + pct(o.pIns) + ').';
-    else if (o.daVerificare) c2 = 'possibile ' + esc(o.daVerificare.ci.name) + ' (' + pct(o.daVerificare.p) + '): ' + (SOLO_DANNO.test(o.daVerificare.ci.name) ? 'acari e galligeni si riconoscono dai danni, che somigliano a malattie' : 'la foto sembra di una pianta sana e il lettore degli insetti risponde anche senza insetti') + '; va verificato con la lente.';
+    else if (o.daVerificare) {
+      var kd0 = DANNO_DI[o.daVerificare.ci.label], id0 = kd0 ? D.map(function (c) { return c.label; }).indexOf(kd0) : -1;
+      c2 = 'possibile ' + esc(o.daVerificare.ci.name) + (id0 >= 0 ? ' (il suo danno vale ' + pct(res.disease[id0]) + ' per il lettore delle malattie)' : ' (' + pct(o.daVerificare.p) + ')') + ': ' + (SOLO_DANNO.test(o.daVerificare.ci.name) ? 'acari e galligeni si riconoscono dai danni, che somigliano a malattie' : 'la foto sembra di una pianta sana e il lettore degli insetti risponde anche senza insetti') + '; va verificato con la lente.';
+    }
     else c2 = 'nessun insetto o acaro riconosciuto con sicurezza' + (D[top(res.disease, 1)[0][1]].cause === 'sano' ? '.' : ': i sintomi vanno spiegati con le cause del passo 3.');
     passi.push(['Segni dell\'agente', c2]);
     // 3. cause possibili (insetto, malattie, carenza), con la compatibilità con la coltura
     var ip = [];
     if (o.ci && !o.ci.utile && (o.insettoSicuro || o.conflitto)) ip.push({ nome: o.ci.name, label: o.ci.label, p: o.pIns, causa: /acar|ragnet/i.test(o.ci.name) ? 'acaro' : 'insetto' });
-    if (o.daVerificare) ip.push({ nome: o.daVerificare.ci.name, label: o.daVerificare.ci.label, p: o.daVerificare.p, causa: /acar|eriofid|erinos/i.test(o.daVerificare.ci.name) ? 'acaro' : 'insetto' });
+    if (o.daVerificare) {
+      // acari e galligeni: il lettore degli insetti li propone su quasi ogni foglia dell'ospite (Colomerus vitis su
+      // 25 foglie di vite sane su 27 e su 14 con oidio su 16, banco della vite). Conta il danno visto dal lettore
+      // delle malattie: se ha la classe del danno, l'ipotesi è già fra le sue; se no, vale metà
+      var dv = o.daVerificare, kd = SOLO_DANNO.test(dv.ci.name) ? DANNO_DI[dv.ci.label] : null;
+      var idd = kd ? D.map(function (c) { return c.label; }).indexOf(kd) : -1;
+      var pv = SOLO_DANNO.test(dv.ci.name) ? 0.5 * dv.p : dv.p;
+      if (idd < 0) ip.push({ nome: dv.ci.name, label: dv.ci.label, p: pv, causa: /acar|eriofid|erinos/i.test(dv.ci.name) ? 'acaro' : 'insetto' });
+    }
     if (!(o.insettoSicuro && !o.conflitto)) top(res.disease, 3).forEach(function (x) {
       var c = D[x[1]];
       if (x[0] < 0.1 || c.cause === 'sano') return;
