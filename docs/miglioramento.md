@@ -1125,6 +1125,26 @@ senza guadagni in più; con 0,6 si perde la foto dell'utente. Attiva con soglia 
 Il riquadro che chiede più spesso a vuoto è la fumaggine su foglie di agrumi con altre malattie: una risposta
 "no" la abbassa e non fa danni.
 
+## 37. Chiave dei sintomi: segni per le coppie confuse (11/12/2026)
+
+Il resoconto degli errori (docs/errori_frequenti.md) indica le coppie che il modello confonde di più. Per ognuna si
+è aggiunto alla chiave dei sintomi (`configs/chiave_sintomi.yaml`) il segno che un agronomo guarderebbe, preso
+dalle schede delle avversità del Disciplinare e dalle schede fitopatologiche regionali (13 segni, da 20 a 33):
+anelli a bersaglio (alternaria), puntini neri al centro delle macchie (septoriosi), macchie unte senza puntini
+(maculatura batterica), impallinatura (corineo), mosaico (virosi del mosaico), foglie giovani a coppa con bordi
+gialli (accartocciamento giallo), cuscinetti in cerchi sui frutti (monilia), macchie infossate con masserelle
+rosa (antracnosi), lesioni a sigaro e lesioni rettangolari (elmintosporiosi e cercosporiosi del mais), macchie
+vellutate (ticchiolatura), occhio di rana (marciume nero del melo), acini mummificati (marciume nero della vite).
+L'app li usa come gli altri: nella domanda decisiva quando la foto è incerta e nella domanda dai riquadri.
+
+Misura sulle 4348 foto di prova del test Z con la malattia nota, con le risposte salvate della v25 e il simulatore
+dell'app (maschera della coltura, melata, trasferimenti, domanda decisiva; utente che risponde secondo la verità):
+42 foto in più giuste e nessuna persa. PlantDoc 369 -> 379 su 451, PlantWild 704 -> 716, foto del Sud
+(inat_sud + inat_med) 534 -> 539, verificate 57 -> 59. La domanda in più si fa su 137 foto (3%). I segni che
+aiutano di più: mosaico (9 foto), puntini neri della septoriosi (6), macchie unte batteriche (5), lesioni a
+sigaro (5), antracnosi (5). Le risposte salvate hanno solo le prime 3 classi per lettore: il resto della
+probabilità è diviso in parti uguali, quindi la misura è approssimata.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:

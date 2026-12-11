@@ -148,6 +148,99 @@ segni:
     nota: "Possibile greening (HLB, Candidatus Liberibacter): organismo da quarantena, non segnalato in Italia; serve il laboratorio. Raccogli foglie sintomatiche e avvisa il Servizio fitosanitario. Se il disegno giallo è uguale sui due lati è più probabile una carenza (zinco, manganese, magnesio)."
     colture: [citrus_limon, citrus_sinensis, citrus_reticulata]
     riquadri: false
+  # Segni per le coppie che il modello confonde più spesso (docs/errori_frequenti.md), dalle schede delle
+  # avversità del Disciplinare della Calabria e dalle schede fitopatologiche regionali.
+  - id: anelli_bersaglio
+    domanda: "Sulle foglie più vecchie, in basso, ci sono macchie brune con anelli concentrici come un bersaglio, spesso con un alone giallo intorno?"
+    breve: "macchie brune ad anelli concentrici sulle foglie basse"
+    classi: ["tomato_early_blight"]
+    insetti: []
+    nota: "Alternaria (Alternaria solani, A. linariae): parte dalle foglie basse e vecchie e sale; con caldo, rugiade e piante stressate o poco concimate. La peronospora invece fa macchie oleose senza anelli, con muffa biancastra sotto in tempo umido."
+    colture: [solanum_lycopersicum, solanum_tuberosum]
+  - id: puntini_neri_centro
+    domanda: "Le macchie sulle foglie sono piccole e tonde (2-5 mm), con il centro grigio chiaro e dentro tanti puntini neri che si vedono con una lente?"
+    breve: "macchie piccole dal centro grigio con puntini neri"
+    classi: ["Tomato___Septoria_leaf_spot", "wheat_septoria"]
+    insetti: []
+    nota: "Septoriosi: i puntini neri sono i corpi fruttiferi del fungo (picnidi). Le batteriosi fanno macchie simili ma scure e untuose, senza puntini neri al centro."
+    colture: [solanum_lycopersicum, triticum_aestivum, triticum_durum]
+  - id: macchie_unte_batteri
+    domanda: "Le macchie sono piccole, scure e dall'aspetto untuoso, spesso con alone giallo, SENZA puntini neri al centro, e sui frutti ci sono piccole croste rilevate?"
+    breve: "macchie piccole scure e untuose, croste sui frutti"
+    classi: ["pepper_bacterial_spot"]
+    insetti: []
+    nota: "Maculatura batterica (Xanthomonas): si diffonde con pioggia, irrigazione a pioggia e mani bagnate; i prodotti rameici la contengono solo in prevenzione."
+    colture: [solanum_lycopersicum, capsicum_annuum]
+  - id: impallinatura
+    domanda: "Sulle foglie ci sono macchioline tonde rosso-brune che poi si staccano e lasciano tanti forellini, come colpi di pallini (e piccole macchie con gomma su rami e frutti)?"
+    breve: "foglie bucherellate come da pallini"
+    classi: ["inat:wilsonomyces_carpophilus"]
+    insetti: []
+    nota: "Corineo delle drupacee (Wilsonomyces carpophilus): attacca foglie, rametti e frutti di pesco, albicocco, ciliegio, susino e mandorlo, soprattutto con primavere piovose. Anche la maculatura batterica del pesco può bucare le foglie, ma con macchie angolose lungo le nervature."
+    colture: [prunus_armeniaca, prunus_avium, prunus_domestica, prunus_dulcis, prunus_persica]
+  - id: mosaico
+    domanda: "Le foglie hanno zone verde chiaro e verde scuro alternate a mosaico, spesso bollose, deformate o strette come fili, senza macchie secche?"
+    breve: "mosaico verde chiaro e scuro, foglie bollose o deformate"
+    classi: ["tomato_mosaic_virus", "inat:cucumovirus_cmv", "agml_eggplant:Mosaic Virus Disease", "plantwild:zucchini yellow mosaic virus", "plantwild:lettuce mosaic virus", "agml_appleleaf9:Mosaic", "inat:emaravirus_fici"]
+    insetti: []
+    nota: "Virosi del mosaico: non si cura. Si eliminano le piante colpite, si controllano gli afidi vettori (CMV, ZYMV, LMV) e si usano varietà resistenti e seme sano (ToMV si trasmette anche con le mani e gli attrezzi). Per conferma serve il laboratorio (ELISA o PCR)."
+    colture: []
+  - id: accartocciamento_giallo
+    domanda: "Le foglie giovani sono piccole, accartocciate a coppa verso l'alto, con i bordi gialli, e la pianta resta nana con pochi fiori?"
+    breve: "foglie giovani piccole, a coppa, con bordi gialli"
+    classi: ["tomato_yellow_leaf_curl", "agml_vegleaf:Tomato leaf curl virus", "agml_ccmt:solanum_lycopersicum:leaf curl"]
+    insetti: ["inat:bemisia_tabaci"]
+    nota: "Accartocciamento giallo (TYLCV e virus simili), trasmesso dall'aleurodide Bemisia tabaci: non si cura. Si eliminano le piante colpite, si controllano gli aleurodidi e si usano varietà tolleranti e reti antinsetto. Conferma in laboratorio."
+    colture: [solanum_lycopersicum]
+  - id: cuscinetti_monilia
+    domanda: "Sui frutti marci ci sono cuscinetti grigio-nocciola disposti in cerchi concentrici, e frutti secchi e mummificati restano attaccati alla pianta?"
+    breve: "cuscinetti grigio-nocciola in cerchi sui frutti marci"
+    classi: ["apple_brown_rot"]
+    insetti: []
+    nota: "Monilia (Monilinia spp.): entra dalle ferite (grandine, insetti) e dai fiori; togli e distruggi i frutti mummificati e i rametti secchi, che portano il fungo all'anno dopo. La muffa grigia (Botrytis) invece è una muffa grigia polverosa, senza cerchi di cuscinetti."
+    colture: [malus_domestica, pyrus_communis, prunus_armeniaca, prunus_avium, prunus_domestica, prunus_persica]
+  - id: macchie_infossate_rosa
+    domanda: "Su frutti, foglie o rametti ci sono macchie scure infossate che, con l'umido, mostrano al centro masserelle o goccioline rosa-arancio?"
+    breve: "macchie scure infossate con masserelle rosa-arancio"
+    classi: ["inat:colletotrichum", "citrus_anthracnose", "plantwild:strawberry anthracnose", "plantwild:peach anthracnose", "agml_vegleaf:Anthracnose lesions", "plantwild:banana anthracnose", "agml_pomegranate:Colletotrichum spp", "bw:colletotrichum_lindemuthianum"]
+    insetti: []
+    nota: "Antracnosi (Colletotrichum): le masserelle rosa-arancio sono le spore. Sull'olivo è la lebbra delle olive. Si diffonde con la pioggia; togli i frutti e i rametti colpiti."
+    colture: []
+  - id: lesioni_sigaro
+    domanda: "Sulle foglie del mais ci sono lesioni lunghe 3-15 cm, grigio-verdi o brune, a forma di sigaro?"
+    breve: "lesioni lunghe a sigaro sulle foglie del mais"
+    classi: ["maize_northern_leaf_blight"]
+    insetti: []
+    nota: "Elmintosporiosi del mais (Exserohilum turcicum). La cercosporiosi fa invece macchie strette e rettangolari, limitate dalle nervature."
+    colture: [zea_mays]
+  - id: lesioni_rettangolari
+    domanda: "Sulle foglie del mais ci sono macchie strette e rettangolari, grigie o color paglia, con i lati dritti limitati dalle nervature?"
+    breve: "macchie rettangolari limitate dalle nervature (mais)"
+    classi: ["Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot"]
+    insetti: []
+    nota: "Cercosporiosi del mais (Cercospora zeae-maydis): favorita da caldo umido e ristoppio."
+    colture: [zea_mays]
+  - id: macchie_vellutate
+    domanda: "Su foglie o frutti di melo o pero ci sono macchie verde oliva vellutate, poi scure e crostose, con frutti deformati o screpolati?"
+    breve: "macchie verde oliva vellutate, frutti screpolati"
+    classi: ["apple_scab", "inat:venturia_pyrina"]
+    insetti: []
+    nota: "Ticchiolatura (Venturia inaequalis sul melo, V. pyrina sul pero): le infezioni partono in primavera con le piogge, dalle foglie cadute l'anno prima."
+    colture: [malus_domestica, pyrus_communis]
+  - id: occhio_di_rana
+    domanda: "Sulle foglie del melo ci sono macchie tonde viola-brune con il centro più chiaro (a occhio di rana) e sui frutti un marciume nero a cerchi?"
+    breve: "macchie a occhio di rana e marciume nero a cerchi (melo)"
+    classi: ["Apple___Black_rot"]
+    insetti: []
+    nota: "Marciume nero del melo (Botryosphaeria obtusa): sverna nei cancri dei rami e nei frutti mummificati, da togliere con la potatura."
+    colture: [malus_domestica]
+  - id: acini_mummificati
+    domanda: "Sulle foglie della vite ci sono macchie bruno-rossastre con bordo scuro e puntini neri, e gli acini anneriscono, raggrinziscono e restano come mummie?"
+    breve: "macchie con puntini neri e acini neri mummificati"
+    classi: ["Grape___Black_rot"]
+    insetti: []
+    nota: "Marciume nero della vite (Guignardia bidwellii): raro in Italia, favorito da piogge in primavera ed estate. La peronospora fa macchie oleose e muffa bianca sotto la foglia, non puntini neri."
+    colture: [vitis_vinifera]
 
 # Domande sulla coltura: caratteri che si vedono sulla pianta, chiesti quando il lettore della coltura è incerto
 # tra due colture dell'elenco "fra" e il segno ne indica una sola. «Sì» moltiplica per 4 le colture "si" e divide
