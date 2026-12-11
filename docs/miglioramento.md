@@ -1203,6 +1203,13 @@ la verità):
 
 Con la soglia al 5% si guadagnano 38 foto ma la domanda si fa sul 15% delle foto: troppe per chi è in campo.
 
+**Coltura ricordata.** In un giro di campo si fotografano molte piante della stessa coltura; indicare la coltura
+toglie le malattie delle altre colture (sul banco della vite 3 foto con oidio erano lette come zucchino). La coltura
+scelta ora resta per 12 ore (app/app.js colturaRicordata), con una nota sotto la scelta; se il lettore della coltura
+è sicuro (90% o più) di un'altra coltura, il risultato lo dice e, se la coltura era ricordata, suggerisce di
+cambiarla. Provato nel browser: vite ricordata, foto di olivo -> «La foto sembra Olivo, non Vite». Corretto anche il
+peso del modello indicato nella pagina (256 MB, non 146).
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:

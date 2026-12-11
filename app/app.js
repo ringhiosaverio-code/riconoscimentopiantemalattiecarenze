@@ -32,6 +32,7 @@
       DATA.readers.plant.classes.slice().sort(function (x, y) { return x.name.localeCompare(y.name, 'it'); }).forEach(function (c) {
         var op = document.createElement('option'); op.value = c.label; op.textContent = c.name; cs.appendChild(op);
       });
+      colturaRicordata(cs);
       renderInfo();
       wireInfo();
     })
@@ -539,6 +540,24 @@
   // (almeno COLTURA_FOTO) restano solo le malattie possibili su quella coltura (es. su limone niente mal bianco del
   // pesco). Sotto la soglia la coltura è incerta e le malattie restano tutte, ordinate dal ragionamento.
   var COLTURA_FOTO = 0.9;
+  // Coltura ricordata: in un giro di campo si fotografano molte piante della stessa coltura. La scelta resta per
+  // 12 ore (poi si torna a "La riconosce il lettore"); se il lettore della coltura è sicuro di un'altra coltura,
+  // il risultato lo dice (ci si può essere spostati in un altro campo).
+  var COLTURA_KEY = 'plantcare-coltura', COLTURA_ORE = 12, colturaDaMemoria = false;
+  function colturaRicordata(cs) {
+    try {
+      var m = JSON.parse(localStorage.getItem(COLTURA_KEY) || 'null');
+      if (m && m.c && Date.now() - m.t < COLTURA_ORE * 3600e3 && cs.querySelector('option[value="' + m.c + '"]')) {
+        cs.value = m.c; colturaDaMemoria = true;
+        var n = $('crop-memo'); if (n) { n.textContent = 'Coltura ricordata dall\'ultima foto: cambiala se sei passato a un altro campo.'; n.hidden = false; }
+      }
+    } catch (e) { /* senza memoria si sceglie ogni volta */ }
+    cs.addEventListener('change', function () {
+      colturaDaMemoria = false;
+      var n = $('crop-memo'); if (n) n.hidden = true;
+      try { if (cs.value) localStorage.setItem(COLTURA_KEY, JSON.stringify({ c: cs.value, t: Date.now() })); else localStorage.removeItem(COLTURA_KEY); } catch (e) { /* va bene lo stesso */ }
+    });
+  }
   function applicaColtura(res) {
     var crop = res.crop;
     if (!crop && res.plant) {
@@ -1705,8 +1724,12 @@
       if (hd === 'plant' && crop) {  // coltura indicata dall'utente: il lettore resta come confronto
         var mine = R.classes.filter(function (c) { return c.label === crop; })[0];
         answers.plant = mine || null;
+        var altra = best.label !== crop && t[0][0] >= COLTURA_FOTO;
         h += '<div class="reader"><h3>Coltura indicata da te: ' + esc(mine ? mine.name : crop) + '</h3><p class="muted">Il lettore della coltura direbbe: ' +
-          esc(best.name) + ' (' + pct(t[0][0]) + '). Le malattie sono cercate solo tra quelle viste su questa coltura.</p></div>';
+          esc(best.name) + ' (' + pct(t[0][0]) + '). Le malattie sono cercate solo tra quelle viste su questa coltura.</p>' +
+          (altra ? '<p class="warn">La foto sembra ' + esc(best.name) + ', non ' + esc(mine ? mine.name : crop) + '.' +
+            (colturaDaMemoria ? ' La coltura è quella ricordata dall\'ultima foto: se hai cambiato campo, cambiala e rifai l\'analisi.' : ' Controlla la coltura scelta.') + '</p>' : '') +
+          '</div>';
         return;
       }
       if (hd === 'disease') best = perColtura(best, crop || (answers.plant && answers.plant.label));
