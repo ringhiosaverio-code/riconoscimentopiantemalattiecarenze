@@ -1279,6 +1279,31 @@ tiene quasi tutto il guadagno sulla vite lasciando il resto come nella v25: pubb
 (256 MB). Da qui in avanti le foto nuove si aggiungono così, aggiornando i lettori pubblicati; il riaddestramento
 da zero resta per i cambi di classi o di caratteristiche.
 
+**L'app nascondeva il guadagno sulla vite.** Provata nel browser sui banchi (la conclusione in alto, come la
+legge l'utente), la v26 diceva "Erinosi della vite (Colomerus vitis) è la causa più probabile (98,7%)" su 7 foto
+di oidio su 16 e su 10 di marciume nero su 13: il lettore degli insetti dà l'acaro dell'erinosi su quasi ogni
+foglia di vite (anche su 25 sane su 27) e l'ipotesi "da verificare" entrava nell'elenco delle cause con la sua
+probabilità, sopra la malattia vista dal lettore delle malattie. Due correzioni in `app/app.js`:
+- per acari e galligeni (si vedono solo dai danni) conta il danno visto dal lettore delle malattie: se ha la
+  classe del danno (erinosi della vite, galle del cinipide del castagno), l'ipotesi è già fra le sue; se no,
+  entra con metà della probabilità;
+- la carenza conta solo per quanto il lettore delle malattie lascia spiegare, compresi i danni di insetti e acari
+  che riconosce (4 foto di erinosi erano "Carenza di potassio" al 99%).
+
+| banco (conclusione dell'app nel browser) | prima | dopo |
+|---|---|---|
+| vite (80 foto) | 51 | **61** |
+| di cui oidio | 5/16 | 10/16 |
+| di cui marciume nero (giusto e sicuro / anche "da confermare") | 1 / 3 su 13 | 3 / 9 su 13 |
+| di cui erinosi | 19/23 | 22/23 |
+| di cui sane | 25/27 | 25/27 |
+| olivo (39) e pomodoro (30) | 37 e 21 | 37 e 21 (nessuna conclusione cambiata) |
+| agrumi (133) | 93 | 94 (una sola conclusione cambiata) |
+| **totale (282)** | **202** | **213** |
+
+App 20261211f, cache v40. Restano sulla vite 2 foto di oidio lette "oidio delle cucurbitacee" (coltura non
+sicura) e molti marciumi neri giusti ma "da confermare" (probabilità sotto l'80%).
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
