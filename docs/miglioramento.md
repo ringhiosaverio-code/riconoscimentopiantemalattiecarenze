@@ -1228,6 +1228,57 @@ scelta ora resta per 12 ore (app/app.js colturaRicordata), con una nota sotto la
 cambiarla. Provato nel browser: vite ricordata, foto di olivo -> «La foto sembra Olivo, non Vite». Corretto anche il
 peso del modello indicato nella pagina (256 MB, non 146).
 
+## 39. Foto di campo della vite e lettori aggiornati invece che riaddestrati (11/12/2026) - pubblicato (v26)
+
+**Il problema.** Sul banco della vite (§38) l'oidio era riconosciuto 4 volte su 16 e l'erinosi 14 su 23. Nel train
+l'oidio della vite aveva 409 foto, ma quasi tutte di un solo dataset di laboratorio (agml_grape, 326, di cui ne
+entrano 150 per il tetto per fonte) e solo 18 di campo; l'erinosi 190 foto, tutte dai danni dei bollettini.
+
+**Le foto.** `scripts/vite_inat.py`: osservazioni di iNaturalist di grado "ricerca" con licenza CC0, CC BY o
+CC BY-NC per Erysiphe necator, Colomerus vitis, Phyllosticta ampelicida e Plasmopara viticola, al massimo 2
+osservazioni per autore e 2 foto per osservazione; escluse le osservazioni e le foto già presenti in qualunque
+fonte e gli autori dei banchi di prova. CLIP toglie le foto non di campo, il lettore della coltura pubblicato tiene
+solo le foto di vite (813 su 880). Le 807 rimaste sono state guardate a vista una per una, in fogli da 42: tenute
+555 (459 erinosi, 93 oidio, 3 marciume nero), tolte quelle lontane, confuse, autunnali o di un altro danno. Per la
+peronospora nessuna foto nuova (quelle di iNaturalist erano già nel train). Solo train, fuori dal quiz: fonte
+`vite_inat` (`data/external/vite_inat/elenco.json`, non nel repository), peso di campo 2.
+
+**Giro AM: riaddestramento da zero** (`scripts/giri/pipelineAM.sh`). Sul banco della vite la malattia passa dal 66%
+all'84%, ma sul test il Sud perde 0,9 punti: le foto perse sono quasi tutte piante sane lette come malate. Le
+differenze con la v25 sono sparse su classi lontane dalla vite (sulle caratteristiche di validazione e prova 189
+foto perse e 150 riprese: mais, pomodoro, banana): è la variabilità di un riaddestramento completo. Riscegliere la
+spinta verso "sana" sulla validazione non basta (AM resta sotto la v25 a ogni valore), e nemmeno usare i lettori
+di AM solo sulle foto di vite. Non pubblicato.
+
+**Giro AN: aggiornare invece di riaddestrare** (`scripts/aggiorna_lettori.py`, `scripts/giri/pipelineAN.sh`). Si
+parte dai tre allievi pubblicati e si continua l'addestramento per 6 epoche a tasso basso (2e-4): sulle foto già
+note imitano la v25 (non dimenticano), sulle foto nuove imitano il maestro di AM, più l'etichetta vera; le foto
+nuove, poche, si ripetono in ogni gruppo di foto. Coltura e carenze della v25. Modello web, stesse prove:
+
+| prova | v25 | AM | AN (v26) |
+|---|---|---|---|
+| malattie, test Z | 89,1 | 88,9 | 89,1 |
+| foto di campo | 88,5 | 88,3 | 88,5 |
+| Sud | 86,2 | 85,3 | **86,6** |
+| PlantDoc + contributi | 81,5 | 81,5 | 80,8 |
+| ECE malattie | 1,85 | 2,24 | 2,01 |
+| insetti, foto di campo | 89,2 | 89,2 | 89,0 |
+| banco vite, malattia (80 foto) | 66,2 | 83,8 | **88,8** |
+| di cui oidio | 4/16 | 10/16 | **13/16** |
+| di cui erinosi | 14/23 | 22/23 | **22/23** |
+| di cui marciume nero | 9/13 | 9/13 | 10/13 |
+| banco olivo, malattia / insetti | 100 / 78,9 | 100 / 84,2 | 100 / 78,9 |
+| banco pomodoro, malattia / insetti | 86,7 / 84,4 | 83,3 / 87,5 | 86,7 / 84,4 |
+| banco agrumi, malattia / insetti | 76,1 / 86,8 | 75,2 / 85,5 | 76,9 / 86,8 |
+| ritagli, malattia | 96,9 | 97,0 | 96,7 |
+| agrumi di campo AF, insetti | 9/11 | 9/11 | 8/11 |
+| foto dell'utente | 2/6 | 3/6 | 2/6 |
+
+AN rispetta le regole (Sud in salita, PlantDoc entro un punto, ECE sotto il 3%, test complessivo invariato) e
+tiene quasi tutto il guadagno sulla vite lasciando il resto come nella v25: pubblicato come v26, stesso peso
+(256 MB). Da qui in avanti le foto nuove si aggiungono così, aggiornando i lettori pubblicati; il riaddestramento
+da zero resta per i cambi di classi o di caratteristiche.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
