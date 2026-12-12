@@ -1439,7 +1439,8 @@ fico 1,3, melanzana 1,3, mais 1,3 e melo 0,6; tutte le altre colture (pomodoro, 
 
 Con AQ cambiano solo quattro foto, tutte riprese: due melanzane sane prima lette come disturbo nutrizionale e due
 fichi sani prima letti come mosaico del fico. Nessuna foto persa in nessuna prova. Rispetta le regole: pubblicato
-come v27 (`scripts/giri/pubblicaAQ.sh`). Il guadagno è piccolo; il falso allarme che più pesa (pomodoro sano "da
+come v27 (`scripts/giri/pubblicaAQ.sh`). Nell'app vera, nel browser, i due banchi danno lo stesso risultato della v26
+(119/149 sicure e giuste; agrumi 94/133, 114 per gruppo). Il guadagno è piccolo; il falso allarme che più pesa (pomodoro sano "da
 confermare" per peronospora o TYLCV) resta, perché sul pomodoro nessuna spinta fa meno errori di 0,2: lì il lettore
 deve imparare a distinguere, non a spostare la soglia.
 
