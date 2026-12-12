@@ -1356,6 +1356,57 @@ cocciniglie 24/30, minatrice 25/28, sane 31/38). Gli errori veri che restano: pi
 modello propone il greening (organismo assente in Europa: l'app già dice di escludere prima le cause simili) e
 cocciniglie lette come malattia o come afide lanigero.
 
+## 41. Esempi difficili di piante sane: pomodoro, vite e agrumi che la v26 dava per malati (12/12/2026) - non pubblicato
+
+Sul banco del pomodoro la v26 dava "da confermare" (peronospora, TYLCV) a 6 piante sane su 22: fiori, frutti
+verdi, piante intere. Idea: insegnare al lettore delle malattie gli esempi difficili di piante sane.
+`scripts/sane_inat.py` cerca su iNaturalist foto di pomodoro, vite, limone, arancio, mandarino, peperone e melanzana
+del Sud e del Mediterraneo (grado ricerca e, per gli agrumi coltivati, "casual": su iNaturalist il grado ricerca
+vale solo per piante spontanee) e tiene quelle che la v26 dà per malate (probabilità di "sana" sotto 0,5).
+
+| | candidate | dette malate dalla v26 | sane a vista, tenute |
+|---|---|---|---|
+| pomodoro | 947 | 384 | 212 |
+| vite | 694 | 222 | 120 |
+| agrumi | 555 | 44 | 12 |
+| peperone, melanzana | 24 | 7 | 4 |
+| totale | 2.220 | 657 | **348** (273 train, 75 prova) |
+
+Tenute solo foglie verdi senza macchie, ingiallimenti, accartocciamenti o insetti; escluse piante secche o
+spontanee, foglie rosse d'autunno della vite (possibile accartocciamento fogliare), collage e vedute lontane. Un
+autore su quattro resta in prova. Gli agrumi coltivati sono già letti quasi sempre come sani (8% dette malate,
+contro il 43% dei pomodori). Lettore delle malattie della v26 aggiornato come in §40 (`scripts/giri/pipelineAP.sh`:
+0,8 all'etichetta "sana" e 0,2 alla v26 sulle foto nuove, imitazione della v26 sulle altre).
+
+| prova (modello web) | v26 | AP |
+|---|---|---|
+| malattie, test Z | 89,1 | 89,2 |
+| Sud | 86,6 | 87,3 |
+| PlantDoc + contributi | 80,8 | 81,2 |
+| ECE malattie | 2,01 | 2,26 |
+| sane di prova di AP (75, autori mai visti) | 62,7 | 100 |
+| banco pomodoro, malattia | 86,7 | **100** |
+| banco agrumi / vite / olivo, malattia | 76,9 / 88,8 / 100 | 77,8 / 88,8 / 100 |
+| foto dell'utente | 2/6 | 2/6 |
+
+Sulle regole AP passerebbe. Ma le foto che cambiano risposta nel test Z sono 28 riprese (22 piante sane) e 23
+perse, di cui 12 malate ora dette sane: TYLCV 76 -> 73 su 93 (dette sane 6 -> 11), peronospora della vite
+48 -> 46 su 58 (7 -> 11), con piante di pomodoro accartocciate lette sane al 99%. Per capire se AP distingue
+meglio o sposta solo la soglia, `scripts/confronta_soglia_sana.py` conta falsi allarmi (FA, sane dette malate) e
+malattie perse (MS, malate dette sane) sulle foto di campo per ogni spinta verso "sana":
+
+| foto di campo (allievi) | v26, spinta 0,6 | AP, spinta 0,4 | v26, spinta 0,8 | AP, spinta 0,6 |
+|---|---|---|---|---|
+| validazione: FA / MS | 103 / 119 | 108 / 128 | 92 / 128 | 104 / 140 |
+| prova: FA / MS | 124 / 94 | 132 / 110 | 110 / 104 | 118 / 117 |
+
+A parità di falsi allarmi AP perde 10-20 malattie in più: non distingue meglio, sposta la soglia verso "sana" e
+sfuma il confine (piante intere e fiori sani insegnano che la pianta intera è sana anche con le foglie
+accartocciate). Lo stesso con meno ripetizioni delle foto nuove (`aggiorna_lettori.py --ripeti` 26, 10, 4: stesse
+curve). Il guadagno sul Sud viene dalla soglia: le prove del Sud con la malattia indicata sono quasi tutte piante
+sane (§26). **Non si pubblica.** Lezione: un giro che tocca la classe "sana" si confronta con la v26 a parità di
+falsi allarmi, non alla spinta pubblicata.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
@@ -1370,4 +1421,6 @@ Un nuovo modello sostituisce quello pubblicato solo se:
 
 - accuratezza e macro-F1 per lettore, separate per fonte (laboratorio, campo, contributi);
 - per i contributi: separate per provincia e per tipo di diagnosi (laboratorio, tecnico, osservazione);
-- copertura contro accuratezza alle soglie 0,5 / 0,7 / 0,9.
+- copertura contro accuratezza alle soglie 0,5 / 0,7 / 0,9;
+- per il lettore delle malattie, falsi allarmi su piante sane e malattie date per sane alla stessa soglia "sana"
+  del modello pubblicato (`scripts/confronta_soglia_sana.py`, §41).
