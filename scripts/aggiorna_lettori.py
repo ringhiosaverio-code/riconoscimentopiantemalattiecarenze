@@ -34,7 +34,7 @@ LAB = {"plantvillage", "ip102"}
 SUD = {"inat_sud", "inat_med", "inat_calabria", "danni", "verificate"}
 
 
-def aggiorna(m, hd, tp, nuove, epochs, lr, T=2.0, alpha=0.7, seed=0):
+def aggiorna(m, hd, tp, nuove, epochs, lr, T=2.0, alpha=0.7, seed=0, ripeti=26):
     counts = torch.bincount(hd.y["train"], minlength=len(hd.classes)).float().clamp(min=1)
     cw = (counts.sum() / counts).sqrt(); cw = cw / cw.mean()
     sw = torch.tensor([ir.FIELD.get(s, 1.0) for s in hd.sources["train"]])
@@ -42,14 +42,14 @@ def aggiorna(m, hd, tp, nuove, epochs, lr, T=2.0, alpha=0.7, seed=0):
     opt = torch.optim.AdamW(m.parameters(), lr=lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs)
     g = torch.Generator().manual_seed(seed)
-    # le foto nuove sono poche: si ripetono in ogni epoca come un ventesimo dei passi (altrimenti 555 su 130 mila)
+    # le foto nuove sono poche: si ripetono in ogni gruppo (26 su 512, un ventesimo; altrimenti 555 su 130 mila)
     idx_nuove = nuove.nonzero().squeeze(1)
     for _ in range(epochs):
         m.train(); perm = torch.randperm(len(X), generator=g)
         for i in range(0, len(X), 512):
             b = perm[i:i + 512]
             if len(idx_nuove):
-                b = torch.cat([b, idx_nuove[torch.randint(len(idx_nuove), (26,), generator=g)]])
+                b = torch.cat([b, idx_nuove[torch.randint(len(idx_nuove), (ripeti,), generator=g)]])
             out = m(X[b])
             kd = F.kl_div(F.log_softmax(out / T, 1), tp[b], reduction="none").sum(1) * T * T
             ce = F.cross_entropy(out, y[b], weight=cw, label_smoothing=0.05, reduction="none")
@@ -65,8 +65,13 @@ def misura(nome, p, hd, split, H):
     pr = (p.clamp_min(1e-9).log() + (0.2 * F.one_hot(torch.tensor(H), p.shape[1]) if H is not None else 0)).argmax(1)
     ok = (pr == y).float()
     campo = torch.tensor([s not in LAB for s in src]); sud = torch.tensor([s in SUD for s in src])
+    extra = ""
+    if H is not None:  # lettore delle malattie, foto di campo: falsi allarmi e malattie date per sane (giro AP)
+        sana, detta = (y == H) & campo, (pr == H)
+        extra = f" | campo: sane dette malate {int((sana & ~detta).sum())}/{int(sana.sum())}, " \
+                f"malate dette sane {int((~(y == H) & campo & detta).sum())}/{int(((y != H) & campo).sum())}"
     print(f"  {nome:8s} {split:4s} tutte={100*ok.mean():.2f} campo={100*ok[campo].mean():.2f} "
-          f"sud={100*ok[sud].mean():.2f}", flush=True)
+          f"sud={100*ok[sud].mean():.2f}{extra}", flush=True)
 
 
 def main():
@@ -79,6 +84,7 @@ def main():
     ap.add_argument("--teste", default="disease,pest")
     ap.add_argument("--epoche", type=int, default=6)
     ap.add_argument("--lr", type=float, default=2e-4)
+    ap.add_argument("--ripeti", type=int, default=26, help="foto nuove aggiunte a ogni gruppo di 512")
     args = ap.parse_args()
     fonti = set(args.fonti.split(","))
     rows = read_manifest(ROOT / args.manifest)
@@ -114,7 +120,7 @@ def main():
             for split in ("val", "test"):
                 misura("prima", F.softmax(ir.probs(studs, hd.X[split]).clamp_min(1e-9).log() / t0, 1), hd, split, H)
         print(f"== {head}: {int(nuove.sum())} foto nuove, {len(studs)} allievi", flush=True)
-        studs = [aggiorna(m, hd, tp, nuove, args.epoche, args.lr, seed=s) for s, m in enumerate(studs)]
+        studs = [aggiorna(m, hd, tp, nuove, args.epoche, args.lr, seed=s, ripeti=args.ripeti) for s, m in enumerate(studs)]
         with torch.no_grad():
             for split in ("val", "test"):
                 misura("dopo", F.softmax(ir.probs(studs, hd.X[split]).clamp_min(1e-9).log() / t0, 1), hd, split, H)
