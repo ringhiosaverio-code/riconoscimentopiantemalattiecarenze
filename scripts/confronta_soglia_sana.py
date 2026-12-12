@@ -11,6 +11,7 @@ Uso: PLANTNET_FEATS=features_plantnet_sintomi_224 PYTHONPATH=src python scripts/
        --manifest data/processed/manifest_v2_AP.csv --escludi sane_inat v26=models/vANd AP=models/vAPd
 """
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -37,7 +38,9 @@ def caratteristiche(manifest):
     feats = np.concatenate([rd.extract_features(paths, b, ROOT / f"data/processed/features_{b}_224")
                             for b in ("vit_small_patch14_dinov2.lvd142m", "efficientnet_b0")], axis=1)
     idx = eb.selezione(rows); sub = [rows[i] for i in idx]
-    d = np.load(ROOT / "data/processed/features_bioclip_224.npz", allow_pickle=True)["d"].item()
+    # BIOCLIP_FEATS=features_bioclip2_224 per i lettori con BioCLIP 2 (giro AT)
+    d = np.load(ROOT / f"data/processed/{os.environ.get('BIOCLIP_FEATS', 'features_bioclip_224')}.npz",
+                allow_pickle=True)["d"].item()
     fb = np.stack([d[r["path"]] for r in sub]).astype(np.float32)
     fb = fb / np.linalg.norm(fb, axis=1, keepdims=True) * 10
     fp = lp.carica_pn([str(ROOT / "data" / r["path"]) for r in sub])

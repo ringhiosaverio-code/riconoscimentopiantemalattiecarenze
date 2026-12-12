@@ -46,7 +46,12 @@ ap.add_argument("--peso-vicini", type=float, default=0.5,
 ap.add_argument("--k-vicini", type=int, default=10)
 ap.add_argument("--bioclip", action="store_true",
                 help="aggiunge l'estrattore BioCLIP (ViT-B/16): i lettori con ingresso più largo ricevono anche le sue caratteristiche")
+ap.add_argument("--bioclip2", action="store_true",
+                help="BioCLIP 2 (ViT-L/14, 768 valori) al posto di BioCLIP: lettori di malattie e insetti con ingresso "
+                     "DINOv2-S + EfficientNet + BioCLIP 2 + Pl@ntNet (3200), coltura invariata (giro AT)")
 args = ap.parse_args()
+if args.bioclip and args.bioclip2:
+    raise SystemExit("--bioclip e --bioclip2 insieme non servono: BioCLIP 2 sostituisce BioCLIP")
 
 net, ck = load_readers(Path(args.checkpoint))
 heads = [h for h in ("plant", "disease", "deficiency", "pest") if h in net.heads and (h != "pest" or args.with_pest)]
@@ -105,9 +110,10 @@ for h, f in (("disease", args.disease_ft), ("pest", args.pest_ft)):
 
 
 bioclip = None
-if args.bioclip:
-    import open_clip
-    bioclip = open_clip.create_model_and_transforms("hf-hub:imageomics/bioclip")[0].visual.eval()
+if args.bioclip or args.bioclip2:
+    import open_clip  # stessa normalizzazione CLIP e stesso ritaglio a 224 per BioCLIP e BioCLIP 2
+    bioclip = open_clip.create_model_and_transforms(
+        "hf-hub:imageomics/bioclip-2" if args.bioclip2 else "hf-hub:imageomics/bioclip")[0].visual.eval()
 plantnet = None
 if args.plantnet:
     from confronta_estrattori import carica_plantnet
@@ -172,7 +178,7 @@ class Web(nn.Module):
         # ingressi possibili dei lettori, riconosciuti dalla dimensione: [DINOv2-S, EfficientNet] (1664),
         # + BioCLIP (2176), + Pl@ntNet (2432, coltura), + BioCLIP + Pl@ntNet (2944, malattie e insetti)
         ingressi = {int(f.shape[1]): f}
-        if fb is not None:
+        if fb is not None and not args.bioclip2:  # con BioCLIP 2 (768) avrebbe la stessa larghezza di coltura + Pl@ntNet
             ingressi[int(f_tutto.shape[1])] = f_tutto
         if self.plantnet is not None:
             fp = self.plantnet(x)

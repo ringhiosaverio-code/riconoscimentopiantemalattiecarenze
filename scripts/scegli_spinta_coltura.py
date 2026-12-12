@@ -42,11 +42,13 @@ def main():
     ckd, sd = dl.carica(ROOT / args.modello / "ensemble_disease.pt", X.shape[1])
     ckp, sp = dl.carica(ROOT / args.modello / "ensemble_plant.pt", X.shape[1])
     colture = list(ckp["classes"])
+    dim_p = int(sp[0].net[0].weight.shape[0])  # ingresso del lettore della coltura (2432)
     D = {}
     for s in ("val", "test"):
         with torch.no_grad():
             lpd = (ir.probs(sd, hd.X[s]).clamp_min(1e-9).log() / float(ckd["temperature"])).log_softmax(1)
-            xp = torch.cat([hd.X[s][:, :1664], hd.X[s][:, 2176:]], 1)  # coltura: DINOv2 + EfficientNet + Pl@ntNet
+            # coltura: DINOv2 + EfficientNet (1664) + Pl@ntNet (le ultime colonne), con BioCLIP o BioCLIP 2 in mezzo
+            xp = torch.cat([hd.X[s][:, :1664], hd.X[s][:, X.shape[1] - (dim_p - 1664):]], 1)
             pp = F.softmax(ir.probs(sp, xp).clamp_min(1e-9).log() / float(ckp["temperature"]), 1)
         src = np.array(hd.sources[s])
         D[s] = dict(lp=lpd, pp=pp, y=hd.y[s], campo=torch.tensor([x not in LAB for x in src]),
