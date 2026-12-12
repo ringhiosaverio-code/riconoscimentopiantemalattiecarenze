@@ -241,7 +241,9 @@
     if (session) return Promise.resolve(session);
     if (modelPromise) { if (!sottofondo) $('prog').hidden = false; return modelPromise; }
     ort.env.wasm.wasmPaths = new URL('app/ort/', document.baseURI).href;  // URL assoluto: serve all'import() dinamico
-    ort.env.wasm.numThreads = 1;
+    // più processori quando la pagina è isolata (sw.js); altrimenti uno solo, come prima
+    var nc = navigator.hardwareConcurrency || 1;
+    ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.max(1, Math.min(4, nc - 1)) : 1;
     $('prog').hidden = false;
     $('model-status').textContent = 'Scaricamento del modello in corso…';
     var got = {}, total = 45e6;

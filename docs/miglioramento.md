@@ -1491,6 +1491,18 @@ ripartita da capo, circa 8 ore.) Piano:
 - velocità: oggi l'app usa un solo processore (`ort.env.wasm.numThreads = 1`); con più thread (isolamento
   cross-origin dato dal service worker) o WebGPU dove c'è, il calcolo può andare 2-4 volte più veloce.
 
+## 44. App più veloce: il modello usa più processori del telefono (12/12/2026) - pubblicato
+
+Fino alla v27 l'app faceva girare il modello su un solo processore (`ort.env.wasm.numThreads = 1`): i thread di
+WebAssembly vogliono la pagina "isolata" (intestazioni COOP/COEP), che GitHub Pages non permette di mettere. Ora le
+mette il service worker (`sw.js`, funzione `isola`) su tutto quello che l'app carica (è tutto dello stesso sito), e
+l'app usa fino a 4 thread (processori - 1) quando la pagina è isolata, uno solo altrimenti. Dalla seconda apertura
+dell'app in poi (la prima installa il service worker).
+
+Prova nel browser (Chromium, 4 processori, `pw/prova_thread.js` nello scratchpad): stesse risposte della v27 su tutte
+le foto provate; tempo per foto da 6,8 a 2,8 secondi (2,4 volte più veloce) sulle foto chiare; sulle foto incerte la
+lettura a riquadri resta la parte lenta (circa 25 secondi), da accorciare.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
