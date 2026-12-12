@@ -1507,6 +1507,27 @@ malattie e insetti (ingresso DINOv2-S + EfficientNet + BioCLIP 2 + Pl@ntNet, 320
 coltura e carenze invariate. Modello dell'app previsto: circa 470 MB. Per alleggerire si proverà anche senza
 Pl@ntNet (-88 MB e circa 1 secondo per foto), se malattie, insetti e coltura reggono con BioCLIP 2 da solo.
 
+**Prova senza Pl@ntNet** (`prova_bioclip2.py`, 54.517 foto di campo con BioCLIP 2: 39.111 di addestramento, 7.423
+di prova; 3 lettori per ingresso; `data/processed/prova_bioclip2_AT.json`):
+
+| lettore | ingresso | prova | PlantDoc | iNat Sud | iNat Med |
+|---|---|---|---|---|---|
+| malattie (4331) | attuale (BioCLIP + Pl@ntNet) | 77,76 | 81,37 | 92,33 | 90,75 |
+| | BioCLIP 2 + Pl@ntNet | **78,80** | **82,04** | 93,73 | 88,36 |
+| | BioCLIP 2 senza Pl@ntNet | 77,37 | 78,94 | 94,43 | 88,70 |
+| insetti (2237) | attuale | 89,23 | - | - | - |
+| | BioCLIP 2 + Pl@ntNet | **92,22** | - | - | - |
+| | BioCLIP 2 senza Pl@ntNet | 91,46 | - | - | - |
+| coltura (3027) | attuale (Pl@ntNet) | 78,20 | 92,02 | 95,07 | 91,00 |
+| | BioCLIP 2 al posto di Pl@ntNet | 77,77 | 89,80 | 95,42 | 90,66 |
+| | BioCLIP 2 + Pl@ntNet | **78,86** | **92,24** | 95,77 | 92,73 |
+
+Senza Pl@ntNet PlantDoc perde 3,1 punti sulle malattie e 2,2 sulla coltura: oltre la regola (al massimo 1 punto).
+Pl@ntNet resta. Il modello AT avrà quindi DINOv2-S, EfficientNet, BioCLIP 2 e Pl@ntNet (BioCLIP non serve più: la
+coltura usa solo Pl@ntNet). La coltura migliorerebbe di circa 0,7 punti con BioCLIP 2 + Pl@ntNet: servono però le
+caratteristiche BioCLIP 2 anche delle 129 mila foto usate solo per la coltura (quasi tutte di laboratorio), circa
+7 ore di calcolo; si farà dopo il giro AT.
+
 ## 44. App più veloce: il modello usa più processori del telefono (12/12/2026) - pubblicato
 
 Fino alla v27 l'app faceva girare il modello su un solo processore (`ort.env.wasm.numThreads = 1`): i thread di
