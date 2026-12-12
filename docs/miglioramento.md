@@ -1519,6 +1519,15 @@ Prova nel browser (Chromium, 4 processori, `pw/prova_thread.js` nello scratchpad
 le foto provate; tempo per foto da 6,8 a 2,8 secondi (2,4 volte più veloce) sulle foto chiare; sulle foto incerte la
 lettura a riquadri resta la parte lenta (circa 25 secondi), da accorciare.
 
+Altre due prove per accorciare i tempi (v27, browser con 3 thread e Python):
+- **i 9 riquadri in una sola lettura** (batch 18 invece di 9 letture da 2): nessun guadagno, il tempo cresce con il
+  numero di immagini (circa 1,1 secondi ciascuna con batch 2, 9 o 18);
+- **senza la copia specchiata** (metà del calcolo): sul test complessivo quasi uguale (malattie 89,2 contro 89,1,
+  coltura 94,1 contro 94,2, insetti uguali, errore di calibrazione delle malattie 1,7% contro 2,0%), ma sui banchi
+  di campo perde 7 foto di malattia su 266 (vite 67 contro 71 su 80, agrumi 88 contro 90 su 117, pomodoro 25 contro
+  26 su 30) e 0,4 punti di coltura al Sud. Per la foto intera lo specchio resta; per i riquadri, che servono solo a
+  fare una domanda, si misurerà con il modello nuovo (§43) se la domanda cambia.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
