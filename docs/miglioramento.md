@@ -1304,6 +1304,58 @@ probabilità, sopra la malattia vista dal lettore delle malattie. Due correzioni
 App 20261211f, cache v40. Restano sulla vite 2 foto di oidio lette "oidio delle cucurbitacee" (coltura non
 sicura) e molti marciumi neri giusti ma "da confermare" (probabilità sotto l'80%).
 
+## 40. Foto "da identificare" di iNaturalist per sette malattie del Sud (12/12/2026) - non pubblicato
+
+**Perché.** Sulle foto di campo di validazione e prova la v26 sbaglia di più muffa grigia (73%), Sclerotinia (70%),
+corineo (76%) e Colletotrichum (78%); rogna e occhio di pavone dell'olivo e colpo di fuoco hanno poche foto di campo.
+Le osservazioni "ricerca" di iNaturalist sono quasi tutte già usate; restano molte osservazioni "da identificare".
+
+**Le foto** (`scripts/sud_inat.py`, stesse regole della vite: licenze aperte, al massimo 2 osservazioni per autore,
+escluse le foto già presenti e gli autori dei banchi). 2.289 candidate, guardate tutte a vista; si tengono solo
+quelle con i sintomi tipici chiari e, per l'olivo, solo su olivo (escluse le galle dell'oleandro e della forsizia):
+
+| classe | candidate | tenute | la v26 le riconosceva già |
+|---|---|---|---|
+| muffa grigia | 495 | 106 | 100 |
+| corineo | 455 | 220 | 212 |
+| rogna dell'olivo | 404 | 53 | 53 |
+| occhio di pavone | 87 | 41 | 41 |
+| colpo di fuoco | 150 | 37 | 32 |
+| Colletotrichum | 487 | 11 | 6 |
+| Sclerotinia | 211 | 8 | 5 |
+| **totale** | **2.289** | **476** | **449** |
+
+Il Colletotrichum "da identificare" è quasi tutto antracnosi dell'edera (CLIP: 217 foto su 487 sicuramente edera,
+e quasi tutte le altre lo sono a vista): restano 11 frutti (avocado, papaya, banana, kaki, feijoa). La Sclerotinia
+"da identificare" è quasi tutta muffa su oggetti, piastre o funghi. Un autore su quattro va in prova, gli altri in
+train (`importers.import_sud_inat`, fonte `sud_inat`, peso 2, solo per l'addestramento, fuori dal quiz).
+
+**Il giro AO** (`scripts/giri/pipelineAO.sh`): il lettore delle malattie della v26 si aggiorna come in AN, ma senza
+maestro riaddestrato (sulle foto nuove 0,8 all'etichetta e 0,2 alle risposte della v26, `--maestro-nuovo etichetta`).
+
+| prova (lettore delle malattie, foto del Sud) | val | test |
+|---|---|---|
+| v26 | 89,74 | 88,60 |
+| controllo: stesso aggiornamento senza foto nuove | 89,97 | 88,41 |
+| AO, tutte le 361 foto di train | 89,18 | **87,78** |
+| AO senza il corineo (199 foto) | 89,74 | 88,16 |
+
+Il controllo mostra che l'aggiornamento da solo non sposta nulla: il calo viene dalle foto nuove. Con AO 21 foto
+del Sud di prova perse e 8 riprese; le perse vanno quasi tutte al corineo (maculatura del ciliegio, marciume nero del
+melo, mine, ruggini): 220 foto di corineo, soprattutto su lauroceraso e ciliegi ornamentali, insegnano "qualunque
+foglia con macchie tonde = corineo". Senza corineo il calo è più piccolo ma resta. Sul modello web AO scende anche
+sui banchi (vite 88,8 → 87,5, pomodoro 86,7 → 83,3, agrumi 76,9 → 76,1 per il lettore delle malattie). **Non si
+pubblica.** Lezione: le foto "da identificare" scelte a vista con sintomi tipici sono foto che il modello riconosce
+già (449 su 476); aggiungono poco e, se gli ospiti sono ornamentali, allargano la classe a spese delle vicine.
+
+**Il banco degli agrumi contava male gli insetti.** Per una colonia di mosche bianche l'app dice "Aleurodide spinoso"
+o "Aleurodide fioccoso", per le cocciniglie nomina la specie (Ceroplastes, Saissetia, Aonidiella...): il conteggio
+voleva il nome del gruppo e le dava sbagliate. Contando giusta la specie del gruppo giusto (prima causa di una
+conclusione sicura) il banco della v26 sale da 94 a **114 su 133** (aleurodidi 14/14, Icerya 14/14, cotonello 6/7,
+cocciniglie 24/30, minatrice 25/28, sane 31/38). Gli errori veri che restano: piante sane "da confermare" perché il
+modello propone il greening (organismo assente in Europa: l'app già dice di escludere prima le cause simili) e
+cocciniglie lette come malattia o come afide lanigero.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
