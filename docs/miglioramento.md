@@ -1444,7 +1444,7 @@ come v27 (`scripts/giri/pubblicaAQ.sh`). Nell'app vera, nel browser, i due banch
 confermare" per peronospora o TYLCV) resta, perché sul pomodoro nessuna spinta fa meno errori di 0,2: lì il lettore
 deve imparare a distinguere, non a spostare la soglia.
 
-## 43. BioCLIP 2 come estrattore o maestro: prima prova (12/12/2026) - in corso
+## 43. BioCLIP 2 come estrattore o maestro (12/12/2026) - in corso
 
 BioCLIP 2 (imageomics/bioclip-2, ViT-L/14, licenza MIT, scaricabile senza chiavi) è addestrato su circa 214 milioni
 di foto di organismi. Prova con `scripts/prova_bioclip2.py` sulle foto di campo che avevano già le sue
@@ -1465,9 +1465,25 @@ nell'ordine di estrazione, quindi poche foto del Sud: i numeri del Sud sono bass
 Da solo BioCLIP 2 separa le malattie molto meglio di BioCLIP (+6,5 punti con i vicini) e quasi come Pl@ntNet
 riaddestrato sui sintomi; nei lettori il guadagno è di circa 1 punto, 2-3 sulle foto del Sud. È ViT-L/14: metterlo
 nell'app costerebbe circa 300 MB e più secondi per foto sul telefono, quindi la strada prima è usarlo come
-maestro (lettori con BioCLIP 2 che insegnano agli studenti dell'app, che restano uguali). L'estrazione su tutte le
-foto è ripartita (`scripts/estrai_bioclip2.py`, circa 6 ore su CPU); poi la prova si ripete con tutte le foto di
-addestramento.
+maestro (lettori con BioCLIP 2 che insegnano agli studenti dell'app, che restano uguali).
+
+**Giro AR, con tutte le foto** (`scripts/maestro_bioclip2.py`, 131.960 foto, maestro di 3 lettori sull'ingresso
+attuale + BioCLIP 2; allievi pubblicati aggiornati per 6 epoche imitando metà maestro e metà se stessi):
+
+| | malattie prova: tutte / campo / Sud | sane dette malate / malate dette sane (campo) | insetti prova: tutte / campo / Sud |
+|---|---|---|---|
+| allievi pubblicati (v26) | 89,30 / 88,61 / 88,60 | 143 / 83 | 77,65 / 90,60 / 89,55 |
+| maestro con BioCLIP 2 | 89,97 / 89,29 / 89,85 | 142 / 70 | 80,11 / 94,20 / 93,66 |
+| allievi che imitano il maestro | 89,29 / 88,57 / 88,16 | 154 / 75 | 77,95 / 90,81 / 89,77 |
+
+Il maestro migliora davvero (insetti +3,6 punti sulle foto di campo e +4,1 al Sud; malattie +1,25 al Sud e 13
+malattie in meno date per sane con gli stessi falsi allarmi), ma gli allievi non lo seguono: le loro caratteristiche
+non contengono quello che vede BioCLIP 2. Il guadagno sta nell'estrattore. Metterlo nell'app al posto di BioCLIP
+costerebbe circa 220 MB e 2,3 volte il tempo per foto (l'app guarda ogni foto più volte: specchio e riquadri).
+
+**Giro AS, in corso**: si riaddestra il BioCLIP piccolo già nell'app perché dia le caratteristiche di BioCLIP 2
+(`scripts/distilla_bioclip2.py`: obiettivo le caratteristiche BioCLIP 2 delle sole foto di addestramento, perdita
+1 - coseno, 0,2 s per foto su CPU, circa 6 ore per epoca). Stessa rete e stessa velocità nell'app.
 
 ## Regole per accettare un nuovo modello
 
