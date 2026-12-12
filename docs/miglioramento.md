@@ -1444,6 +1444,31 @@ come v27 (`scripts/giri/pubblicaAQ.sh`). Nell'app vera, nel browser, i due banch
 confermare" per peronospora o TYLCV) resta, perché sul pomodoro nessuna spinta fa meno errori di 0,2: lì il lettore
 deve imparare a distinguere, non a spostare la soglia.
 
+## 43. BioCLIP 2 come estrattore o maestro: prima prova (12/12/2026) - in corso
+
+BioCLIP 2 (imageomics/bioclip-2, ViT-L/14, licenza MIT, scaricabile senza chiavi) è addestrato su circa 214 milioni
+di foto di organismi. Prova con `scripts/prova_bioclip2.py` sulle foto di campo che avevano già le sue
+caratteristiche: tutte quelle di prova e validazione, ma solo 16.542 delle 69.006 di addestramento (le prime
+nell'ordine di estrazione, quindi poche foto del Sud: i numeri del Sud sono bassi per tutti). Malattie, 81 classi,
+3.451 foto di prova:
+
+| ingresso | voto dei 10 vicini | lettori (3) | PlantDoc | iNat Sud |
+|---|---|---|---|---|
+| DINOv2 + EfficientNet | 55,95 | - | - | - |
+| BioCLIP | 58,24 | - | - | - |
+| BioCLIP 2 | 64,71 | - | - | - |
+| Pl@ntNet sintomi | 65,40 | - | - | - |
+| attuale (v26) | - | 69,08 | 81,6 | 16,7 |
+| attuale + BioCLIP 2 | - | 69,95 | 81,8 | 19,9 |
+| BioCLIP 2 al posto di BioCLIP | - | 70,21 | 80,7 | 18,8 |
+
+Da solo BioCLIP 2 separa le malattie molto meglio di BioCLIP (+6,5 punti con i vicini) e quasi come Pl@ntNet
+riaddestrato sui sintomi; nei lettori il guadagno è di circa 1 punto, 2-3 sulle foto del Sud. È ViT-L/14: metterlo
+nell'app costerebbe circa 300 MB e più secondi per foto sul telefono, quindi la strada prima è usarlo come
+maestro (lettori con BioCLIP 2 che insegnano agli studenti dell'app, che restano uguali). L'estrazione su tutte le
+foto è ripartita (`scripts/estrai_bioclip2.py`, circa 6 ore su CPU); poi la prova si ripete con tutte le foto di
+addestramento.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
