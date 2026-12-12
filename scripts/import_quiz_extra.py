@@ -59,6 +59,25 @@ TARGETS = [
     # mal secco: le foto EPPO sono già nel quiz (scripts/import_eppo_quiz.py); qui si aggiungono quelle di Bugwood
     {"label": "eppo:DEUTTR", "head": "disease", "nome": "Mal secco degli agrumi (Plenodomus tracheiphilus)", "gruppo": "agrumi",
      "taxon": "Plenodomus tracheiphilus", "causa": "fungo", "bugwood": ["Plenodomus tracheiphilus"]},
+    # malattie le cui foto di iNaturalist mostravano quasi solo piante spontanee o ornamentali (Xylella su querce
+    # americane, oidio su tarassaco, ruggine su anemone, CMV su viole): si prendono solo foto sull'ospite coltivato,
+    # filtrando per pianta ospite (Bugwood) o per didascalia (EPPO)
+    {"label": "inat:xylella_fastidiosa", "head": "disease", "nome": "Xylella (disseccamento rapido dell'olivo)", "gruppo": "olivo",
+     "taxon": "Xylella fastidiosa", "causa": "batterio", "bugwood": ["Xylella fastidiosa"], "bugwood_host": r"^Olea",
+     "eppo": "XYLEFA", "eppo_tag": r"tag-symptoms", "eppo_cap": r"(?i)\bolive|\bolea\b|olivo"},
+    {"label": "inat:podosphaera_xanthii", "head": "disease", "nome": "Oidio delle cucurbitacee", "gruppo": "pomodoro",
+     "taxon": "Podosphaera xanthii", "causa": "fungo", "bugwood": ["Podosphaera xanthii"],
+     "bugwood_host": r"^(Cucurbita|Cucumis|Citrullus|Lagenaria|Momordica)", "eppo": "SPHRFU", "eppo_tag": r"tag-symptoms"},
+    {"label": "inat:leveillula_taurica", "head": "disease", "nome": "Oidio delle solanacee", "gruppo": "pomodoro",
+     "taxon": "Leveillula taurica", "causa": "fungo", "bugwood": ["Leveillula taurica"], "bugwood_host": r"^(Solanum|Capsicum)",
+     "eppo": "LEVETA", "eppo_tag": r"tag-symptoms"},
+    {"label": "inat:tranzschelia_pruni_spinosae", "head": "disease", "nome": "Ruggine del susino", "gruppo": "pesco",
+     "taxon": "Tranzschelia pruni-spinosae", "causa": "fungo", "bugwood": ["Tranzschelia discolor", "Tranzschelia pruni-spinosae"],
+     "bugwood_host": r"^Prunus", "eppo": "TRANDI", "eppo_tag": r"tag-symptoms"},
+    {"label": "inat:cucumovirus_cmv", "head": "disease", "nome": "Mosaico del cetriolo (virus CMV, molte orticole)", "gruppo": "pomodoro",
+     "taxon": "Cucumovirus cmv", "causa": "virus", "bugwood": [], "bugwood_id": [6998, 120951],
+     "bugwood_host": r"^(Cucurbit|Cucumis|Citrullus|Solanum|Capsicum|Lactuca|Spinacia|Apium|Phaseolus|Pisum|Cucurbitaceae|Luffa|Benincasa)",
+     "eppo": "CMV000", "eppo_tag": r"tag-symptoms"},
 ]
 
 
@@ -87,6 +106,8 @@ def bugwood(t, n):
         for im in d.get("data", []):
             if SCARTA.search((im.get("descriptorname") or "") + " " + (im.get("description") or "") + " " + (im.get("imageview") or "")):
                 continue
+            if t.get("bugwood_host") and not re.search(t["bugwood_host"], im.get("hostscientificname") or ""):
+                continue  # foto su una pianta che non è la coltura della domanda
             num = im["imagenumber"]
             out.append({"url": f"https://bugwoodcloud.org/images/768x512/{num}.jpg", "id": f"bw{num}",
                         "credit": f"{(im.get('photographer') or '').strip()}, Bugwood.org (CC BY-NC 3.0 US)",
@@ -110,6 +131,8 @@ def eppo(t, n):
         if not re.search(t["eppo_tag"], tags):
             continue
         text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", cap))).strip()
+        if t.get("eppo_cap") and not re.search(t["eppo_cap"], text):
+            continue
         court = re.search(r"Courtesy:\s*(.+)$", text)
         out.append({"url": "https://gd.eppo.int" + url, "id": f"eppo{pid}",
                     "credit": f"Courtesy: {court.group(1).strip() if court else 'EPPO'}, EPPO Global Database (uso didattico)",
@@ -122,11 +145,16 @@ def eppo(t, n):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=40)
+    ap.add_argument("--solo", nargs="*", default=None, help="etichette da aggiornare (le altre restano come sono)")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     prima = json.load(open(OUT / "manifest.json", encoding="utf-8")) if (OUT / "manifest.json").exists() else {}
     man = {}
     for t in TARGETS:
+        if args.solo is not None and t["label"] not in args.solo:
+            if t["label"] in prima:
+                man[t["label"]] = prima[t["label"]]
+            continue
         scartate = set(prima.get("_scartate", []))  # tolte dopo la verifica a vista
         photos = [p for p in eppo(t, args.max) + bugwood(t, args.max) if p["id"] not in scartate]
         saved = []
@@ -145,7 +173,7 @@ def main():
             saved.append({**{k: v for k, v in p.items() if k != "url"}, "path": str(f.relative_to(ROOT / "data"))})
         # foto ritagliate a mano da articoli ad accesso aperto (CC BY): si conservano
         saved += [p for p in (prima.get(t["label"]) or {}).get("foto", []) if p.get("fonte") == "articolo"]
-        man[t["label"]] = {**{k: v for k, v in t.items() if k not in ("bugwood", "bugwood_id", "eppo_tag")}, "foto": saved}
+        man[t["label"]] = {**{k: v for k, v in t.items() if k not in ("bugwood", "bugwood_id", "bugwood_host", "eppo_tag", "eppo_cap")}, "foto": saved}
         print(f"{t['taxon']:30s} {len(saved):3d} foto (EPPO {sum(p['fonte'] == 'eppo' for p in saved)}, Bugwood "
               f"{sum(p['fonte'] == 'bugwood' for p in saved)})", flush=True)
     man["_scartate"] = sorted(prima.get("_scartate", []))

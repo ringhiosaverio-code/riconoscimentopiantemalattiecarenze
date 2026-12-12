@@ -7,10 +7,13 @@ foto ingannano, perché il nome della malattia parla della coltura. Questo scrip
 molte osservazioni con licenza aperta (research grade), le ordina con CLIP (ViT-B/32 LAION, zero-shot)
 secondo quanto somigliano alla coltura ospite giusta e salva in data/processed/ospiti_quiz/<taxon>.json
 le candidate migliori; si guardano a vista (scripts/fogli_quiz.py) e quelle buone si aggiungono al
-manifest del quiz con --aggiungi.
+manifest del quiz con "aggiungi". Le foto scelte restano scritte in configs/quiz_ospiti.json (il manifest non è
+nel repository): dopo aver rifatto il manifest con scripts/import_inat_quiz.py si rimettono con "ripristina".
+Attenzione: CLIP sbaglia spesso l'ospite (dà p alta anche a infestanti e ornamentali), lo sguardo a vista serve.
 
 Uso: python scripts/ospiti_inat_quiz.py cerca          (candidate per tutte le malattie in OSPITI)
      python scripts/ospiti_inat_quiz.py aggiungi SLUG FOTO_ID [FOTO_ID ...]
+     python scripts/ospiti_inat_quiz.py ripristina      (rimette nel manifest le foto di configs/quiz_ospiti.json)
 """
 import io
 import json
@@ -25,6 +28,7 @@ API = "https://api.inaturalist.org/v1"
 MAN = ROOT / "data" / "external" / "inat_quiz" / "manifest.json"
 IMG = ROOT / "data" / "external" / "images" / "inat_quiz"
 OUT = ROOT / "data" / "processed" / "ospiti_quiz"
+SCELTE = ROOT / "configs" / "quiz_ospiti.json"  # foto scelte a vista, con i dati per citarle
 LICENSES = ("cc0", "cc-by", "cc-by-nc")
 HEADERS = {"User-Agent": "PlantCare-quiz/1.0 (progetto accademico)"}
 
@@ -129,14 +133,37 @@ def aggiungi(slug, ids):
         c.pop("small", None)
         c.pop("p", None)
         nuove.append({**c, "path": str(f.relative_to(ROOT / "data")), "ospite_verificato": True})
+    metti(man, slug, nuove)
+    json.dump(man, open(MAN, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    scelte = json.load(open(SCELTE, encoding="utf-8")) if SCELTE.exists() else {}
+    gia = {f["photo_id"] for f in scelte.get(slug, [])}
+    scelte[slug] = scelte.get(slug, []) + [n for n in nuove if n["photo_id"] not in gia]
+    json.dump(scelte, open(SCELTE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(slug, len(nuove), "foto aggiunte")
+
+
+def metti(man, slug, nuove):
     gia = {f["photo_id"] for f in man[slug]["foto"]}
     man[slug]["foto"] = [n for n in nuove if n["photo_id"] not in gia] + man[slug]["foto"]
+
+
+def ripristina():
+    """Rimette nel manifest le foto scelte a vista (riscaricandole se mancano)."""
+    man = json.load(open(MAN, encoding="utf-8"))
+    for slug, nuove in json.load(open(SCELTE, encoding="utf-8")).items():
+        for n in nuove:
+            f = ROOT / "data" / n["path"]
+            if not f.exists():
+                f.parent.mkdir(parents=True, exist_ok=True)
+                f.write_bytes(get(n["url"], pause=0.3))
+        metti(man, slug, nuove)
     json.dump(man, open(MAN, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(slug, len(nuove), "foto aggiunte")
 
 
 if __name__ == "__main__":
     if sys.argv[1] == "cerca":
         cerca()
+    elif sys.argv[1] == "ripristina":
+        ripristina()
     else:
         aggiungi(sys.argv[2], sys.argv[3:])

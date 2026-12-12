@@ -940,46 +940,6 @@
    }
   ]
  },
- "_scartate": [
-  "bw5503595",
-  "bw5503596",
-  "bw5503619",
-  "bw5503620",
-  "bw5503621",
-  "bw5619695",
-  "eppo516"
- ],
- "eppo:DEUTTR": {
-  "label": "eppo:DEUTTR",
-  "head": "disease",
-  "nome": "Mal secco degli agrumi (Plenodomus tracheiphilus)",
-  "gruppo": "agrumi",
-  "taxon": "Plenodomus tracheiphilus",
-  "causa": "fungo",
-  "foto": [
-   {
-    "id": "bw0176071",
-    "credit": "G. Perrotta, Bugwood.org (CC BY-NC 3.0 US)",
-    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=0176071",
-    "fonte": "bugwood",
-    "path": "external/images/quiz_extra/plenodomus_tracheiphilus/bw0176071.jpg"
-   },
-   {
-    "id": "bw0656044",
-    "credit": "G. Perrotta, Bugwood.org (CC BY-NC 3.0 US)",
-    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=0656044",
-    "fonte": "bugwood",
-    "path": "external/images/quiz_extra/plenodomus_tracheiphilus/bw0656044.jpg"
-   },
-   {
-    "id": "bw0660093",
-    "credit": "G. Perrotta, Bugwood.org (CC BY-NC 3.0 US)",
-    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=0660093",
-    "fonte": "bugwood",
-    "path": "external/images/quiz_extra/plenodomus_tracheiphilus/bw0660093.jpg"
-   }
-  ]
- },
  "inat:colletotrichum": {
   "label": "inat:colletotrichum",
   "head": "disease",
@@ -1066,5 +1026,1002 @@
     "path": "external/images/quiz_extra/colletotrichum/kolainis2020_c.jpg"
    }
   ]
- }
+ },
+ "eppo:DEUTTR": {
+  "label": "eppo:DEUTTR",
+  "head": "disease",
+  "nome": "Mal secco degli agrumi (Plenodomus tracheiphilus)",
+  "gruppo": "agrumi",
+  "taxon": "Plenodomus tracheiphilus",
+  "causa": "fungo",
+  "foto": [
+   {
+    "id": "bw0176071",
+    "credit": "G. Perrotta, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=0176071",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/plenodomus_tracheiphilus/bw0176071.jpg"
+   },
+   {
+    "id": "bw0656044",
+    "credit": "G. Perrotta, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=0656044",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/plenodomus_tracheiphilus/bw0656044.jpg"
+   },
+   {
+    "id": "bw0660093",
+    "credit": "G. Perrotta, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=0660093",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/plenodomus_tracheiphilus/bw0660093.jpg"
+   }
+  ]
+ },
+ "inat:xylella_fastidiosa": {
+  "label": "inat:xylella_fastidiosa",
+  "head": "disease",
+  "nome": "Xylella (disseccamento rapido dell'olivo)",
+  "gruppo": "olivo",
+  "taxon": "Xylella fastidiosa",
+  "causa": "batterio",
+  "eppo": "XYLEFA",
+  "foto": [
+   {
+    "id": "eppo3428",
+    "credit": "Courtesy: Baldissera Gioviani (Euphresco), EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/XYLEFA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/xylella_fastidiosa/eppo3428.jpg"
+   },
+   {
+    "id": "eppo10642",
+    "credit": "Courtesy: FREDON PACA, EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/XYLEFA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/xylella_fastidiosa/eppo10642.jpg"
+   },
+   {
+    "id": "eppo10641",
+    "credit": "Courtesy: FREDON PACA, EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/XYLEFA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/xylella_fastidiosa/eppo10641.jpg"
+   },
+   {
+    "id": "eppo10644",
+    "credit": "Courtesy: FREDON PACA, EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/XYLEFA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/xylella_fastidiosa/eppo10644.jpg"
+   },
+   {
+    "id": "eppo10645",
+    "credit": "Courtesy: FREDON PACA, EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/XYLEFA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/xylella_fastidiosa/eppo10645.jpg"
+   },
+   {
+    "id": "eppo2190",
+    "credit": "Courtesy: Françoise Petter (EPPO)., EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/XYLEFA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/xylella_fastidiosa/eppo2190.jpg"
+   },
+   {
+    "id": "eppo2189",
+    "credit": "Courtesy: Françoise Petter (EPPO)., EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/XYLEFA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/xylella_fastidiosa/eppo2189.jpg"
+   },
+   {
+    "id": "eppo2360",
+    "credit": "Courtesy: Courtesy: Jaap Janse (NAK, NL), EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/XYLEFA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/xylella_fastidiosa/eppo2360.jpg"
+   },
+   {
+    "id": "eppo2359",
+    "credit": "Courtesy: Courtesy: Jaap Janse (NAK, NL), EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/XYLEFA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/xylella_fastidiosa/eppo2359.jpg"
+   },
+   {
+    "id": "eppo1806",
+    "credit": "Courtesy: Donato Boscia, CNR - Institute for Sustainable Plant Protection, UOS, Bari (IT) - Franco Nigro, Dipartimento di Scienze del Suolo, della Pianta e degli Alimenti, Università degli Studi di Bari (IT) - Antonio Guario, Plant Protection Service, Regione Puglia (IT)., EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/XYLEFA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/xylella_fastidiosa/eppo1806.jpg"
+   },
+   {
+    "id": "eppo2365",
+    "credit": "Courtesy: Courtesy: Jaap Janse (NAK, NL), EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/XYLEFA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/xylella_fastidiosa/eppo2365.jpg"
+   },
+   {
+    "id": "eppo1798",
+    "credit": "Courtesy: Donato Boscia, CNR - Institute for Sustainable Plant Protection, UOS, Bari (IT) - Franco Nigro, Dipartimento di Scienze del Suolo, della Pianta e degli Alimenti, Università degli Studi di Bari (IT) - Antonio Guario, Plant Protection Service, Regione Puglia (IT)., EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/XYLEFA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/xylella_fastidiosa/eppo1798.jpg"
+   },
+   {
+    "id": "eppo1799",
+    "credit": "Courtesy: Donato Boscia, CNR - Institute for Sustainable Plant Protection, UOS, Bari (IT) - Franco Nigro, Dipartimento di Scienze del Suolo, della Pianta e degli Alimenti, Università degli Studi di Bari (IT) - Antonio Guario, Plant Protection Service, Regione Puglia (IT)., EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/XYLEFA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/xylella_fastidiosa/eppo1799.jpg"
+   },
+   {
+    "id": "eppo1800",
+    "credit": "Courtesy: Donato Boscia, CNR - Institute for Sustainable Plant Protection, UOS, Bari (IT) - Franco Nigro, Dipartimento di Scienze del Suolo, della Pianta e degli Alimenti, Università degli Studi di Bari (IT) - Antonio Guario, Plant Protection Service, Regione Puglia (IT)., EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/XYLEFA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/xylella_fastidiosa/eppo1800.jpg"
+   },
+   {
+    "id": "eppo1802",
+    "credit": "Courtesy: Donato Boscia, CNR - Institute for Sustainable Plant Protection, UOS, Bari (IT) - Franco Nigro, Dipartimento di Scienze del Suolo, della Pianta e degli Alimenti, Università degli Studi di Bari (IT) - Antonio Guario, Plant Protection Service, Regione Puglia (IT)., EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/XYLEFA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/xylella_fastidiosa/eppo1802.jpg"
+   },
+   {
+    "id": "eppo1803",
+    "credit": "Courtesy: Donato Boscia, CNR - Institute for Sustainable Plant Protection, UOS, Bari (IT) - Franco Nigro, Dipartimento di Scienze del Suolo, della Pianta e degli Alimenti, Università degli Studi di Bari (IT) - Antonio Guario, Plant Protection Service, Regione Puglia (IT)., EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/XYLEFA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/xylella_fastidiosa/eppo1803.jpg"
+   },
+   {
+    "id": "eppo2350",
+    "credit": "Courtesy: Camille Picard (DGAL-SDQPV, FR), EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/XYLEFA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/xylella_fastidiosa/eppo2350.jpg"
+   },
+   {
+    "id": "eppo2349",
+    "credit": "Courtesy: Camille Picard (DGAL-SDQPV, FR), EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/XYLEFA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/xylella_fastidiosa/eppo2349.jpg"
+   },
+   {
+    "id": "eppo2348",
+    "credit": "Courtesy: Camille Picard (DGAL-SDQPV, FR), EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/XYLEFA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/xylella_fastidiosa/eppo2348.jpg"
+   },
+   {
+    "id": "eppo2347",
+    "credit": "Courtesy: Camille Picard (DGAL-SDQPV, FR), EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/XYLEFA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/xylella_fastidiosa/eppo2347.jpg"
+   },
+   {
+    "id": "eppo2346",
+    "credit": "Courtesy: Camille Picard (DGAL-SDQPV, FR), EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/XYLEFA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/xylella_fastidiosa/eppo2346.jpg"
+   },
+   {
+    "id": "eppo2345",
+    "credit": "Courtesy: Camille Picard (DGAL-SDQPV, FR), EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/XYLEFA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/xylella_fastidiosa/eppo2345.jpg"
+   },
+   {
+    "id": "eppo2344",
+    "credit": "Courtesy: Camille Picard (DGAL-SDQPV, FR), EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/XYLEFA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/xylella_fastidiosa/eppo2344.jpg"
+   },
+   {
+    "id": "eppo2363",
+    "credit": "Courtesy: Courtesy: Jaap Janse (NAK, NL), EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/XYLEFA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/xylella_fastidiosa/eppo2363.jpg"
+   },
+   {
+    "id": "eppo1804",
+    "credit": "Courtesy: Donato Boscia, CNR - Institute for Sustainable Plant Protection, UOS, Bari (IT) - Franco Nigro, Dipartimento di Scienze del Suolo, della Pianta e degli Alimenti, Università degli Studi di Bari (IT) - Antonio Guario, Plant Protection Service, Regione Puglia (IT)., EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/XYLEFA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/xylella_fastidiosa/eppo1804.jpg"
+   },
+   {
+    "id": "eppo1805",
+    "credit": "Courtesy: Donato Boscia, CNR - Institute for Sustainable Plant Protection, UOS, Bari (IT) - Franco Nigro, Dipartimento di Scienze del Suolo, della Pianta e degli Alimenti, Università degli Studi di Bari (IT) - Antonio Guario, Plant Protection Service, Regione Puglia (IT)., EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/XYLEFA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/xylella_fastidiosa/eppo1805.jpg"
+   },
+   {
+    "id": "eppo1801",
+    "credit": "Courtesy: Donato Boscia, CNR - Institute for Sustainable Plant Protection, UOS, Bari (IT) - Franco Nigro, Dipartimento di Scienze del Suolo, della Pianta e degli Alimenti, Università degli Studi di Bari (IT) - Antonio Guario, Plant Protection Service, Regione Puglia (IT)., EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/XYLEFA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/xylella_fastidiosa/eppo1801.jpg"
+   }
+  ]
+ },
+ "inat:podosphaera_xanthii": {
+  "label": "inat:podosphaera_xanthii",
+  "head": "disease",
+  "nome": "Oidio delle cucurbitacee",
+  "gruppo": "pomodoro",
+  "taxon": "Podosphaera xanthii",
+  "causa": "fungo",
+  "eppo": "SPHRFU",
+  "foto": [
+   {
+    "id": "eppo19252",
+    "credit": "Courtesy: Dr. Valentino De Rosa, EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/SPHRFU/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/eppo19252.jpg"
+   },
+   {
+    "id": "eppo19251",
+    "credit": "Courtesy: Dr. Valentino De Rosa, EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/SPHRFU/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/eppo19251.jpg"
+   },
+   {
+    "id": "eppo4478",
+    "credit": "Courtesy: Dorina Pitorac, EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/SPHRFU/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/eppo4478.jpg"
+   },
+   {
+    "id": "eppo4476",
+    "credit": "Courtesy: Dorina Pitorac, EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/SPHRFU/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/eppo4476.jpg"
+   },
+   {
+    "id": "eppo4477",
+    "credit": "Courtesy: Dorina Pitorac, EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/SPHRFU/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/eppo4477.jpg"
+   },
+   {
+    "id": "bw5606437",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5606437",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw5606437.jpg"
+   },
+   {
+    "id": "bw5606438",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5606438",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw5606438.jpg"
+   },
+   {
+    "id": "bw5606439",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5606439",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw5606439.jpg"
+   },
+   {
+    "id": "bw5606440",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5606440",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw5606440.jpg"
+   },
+   {
+    "id": "bw5606441",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5606441",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw5606441.jpg"
+   },
+   {
+    "id": "bw5627167",
+    "credit": "Thirunarayanan Perumal, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5627167",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw5627167.jpg"
+   },
+   {
+    "id": "bw5627168",
+    "credit": "Thirunarayanan Perumal, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5627168",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw5627168.jpg"
+   },
+   {
+    "id": "bw5628320",
+    "credit": "Thirunarayanan Perumal, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5628320",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw5628320.jpg"
+   },
+   {
+    "id": "bw5628321",
+    "credit": "Thirunarayanan Perumal, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5628321",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw5628321.jpg"
+   },
+   {
+    "id": "bw1571367",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=1571367",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw1571367.jpg"
+   },
+   {
+    "id": "bw1576923",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=1576923",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw1576923.jpg"
+   },
+   {
+    "id": "bw1576924",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=1576924",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw1576924.jpg"
+   },
+   {
+    "id": "bw1576926",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=1576926",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw1576926.jpg"
+   },
+   {
+    "id": "bw1576927",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=1576927",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw1576927.jpg"
+   },
+   {
+    "id": "bw1576928",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=1576928",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw1576928.jpg"
+   },
+   {
+    "id": "bw1576929",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=1576929",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw1576929.jpg"
+   },
+   {
+    "id": "bw1576931",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=1576931",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw1576931.jpg"
+   },
+   {
+    "id": "bw1576932",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=1576932",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw1576932.jpg"
+   },
+   {
+    "id": "bw1577224",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=1577224",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw1577224.jpg"
+   },
+   {
+    "id": "bw1577225",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=1577225",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw1577225.jpg"
+   },
+   {
+    "id": "bw1577226",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=1577226",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw1577226.jpg"
+   },
+   {
+    "id": "bw1577227",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=1577227",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw1577227.jpg"
+   },
+   {
+    "id": "bw1577228",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=1577228",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw1577228.jpg"
+   },
+   {
+    "id": "bw1577229",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=1577229",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw1577229.jpg"
+   },
+   {
+    "id": "bw1577230",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=1577230",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw1577230.jpg"
+   },
+   {
+    "id": "bw1577232",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=1577232",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw1577232.jpg"
+   },
+   {
+    "id": "bw1577977",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=1577977",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw1577977.jpg"
+   },
+   {
+    "id": "bw5603606",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5603606",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw5603606.jpg"
+   },
+   {
+    "id": "bw5603607",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5603607",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw5603607.jpg"
+   },
+   {
+    "id": "bw5603608",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5603608",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw5603608.jpg"
+   },
+   {
+    "id": "bw5603609",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5603609",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/podosphaera_xanthii/bw5603609.jpg"
+   }
+  ]
+ },
+ "inat:leveillula_taurica": {
+  "label": "inat:leveillula_taurica",
+  "head": "disease",
+  "nome": "Oidio delle solanacee",
+  "gruppo": "pomodoro",
+  "taxon": "Leveillula taurica",
+  "causa": "fungo",
+  "eppo": "LEVETA",
+  "foto": [
+   {
+    "id": "eppo8905",
+    "credit": "Courtesy: Parthasarathy Seethapathy, EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/LEVETA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/leveillula_taurica/eppo8905.jpg"
+   },
+   {
+    "id": "eppo8904",
+    "credit": "Courtesy: Parthasarathy Seethapathy, EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/LEVETA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/leveillula_taurica/eppo8904.jpg"
+   },
+   {
+    "id": "eppo15877",
+    "credit": "Courtesy: Thirunarayanan P, EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/LEVETA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/leveillula_taurica/eppo15877.jpg"
+   },
+   {
+    "id": "eppo15878",
+    "credit": "Courtesy: Thirunarayanan P, EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/LEVETA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/leveillula_taurica/eppo15878.jpg"
+   },
+   {
+    "id": "eppo15875",
+    "credit": "Courtesy: Thirunarayanan P, EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/LEVETA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/leveillula_taurica/eppo15875.jpg"
+   },
+   {
+    "id": "eppo15876",
+    "credit": "Courtesy: Thirunarayanan P, EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/LEVETA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/leveillula_taurica/eppo15876.jpg"
+   },
+   {
+    "id": "eppo19102",
+    "credit": "Courtesy: Dr. Valentino De Rosa, EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/LEVETA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/leveillula_taurica/eppo19102.jpg"
+   },
+   {
+    "id": "eppo19103",
+    "credit": "Courtesy: Dr. Valentino De Rosa, EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/LEVETA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/leveillula_taurica/eppo19103.jpg"
+   },
+   {
+    "id": "eppo19106",
+    "credit": "Courtesy: Dr. Valentino De Rosa, EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/LEVETA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/leveillula_taurica/eppo19106.jpg"
+   },
+   {
+    "id": "eppo19105",
+    "credit": "Courtesy: Dr. Valentino De Rosa, EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/LEVETA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/leveillula_taurica/eppo19105.jpg"
+   },
+   {
+    "id": "eppo19104",
+    "credit": "Courtesy: Dr. Valentino De Rosa, EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/LEVETA/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/leveillula_taurica/eppo19104.jpg"
+   },
+   {
+    "id": "bw5638640",
+    "credit": "Metin GULESCI, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5638640",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/leveillula_taurica/bw5638640.jpg"
+   },
+   {
+    "id": "bw5638639",
+    "credit": "Metin GULESCI, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5638639",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/leveillula_taurica/bw5638639.jpg"
+   },
+   {
+    "id": "bw5638638",
+    "credit": "Metin GULESCI, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5638638",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/leveillula_taurica/bw5638638.jpg"
+   },
+   {
+    "id": "bw5638636",
+    "credit": "Metin GULESCI, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5638636",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/leveillula_taurica/bw5638636.jpg"
+   },
+   {
+    "id": "bw5638634",
+    "credit": "Metin GULESCI, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5638634",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/leveillula_taurica/bw5638634.jpg"
+   },
+   {
+    "id": "bw5638632",
+    "credit": "Metin GULESCI, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5638632",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/leveillula_taurica/bw5638632.jpg"
+   },
+   {
+    "id": "bw5638631",
+    "credit": "Metin GULESCI, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5638631",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/leveillula_taurica/bw5638631.jpg"
+   },
+   {
+    "id": "bw5638630",
+    "credit": "Metin GULESCI, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5638630",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/leveillula_taurica/bw5638630.jpg"
+   },
+   {
+    "id": "bw1573901",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=1573901",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/leveillula_taurica/bw1573901.jpg"
+   },
+   {
+    "id": "bw1573899",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=1573899",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/leveillula_taurica/bw1573899.jpg"
+   },
+   {
+    "id": "bw1573898",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=1573898",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/leveillula_taurica/bw1573898.jpg"
+   },
+   {
+    "id": "bw5628492",
+    "credit": "Thirunarayanan Perumal, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5628492",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/leveillula_taurica/bw5628492.jpg"
+   },
+   {
+    "id": "bw5628491",
+    "credit": "Thirunarayanan Perumal, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5628491",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/leveillula_taurica/bw5628491.jpg"
+   },
+   {
+    "id": "bw5628490",
+    "credit": "Thirunarayanan Perumal, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5628490",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/leveillula_taurica/bw5628490.jpg"
+   },
+   {
+    "id": "bw5638629",
+    "credit": "Metin GULESCI, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5638629",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/leveillula_taurica/bw5638629.jpg"
+   },
+   {
+    "id": "bw5638628",
+    "credit": "Metin GULESCI, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5638628",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/leveillula_taurica/bw5638628.jpg"
+   },
+   {
+    "id": "bw5638627",
+    "credit": "Metin GULESCI, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5638627",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/leveillula_taurica/bw5638627.jpg"
+   },
+   {
+    "id": "bw5586211",
+    "credit": "Dr. Parthasarathy Seethapathy, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5586211",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/leveillula_taurica/bw5586211.jpg"
+   },
+   {
+    "id": "bw5573619",
+    "credit": "Dr. Parthasarathy Seethapathy, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5573619",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/leveillula_taurica/bw5573619.jpg"
+   },
+   {
+    "id": "bw5628246",
+    "credit": "Thirunarayanan Perumal, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5628246",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/leveillula_taurica/bw5628246.jpg"
+   }
+  ]
+ },
+ "inat:tranzschelia_pruni_spinosae": {
+  "label": "inat:tranzschelia_pruni_spinosae",
+  "head": "disease",
+  "nome": "Ruggine del susino",
+  "gruppo": "pesco",
+  "taxon": "Tranzschelia pruni-spinosae",
+  "causa": "fungo",
+  "eppo": "TRANDI",
+  "foto": [
+   {
+    "id": "eppo9525",
+    "credit": "Courtesy: Ruth D'urban-Jackson, EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/TRANDI/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/tranzschelia_pruni_spinosae/eppo9525.jpg"
+   },
+   {
+    "id": "eppo9528",
+    "credit": "Courtesy: Ruth D'urban-Jackson, ADAS, EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/TRANDI/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/tranzschelia_pruni_spinosae/eppo9528.jpg"
+   },
+   {
+    "id": "bw5373855",
+    "credit": "Florida Division of Plant Industry, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5373855",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/tranzschelia_pruni_spinosae/bw5373855.jpg"
+   },
+   {
+    "id": "bw5373856",
+    "credit": "Florida Division of Plant Industry, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5373856",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/tranzschelia_pruni_spinosae/bw5373856.jpg"
+   },
+   {
+    "id": "bw5373858",
+    "credit": "Florida Division of Plant Industry, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5373858",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/tranzschelia_pruni_spinosae/bw5373858.jpg"
+   },
+   {
+    "id": "bw5393177",
+    "credit": "Yuan-Min Shen, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5393177",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/tranzschelia_pruni_spinosae/bw5393177.jpg"
+   },
+   {
+    "id": "bw5393178",
+    "credit": "Yuan-Min Shen, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5393178",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/tranzschelia_pruni_spinosae/bw5393178.jpg"
+   },
+   {
+    "id": "bw5610578",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5610578",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/tranzschelia_pruni_spinosae/bw5610578.jpg"
+   },
+   {
+    "id": "bw5610579",
+    "credit": "Gerald Holmes, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5610579",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/tranzschelia_pruni_spinosae/bw5610579.jpg"
+   },
+   {
+    "id": "bw5536458",
+    "credit": "Cesar Calderon, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5536458",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/tranzschelia_pruni_spinosae/bw5536458.jpg"
+   }
+  ]
+ },
+ "inat:cucumovirus_cmv": {
+  "label": "inat:cucumovirus_cmv",
+  "head": "disease",
+  "nome": "Mosaico del cetriolo (virus CMV, molte orticole)",
+  "gruppo": "pomodoro",
+  "taxon": "Cucumovirus cmv",
+  "causa": "virus",
+  "eppo": "CMV000",
+  "foto": [
+   {
+    "id": "eppo15972",
+    "credit": "Courtesy: Thirunarayanan P, EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/CMV000/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/cucumovirus_cmv/eppo15972.jpg"
+   },
+   {
+    "id": "eppo15971",
+    "credit": "Courtesy: Thirunarayanan P, EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/CMV000/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/cucumovirus_cmv/eppo15971.jpg"
+   },
+   {
+    "id": "eppo15969",
+    "credit": "Courtesy: Thirunarayanan P, EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/CMV000/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/cucumovirus_cmv/eppo15969.jpg"
+   },
+   {
+    "id": "eppo15970",
+    "credit": "Courtesy: Thirunarayanan P, EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/CMV000/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/cucumovirus_cmv/eppo15970.jpg"
+   },
+   {
+    "id": "eppo12231",
+    "credit": "Courtesy: Parthasarathy Seethapathy, EPPO Global Database (uso didattico)",
+    "obs": "https://gd.eppo.int/taxon/CMV000/photos",
+    "fonte": "eppo",
+    "path": "external/images/quiz_extra/cucumovirus_cmv/eppo12231.jpg"
+   },
+   {
+    "id": "bw5411377",
+    "credit": "Elizabeth Bush, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5411377",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/cucumovirus_cmv/bw5411377.jpg"
+   },
+   {
+    "id": "bw5411378",
+    "credit": "Elizabeth Bush, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5411378",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/cucumovirus_cmv/bw5411378.jpg"
+   },
+   {
+    "id": "bw5411379",
+    "credit": "Elizabeth Bush, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5411379",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/cucumovirus_cmv/bw5411379.jpg"
+   },
+   {
+    "id": "bw1568049",
+    "credit": "Edward Sikora, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=1568049",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/cucumovirus_cmv/bw1568049.jpg"
+   },
+   {
+    "id": "bw1568051",
+    "credit": "Edward Sikora, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=1568051",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/cucumovirus_cmv/bw1568051.jpg"
+   },
+   {
+    "id": "bw5076097",
+    "credit": "David B. Langston, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5076097",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/cucumovirus_cmv/bw5076097.jpg"
+   },
+   {
+    "id": "bw5356704",
+    "credit": "William M. Brown Jr., Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5356704",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/cucumovirus_cmv/bw5356704.jpg"
+   },
+   {
+    "id": "bw5359721",
+    "credit": "William M. Brown Jr., Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5359721",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/cucumovirus_cmv/bw5359721.jpg"
+   },
+   {
+    "id": "bw5485729",
+    "credit": "Blair Janson, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5485729",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/cucumovirus_cmv/bw5485729.jpg"
+   },
+   {
+    "id": "bw5627199",
+    "credit": "Thirunarayanan Perumal, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5627199",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/cucumovirus_cmv/bw5627199.jpg"
+   },
+   {
+    "id": "bw5628403",
+    "credit": "Thirunarayanan Perumal, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5628403",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/cucumovirus_cmv/bw5628403.jpg"
+   },
+   {
+    "id": "bw5628405",
+    "credit": "Thirunarayanan Perumal, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5628405",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/cucumovirus_cmv/bw5628405.jpg"
+   },
+   {
+    "id": "bw5628407",
+    "credit": "Thirunarayanan Perumal, Bugwood.org (CC BY-NC 3.0 US)",
+    "obs": "https://www.ipmimages.org/browse/detail.cfm?imgnum=5628407",
+    "fonte": "bugwood",
+    "path": "external/images/quiz_extra/cucumovirus_cmv/bw5628407.jpg"
+   }
+  ]
+ },
+ "_scartate": [
+  "bw1492104",
+  "bw1568047",
+  "bw1568048",
+  "bw1568052",
+  "bw1568053",
+  "bw1568061",
+  "bw1571191",
+  "bw1573900",
+  "bw1576922",
+  "bw5265050",
+  "bw5265051",
+  "bw5265052",
+  "bw5265053",
+  "bw5265054",
+  "bw5359722",
+  "bw5373857",
+  "bw5373859",
+  "bw5411376",
+  "bw5411380",
+  "bw5476013",
+  "bw5476014",
+  "bw5486237",
+  "bw5503595",
+  "bw5503596",
+  "bw5503619",
+  "bw5503620",
+  "bw5503621",
+  "bw5586212",
+  "bw5619695",
+  "bw5627112",
+  "bw5627113",
+  "bw5627114",
+  "bw5628325",
+  "bw5628326",
+  "bw5628327",
+  "bw5628328",
+  "bw5628329",
+  "bw5628330",
+  "bw5628404",
+  "bw5628406",
+  "bw5628493",
+  "bw5638625",
+  "bw5638626",
+  "bw5638637",
+  "eppo1796",
+  "eppo1797",
+  "eppo2299",
+  "eppo2361",
+  "eppo2362",
+  "eppo2364",
+  "eppo2366",
+  "eppo2428",
+  "eppo3424",
+  "eppo516",
+  "eppo9524"
+ ]
 }

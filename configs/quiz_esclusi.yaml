@@ -9,6 +9,7 @@ esclusi:
   q013d55d6.webp: il soggetto non si vede o non è quello giusto
   q014b0ee0.webp: 'foglia di melanzana su fondo bianco: sintomo non visibile o diverso dall''etichetta del dataset'
   q01603bcc.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
+  q01ab10ed.webp: il sintomo non si vede (pianta lontana o senza segni)
   q02f91a34.webp: il soggetto non si vede o non è quello giusto
   q049dadda.webp: il soggetto non si vede o non è quello giusto
   q04a1ea98.webp: foglia di pomodoro (o vite) in una domanda su un'altra coltura
@@ -70,6 +71,7 @@ esclusi:
   q137a51a0.webp: sintomo non visibile o diverso da quello della domanda (etichetta del dataset dubbia)
   q1393c5a4.webp: 'foglia di melanzana su fondo bianco: sintomo non visibile o diverso dall''etichetta del dataset'
   q13bc24ee.webp: vista al microscopio o disegno, non come si vede in campo
+  q13edf69d.webp: il soggetto non si vede o non è quello giusto
   q143dea28.webp: scritta o marchio sulla foto
   q1470a565.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   q14b7f8bf.webp: vista al microscopio o disegno, non come si vede in campo
@@ -241,6 +243,7 @@ esclusi:
   q44ed73db.webp: scritta o marchio sulla foto
   q44f59402.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
   q45212a79.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
+  q4624a11d.webp: il sintomo non si vede (pianta lontana o senza segni)
   q462ccd5f.webp: il soggetto non si vede o non è quello giusto
   q466f43f2.webp: scritta o marchio sulla foto
   q46b615aa.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
@@ -274,6 +277,7 @@ esclusi:
   q4ee9c246.webp: il sintomo non si vede (pianta lontana o senza segni)
   q4f372283.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
   q4f97d412.webp: vista al microscopio o disegno, non come si vede in campo
+  q502d7dc5.webp: il sintomo non si vede (pianta lontana o senza segni)
   q515af6e3.webp: scritta o marchio sulla foto
   q51bd61dc.webp: scritta, marchio o figura composta
   q51d27c02.webp: vista al microscopio o disegno, non come si vede in campo
@@ -314,6 +318,7 @@ esclusi:
   q5f7095ca.webp: vista al microscopio o disegno, non come si vede in campo
   q5f728627.webp: il sintomo non si vede (pianta lontana o senza segni)
   q5f7ebce3.webp: scritta, marchio o figura composta
+  q5fe36eb3.webp: pianta diversa da quella del nome (foglia di vite, non di melo)
   q600973ef.webp: vista al microscopio o disegno, non come si vede in campo
   q6019baa4.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
   q6021dec9.webp: vista al microscopio o disegno, non come si vede in campo
@@ -338,6 +343,7 @@ esclusi:
   q664e4164.webp: il soggetto non si vede o non è quello giusto
   q666c69bf.webp: vista al microscopio o disegno, non come si vede in campo
   q66735c50.webp: il soggetto non si vede o non è quello giusto
+  q66a45990.webp: il sintomo non si vede (pianta lontana o senza segni)
   q67306e9d.webp: scritta o marchio sulla foto
   q6735d05a.webp: sintomo non visibile o diverso da quello della domanda (etichetta del dataset dubbia)
   q68bd1ec1.webp: 'muffa vista al microscopio o fungo diverso: non come si vede in campo'
@@ -360,6 +366,7 @@ esclusi:
   q6d63be8e.webp: il sintomo non si vede (pianta lontana o senza segni)
   q6d8b71c3.webp: pianta diversa da quella del nome (non solanacea)
   q6e9fbc98.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
+  q6ea0c806.webp: il sintomo non si vede (pianta lontana o senza segni)
   q6ede878c.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
   q6eec25d6.webp: il soggetto non si vede o non è quello giusto
   q6f5d3be6.webp: etichetta generica (malattie fungine) su una foglia con peronospora
@@ -412,6 +419,7 @@ esclusi:
   q7d949038.webp: il sintomo non si vede (pianta lontana o senza segni)
   q7d966ceb.webp: sintomo non visibile o diverso da quello della domanda (etichetta del dataset dubbia)
   q7dc72d3b.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
+  q7fbcb880.webp: il soggetto non si vede o non è quello giusto
   q800932ca.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   q800f25ed.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
   q80db798c.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
@@ -521,6 +529,7 @@ esclusi:
   qa3ed6015.webp: vista al microscopio o disegno, non come si vede in campo
   qa490f68b.webp: il soggetto non si vede o non è quello giusto
   qa4ab087e.webp: scritta, marchio o figura composta
+  qa5680bf6.webp: il soggetto non si vede o non è quello giusto
   qa577fccb.webp: 'foglia di melanzana su fondo bianco: sintomo non visibile o diverso dall''etichetta del dataset'
   qa5d093e7.webp: il sintomo non si vede (pianta lontana o senza segni)
   qa67af9b1.webp: scritta o marchio sulla foto
@@ -549,8 +558,10 @@ esclusi:
   qaf6a77bd.webp: il soggetto non si vede o non è quello giusto
   qaf7ddd05.webp: foglia di pomodoro (o vite) in una domanda su un'altra coltura
   qaff6f595.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
+  qb09b590d.webp: vista al microscopio o disegno, non come si vede in campo
   qb0d38283.webp: scritta o marchio sulla foto
   qb2719be7.webp: il soggetto non si vede o non è quello giusto
+  qb305c331.webp: scritta o marchio sulla foto
   qb3825c84.webp: vista al microscopio o disegno, non come si vede in campo
   qb422c083.webp: pianta diversa da quella del nome
   qb43c01df.webp: vista al microscopio o disegno, non come si vede in campo
@@ -581,8 +592,10 @@ esclusi:
   qbf0163ce.webp: pianta diversa da quella del nome (non solanacea)
   qbf9fcdd7.webp: il soggetto non si vede o non è quello giusto
   qbfc8ce24.webp: vista al microscopio o disegno, non come si vede in campo
+  qbff74133.webp: pianta diversa da quella del nome (frutti di arancio, non limoni)
   qc01aa773.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
   qc05421e0.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
+  qc0b7083f.webp: pianta diversa da quella del nome (rampicante con frutti tondi, non zucchina)
   qc0c49a9f.webp: sintomo non visibile o diverso da quello della domanda (etichetta del dataset dubbia)
   qc113fe27.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
   qc14031f4.webp: il soggetto non si vede o non è quello giusto
@@ -616,6 +629,7 @@ esclusi:
   qc63a8eba.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
     corpo intero'
   qc63bae49.webp: vista al microscopio o disegno, non come si vede in campo
+  qc6f7c3ba.webp: il sintomo non si vede (pianta lontana o senza segni)
   qc79f15f0.webp: vista al microscopio o disegno, non come si vede in campo
   qc7dff60f.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   qc80ba41d.webp: il sintomo non si vede (pianta lontana o senza segni)
@@ -697,6 +711,7 @@ esclusi:
   qe185e68a.webp: sintomo non visibile o diverso da quello della domanda (etichetta del dataset dubbia)
   qe1a2c60a.webp: il sintomo non si vede (pianta lontana o senza segni)
   qe290b8d7.webp: il sintomo non si vede (pianta lontana o senza segni)
+  qe29e2c74.webp: il sintomo non si vede (pianta lontana o senza segni)
   qe2b55b2a.webp: vista al microscopio o disegno, non come si vede in campo
   qe2c03329.webp: il soggetto non si vede o non è quello giusto
   qe2c881db.webp: il sintomo non si vede (pianta lontana o senza segni)
@@ -752,6 +767,7 @@ esclusi:
   qf1214c58.webp: foglia di pomodoro (o vite) in una domanda su un'altra coltura
   qf149045d.webp: sintomo non visibile o diverso da quello della domanda (etichetta del dataset dubbia)
   qf1d115cc.webp: vista al microscopio o disegno, non come si vede in campo
+  qf1f3fce7.webp: il soggetto non si vede o non è quello giusto
   qf20bdde3.webp: vista al microscopio o disegno, non come si vede in campo
   qf2e06370.webp: il sintomo non si vede (pianta lontana o senza segni)
   qf389cb1a.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'

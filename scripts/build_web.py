@@ -83,6 +83,10 @@ def quiz_img(src: Path, qdir: Path, min_side: int = 0) -> str | None:
             if min(im.size) < min_side:
                 return None
             im = im.convert("RGB")
+            if "eppo_quiz" in src.parts or src.name.startswith("eppo"):
+                # le foto EPPO portano in basso a destra il nome scientifico (es. "Xylella fastidiosa (XYLEFA)"):
+                # nel quiz darebbe la risposta, quindi si toglie la striscia (38 px su 1024 di larghezza)
+                im = im.crop((0, 0, im.width, im.height - round(38 * im.width / 1024)))
             im.thumbnail((QUIZ_SIDE, QUIZ_SIDE), Image.LANCZOS)
             im.save(qdir / name, "WEBP", quality=82, method=6)
     except OSError:
