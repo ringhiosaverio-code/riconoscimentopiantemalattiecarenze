@@ -1143,6 +1143,18 @@ def import_sud_inat() -> list[ManifestRow]:
             for f in json.load(open(elenco, encoding="utf-8")) if (DATA / f["path"]).exists()]
 
 
+def import_sane_inat() -> list[ManifestRow]:
+    """Giro AP (scripts/sane_inat.py): piante sane di pomodoro, agrumi, vite, peperone e melanzana da iNaturalist
+    (grado "ricerca", Sud e Mediterraneo, licenze aperte) che il modello pubblicato dava per malate, controllate a
+    vista: senza sintomi, insetti o danni. Esempi difficili contro i falsi allarmi. Un autore su quattro in prova."""
+    elenco = DATA / "external" / "sane_inat" / "elenco.json"
+    if not elenco.exists():
+        return []
+    return [ManifestRow(path=f["path"], source="sane_inat", split=f["split"], plant=f["plant"], disease="healthy",
+                        pest="", deficiency="", organ="")
+            for f in json.load(open(elenco, encoding="utf-8")) if (DATA / f["path"]).exists()]
+
+
 def import_trapianti_ah() -> list[ManifestRow]:
     """Giro AH (scripts/trapianti_AH.py): fumaggine vera spostata su foglie sane di agrumi in campo. Foto di
     destinazione e di partenza sono tutte di addestramento, quindi anche queste: solo train, fuori dal quiz.

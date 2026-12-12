@@ -39,6 +39,8 @@ sets = {'plantdoc': by['plantdoc'], 'plantwild': by['plantwild'], 'inatag': by['
         'agml_cucumber': by['agml_cucumber'], 'agml_watermelon': by['agml_watermelon'],
         'bugwood': by['bugwood'], 'observation': by['observation'], 'verificate': by['verificate'], 'aperti': by['aperti'], 'danni': by['danni'], 'inat_colture': by['inat_colture'], 'inat_sud': by['inat_sud'], 'inat_med': by['inat_med'], 'mendeley_pk': by['mendeley_pk'], 'osf_cds': by['osf_cds'], 'fumaggine': by['fumaggine'], 'ritagli': by['ritagli'], 'agrumi_campo': by['agrumi_campo'], 'banco_agrumi': by['banco_agrumi'],
         'banco_olivo': by['banco_olivo'], 'banco_vite': by['banco_vite'], 'banco_pomodoro': by['banco_pomodoro']}
+for k in os.environ.get('FONTI', '').split(','):  # fonti nuove non elencate sopra: tutte le loro foto di prova
+    if k and k not in sets: sets[k] = by[k]
 sets = {k: v for k, v in sets.items() if v and (not os.environ.get('FONTI') or k in os.environ['FONTI'].split(','))}
 so = ort.SessionOptions(); so.intra_op_num_threads = int(os.environ.get('THREADS', 4))
 so.add_session_config_entry('session.intra_op.allow_spinning', '0')
