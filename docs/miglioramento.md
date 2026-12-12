@@ -1407,7 +1407,7 @@ curve). Il guadagno sul Sud viene dalla soglia: le prove del Sud con la malattia
 sane (§26). **Non si pubblica.** Lezione: un giro che tocca la classe "sana" si confronta con la v26 a parità di
 falsi allarmi, non alla spinta pubblicata.
 
-## 42. Spinta verso "pianta sana" per coltura (12/12/2026) - in pubblicazione (v27)
+## 42. Spinta verso "pianta sana" per coltura (12/12/2026) - pubblicato (v27)
 
 Dopo §41 (le piante sane difficili spostano solo la soglia), un'altra strada senza foto nuove: la spinta verso
 "sana" (0,2 sul logaritmo, §26) non è giusta per tutte le colture allo stesso modo. `scripts/scegli_spinta_coltura.py`
