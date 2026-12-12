@@ -1407,6 +1407,42 @@ curve). Il guadagno sul Sud viene dalla soglia: le prove del Sud con la malattia
 sane (§26). **Non si pubblica.** Lezione: un giro che tocca la classe "sana" si confronta con la v26 a parità di
 falsi allarmi, non alla spinta pubblicata.
 
+## 42. Spinta verso "pianta sana" per coltura (12/12/2026) - in pubblicazione (v27)
+
+Dopo §41 (le piante sane difficili spostano solo la soglia), un'altra strada senza foto nuove: la spinta verso
+"sana" (0,2 sul logaritmo, §26) non è giusta per tutte le colture allo stesso modo. `scripts/scegli_spinta_coltura.py`
+sceglie sulla validazione, per ogni coltura con almeno 15 foto di campo sane e 15 malate (coltura letta dal lettore
+della coltura, come nell'app), la spinta che fa meno errori; nel modello web la spinta di una foto è la media delle
+spinte delle colture pesata con le probabilità del lettore della coltura (`export_web_model.py --spinta-coltura`,
+`scripts/giri/pipelineAQ.sh`). Nessun riaddestramento: lettori della v26.
+
+Allievi, foto di campo (`scripts/confronta_soglia_sana.py`): con la spinta scelta per ogni coltura, sulla prova i
+falsi allarmi scendono da 143 a 119 e le malattie perse salgono da 83 a 89; a parità di malattie perse nessuna
+spinta unica fa altrettanto (0,4: 134 falsi allarmi e 89 perse). È un guadagno vero, non uno spostamento.
+
+Sul modello web però le scelte piccole erano rumore: arancio -0,4 e vite 0,6 (una o due foto di validazione di
+differenza) davano un arancio sano letto come greening e un oidio della vite letto sano sui banchi. Regola più
+prudente: la spinta di una coltura cambia solo se sulla validazione fa almeno 3 errori in meno di 0,2. Restano
+fico 1,3, melanzana 1,3, mais 1,3 e melo 0,6; tutte le altre colture (pomodoro, vite, agrumi, olivo...) a 0,2.
+
+| modello web, malattie | v26 | spinta per coltura, tutte | AQ (almeno 3 errori in meno) |
+|---|---|---|---|
+| test Z | 89,05 | 89,24 | 89,15 |
+| foto di campo | 88,50 | 88,70 | 88,60 |
+| Sud | 86,60 | 87,34 | 86,81 |
+| PlantDoc + contributi | 80,79 | 80,79 | 80,79 |
+| ECE | 2,01 | 2,11 | 2,00 |
+| foto che cambiano (test Z) | | +9 / -1 | **+4 / 0** |
+| banco vite / agrumi, malattia | 88,8 / 76,9 | 87,5 / 76,1 | 88,8 / 76,9 |
+| banchi olivo, pomodoro; insetti; ritagli | | uguali | uguali |
+| foto dell'utente | 2/6 | 2/6 | 2/6 |
+
+Con AQ cambiano solo quattro foto, tutte riprese: due melanzane sane prima lette come disturbo nutrizionale e due
+fichi sani prima letti come mosaico del fico. Nessuna foto persa in nessuna prova. Rispetta le regole: pubblicato
+come v27 (`scripts/giri/pubblicaAQ.sh`). Il guadagno è piccolo; il falso allarme che più pesa (pomodoro sano "da
+confermare" per peronospora o TYLCV) resta, perché sul pomodoro nessuna spinta fa meno errori di 0,2: lì il lettore
+deve imparare a distinguere, non a spostare la soglia.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
