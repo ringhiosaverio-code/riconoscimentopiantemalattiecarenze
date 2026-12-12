@@ -1444,7 +1444,7 @@ come v27 (`scripts/giri/pubblicaAQ.sh`). Nell'app vera, nel browser, i due banch
 confermare" per peronospora o TYLCV) resta, perché sul pomodoro nessuna spinta fa meno errori di 0,2: lì il lettore
 deve imparare a distinguere, non a spostare la soglia.
 
-## 43. BioCLIP 2 come estrattore o maestro (12/12/2026) - in corso
+## 43. BioCLIP 2 come estrattore o maestro (12/12/2026) - abbandonato
 
 BioCLIP 2 (imageomics/bioclip-2, ViT-L/14, licenza MIT, scaricabile senza chiavi) è addestrato su circa 214 milioni
 di foto di organismi. Prova con `scripts/prova_bioclip2.py` sulle foto di campo che avevano già le sue
@@ -1481,9 +1481,9 @@ malattie in meno date per sane con gli stessi falsi allarmi), ma gli allievi non
 non contengono quello che vede BioCLIP 2. Il guadagno sta nell'estrattore. Metterlo nell'app al posto di BioCLIP
 costerebbe circa 220 MB e 2,3 volte il tempo per foto (l'app guarda ogni foto più volte: specchio e riquadri).
 
-**Giro AS, in corso**: si riaddestra il BioCLIP piccolo già nell'app perché dia le caratteristiche di BioCLIP 2
-(`scripts/distilla_bioclip2.py`: obiettivo le caratteristiche BioCLIP 2 delle sole foto di addestramento, perdita
-1 - coseno, 0,2 s per foto su CPU, circa 6 ore per epoca). Stessa rete e stessa velocità nell'app.
+**Abbandonato su richiesta dell'utente (12/12/2026)**: BioCLIP 2 non si usa, né nell'app né come maestro. Il giro
+AS (riaddestrare il BioCLIP piccolo perché imitasse BioCLIP 2) è stato fermato dopo pochi minuti; caratteristiche,
+modelli e script di BioCLIP 2 sono stati tolti. La direzione scelta è invece un'app più leggera e più veloce.
 
 ## Regole per accettare un nuovo modello
 
