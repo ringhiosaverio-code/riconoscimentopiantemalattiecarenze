@@ -1489,7 +1489,23 @@ ripartita da capo, circa 8 ore.) Piano:
 - BioCLIP 2 quantizzato a 4 bit (pesi a blocchi, MatMulNBits) invece che a 8: circa metà del peso, da verificare
   che le caratteristiche restino uguali;
 - velocità: oggi l'app usa un solo processore (`ort.env.wasm.numThreads = 1`); con più thread (isolamento
-  cross-origin dato dal service worker) o WebGPU dove c'è, il calcolo può andare 2-4 volte più veloce.
+  cross-origin dato dal service worker) o WebGPU dove c'è, il calcolo può andare 2-4 volte più veloce (fatto: §44).
+
+Peso e velocità di BioCLIP 2 da solo, su 200 foto di campo di prova (coseno con le caratteristiche esatte di
+PyTorch) e nel browser (ONNX Runtime Web 1.20.1, 3 thread, pagina isolata, foto e specchio):
+
+| BioCLIP 2 | peso | coseno medio (minimo) | tempo nel browser |
+|---|---|---|---|
+| 32 bit | 1216 MB | 1,0000 | - |
+| 8 bit per canale (come oggi l'app) | 309 MB | 0,9853 (0,9474) | 3,7 s |
+| 4 bit a blocchi di 32 (MatMulNBits) | 194 MB | 0,9904 (0,9701) | 6,9 s |
+| (app v27 intera, per confronto) | 255 MB | - | 2,7 s |
+
+Il 4 bit è più fedele e più leggero ma quasi due volte più lento nel browser: per la velocità si tiene l'8 bit.
+Giro AT (`scripts/giri/pipelineAT.sh`, parte a estrazione finita): BioCLIP 2 al posto di BioCLIP nei lettori di
+malattie e insetti (ingresso DINOv2-S + EfficientNet + BioCLIP 2 + Pl@ntNet, 3200 valori, `scripts/lettori_bioclip2.py`),
+coltura e carenze invariate. Modello dell'app previsto: circa 470 MB. Per alleggerire si proverà anche senza
+Pl@ntNet (-88 MB e circa 1 secondo per foto), se malattie, insetti e coltura reggono con BioCLIP 2 da solo.
 
 ## 44. App più veloce: il modello usa più processori del telefono (12/12/2026) - pubblicato
 
