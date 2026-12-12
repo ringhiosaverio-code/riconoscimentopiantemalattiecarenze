@@ -33,6 +33,9 @@ ap.add_argument("--ft-tutto", action="store_true",
 ap.add_argument("--spinta-sana", type=float, default=0.0,
                 help="aggiunge questo valore al logaritmo della probabilità di 'healthy' del lettore delle malattie "
                      "(scelto sulla validazione: meno falsi allarmi sulle piante sane di campo, docs/miglioramento.md §26)")
+ap.add_argument("--spinta-coltura", default=None,
+                help="json di scripts/scegli_spinta_coltura.py: spinta verso 'healthy' per coltura, pesata con le "
+                     "probabilità del lettore della coltura (le colture non elencate hanno --spinta-sana, §42)")
 ap.add_argument("--pest-ft", default=None, help="models/pest_ft.pt: ramo riaddestrato per gli insetti")
 ap.add_argument("--plantnet", default=None,
                 help="checkpoint Pl@ntNet PlantCLEF 2024 (DINOv2 ViT-B/14 reg4): caratteristiche per i lettori addestrati con lettori_plantnet.py")
@@ -126,6 +129,16 @@ if args.vicini:
             print(f"{h}: memoria di {len(z['y'])} foto di campo, peso {args.peso_vicini}, k={args.k_vicini}")
 
 
+spinta_colt = None
+if args.spinta_coltura:
+    import json
+    sc = json.loads(Path(args.spinta_coltura).read_text(encoding="utf-8"))
+    if "plant" not in heads or heads.index("plant") > heads.index("disease"):
+        raise SystemExit("--spinta-coltura vuole il lettore della coltura prima di quello delle malattie")
+    spinta_colt = torch.tensor([float(sc["colture"].get(c, args.spinta_sana)) for c in classes_of["plant"]])
+    print("disease: spinta 'sana' per coltura:", {c: v for c, v in sc["colture"].items() if v != args.spinta_sana})
+
+
 class Web(nn.Module):
     def __init__(self):
         super().__init__()
@@ -168,6 +181,7 @@ class Web(nn.Module):
             if fb is not None:
                 ingressi[int(f_tutto.shape[1]) + int(fp.shape[1])] = torch.cat([f_tutto, fp], dim=1)
         outs = []
+        p_coltura = None
         for h in heads:
             if h in self.ens_heads:
                 p = torch.stack([torch.softmax(m(ingressi[int(m.net[0].weight.shape[0])]), dim=1)
@@ -179,6 +193,9 @@ class Web(nn.Module):
             if h == "disease" and args.spinta_sana and "healthy" in classes_of[h]:
                 spinta = torch.zeros(1, len(classes_of[h]))
                 spinta[0, classes_of[h].index("healthy")] = args.spinta_sana
+                if spinta_colt is not None and p_coltura is not None:  # spinta della foto: media pesata per coltura
+                    spinta = (p_coltura @ spinta_colt).unsqueeze(1) * F.one_hot(
+                        torch.tensor(classes_of[h].index("healthy")), len(classes_of[h])).to(p.dtype)
                 if h not in self.ft_branches:
                     p = torch.softmax(p.clamp_min(1e-9).log() + spinta, dim=1)
             if h in self.ft_branches:
@@ -210,6 +227,8 @@ class Web(nn.Module):
                 pk = (F.one_hot(getattr(self, f"etich_{h}")[j], len(classes_of[h])).to(w.dtype) * w.unsqueeze(-1)).sum(1)
                 p = torch.softmax(p.clamp_min(1e-9).log() + args.peso_vicini * pk, dim=1)
             outs.append(p)
+            if h == "plant":
+                p_coltura = p
         return tuple(outs)
 
 
