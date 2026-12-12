@@ -2072,6 +2072,7 @@
   function quizSeenSave(o) { try { localStorage.setItem(SEEN_KEY, JSON.stringify(o)); } catch (e) { /* senza memoria si va avanti lo stesso */ } }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   $('q-new').addEventListener('click', nextQuestion);
+  var N_RISPOSTE = 5, recenti = [];  // risposte per domanda; specie delle ultime domande (non tornano subito)
   // argomenti sbagliati: tornano più spesso finché non si risponde giusto (memoria nel telefono)
   var ERR_KEY = 'plantcare-quiz-errori';
   function quizErrors() { try { return JSON.parse(localStorage.getItem(ERR_KEY) || '{}') || {}; } catch (e) { return {}; } }
@@ -2123,9 +2124,14 @@
         if (!src) src = tiers.filter(function (x) { return x.length; })[0];
         var byClass = {};
         src.forEach(function (q) { (byClass[q.head + '|' + q.label] = byClass[q.head + '|' + q.label] || []).push(q); });
-        var keys = Object.keys(byClass), list = byClass[keys[Math.floor(Math.random() * keys.length)]];
-        item = list[Math.floor(Math.random() * list.length)];
+        // le specie delle ultime domande non tornano subito, così le foto cambiano di più
+        var keys = Object.keys(byClass), nuove = keys.filter(function (k) { return recenti.indexOf(k) < 0; });
+        if (nuove.length) keys = nuove;
+        var list = byClass[keys[Math.floor(Math.random() * keys.length)]];
+        // dentro la specie, più spesso le foto difficili: quelle su cui anche il modello esita (d alto)
+        item = pickWeighted(list, function (q) { return 0.4 + (q.d != null ? q.d : 0.3); });
       }
+      recenti.push(item.head + '|' + item.label); if (recenti.length > 15) recenti.shift();
       seen[item.img] = 1; quizSeenSave(seen);
       var labels = {};
       DATA.quiz.forEach(function (q) { if (q.head === item.head) labels[q.label] = q.plant; });
@@ -2134,11 +2140,18 @@
         var same = others.filter(function (l) { return labels[l] === item.plant; });
         if (same.length >= 3) others = same;
       }
+      // risposte sbagliate: prima 3 tra quelle che si confondono di più con la giusta (dal controllo del modello sulle
+      // foto del quiz, configs/quiz_verifica.json), poi a caso tra le altre della stessa coltura
+      var simili = (((DATA.quizTips || {}).simili || {})[item.head + '|' + item.label] || []).filter(function (l) { return l in labels && l !== item.label; });
       var opts = [item.label], seen = {};
       chiaviEquivalenti(item.head, item.label).forEach(function (k) { seen[k] = true; });
-      shuffle(others).forEach(function (l) {
-        var ks = chiaviEquivalenti(item.head, l);
-        if (opts.length < 4 && !ks.some(function (k) { return seen[k]; })) { opts.push(l); ks.forEach(function (k) { seen[k] = true; }); }
+      var nSimili = 0;
+      simili.concat(shuffle(others)).forEach(function (l, i) {
+        var ks = chiaviEquivalenti(item.head, l), simile = i < simili.length;
+        if (simile && nSimili >= 3) return;
+        if (opts.length < N_RISPOSTE && opts.indexOf(l) < 0 && !ks.some(function (k) { return seen[k]; })) {
+          opts.push(l); ks.forEach(function (k) { seen[k] = true; }); if (simile) nSimili++;
+        }
       });
       if (opts.length < 4) { $('q-text').textContent = 'Classi insufficienti: scegli un\'altra categoria.'; return; }
       qCur = { item: item, opts: shuffle(opts) };

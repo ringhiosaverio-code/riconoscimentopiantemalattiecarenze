@@ -60,10 +60,22 @@ QUIZ_SIDE = 720  # lato massimo: nitide anche sugli schermi dei telefoni (densit
 QUIZ_MIN_SIDE = 200  # foto più piccole: sgranate, si usano solo se la classe non ne ha abbastanza di più grandi
 
 
+# foto tolte dal quiz dopo il controllo a vista (etichetta sbagliata, non è una foto, doppione): nome -> motivo
+QUIZ_ESCLUSI = ROOT / "configs" / "quiz_esclusi.yaml"
+# controllo del modello sulle foto del quiz (scripts/verifica_quiz.py --riassumi): probabilità della risposta giusta
+# per foto (le foto su cui il modello esita sono le più difficili) e risposte che si confondono per classe
+QUIZ_VERIFICA = ROOT / "configs" / "quiz_verifica.json"
+
+
+def quiz_name(rel: str) -> str:
+    """Nome stabile della foto nel quiz, dal percorso sotto data/."""
+    import zlib
+    return f"q{zlib.crc32(rel.encode()):08x}.webp"
+
+
 def quiz_img(src: Path, qdir: Path, min_side: int = 0) -> str | None:
     """Copia una foto nel quiz (WebP, lato massimo QUIZ_SIDE, mai ingrandita); None se illeggibile o troppo piccola."""
-    import zlib
-    name = f"q{zlib.crc32(str(src.relative_to(ROOT / 'data')).encode()):08x}.webp"
+    name = quiz_name(str(src.relative_to(ROOT / "data")))
     if (qdir / name).exists():
         return name
     try:
@@ -126,6 +138,10 @@ def build_quiz(ck, heads, names: dict) -> None:
     dif = json.load(open(dif_path, encoding="utf-8")) if dif_path.exists() else {"classi": {}}
     cal_classes = {tuple(k.split("|", 1)) for k, per in dif["classi"].items() if any(v["r"] for v in per.values())}
     cal_plants = {p for p, (secs, _) in df.CROPS.items() if secs}
+    esclusi = set((load_yaml(QUIZ_ESCLUSI) if QUIZ_ESCLUSI.exists() else {}).get("esclusi") or {})
+    ver = json.load(open(QUIZ_VERIFICA, encoding="utf-8")) if QUIZ_VERIFICA.exists() else {}
+    p_giusta = ver.get("p", {})
+    ok = lambda rel: quiz_name(rel) not in esclusi
     quiz, keep = [], set()
     for (h, lab), by_src in sorted(by_class.items()):
         for rs in by_src.values():
@@ -140,6 +156,8 @@ def build_quiz(ck, heads, names: dict) -> None:
             for q in queues:
                 if q and len(picked) < limit:
                     r = q.pop()
+                    if not ok(r["path"]):
+                        continue
                     name = quiz_img(ROOT / "data" / r["path"], qdir, QUIZ_MIN_SIDE)
                     if name:
                         picked.append((r, name))
@@ -181,7 +199,7 @@ def build_quiz(ck, heads, names: dict) -> None:
             hits = [f"{r['coltura'].capitalize()}: {r['avversita']}" for r in disc["righe"] if keys and df._match(keys, set(r["chiavi"]))]
             summary["disciplinare"] = list(dict.fromkeys(hits))[:5]
         for ph in e["foto"]:
-            name = quiz_img(ROOT / "data" / ph["path"], qdir)
+            name = quiz_img(ROOT / "data" / ph["path"], qdir) if ok(ph["path"]) else None
             if not name:
                 continue
             keep.add(name)
@@ -195,7 +213,7 @@ def build_quiz(ck, heads, names: dict) -> None:
         hits = [f"{r['coltura'].capitalize()}: {r['avversita']}" for r in disc["righe"] if keys and df._match(keys, set(r["chiavi"]))]
         summary = {"name": e["sci"], "causa": e["causa"], "disciplinare": list(dict.fromkeys(hits))[:5]}
         for ph in e["foto"]:
-            name = quiz_img(ROOT / "data" / ph["path"], qdir)
+            name = quiz_img(ROOT / "data" / ph["path"], qdir) if ok(ph["path"]) else None
             if not name:
                 continue
             keep.add(name)
@@ -214,7 +232,7 @@ def build_quiz(ck, heads, names: dict) -> None:
         if e.get("causa"):
             summary["causa"] = e["causa"]
         for ph in e["foto"]:
-            name = quiz_img(ROOT / "data" / ph["path"], qdir)
+            name = quiz_img(ROOT / "data" / ph["path"], qdir) if ok(ph["path"]) else None
             if not name:
                 continue
             keep.add(name)
@@ -223,10 +241,19 @@ def build_quiz(ck, heads, names: dict) -> None:
             if ph.get("danno"):
                 item["danno"] = 1
             quiz.append(item)
+    for item in quiz:  # difficoltà: 1 - probabilità che il modello dà alla risposta giusta
+        k = item["img"] + "|" + item["head"]
+        if k in p_giusta:
+            item["d"] = round(1 - p_giusta[k], 2)
     for f in qdir.iterdir():
         if f.name not in keep:
             f.unlink()
     json.dump(quiz, open(APP / "data" / "quiz.json", "w", encoding="utf-8"), ensure_ascii=False)
+    tips_path = APP / "data" / "quiz_tips.json"  # risposte che si confondono: le sbagliate del quiz si scelgono tra queste
+    if tips_path.exists():
+        tips = json.load(open(tips_path, encoding="utf-8"))
+        tips["simili"] = ver.get("simili", {})
+        json.dump(tips, open(tips_path, "w", encoding="utf-8"), ensure_ascii=False)
     size = sum(p.stat().st_size for p in qdir.iterdir()) / 1e6
     print(f"quiz: {len(quiz)} foto, {size:.1f} MB")
 
@@ -237,7 +264,9 @@ def pest_name(raw: str, ip_en: dict, ip_it: dict) -> str:
         cal = {re.sub(r"[^a-z0-9]+", "_", e["taxon"].lower()).strip("_"): e
                for e in load_yaml(ROOT / "configs" / "quiz_calabria.yaml").get("parassiti", [])}
         e = cal.get(raw[5:])
-        return f"{e['nome']} ({e['taxon']})" if e else raw[5:].replace("_", " ").capitalize()
+        if not e:
+            return raw[5:].replace("_", " ").capitalize()
+        return e["nome"] if e["taxon"].lower() in e["nome"].lower() else f"{e['nome']} ({e['taxon']})"  # niente doppioni
     k = int(raw.split("_")[-1])
     en = ip_en.get(k, raw)
     return ip_it.get(k) or en[:1].upper() + en[1:]

@@ -1,0 +1,108 @@
+nota: 'Foto tolte dal quiz dopo il controllo a vista (12/12/2026): foto -> motivo. Le foto delle fonti con più candidate sono
+  sostituite dalle successive; le sospette si trovano con scripts/verifica_quiz.py e si guardano con scripts/fogli_quiz.py.'
+esclusi:
+  q014b0ee0.webp: 'foglia di melanzana su fondo bianco: sintomo non visibile o diverso dall''etichetta del dataset'
+  q053fca13.webp: figura composta (pannelli, colture in piastra), non una foto
+  q06873060.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
+  q0cebdfa9.webp: marciume diverso dalla malattia della domanda
+  q1004a918.webp: 'campo di cipolle visto da lontano: sintomo non visibile'
+  q1393c5a4.webp: 'foglia di melanzana su fondo bianco: sintomo non visibile o diverso dall''etichetta del dataset'
+  q1a6d39e9.webp: doppione di un'altra foto del quiz (stessa foto da EPPO e Bugwood)
+  q1e28c9e4.webp: doppione di un'altra foto del quiz
+  q20a5424d.webp: 'foglia di melanzana su fondo bianco: sintomo non visibile o diverso dall''etichetta del dataset'
+  q26e285ea.webp: sintomo diverso da quello della domanda (etichetta del dataset dubbia)
+  q2b95ce40.webp: 'foglia di melanzana su fondo bianco: sintomo non visibile o diverso dall''etichetta del dataset'
+  q2c572de0.webp: doppione di un'altra foto del quiz
+  q2d1e2ce3.webp: doppione di un'altra foto del quiz
+  q2d39b82f.webp: 'esemplare al microscopio sezionato o di fronte: non come si vede in campo'
+  q2da18c85.webp: doppione di un'altra foto del quiz
+  q2ddd9d4a.webp: doppione di un'altra foto del quiz
+  q2feb7135.webp: doppione di un'altra foto del quiz
+  q33ba287a.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
+    corpo intero'
+  q346cb283.webp: sintomo diverso da quello della domanda (etichetta del dataset dubbia)
+  q369bf970.webp: sintomo diverso da quello della domanda (etichetta del dataset dubbia)
+  q385fe3a3.webp: figura composta (pannelli, colture in piastra), non una foto
+  q38cd6ecf.webp: 'foglia di melanzana su fondo bianco: sintomo non visibile o diverso dall''etichetta del dataset'
+  q3ae09b17.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
+    corpo intero'
+  q3b62142c.webp: doppione di un'altra foto del quiz
+  q4020c877.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
+    corpo intero'
+  q4142cb4a.webp: doppione di un'altra foto del quiz
+  q429fb0c3.webp: doppione di un'altra foto del quiz (stessa foto da EPPO e Bugwood)
+  q432aae7b.webp: 'foglia di melanzana su fondo bianco: sintomo non visibile o diverso dall''etichetta del dataset'
+  q44f59402.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
+  q4e19e4b4.webp: 'muffa vista al microscopio o fungo diverso: non come si vede in campo'
+  q4ec85674.webp: 'foglia di melanzana su fondo bianco: sintomo non visibile o diverso dall''etichetta del dataset'
+  q56977e80.webp: doppione di un'altra foto del quiz
+  q5a7b25e5.webp: 'esemplare al microscopio sezionato o di fronte: non come si vede in campo'
+  q63576798.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
+  q64a96908.webp: doppione con scritta in sovraimpressione
+  q68bd1ec1.webp: 'muffa vista al microscopio o fungo diverso: non come si vede in campo'
+  q691f6212.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
+    corpo intero'
+  q696f0d44.webp: doppione di un'altra foto del quiz (stessa foto da EPPO e Bugwood)
+  q71e273c8.webp: 'foglia di melanzana su fondo bianco: sintomo non visibile o diverso dall''etichetta del dataset'
+  q73852e62.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
+  q769ee22d.webp: sintomo diverso da quello della domanda (etichetta del dataset dubbia)
+  q77c0c776.webp: doppione di un'altra foto del quiz
+  q7bb30ae5.webp: marciume diverso dalla malattia della domanda
+  q7cfa8e4a.webp: 'falena piccola e sfocata su un muro: non si riconosce'
+  q7d40e1c7.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
+    corpo intero'
+  q80db798c.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
+    corpo intero'
+  q819af46a.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
+    corpo intero'
+  q83af1e1b.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
+  q840d6d99.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
+    corpo intero'
+  q84d7a7b1.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
+  q88c04707.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
+    corpo intero'
+  q8bd15fe1.webp: 'foglia di melanzana su fondo bianco: sintomo non visibile o diverso dall''etichetta del dataset'
+  q90dbcf54.webp: doppione di un'altra foto del quiz
+  q9131d320.webp: doppione di un'altra foto del quiz
+  q97e0ebd8.webp: doppione di un'altra foto del quiz
+  q9cf87abc.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
+  q9d3db801.webp: 'fumaggine su alberi di bosco al buio: poco visibile'
+  q9f8bc8e4.webp: 'esemplare al microscopio sezionato o di fronte: non come si vede in campo'
+  qa05d91b1.webp: 'fumaggine su alberi di bosco al buio: poco visibile'
+  qa198530c.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
+  qa577fccb.webp: 'foglia di melanzana su fondo bianco: sintomo non visibile o diverso dall''etichetta del dataset'
+  qaf38fef2.webp: sintomo diverso da quello della domanda (etichetta del dataset dubbia)
+  qbcfaddda.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
+    corpo intero'
+  qc1cc0373.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
+    corpo intero'
+  qc3ad1749.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
+    corpo intero'
+  qc40f64cb.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
+  qc63a8eba.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
+    corpo intero'
+  qc8c88a7c.webp: doppione di un'altra foto del quiz
+  qcbd78dc5.webp: bruchi su una foglia nella domanda sulle carenze
+  qcf603dd7.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
+    corpo intero'
+  qd1654ae2.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
+  qd1e37345.webp: doppione di un'altra foto del quiz
+  qd62fdc73.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
+    corpo intero'
+  qd82bb234.webp: 'esemplare al microscopio sezionato o di fronte: non come si vede in campo'
+  qe533542c.webp: doppione di un'altra foto del quiz
+  qeb4ff5c3.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
+    corpo intero'
+  qebed4dc1.webp: doppione di un'altra foto del quiz
+  qec056352.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
+  qf82c6f1b.webp: 'foglia di melanzana su fondo bianco: sintomo non visibile o diverso dall''etichetta del dataset'
+  qf96f4d7b.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
+  qfa1b2aec.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
+    corpo intero'
+  qfb5aa70a.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
+    corpo intero'
+  qfbc55af3.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
+  qfc3938a4.webp: 'muffa vista al microscopio o fungo diverso: non come si vede in campo'
+  qfd0a5911.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
+  qfecd3ef9.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
+    corpo intero'
