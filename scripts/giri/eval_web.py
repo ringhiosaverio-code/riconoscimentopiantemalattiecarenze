@@ -5,7 +5,8 @@ una di IP102 e una di iNaturalist) contano come una sola, sia nell'etichetta ver
 confrontare i modelli fatti prima e dopo l'unione delle due classi sulle stesse foto e sulle stesse classi.
 
 Con PREDS=file.jsonl scrive anche, per ogni foto, l'etichetta vera e le prime 3 risposte con la probabilità di ogni
-lettore (serve per l'analisi degli errori per classe). THREADS sceglie i thread di onnxruntime (predefinito 4)."""
+lettore (serve per l'analisi degli errori per classe). THREADS sceglie i thread di onnxruntime (predefinito 4).
+Con SPECCHIO=0 il modello legge solo la foto, senza la copia specchiata (metà del calcolo)."""
 import csv, json, os, random, sys
 from collections import defaultdict
 import numpy as np, onnxruntime as ort, yaml
@@ -23,7 +24,7 @@ def prep(p):
     im = Image.open(p).convert('RGB'); w, h = im.size; s = min(w, h)
     im = im.crop(((w - s) // 2, (h - s) // 2, (w - s) // 2 + s, (h - s) // 2 + s)).resize((224, 224), Image.BILINEAR)
     a = ((np.asarray(im, np.float32) / 255 - mean) / std).transpose(2, 0, 1)
-    return np.stack([a, a[:, :, ::-1]])
+    return np.stack([a, a[:, :, ::-1]]) if os.environ.get('SPECCHIO', '1') != '0' else a[None]
 rows = [r for r in csv.DictReader(open(root / sys.argv[4] if len(sys.argv) > 4 else root / 'data/processed/manifest_v2_A.csv')) if r['split'] == 'test']
 rng = random.Random(0); by = defaultdict(list)
 for r in rows: by[r['source']].append(r)
