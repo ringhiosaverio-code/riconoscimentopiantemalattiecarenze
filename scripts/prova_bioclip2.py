@@ -52,7 +52,7 @@ def vicini(Xtr, ytr, Xte, k=10, tau=0.05):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("teste", nargs="*", default=["disease", "pest"])
+    ap.add_argument("teste", nargs="*", default=["disease", "pest", "plant"])
     ap.add_argument("--lettori", type=int, default=3)
     ap.add_argument("--out", default=str(ROOT / "data/processed/prova_bioclip2.json"))
     a = ap.parse_args()
@@ -69,13 +69,18 @@ def main():
     fp = unit(lp.carica_pn([str(ROOT / "data" / r["path"]) for r in sub]))
     base = feats[idx]
     ingressi = {"attuale": np.concatenate([base, fb, fp], 1),
-                "piu_bioclip2": np.concatenate([base, fb, fp, fb2], 1),
-                "bioclip2_al_posto": np.concatenate([base, fb2, fp], 1)}
+                "bioclip2_al_posto": np.concatenate([base, fb2, fp], 1),
+                "bioclip2_senza_plantnet": np.concatenate([base, fb2], 1)}
+    # coltura: oggi DINOv2 + EfficientNet + Pl@ntNet; senza Pl@ntNet servirebbe BioCLIP 2 (giro AT, app più leggera)
+    ingressi_coltura = {"coltura_attuale": np.concatenate([base, fp], 1),
+                        "coltura_bioclip2": np.concatenate([base, fb2], 1),
+                        "coltura_bioclip2+plantnet": np.concatenate([base, fb2, fp], 1)}
     sole = {"dinov2+effnet": base, "bioclip": fb, "bioclip2": fb2, "plantnet": fp}
     res = {}
     for head in a.teste:
         res[head] = {}
-        for nome, X in list(sole.items()) + list(ingressi.items()):
+        ing = ingressi_coltura if head == "plant" else ingressi
+        for nome, X in list(sole.items()) + list(ing.items()):
             hd = rd.prepare_head(sub, X, head)
             y, src = hd.y["test"], np.array(hd.sources["test"])
             if nome in sole:
