@@ -3,8 +3,9 @@
 Il modello web aggiunge 0,2 al logaritmo della probabilità di "healthy" per tutte le colture (§26). Le colture però
 non sono uguali: su mais, melanzana, melograno e fico il lettore dà troppi falsi allarmi, su arancio e ciliegio
 troppe malattie perse. Qui, per ogni coltura con almeno 15 foto di campo sane e 15 malate in validazione (coltura
-letta dal lettore della coltura, come nell'app), si sceglie la spinta che fa meno errori; a pari errori la più
-vicina a quella generale. Nel modello web la spinta di una foto è la media delle spinte delle colture pesata con
+letta dal lettore della coltura, come nell'app), si sceglie la spinta che fa meno errori, solo se ne fa almeno
+--margine in meno di quella generale (le differenze di una o due foto sono rumore); a pari errori la più vicina a
+quella generale. Nel modello web la spinta di una foto è la media delle spinte delle colture pesata con
 le probabilità del lettore della coltura (`export_web_model.py --spinta-coltura`). Solo gli allievi distillati.
 
 Uso: PLANTNET_FEATS=features_plantnet_sintomi_224 PYTHONPATH=src python scripts/scegli_spinta_coltura.py \
@@ -34,6 +35,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--generale", type=float, default=0.2)
     ap.add_argument("--minimo", type=int, default=15, help="foto sane e malate di validazione per coltura")
+    ap.add_argument("--margine", type=int, default=3, help="errori in meno rispetto alla spinta generale per cambiarla")
     args = ap.parse_args()
     sub, X = cs.caratteristiche(args.manifest)
     hd = rd.prepare_head(sub, X, "disease"); H = hd.classes.index("healthy")
@@ -64,14 +66,20 @@ def main():
         sane, malate = int((y == H).sum()), int((y != H).sum())
         if sane < args.minimo or malate < args.minimo:
             continue
-        migliore = None
+        def errori(b):
+            lp = d["lp"][m].clone(); lp[:, H] += b
+            return int((lp.argmax(1) != y).sum())
+        migliore, e0 = None, errori(args.generale)
         for b in GRIGLIA:
-            lp = d["lp"][m].clone(); lp[:, H] += b; err = int((lp.argmax(1) != y).sum())
+            err = errori(b)
             if migliore is None or err < migliore[1] or \
                     (err == migliore[1] and abs(b - args.generale) < abs(migliore[0] - args.generale)):
                 migliore = (b, err)
-        bc[k] = migliore[0]; scelte[c] = migliore[0]
-        print(f"  {c:28s} sane {sane:4d} malate {malate:4d} -> spinta {migliore[0]:+.1f}")
+        scelta = migliore[0] if e0 - migliore[1] >= args.margine else args.generale
+        if scelta != args.generale:
+            bc[k] = scelta; scelte[c] = scelta
+        print(f"  {c:28s} sane {sane:4d} malate {malate:4d}  errori {e0} con {args.generale:+.1f}, "
+              f"{migliore[1]} con {migliore[0]:+.1f} -> spinta {scelta:+.1f}")
     for s in ("val", "test"):
         print(f"{s:4s} spinta generale {args.generale}: {misura(s, torch.full((len(D[s]['y']),), args.generale))}")
         print(f"{s:4s} spinta per coltura  : {misura(s, D[s]['pp'] @ bc)}")

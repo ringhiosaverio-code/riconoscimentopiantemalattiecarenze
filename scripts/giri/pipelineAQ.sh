@@ -1,6 +1,7 @@
 #!/bin/bash
 # Giro AQ (12/12/2026): la v26 (models/vANd) con la spinta verso "pianta sana" scelta per coltura sulla validazione
-# (scripts/scegli_spinta_coltura.py) invece di 0,2 per tutte. Nessun riaddestramento. Stesse prove di AP. Riprendibile.
+# (scripts/scegli_spinta_coltura.py, cambiata solo con almeno 3 errori in meno) invece di 0,2 per tutte. Nessun
+# riaddestramento. Stesse prove di AP. Riprendibile.
 cd /home/user/riconoscimentopiantemalattiecarenze
 export PYTHONPATH=src
 export TMPDIR=/dev/shm/tmp; mkdir -p $TMPDIR
