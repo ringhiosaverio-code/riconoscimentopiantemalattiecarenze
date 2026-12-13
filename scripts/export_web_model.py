@@ -245,8 +245,15 @@ fp32 = out.with_name(out.stem + "_fp32.onnx")
 torch.onnx.export(m, torch.randn(1, 3, 224, 224), fp32, input_names=["image"], output_names=list(heads),
                   dynamic_axes={"image": {0: "batch"}, **{h: {0: "batch"} for h in heads}}, opset_version=17,
                   dynamo=False)
+import gc
+
 import onnx
 from onnxruntime.quantization import QuantType, quantize_dynamic
+
+# Con BioCLIP 2 il modello pieno pesa 1,8 GB: il modello torch e il grafo letto qui sotto si liberano prima della
+# quantizzazione, che ne fa altre due copie (altrimenti con 15 GB di memoria il processo viene ucciso).
+del m
+gc.collect()
 
 # Quantizzazione per canale delle sole MatMul/Gemm, lettori finali esclusi: la quantizzazione
 # semplice (per tensore) faceva scendere la malattia su PlantVillage dal 99% al 77%;
@@ -254,6 +261,8 @@ from onnxruntime.quantization import QuantType, quantize_dynamic
 graph = onnx.load(str(fp32)).graph
 head_nodes = [n.name for n in graph.node if n.op_type in ("MatMul", "Gemm")
               and ("heads" in n.name or any("heads" in i for i in n.input))]
+del graph
+gc.collect()
 quantize_dynamic(str(fp32), str(out), weight_type=QuantType.QInt8, per_channel=True,
                  nodes_to_exclude=head_nodes, op_types_to_quantize=["MatMul", "Gemm"])
 print("heads:", heads)
