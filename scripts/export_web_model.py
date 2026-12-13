@@ -44,6 +44,9 @@ ap.add_argument("--vicini", default=None,
 ap.add_argument("--peso-vicini", type=float, default=0.5,
                 help="spinta del voto dei vicini sul logaritmo delle probabilità: p = softmax(log p + peso * voto)")
 ap.add_argument("--k-vicini", type=int, default=10)
+ap.add_argument("--esperti", default=None,
+                help="cartella con esperti_<testa>.pt (scripts/esperti_lettori.py): lettori sulle sole caratteristiche "
+                     "di BioCLIP 2 uniti all'insieme con un pool log-lineare (i pesi sostituiscono la temperatura)")
 ap.add_argument("--bioclip", action="store_true",
                 help="aggiunge l'estrattore BioCLIP (ViT-B/16): i lettori con ingresso più largo ricevono anche le sue caratteristiche")
 ap.add_argument("--bioclip2", action="store_true",
@@ -76,6 +79,23 @@ for h in heads:
         members.append(r.eval())
     ensembles[h], temps[h] = members, e["temperature"]
     print(f"{h}: insieme di {len(members)} lettori, T={e['temperature']:.3f}")
+
+esperti, esp_info = nn.ModuleDict(), {}
+for h in heads:
+    f = Path(args.esperti) / f"esperti_{h}.pt" if args.esperti else None
+    if not f or not f.exists() or h not in ensembles:
+        continue
+    e = torch.load(f, map_location="cpu", weights_only=False)
+    if list(e["classes"]) != list(ck["readers"][h]["classes"]):
+        raise SystemExit(f"{h}: classi degli esperti diverse da quelle del checkpoint")
+    i, j = e["fetta"]
+    members = nn.ModuleList()
+    for st in e["models"]:
+        r = Reader(j - i, len(e["classes"]), hidden=1024)
+        r.load_state_dict(st)
+        members.append(r.eval())
+    esperti[h], esp_info[h] = members, (i, j, float(e["pesi"][0]), float(e["pesi"][1]))
+    print(f"{h}: {len(members)} esperti sui valori {i}-{j}, pesi {e['pesi'][0]:.3f} / {e['pesi'][1]:.3f}")
 
 
 import sys
@@ -156,6 +176,7 @@ class Web(nn.Module):
         self.backbones = net.backbones
         self.heads = net.heads
         self.ens_heads = ensembles
+        self.esp_heads = esperti
         self.ft_branches = branches
 
     def forward(self, x):
@@ -192,7 +213,13 @@ class Web(nn.Module):
             if h in self.ens_heads:
                 p = torch.stack([torch.softmax(m(ingressi[int(m.net[0].weight.shape[0])]), dim=1)
                                  for m in self.ens_heads[h]]).mean(0)
-                p = torch.softmax(p.clamp_min(1e-9).log() / temps[h], dim=1)
+                if h in self.esp_heads:  # secondo parere dei lettori esperti (pool log-lineare, giro AW)
+                    i, j, w0, w1 = esp_info[h]
+                    xe = torch.cat([f_tutto, fp], dim=1)[:, i:j]
+                    pe = torch.stack([torch.softmax(m(xe), dim=1) for m in self.esp_heads[h]]).mean(0)
+                    p = torch.softmax(w0 * p.clamp_min(1e-9).log() + w1 * pe.clamp_min(1e-9).log(), dim=1)
+                else:
+                    p = torch.softmax(p.clamp_min(1e-9).log() / temps[h], dim=1)
             else:
                 p = torch.softmax(self.heads[h](f), dim=1)
             spinta = None
