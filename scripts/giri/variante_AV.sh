@@ -27,6 +27,7 @@ log "aggiorna $N $*"
 python3 scripts/aggiorna_lettori.py --base models/vATd --maestro-nuovo etichetta --fonti afidi_agrumi \
   --manifest data/processed/manifest_v2_AV.csv --out $M --teste disease,pest --bioclip features_bioclip2_224 "$@"
 cp models/vATd/ensemble_{plant,deficiency}.pt models/vATd/spinta_coltura.json models/vATd/improve_results.json $M/
+for h in disease pest; do [ -f $M/ensemble_$h.pt ] || cp models/vATd/ensemble_$h.pt $M/; done  # testa non aggiornata: quella della v28
 log "esporta"
 mkdir -p $W
 python3 scripts/export_web_model.py --checkpoint "models/vANd/$R/readers.pt" --out $W/plantcare.onnx --ensemble-dir $M \

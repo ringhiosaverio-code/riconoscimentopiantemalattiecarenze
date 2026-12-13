@@ -93,6 +93,12 @@ def main():
     ap.add_argument("--epoche", type=int, default=6)
     ap.add_argument("--lr", type=float, default=2e-4)
     ap.add_argument("--ripeti", type=int, default=26, help="foto nuove aggiunte a ogni gruppo di 512")
+    ap.add_argument("--max-per-classe", type=int, default=0,
+                    help="al più tante foto nuove per classe (le altre restano come foto già note)")
+    ap.add_argument("--ripasso", default="",
+                    help="classi già note da ripetere, separate da virgole; classe@coltura1|coltura2 per una coltura")
+    ap.add_argument("--ripeti-ripasso", type=int, default=0)
+    ap.add_argument("--peso-nuove", type=float, default=None, help="peso delle foto nuove (altrimenti quello della fonte)")
     ap.add_argument("--bioclip", default="features_bioclip_224",
                     help="caratteristiche BioCLIP dei lettori di base (features_bioclip2_224 dalla v28, giro AT)")
     args = ap.parse_args()
@@ -120,7 +126,8 @@ def main():
             dl.carica(ROOT / args.maestro_nuovo / f"ensemble_{head}.pt", X.shape[1])[1]
         assert list(ck["classes"]) == list(hd.classes), head
         nuove = torch.tensor([s in fonti for s in hd.sources["train"]])
-        righe = [r for r in sub if r["split"] == "train" and r.get(head) in set(hd.classes)]
+        cl = set(hd.classes)
+        righe = [r for r in sub if r["split"] == "train" and r.get(head) in cl]
         assert len(righe) == len(hd.sources["train"])
         if args.max_per_classe:
             gen = np.random.default_rng(0)
