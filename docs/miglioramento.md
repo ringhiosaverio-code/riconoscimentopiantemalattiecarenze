@@ -1672,6 +1672,85 @@ foto da vicino): da "pianta sana" a "da confermare", con la domanda sugli scudet
 
 Il passo che resta: foto di addestramento con colonie piccole su agrumi (giro AV, `scripts/import_afidi_agrumi.py`).
 
+## 47. Giro AV: colonie piccole di insetti sugli agrumi da iNaturalist (13/12/2026) - non pubblicato, in attesa
+
+**Foto.** `scripts/import_afidi_agrumi.py` cerca su iNaturalist (foto aperte, senza chiavi) gli insetti degli agrumi:
+- le specie che vivono solo sugli agrumi, senza altre condizioni: Toxoptera (ora Aphis) aurantii e citricidus,
+  Aleurothrixus floccosus e Dialeurodes citri;
+- gli altri afidi, le cocciniglie e i cotonelli, quando la descrizione nomina un agrume;
+- le osservazioni di Citrus che nominano afidi.
+
+Risultato: 4.127 foto candidate, 1.032 con un agrume per la v28 (almeno 30%). Sono state controllate tutte a vista
+su 29 fogli (`configs/decisioni_AV.txt`); ne restano 715 (`configs/verificate_AV.json`), fonte `afidi_agrumi`:
+
+| gruppo | foto |
+|---|---|
+| aleurodidi | 393 |
+| afidi | 157 |
+| cocciniglie | 99 |
+| cotonello e Icerya | 56 |
+| fumaggine | 10 |
+
+470 foto hanno anche l'etichetta dell'insetto. Divise per autore: 581 per l'addestramento, 60 per la validazione,
+74 di prova.
+
+**AV: lettori di malattie e insetti aggiornati come in AO.** Si usa `scripts/aggiorna_lettori.py`: 26 foto nuove in
+ogni gruppo di 512, con peso 3. Il modello è respinto:
+- banco agrumi, malattie: da 81,2 a 76,1;
+- quattro foglie con mine di minatrice e due agrumi sani diventano "colonie di aleurodidi";
+- prima foto di fumaggine dell'utente: "colonie di aleurodidi" al 78%, anche se in foto non si vede nessuna mosca
+  bianca.
+
+Le foto nuove di aleurodidi erano 322 contro le 184 già note. Ripetute in ogni gruppo, contavano circa 50 volte più
+del dovuto. Molte mostrano anche tanta fumaggine, e il lettore delle malattie ha imparato "fumaggine = aleurodidi".
+
+**AV2: tre controlli nuovi in `aggiorna_lettori.py`.**
+- `--max-per-classe`: un tetto di foto nuove per classe.
+- `--ripasso`: le foto già note delle classi che le nuove possono rubare vengono ripetute anche loro, con la v28
+  come maestro.
+- `--peso-nuove`: il peso delle foto nuove.
+
+Le varianti rapide sono in `scripts/giri/variante_AV.sh` e si scelgono sulla validazione. Il banco agrumi serve da
+guardia.
+
+| variante | AV validazione: malattie / insetti | banco agrumi: malattie / insetti |
+|---|---|---|
+| v28 | 73,3 / 69,8 | 81,2 / 89,5 |
+| AV (26 ripetute, peso 3) | - | 76,1 / 89,5 |
+| AV2a (8 ripetute, al più 130 per classe, ripasso di minatrice e agrumi sani) | 98,3 / 76,7 | 78,6 / 89,5 |
+| AV2b (solo lettore degli insetti, 8 ripetute) | 73,3 / 74,4 | 81,2 / 89,5 |
+| AV2c (solo insetti, 6 ripetute, al più 80 per classe, ripasso della minatrice) | 73,3 / 76,7 | 81,2 / 90,8 |
+
+AV2a continua a spostare la fumaggine verso gli aleurodidi: prima foto dell'utente "colonie di aleurodidi" al 43%, tre
+foto del banco perse. Il lettore delle malattie resta quindi quello della v28.
+
+**AV2c, misure complete sul modello web quantizzato** (`scripts/giri/misure_AV2c.sh`):
+
+| misura | v28 | AV2c |
+|---|---|---|
+| foto di prova AV (74 e 47 foto, autori mai visti): malattie / insetti | 71,6 / 74,5 | 71,6 / **85,1** |
+| test complessivo: coltura / malattie / insetti | 94,2 / 89,4 / 74,0 | 94,2 / 89,4 / 74,0 |
+| campo, insetti | 92,6 | 92,3 |
+| Sud, insetti (560 foto) | 89,1 | 88,8 (2 foto di iNaturalist Calabria, 1 di Bugwood) |
+| PlantDoc e contributi | 81,5 | 81,5 |
+| errore di calibrazione: malattie / insetti | 2,25 / 2,96% | 2,25 / 2,94% |
+| banco agrumi: insetti | 89,5 | 90,8 |
+| ritagli, agrumi del giro AF, banchi di olivo, vite e pomodoro | uguali | uguali |
+
+Lettore degli insetti sulle foto intere dell'utente:
+- limone con cocciniglie: Icerya al 61% invece del 42%;
+- seconda foto con cocciniglie: Coccus hesperidum al 18% invece del 9%;
+- terza foto di fumaggine: Coccus hesperidum al 31%, prima era il ragnetto rosso al 29%;
+- prima foto di fumaggine: Aleurothrixus al 70%, ma la mosca bianca non si vede.
+
+Domanda dai riquadri (224 foto incerte, soglia 0,4, solo agrumi): 19 domande invece di 11, con gli stessi due
+guadagni e nessuna perdita. Sulle due foto dell'utente con cocciniglie chiede delle mosche bianche (risposta "no",
+nessun danno, ma una domanda inutile).
+
+**Regole.** PlantDoc e contributi sono uguali e gli errori di calibrazione restano sotto il 3%. Il test
+complessivo è uguale; sulle foto nuove degli agrumi gli insetti guadagnano 10,6 punti. Il Sud però non migliora:
+gli insetti perdono 0,3 punti, cioè 3 foto. **Non pubblicato**: serve un'eccezione decisa dall'utente.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
