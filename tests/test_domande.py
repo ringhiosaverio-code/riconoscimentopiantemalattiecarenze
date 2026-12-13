@@ -127,6 +127,45 @@ def test_domanda_dai_riquadri():
     assert js(f"Q.domandaRiquadri({json.dumps(SEGNI)}, [0.05, 0.5, 0.35, 0.1], {json.dumps(riq2)}, {json.dumps(LAB)}, {{}}, 0.5)") is None
 
 
+def test_domanda_insetti_dai_riquadri():
+    segni = [{"id": "scudetti", "classi": ["coc"]}, {"id": "afidi", "classi": ["afi"]}]
+    lab = ["coc", "afi", "fum", "sana"]
+    plab = ["saissetia", "coccus", "aphis", "coccinella"]
+    cfg = {"soglia": 0.4, "gruppi": [{"segno": "scudetti", "nome": "cocciniglie", "danni": ["coc"], "insetti": ["saissetia", "coccus"]},
+                                     {"segno": "afidi", "nome": "afidi", "danni": ["afi"], "insetti": ["aphis"]}]}
+    riq = [{"nome": "in alto a sinistra", "disease": [0.1, 0.1, 0.2, 0.6], "pest": [0.25, 0.2, 0.1, 0.45]},
+           {"nome": "in basso", "disease": [0.1, 0.1, 0.2, 0.6], "pest": [0.05, 0.05, 0.3, 0.6]}]
+    incerta = [0.1, 0.05, 0.35, 0.5]
+
+    def chiedi(p, riquadri=riq, risposte=None, c=cfg):
+        return js(f"Q.domandaInsettiRiquadri({json.dumps(segni)}, {json.dumps(p)}, {json.dumps(riquadri)}, {json.dumps(lab)}, "
+                  f"{json.dumps(plab)}, {json.dumps(c)}, {json.dumps(risposte or {})})")
+    # le due cocciniglie insieme fanno il 45% in un riquadro: si chiede degli scudetti
+    d = chiedi(incerta)
+    assert d["segno"]["id"] == "scudetti" and d["gruppo"] == "cocciniglie" and d["riquadro"] == "in alto a sinistra"
+    assert d["p"] == pytest.approx(0.45)
+    # foto intera sicura, danno già prima causa, segno già risposto, soglia più alta: nessuna domanda
+    assert chiedi([0.02, 0.03, 0.05, 0.9]) is None
+    assert chiedi([0.5, 0.05, 0.3, 0.15]) is None
+    assert chiedi(incerta, risposte={"k_scudetti": "no"}) is None
+    assert chiedi(incerta, c=dict(cfg, soglia=0.5)) is None
+    # riquadri senza lettura degli insetti (app vecchia): nessuna domanda
+    assert chiedi(incerta, riquadri=[{"nome": "x", "disease": [0.1, 0.1, 0.2, 0.6]}]) is None
+
+
+def test_insetti_riquadri_pubblicati():
+    K = json.load(open(APP / "data" / "chiave_sintomi.json", encoding="utf-8"))
+    R = json.load(open(APP / "data" / "readers.json", encoding="utf-8"))
+    ir, ids = K["insetti_riquadri"], {s["id"] for s in K["segni"]}
+    insetti = {c["label"] for c in R["pest"]["classes"]}
+    nomi = {c["label"]: c["name"].lower() for c in R["pest"]["classes"]}
+    assert 0 < ir["soglia"] < 1 and ir["colture"]
+    for g in ir["gruppi"]:
+        assert g["segno"] in ids and set(g["insetti"]) <= insetti
+        # nei gruppi solo i parassiti, non i loro nemici naturali
+        assert not any(k in nomi[x] for x in g["insetti"] for k in ("parassitoid", "predatrice"))
+
+
 def test_chiave_pubblicata_ha_coltura_e_melata():
     K = json.load(open(APP / "data" / "chiave_sintomi.json", encoding="utf-8"))
     R = json.load(open(APP / "data" / "readers.json", encoding="utf-8"))

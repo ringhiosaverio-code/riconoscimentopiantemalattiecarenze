@@ -152,7 +152,33 @@
     return best;
   }
 
-  var api = { incerto: incerto, secondaCausa: secondaCausa, domandaRiquadri: domandaRiquadri, domandaDecisiva: domandaDecisiva, domandaColtura: domandaColtura,
+  // 5b. Insetti in una parte della foto: i riquadri passano anche dal lettore degli insetti. Se in un riquadro un
+  // gruppo (cocciniglie, cotonello, afidi, aleurodidi: somma delle specie) arriva alla soglia e la foto intera non
+  // dà già quel danno come prima causa, si chiede il segno del gruppo (configs/chiave_sintomi.yaml, insetti_riquadri).
+  // La coltura deve essere tra quelle indicate (chi chiama la controlla). Su 224 foto incerte di agrumi e altre
+  // colture: 2 cocciniglie in più riconosciute con 11 domande, nessuna diagnosi persa (miglioramento.md, sezione 46).
+  function domandaInsettiRiquadri(segni, pDisease, riquadri, labels, pestLabels, cfg, risposte) {
+    risposte = risposte || {};
+    if (!cfg || !cfg.gruppi || !riquadri || !riquadri.length || !incerto(pDisease)) return null;
+    var primo = labels[ordine(pDisease, 1)[0][1]], best = null;
+    var perId = {};
+    (segni || []).forEach(function (s) { perId[s.id] = s; });
+    cfg.gruppi.forEach(function (g) {
+      var s = perId[g.segno];
+      if (!s || risposte['k_' + s.id] || (g.danni || []).indexOf(primo) >= 0) return;
+      if (!(g.danni || []).some(function (d) { return labels.indexOf(d) >= 0; })) return;
+      var ix = (g.insetti || []).map(function (l) { return pestLabels.indexOf(l); }).filter(function (i) { return i >= 0; });
+      riquadri.forEach(function (r) {
+        if (!r.pest) return;
+        var p = ix.reduce(function (a, i) { return a + (r.pest[i] || 0); }, 0);
+        if (p >= (cfg.soglia || 0.4) && (!best || p > best.p)) best = { segno: s, gruppo: g.nome, p: p, riquadro: r.nome };
+      });
+    });
+    return best;
+  }
+
+  var api = { incerto: incerto, secondaCausa: secondaCausa, domandaRiquadri: domandaRiquadri,
+              domandaInsettiRiquadri: domandaInsettiRiquadri, domandaDecisiva: domandaDecisiva, domandaColtura: domandaColtura,
               applicaColtura: applicaColtura, indizioMelata: indizioMelata, applicaMelata: applicaMelata,
               applicaTrasferimenti: applicaTrasferimenti };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Domande = api;

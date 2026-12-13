@@ -1632,6 +1632,46 @@ misurate (pesi a 4 bit: 115 MB in meno ma due volte più lento; senza Pl@ntNet: 
 di BioCLIP 2 addestrata a imitarlo (`scripts/distilla_bioclip2.py`), che toglierebbe circa 220 MB ma sostituirebbe
 BioCLIP 2 nell'app: si fa solo se l'utente è d'accordo.
 
+## 46. Afidi e cocciniglie con poca fumaggine sugli agrumi: domanda dai riquadri e foto da vicino (13/12/2026)
+
+Una foto dell'utente (limone, seconda foto "con cocciniglie e fumaggine") è detta "pianta sana" anche dalla v28.
+Ingrandita, mostra sui boccioli in alto colonie di piccoli insetti scuri, sotto mute bianche e un velo di melata e
+fumaggine appena iniziata: più probabilmente afidi (Toxoptera aurantii o Aphis spiraecola) che cocciniglie. Nella
+foto della chioma le colonie occupano pochi punti; anche i 9 riquadri (metà del lato corto) sono troppo grandi. Sul
+ritaglio dei soli boccioli il lettore degli insetti dice afide verde degli agrumi (20%) e quello delle malattie
+mette tra le prime cause macchia grassa, fumaggine, afidi e cocciniglie.
+
+**Domanda dagli insetti visti nei riquadri.** I riquadri delle foto incerte passano già dal modello intero: ora
+l'app tiene anche la risposta del lettore degli insetti (nessun calcolo in più). Se in un riquadro la somma delle
+specie di un gruppo arriva alla soglia (cocciniglie, cotonello e Icerya, afidi, aleurodidi; senza predatori e
+parassitoidi) e la foto intera non dà già quel danno come prima causa, l'app fa la domanda del segno della chiave
+("Guardando da vicino una parte della foto (al centro) il lettore degli insetti vede afidi (59%). Sui germogli...?").
+Sì: il danno sale all'85%; no: scende (come le altre risposte della chiave). Gruppi e soglia in
+`configs/chiave_sintomi.yaml` (`insetti_riquadri`), funzione `domandaInsettiRiquadri` in `app/domande.js`.
+
+Simulazione sulle 224 foto incerte del banco (riquadri della v28 letti uno per uno, utente sincero):
+
+| soglia | colture | domande | malattia giusta prima -> dopo |
+|---|---|---|---|
+| 0,3 | tutte | 68 | +3, nessuna persa |
+| 0,4 | tutte | 37 (18 su altre colture, tutte "no") | +3, nessuna persa |
+| 0,4 | agrumi (almeno 30% per il lettore della coltura) | 11 | +2, nessuna persa |
+| 0,5 | agrumi | 5 | +2, nessuna persa |
+
+Scelta: soglia 0,4, solo agrumi (coltura indicata dall'utente o agrumi almeno al 30%): le due foto in più sono
+cocciniglie (agrumi di iNaturalist 0,78, banco agrumi 0,74). Nell'app (browser, 3 thread): sulla prima foto
+dell'utente del limone la domanda sugli afidi compare, tempi uguali (23-27 secondi con i riquadri); sulla seconda
+foto no (le colonie sono troppo piccole anche nei riquadri).
+
+**Foto da vicino sugli agrumi.** Se la foto di un agrume è incerta e tra le prime cause c'è la pianta sana, la
+fumaggine, la macchia grassa o un danno da insetti, l'app chiede come seconda foto "i germogli, i boccioli e il
+rovescio di una foglia, il più vicino possibile". Se invece la pianta è sana con sicurezza, un riquadro ricorda di
+guardare da vicino quando ci sono foglie appiccicose, formiche o puntini scuri sui germogli. Prova nel browser con la
+seconda foto dell'utente e, come seconda foto, il ritaglio dei boccioli (430 x 492 punti, più sgranato di una vera
+foto da vicino): da "pianta sana" a "da confermare", con la domanda sugli scudetti vista in un riquadro.
+
+Il passo che resta: foto di addestramento con colonie piccole su agrumi (giro AV, `scripts/import_afidi_agrumi.py`).
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:

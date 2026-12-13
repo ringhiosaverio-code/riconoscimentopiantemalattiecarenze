@@ -295,3 +295,40 @@ trasferimenti:
     insetti: ["inat:phyllocnistis_citrella"]
     soglia: 0.5
     nota: "le mine serpentine sugli agrumi sono della minatrice serpentina degli agrumi (Phyllocnistis citrella): le mosche minatrici non attaccano gli agrumi"
+
+# Insetti visti in una parte della foto (lettura a riquadri delle foto incerte, app/app.js): i 9 riquadri passano
+# anche dal lettore degli insetti (nessun calcolo in più). Se in un riquadro la somma delle specie di un gruppo
+# arriva alla soglia e la foto intera non dà già quel danno, l'app fa la domanda del segno (sì: il danno sale
+# all'85%; no: scende). Solo sugli agrumi (coltura indicata, sicura, o agrumi almeno al 30% per il lettore della
+# coltura): su 224 foto incerte, con soglia 0,4, 11 domande e 2 cocciniglie in più riconosciute, nessuna diagnosi
+# persa; su tutte le colture 37 domande e una sola cocciniglia in più (docs/miglioramento.md, sezione 46).
+insetti_riquadri:
+  soglia: 0.4
+  colture: ["citrus_limon", "citrus_reticulata", "citrus_sinensis"]
+  quota_colture: 0.3
+  gruppi:
+    - segno: scudetti
+      nome: "cocciniglie"
+      danni: ["danno:cocciniglie", "agml_citrusuat:Red_scale"]
+      insetti: ["inat:aonidiella_aurantii", "inat:aspidiotus_nerii", "inat:ceroplastes_rusci", "inat:ceroplastes_sinensis",
+                "inat:chrysomphalus_dictyospermi", "inat:coccus_hesperidum", "inat:comstockaspis_perniciosa",
+                "inat:lepidosaphes_beckii", "inat:lichtensia_viburni", "inat:parlatoria_oleae", "inat:pollinia_pollini",
+                "inat:pseudaulacaspis_pentagona", "inat:saissetia_oleae", "ip102_078", "ip102_079", "ip102_081"]
+    - segno: cera_bianca
+      nome: "cotonello o Icerya"
+      danni: ["danno:cotonello"]
+      insetti: ["inat:euphyllura_olivina", "inat:icerya_purchasi", "inat:planococcus_citri", "inat:planococcus_ficus",
+                "ip102_065", "ip102_082"]
+    - segno: afidi
+      nome: "afidi"
+      danni: ["danno:afidi"]
+      insetti: ["inat:acyrthosiphon_pisum", "inat:aphis_fabae", "inat:aphis_gossypii", "inat:aphis_spiraecola",
+                "inat:brachycaudus_helichrysi", "inat:brevicoryne_brassicae", "inat:dysaphis_plantaginea",
+                "inat:eriosoma_lanigerum", "inat:hyalopterus_pruni", "inat:macrosiphum_euphorbiae", "inat:myzus_cerasi",
+                "inat:myzus_persicae", "inat:toxoptera_aurantii", "ip102_028", "ip102_029", "ip102_030", "ip102_053",
+                "ip102_090"]
+    - segno: mosche_bianche
+      nome: "aleurodidi (mosche bianche)"
+      danni: ["danno:aleurodidi"]
+      insetti: ["inat:aleurocanthus_spiniferus", "inat:aleurothrixus_floccosus", "inat:aleyrodes_proletella",
+                "inat:bemisia_tabaci", "inat:dialeurodes_citri", "inat:trialeurodes_vaporariorum"]

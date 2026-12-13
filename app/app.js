@@ -452,7 +452,9 @@
       return pr.then(function () {
         return sess.run({ image: toTensor(source, w, h, z, true) }).then(function (outs) {
           if (!outs.disease) return;
-          out.push({ nome: z.nome, disease: Array.prototype.slice.call(outs.disease.data) });
+          // anche gli insetti del riquadro (stessa lettura, nessun calcolo in più): domanda sugli insetti visti
+          out.push({ nome: z.nome, disease: Array.prototype.slice.call(outs.disease.data),
+                     pest: outs.pest ? Array.prototype.slice.call(outs.pest.data) : null });
         });
       });
     }, Promise.resolve()).then(function () { out.secondi = (performance.now() - t0) / 1000; return out; });
@@ -1611,11 +1613,30 @@
         righe.push(riga('k_' + dr.segno.id, 'Guardando da vicino una parte della foto (' + dr.riquadro + ') vedo segni di «' +
           (cl ? perColtura(cl, cr).name : dr.classe) + '». ' + dr.segno.domanda));
       }
+      // insetti visti in una parte della foto (solo sulle colture indicate in insetti_riquadri: gli agrumi)
+      var IR = DATA.chiave.insetti_riquadri;
+      if (IR && Q.domandaInsettiRiquadri && res.pest && colturaPerInsettiRiquadri(res, IR)) {
+        var gia = [dd && dd.segno.id, dr && dr.segno.id];
+        var di = Q.domandaInsettiRiquadri(DATA.chiave.segni.filter(function (s) { return gia.indexOf(s.id) < 0; }), res.disease,
+          res.riquadri, DLab, DATA.readers.pest.classes.map(function (c) { return c.label; }), IR, anamnesi);
+        if (di) righe.push(riga('k_' + di.segno.id, 'Guardando da vicino una parte della foto (' + di.riquadro + ') il lettore degli insetti vede ' +
+          di.gruppo + ' (' + pct(di.p) + '). ' + di.segno.domanda));
+      }
     }
     if (!righe.length) return '';
     return '<div class="card domanda"><p><strong>' + (righe.length > 1 ? 'Poche domande decidono.' : 'Una domanda decide.') +
       '</strong> Guarda la pianta da vicino e rispondi solo se sei sicuro: la diagnosi si aggiorna subito.</p>' +
       righe.join('') + '</div>';
+  }
+  // la domanda sugli insetti dei riquadri vale per le colture indicate: quella scelta dall'utente (o dalle risposte)
+  // o, se manca, il lettore della coltura le dà almeno la quota indicata (agrumi: 30%, sommando le specie)
+  function colturaPerInsettiRiquadri(res, IR) {
+    var cr = res.crop || (res.cropIndizi && res.cropIndizi.label);
+    if (cr) return (IR.colture || []).indexOf(cr) >= 0;
+    if (!res.plant) return false;
+    var q = 0;
+    DATA.readers.plant.classes.forEach(function (c, i) { if ((IR.colture || []).indexOf(c.label) >= 0) q += res.plant[i]; });
+    return q >= (IR.quota_colture || 0.3);
   }
   function applicaChiave(res) {
     if (!DATA.chiave || !DATA.chiave.segni || !res.disease) return res;
@@ -1724,12 +1745,23 @@
     var nfo = res.nFoto || 1, t2 = top(res.disease, 2), DC = DATA.readers.disease.classes;
     if (nfo < 3 && !insettoSicuro && (td1[0] < 0.6 || t2[1][0] >= 0.25)) {
       var nomi2 = t2.map(function (x) { return (DC[x[1]].name || '') + ' ' + (DC[x[1]].label || ''); }).join(' ');
-      var cosa = /frutt|marciume|muffa grigia|botrytis|monili|antracnos|black_rot|fruit/i.test(nomi2) ? 'un frutto colpito da vicino (e, se c\'è, la muffa o il marciume)' :
+      var agrumiIns = DATA.chiave && DATA.chiave.insetti_riquadri && colturaPerInsettiRiquadri(res, DATA.chiave.insetti_riquadri) &&
+        (dc1.cause === 'sano' || /fumaggine|sooty|insett|cocciniglia|afid|cotonello|aleurod|greasy|macchia grassa/i.test(nomi2));
+      var cosa = agrumiIns ? 'i germogli, i boccioli e il rovescio di una foglia, il più vicino possibile (colonie di afidi, scudetti di cocciniglie, cera, melata)' :
+        /frutt|marciume|muffa grigia|botrytis|monili|antracnos|black_rot|fruit/i.test(nomi2) ? 'un frutto colpito da vicino (e, se c\'è, la muffa o il marciume)' :
         /insett|acar|ragnet|danno|cocciniglia|afid|tripid|mosca bianca|minatric/i.test(nomi2) || anamnesi.insetti === 'si' ? 'la pagina inferiore di una foglia, il più vicino possibile (insetti, uova, ragnatele)' :
         /virus|mosaico|accartoccia|carenz|nutriz/i.test(nomi2) ? 'la pianta intera e, a parte, una foglia giovane in controluce' :
         'una sola foglia con le macchie che riempie la foto, ben a fuoco (puntini neri, anelli, muffa sotto)';
       h += '<div class="card warn"><p><strong>Risposta incerta' + (nfo > 1 ? ' anche con ' + nfo + ' foto' : '') + '.</strong> Aggiungi una foto della stessa pianta: ' + esc(cosa) +
         '. Le foto si uniscono e la diagnosi diventa più sicura.</p><p><button type="button" id="add-foto-su">Aggiungi un\'altra foto</button></p></div>';
+    } else if (nfo < 3 && dc1.cause === 'sano' && !insettoSicuro && DATA.chiave && DATA.chiave.insetti_riquadri &&
+               colturaPerInsettiRiquadri(res, DATA.chiave.insetti_riquadri)) {
+      // agrume sano nella foto intera: le colonie piccole di afidi e cocciniglie (poca melata, poca fumaggine) in una
+      // foto dell'albero occupano pochi punti e sfuggono; da vicino il lettore degli insetti le vede
+      h += '<div class="card"><p><strong>Sugli agrumi controlla anche da vicino.</strong> Colonie piccole di afidi o cocciniglie, con poca melata ' +
+        'e poca fumaggine, in una foto della chioma si vedono appena. Se trovi foglie appiccicose, formiche che salgono o puntini scuri sui ' +
+        'germogli, aggiungi una foto ravvicinata dei germogli, dei boccioli e del rovescio di una foglia.</p>' +
+        '<p><button type="button" id="add-foto-su">Aggiungi una foto da vicino</button></p></div>';
     }
     h += '<h3 class="dettagli">Dettagli dei lettori</h3>';
     HEADS.forEach(function (hd) {
