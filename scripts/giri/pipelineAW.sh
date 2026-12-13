@@ -2,7 +2,7 @@
 # Giro AW (13/12/2026): lettori esperti BioCLIP 2 affiancati ai lettori congiunti della v29 (scripts/esperti_lettori.py,
 # models/vAWd). Stesse misure di AT/AV2c sul modello web quantizzato, contro la v29 (AV2c) e la v28. Riprendibile.
 cd /home/user/riconoscimentopiantemalattiecarenze
-export PYTHONPATH=src PLANTNET_FEATS=features_plantnet_sintomi_224
+export PYTHONPATH=src PLANTNET_FEATS=features_plantnet_sintomi_224 HF_HUB_OFFLINE=1  # modelli già in cache: niente scaricamenti
 export TMPDIR=/dev/shm/tmp; mkdir -p $TMPDIR
 ST=/home/user/pipeline_stateAW; mkdir -p $ST
 S=/tmp/claude-0/-home-user-riconoscimentopiantemalattiecarenze/927de4e7-2a96-5935-963f-52f8480defbe/scratchpad

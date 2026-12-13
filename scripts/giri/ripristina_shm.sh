@@ -3,7 +3,7 @@
 # richiesto, il modello web di un giro dai suoi lettori su disco. Uso: bash scripts/giri/ripristina_shm.sh [NOME]
 # (NOME: models/v<NOME>d -> /dev/shm/web<NOME>)
 cd /home/user/riconoscimentopiantemalattiecarenze
-export PYTHONPATH=src PLANTNET_FEATS=features_plantnet_sintomi_224 TMPDIR=/dev/shm/tmp; mkdir -p $TMPDIR
+export PYTHONPATH=src PLANTNET_FEATS=features_plantnet_sintomi_224 HF_HUB_OFFLINE=1 TMPDIR=/dev/shm/tmp; mkdir -p $TMPDIR
 S=/tmp/claude-0/-home-user-riconoscimentopiantemalattiecarenze/927de4e7-2a96-5935-963f-52f8480defbe/scratchpad
 R='readers_vit_small_patch14_dinov2+efficientnet_b0'
 PNFT=/home/user/plantclef/sintomi/model_sintomi.pt
