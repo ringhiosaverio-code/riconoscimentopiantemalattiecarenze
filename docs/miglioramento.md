@@ -1607,6 +1607,31 @@ Altre due prove per accorciare i tempi (v27, browser con 3 thread e Python):
   fare una domanda, si misurerà con il modello nuovo (§43) se la domanda cambia (fatto: con la v28 i riquadri
   vanno senza specchio, stesse diagnosi giuste e metà del tempo).
 
+## 45. BioCLIP 2 accorciato per alleggerire l'app (13/12/2026) - non pubblicato
+
+BioCLIP 2 pesa 304 dei 481 MB del modello nell'app (int8) ed è la parte più lenta. Idea: tenere solo i primi k dei
+24 blocchi, con gli stessi pesi e la stessa proiezione finale (`ln_post`, `proj`): con k = 18 il modello scenderebbe
+di circa 75 MB, con k = 16 di circa 100, e il tempo per foto in proporzione.
+
+Prova (`scripts/prova_bioclip2_corto.py`): un'unica passata su 35.356 foto (tutte quelle di validazione e test di campo
+e 20.000 di addestramento a caso) raccoglie l'uscita dei blocchi 12, 16, 18, 20, 22 e 24; per ogni k si addestrano 3
+lettori su [base, BioCLIP 2 blocco k ×10, Pl@ntNet ×10] e si misurano sul test (stesse foto per tutti i k).
+
+| blocco | malattie | PlantDoc | iNat Sud | iNat Calabria | insetti | insetti Calabria |
+|---|---|---|---|---|---|---|
+| 12 | 82,96 | 77,83 | 85,02 | 86,65 | 84,04 | 83,20 |
+| 16 | 83,55 | 78,49 | 83,62 | 87,39 | 84,57 | 83,79 |
+| 18 | 83,27 | 78,71 | 82,58 | 87,27 | 84,32 | 83,52 |
+| 20 | 83,68 | 78,49 | 82,93 | 87,52 | 84,82 | 83,97 |
+| 22 | 83,88 | 79,16 | 83,97 | 87,14 | 86,22 | 85,67 |
+| 24 (intero) | 84,42 | 77,61 | 86,06 | 88,50 | 91,70 | 92,03 |
+
+Il lettore degli insetti ha bisogno di tutto BioCLIP 2: già togliendo 2 blocchi perde 5,5 punti (6,4 sulle foto della
+Calabria), e le malattie perdono 2-3 punti al Sud. Le regole non lo permettono: scartato. Restano le strade già
+misurate (pesi a 4 bit: 115 MB in meno ma due volte più lento; senza Pl@ntNet: PlantDoc -3) e la "copia ridotta"
+di BioCLIP 2 addestrata a imitarlo (`scripts/distilla_bioclip2.py`), che toglierebbe circa 220 MB ma sostituirebbe
+BioCLIP 2 nell'app: si fa solo se l'utente è d'accordo.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
