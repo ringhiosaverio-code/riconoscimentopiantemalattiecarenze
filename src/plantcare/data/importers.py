@@ -1069,6 +1069,25 @@ def import_agrumi_campo(seed: int = 42) -> list[ManifestRow]:
     return rows
 
 
+def import_afidi_agrumi(seed: int = 42) -> list[ManifestRow]:
+    """Giro AV (scripts/import_afidi_agrumi.py, scripts/giri/verificate_AV.py): agrumi in campo con afidi,
+    cocciniglie, cotonello e aleurodidi, spesso colonie piccole con poca melata e poca fumaggine, da iNaturalist
+    (licenze aperte), scelti a vista uno per uno (configs/verificate_AV.json). Split per autore della foto
+    (10% test, 10% val), come agrumi_campo."""
+    elenco = ROOT / "configs" / "verificate_AV.json"
+    if not elenco.exists():
+        return []
+    rows = []
+    for f in json.load(open(elenco, encoding="utf-8")):
+        if not (DATA / f["path"]).exists():
+            continue
+        h = zlib.crc32(f"{seed}:{f['user']}".encode()) % 100
+        split = "test" if h < 10 else ("val" if h < 20 else "train")
+        rows.append(ManifestRow(path=f["path"], source="afidi_agrumi", split=split, plant=f.get("pianta", ""),
+                                disease=f["disease"], pest=f.get("pest", ""), organ=""))
+    return rows
+
+
 def import_agrumi_ag() -> list[ManifestRow]:
     """Giro AG (scripts/giri/verificate_AG.py, configs/verificate_AG.json): agrumi con fumaggine, cocciniglie,
     cotonello e aleurodidi scelti a vista dalle pagine indicate dall'utente (fonte agrumi_web, solo addestramento,

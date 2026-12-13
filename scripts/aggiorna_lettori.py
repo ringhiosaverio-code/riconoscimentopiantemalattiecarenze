@@ -85,19 +85,25 @@ def main():
     ap.add_argument("--epoche", type=int, default=6)
     ap.add_argument("--lr", type=float, default=2e-4)
     ap.add_argument("--ripeti", type=int, default=26, help="foto nuove aggiunte a ogni gruppo di 512")
+    ap.add_argument("--bioclip", default="features_bioclip_224",
+                    help="caratteristiche BioCLIP dei lettori di base (features_bioclip2_224 dalla v28, giro AT)")
     args = ap.parse_args()
     fonti = set(args.fonti.split(","))
-    rows = read_manifest(ROOT / args.manifest)
-    paths = [ROOT / "data" / r["path"] for r in rows]
-    feats = np.concatenate([rd.extract_features(paths, b, ROOT / f"data/processed/features_{b}_224")
-                            for b in ("vit_small_patch14_dinov2.lvd142m", "efficientnet_b0")], axis=1)
-    idx = eb.selezione(rows); sub = [rows[i] for i in idx]
-    d = np.load(ROOT / "data/processed/features_bioclip_224.npz", allow_pickle=True)["d"].item()
-    fb = np.stack([d[r["path"]] for r in sub]).astype(np.float32)
-    fb = fb / np.linalg.norm(fb, axis=1, keepdims=True) * 10
-    fp = lp.carica_pn([str(ROOT / "data" / r["path"]) for r in sub])
-    fp = fp / (np.linalg.norm(fp, axis=1, keepdims=True) + 1e-6) * 10
-    X = np.concatenate([feats[idx], fb, fp], 1)
+    if args.bioclip != "features_bioclip_224":  # lettori su BioCLIP 2 (v28): stesso ingresso di lettori_bioclip2.py
+        import lettori_bioclip2 as lb
+        sub, X = lb.ingresso(args.manifest, args.bioclip)
+    else:
+        rows = read_manifest(ROOT / args.manifest)
+        paths = [ROOT / "data" / r["path"] for r in rows]
+        feats = np.concatenate([rd.extract_features(paths, b, ROOT / f"data/processed/features_{b}_224")
+                                for b in ("vit_small_patch14_dinov2.lvd142m", "efficientnet_b0")], axis=1)
+        idx = eb.selezione(rows); sub = [rows[i] for i in idx]
+        d = np.load(ROOT / "data/processed/features_bioclip_224.npz", allow_pickle=True)["d"].item()
+        fb = np.stack([d[r["path"]] for r in sub]).astype(np.float32)
+        fb = fb / np.linalg.norm(fb, axis=1, keepdims=True) * 10
+        fp = lp.carica_pn([str(ROOT / "data" / r["path"]) for r in sub])
+        fp = fp / (np.linalg.norm(fp, axis=1, keepdims=True) + 1e-6) * 10
+        X = np.concatenate([feats[idx], fb, fp], 1)
     out = ROOT / args.out; out.mkdir(parents=True, exist_ok=True)
     for head in args.teste.split(","):
         hd = rd.prepare_head(sub, X, head)
@@ -124,8 +130,10 @@ def main():
         with torch.no_grad():
             for split in ("val", "test"):
                 misura("dopo", F.softmax(ir.probs(studs, hd.X[split]).clamp_min(1e-9).log() / t0, 1), hd, split, H)
-        torch.save({"models": [m.state_dict() for m in studs], "temperature": t0, "classes": hd.classes},
-                   out / f"ensemble_{head}.pt")
+        salva = {"models": [m.state_dict() for m in studs], "temperature": t0, "classes": hd.classes}
+        if ck.get("ingresso"):
+            salva["ingresso"] = ck["ingresso"]
+        torch.save(salva, out / f"ensemble_{head}.pt")
 
 
 if __name__ == "__main__":

@@ -39,6 +39,8 @@ FIELD = {"plantdoc": 3.0, "inatag": 3.0, "plantwild": 3.0, "inat_calabria": 2.0,
          "sud_inat": 2.0,
          # giro AP: colture sane (pomodoro, agrumi, vite...) che la v26 dava per malate, come inat_sud
          "sane_inat": 3.0,
+         # giro AV: agrumi in campo con colonie piccole di afidi, cocciniglie, cotonello e aleurodidi (iNaturalist)
+         "afidi_agrumi": 3.0,
          # piante sane del Sud che il modello V dava per malate (fiori, frutti, piante intere): falsi allarmi da evitare
          "inat_sud": 3.0,
          # le stesse colture nel resto del Mediterraneo (Spagna, Grecia, Israele, Sardegna...), verificate allo stesso modo
