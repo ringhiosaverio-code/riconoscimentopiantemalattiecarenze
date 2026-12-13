@@ -155,19 +155,23 @@ def build_quiz(ck, heads, names: dict) -> None:
         queues = sorted(by_src.values(), key=lambda rs: -sum(r.get("organ") not in ("", "leaf") for r in rs))
         cal = (h, lab) in cal_classes or (h == "plant" and lab in cal_plants)
         limit = (QUIZ_PER_PEST if cal else QUIZ_PER_PEST_OTHER) if h == "pest" else QUIZ_PER_CLASS
-        picked, small = [], []
-        while len(picked) < limit and any(queues):
+        picked, small, tolte = [], [], 0
+        while len(picked) + tolte < limit and any(queues):
             for q in queues:
-                if q and len(picked) < limit:
+                if q and len(picked) + tolte < limit:
                     r = q.pop()
                     if not ok(r["path"]):
+                        # IP102 viene dal web: molte foto hanno scritte o marchi piccoli che CLIP non vede, quindi
+                        # una foto tolta non si rimpiazza con un'altra mai guardata (la classe resta con meno foto)
+                        tolte += r["source"] == "ip102"
                         continue
                     name = quiz_img(ROOT / "data" / r["path"], qdir, QUIZ_MIN_SIDE)
                     if name:
                         picked.append((r, name))
                     else:
                         small.append(r)
-        for r in small[:max(0, min(limit, 8) - len(picked))]:  # classi con sole foto piccole: almeno qualche domanda
+        # classi con sole foto piccole: almeno qualche domanda (le foto IP102 tolte contano: niente foto mai guardate)
+        for r in small[:max(0, min(limit, 8) - len(picked) - tolte)]:
             name = quiz_img(ROOT / "data" / r["path"], qdir)
             if name:
                 picked.append((r, name))

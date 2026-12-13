@@ -5,7 +5,7 @@ Per ogni foto del quiz: probabilità delle descrizioni "con scritte o marchio" e
 Le foto con i punteggi più alti si guardano a vista (scripts/fogli_quiz.py) prima di escluderle
 (configs/quiz_esclusi.yaml).
 
-Uso: python scripts/scritte_quiz.py USCITA.json
+Uso: python scripts/scritte_quiz.py USCITA.json [ELENCO.txt]   (ELENCO: solo queste foto, una per riga)
 """
 import json
 import sys
@@ -34,6 +34,8 @@ def main():
         t = model.encode_text(tok(PULITE + SCRITTE + ALTRO))
         t = t / t.norm(dim=-1, keepdim=True)
     imgs = sorted({q["img"] for q in json.load(open(ROOT / "app/data/quiz.json", encoding="utf-8"))})
+    if len(sys.argv) > 2:  # solo le foto nuove
+        imgs = sorted(set(imgs) & set(open(sys.argv[2], encoding="utf-8").read().split()))
     out = {}
     for i in range(0, len(imgs), 32):
         lotto = imgs[i:i + 32]

@@ -4,13 +4,22 @@ esclusi:
   q000e721d.webp: il sintomo non si vede (pianta lontana o senza segni)
   q001b5933.webp: il soggetto non si vede o non è quello giusto
   q002cdd09.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q0065b475.webp: scritta o marchio sulla foto
   q00b87359.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q01041b44.webp: scritta, marchio o figura composta
+  q010fbddf.webp: scritta o marchio sulla foto
   q0120502a.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q0123e12b.webp: specie sbagliata (etichetta di IP102 non corretta)
   q013d55d6.webp: il soggetto non si vede o non è quello giusto
   q014b0ee0.webp: 'foglia di melanzana su fondo bianco: sintomo non visibile o diverso dall''etichetta del dataset'
+  q0153af54.webp: scritta o marchio sulla foto
   q01603bcc.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   q01ab10ed.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q01c3b899.webp: scritta o marchio sulla foto
+  q021dcca1.webp: il soggetto non si vede o non è quello giusto
+  q026a2b00.webp: scritta, marchio o figura composta
   q02f91a34.webp: il soggetto non si vede o non è quello giusto
+  q033e85cc.webp: scritta o marchio sulla foto
   q049dadda.webp: il soggetto non si vede o non è quello giusto
   q04a1ea98.webp: foglia di pomodoro (o vite) in una domanda su un'altra coltura
   q04aaad57.webp: il soggetto non si vede o non è quello giusto
@@ -22,80 +31,130 @@ esclusi:
   q05e39a8e.webp: specie sbagliata (etichetta non corretta)
   q061a0fbd.webp: schema, non una foto
   q062ab433.webp: il soggetto non si vede o non è quello giusto
+  q065e1371.webp: il soggetto non si vede o non è quello giusto
   q0663228f.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q067e59a0.webp: scritta o marchio sulla foto
   q06873060.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
   q0699ad5b.webp: scritta o marchio sulla foto
   q06aebd26.webp: specie sbagliata (etichetta non corretta)
   q06f0f26c.webp: pianta diversa da quella del nome (non solanacea)
   q070856d7.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
   q0744d6e8.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q07acd712.webp: scritta, marchio o figura composta
+  q07b4bad2.webp: vista al microscopio o disegno, non come si vede in campo
+  q07dd1d95.webp: scritta, marchio o figura composta
   q07ee197f.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
   q081977fa.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q082a1ae3.webp: doppione di un'altra foto del quiz
+  q082ebe20.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
+  q083593ff.webp: scritta o marchio sulla foto
+  q0841404b.webp: scritta, marchio o figura composta
   q08824017.webp: il sintomo non si vede (pianta lontana o senza segni)
   q08a3d0b6.webp: pianta diversa da quella del nome
+  q08b3f3ed.webp: scritta o marchio sulla foto
+  q08cfc1c3.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
   q09219a8e.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q09248913.webp: scritta, marchio o figura composta
   q093963c0.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   q094dbdb3.webp: scritta o marchio sulla foto
   q09550581.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
   q098d0f3d.webp: pianta diversa da quella del nome (non solanacea)
+  q099551a1.webp: il soggetto non si vede o non è quello giusto
+  q099f6423.webp: scritta o marchio sulla foto
   q09a0be84.webp: vista al microscopio o disegno, non come si vede in campo
+  q09bd0ef4.webp: vista al microscopio o disegno, non come si vede in campo
   q09c46a7e.webp: foto non di campo (schermo, foglio di carta) o sintomo non visibile
+  q09d094ea.webp: specie sbagliata (etichetta di IP102 non corretta)
+  q09d26789.webp: scritta o marchio sulla foto
   q0a0bd7a0.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q0aaf6d66.webp: il soggetto non si vede o non è quello giusto
   q0ae92163.webp: il sintomo non si vede (pianta lontana o senza segni)
   q0af89e19.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   q0b20a5eb.webp: il sintomo non si vede (pianta lontana o senza segni)
   q0b328190.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
+  q0b353876.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
   q0b355b1e.webp: il sintomo non si vede (pianta lontana o senza segni)
   q0b59536c.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   q0b672abe.webp: il sintomo non si vede (pianta lontana o senza segni)
   q0b6fdeae.webp: il soggetto non si vede o non è quello giusto
   q0bb2421d.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q0bf84a58.webp: scritta o marchio sulla foto
   q0c552490.webp: il soggetto non si vede o non è quello giusto
+  q0c5cedd7.webp: scritta o marchio sulla foto
+  q0c6a8f97.webp: scritta, marchio o figura composta
   q0cebdfa9.webp: marciume diverso dalla malattia della domanda
   q0cf19989.webp: il sintomo non si vede (pianta lontana o senza segni)
   q0d58e373.webp: il sintomo non si vede (pianta lontana o senza segni)
   q0e2e4aeb.webp: il sintomo non si vede (pianta lontana o senza segni)
   q0e697168.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
   q0ecc741b.webp: pianta diversa da quella del nome (non solanacea)
+  q0ee9d929.webp: scritta o marchio sulla foto
   q0f40cf64.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q0fa3f82e.webp: vista al microscopio o disegno, non come si vede in campo
   q1004a918.webp: 'campo di cipolle visto da lontano: sintomo non visibile'
   q1010278e.webp: figura con frecce o lettere, non una foto di campo
   q10d8c4bd.webp: sintomo non visibile o diverso da quello della domanda (etichetta del dataset dubbia)
+  q120309d6.webp: scritta o marchio sulla foto
   q12135980.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
   q1229a71a.webp: scritta, marchio o figura composta
   q1238a399.webp: il soggetto non si vede o non è quello giusto
   q1256a6c1.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q126c731c.webp: scritta o marchio sulla foto
   q12c29dc9.webp: insetto o stadio diverso da quello della domanda (etichetta di IP102 dubbia)
+  q12dec1ae.webp: scritta, marchio o figura composta
   q12f7895a.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
   q1353b4f9.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
+  q135e8b8c.webp: scritta o marchio sulla foto
   q137a51a0.webp: sintomo non visibile o diverso da quello della domanda (etichetta del dataset dubbia)
   q1393c5a4.webp: 'foglia di melanzana su fondo bianco: sintomo non visibile o diverso dall''etichetta del dataset'
   q13bc24ee.webp: vista al microscopio o disegno, non come si vede in campo
   q13edf69d.webp: il soggetto non si vede o non è quello giusto
+  q13fbdd5f.webp: specie sbagliata (etichetta di IP102 non corretta)
   q143dea28.webp: scritta o marchio sulla foto
   q1470a565.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
+  q14908440.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
   q14b7f8bf.webp: vista al microscopio o disegno, non come si vede in campo
+  q155d2392.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
+  q15927d5b.webp: scritta o marchio sulla foto
+  q15f45a61.webp: scritta o marchio sulla foto
   q15f608d6.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q161b7e6c.webp: scritta o marchio sulla foto
+  q168cf804.webp: scritta o marchio sulla foto
   q169a95b0.webp: il soggetto non si vede o non è quello giusto
+  q16b8a71f.webp: il soggetto non si vede o non è quello giusto
+  q16bb9cb6.webp: specie sbagliata (etichetta di IP102 non corretta)
   q16bfff57.webp: scritta, marchio o didascalia sulla foto
   q17256243.webp: vista al microscopio o disegno, non come si vede in campo
+  q17720096.webp: il soggetto non si vede o non è quello giusto
   q17a25e82.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q17b28c7d.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q17ba852d.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
   q17bc0531.webp: sintomo non visibile o diverso da quello della domanda (etichetta del dataset dubbia)
   q17bf48d9.webp: il sintomo non si vede (pianta lontana o senza segni)
   q17c52345.webp: scritta, marchio o didascalia sulla foto
   q17e43773.webp: vista al microscopio o disegno, non come si vede in campo
   q17e9172e.webp: il sintomo non si vede (pianta lontana o senza segni)
   q18a98a86.webp: scritta, marchio o didascalia sulla foto
+  q18c2726e.webp: scritta o marchio sulla foto
   q18d4e0e5.webp: scritta o marchio sulla foto
+  q199a7d76.webp: scritta o marchio sulla foto
+  q19d6393c.webp: scritta, marchio o figura composta
   q1a51e99f.webp: scritta, marchio o didascalia sulla foto
   q1a536fb1.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
+  q1a554092.webp: specie sbagliata (etichetta di IP102 non corretta)
   q1a5f2d71.webp: il sintomo non si vede (pianta lontana o senza segni)
   q1a6d39e9.webp: doppione di un'altra foto del quiz (stessa foto da EPPO e Bugwood)
+  q1ae4b0ed.webp: scritta o marchio sulla foto
+  q1af61b05.webp: scritta, marchio o figura composta
   q1b4f4e7f.webp: specie sbagliata (etichetta non corretta)
+  q1b91ea67.webp: specie sbagliata (etichetta di IP102 non corretta)
+  q1be8c499.webp: scritta o marchio sulla foto
+  q1c07c60f.webp: scritta o marchio sulla foto
   q1c776879.webp: il soggetto non si vede o non è quello giusto
   q1c8ed99e.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   q1cea94fa.webp: scritta, marchio o didascalia sulla foto
   q1d3fb9a1.webp: il soggetto non si vede o non è quello giusto
+  q1d722f25.webp: vista al microscopio o disegno, non come si vede in campo
   q1d7abbe4.webp: scritta, marchio o figura composta
   q1d965f3b.webp: vista al microscopio o disegno, non come si vede in campo
   q1da03ddb.webp: il sintomo non si vede (pianta lontana o senza segni)
@@ -104,10 +163,15 @@ esclusi:
   q1dfd94c1.webp: vista al microscopio o disegno, non come si vede in campo
   q1e28c9e4.webp: doppione di un'altra foto del quiz
   q1e4bc552.webp: il soggetto non si vede o non è quello giusto
+  q1e85d7b2.webp: il soggetto non si vede o non è quello giusto
   q1e93ea2e.webp: sintomo non visibile o diverso da quello della domanda (etichetta del dataset dubbia)
   q1e9af837.webp: scritta, marchio o figura composta
+  q1ebc71fc.webp: scritta o marchio sulla foto
+  q1ed2d8aa.webp: il soggetto non si vede o non è quello giusto
+  q1eda7885.webp: scritta o marchio sulla foto
   q1edfd1d1.webp: specie sbagliata (etichetta di IP102 non corretta)
   q1f32eee1.webp: specie sbagliata (etichetta di IP102 non corretta)
+  q1f356be0.webp: scritta o marchio sulla foto
   q1f3a90c4.webp: il sintomo non si vede (pianta lontana o senza segni)
   q1f7781f5.webp: il sintomo non si vede (pianta lontana o senza segni)
   q1fa831c6.webp: vista al microscopio o disegno, non come si vede in campo
@@ -118,6 +182,7 @@ esclusi:
   q20fc20f7.webp: vista al microscopio o disegno, non come si vede in campo
   q21380551.webp: il soggetto non si vede o non è quello giusto
   q2196fc93.webp: scritta o marchio sulla foto
+  q21e1a20c.webp: scritta o marchio sulla foto
   q21ee9b84.webp: vista al microscopio o disegno, non come si vede in campo
   q22056408.webp: il soggetto non si vede o non è quello giusto
   q2236e19f.webp: scritta, marchio o figura composta
@@ -125,6 +190,9 @@ esclusi:
   q227a8681.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
   q227f3ad6.webp: specie sbagliata (etichetta di IP102 non corretta)
   q232196f6.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q23b2f11a.webp: scritta o marchio sulla foto
+  q248935f7.webp: scritta o marchio sulla foto
+  q24a9e602.webp: pianta diversa da quella del nome (pero, non melo)
   q24e4178c.webp: specie sbagliata (etichetta non corretta)
   q24efcda3.webp: sintomo non visibile o diverso da quello della domanda (etichetta del dataset dubbia)
   q251581e0.webp: il sintomo non si vede (pianta lontana o senza segni)
@@ -133,47 +201,79 @@ esclusi:
   q25bc5a90.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   q25c9a336.webp: specie sbagliata (etichetta non corretta)
   q25e6cae6.webp: il soggetto non si vede o non è quello giusto
+  q26114102.webp: pianta diversa da quella del nome (foglia di fava, non di fagiolo)
+  q261f5615.webp: il soggetto non si vede o non è quello giusto
   q26365d19.webp: il sintomo non si vede (pianta lontana o senza segni)
   q26a92ec3.webp: specie sbagliata (etichetta di IP102 non corretta)
+  q26bd3fdd.webp: scritta o marchio sulla foto
   q26e285ea.webp: sintomo diverso da quello della domanda (etichetta del dataset dubbia)
+  q271c4678.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
+  q2738515e.webp: scritta, marchio o figura composta
+  q274c93aa.webp: scritta o marchio sulla foto
+  q2752a14d.webp: scritta o marchio sulla foto
   q27a91901.webp: il soggetto non si vede o non è quello giusto
+  q27cca8ce.webp: scritta, marchio o figura composta
+  q27e2851d.webp: scritta o marchio sulla foto
   q27fcc76a.webp: vista al microscopio o disegno, non come si vede in campo
+  q281f661d.webp: scritta o marchio sulla foto
   q288bef5c.webp: il soggetto non si vede o non è quello giusto
+  q28916b7f.webp: scritta o marchio sulla foto
   q28d74620.webp: vista al microscopio o disegno, non come si vede in campo
   q28f67049.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
   q290bbfc5.webp: il soggetto non si vede o non è quello giusto
+  q293b3e4e.webp: scritta o marchio sulla foto
+  q2ab178aa.webp: scritta o marchio sulla foto
   q2ad81044.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
   q2ada91c9.webp: scritta o marchio sulla foto
   q2af4b8ce.webp: il soggetto non si vede o non è quello giusto
   q2b0b0617.webp: la domanda chiede l'adulto ma la foto mostra la larva o solo i danni
   q2b1a4ede.webp: il soggetto non si vede o non è quello giusto
   q2b2a4036.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q2b44e57a.webp: scritta o marchio sulla foto
   q2b8ff4e3.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
   q2b907f0c.webp: 'paesaggio o pianta non riconoscibile: la coltura della domanda non si vede'
   q2b95ce40.webp: 'foglia di melanzana su fondo bianco: sintomo non visibile o diverso dall''etichetta del dataset'
+  q2b9962b4.webp: il soggetto non si vede o non è quello giusto
   q2b9eaa7b.webp: il soggetto non si vede o non è quello giusto
+  q2bb5cb27.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
   q2c572de0.webp: doppione di un'altra foto del quiz
+  q2c768e13.webp: scritta, marchio o figura composta
   q2cc86835.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
+  q2ce580c7.webp: il soggetto non si vede o non è quello giusto
   q2ce951f7.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
   q2d1e2ce3.webp: doppione di un'altra foto del quiz
+  q2d1ecfbe.webp: vista al microscopio o disegno, non come si vede in campo
   q2d39b82f.webp: 'esemplare al microscopio sezionato o di fronte: non come si vede in campo'
   q2d469067.webp: il soggetto non si vede o non è quello giusto
   q2da18c85.webp: doppione di un'altra foto del quiz
+  q2da96321.webp: scritta, marchio o figura composta
   q2dc3d528.webp: il sintomo non si vede (pianta lontana o senza segni)
   q2ddd9d4a.webp: doppione di un'altra foto del quiz
+  q2decf287.webp: scritta, marchio o figura composta
   q2e178fc3.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   q2e391e70.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
+  q2ea42800.webp: scritta o marchio sulla foto
+  q2eb37a00.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
+  q2f0cf173.webp: il soggetto non si vede o non è quello giusto
   q2feb7135.webp: doppione di un'altra foto del quiz
   q2ff168ed.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q2ff8a185.webp: scritta o marchio sulla foto
   q2ffc26a0.webp: vista al microscopio o disegno, non come si vede in campo
+  q300fb71e.webp: scritta o marchio sulla foto
   q301bd197.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
   q302d7c3b.webp: pianta diversa da quella del nome (vite americana/ampelopsis, non vite)
+  q307cef2a.webp: scritta o marchio sulla foto
+  q307e9732.webp: scritta, marchio o figura composta
+  q30a944a3.webp: scritta o marchio sulla foto
   q310be8b9.webp: il sintomo non si vede (pianta lontana o senza segni)
   q310d7a1a.webp: il sintomo non si vede (pianta lontana o senza segni)
   q312d31e9.webp: vista al microscopio o disegno, non come si vede in campo
   q31518721.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q3161f4c3.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
+  q3286d231.webp: scritta o marchio sulla foto
   q32a6c36e.webp: il soggetto non si vede o non è quello giusto
   q32a929cc.webp: scritta o marchio sulla foto
+  q32ca833c.webp: vista al microscopio o disegno, non come si vede in campo
   q32d8bf31.webp: il soggetto non si vede o non è quello giusto
   q3302fe26.webp: scritta, marchio o didascalia sulla foto
   q331b350f.webp: foto non di campo (schermo, foglio di carta) o sintomo non visibile
@@ -183,9 +283,12 @@ esclusi:
     corpo intero'
   q343d4366.webp: il sintomo non si vede (pianta lontana o senza segni)
   q346cb283.webp: sintomo diverso da quello della domanda (etichetta del dataset dubbia)
+  q351911ea.webp: scritta o marchio sulla foto
   q3555a44f.webp: il soggetto non si vede o non è quello giusto
+  q357b979c.webp: scritta o marchio sulla foto
   q35935ed8.webp: scritta, marchio o didascalia sulla foto
   q359ce8e2.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
+  q35c5e626.webp: scritta, marchio o figura composta
   q35c9dad6.webp: pianta diversa da quella del nome (vite americana/ampelopsis, non vite)
   q35e87129.webp: il sintomo non si vede (pianta lontana o senza segni)
   q36864e10.webp: vista al microscopio o disegno, non come si vede in campo
@@ -197,185 +300,318 @@ esclusi:
   q36f8ac0c.webp: pianta diversa da quella del nome (vite americana/ampelopsis, non vite)
   q370c4b60.webp: scritta, marchio o figura composta
   q371f37f0.webp: sintomo non visibile o diverso da quello della domanda (etichetta del dataset dubbia)
+  q3741abb0.webp: scritta o marchio sulla foto
   q3746d1a5.webp: il sintomo non si vede (pianta lontana o senza segni)
   q37b41efd.webp: il sintomo non si vede (pianta lontana o senza segni)
   q37d7b788.webp: vista al microscopio o disegno, non come si vede in campo
+  q37f3c5db.webp: scritta o marchio sulla foto
   q380fc1bb.webp: vista al microscopio o disegno, non come si vede in campo
   q385fe3a3.webp: figura composta (pannelli, colture in piastra), non una foto
+  q38afc0f5.webp: il soggetto non si vede o non è quello giusto
   q38cd6ecf.webp: 'foglia di melanzana su fondo bianco: sintomo non visibile o diverso dall''etichetta del dataset'
+  q38eb478d.webp: scritta o marchio sulla foto
   q39044476.webp: vista al microscopio o disegno, non come si vede in campo
   q3970a277.webp: scritta, marchio o didascalia sulla foto
   q39c262ad.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q39f57581.webp: scritta, marchio o figura composta
+  q39fe35e5.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
   q3a441db7.webp: il sintomo non si vede (pianta lontana o senza segni)
   q3a5d7be1.webp: scritta, marchio o figura composta
   q3a88755f.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
+  q3a9a4903.webp: scritta o marchio sulla foto
   q3ae09b17.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
     corpo intero'
+  q3b3f607c.webp: scritta o marchio sulla foto
   q3b62142c.webp: doppione di un'altra foto del quiz
   q3babf025.webp: vista al microscopio o disegno, non come si vede in campo
   q3bb733ca.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   q3c36de87.webp: il soggetto non si vede o non è quello giusto
+  q3c5b9a16.webp: scritta o marchio sulla foto
+  q3c5be143.webp: scritta o marchio sulla foto
+  q3c5fd7d2.webp: scritta o marchio sulla foto
   q3c8bbbbc.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q3cc1b9c4.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
+  q3d1f33bf.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
   q3d3b04c2.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q3d5f4323.webp: scritta o marchio sulla foto
   q3d93ec8e.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
   q3e2339c7.webp: il soggetto non si vede o non è quello giusto
   q3f377691.webp: vista al microscopio o disegno, non come si vede in campo
+  q3f626399.webp: scritta o marchio sulla foto
+  q3f94f85f.webp: vista al microscopio o disegno, non come si vede in campo
   q3f962fe6.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
   q3f99a1ed.webp: il soggetto non si vede o non è quello giusto
   q3fc733a8.webp: scritta, marchio o didascalia sulla foto
   q4020c877.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
     corpo intero'
+  q40440525.webp: scritta o marchio sulla foto
   q407ec525.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   q4094a137.webp: sintomo non visibile o diverso da quello della domanda (etichetta del dataset dubbia)
+  q40acfaf0.webp: scritta o marchio sulla foto
   q40f66b4e.webp: scritta o marchio sulla foto
   q41022d85.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q410f971d.webp: il soggetto non si vede o non è quello giusto
   q412bb740.webp: il soggetto non si vede o non è quello giusto
   q4142cb4a.webp: doppione di un'altra foto del quiz
   q41882f2f.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q418ca8de.webp: scritta o marchio sulla foto
+  q41c7d08e.webp: vista al microscopio o disegno, non come si vede in campo
   q429fb0c3.webp: doppione di un'altra foto del quiz (stessa foto da EPPO e Bugwood)
+  q42be556e.webp: scritta o marchio sulla foto
+  q42d3effc.webp: scritta o marchio sulla foto
   q43099003.webp: il soggetto non si vede o non è quello giusto
   q432aae7b.webp: 'foglia di melanzana su fondo bianco: sintomo non visibile o diverso dall''etichetta del dataset'
   q43a7412e.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   q43f40450.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   q44085def.webp: vista al microscopio o disegno, non come si vede in campo
+  q44360e2f.webp: scritta o marchio sulla foto
   q445b4112.webp: il soggetto non si vede o non è quello giusto
+  q44accde0.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
   q44deacc6.webp: specie sbagliata (etichetta non corretta)
   q44ed73db.webp: scritta o marchio sulla foto
   q44f59402.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
+  q44fe21db.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
   q45212a79.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
+  q45415c2d.webp: scritta, marchio o figura composta
+  q45e2a921.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
+  q45e97cc2.webp: scritta o marchio sulla foto
+  q4608ba9a.webp: scritta o marchio sulla foto
+  q4609ba2d.webp: scritta o marchio sulla foto
   q4624a11d.webp: il sintomo non si vede (pianta lontana o senza segni)
   q462ccd5f.webp: il soggetto non si vede o non è quello giusto
+  q4665d02f.webp: il soggetto non si vede o non è quello giusto
   q466f43f2.webp: scritta o marchio sulla foto
   q46b615aa.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   q46f3b82d.webp: vista al microscopio o disegno, non come si vede in campo
+  q472d7e28.webp: scritta o marchio sulla foto
+  q4739406d.webp: scritta o marchio sulla foto
   q474ec358.webp: scritta o marchio sulla foto
+  q47645dc8.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
   q4790cda2.webp: il soggetto non si vede o non è quello giusto
   q47e20b76.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
   q47ff4797.webp: il sintomo non si vede (pianta lontana o senza segni)
   q481dfa48.webp: il sintomo non si vede (pianta lontana o senza segni)
   q4890286c.webp: scritta o marchio sulla foto
+  q489f1144.webp: specie sbagliata (etichetta di IP102 non corretta)
+  q48dd0d87.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
+  q49244178.webp: scritta o marchio sulla foto
   q496299c3.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
+  q49c52589.webp: scritta o marchio sulla foto
   q49cf6b72.webp: vista al microscopio o disegno, non come si vede in campo
   q4a193119.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
+  q4a39aa53.webp: scritta, marchio o figura composta
+  q4aa0eec6.webp: vista al microscopio o disegno, non come si vede in campo
   q4b10eecb.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
+  q4b1f6060.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
+  q4b2c74b9.webp: scritta o marchio sulla foto
+  q4b5627ac.webp: scritta o marchio sulla foto
   q4b6e42c0.webp: il sintomo non si vede (pianta lontana o senza segni)
   q4b8dd067.webp: scritta o marchio sulla foto
+  q4bf8959b.webp: scritta, marchio o figura composta
   q4c4badbb.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
   q4c585ab5.webp: specie sbagliata (etichetta non corretta)
   q4c71ad13.webp: il sintomo non si vede (pianta lontana o senza segni)
   q4c8c3038.webp: pianta diversa da quella del nome
   q4c9ccaaf.webp: scritta o marchio sulla foto
+  q4cc97df8.webp: scritta o marchio sulla foto
+  q4ce03902.webp: scritta o marchio sulla foto
   q4cfe97d8.webp: vista al microscopio o disegno, non come si vede in campo
+  q4d5b030e.webp: scritta o marchio sulla foto
   q4dbf58c3.webp: scritta, marchio o didascalia sulla foto
+  q4dc46151.webp: scritta o marchio sulla foto
   q4dde5e59.webp: il sintomo non si vede (pianta lontana o senza segni)
   q4de364d6.webp: il sintomo non si vede (pianta lontana o senza segni)
   q4e19e4b4.webp: 'muffa vista al microscopio o fungo diverso: non come si vede in campo'
+  q4e7044d5.webp: vista al microscopio o disegno, non come si vede in campo
   q4e88a204.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
   q4eadd0b8.webp: 'paesaggio o pianta non riconoscibile: la coltura della domanda non si vede'
   q4ec85674.webp: 'foglia di melanzana su fondo bianco: sintomo non visibile o diverso dall''etichetta del dataset'
   q4ee49367.webp: il sintomo non si vede (pianta lontana o senza segni)
   q4ee9c246.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q4f1ce152.webp: scritta o marchio sulla foto
   q4f372283.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
+  q4f3aa667.webp: scritta o marchio sulla foto
+  q4f96f9a9.webp: scritta o marchio sulla foto
   q4f97d412.webp: vista al microscopio o disegno, non come si vede in campo
+  q4fbbc4fc.webp: scritta o marchio sulla foto
+  q4fd67d4a.webp: scritta o marchio sulla foto
+  q502c1113.webp: scritta o marchio sulla foto
   q502d7dc5.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q509f42f0.webp: specie sbagliata (etichetta di IP102 non corretta)
   q515af6e3.webp: scritta o marchio sulla foto
+  q5193e951.webp: scritta o marchio sulla foto
   q51bd61dc.webp: scritta, marchio o figura composta
   q51d27c02.webp: vista al microscopio o disegno, non come si vede in campo
   q520ed9b8.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q525ed6a3.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
   q52667ce7.webp: il soggetto non si vede o non è quello giusto
+  q5286b3b5.webp: scritta o marchio sulla foto
   q52ca5ece.webp: il sintomo non si vede (pianta lontana o senza segni)
   q5327761b.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
   q533f7cab.webp: vista al microscopio o disegno, non come si vede in campo
+  q53d46959.webp: scritta, marchio o figura composta
   q53f47e88.webp: vista al microscopio o disegno, non come si vede in campo
   q541170ba.webp: il soggetto non si vede o non è quello giusto
   q5421ab1c.webp: il soggetto non si vede o non è quello giusto
+  q545036f1.webp: scritta o marchio sulla foto
+  q547d381a.webp: il soggetto non si vede o non è quello giusto
+  q547e6b51.webp: vista al microscopio o disegno, non come si vede in campo
+  q5482bf1b.webp: scritta o marchio sulla foto
   q5493404f.webp: pianta diversa da quella del nome (non solanacea)
   q54e3a173.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q54e47c8e.webp: specie sbagliata (etichetta di IP102 non corretta)
+  q5546ff8e.webp: scritta o marchio sulla foto
   q55700b70.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q557ebb7e.webp: scritta o marchio sulla foto
+  q5588d096.webp: specie sbagliata (etichetta di IP102 non corretta)
+  q55a4153e.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
   q55bdefe8.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   q55d2cb37.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q560454b6.webp: scritta o marchio sulla foto
   q56125404.webp: vista al microscopio o disegno, non come si vede in campo
+  q5633e667.webp: il soggetto non si vede o non è quello giusto
   q56977e80.webp: doppione di un'altra foto del quiz
+  q56ba95c6.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
+  q56ee8043.webp: scritta o marchio sulla foto
   q571b818b.webp: scritta o marchio sulla foto
+  q57595408.webp: scritta o marchio sulla foto
   q5784f5b6.webp: pianta diversa da quella del nome (non solanacea)
   q57b05d5e.webp: figura con frecce o lettere, non una foto di campo
+  q57bfcff6.webp: il soggetto non si vede o non è quello giusto
+  q581b34f9.webp: vista al microscopio o disegno, non come si vede in campo
   q583c003a.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
   q58d65546.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q59308e23.webp: scritta o marchio sulla foto
   q5952513d.webp: il sintomo non si vede (pianta lontana o senza segni)
   q59d2df4f.webp: il soggetto non si vede o non è quello giusto
   q5a34efe1.webp: il soggetto non si vede o non è quello giusto
+  q5a68992d.webp: scritta o marchio sulla foto
   q5a7b25e5.webp: 'esemplare al microscopio sezionato o di fronte: non come si vede in campo'
   q5a8d61e8.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q5a91f767.webp: scritta o marchio sulla foto
   q5b4f65f9.webp: vista al microscopio o disegno, non come si vede in campo
   q5b70b8f3.webp: pianta diversa da quella del nome (non solanacea)
+  q5b85bf11.webp: il soggetto non si vede o non è quello giusto
+  q5bb44e68.webp: il soggetto non si vede o non è quello giusto
   q5c422e53.webp: specie sbagliata (etichetta di IP102 non corretta)
   q5c5d73da.webp: scritta, marchio o figura composta
   q5c78ef42.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
   q5cdb4345.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
+  q5ce6f27c.webp: scritta o marchio sulla foto
   q5d08fd7c.webp: il soggetto non si vede o non è quello giusto
+  q5d0c8537.webp: scritta, marchio o figura composta
   q5d1badf0.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q5d4a54cd.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
+  q5e2eaef8.webp: scritta o marchio sulla foto
+  q5e36b9f0.webp: scritta o marchio sulla foto
+  q5e519c2a.webp: scritta o marchio sulla foto
+  q5ea3162e.webp: scritta o marchio sulla foto
   q5eaf971c.webp: il soggetto non si vede o non è quello giusto
   q5f7095ca.webp: vista al microscopio o disegno, non come si vede in campo
   q5f728627.webp: il sintomo non si vede (pianta lontana o senza segni)
   q5f7ebce3.webp: scritta, marchio o figura composta
   q5fe36eb3.webp: pianta diversa da quella del nome (foglia di vite, non di melo)
+  q5ffe7286.webp: scritta o marchio sulla foto
   q600973ef.webp: vista al microscopio o disegno, non come si vede in campo
   q6019baa4.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
   q6021dec9.webp: vista al microscopio o disegno, non come si vede in campo
+  q60419290.webp: scritta o marchio sulla foto
   q604634bb.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   q6077d82d.webp: sintomo non visibile o diverso da quello della domanda (etichetta del dataset dubbia)
   q60d07852.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
+  q60e672c3.webp: scritta, marchio o figura composta
+  q60f09630.webp: specie sbagliata (etichetta di IP102 non corretta)
+  q6151b907.webp: specie sbagliata (etichetta di IP102 non corretta)
   q61533054.webp: pianta diversa da quella del nome (non solanacea)
+  q61a0bd5a.webp: scritta o marchio sulla foto
+  q61be7ddb.webp: scritta o marchio sulla foto
   q61d9be17.webp: vista al microscopio o disegno, non come si vede in campo
+  q621e893e.webp: il soggetto non si vede o non è quello giusto
+  q623341ca.webp: scritta o marchio sulla foto
   q623e7e35.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q6283e64e.webp: scritta, marchio o figura composta
   q62d0e9b7.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q63141ac3.webp: scritta o marchio sulla foto
   q631d8dd2.webp: scritta, marchio o figura composta
   q63576798.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
+  q637914ac.webp: scritta o marchio sulla foto
+  q63ae61a9.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
+  q645fd8eb.webp: il soggetto non si vede o non è quello giusto
   q6464f216.webp: vista al microscopio o disegno, non come si vede in campo
   q648ccdda.webp: pianta diversa da quella del nome (vite americana/ampelopsis, non vite)
   q649b7eef.webp: il sintomo non si vede (pianta lontana o senza segni)
   q64a96908.webp: doppione con scritta in sovraimpressione
   q64b175e0.webp: scritta o marchio sulla foto
+  q64da87e8.webp: scritta o marchio sulla foto
   q64ece45e.webp: la domanda chiede l'adulto ma la foto mostra la larva o solo i danni
   q64fc7e82.webp: il soggetto non si vede o non è quello giusto
+  q6586698b.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
+  q65d063a6.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
   q65efd7f1.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q65f5866b.webp: il soggetto non si vede o non è quello giusto
   q6618c25b.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   q664e4164.webp: il soggetto non si vede o non è quello giusto
   q666c69bf.webp: vista al microscopio o disegno, non come si vede in campo
   q66735c50.webp: il soggetto non si vede o non è quello giusto
   q66a45990.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q66dc3779.webp: scritta o marchio sulla foto
+  q671c6cba.webp: scritta o marchio sulla foto
   q67306e9d.webp: scritta o marchio sulla foto
   q6735d05a.webp: sintomo non visibile o diverso da quello della domanda (etichetta del dataset dubbia)
+  q673ccd36.webp: scritta o marchio sulla foto
+  q68054e41.webp: scritta o marchio sulla foto
+  q684646b9.webp: scritta o marchio sulla foto
   q68bd1ec1.webp: 'muffa vista al microscopio o fungo diverso: non come si vede in campo'
+  q68c9c203.webp: scritta o marchio sulla foto
+  q68f02e9a.webp: scritta o marchio sulla foto
+  q68f680ed.webp: scritta o marchio sulla foto
   q691e1f37.webp: il sintomo non si vede (pianta lontana o senza segni)
   q691f6212.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
     corpo intero'
+  q69538717.webp: scritta o marchio sulla foto
   q696f0d44.webp: doppione di un'altra foto del quiz (stessa foto da EPPO e Bugwood)
   q69e22aab.webp: scritta o marchio sulla foto
   q6a1adee3.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
   q6a540454.webp: il soggetto non si vede o non è quello giusto
   q6a80890e.webp: vista al microscopio o disegno, non come si vede in campo
+  q6a9ee284.webp: scritta, marchio o figura composta
+  q6ab0b5dc.webp: scritta o marchio sulla foto
   q6ad074ee.webp: figura con frecce o lettere, non una foto di campo
+  q6ad783b1.webp: scritta o marchio sulla foto
   q6ae4dc06.webp: pianta diversa da quella del nome (non solanacea)
   q6b086e67.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q6b89ab7a.webp: scritta o marchio sulla foto
+  q6bac6316.webp: scritta o marchio sulla foto
+  q6bd723ed.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
   q6c284728.webp: 'paesaggio o pianta non riconoscibile: la coltura della domanda non si vede'
+  q6c3d43bd.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
   q6c8b760f.webp: scritta, marchio o figura composta
+  q6c901d17.webp: scritta o marchio sulla foto
+  q6cad85ac.webp: scritta o marchio sulla foto
   q6cb3d358.webp: il sintomo non si vede (pianta lontana o senza segni)
   q6ce38495.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q6ce86088.webp: scritta o marchio sulla foto
   q6d354e63.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q6d5e5204.webp: specie sbagliata (etichetta di IP102 non corretta)
   q6d63be8e.webp: il sintomo non si vede (pianta lontana o senza segni)
   q6d8b71c3.webp: pianta diversa da quella del nome (non solanacea)
+  q6dcaafd8.webp: il soggetto non si vede o non è quello giusto
   q6e9fbc98.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   q6ea0c806.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q6ece83c8.webp: il sintomo non si vede (pianta lontana o senza segni)
   q6ede878c.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
+  q6eead366.webp: scritta, marchio o figura composta
   q6eec25d6.webp: il soggetto non si vede o non è quello giusto
   q6f5d3be6.webp: etichetta generica (malattie fungine) su una foglia con peronospora
+  q6ff2cd1a.webp: scritta o marchio sulla foto
+  q6ffe4094.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
   q705ba1f4.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
   q705cfd9a.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   q706c88df.webp: scritta o marchio sulla foto
   q71762527.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
   q71c31b6e.webp: insetto o stadio diverso da quello della domanda (etichetta di IP102 dubbia)
   q71e273c8.webp: 'foglia di melanzana su fondo bianco: sintomo non visibile o diverso dall''etichetta del dataset'
+  q71f27b61.webp: scritta, marchio o figura composta
   q720ed864.webp: scritta o marchio sulla foto
   q7222c582.webp: insetto o stadio diverso da quello della domanda (etichetta di IP102 dubbia)
   q72b56fbb.webp: il sintomo non si vede (pianta lontana o senza segni)
@@ -386,11 +622,17 @@ esclusi:
   q73852e62.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
   q73881231.webp: scritta, marchio o didascalia sulla foto
   q739e6bba.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
+  q73bd3a36.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
   q73d3da48.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
   q741d91ee.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q743ca74f.webp: vista al microscopio o disegno, non come si vede in campo
   q7491deea.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
   q74c4c822.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
+  q74ebeb0c.webp: scritta o marchio sulla foto
+  q7520e262.webp: scritta o marchio sulla foto
+  q7526a8e1.webp: scritta o marchio sulla foto
   q752eb2f1.webp: vista al microscopio o disegno, non come si vede in campo
+  q75e1a81d.webp: il soggetto non si vede o non è quello giusto
   q75e6e102.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
   q75f4a22e.webp: il sintomo non si vede (pianta lontana o senza segni)
   q76249444.webp: il soggetto non si vede o non è quello giusto
@@ -401,17 +643,32 @@ esclusi:
   q77c0c776.webp: doppione di un'altra foto del quiz
   q77e1ecbe.webp: pianta diversa da quella del nome (non solanacea)
   q77e24373.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
+  q77e6bae6.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
+  q77eaeb7a.webp: scritta o marchio sulla foto
   q77f292a8.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
   q77f6cfab.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q7895cac6.webp: scritta o marchio sulla foto
   q78cabe6a.webp: il sintomo non si vede (pianta lontana o senza segni)
   q78dfa100.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
+  q78ef5a85.webp: specie sbagliata (etichetta di IP102 non corretta)
+  q7939e838.webp: scritta o marchio sulla foto
+  q7992b63d.webp: scritta o marchio sulla foto
+  q79e3dacd.webp: scritta o marchio sulla foto
+  q7a428a79.webp: scritta o marchio sulla foto
   q7abe3d31.webp: specie sbagliata (etichetta di IP102 non corretta)
+  q7acb1760.webp: scritta o marchio sulla foto
+  q7af0e412.webp: scritta o marchio sulla foto
   q7b147556.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
+  q7b564f19.webp: scritta o marchio sulla foto
+  q7baa57f7.webp: scritta, marchio o figura composta
   q7bb30ae5.webp: marciume diverso dalla malattia della domanda
+  q7c19ad69.webp: scritta o marchio sulla foto
   q7c71b19b.webp: scritta, marchio o didascalia sulla foto
+  q7cb75715.webp: scritta o marchio sulla foto
   q7ccf9c1b.webp: 'paesaggio o pianta non riconoscibile: la coltura della domanda non si vede'
   q7cec05d8.webp: il soggetto non si vede o non è quello giusto
   q7cfa8e4a.webp: 'falena piccola e sfocata su un muro: non si riconosce'
+  q7d2d7b5b.webp: scritta o marchio sulla foto
   q7d40e1c7.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
     corpo intero'
   q7d553e1f.webp: scritta o marchio sulla foto
@@ -419,55 +676,93 @@ esclusi:
   q7d949038.webp: il sintomo non si vede (pianta lontana o senza segni)
   q7d966ceb.webp: sintomo non visibile o diverso da quello della domanda (etichetta del dataset dubbia)
   q7dc72d3b.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
+  q7de8803d.webp: il soggetto non si vede o non è quello giusto
+  q7ecdd7e2.webp: scritta, marchio o figura composta
+  q7ee9655c.webp: scritta o marchio sulla foto
+  q7f594533.webp: scritta o marchio sulla foto
+  q7f9043a8.webp: scritta o marchio sulla foto
   q7fbcb880.webp: il soggetto non si vede o non è quello giusto
   q800932ca.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   q800f25ed.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
+  q8070a71c.webp: scritta o marchio sulla foto
+  q80728308.webp: scritta o marchio sulla foto
   q80db798c.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
     corpo intero'
+  q80ffe69d.webp: scritta o marchio sulla foto
+  q81074073.webp: scritta o marchio sulla foto
   q8199090b.webp: il sintomo non si vede (pianta lontana o senza segni)
   q819af46a.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
     corpo intero'
   q81bb1d93.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
   q81c40284.webp: il soggetto non si vede o non è quello giusto
+  q81dc7c76.webp: scritta o marchio sulla foto
   q822ae455.webp: specie sbagliata (etichetta di IP102 non corretta)
   q826b8a06.webp: il soggetto non si vede o non è quello giusto
+  q82fe3e43.webp: scritta o marchio sulla foto
+  q835f2a0e.webp: scritta o marchio sulla foto
   q83af1e1b.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
+  q83c3c2e1.webp: specie sbagliata (etichetta di IP102 non corretta)
   q83e273b6.webp: il soggetto non si vede o non è quello giusto
   q840d6d99.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
     corpo intero'
+  q8413e688.webp: scritta o marchio sulla foto
   q8447f884.webp: sintomo non visibile o diverso da quello della domanda (etichetta del dataset dubbia)
   q8449c6d6.webp: vista al microscopio o disegno, non come si vede in campo
+  q844d10a3.webp: scritta o marchio sulla foto
+  q8499f83b.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
+  q84b0c002.webp: il soggetto non si vede o non è quello giusto
   q84bc8e1c.webp: il soggetto non si vede o non è quello giusto
   q84d7a7b1.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
+  q84dd3363.webp: scritta, marchio o figura composta
   q851a3ee1.webp: il sintomo non si vede (pianta lontana o senza segni)
   q8594573d.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q85d319cb.webp: scritta, marchio o figura composta
   q8604d5a7.webp: scritta, marchio o didascalia sulla foto
   q866e301d.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
   q867f1f09.webp: specie sbagliata (etichetta di IP102 non corretta)
   q86c3683f.webp: scritta, marchio o figura composta
+  q872552ad.webp: scritta o marchio sulla foto
+  q886f2474.webp: scritta o marchio sulla foto
+  q889fb5a6.webp: specie sbagliata (etichetta di IP102 non corretta)
   q88ad4687.webp: il sintomo non si vede (pianta lontana o senza segni)
   q88c04707.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
     corpo intero'
+  q88ca6de3.webp: scritta o marchio sulla foto
   q88dd881e.webp: pianta diversa da quella del nome (vite americana/ampelopsis, non vite)
+  q88ec22b2.webp: doppione di un'altra foto del quiz
+  q891ed7d6.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
   q8983eac6.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
   q89926e55.webp: il sintomo non si vede (pianta lontana o senza segni)
   q8b8b557a.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   q8bd15fe1.webp: 'foglia di melanzana su fondo bianco: sintomo non visibile o diverso dall''etichetta del dataset'
   q8bf05124.webp: scritta, marchio o didascalia sulla foto
+  q8c4afa5a.webp: specie sbagliata (etichetta di IP102 non corretta)
   q8c7a242a.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   q8cab3da2.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
+  q8cacc0c0.webp: scritta o marchio sulla foto
+  q8cae6bbd.webp: il soggetto non si vede o non è quello giusto
   q8cd3ed2b.webp: specie sbagliata (etichetta non corretta)
   q8d0c5c68.webp: scritta, marchio o didascalia sulla foto
+  q8d156c06.webp: scritta o marchio sulla foto
   q8d3b5302.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   q8d42d585.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
   q8d721852.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q8d973aa0.webp: scritta o marchio sulla foto
+  q8da4878f.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
   q8db4244f.webp: vista al microscopio o disegno, non come si vede in campo
+  q8dc76186.webp: scritta o marchio sulla foto
+  q8de204c8.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
+  q8e08789a.webp: scritta, marchio o figura composta
   q8e19f0b4.webp: il soggetto non si vede o non è quello giusto
   q8e2a64b4.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
   q8e921579.webp: vista al microscopio o disegno, non come si vede in campo
   q8e9c9515.webp: foglia di pomodoro (o vite) in una domanda su un'altra coltura
   q8ea1cd9b.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
+  q8ea377b3.webp: scritta o marchio sulla foto
+  q8ffdadc7.webp: scritta o marchio sulla foto
   q90180ff0.webp: il soggetto non si vede o non è quello giusto
+  q90a36a17.webp: scritta o marchio sulla foto
+  q90d0a316.webp: scritta o marchio sulla foto
   q90d756e1.webp: vista al microscopio o disegno, non come si vede in campo
   q90dbcf54.webp: doppione di un'altra foto del quiz
   q9122afda.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
@@ -475,30 +770,44 @@ esclusi:
   q91e17c3b.webp: il sintomo non si vede (pianta lontana o senza segni)
   q91e2635d.webp: il sintomo non si vede (pianta lontana o senza segni)
   q925a3ce1.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
+  q92b9f021.webp: scritta, marchio o figura composta
   q93142cc5.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
   q931ea0f2.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
   q9349e7af.webp: il sintomo non si vede (pianta lontana o senza segni)
   q935b9604.webp: il sintomo non si vede (pianta lontana o senza segni)
   q93cde5c1.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
+  q942770b8.webp: specie sbagliata (etichetta di IP102 non corretta)
   q943dfb1f.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q95162b26.webp: scritta o marchio sulla foto
   q9546d98c.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
   q9568431c.webp: sintomo non visibile o diverso da quello della domanda (etichetta del dataset dubbia)
   q957b5b77.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
+  q95ad54c1.webp: scritta, marchio o figura composta
   q95d3b8e1.webp: scritta, marchio o didascalia sulla foto
+  q9623fead.webp: scritta o marchio sulla foto
   q966fe434.webp: vista al microscopio o disegno, non come si vede in campo
   q96862afb.webp: il soggetto non si vede o non è quello giusto
+  q968a6467.webp: scritta o marchio sulla foto
+  q96d14a90.webp: scritta o marchio sulla foto
   q970619ba.webp: insetto o stadio diverso da quello della domanda (etichetta di IP102 dubbia)
   q972decec.webp: il sintomo non si vede (pianta lontana o senza segni)
   q97e0ebd8.webp: doppione di un'altra foto del quiz
+  q983af238.webp: scritta o marchio sulla foto
   q98467693.webp: il soggetto non si vede o non è quello giusto
   q985b4537.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
   q9908046b.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
+  q9908f314.webp: scritta o marchio sulla foto
+  q990bf6cd.webp: vista al microscopio o disegno, non come si vede in campo
   q991c98ea.webp: vista al microscopio o disegno, non come si vede in campo
+  q999990a2.webp: scritta o marchio sulla foto
+  q99acba99.webp: specie sbagliata (etichetta di IP102 non corretta)
   q9a064b83.webp: il sintomo non si vede (pianta lontana o senza segni)
   q9a31bf2e.webp: il sintomo non si vede (pianta lontana o senza segni)
   q9a381ebd.webp: scritta o marchio sulla foto
   q9a9235e5.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
+  q9b33a284.webp: doppione di un'altra foto del quiz
   q9b66701b.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
+  q9b6a75a6.webp: vista al microscopio o disegno, non come si vede in campo
   q9cc83490.webp: vista al microscopio o disegno, non come si vede in campo
   q9cf0c592.webp: il sintomo non si vede (pianta lontana o senza segni)
   q9cf87abc.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
@@ -506,106 +815,191 @@ esclusi:
   q9d5a39d6.webp: il sintomo non si vede (pianta lontana o senza segni)
   q9d76262d.webp: scritta, marchio o figura composta
   q9da1d372.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
+  q9dc6c705.webp: scritta, marchio o figura composta
   q9e97abb7.webp: scritta o marchio sulla foto
   q9e9e6d7a.webp: il sintomo non si vede (pianta lontana o senza segni)
   q9eb1ddf2.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
+  q9f07742a.webp: vista al microscopio o disegno, non come si vede in campo
   q9f0ec1b7.webp: il sintomo non si vede (pianta lontana o senza segni)
+  q9f34b1f1.webp: scritta o marchio sulla foto
   q9f8bc8e4.webp: 'esemplare al microscopio sezionato o di fronte: non come si vede in campo'
+  qa038490d.webp: scritta, marchio o figura composta
   qa05d91b1.webp: 'fumaggine su alberi di bosco al buio: poco visibile'
+  qa06a1969.webp: scritta o marchio sulla foto
   qa0774fe1.webp: specie sbagliata (etichetta di IP102 non corretta)
   qa107c9a5.webp: vista al microscopio o disegno, non come si vede in campo
+  qa10b0b15.webp: scritta o marchio sulla foto
   qa171674d.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
+  qa1883794.webp: scritta o marchio sulla foto
+  qa18b5014.webp: scritta o marchio sulla foto
   qa198530c.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
   qa19f06a2.webp: il sintomo non si vede (pianta lontana o senza segni)
   qa19f6047.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
   qa21b687a.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
   qa2429144.webp: vista al microscopio o disegno, non come si vede in campo
+  qa278c29b.webp: specie sbagliata (etichetta di IP102 non corretta)
+  qa2a67a4e.webp: scritta o marchio sulla foto
   qa2dd6a73.webp: pianta diversa da quella del nome (non solanacea)
   qa2ebe154.webp: vista al microscopio o disegno, non come si vede in campo
   qa3049e98.webp: il soggetto non si vede o non è quello giusto
   qa3183332.webp: pianta diversa da quella del nome
+  qa37a059b.webp: scritta o marchio sulla foto
+  qa38100b8.webp: scritta o marchio sulla foto
   qa382797a.webp: il sintomo non si vede (pianta lontana o senza segni)
+  qa3b42a83.webp: specie sbagliata (etichetta di IP102 non corretta)
+  qa3dbd0f7.webp: scritta o marchio sulla foto
   qa3e59a64.webp: il sintomo non si vede (pianta lontana o senza segni)
   qa3ed6015.webp: vista al microscopio o disegno, non come si vede in campo
+  qa43c7feb.webp: scritta o marchio sulla foto
+  qa44fc1c4.webp: scritta o marchio sulla foto
+  qa469d7f5.webp: scritta o marchio sulla foto
   qa490f68b.webp: il soggetto non si vede o non è quello giusto
   qa4ab087e.webp: scritta, marchio o figura composta
   qa5680bf6.webp: il soggetto non si vede o non è quello giusto
+  qa5694a78.webp: scritta o marchio sulla foto
   qa577fccb.webp: 'foglia di melanzana su fondo bianco: sintomo non visibile o diverso dall''etichetta del dataset'
+  qa58eb0ec.webp: vista al microscopio o disegno, non come si vede in campo
   qa5d093e7.webp: il sintomo non si vede (pianta lontana o senza segni)
+  qa5efd7e1.webp: scritta o marchio sulla foto
+  qa63cb8e3.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
   qa67af9b1.webp: scritta o marchio sulla foto
+  qa6b8327d.webp: scritta o marchio sulla foto
+  qa6cb534c.webp: scritta o marchio sulla foto
+  qa712356c.webp: doppione di un'altra foto del quiz
   qa72ddee2.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
   qa7b3701a.webp: il sintomo non si vede (pianta lontana o senza segni)
   qa7d69bc0.webp: specie sbagliata (etichetta di IP102 non corretta)
+  qa7e45e84.webp: specie sbagliata (etichetta di IP102 non corretta)
   qa8276804.webp: vista al microscopio o disegno, non come si vede in campo
   qa8827c12.webp: il soggetto non si vede o non è quello giusto
   qa8a17615.webp: il sintomo non si vede (pianta lontana o senza segni)
   qa8a50eec.webp: il soggetto non si vede o non è quello giusto
+  qa8ccdacf.webp: scritta, marchio o figura composta
+  qa906418f.webp: il soggetto non si vede o non è quello giusto
+  qa91bcfcc.webp: scritta o marchio sulla foto
   qa929d1e1.webp: il sintomo non si vede (pianta lontana o senza segni)
   qa936c6d7.webp: scritta o marchio sulla foto
   qa94562ec.webp: il sintomo non si vede (pianta lontana o senza segni)
   qa96b6d1e.webp: il soggetto non si vede o non è quello giusto
   qa9a1cd16.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
   qa9d87f1c.webp: il soggetto non si vede o non è quello giusto
+  qa9e3b763.webp: scritta o marchio sulla foto
   qaa01e492.webp: il sintomo non si vede (pianta lontana o senza segni)
+  qaa7d65cf.webp: scritta, marchio o figura composta
   qabfdb1ab.webp: il soggetto non si vede o non è quello giusto
   qac5b6f51.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
+  qaccf8528.webp: scritta o marchio sulla foto
   qad524d08.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
+  qadbe401b.webp: specie sbagliata (etichetta di IP102 non corretta)
+  qadcddbd9.webp: scritta o marchio sulla foto
+  qade3e6ff.webp: il soggetto non si vede o non è quello giusto
   qae25d107.webp: scritta, marchio o didascalia sulla foto
+  qae552ab5.webp: scritta o marchio sulla foto
   qaeaf961a.webp: il sintomo non si vede (pianta lontana o senza segni)
   qaedf90b6.webp: vista al microscopio o disegno, non come si vede in campo
   qaee16cf2.webp: specie sbagliata (etichetta non corretta)
   qaf38fef2.webp: sintomo diverso da quello della domanda (etichetta del dataset dubbia)
+  qaf63586e.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
   qaf6a77bd.webp: il soggetto non si vede o non è quello giusto
   qaf7ddd05.webp: foglia di pomodoro (o vite) in una domanda su un'altra coltura
+  qaf9b0b89.webp: scritta o marchio sulla foto
   qaff6f595.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
   qb09b590d.webp: vista al microscopio o disegno, non come si vede in campo
+  qb09e7672.webp: scritta o marchio sulla foto
   qb0d38283.webp: scritta o marchio sulla foto
+  qb0fe36d2.webp: scritta o marchio sulla foto
+  qb1619847.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
+  qb1fa4825.webp: scritta, marchio o figura composta
+  qb2106b62.webp: vista al microscopio o disegno, non come si vede in campo
   qb2719be7.webp: il soggetto non si vede o non è quello giusto
+  qb29c84e8.webp: scritta o marchio sulla foto
+  qb2b37e15.webp: scritta o marchio sulla foto
+  qb2fb5547.webp: scritta o marchio sulla foto
   qb305c331.webp: scritta o marchio sulla foto
+  qb3073c83.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
+  qb3376d91.webp: scritta o marchio sulla foto
   qb3825c84.webp: vista al microscopio o disegno, non come si vede in campo
+  qb387886d.webp: scritta, marchio o figura composta
+  qb39115d2.webp: scritta, marchio o figura composta
+  qb3b72064.webp: il soggetto non si vede o non è quello giusto
   qb422c083.webp: pianta diversa da quella del nome
+  qb423e3c3.webp: doppione di un'altra foto del quiz
   qb43c01df.webp: vista al microscopio o disegno, non come si vede in campo
+  qb50b427f.webp: vista al microscopio o disegno, non come si vede in campo
   qb52ae43f.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
   qb5ff77bf.webp: il soggetto non si vede o non è quello giusto
   qb619a82e.webp: il soggetto non si vede o non è quello giusto
+  qb64a90fd.webp: figura con frecce o lettere, non una foto di campo
+  qb653548a.webp: scritta o marchio sulla foto
   qb76bada8.webp: il soggetto non si vede o non è quello giusto
   qb78e35fa.webp: specie sbagliata (etichetta di IP102 non corretta)
+  qb7b99565.webp: il soggetto non si vede o non è quello giusto
+  qb7c187e6.webp: il soggetto non si vede o non è quello giusto
   qb7e79f9b.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
+  qb7ef9ca4.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
   qb7f13b5e.webp: il sintomo non si vede (pianta lontana o senza segni)
   qb8a195e9.webp: specie sbagliata (etichetta non corretta)
+  qb8b3307b.webp: specie sbagliata (etichetta di IP102 non corretta)
   qb8ea9e47.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
   qb90e72ae.webp: foglia di pomodoro (o vite) in una domanda su un'altra coltura
   qb9283aad.webp: il soggetto non si vede o non è quello giusto
+  qb94c1c8f.webp: scritta o marchio sulla foto
   qb9754b1f.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
+  qb98756fd.webp: pianta diversa da quella del nome (Solanum selvatico con frutti gialli, non melanzana)
   qb99ad606.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
+  qb9b65644.webp: scritta o marchio sulla foto
   qb9f50575.webp: il sintomo non si vede (pianta lontana o senza segni)
+  qba5d07b5.webp: scritta o marchio sulla foto
   qba8fed46.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
+  qbaae274e.webp: scritta o marchio sulla foto
   qbad29512.webp: specie sbagliata (etichetta di IP102 non corretta)
+  qbb5c04c0.webp: scritta o marchio sulla foto
+  qbb91ef6b.webp: scritta o marchio sulla foto
+  qbb9dd2e4.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
+  qbc004eaa.webp: il soggetto non si vede o non è quello giusto
   qbc5dead8.webp: scritta o marchio sulla foto
   qbcdc8b01.webp: scritta o marchio sulla foto
   qbce3b562.webp: vista al microscopio o disegno, non come si vede in campo
   qbcfaddda.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
     corpo intero'
   qbd0b5ee2.webp: il sintomo non si vede (pianta lontana o senza segni)
+  qbd1b85e4.webp: scritta, marchio o figura composta
+  qbd25391f.webp: vista al microscopio o disegno, non come si vede in campo
+  qbd8e1403.webp: scritta o marchio sulla foto
+  qbd9c79b7.webp: doppione di un'altra foto del quiz
+  qbdc06d12.webp: scritta o marchio sulla foto
   qbdff84ec.webp: il sintomo non si vede (pianta lontana o senza segni)
   qbe1ef237.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
   qbf0163ce.webp: pianta diversa da quella del nome (non solanacea)
   qbf9fcdd7.webp: il soggetto non si vede o non è quello giusto
   qbfc8ce24.webp: vista al microscopio o disegno, non come si vede in campo
   qbff74133.webp: pianta diversa da quella del nome (frutti di arancio, non limoni)
+  qc013f818.webp: scritta o marchio sulla foto
   qc01aa773.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
+  qc02721b6.webp: scritta o marchio sulla foto
   qc05421e0.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
+  qc0a5873e.webp: scritta o marchio sulla foto
+  qc0a8a939.webp: scritta o marchio sulla foto
   qc0b7083f.webp: pianta diversa da quella del nome (rampicante con frutti tondi, non zucchina)
   qc0c49a9f.webp: sintomo non visibile o diverso da quello della domanda (etichetta del dataset dubbia)
   qc113fe27.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
   qc14031f4.webp: il soggetto non si vede o non è quello giusto
+  qc147ef8c.webp: scritta o marchio sulla foto
   qc151a4b5.webp: il sintomo non si vede (pianta lontana o senza segni)
+  qc15def42.webp: scritta o marchio sulla foto
   qc1cc0373.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
     corpo intero'
   qc1fcdeae.webp: vista al microscopio o disegno, non come si vede in campo
   qc21a000d.webp: pianta diversa da quella del nome (vite americana/ampelopsis, non vite)
+  qc2371763.webp: il soggetto non si vede o non è quello giusto
   qc25c86bb.webp: il sintomo non si vede (pianta lontana o senza segni)
+  qc263390c.webp: scritta o marchio sulla foto
+  qc307ea28.webp: scritta o marchio sulla foto
+  qc3219456.webp: scritta o marchio sulla foto
+  qc3399601.webp: vista al microscopio o disegno, non come si vede in campo
+  qc339f177.webp: scritta o marchio sulla foto
   qc340082f.webp: il sintomo non si vede (pianta lontana o senza segni)
+  qc398cfa8.webp: scritta o marchio sulla foto
   qc3ad1749.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
     corpo intero'
   qc3c756ed.webp: insetto o stadio diverso da quello della domanda (etichetta di IP102 dubbia)
@@ -616,12 +1010,16 @@ esclusi:
   qc47f7649.webp: il sintomo non si vede (pianta lontana o senza segni)
   qc4bc1a28.webp: il sintomo non si vede (pianta lontana o senza segni)
   qc4d4e4a5.webp: vista al microscopio o disegno, non come si vede in campo
+  qc4d9d498.webp: scritta o marchio sulla foto
+  qc4f3ac9b.webp: scritta, marchio o figura composta
   qc50599e6.webp: pianta diversa da quella del nome
+  qc50977e2.webp: scritta o marchio sulla foto
   qc523c22d.webp: sintomo non visibile o diverso da quello della domanda (etichetta del dataset dubbia)
   qc554704d.webp: il sintomo non si vede (pianta lontana o senza segni)
   qc55944fc.webp: il sintomo non si vede (pianta lontana o senza segni)
   qc57db459.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
   qc5c130ae.webp: pianta diversa da quella del nome (non solanacea)
+  qc5f6f451.webp: scritta o marchio sulla foto
   qc606f4bc.webp: insetto o stadio diverso da quello della domanda (etichetta di IP102 dubbia)
   qc60c4c48.webp: il soggetto non si vede o non è quello giusto
   qc61ba733.webp: insetto o stadio diverso da quello della domanda (etichetta di IP102 dubbia)
@@ -631,81 +1029,131 @@ esclusi:
   qc63bae49.webp: vista al microscopio o disegno, non come si vede in campo
   qc6f7c3ba.webp: il sintomo non si vede (pianta lontana o senza segni)
   qc79f15f0.webp: vista al microscopio o disegno, non come si vede in campo
+  qc7baab67.webp: scritta o marchio sulla foto
   qc7dff60f.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   qc80ba41d.webp: il sintomo non si vede (pianta lontana o senza segni)
+  qc82b7178.webp: scritta o marchio sulla foto
+  qc879b5cd.webp: figura con frecce o lettere, non una foto di campo
   qc8ad706b.webp: il sintomo non si vede (pianta lontana o senza segni)
   qc8c88a7c.webp: doppione di un'altra foto del quiz
+  qc9045975.webp: vista al microscopio o disegno, non come si vede in campo
   qc9247055.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
   qc928b4db.webp: specie sbagliata (etichetta di IP102 non corretta)
   qc999ca2a.webp: sintomo non visibile o diverso da quello della domanda (etichetta del dataset dubbia)
   qc9db4783.webp: scritta, marchio o didascalia sulla foto
+  qca199544.webp: scritta, marchio o figura composta
+  qca1a0768.webp: scritta o marchio sulla foto
   qca783323.webp: insetto o stadio diverso da quello della domanda (etichetta di IP102 dubbia)
+  qcaac26b8.webp: scritta o marchio sulla foto
   qcab899e2.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
   qcaf6d46f.webp: insetto o stadio diverso da quello della domanda (etichetta di IP102 dubbia)
+  qcaffeb0d.webp: scritta o marchio sulla foto
+  qcb28e18c.webp: specie sbagliata (etichetta di IP102 non corretta)
   qcb7cd52b.webp: il soggetto non si vede o non è quello giusto
   qcbd78dc5.webp: bruchi su una foglia nella domanda sulle carenze
   qcca23cd1.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
+  qccf260ea.webp: scritta o marchio sulla foto
   qcdbdada0.webp: il sintomo non si vede (pianta lontana o senza segni)
   qcdffae02.webp: scritta o marchio sulla foto
   qce756c4b.webp: il sintomo non si vede (pianta lontana o senza segni)
+  qce837017.webp: scritta o marchio sulla foto
   qce9f4f60.webp: vista al microscopio o disegno, non come si vede in campo
+  qcea17406.webp: scritta o marchio sulla foto
   qceba303d.webp: il sintomo non si vede (pianta lontana o senza segni)
+  qcebead06.webp: scritta o marchio sulla foto
+  qcf0bcaac.webp: scritta o marchio sulla foto
   qcf603dd7.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
     corpo intero'
+  qcfa8086a.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
   qcfc61253.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
   qcfd83209.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
   qcfee498c.webp: il sintomo non si vede (pianta lontana o senza segni)
   qd059a748.webp: specie sbagliata (etichetta di IP102 non corretta)
+  qd09f1989.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
+  qd0ac9f6e.webp: scritta o marchio sulla foto
+  qd136b568.webp: scritta o marchio sulla foto
   qd14a9e2c.webp: il sintomo non si vede (pianta lontana o senza segni)
   qd1524061.webp: il sintomo non si vede (pianta lontana o senza segni)
   qd1654ae2.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
+  qd19de0ce.webp: scritta o marchio sulla foto
   qd19e9c5b.webp: vista al microscopio o disegno, non come si vede in campo
+  qd1a383ae.webp: vista al microscopio o disegno, non come si vede in campo
   qd1e02861.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
   qd1e37345.webp: doppione di un'altra foto del quiz
+  qd1f052db.webp: scritta o marchio sulla foto
   qd22e87e0.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
+  qd24c0e0e.webp: scritta o marchio sulla foto
+  qd2a7dc09.webp: scritta o marchio sulla foto
   qd2abf53c.webp: il sintomo non si vede (pianta lontana o senza segni)
   qd2b3e0c1.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
   qd2d5e41e.webp: il sintomo non si vede (pianta lontana o senza segni)
   qd2fc10fa.webp: scritta o marchio sulla foto
   qd338cbdb.webp: il sintomo non si vede (pianta lontana o senza segni)
+  qd33b9309.webp: scritta o marchio sulla foto
+  qd36e6135.webp: il soggetto non si vede o non è quello giusto
+  qd4852454.webp: scritta o marchio sulla foto
+  qd4b1d46c.webp: scritta o marchio sulla foto
   qd4bf956c.webp: il soggetto non si vede o non è quello giusto
   qd4ce8369.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   qd5312359.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
   qd58ee852.webp: il soggetto non si vede o non è quello giusto
+  qd5c62b92.webp: scritta o marchio sulla foto
   qd6046cb5.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
   qd62fdc73.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
     corpo intero'
+  qd63caefc.webp: vista al microscopio o disegno, non come si vede in campo
   qd66bad41.webp: 'paesaggio o pianta non riconoscibile: la coltura della domanda non si vede'
   qd6a57506.webp: il sintomo non si vede (pianta lontana o senza segni)
+  qd6f60413.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
+  qd7079bff.webp: scritta o marchio sulla foto
   qd76def2c.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
   qd7cf54f5.webp: il sintomo non si vede (pianta lontana o senza segni)
   qd7fdcc27.webp: il soggetto non si vede o non è quello giusto
   qd8025829.webp: scritta, marchio o didascalia sulla foto
+  qd808c53b.webp: scritta o marchio sulla foto
   qd82bb234.webp: 'esemplare al microscopio sezionato o di fronte: non come si vede in campo'
+  qd87f7df1.webp: scritta o marchio sulla foto
   qd882ef07.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
   qd8ac7d17.webp: il sintomo non si vede (pianta lontana o senza segni)
   qd8c40016.webp: pianta diversa da quella del nome (non solanacea)
+  qd8d02c45.webp: scritta o marchio sulla foto
   qd8fc1184.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
+  qd9605341.webp: scritta o marchio sulla foto
+  qd967d8e9.webp: scritta o marchio sulla foto
+  qd969b1a1.webp: scritta o marchio sulla foto
+  qda2de509.webp: scritta o marchio sulla foto
   qda33d7ee.webp: scritta, marchio o figura composta
   qda6a38d8.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
   qdaebdf3d.webp: il sintomo non si vede (pianta lontana o senza segni)
   qdb14e043.webp: il soggetto non si vede o non è quello giusto
   qdbb56e5e.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
+  qdbf3b820.webp: scritta o marchio sulla foto
   qdbfbec26.webp: il soggetto non si vede o non è quello giusto
+  qdc05a8a3.webp: specie sbagliata (etichetta di IP102 non corretta)
   qdc228033.webp: il soggetto non si vede o non è quello giusto
   qdc56ba02.webp: il sintomo non si vede (pianta lontana o senza segni)
+  qdc698cc4.webp: scritta o marchio sulla foto
+  qdc75e1ed.webp: scritta o marchio sulla foto
   qdcb68d67.webp: sintomo non visibile o diverso da quello della domanda (etichetta del dataset dubbia)
+  qdcbb988e.webp: scritta o marchio sulla foto
   qdce6dc7d.webp: la domanda chiede l'adulto ma la foto mostra la larva o solo i danni
   qdd11924a.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
   qdd567121.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
   qdd92b503.webp: scritta, marchio o didascalia sulla foto
+  qdd966cbb.webp: scritta o marchio sulla foto
   qdddde3c3.webp: il sintomo non si vede (pianta lontana o senza segni)
   qddea1c62.webp: scritta, marchio o figura composta
+  qde00a1ca.webp: scritta, marchio o figura composta
   qde1042cc.webp: scritta o marchio sulla foto
+  qde2e0e78.webp: specie sbagliata (etichetta di IP102 non corretta)
   qde8cc99c.webp: il soggetto non si vede o non è quello giusto
+  qde985131.webp: specie sbagliata (etichetta di IP102 non corretta)
+  qdeceaefe.webp: scritta o marchio sulla foto
   qdf4cb86c.webp: vista al microscopio o disegno, non come si vede in campo
   qe00994a7.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   qe0120352.webp: il sintomo non si vede (pianta lontana o senza segni)
+  qe021e119.webp: scritta o marchio sulla foto
+  qe0402bab.webp: scritta o marchio sulla foto
   qe151c7b7.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
   qe1808096.webp: il sintomo non si vede (pianta lontana o senza segni)
   qe185e68a.webp: sintomo non visibile o diverso da quello della domanda (etichetta del dataset dubbia)
@@ -717,49 +1165,83 @@ esclusi:
   qe2c881db.webp: il sintomo non si vede (pianta lontana o senza segni)
   qe325eca4.webp: il soggetto non si vede o non è quello giusto
   qe37b0b5b.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
+  qe385ea4b.webp: scritta o marchio sulla foto
   qe3d8243f.webp: il sintomo non si vede (pianta lontana o senza segni)
   qe4069da1.webp: il soggetto non si vede o non è quello giusto
   qe40a2998.webp: specie sbagliata (etichetta di IP102 non corretta)
+  qe4217a68.webp: scritta o marchio sulla foto
+  qe45dbb98.webp: il soggetto non si vede o non è quello giusto
+  qe46f51be.webp: il soggetto non si vede o non è quello giusto
   qe473ab06.webp: il sintomo non si vede (pianta lontana o senza segni)
+  qe4ce5c53.webp: scritta o marchio sulla foto
   qe4d0121b.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
   qe4df0c26.webp: vista al microscopio o disegno, non come si vede in campo
   qe50d5a0c.webp: il sintomo non si vede (pianta lontana o senza segni)
   qe517c370.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
+  qe52fcd45.webp: scritta o marchio sulla foto
   qe533542c.webp: doppione di un'altra foto del quiz
   qe5ace3f2.webp: il sintomo non si vede (pianta lontana o senza segni)
   qe5af2e62.webp: vista al microscopio o disegno, non come si vede in campo
   qe6436041.webp: il sintomo non si vede (pianta lontana o senza segni)
+  qe65eb741.webp: scritta o marchio sulla foto
+  qe6660a88.webp: il soggetto non si vede o non è quello giusto
   qe67954f9.webp: il sintomo non si vede (pianta lontana o senza segni)
+  qe687014e.webp: scritta o marchio sulla foto
+  qe6b2eb44.webp: scritta o marchio sulla foto
+  qe6f4e938.webp: scritta o marchio sulla foto
+  qe78937a3.webp: scritta o marchio sulla foto
+  qe7b5c4c4.webp: scritta o marchio sulla foto
+  qe7b75e3b.webp: scritta o marchio sulla foto
+  qe7b95362.webp: scritta o marchio sulla foto
   qe7f740b0.webp: il soggetto non si vede o non è quello giusto
   qe7fbac94.webp: il sintomo non si vede (pianta lontana o senza segni)
   qe83f4db5.webp: uova di chiocciola, non l'insetto della domanda
   qe849a333.webp: pianta diversa da quella del nome (non solanacea)
   qe9340d79.webp: vista al microscopio o disegno, non come si vede in campo
   qe985abd7.webp: specie sbagliata (etichetta di IP102 non corretta)
+  qe9bc7a9f.webp: il soggetto non si vede o non è quello giusto
+  qe9d581bf.webp: specie sbagliata (etichetta di IP102 non corretta)
+  qea1f5171.webp: vista al microscopio o disegno, non come si vede in campo
   qea3b18b7.webp: il soggetto non si vede o non è quello giusto
   qea523287.webp: il sintomo non si vede (pianta lontana o senza segni)
+  qea88b602.webp: scritta o marchio sulla foto
   qea8f5c37.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
+  qeaefbd78.webp: specie sbagliata (etichetta di IP102 non corretta)
+  qeb1ad504.webp: scritta o marchio sulla foto
   qeb2e2dff.webp: il soggetto non si vede o non è quello giusto
+  qeb3e73d5.webp: scritta, marchio o figura composta
   qeb4ff5c3.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
     corpo intero'
   qeba88d59.webp: il sintomo non si vede (pianta lontana o senza segni)
+  qebb2b239.webp: scritta o marchio sulla foto
   qebc65a0b.webp: il sintomo non si vede (pianta lontana o senza segni)
   qebecfa67.webp: il sintomo non si vede (pianta lontana o senza segni)
   qebed4dc1.webp: doppione di un'altra foto del quiz
   qebfbb705.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
+  qec0498fc.webp: scritta o marchio sulla foto
   qec056352.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
+  qec0c3f45.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
   qec4aec50.webp: il sintomo non si vede (pianta lontana o senza segni)
   qec6918c8.webp: sintomo non visibile o diverso da quello della domanda (etichetta del dataset dubbia)
   qeca0bb73.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
+  qecafb754.webp: scritta o marchio sulla foto
+  qecb2b18e.webp: scritta o marchio sulla foto
   qecc316dd.webp: il sintomo non si vede (pianta lontana o senza segni)
   qed21084f.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
   qed40fd95.webp: il sintomo non si vede (pianta lontana o senza segni)
   qedb51663.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
+  qedd61457.webp: scritta o marchio sulla foto
+  qee2a7bb5.webp: scritta o marchio sulla foto
   qee4c1ca0.webp: il sintomo non si vede (pianta lontana o senza segni)
+  qee994bb7.webp: scritta o marchio sulla foto
+  qef0ec5d5.webp: scritta, marchio o figura composta
   qef0fc9ba.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
+  qef4449a3.webp: scritta o marchio sulla foto
   qef6c7fbb.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
   qef8dc662.webp: vista al microscopio o disegno, non come si vede in campo
   qefa620a4.webp: vista al microscopio o disegno, non come si vede in campo
+  qefb06390.webp: specie sbagliata (etichetta di IP102 non corretta)
+  qefb6ccff.webp: scritta o marchio sulla foto
   qefcc2225.webp: scritta o marchio sulla foto
   qf013a659.webp: il sintomo non si vede (pianta lontana o senza segni)
   qf0c7c050.webp: il sintomo non si vede (pianta lontana o senza segni)
@@ -768,55 +1250,86 @@ esclusi:
   qf149045d.webp: sintomo non visibile o diverso da quello della domanda (etichetta del dataset dubbia)
   qf1d115cc.webp: vista al microscopio o disegno, non come si vede in campo
   qf1f3fce7.webp: il soggetto non si vede o non è quello giusto
+  qf1f4a85a.webp: il soggetto non si vede o non è quello giusto
   qf20bdde3.webp: vista al microscopio o disegno, non come si vede in campo
+  qf27eb952.webp: scritta o marchio sulla foto
   qf2e06370.webp: il sintomo non si vede (pianta lontana o senza segni)
   qf389cb1a.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
   qf39c7b0f.webp: scritta o marchio sulla foto
   qf3bbee11.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
+  qf3e21360.webp: scritta o marchio sulla foto
+  qf4090058.webp: scritta o marchio sulla foto
   qf4558840.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
   qf47b5387.webp: il sintomo non si vede (pianta lontana o senza segni)
+  qf4d5570b.webp: scritta o marchio sulla foto
   qf4d7637c.webp: pianta diversa da quella del nome
+  qf4e7d223.webp: scritta o marchio sulla foto
+  qf50b34d7.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
   qf50e1ea3.webp: il sintomo non si vede (pianta lontana o senza segni)
+  qf53a4141.webp: scritta, marchio o figura composta
+  qf5841fcb.webp: scritta o marchio sulla foto
+  qf59050a7.webp: vista al microscopio o disegno, non come si vede in campo
+  qf63ae345.webp: scritta, marchio o figura composta
   qf69316f5.webp: il sintomo non si vede (pianta lontana o senza segni)
+  qf6f8fa71.webp: scritta o marchio sulla foto
   qf7057fcc.webp: il soggetto non si vede o non è quello giusto
   qf71c1575.webp: pianta diversa da quella del nome
   qf7573ec3.webp: il sintomo non si vede (pianta lontana o senza segni)
   qf775ddbc.webp: scritta o marchio sulla foto
+  qf7c6c1e9.webp: scritta, marchio o figura composta
   qf7e9120d.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   qf8262899.webp: 'pianta diversa da quella del nome (anemone, ospite alternativo: non susino)'
   qf8282bf3.webp: 'virus del mosaico del cetriolo fotografato su piante spontanee o ornamentali (viole, nandina): non un ortaggio'
   qf82c6f1b.webp: 'foglia di melanzana su fondo bianco: sintomo non visibile o diverso dall''etichetta del dataset'
   qf84051b2.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
+  qf85698f3.webp: scritta o marchio sulla foto
+  qf860ee92.webp: scritta o marchio sulla foto
   qf867a1a4.webp: il sintomo non si vede (pianta lontana o senza segni)
   qf87a90fe.webp: il sintomo non si vede (pianta lontana o senza segni)
   qf89645ab.webp: 'pianta diversa da quella del nome (tarassaco, lattuga selvatica: non cucurbitacee)'
+  qf8a1c946.webp: scritta o marchio sulla foto
   qf8b51d02.webp: 'pianta diversa da quella del nome (querce, aceri, platani americani: non olivo)'
   qf8bb7d59.webp: il sintomo non si vede (pianta lontana o senza segni)
   qf92d22af.webp: il sintomo non si vede (pianta lontana o senza segni)
   qf936fe48.webp: il sintomo non si vede (pianta lontana o senza segni)
   qf96f4d7b.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
   qf9a0ca33.webp: il soggetto non si vede o non è quello giusto
+  qf9d3f2a0.webp: il soggetto non si vede o non è quello giusto
   qfa1b2aec.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
     corpo intero'
+  qfa2d4497.webp: scritta o marchio sulla foto
   qfa31c4fd.webp: pianta diversa da quella del nome (vite americana/ampelopsis, non vite)
   qfa4d10a9.webp: il sintomo non si vede (pianta lontana o senza segni)
   qfa60c0bf.webp: il sintomo non si vede (pianta lontana o senza segni)
   qfa737f85.webp: scritta, marchio o figura composta
   qfa950ab0.webp: vista al microscopio o disegno, non come si vede in campo
+  qfab2d068.webp: scritta, marchio o figura composta
+  qfae9207d.webp: scritta o marchio sulla foto
+  qfaf01013.webp: scritta, marchio o figura composta
   qfb5aa70a.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
     corpo intero'
   qfb5b87f9.webp: vista al microscopio o disegno, non come si vede in campo
   qfbc55af3.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
   qfbefb762.webp: doppione di un'altra foto del quiz
+  qfbf59706.webp: scritta o marchio sulla foto
   qfc3938a4.webp: 'muffa vista al microscopio o fungo diverso: non come si vede in campo'
   qfc3da834.webp: vista al microscopio o disegno, non come si vede in campo
+  qfc7ce84e.webp: scritta o marchio sulla foto
+  qfc8e9a49.webp: scritta o marchio sulla foto
+  qfccbd45c.webp: scritta o marchio sulla foto
   qfd0a5911.webp: 'Alternaria solani su patata (foglie o tuberi): la domanda è sull''alternariosi del pomodoro'
   qfd4f2471.webp: sintomo non visibile o diverso da quello della domanda (etichetta del dataset dubbia)
+  qfd5b2d4b.webp: scritta o marchio sulla foto
   qfe12b694.webp: il sintomo non si vede (pianta lontana o senza segni)
+  qfe5074ef.webp: doppione di un'altra foto del quiz
   qfe5a1bbb.webp: pianta diversa da quella del nome (vite americana/ampelopsis, non vite)
   qfe6581dc.webp: il sintomo non si vede (pianta lontana o senza segni)
+  qfe8f09f8.webp: vista al microscopio o disegno, non come si vede in campo
   qfe9c7726.webp: il sintomo non si vede (pianta lontana o senza segni)
   qfec98690.webp: il sintomo non si vede (pianta lontana o senza segni)
   qfecd3ef9.webp: 'fleotribo: serie al microscopio dello stesso esemplare (parti del corpo, doppioni); restano due foto a
     corpo intero'
+  qfedd6276.webp: esemplare da collezione su fondo uniforme, non come si vede in campo
   qff3cfa77.webp: il soggetto non si vede o non è quello giusto
+  qff5896fe.webp: scritta, marchio o figura composta
+  qff74bb44.webp: scritta o marchio sulla foto

@@ -58,13 +58,13 @@ L'elenco dei dataset, con licenza e citazione, è in `configs/external_datasets.
 
 ## Quiz
 
-La scheda **Quiz** dell'app mostra una foto a caso e quattro risposte, una sola corretta. Le categorie sono colture, malattie e danni, insetti e acari, carenze, oppure tutte mescolate.
+La scheda **Quiz** dell'app mostra una foto a caso e cinque risposte (quattro nella versione con server), una sola corretta. Le categorie sono colture, malattie e danni, insetti e acari, carenze, oppure tutte mescolate.
 - Le foto vengono dai dataset scientifici usati per l'addestramento, con l'etichetta dei loro autori.
-- Le risposte sbagliate sono scelte tra le classi della stessa categoria; per le malattie, quando possibile, tra quelle della stessa coltura.
+- Le risposte sbagliate sono scelte tra le classi della stessa categoria; per le malattie, quando possibile, tra quelle della stessa coltura. Nell'app fino a tre di loro sono le specie che si confondono più spesso con quella giusta (secondo il modello), e dentro ogni specie tornano più spesso le foto su cui anche il modello esita (`configs/quiz_verifica.json`, `scripts/verifica_quiz.py`).
 - La risposta corretta resta sul server fino alla risposta, e l'immagine viene servita senza esporre il percorso del file.
 - Dopo la risposta compare la spiegazione dalla scheda: agente, sintomi, organi colpiti, avviso di laboratorio. Se la risposta è sbagliata, l'app spiega perché: come distinguere le malattie simili (`configs/quiz_tips.yaml`), causa diversa, sintomi a confronto.
 
-Nell'app del browser il quiz ha circa 8.250 foto, con **il Sud Italia e la Calabria in primo piano**. Escluse le domande di ripasso:
+Nell'app del browser il quiz ha circa 9.600 foto, con **il Sud Italia e la Calabria in primo piano**. Escluse le domande di ripasso:
 - 7 domande su 10 riguardano colture tipiche del Sud e della Calabria (olivo, agrumi, vite, pomodoro, peperone, melanzana, cipolla di Tropea, fico, fico d'India, melograno, kiwi, fragola), con le loro malattie e i loro insetti, e le specie scelte per la Calabria da iNaturalist ed EPPO;
 - 2 su 10 riguardano le altre colture e avversità del Disciplinare calabrese;
 - 1 su 10 riguarda il resto.
@@ -73,7 +73,16 @@ In ogni gruppo si sceglie prima la specie e poi la foto, così compaiono tutte l
 - fino a 30 foto per coltura, malattia o carenza da PlantDoc e dai dataset Project-AgML (CC BY 4.0);
 - circa 4.100 foto da iNaturalist, prima quelle scattate in Calabria e poi nel resto d'Italia (osservazioni con identificazione confermata dalla comunità, licenze CC0, CC BY o CC BY-NC, autore e link all'osservazione sotto ogni foto) di olivo, agrumi, vite e altre arboree, e di 44 insetti e 15 malattie citati nel Disciplinare, come mosca delle olive, cocciniglie degli agrumi, occhio di pavone e rogna dell'olivo (`configs/quiz_calabria.yaml`, `scripts/import_inat_quiz.py`);
 - per le specie del Sud con poche foto su iNaturalist (tripide dell'olivo, cicalina africana della vite, mal secco, antracnosi della vite, fumaggine, psilla del pero e altre) foto di Bugwood (CC BY-NC 3.0 US), dell'EPPO (uso didattico) e figure di articoli ad accesso aperto CC BY 4.0, verificate a vista (`scripts/import_quiz_extra.py`);
-- per gli insetti di IP102 (Wu et al. 2019, **solo per uso accademico**, indicato sotto ogni foto) 20 foto per quelli citati nel Disciplinare e 6 per gli altri.
+- per gli insetti di IP102 (Wu et al. 2019, **solo per uso accademico**, indicato sotto ogni foto) fino a 20 foto per quelli citati nel Disciplinare e 6 per gli altri.
+
+Tutte le foto sono state controllate: il modello dell'app le ha lette una per una e quelle dubbie (risposta giusta poco probabile, oppure un'altra specie molto probabile) sono state guardate a vista, come tutte le foto di IP102 rimaste. Ne sono state tolte circa 1.300 (`configs/quiz_esclusi.yaml`, con il motivo per ciascuna):
+- scritte, marchi e figure composte (circa 440), soprattutto nelle foto di IP102 prese dal web;
+- sintomo o soggetto non visibile: piante lontane, paesaggi, foglie senza segni (circa 340);
+- disegni, viste al microscopio ed esemplari da collezione su fondo uniforme (circa 180);
+- pianta, specie o sintomo sbagliati (circa 310): oidio delle cucurbitacee fotografato su tarassaco, Xylella su querce americane, ruggine del susino sull'anemone (l'ospite alternativo), virus del mosaico del cetriolo su viole e piante ornamentali, specie di IP102 con l'etichetta sbagliata;
+- doppioni.
+
+Al loro posto ci sono foto sull'ospite giusto, scelte da Bugwood ed EPPO in base alla pianta indicata nella scheda e guardate a vista: Xylella su olivo in Puglia, oidio su cucurbitacee, oidio di Leveillula su pomodoro e peperone, ruggine del susino su Prunus, virus del mosaico del cetriolo su ortaggi. Alle foto dell'EPPO si taglia la striscia in basso con il nome scientifico, che dava la risposta. Una foto di IP102 tolta non viene sostituita con un'altra mai guardata: la specie resta con meno foto.
 
 Le risposte sbagliate tornano più spesso (4 domande su 10 sono di ripasso) finché non si risponde giusto. Dopo ogni domanda su malattie e insetti c'è una scheda in sintesi: nome scientifico, ordine e famiglia, causa, colture, se serve il laboratorio, se è regolamentato, dove compare nelle norme di difesa della Calabria. Le foto già viste tornano solo dopo aver visto tutte le altre. Per radici, tuberi e bulbi non sono stati trovati dataset ripubblicabili: servono le foto raccolte con l'app.
 
@@ -153,7 +162,7 @@ con il riepilogo, che una persona controlla prima di pubblicare.
 
 `index.html` e la cartella `app/` sono l'app statica pubblicata su GitHub Pages:
 - lettori di coltura, malattia e carenze con ONNX Runtime Web (modello quantizzato a 8 bit per canale, circa 146 MB, accuratezza uguale al modello pieno sulle foto di test; malattie e insetti usano anche BioCLIP, e ogni lettore è la media calibrata di 2 lettori distillati da un insieme più grande, vedi docs/miglioramento.md);
-- quiz con circa 10.500 foto da PlantDoc, Project-AgML (CC BY o MIT), iNaturalist (CC0, CC BY, CC BY-NC, con autore) e IP102 (solo uso accademico), Sud Italia e Calabria in primo piano;
+- quiz con circa 9.600 foto controllate a vista da PlantDoc, Project-AgML (CC BY o MIT), iNaturalist (CC0, CC BY, CC BY-NC, con autore) e IP102 (solo uso accademico), Sud Italia e Calabria in primo piano;
 - consigli di difesa con i prodotti Gowan e botte con il catalogo: regole e calcolatore verificati dai test (`tests/test_consigli.py`, `tests/test_sprayer.py`, `tests/test_webapp.py`);
 - il lettore degli insetti non è incluso, perché IP102 è concesso solo per uso accademico;
 - contributi: l'agronomo corregge il risultato, la foto resta nel telefono e si esporta come file JSON da importare con `plantcare import-contributi`. Il piano per migliorare la rete è in [docs/miglioramento.md](docs/miglioramento.md).
