@@ -13,6 +13,7 @@ data/processed/features_bioclip2_224.npz.
 Uso: PYTHONPATH=src python scripts/estrai_bioclip2.py
 """
 import csv
+import os
 import sys
 from pathlib import Path
 
@@ -29,7 +30,7 @@ CACHE = ROOT / "data/processed/features_bioclip2_224.npz"
 
 
 def ordine():
-    rows = read_manifest(ROOT / "data/processed/manifest_v2.csv")
+    rows = read_manifest(ROOT / os.environ.get("MANIFEST", "data/processed/manifest_v2.csv"))
     idx = eb.selezione(rows)
     campo = lambda r: r["source"] in pe.CAMPO
     gruppi = [[rows[i]["path"] for i in idx if campo(rows[i]) and rows[i]["split"] != "train"],
