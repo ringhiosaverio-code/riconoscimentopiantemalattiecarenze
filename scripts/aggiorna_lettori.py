@@ -34,22 +34,30 @@ LAB = {"plantvillage", "ip102"}
 SUD = {"inat_sud", "inat_med", "inat_calabria", "danni", "verificate"}
 
 
-def aggiorna(m, hd, tp, nuove, epochs, lr, T=2.0, alpha=0.7, seed=0, ripeti=26):
+def aggiorna(m, hd, tp, nuove, epochs, lr, T=2.0, alpha=0.7, seed=0, ripeti=26, ripasso=None, ripeti_ripasso=0,
+             peso_nuove=None):
     counts = torch.bincount(hd.y["train"], minlength=len(hd.classes)).float().clamp(min=1)
     cw = (counts.sum() / counts).sqrt(); cw = cw / cw.mean()
     sw = torch.tensor([ir.FIELD.get(s, 1.0) for s in hd.sources["train"]])
+    if peso_nuove is not None:
+        sw[nuove] = peso_nuove
     X, y = hd.X["train"], hd.y["train"]
     opt = torch.optim.AdamW(m.parameters(), lr=lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs)
     g = torch.Generator().manual_seed(seed)
     # le foto nuove sono poche: si ripetono in ogni gruppo (26 su 512, un ventesimo; altrimenti 555 su 130 mila)
     idx_nuove = nuove.nonzero().squeeze(1)
+    # ripasso (giro AV2): foto già note delle classi che le nuove possono rubare (minatrice, agrumi sani), ripetute
+    # anche loro, con le risposte degli allievi pubblicati come maestro, perché non cambino
+    idx_rip = ripasso if ripasso is not None and ripeti_ripasso else torch.zeros(0, dtype=torch.long)
     for _ in range(epochs):
         m.train(); perm = torch.randperm(len(X), generator=g)
         for i in range(0, len(X), 512):
             b = perm[i:i + 512]
             if len(idx_nuove):
                 b = torch.cat([b, idx_nuove[torch.randint(len(idx_nuove), (ripeti,), generator=g)]])
+            if len(idx_rip):
+                b = torch.cat([b, idx_rip[torch.randint(len(idx_rip), (ripeti_ripasso,), generator=g)]])
             out = m(X[b])
             kd = F.kl_div(F.log_softmax(out / T, 1), tp[b], reduction="none").sum(1) * T * T
             ce = F.cross_entropy(out, y[b], weight=cw, label_smoothing=0.05, reduction="none")
@@ -112,6 +120,21 @@ def main():
             dl.carica(ROOT / args.maestro_nuovo / f"ensemble_{head}.pt", X.shape[1])[1]
         assert list(ck["classes"]) == list(hd.classes), head
         nuove = torch.tensor([s in fonti for s in hd.sources["train"]])
+        righe = [r for r in sub if r["split"] == "train" and r.get(head) in set(hd.classes)]
+        assert len(righe) == len(hd.sources["train"])
+        if args.max_per_classe:
+            gen = np.random.default_rng(0)
+            for c in range(len(hd.classes)):
+                ic = (nuove & (hd.y["train"] == c)).nonzero().squeeze(1).numpy()
+                if len(ic) > args.max_per_classe:
+                    nuove[gen.choice(ic, len(ic) - args.max_per_classe, replace=False)] = False
+        ripasso = None
+        if args.ripasso:
+            voci = [v.split("@") for v in args.ripasso.split(",")]
+            vuole = [(c, set(col[0].split("|")) if col else None) for c, *col in voci]
+            ripasso = torch.tensor([i for i, r in enumerate(righe) if not nuove[i] and r["source"] not in fonti and any(
+                r[head] == c and (cs is None or r.get("plant") in cs) for c, cs in vuole)], dtype=torch.long)
+            print(f"   ripasso: {len(ripasso)} foto già note", flush=True)
         with torch.no_grad():
             tp = F.softmax(ir.probs(studs, hd.X["train"]).clamp_min(1e-9).log() / 2.0, 1)
             if nuovo is None:
@@ -126,7 +149,8 @@ def main():
             for split in ("val", "test"):
                 misura("prima", F.softmax(ir.probs(studs, hd.X[split]).clamp_min(1e-9).log() / t0, 1), hd, split, H)
         print(f"== {head}: {int(nuove.sum())} foto nuove, {len(studs)} allievi", flush=True)
-        studs = [aggiorna(m, hd, tp, nuove, args.epoche, args.lr, seed=s, ripeti=args.ripeti) for s, m in enumerate(studs)]
+        studs = [aggiorna(m, hd, tp, nuove, args.epoche, args.lr, seed=s, ripeti=args.ripeti, ripasso=ripasso,
+                          ripeti_ripasso=args.ripeti_ripasso, peso_nuove=args.peso_nuove) for s, m in enumerate(studs)]
         with torch.no_grad():
             for split in ("val", "test"):
                 misura("dopo", F.softmax(ir.probs(studs, hd.X[split]).clamp_min(1e-9).log() / t0, 1), hd, split, H)
