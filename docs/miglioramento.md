@@ -1444,7 +1444,7 @@ come v27 (`scripts/giri/pubblicaAQ.sh`). Nell'app vera, nel browser, i due banch
 confermare" per peronospora o TYLCV) resta, perché sul pomodoro nessuna spinta fa meno errori di 0,2: lì il lettore
 deve imparare a distinguere, non a spostare la soglia.
 
-## 43. BioCLIP 2 come estrattore o maestro (12/12/2026) - in corso
+## 43. BioCLIP 2 come estrattore o maestro (12/12/2026) - pubblicato (v28)
 
 BioCLIP 2 (imageomics/bioclip-2, ViT-L/14, licenza MIT, scaricabile senza chiavi) è addestrato su circa 214 milioni
 di foto di organismi. Prova con `scripts/prova_bioclip2.py` sulle foto di campo che avevano già le sue
@@ -1528,6 +1528,63 @@ coltura usa solo Pl@ntNet). La coltura migliorerebbe di circa 0,7 punti con BioC
 caratteristiche BioCLIP 2 anche delle 129 mila foto usate solo per la coltura (quasi tutte di laboratorio), circa
 7 ore di calcolo; si farà dopo il giro AT.
 
+**Risultati del giro AT** (`scripts/giri/pipelineAT.sh`; modello dell'app a 8 bit, 481 MB; v27 è il modello
+pubblicato prima; `scripts/giri/risultati_AT.py` per le misure dei lettori):
+
+| | v27 | AT |
+|---|---|---|
+| test complessivo: coltura / malattie / insetti / carenze | 94,2 / 89,1 / 72,3 / 72,6 | 94,2 / 89,4 / 74,0 / 72,6 |
+| PlantDoc e contributi: coltura / malattie | 92,5 / 80,8 | 92,5 / 81,5 |
+| foto di campo: malattie / insetti | 88,6 / 89,0 | 88,8 / 92,6 |
+| foto del Sud: malattie / insetti | 86,8 / 83,7 | 86,2 / 89,1 |
+| errore di calibrazione: coltura / malattie / insetti | 1,1 / 2,0 / 4,7% | 1,1 / 2,3 / 2,96% |
+| ritagli ingranditi: malattie / insetti | 96,7 / 88,0 | 96,6 / 90,4 |
+| agrumi di campo (giro AF): malattie / insetti | 77,8 / 72,7 | 83,3 / 81,8 |
+| banco agrumi: malattie / insetti | 76,9 / 86,8 | 81,2 / 89,5 |
+| banco olivo / pomodoro: insetti | 78,9 / 84,4 | 94,7 / 100 |
+| piante sane di iNaturalist dette sane | 62,7 | 61,3 |
+
+- Malattie del Sud: -0,6 punti (6 foto su 948), dentro la variabilità della misura; per fonte perdono iNaturalist
+  Calabria (-1,5, 3 foto su 199) e Diamos (-3,3, 4 foto su 122), guadagnano Bugwood (+2,6), PlantDoc (+0,7),
+  iNaturalist Sud (+0,7). Insetti: iNaturalist Calabria +5,2, Bugwood +5,6, IP102 +0,7.
+- Piante sane (lezione del §41: si confronta a parità di falsi allarmi): sul test, con 147 piante sane dette malate
+  contro 143, le malattie date per sane scendono da 83 a 66; con 134 falsi allarmi per tutti e due, da 89 a 79. Lo
+  stesso in validazione (122 contro 124 falsi allarmi, 80 contro 95 malattie perse). AT distingue meglio, non sposta
+  solo la soglia.
+- Temperatura degli insetti: quella scelta per verosimiglianza (0,77) lasciava gli insetti troppo sicuri (errore di
+  calibrazione 3,7% in validazione, 5,5% sul test dell'app). Scelta invece sull'errore di calibrazione della
+  validazione (`scripts/giri/temperatura_ece.py`, 0,84): 2,35% in validazione, 2,96% sul test dell'app, accuratezza
+  uguale (cambia solo la sicurezza, non l'ordine delle risposte).
+- Foto dell'utente, nell'app vera con i riquadri: cinque su sei con la stessa risposta di prima (più sicura sulle
+  cocciniglie con fumaggine, 85% invece di 67%, sulle mine del carciofo, 97% invece di 87%, e sulla terza foto di
+  fumaggine del limone, 52% invece di 33%; meno sicura sulla prima, 44% invece di 58%; la seconda resta sbagliata,
+  melanosi, con tutti e due i modelli). Peggiora la foto di limone con poca fumaggine ed esuvie bianche di
+  cocciniglia: prima "diagnosi non possibile", ora "pianta sana" al 53%; nessuno dei due modelli trova il problema.
+
+Regole: PlantDoc e contributi non perdono (malattie +0,7), il Sud migliora sugli insetti (+5,4) e sulle malattie
+resta nella variabilità (-0,6), errori di calibrazione tutti sotto il 3%, test complessivo uguale o migliore per
+ogni lettore, test automatici passati, misure fatte sul modello web quantizzato. **Pubblicato come v28.**
+
+**Più leggera e più veloce nell'app.**
+- Lettura a riquadri senza la copia specchiata: ogni riquadro passa dal modello da solo (metà del calcolo). Misura su
+  1.267 foto (agrumi, banchi, fumaggine e le foto dell'utente; `riq_b1.py` e `riq_domanda_AT.py` nello scratchpad):
+  stesse diagnosi giuste in ogni gruppo e 2 domande in più (nessuna risposta persa). Attenzione: il modello a 8 bit
+  calcola la scala delle attivazioni su tutto il batch, quindi la foto da sola non dà esattamente gli stessi numeri
+  della foto in coppia con lo specchio (su 60 riquadri la prima malattia cambia in 5): la misura è stata rifatta con
+  la foto da sola, come fa l'app.
+- Caricamento con una copia sola del modello: prima l'app teneva in memoria le parti scaricate e anche il modello
+  unito (due copie, quasi 1 GB con AT); ora ogni parte si copia subito al suo posto (`inizi` in
+  `app/model/parti.json`) e si lascia andare. Nel browser (Chromium) il picco di memoria della pagina mentre si
+  prepara il modello scende da 2.137 a 1.831 MB; a modello pronto la pagina occupa circa 1,7 GB in tutti e due i
+  casi (provate anche le opzioni di ONNX Runtime senza arena di memoria e senza pesi pre-impacchettati: nessuna
+  differenza, restano quelle di prima).
+- Tempi nel browser (Chromium, 3 thread, pagina isolata): foto chiare 4,2-4,6 secondi (v27: 2,8); foto incerte, con la
+  lettura a riquadri, 23 secondi (AT con lo specchio nei riquadri: 42-44; v27: 25-27). Alla prima apertura, prima che
+  il service worker isoli la pagina, gira con un solo thread: circa 12 secondi per una foto chiara (v27: 6,8). Le
+  risposte sulle foto dell'utente restano quelle della tabella sopra.
+- Peso: 481 MB da scaricare la prima volta (v27: 256 MB). Sui telefoni con poca memoria, soprattutto iPhone, il
+  modello potrebbe non entrare: non è stato possibile provarlo su un telefono vero.
+
 ## 44. App più veloce: il modello usa più processori del telefono (12/12/2026) - pubblicato
 
 Fino alla v27 l'app faceva girare il modello su un solo processore (`ort.env.wasm.numThreads = 1`): i thread di
@@ -1547,7 +1604,8 @@ Altre due prove per accorciare i tempi (v27, browser con 3 thread e Python):
   coltura 94,1 contro 94,2, insetti uguali, errore di calibrazione delle malattie 1,7% contro 2,0%), ma sui banchi
   di campo perde 7 foto di malattia su 266 (vite 67 contro 71 su 80, agrumi 88 contro 90 su 117, pomodoro 25 contro
   26 su 30) e 0,4 punti di coltura al Sud. Per la foto intera lo specchio resta; per i riquadri, che servono solo a
-  fare una domanda, si misurerà con il modello nuovo (§43) se la domanda cambia.
+  fare una domanda, si misurerà con il modello nuovo (§43) se la domanda cambia (fatto: con la v28 i riquadri
+  vanno senza specchio, stesse diagnosi giuste e metà del tempo).
 
 ## Regole per accettare un nuovo modello
 

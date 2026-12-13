@@ -526,8 +526,10 @@ def main() -> None:
         name = f"plantcare.onnx.{k // PARTE}"
         (mdir / name).write_bytes(data[k:k + PARTE])
         parti.append(name)
-    # la versione cambia con il modello: l'app tiene in memoria solo quella attuale
-    json.dump({"parti": parti, "byte": len(data), "versione": hashlib.sha256(data).hexdigest()[:12]}, open(mdir / "parti.json", "w"))
+    # la versione cambia con il modello: l'app tiene in memoria solo quella attuale; "inizi" (dove comincia ogni
+    # parte) permette all'app di scrivere ogni parte subito nel posto giusto, senza tenere in memoria due copie
+    json.dump({"parti": parti, "byte": len(data), "inizi": list(range(0, len(data), PARTE)),
+               "versione": hashlib.sha256(data).hexdigest()[:12]}, open(mdir / "parti.json", "w"))
     dist = Path(args.ort_dist)
     for f in ("ort.wasm.min.js", "ort-wasm-simd-threaded.wasm", "ort-wasm-simd-threaded.mjs"):
         shutil.copy(dist / f, APP / "ort" / f)

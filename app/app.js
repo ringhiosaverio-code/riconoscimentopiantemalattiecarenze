@@ -292,10 +292,27 @@
         var urls = parti.map(function (f) { return new URL('app/model/' + f + '?v=' + v, document.baseURI).href; });
         // via le versioni vecchie del modello dalla memoria
         if (cache) cache.keys().then(function (ks) { ks.forEach(function (rq) { if (urls.indexOf(rq.url) < 0) cache.delete(rq); }); }).catch(function () {});
-        return Promise.all(urls.map(function (u, i) { return parte(cache, u, i); }));
-      }).then(function (bufs) {
-        var n = bufs.reduce(function (a, b) { return a + b.length; }, 0), buf = new Uint8Array(n), off = 0;
-        bufs.forEach(function (b) { buf.set(b, off); off += b.length; });
+        // ogni parte si copia subito al suo posto nel modello intero e si lascia andare: in memoria c'è una copia
+        // sola del modello (circa 480 MB) invece di due, importante sui telefoni con poca memoria
+        var inizi = p && p.inizi && p.byte && p.inizi.length === parti.length ? p.inizi : null;
+        var tutto = inizi ? new Uint8Array(p.byte) : null;
+        return Promise.all(urls.map(function (u, i) {
+          return parte(cache, u, i).then(function (b) {
+            if (!tutto) return b;
+            var lung = (i + 1 < inizi.length ? inizi[i + 1] : tutto.length) - inizi[i];
+            if (b.length !== lung) {  // parte rovinata: via dalla memoria, si riscarica al prossimo tentativo
+              if (cache) cache.delete(u).catch(function () {});
+              throw new Error('modello');
+            }
+            tutto.set(b, inizi[i]); return null;
+          });
+        })).then(function (bufs) {
+          if (tutto) return tutto;
+          var n = bufs.reduce(function (a, b) { return a + b.length; }, 0), buf = new Uint8Array(n), off = 0;
+          bufs.forEach(function (b) { buf.set(b, off); off += b.length; });
+          return buf;
+        });
+      }).then(function (buf) {
         $('model-status').textContent = 'Preparazione del modello…';
         return ort.InferenceSession.create(buf, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
       }).then(function (s) {
@@ -316,8 +333,8 @@
   })();
 
   // quadrato scelto (di base quello centrale) ridimensionato a 224 px, normalizzato;
-  // secondo elemento del batch: immagine specchiata
-  function toTensor(source, w, h, sq) {
+  // secondo elemento del batch: immagine specchiata (solo: batch di una sola immagine, senza specchio)
+  function toTensor(source, w, h, sq, solo) {
     var c = $('canvas'); c.width = SIZE; c.height = SIZE;
     var ctx = c.getContext('2d', { willReadFrequently: true });
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
@@ -330,17 +347,17 @@
       ctx.drawImage(source, x0, y0, s, s, 0, 0, SIZE, SIZE);
     }
     var px = ctx.getImageData(0, 0, SIZE, SIZE).data, n = SIZE * SIZE;
-    var data = new Float32Array(2 * 3 * n);
+    var B = solo ? 1 : 2, data = new Float32Array(B * 3 * n);
     for (var y = 0; y < SIZE; y++) {
       for (var x = 0; x < SIZE; x++) {
         var i = (y * SIZE + x) * 4, j = y * SIZE + x, jf = y * SIZE + (SIZE - 1 - x);
         for (var k = 0; k < 3; k++) {
           var v = (px[i + k] / 255 - MEAN[k]) / STD[k];
-          data[k * n + j] = v; data[3 * n + k * n + jf] = v;
+          data[k * n + j] = v; if (B === 2) data[3 * n + k * n + jf] = v;
         }
       }
     }
-    return new ort.Tensor('float32', data, [2, 3, SIZE, SIZE]);
+    return new ort.Tensor('float32', data, [B, 3, SIZE, SIZE]);
   }
 
   var lastPhoto = null, lastPred = null;
@@ -416,7 +433,8 @@
     return v;
   }
   // Lettura a riquadri per le malattie: griglia 3×3 di quadrati di lato metà del lato corto (misura in
-  // docs/miglioramento.md, sezione 36). Ogni riquadro passa dal modello come la foto intera (con lo specchio).
+  // docs/miglioramento.md, sezione 36). Ogni riquadro passa dal modello da solo, senza lo specchio: su 1.267 foto
+  // stesse diagnosi giuste (2 domande in più), metà del tempo (sezione 43).
   // Solo per le foto incerte; la domanda si fa se un riquadro vede un'altra malattia con probabilità ≥ soglia.
   var RIQUADRI = { attivo: true, lato: 0.5, griglia: 3, soglia: 0.5 };
   function zoneMalattia(w, h) {
@@ -432,11 +450,9 @@
     var t0 = performance.now(), out = [];
     return zoneMalattia(w, h).reduce(function (pr, z) {
       return pr.then(function () {
-        return sess.run({ image: toTensor(source, w, h, z) }).then(function (outs) {
+        return sess.run({ image: toTensor(source, w, h, z, true) }).then(function (outs) {
           if (!outs.disease) return;
-          var o = outs.disease.data, k = o.length / 2, v = [];
-          for (var i = 0; i < k; i++) v.push((o[i] + o[k + i]) / 2);
-          out.push({ nome: z.nome, disease: v });
+          out.push({ nome: z.nome, disease: Array.prototype.slice.call(outs.disease.data) });
         });
       });
     }, Promise.resolve()).then(function () { out.secondi = (performance.now() - t0) / 1000; return out; });
