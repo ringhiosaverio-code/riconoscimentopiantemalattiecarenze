@@ -39,8 +39,10 @@ LETTERE = {"a": "danno:afidi", "c": "danno:cocciniglie", "m": "danno:cotonello",
 COTONELLO = {"icerya", "crypticerya", "planococcus", "pseudococcus", "pseudococcidae", "ferrisia", "phenacoccus",
              "nipaecoccus", "dysmicoccus", "paracoccus", "delottococcus", "monophlebidae", "orthezia", "ortheziidae"}
 ALEURODIDI = {"aleurothrixus", "dialeurodes", "aleurocanthus", "bemisia", "trialeurodes", "aleyrodes", "aleyrodidae",
-              "paraleyrodes", "singhiella"}
-AFIDI = {"aphis", "toxoptera", "myzus", "aphididae", "macrosiphum", "aphidinae"}
+              "aleyrodinae", "aleurodicinae", "paraleyrodes", "singhiella", "orchamoplatus", "aleurodicus", "aleurolobus",
+              "tetraleurodes", "siphoninus"}
+AFIDI = {"aphis", "toxoptera", "myzus", "aphididae", "macrosiphum", "aphidinae", "macrosiphini", "cerataphis",
+         "indomegoura", "aphidini"}
 SINONIMI = {"aphis aurantii": "toxoptera aurantii", "aphis citricidus": "toxoptera citricida"}
 IP102 = {"toxoptera citricida": "ip102_090"}
 
