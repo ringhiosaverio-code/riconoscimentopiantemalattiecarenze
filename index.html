@@ -84,6 +84,12 @@ td.n,th.n{text-align:right;white-space:nowrap}
 a{color:var(--head)}
 .pick{position:relative;margin:10px auto 4px;width:100%;touch-action:none;user-select:none}
 .pick img{width:100%;display:block;border-radius:12px}
+.miniature{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.miniature figure{position:relative;margin:0;width:72px}
+.miniature img{width:72px;height:72px;object-fit:cover;border-radius:8px;display:block;border:1px solid var(--line)}
+.miniature button{position:absolute;top:-6px;right:-6px;width:26px;height:26px;min-height:0;padding:0;border-radius:50%;font-size:15px;line-height:1;background:var(--card);color:var(--fg);border:1.5px solid var(--line)}
+.scatti{margin:6px 0 8px;padding-left:20px}
+.scatti li{margin:3px 0}
 .pick .sq{position:absolute;border:3px solid #fff;outline:2px solid #000a;border-radius:4px;box-shadow:0 0 0 9999px #0006;cursor:move;touch-action:none}
 .pick{overflow:hidden;border-radius:12px}
 input[type=range]{padding:0;border:0;background:transparent;min-height:32px;accent-color:var(--navy)}
@@ -150,10 +156,11 @@ h3.dettagli{margin:20px 0 4px;font-size:.95rem;color:var(--muted);text-transform
 <section class="card">
 <h2>Fotografa la parte malata</h2>
 <p class="muted intro">Foglia, frutto o fusto, da vicino e con luce naturale. Il modello gira nel telefono: la foto non lascia il telefono.</p>
-<label class="btn big" for="file-cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Scatta una foto</label>
+<label class="btn big" for="file-cam" id="btn-cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Scatta una foto</label>
 <input id="file-cam" class="vh" type="file" accept="image/*" capture="environment">
-<label class="btn secondary" for="file" style="margin-top:10px"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M5 18l5-5 3 3 2-2 4 4"/></svg>Scegli dalla galleria</label>
-<input id="file" class="vh" type="file" accept="image/*">
+<label class="btn secondary" for="file" id="btn-gal" style="margin-top:10px"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M5 18l5-5 3 3 2-2 4 4"/></svg>Scegli dalla galleria</label>
+<input id="file" class="vh" type="file" accept="image/*" multiple>
+<p class="muted small">Dalla galleria puoi scegliere più foto della stessa pianta insieme (fino a 6: foglia, rovescio, frutto, ramo, pianta intera): si analizzano tutte e si uniscono.</p>
 <div class="grid2">
 <label for="crop">Coltura <span class="muted">facoltativa</span><select id="crop"><option value="">La riconosce il lettore</option></select></label>
 <label for="organ">Parte colpita <span class="muted">facoltativa</span><select id="organ"><option value="">Non indicata</option></select></label>
@@ -332,10 +339,10 @@ h3.dettagli{margin:20px 0 4px;font-size:.95rem;color:var(--muted);text-transform
 </div>
 </main>
 <script src="app/ort/ort.wasm.min.js"></script>
-<script src="app/sprayer.js?v=20261214a"></script>
-<script src="app/consigli.js?v=20261214a"></script>
-<script src="app/calendario.js?v=20261214a"></script>
-<script src="app/domande.js?v=20261214a"></script>
-<script src="app/app.js?v=20261214a"></script>
+<script src="app/sprayer.js?v=20261214b"></script>
+<script src="app/consigli.js?v=20261214b"></script>
+<script src="app/calendario.js?v=20261214b"></script>
+<script src="app/domande.js?v=20261214b"></script>
+<script src="app/app.js?v=20261214b"></script>
 </body>
 </html>

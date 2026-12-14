@@ -20,12 +20,24 @@ def test_index_loads_app_scripts_and_hides_hidden_elements():
     assert "onclick=" not in html
 
 
+def test_more_photos_of_the_same_plant_can_be_chosen_together():
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    js = (APP / "app.js").read_text(encoding="utf-8")
+    assert '<input id="file" class="vh" type="file" accept="image/*" multiple>' in html
+    assert 'id="btn-cam"' in html and 'id="btn-gal"' in html  # pianta nuova dai pulsanti in alto
+    for pezzo in ("MAX_FOTO = 6", "add-cam", "add-gal", "togli-foto", "function scattiConsigliati"):
+        assert pezzo in js
+
+
 def test_reader_classes_match_model_outputs():
     ort = pytest.importorskip("onnxruntime")
     readers = json.load(open(APP / "data" / "readers.json", encoding="utf-8"))
     from plantcare.modello_web import byte_modello
     sess = ort.InferenceSession(byte_modello(APP / "model"))
     outputs = {o.name: o.shape[1] for o in sess.get_outputs()}
+    # impronta BioCLIP 2 (dal giro AW): uscita in più per le specie riconosciute dal nome, non è un lettore
+    if "bioclip2" in outputs:
+        assert outputs.pop("bioclip2") == json.load(open(APP / "data" / "dal_nome.json", encoding="utf-8"))["dim"]
     # il lettore degli insetti (IP102) c'è solo con uso accademico confermato
     assert {"plant", "disease", "deficiency"} <= set(outputs) <= {"plant", "disease", "deficiency", "pest"}
     assert set(outputs) == set(readers)

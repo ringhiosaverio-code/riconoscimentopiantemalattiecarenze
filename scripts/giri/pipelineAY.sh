@@ -13,7 +13,7 @@ export PLANTNET_FEATS=features_plantnet_sintomi_224
 log() { echo "[$(date -u +%H:%M)] $*"; }
 step() { local name=$1; shift; if [ -f "$ST/$name.done" ]; then log "già fatto: $name"; return 0; fi
   log "inizio: $name"; "$@" || { log "ERRORE $name"; exit 1; }; touch "$ST/$name.done"; log "fatto: $name"; }
-step aspetta_foto bash -c "until grep -q 'FATTO import pseudo_sud' /home/user/pseudo_sud.log; do sleep 30; done"
+step aspetta_foto bash -c "until grep -q 'FATTO import pseudo_sud' /home/user/pseudo_sud.log && [ ! -e /home/user/stessa_pianta.lock ]; do sleep 30; done"  # stessa_pianta.lock: estrazione delle foto della stessa pianta in corso (scrive la stessa cache BioCLIP 2)
 step elenco python3 scripts/pseudo_etichette.py elenco
 step caratteristiche bash scripts/giri/caratteristiche_AZ.sh data/processed/_pseudo_sud_feat.csv pseudo_sud
 step etichetta python3 scripts/pseudo_etichette.py etichetta models/vAWd 0.9

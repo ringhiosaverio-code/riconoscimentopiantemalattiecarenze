@@ -496,7 +496,12 @@
     return c.toDataURL('image/jpeg', 0.88);
   }
 
-  var serieFoto = [], aggiungiFoto = false;
+  var serieFoto = [], aggiungiFoto = false, MAX_FOTO = 6, lottoSecs = 0;
+  function miniatura(source, w, h) {  // quadrato centrale di 144 px, per le miniature delle foto unite
+    var s = Math.min(w, h), c = document.createElement('canvas'); c.width = c.height = 144;
+    c.getContext('2d').drawImage(source, (w - s) / 2, (h - s) / 2, s, s, 0, 0, 144, 144);
+    return c.toDataURL('image/jpeg', 0.8);
+  }
   function unisciFoto(serie) {
     if (serie.length === 1) return Object.assign({}, serie[0], { nFoto: 1 });
     var out = { nFoto: serie.length, perFoto: serie };
@@ -587,14 +592,16 @@
       });
     }, Promise.resolve()).then(function () { out.secondi = (performance.now() - t0) / 1000; return out; });
   }
-  function analyze(source, w, h, sq) {
+  // lotto: più foto scelte insieme ({i, n, ultimo}); il risultato si mostra dopo l'ultima
+  function analyze(source, w, h, sq, lotto) {
     lastPhoto = keepPhoto(source, w, h);
-    $('out').innerHTML = '<div class="card">Analisi in corso…</div>';
-    ready.then(function () { return loadModel(false); }).then(function (s) {
+    var pre = lotto && lotto.n > 1 ? 'Foto ' + (lotto.i + 1) + ' di ' + lotto.n + ': ' : '';
+    $('out').innerHTML = '<div class="card">' + pre + 'Analisi in corso…</div>';
+    return ready.then(function () { return loadModel(false); }).then(function (s) {
       var t0 = performance.now(), viste = vistePer(source, w, h, sq), somme = {};
       return viste.reduce(function (pr, vista, nv) {
         return pr.then(function () {
-          if (viste.length > 1) $('out').innerHTML = '<div class="card">Analisi in corso: vista ' + (nv + 1) + ' di ' + viste.length + '…</div>';
+          if (viste.length > 1) $('out').innerHTML = '<div class="card">' + pre + 'Analisi in corso: vista ' + (nv + 1) + ' di ' + viste.length + '…</div>';
           return s.run({ image: toTensor(source, w, h, vista) }).then(function (outs) {
             HEADS.concat(['pest']).forEach(function (hd) {
               if (!outs[hd] || !DATA.readers[hd]) return;
@@ -611,12 +618,17 @@
         var res = {};
         Object.keys(somme).forEach(function (hd) { res[hd] = Array.prototype.slice.call(somme[hd]); });
         res.nViste = viste.length;
+        res.mini = miniatura(source, w, h);
         // più foto della stessa pianta (es. foglia, rovescio, frutto): si uniscono come fa un agronomo che
         // guarda più parti prima di decidere. Coltura, malattia e carenze: media; insetti: il massimo, perché
         // l'insetto può comparire in una sola foto.
         if (aggiungiFoto && serieFoto.length) serieFoto.push(res); else { serieFoto = [res]; anamnesi = {}; }
+        if (serieFoto.length > MAX_FOTO) serieFoto.shift();  // al più MAX_FOTO foto: esce la più vecchia
         aggiungiFoto = false;
         var foto = res, secs = (performance.now() - t0) / 1000;
+        lottoSecs += secs;
+        if (lotto && !lotto.ultimo) return;  // foto intermedia di un lotto: si mostra tutto dopo l'ultima
+        secs = lottoSecs; lottoSecs = 0;
         res = unisciFoto(serieFoto);
         res.crop = $('crop').value || null;
         applicaColtura(res);
@@ -1657,10 +1669,10 @@
       }).join('') + '</div></div>';
     };
     var nf = res.nFoto || 1;
-    h += '<div class="anam"><p class="muted">' + (nf > 1 ? 'Diagnosi su <strong>' + nf + ' foto</strong> della stessa pianta, unite. ' : '') +
-      'Un agronomo guarda più parti: aggiungi una foto del rovescio della foglia, del frutto, del ramo o della pianta intera.</p>' +
-      '<p><button type="button" class="secondary" id="add-foto">Aggiungi un\'altra foto della stessa pianta</button>' +
-      (nf > 1 ? ' <button type="button" class="secondary" id="reset-foto">Ricomincia con una foto sola</button>' : '') + '</p></div>';
+    h += '<div class="anam"><p class="muted">' + (nf > 1 ? 'Diagnosi su <strong>' + nf + ' foto</strong> della stessa pianta, unite (tocca × per togliere una foto). ' : '') +
+      (nf < MAX_FOTO ? 'Un agronomo guarda più parti: aggiungi foto del rovescio della foglia, del frutto, del ramo o della pianta intera (fino a ' + MAX_FOTO + ').' : 'Hai unito il numero massimo di foto.') + '</p>' +
+      miniatureHtml(res) + (nf < MAX_FOTO ? bottoniAggiungi('secondary') : '') +
+      (nf > 1 ? '<p><button type="button" class="secondary" id="reset-foto">Ricomincia con una foto sola</button></p>' : '') + '</div>';
     h += '<details class="anamnesi"' + (anamnesi.insetti || anamnesi.distribuzione || anamnesi.foglie || anamnesi.meteo ? ' open' : '') + '><summary><strong>Rispondi come a un agronomo: la diagnosi diventa più precisa</strong></summary>' +
       dom('insetti', 'Con una lente, sulla pagina inferiore delle foglie e sui germogli, vedi insetti, uova, cera o melata?', [['si', 'Sì'], ['no', 'No']]) +
       dom('distribuzione', 'Come sono distribuite le piante colpite nel campo?', [['sparse', 'Sparse'], ['chiazze', 'A chiazze'], ['uniforme', 'Tutto il campo']]) +
@@ -1678,6 +1690,46 @@
   }
 
   // anamnesi: le domande che fa un agronomo oltre a guardare la foto (azzerate a ogni nuova analisi)
+  // Foto in più che aiutano di più, secondo le ipotesi in testa (come chiede un agronomo al telefono): per ogni
+  // ipotesi, la parte della pianta dove si vede il segno che la conferma o la esclude.
+  var SCATTI = [
+    [/fumaggine|sooty|cocciniglia|afid|cotonello|aleurod|mosca bianca|psill|melata|scale|aphid|whitefl|mealybug/i,
+      'il rovescio di una foglia e un germoglio, il più vicino possibile', 'insetti, scudetti, cera bianca, melata appiccicosa'],
+    [/acar|ragnet|eriofid|erinosi|mite/i, 'il rovescio di una foglia molto da vicino, meglio controluce', 'acari, ragnatele, feltro'],
+    [/peronospor|downy|muffa grigia|botrytis|botrite/i, 'il rovescio di una macchia, da vicino', 'muffa biancastra o grigia sotto la macchia'],
+    [/oidio|mal bianco|powdery/i, 'la pagina superiore di una foglia colpita, da vicino', 'polvere bianca che si toglie con un dito'],
+    [/frutt|marciume|monili|antracnos|black.?rot|fruit|ticchiolatura|scab|rot\b/i, 'un frutto colpito, da vicino', 'muffa, marciume, croste, macchie infossate'],
+    [/cancro|gommosi|colletto|fusto|tronco|rogna|canker|phytophthora|fitoftor|carie|corteccia|gall/i,
+      'il fusto, il ramo o il colletto colpito, da vicino', 'essudati, cancri, tumori, corteccia spaccata'],
+    [/tracheo|verticill|fusari|avvizz|wilt|mal secco|moria|deperimento/i, 'un rametto colpito tagliato di traverso', 'legno con i vasi imbruniti'],
+    [/mine|minatric|tignol|larv|bruco|caterpillar|leafminer|tuta/i, 'una foglia o un frutto con le gallerie, da vicino', 'larva o escrementi dentro le gallerie'],
+    [/virus|mosaico|accartoccia|giallum|carenz|nutriz|clorosi|deficien/i, 'la pianta intera e, a parte, una foglia giovane controluce',
+      'come si distribuisce il giallo, foglie deformate'],
+  ];
+  function scattiConsigliati(res, insetti) {
+    var DC = DATA.readers.disease.classes, out = [], visti = {};
+    var aggiungi = function (k, per) { if (!visti[k]) { visti[k] = 1; out.push({ cosa: SCATTI[k][1], cerca: SCATTI[k][2], per: per }); } };
+    if (insetti) aggiungi(0, null);
+    top(res.disease, 3).forEach(function (x) {
+      var c = DC[x[1]]; if (x[0] < 0.05 || c.cause === 'sano') return;
+      var t = (c.name || '') + ' ' + (c.label || '');
+      for (var k = 0; k < SCATTI.length; k++) if (SCATTI[k][0].test(t)) { aggiungi(k, c.name); break; }
+    });
+    if (out.length < 3) out.push({ cosa: 'una sola foglia con i sintomi che riempie la foto, ben a fuoco', cerca: 'puntini neri, anelli, aloni, muffa sotto', per: null });
+    return out.slice(0, 3);
+  }
+  function bottoniAggiungi(classe) {
+    var c = classe ? ' class="' + classe + ' ' : ' class="';
+    return '<p class="row"><button type="button"' + c + 'add-cam">Scatta un\'altra foto</button> ' +
+      '<button type="button"' + c + 'add-gal">Dalla galleria (anche più foto)</button></p>';
+  }
+  function miniatureHtml(res) {
+    if (!res.perFoto || res.perFoto.length < 2) return '';
+    return '<div class="miniature">' + res.perFoto.map(function (r, i) {
+      return '<figure>' + (r.mini ? '<img alt="Foto ' + (i + 1) + '" src="' + r.mini + '">' : '<span class="muted">Foto ' + (i + 1) + '</span>') +
+        '<button type="button" class="togli-foto" data-i="' + i + '" aria-label="Togli la foto ' + (i + 1) + '">×</button></figure>';
+    }).join('') + '</div>';
+  }
   var anamnesi = {}, lastRes = null, lastSecs = 0;
 
   // chiave dei sintomi (configs/chiave_sintomi.yaml): segni che si vedono a occhio e bastano a indirizzare la
@@ -1877,25 +1929,25 @@
     if (conflitto) insettoSicuro = false;
     // risposta incerta: in alto, quale altra foto della stessa pianta aiuterebbe di più (strategia "più foto")
     var nfo = res.nFoto || 1, t2 = top(res.disease, 2), DC = DATA.readers.disease.classes;
-    if (nfo < 3 && !insettoSicuro && (td1[0] < 0.6 || t2[1][0] >= 0.25)) {
+    if (nfo < MAX_FOTO && !insettoSicuro && (td1[0] < 0.6 || t2[1][0] >= 0.25)) {
       var nomi2 = t2.map(function (x) { return (DC[x[1]].name || '') + ' ' + (DC[x[1]].label || ''); }).join(' ');
       var agrumiIns = DATA.chiave && DATA.chiave.insetti_riquadri && colturaPerInsettiRiquadri(res, DATA.chiave.insetti_riquadri) &&
         (dc1.cause === 'sano' || /fumaggine|sooty|insett|cocciniglia|afid|cotonello|aleurod|greasy|macchia grassa/i.test(nomi2));
-      var cosa = agrumiIns ? 'i germogli, i boccioli e il rovescio di una foglia, il più vicino possibile (colonie di afidi, scudetti di cocciniglie, cera, melata)' :
-        /frutt|marciume|muffa grigia|botrytis|monili|antracnos|black_rot|fruit/i.test(nomi2) ? 'un frutto colpito da vicino (e, se c\'è, la muffa o il marciume)' :
-        /insett|acar|ragnet|danno|cocciniglia|afid|tripid|mosca bianca|minatric/i.test(nomi2) || anamnesi.insetti === 'si' ? 'la pagina inferiore di una foglia, il più vicino possibile (insetti, uova, ragnatele)' :
-        /virus|mosaico|accartoccia|carenz|nutriz/i.test(nomi2) ? 'la pianta intera e, a parte, una foglia giovane in controluce' :
-        'una sola foglia con le macchie che riempie la foto, ben a fuoco (puntini neri, anelli, muffa sotto)';
-      h += '<div class="card warn"><p><strong>Risposta incerta' + (nfo > 1 ? ' anche con ' + nfo + ' foto' : '') + '.</strong> Aggiungi una foto della stessa pianta: ' + esc(cosa) +
-        '. Le foto si uniscono e la diagnosi diventa più sicura.</p><p><button type="button" id="add-foto-su">Aggiungi un\'altra foto</button></p></div>';
-    } else if (nfo < 3 && dc1.cause === 'sano' && !insettoSicuro && DATA.chiave && DATA.chiave.insetti_riquadri &&
+      var scatti = scattiConsigliati(res, agrumiIns || anamnesi.insetti === 'si');
+      var fra = t2.filter(function (x) { return x[0] >= 0.1; }).map(function (x) { return esc(DC[x[1]].name || DC[x[1]].label); });
+      h += '<div class="card warn"><p><strong>Risposta incerta' + (nfo > 1 ? ' anche con ' + nfo + ' foto' : '') + '.</strong> ' +
+        (fra.length > 1 ? 'Per decidere fra ' + fra.join(' e ') + ', aggiungi' : 'Aggiungi') + ' foto della stessa pianta:</p><ul class="scatti">' +
+        scatti.map(function (x) { return '<li><strong>' + esc(x.cosa) + '</strong>' + (x.cerca ? ': ' + esc(x.cerca) : '') + '</li>'; }).join('') +
+        '</ul><p class="muted">Inquadra la parte che riempie la foto, ben a fuoco, con luce naturale. Le foto si uniscono e la diagnosi diventa più sicura; dalla galleria puoi sceglierne più insieme.</p>' +
+        bottoniAggiungi('') + '</div>';
+    } else if (nfo < MAX_FOTO && dc1.cause === 'sano' && !insettoSicuro && DATA.chiave && DATA.chiave.insetti_riquadri &&
                colturaPerInsettiRiquadri(res, DATA.chiave.insetti_riquadri)) {
       // agrume sano nella foto intera: le colonie piccole di afidi e cocciniglie (poca melata, poca fumaggine) in una
       // foto dell'albero occupano pochi punti e sfuggono; da vicino il lettore degli insetti le vede
       h += '<div class="card"><p><strong>Sugli agrumi controlla anche da vicino.</strong> Colonie piccole di afidi o cocciniglie, con poca melata ' +
         'e poca fumaggine, in una foto della chioma si vedono appena. Se trovi foglie appiccicose, formiche che salgono o puntini scuri sui ' +
         'germogli, aggiungi una foto ravvicinata dei germogli, dei boccioli e del rovescio di una foglia.</p>' +
-        '<p><button type="button" id="add-foto-su">Aggiungi una foto da vicino</button></p></div>';
+        bottoniAggiungi('') + '</div>';
     }
     h += '<h3 class="dettagli">Dettagli dei lettori</h3>';
     HEADS.forEach(function (hd) {
@@ -1985,16 +2037,21 @@
     $('out').innerHTML = h;
     if (!anamnesi._risposta) $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
     if ($('zone-pest')) $('zone-pest').addEventListener('click', function () { zonePest(res.crop); });
-    ['add-foto', 'add-foto-su'].forEach(function (id) {
-      if ($(id)) $(id).addEventListener('click', function () {
+    // aggiungere foto della stessa pianta: dalla fotocamera (una) o dalla galleria (anche più insieme)
+    [].forEach.call(document.querySelectorAll('#out .add-cam, #out .add-gal'), function (b) {
+      b.addEventListener('click', function () {
         aggiungiFoto = true;
-        $(id).textContent = 'Scegli o scatta la foto: sarà unita alle precedenti';
-        $('file').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('file').click();
+        $('cam-status').textContent = 'Le foto che scegli ora si uniscono alle ' + serieFoto.length + ' già analizzate.';
+        $(b.classList.contains('add-cam') ? 'file-cam' : 'file').click();
       });
     });
-    if ($('reset-foto')) $('reset-foto').addEventListener('click', function () {
-      serieFoto = serieFoto.slice(-1); var r = unisciFoto(serieFoto); r.crop = $('crop').value || null;
-      applicaColtura(r); render(r, lastSecs);
+    var rifai = function (serie) { serieFoto = serie; var r = unisciFoto(serieFoto); r.crop = $('crop').value || null; applicaColtura(r); render(r, lastSecs); };
+    if ($('reset-foto')) $('reset-foto').addEventListener('click', function () { rifai(serieFoto.slice(-1)); });
+    [].forEach.call(document.querySelectorAll('#out .togli-foto'), function (b) {
+      b.addEventListener('click', function () {
+        var i = +b.getAttribute('data-i');
+        rifai(serieFoto.filter(function (x, j) { return j !== i; }));
+      });
     });
     [].forEach.call(document.querySelectorAll('#out .anam button[data-k]'), function (b) {
       b.addEventListener('click', function () {
@@ -2189,21 +2246,51 @@
     if (!aggiungiFoto) scatto = null;  // foto appena scattata: data di oggi, nessun GPS
     analyze(c, w, h);
   });
-  function fromFile(input) {
-    var f = input.files[0]; if (!f) return;
-    var url = URL.createObjectURL(f), img = new Image(), exif = leggiExif(f);
-    img.onload = function () {
-      showPicker(img, img.naturalWidth, img.naturalHeight, url);
-      exif.then(function (e) {
-        if (!aggiungiFoto) scatto = e;  // le foto aggiunte alla stessa pianta tengono data e luogo della prima
-        else if (!scatto) scatto = e;
-        analyze(img, img.naturalWidth, img.naturalHeight);
-      });
-    };
-    img.onerror = function () { $('cam-status').textContent = 'Formato della foto non leggibile: prova a scattarla di nuovo o a sceglierla in JPEG.'; };
-    img.src = url;
-    input.value = '';  // la stessa foto si può scegliere di nuovo
+  function caricaFoto(f) {  // immagine decodificata e dati EXIF; null se il formato non si legge
+    return new Promise(function (ok) {
+      var url = URL.createObjectURL(f), img = new Image();
+      img.onload = function () { leggiExif(f).then(function (e) { ok({ img: img, url: url, exif: e }); }); };
+      img.onerror = function () { ok(null); };
+      img.src = url;
+    });
   }
+  function fromFile(input) {
+    var files = Array.prototype.slice.call(input.files || []);
+    input.value = '';  // la stessa foto si può scegliere di nuovo
+    if (!files.length) return;
+    // più foto della stessa pianta scelte insieme: al più MAX_FOTO in tutto (con quelle già unite, se si aggiunge)
+    var unisci = aggiungiFoto && serieFoto.length > 0, posto = MAX_FOTO - (unisci ? serieFoto.length : 0);
+    if (posto < 1) { unisci = false; posto = MAX_FOTO; }
+    var tolte = Math.max(0, files.length - posto);
+    files = files.slice(0, posto);
+    Promise.all(files.map(caricaFoto)).then(function (foto) {
+      foto = foto.filter(Boolean);
+      var nota = (tolte ? 'Al più ' + MAX_FOTO + ' foto per pianta: ' + tolte + (tolte > 1 ? ' foto escluse. ' : ' foto esclusa. ') : '') +
+        (foto.length < files.length ? 'Formato di ' + (files.length - foto.length) + ' foto non leggibile: prova a sceglierle in JPEG.' : '');
+      $('cam-status').textContent = nota;
+      if (!foto.length) return;
+      if (foto.length === 1) {  // una foto: si può spostare il quadrato sulla parte colpita
+        var x = foto[0];
+        showPicker(x.img, x.img.naturalWidth, x.img.naturalHeight, x.url);
+        if (!unisci) scatto = x.exif;  // le foto aggiunte alla stessa pianta tengono data e luogo della prima
+        else if (!scatto) scatto = x.exif;
+        aggiungiFoto = unisci;
+        return analyze(x.img, x.img.naturalWidth, x.img.naturalHeight);
+      }
+      $('preview').innerHTML = '<p class="muted">' + foto.length + ' foto della stessa pianta: si analizzano una dopo l\'altra e si uniscono.</p>' +
+        '<div class="miniature">' + foto.map(function (x, i) { return '<figure><img alt="Foto ' + (i + 1) + '" src="' + x.url + '"></figure>'; }).join('') + '</div>';
+      if (!unisci) { scatto = null; serieFoto = []; }
+      return foto.reduce(function (pr, x, i) {
+        return pr.then(function () {
+          if (!scatto) scatto = x.exif;
+          aggiungiFoto = unisci || i > 0;
+          return analyze(x.img, x.img.naturalWidth, x.img.naturalHeight, null, { i: i, n: foto.length, ultimo: i === foto.length - 1 });
+        });
+      }, Promise.resolve());
+    });
+  }
+  // i pulsanti in alto iniziano una pianta nuova; per aggiungere foto alla stessa ci sono quelli sotto il risultato
+  ['btn-cam', 'btn-gal'].forEach(function (id) { if ($(id)) $(id).addEventListener('click', function () { aggiungiFoto = false; }); });
   $('file').addEventListener('change', function () { fromFile($('file')); });
   $('file-cam').addEventListener('change', function () { fromFile($('file-cam')); });
 
