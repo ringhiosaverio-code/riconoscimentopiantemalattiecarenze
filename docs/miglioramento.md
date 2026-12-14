@@ -1672,7 +1672,7 @@ foto da vicino): da "pianta sana" a "da confermare", con la domanda sugli scudet
 
 Il passo che resta: foto di addestramento con colonie piccole su agrumi (giro AV, `scripts/import_afidi_agrumi.py`).
 
-## 47. Giro AV: colonie piccole di insetti sugli agrumi da iNaturalist (13/12/2026) - non pubblicato, in attesa
+## 47. Giro AV: colonie piccole di insetti sugli agrumi da iNaturalist (13/12/2026) - pubblicato (v29)
 
 **Foto.** `scripts/import_afidi_agrumi.py` cerca su iNaturalist (foto aperte, senza chiavi) gli insetti degli agrumi:
 - le specie che vivono solo sugli agrumi, senza altre condizioni: Toxoptera (ora Aphis) aurantii e citricidus,
@@ -1749,7 +1749,11 @@ nessun danno, ma una domanda inutile).
 
 **Regole.** PlantDoc e contributi sono uguali e gli errori di calibrazione restano sotto il 3%. Il test
 complessivo è uguale; sulle foto nuove degli agrumi gli insetti guadagnano 10,6 punti. Il Sud però non migliora:
-gli insetti perdono 0,3 punti, cioè 3 foto. **Non pubblicato**: serve un'eccezione decisa dall'utente.
+gli insetti perdono 0,3 punti, cioè 3 foto. Serviva un'eccezione decisa dall'utente.
+
+**Pubblicato come v29** (14/12/2026), con l'eccezione accettata dall'utente: insetti al Sud -0,3 punti (3
+foto), in cambio +10,6 punti sulle colonie piccole di insetti degli agrumi e lettore degli insetti più sicuro sulle
+cocciniglie delle foto dell'utente. Ipotesi calibrate di nuovo sul modello AV2c (`scripts/giri/pubblicaAV2c.sh`).
 
 ## 48. Giro AW: lettori esperti di BioCLIP 2 accanto ai lettori congiunti (13/12/2026) - in misura
 
