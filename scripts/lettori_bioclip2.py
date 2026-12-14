@@ -13,6 +13,7 @@ Uso: PLANTNET_FEATS=features_plantnet_sintomi_224 PYTHONPATH=src python scripts/
        --base models/vANd --manifest data/processed/manifest_v2_AM.csv --out models/vATd
 """
 import argparse
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -44,6 +45,9 @@ def ingresso(manifest, bioclip="features_bioclip2_224"):
                             for b in ("vit_small_patch14_dinov2.lvd142m", "efficientnet_b0")], axis=1)
     idx = eb.selezione(rows); sub = [rows[i] for i in idx]
     d = np.load(ROOT / f"data/processed/{bioclip}.npz", allow_pickle=True)["d"].item()
+    # BIOCLIP_EXTRA: npz in più (stessa forma) per foto calcolate a parte, es. mentre un giro scrive la cache
+    for extra in filter(None, os.environ.get("BIOCLIP_EXTRA", "").split(",")):
+        d.update(np.load(extra, allow_pickle=True)["d"].item())
     manca = [r["path"] for r in sub if r["path"] not in d]
     if manca:
         raise SystemExit(f"{bioclip}: mancano {len(manca)} foto (es. {manca[0]})")

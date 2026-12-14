@@ -1918,6 +1918,59 @@ L'utente l'ha chiesta solo se non si perde accuratezza. Le prove già fatte dico
 
 BioCLIP 2 resta intero nell'app.
 
+## 53. Più foto della stessa pianta (14/12/2026) - nell'app
+
+**Nell'app.**
+- Dalla galleria si possono scegliere fino a 6 foto insieme (scelta multipla). Si possono anche aggiungere foto una
+  alla volta con "Scatta un'altra foto" o "Dalla galleria".
+- Ogni foto compare come miniatura. Toccando × la si toglie e la diagnosi si rifà con le foto rimaste.
+- "Nuova pianta" (i due pulsanti in alto) ricomincia da capo.
+- Quando la diagnosi è incerta, la scheda elenca fino a 3 inquadrature utili per le ipotesi in gioco, prese da
+  `SCATTI` in `app/app.js`. Esempi: rovescio della foglia per acari e peronospora, frutto, sezione del ramo per
+  tracheomicosi e mal secco, mine controluce, radici per i nematodi. Elenca anche le ipotesi fra cui decidere (≥10%).
+- Le classi senza inquadratura specifica ricevono un consiglio generico: "una sola foglia con i sintomi che riempie
+  la foto". Le classi che ricevono il consiglio generico sono scese da 89 a 44 (quasi tutte maculature fogliari).
+
+**Misura.** Su iNaturalist un'osservazione ha spesso più foto dello stesso individuo: foglia, rovescio, frutto,
+pianta intera. È lo stesso caso dell'utente che aggiunge foto.
+- `scripts/foto_stessa_pianta.py` scarica le altre foto (al più 3) delle osservazioni di validazione e di prova:
+  3.154 foto. Sono di qualunque licenza, quindi solo per misurare: mai in addestramento, mai nel quiz, mai in git.
+- `scripts/prova_piu_foto.py` confronta una foto sola, 2 foto e tutte le foto (al più 6) unite con tre regole:
+  media delle probabilità, media dei logaritmi, massimo per classe.
+- Lettori del giro AW (v30).
+
+| lettore | prova | osservazioni | 1 foto | 2 foto (media / log / max) | tutte (media / log / max) |
+|---|---|---|---|---|---|
+| malattie | validazione | 535 | 89,0 | 93,6 / 93,8 / 93,6 | **94,0** / 93,6 / 93,8 |
+| malattie | prova | 688 | 87,5 | 92,4 / 92,2 / 92,4 | **93,3** / 93,2 / 92,9 |
+| piante sane (malattie) | prova | 147 | 92,6 | 95,2 / 95,2 / 95,9 | 97,3 / 96,6 / 98,0 |
+| insetti | validazione | 342 | 88,1 | 93,0 / 92,4 / **93,6** | 92,4 / 92,7 / 93,3 |
+| insetti | prova | 298 | 93,8 | 97,0 / 96,6 / 96,6 | 97,3 / 96,6 / 97,0 |
+| coltura | validazione | 38 | 89,9 | 92,1 / 92,1 / 92,1 | 92,1 / 92,1 / 92,1 |
+| coltura | prova | 187 | 91,1 | 94,1 / 94,1 / 94,1 | **96,8** / 95,7 / 95,7 |
+
+- Una seconda foto della stessa pianta vale da 3 a 5 punti; tutte le foto, da 4 a 6.
+- Sulle piante sane unire le foto non aggiunge falsi allarmi: le sane riconosciute salgono da 92,6 a 97,3.
+- Le tre regole differiscono al più di 1 punto. Sulla validazione vincono:
+  - per malattie e coltura, la media delle probabilità;
+  - per gli insetti, il massimo per classe (93,6 e 93,3 contro 93,0 e 92,4).
+- Sono le regole già nell'app (`unisciFoto`), che quindi restano.
+- Limiti della misura:
+  - è a livello di lettori, senza la lettura a riquadri;
+  - le osservazioni con etichette diverse fra le foto sono saltate.
+
+**Note tecniche.**
+- Le foto in più si tengono tutte, come le foto di campo (`CAMPO` più "stessa_pianta" in `prova_piu_foto.py`).
+- Le caratteristiche BioCLIP 2 di 608 foto sono in `data/processed/features_bioclip2_stessa_pianta.npz` e si
+  aggiungono con `BIOCLIP_EXTRA`.
+- Le caratteristiche Pl@ntNet "sintomi" sono in `data/processed/features_plantnet_sintomi_sp_224`. Per la misura
+  si usa `PLANTNET_FEATS=features_plantnet_sintomi_mix`, che contiene collegamenti a entrambe le cartelle.
+- Comando:
+  ```
+  BIOCLIP_EXTRA=data/processed/features_bioclip2_stessa_pianta.npz PLANTNET_FEATS=features_plantnet_sintomi_mix \
+    PYTHONPATH=src python scripts/prova_piu_foto.py models/vAWd --manifest data/processed/manifest_stessa_pianta.csv
+  ```
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
