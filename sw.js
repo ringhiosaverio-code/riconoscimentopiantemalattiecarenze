@@ -10,7 +10,7 @@ const BASE = [
   './app/data/readers.json', './app/data/organs.json', './app/data/mixing_rules.json', './app/data/sources.json',
   './app/data/quiz.json', './app/data/causes.json', './app/data/quiz_tips.json', './app/data/difesa.json',
   './app/data/catalogo.json', './app/data/carenze.json', './app/data/danni_insetti.json', './app/data/hypotheses.json',
-  './app/data/lab.json', './app/data/note_legno.json', './app/data/valutazione.json', './app/data/chiave_sintomi.json'
+  './app/data/lab.json', './app/data/note_legno.json', './app/data/valutazione.json', './app/data/chiave_sintomi.json', './app/data/stagioni.json', './app/data/dal_nome.json'
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(BASE.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => null)))).then(() => self.skipWaiting()));

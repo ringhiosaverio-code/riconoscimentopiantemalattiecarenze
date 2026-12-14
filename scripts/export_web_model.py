@@ -49,6 +49,8 @@ ap.add_argument("--esperti", default=None,
                      "di BioCLIP 2 uniti all'insieme con un pool log-lineare (i pesi sostituiscono la temperatura)")
 ap.add_argument("--bioclip", action="store_true",
                 help="aggiunge l'estrattore BioCLIP (ViT-B/16): i lettori con ingresso più largo ricevono anche le sue caratteristiche")
+ap.add_argument("--uscita-bioclip2", action="store_true",
+                help="uscita in più: caratteristiche BioCLIP 2 unitarie della foto (insetti riconosciuti dal nome, app/data/dal_nome.json)")
 ap.add_argument("--bioclip2", action="store_true",
                 help="BioCLIP 2 (ViT-L/14, 768 valori) al posto di BioCLIP: lettori di malattie e insetti con ingresso "
                      "DINOv2-S + EfficientNet + BioCLIP 2 + Pl@ntNet (3200), coltura invariata (giro AT)")
@@ -262,6 +264,8 @@ class Web(nn.Module):
             outs.append(p)
             if h == "plant":
                 p_coltura = p
+        if args.uscita_bioclip2 and fb is not None:
+            outs.append(fb / 10)
         return tuple(outs)
 
 
@@ -269,8 +273,9 @@ m = Web().eval()
 out = Path(args.out)
 out.parent.mkdir(parents=True, exist_ok=True)
 fp32 = out.with_name(out.stem + "_fp32.onnx")
-torch.onnx.export(m, torch.randn(1, 3, 224, 224), fp32, input_names=["image"], output_names=list(heads),
-                  dynamic_axes={"image": {0: "batch"}, **{h: {0: "batch"} for h in heads}}, opset_version=17,
+nomi_uscite = list(heads) + (["bioclip2"] if args.uscita_bioclip2 else [])
+torch.onnx.export(m, torch.randn(1, 3, 224, 224), fp32, input_names=["image"], output_names=nomi_uscite,
+                  dynamic_axes={"image": {0: "batch"}, **{h: {0: "batch"} for h in nomi_uscite}}, opset_version=17,
                   dynamo=False)
 import gc
 

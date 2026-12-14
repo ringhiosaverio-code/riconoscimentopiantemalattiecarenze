@@ -42,6 +42,30 @@ def probabilita_X(base, head, n, Xs, dim=3200):
     return F.softmax(lj / float(ck["temperature"]), 1)
 
 
+def tabella_senza_prova(sub, date):
+    """Tabella delle stagioni rifatta togliendo dagli istogrammi le osservazioni delle foto di validazione e di prova
+    (sono anche loro su iNaturalist: senza toglierle la misura sarebbe troppo ottimista)."""
+    import copy
+    import stagionalita as sg
+    fatto = copy.deepcopy(json.load(open(ROOT / "data/external/stagioni/istogrammi.json")))
+    tolte = 0
+    for r in sub:
+        d = date.get(r["path"])
+        if r["split"] not in ("val", "test") or not d or not d.get("data"):
+            continue
+        m = int(d["data"][5:7]) - 1
+        for head in ("pest", "disease"):
+            rec = fatto["classi"].get(f"{head}|{r.get(head)}")
+            if not rec:
+                continue
+            for luogo in ("sud", "italia"):
+                if d.get(luogo) and rec.get(luogo) and rec[luogo][m] > 0:
+                    rec[luogo][m] -= 1
+                    tolte += 1
+    print("osservazioni di validazione/prova tolte dagli istogrammi:", tolte, flush=True)
+    return sg.tabella(fatto)["classi"]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", required=True)
@@ -50,8 +74,8 @@ def main():
     ap.add_argument("--json", default=None)
     args = ap.parse_args()
     date = json.load(open(ROOT / "data/external/stagioni/date_foto.json"))
-    st = json.load(open(ROOT / "app/data/stagioni.json"))["classi"]
     sub, X = lb.ingresso(args.manifest)
+    st = tabella_senza_prova(sub, date)
     out = {}
     for head in args.teste.split(","):
         rows = [r for r in sub if r.get(head)]

@@ -45,6 +45,8 @@
   getJSON('danni_insetti.json').then(function (d) { DATA.danni = d; }).catch(function () { DATA.danni = {}; });
   getJSON('chiave_sintomi.json').then(function (d) { DATA.chiave = d; }).catch(function () { DATA.chiave = null; });
   getJSON('note_legno.json').then(function (d) { DATA.noteLegno = d; }).catch(function () { DATA.noteLegno = []; });
+  getJSON('stagioni.json').then(function (d) { DATA.stagioni = d; }).catch(function () { DATA.stagioni = null; });
+  getJSON('dal_nome.json').then(function (d) { DATA.dalNome = d; }).catch(function () { DATA.dalNome = null; });
   getJSON('valutazione.json').then(function (d) { DATA.val = d; if ($('info-val')) $('info-val').innerHTML = valHtml(); }).catch(function () { DATA.val = null; });
   // catalogo Gowan per Consigli e Botte (usi registrati, etichette, programmi, Disciplinare, stato UE)
   var CS = null;
@@ -360,6 +362,132 @@
     return new ort.Tensor('float32', data, [B, 3, SIZE, SIZE]);
   }
 
+  // ------------------------------------------------------------------ data e luogo dello scatto
+  // Dalla foto (EXIF del JPEG) si leggono la data di scatto e, se c'è, la posizione GPS. Tutto resta nel telefono:
+  // servono solo per il mese (periodo tipico delle malattie, fase della coltura, stagionalità degli insetti e delle
+  // malattie al Sud) e per sapere se la foto è del Sud Italia. Senza data si usa quella di oggi.
+  var scatto = null;
+  function leggiExif(file) {
+    return new Promise(function (ok) {
+      if (!file || !file.slice || typeof FileReader === 'undefined') return ok(null);
+      var fr = new FileReader();
+      fr.onload = function () { try { ok(exifDa(new DataView(fr.result))); } catch (e) { ok(null); } };
+      fr.onerror = function () { ok(null); };
+      fr.readAsArrayBuffer(file.slice(0, 256 * 1024));
+    });
+  }
+  function exifDa(v) {
+    if (v.byteLength < 4 || v.getUint16(0) !== 0xFFD8) return null;
+    var o = 2;
+    while (o + 10 < v.byteLength) {
+      var m = v.getUint16(o), n = v.getUint16(o + 2);
+      if (m === 0xFFE1 && v.getUint32(o + 4) === 0x45786966) return exifTiff(v, o + 10);
+      if ((m & 0xFF00) !== 0xFF00 || m === 0xFFDA) return null;
+      o += 2 + n;
+    }
+    return null;
+  }
+  function exifTiff(v, t) {
+    var le = v.getUint16(t) === 0x4949;
+    var u16 = function (p) { return v.getUint16(t + p, le); }, u32 = function (p) { return v.getUint32(t + p, le); };
+    var ifd = function (p) {
+      var out = {}, k = u16(p);
+      for (var i = 0; i < k && i < 200; i++) { var e = p + 2 + i * 12; out[u16(e)] = { n: u32(e + 4), val: e + 8 }; }
+      return out;
+    };
+    var asc = function (e) {
+      var p = e.n > 4 ? u32(e.val) : e.val, s = '';
+      for (var i = 0; i < e.n && i < 64; i++) { var c = v.getUint8(t + p + i); if (!c) break; s += String.fromCharCode(c); }
+      return s;
+    };
+    var rat = function (e, i) { var p = u32(e.val) + i * 8; return u32(p) / (u32(p + 4) || 1); };
+    var gradi = function (e) { return rat(e, 0) + rat(e, 1) / 60 + rat(e, 2) / 3600; };
+    var i0 = ifd(u32(4)), res = {};
+    var ex = i0[0x8769] ? ifd(u32(i0[0x8769].val)) : {};
+    var d = ex[0x9003] ? asc(ex[0x9003]) : i0[0x0132] ? asc(i0[0x0132]) : '';
+    var m = /^(\d{4}):(\d{2}):(\d{2})/.exec(d);
+    if (m && +m[1] > 1990 && +m[2] >= 1 && +m[2] <= 12) { res.data = m[1] + '-' + m[2] + '-' + m[3]; res.mese = +m[2]; }
+    if (i0[0x8825]) {
+      var g = ifd(u32(i0[0x8825].val));
+      if (g[2] && g[4] && g[2].n === 3 && g[4].n === 3) {
+        var lat = gradi(g[2]), lon = gradi(g[4]);
+        if (g[1] && asc(g[1]) === 'S') lat = -lat;
+        if (g[3] && asc(g[3]) === 'W') lon = -lon;
+        if (isFinite(lat) && isFinite(lon) && (lat || lon)) { res.lat = lat; res.lon = lon; }
+      }
+    }
+    return res;
+  }
+  // Sud Italia e isole (Campania, Puglia, Basilicata, Calabria, Sicilia: i luoghi della tabella delle stagioni),
+  // con un rettangolo largo: va bene anche il Lazio del sud o il Molise, che hanno stagioni simili.
+  function alSud(lat, lon) { return lat >= 36.4 && lat <= 41.6 && lon >= 12.3 && lon <= 18.6; }
+  function meseFoto() { return scatto && scatto.mese ? scatto.mese : new Date().getMonth() + 1; }
+  function scattoHtml() {
+    if (!scatto || (!scatto.data && scatto.lat == null)) return '';
+    var t = [];
+    if (scatto.data) t.push('scattata il ' + scatto.data.split('-').reverse().join('/'));
+    if (scatto.lat != null) t.push(alSud(scatto.lat, scatto.lon) ? 'al Sud' : 'fuori dal Sud Italia');
+    return '<p class="muted">Foto ' + t.join(', ') + ' (dati della foto, letti solo nel telefono).</p>';
+  }
+  // Insetti e acari senza foto di addestramento, riconosciuti dal nome scientifico (app/data/dal_nome.json,
+  // scripts/classi_dal_nome.py): l'impronta BioCLIP 2 della foto si confronta con i testi "a photo of <specie>." di
+  // tutte le classi degli insetti e delle specie nuove. Si segnala solo una specie nuova verificata, se supera la
+  // soglia (falsi allarmi sulle foto di campo di insetti già noti: 0,3%). Non cambia le probabilità dei lettori.
+  var testiNome = null;
+  function dalNome(res) {
+    var D = DATA.dalNome, f = res.bioclip2;
+    if (!D || !f || !D.nuove || !D.nuove.length) return null;
+    if (!testiNome) {
+      var b = atob(D.testi_int8), q = new Int8Array(b.length);
+      for (var i = 0; i < b.length; i++) q[i] = b.charCodeAt(i) << 24 >> 24;
+      testiNome = q;
+    }
+    var dim = D.dim, n = testiNome.length / dim, nf = 0, l = new Float64Array(n), mx = -1e9, s = 0;
+    for (var j = 0; j < dim; j++) nf += f[j] * f[j];
+    nf = Math.sqrt(nf) || 1;
+    for (var c = 0; c < n; c++) {
+      var d = 0, o = c * dim;
+      for (var k = 0; k < dim; k++) d += testiNome[o + k] * f[k];
+      l[c] = D.scala * d / 127 / nf; if (l[c] > mx) mx = l[c];
+    }
+    for (c = 0; c < n; c++) { l[c] = Math.exp(l[c] - mx); s += l[c]; }
+    var best = null;
+    D.nuove.forEach(function (x, i) {
+      var p = l[D.classi_lettore + i] / s;
+      if (x.verificata && p >= D.soglia && (!best || p > best.p)) best = { c: x, p: p };
+    });
+    return best;
+  }
+  function dalNomeHtml(res) {
+    var b = res.dalNome; if (!b) return '';
+    var m = b.c.misura;
+    return '<div class="card warn"><p><strong>Possibile anche: ' + esc(b.c.name) + '</strong> <span class="muted">' + pct(b.p) + '</span></p>' +
+      '<p class="muted">Specie del Disciplinare senza foto di addestramento: riconosciuta dal nome scientifico con BioCLIP 2' +
+      (m ? ' (sulle ' + m.n + ' foto disponibili giusta nel ' + String(m.top1).replace('.', ',') + '% dei casi)' : '') +
+      '. Verifica con la lente prima di trattare.</p></div>';
+  }
+  // Stagionalità al Sud (app/data/stagioni.json, scripts/stagionalita.py): per ogni insetto e malattia, quanto è
+  // osservato in ogni mese su iNaturalist al Sud rispetto agli altri insetti o funghi (1 = come gli altri). La
+  // probabilità si sposta di poco (esponente beta, scelto sulla validazione); solo per foto del Sud o senza GPS.
+  function applicaStagione(res) {
+    var S = DATA.stagioni;
+    if (!S || !S.beta || !S.classi) return res;
+    if (scatto && scatto.lat != null && !alSud(scatto.lat, scatto.lon)) return res;
+    var m = meseFoto() - 1;
+    ['disease', 'pest'].forEach(function (hd) {
+      var b = S.beta[hd], p = res[hd];
+      if (!b || !p || !DATA.readers[hd]) return;
+      var C = DATA.readers[hd].classes, q = p.map(function (x, i) {
+        var r = S.classi[hd + '|' + C[i].label];
+        return r ? x * Math.pow(r[m], b) : x;
+      });
+      var s = q.reduce(function (a, c) { return a + c; }, 0);
+      if (s > 0) res[hd] = q.map(function (x) { return x / s; });
+    });
+    res.stagione = true;
+    return res;
+  }
+
   var lastPhoto = null, lastPred = null;
   function keepPhoto(source, w, h) {
     var k = Math.min(1, 1024 / Math.max(w, h)), c = document.createElement('canvas');
@@ -473,6 +601,10 @@
               var o = outs[hd].data, k = o.length / 2, acc = somme[hd] || (somme[hd] = new Float64Array(k));
               for (var i = 0; i < k; i++) acc[i] += (o[i] + o[k + i]) / 2 / viste.length;
             });
+            if (outs.bioclip2) {  // impronta BioCLIP 2 della foto (media di foto e specchio), per le specie dal nome
+              var ob = outs.bioclip2.data, kb = ob.length / 2, ab = somme.bioclip2 || (somme.bioclip2 = new Float64Array(kb));
+              for (var ib = 0; ib < kb; ib++) ab[ib] += (ob[ib] + ob[kb + ib]) / 2 / viste.length;
+            }
           });
         });
       }, Promise.resolve()).then(function () {
@@ -579,6 +711,8 @@
     });
   }
   function applicaColtura(res) {
+    applicaStagione(res);
+    res.dalNome = dalNome(res);
     var crop = res.crop;
     if (!crop && res.plant) {
       var t = top(res.plant, 1)[0];
@@ -871,7 +1005,7 @@
   // finestre di fase nel catalogo: si mostrano con la dose indicativa e l'avviso di controllare l'etichetta.
   var MESE_BBCH = { frutta: [0, 0, 10, 55, 65, 73, 77, 83, 85, 91, 93, 0], cereali: [25, 28, 33, 51, 65, 85, 89, null, null, 5, 10, 13] };
   function faseDelMese(fasi, gruppo) {
-    var t = MESE_BBCH[gruppo], b = t ? t[new Date().getMonth()] : null;
+    var t = MESE_BBCH[gruppo], b = t ? t[meseFoto() - 1] : null;
     if (b == null) return null;
     var dentro = fasi.filter(function (f) { return f.bbch && b >= f.bbch[0] && b <= f.bbch[1]; })[0];
     if (dentro) return dentro.id;
@@ -1365,7 +1499,7 @@
       ip.sort(function (a, b) { return (a.fuori ? 1 : 0) - (b.fuori ? 1 : 0) || b.ord - a.ord; });
     }
     // periodo dell'anno: solo per le malattie con i mesi indicati da una fonte; fuori periodo scende nell'ordine
-    var mese = new Date().getMonth() + 1, NOMI_MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+    var mese = meseFoto(), NOMI_MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
     ip.forEach(function (x) {
       var per = x.card && x.card.periodo;
       if (!per || !per.mesi) return;
@@ -1845,6 +1979,8 @@
     lastPred = {};
     HEADS.concat(lastRes.pest ? ['pest'] : []).forEach(function (hd) { lastPred[hd] = top(lastRes[hd], 3).map(function (x) { return { label: DATA.readers[hd].classes[x[1]].label, p: Math.round(x[0] * 1e4) / 1e4 }; }); });
     h += contribForm(unsure, answers);
+    h += dalNomeHtml(res);
+    h += scattoHtml();
     h += '<p class="muted">Analisi in ' + secs.toFixed(1) + ' s sul dispositivo. Strumento di supporto alla decisione: per virus, viroidi, batteri e nematodi serve la conferma di laboratorio.</p></section>';
     $('out').innerHTML = h;
     if (!anamnesi._risposta) $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2050,14 +2186,19 @@
     stream = null; v.hidden = true; $('cam-shot').disabled = true; $('cam-stop').disabled = true;
     $('cam-status').textContent = 'Foto scattata: il risultato compare qui sotto.';
     showPicker(c, w, h, c.toDataURL('image/jpeg', 0.9));
+    if (!aggiungiFoto) scatto = null;  // foto appena scattata: data di oggi, nessun GPS
     analyze(c, w, h);
   });
   function fromFile(input) {
     var f = input.files[0]; if (!f) return;
-    var url = URL.createObjectURL(f), img = new Image();
+    var url = URL.createObjectURL(f), img = new Image(), exif = leggiExif(f);
     img.onload = function () {
       showPicker(img, img.naturalWidth, img.naturalHeight, url);
-      analyze(img, img.naturalWidth, img.naturalHeight);
+      exif.then(function (e) {
+        if (!aggiungiFoto) scatto = e;  // le foto aggiunte alla stessa pianta tengono data e luogo della prima
+        else if (!scatto) scatto = e;
+        analyze(img, img.naturalWidth, img.naturalHeight);
+      });
     };
     img.onerror = function () { $('cam-status').textContent = 'Formato della foto non leggibile: prova a scattarla di nuovo o a sceglierla in JPEG.'; };
     img.src = url;

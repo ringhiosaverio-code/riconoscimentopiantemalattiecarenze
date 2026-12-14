@@ -1,19 +1,19 @@
 """Giro AY (idea 5, auto-addestramento): foto senza diagnosi delle colture del Sud da iNaturalist.
 
 Per ogni coltura del lettore della coltura si cercano osservazioni al Sud (Calabria, Sicilia, Puglia, Campania,
-Basilicata), licenze CC0, CC BY, CC BY-NC, al massimo 8 osservazioni per autore e 2 foto per osservazione, saltando:
+Basilicata; se sono poche, anche nel resto d'Italia e nel Mediterraneo), licenze CC0, CC BY, CC BY-NC, al massimo 8 osservazioni per autore e 2 foto per osservazione, saltando:
 - le osservazioni già usate da altre fonti;
-- gli autori delle foto di validazione e di prova del Sud (così la prova resta pulita).
+- gli autori che nelle fonti iNaturalist divise per autore stanno in validazione o prova (hash < 20).
 La coltura viene da iNaturalist (etichetta vera); malattia e insetti no: li darà il modello (scripts/pseudo_etichette.py)
 solo dove è sicurissimo.
 
 Uso: python scripts/import_pseudo_sud.py [N_PER_COLTURA]
 Uscita: data/external/pseudo_sud/candidati.json e le foto in data/external/images/pseudo_sud/<coltura>/.
 """
-import csv
 import json
 import re
 import sys
+import zlib
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -26,6 +26,8 @@ from import_inat_quiz import API, LICENSES, get  # noqa: E402
 OUT = ROOT / "data" / "external" / "pseudo_sud"
 IMG = ROOT / "data" / "external" / "images" / "pseudo_sud"
 SUD = "9323,96908,13069,9703,8763"
+# se al Sud le foto non usate sono poche: resto d'Italia e Mediterraneo (come la fonte inat_med)
+MED = "6973,6774,7122,7094,10289,8240,6815,8196,13071,8670,13073,10574,7312,7306"
 NOMI = {"allium_cepa_tropea": ("Allium cepa", "species"), "altro:lampone": ("Rubus idaeus", "species"),
         "altro:mirtillo": ("Vaccinium", "genus"), "altro:soia": ("Glycine max", "species"),
         "brassica_oleracea_italica": ("Brassica oleracea", "species"), "cichorium_spp": ("Cichorium", "genus"),
@@ -33,40 +35,17 @@ NOMI = {"allium_cepa_tropea": ("Allium cepa", "species"), "altro:lampone": ("Rub
         "triticum_durum": ("Triticum durum", "species"), "cynara_cardunculus": ("Cynara cardunculus", "species")}
 
 
-def autori_prova():
-    """Autori delle foto di validazione e di prova (dalle attribuzioni nei JSON delle fonti)."""
-    vt = {r["path"] for r in csv.DictReader(open(ROOT / "data/processed/manifest_v2_AV.csv", encoding="utf-8"))
-          if r["split"] in ("val", "test")}
-    aut = set()
-
-    def visita(x):
-        if isinstance(x, dict):
-            if x.get("path") in vt:
-                u = x.get("user") or ""
-                a = x.get("attribution") or x.get("attribuzione") or ""
-                m = re.match(r"\(c\)\s*([^,]+),", a)
-                for v in (u, m.group(1) if m else ""):
-                    if v:
-                        aut.add(v.strip().lower())
-            for v in x.values():
-                visita(v)
-        elif isinstance(x, list):
-            for v in x:
-                visita(v)
-    for f in (ROOT / "data/external").glob("*/*.json"):
-        if f.stat().st_size < 300_000_000:
-            try:
-                visita(json.load(open(f, encoding="utf-8")))
-            except Exception:  # noqa: BLE001
-                pass
-    return aut
+def autore_di_prova(login):
+    """Stessa regola delle fonti iNaturalist divise per autore (plantcare.data.importers, seme 42): un autore che
+    lì finisce in validazione o prova (hash < 20) non dà foto di addestramento."""
+    return zlib.crc32(f"42:{login}".encode()) % 100 < 20
 
 
-def cerca(tid, n, utenti, visti, gia, vietati):
+def cerca(tid, n, utenti, visti, gia, luogo=SUD):
     out, page = [], 1
     while len(out) < n and page <= 4:
         try:
-            res = json.loads(get(f"{API}/observations", {"taxon_id": tid, "place_id": SUD, "photo_license": ",".join(LICENSES),
+            res = json.loads(get(f"{API}/observations", {"taxon_id": tid, "place_id": luogo, "photo_license": ",".join(LICENSES),
                                                          "per_page": 200, "page": page, "photos": "true",
                                                          "order_by": "random" if page == 1 else "id"}))["results"]
         except Exception as ex:  # noqa: BLE001
@@ -76,8 +55,7 @@ def cerca(tid, n, utenti, visti, gia, vietati):
             break
         for o in res:
             u = (o.get("user") or {}).get("login", "")
-            nome = ((o.get("user") or {}).get("name") or "").lower()
-            if o["id"] in visti or o["id"] in gia[0] or utenti[u] >= 8 or u.lower() in vietati or (nome and nome in vietati):
+            if o["id"] in visti or o["id"] in gia[0] or utenti[u] >= 8 or autore_di_prova(u):
                 continue
             phs = [p for p in o.get("photos", []) if p.get("license_code") in LICENSES and p.get("url") and p["id"] not in gia[1]][:2]
             if not phs:
@@ -98,8 +76,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     R = json.load(open(ROOT / "app/data/readers.json", encoding="utf-8"))
     gia = gia_presenti()
-    vietati = autori_prova()
-    print("osservazioni già usate:", len(gia[0]), "autori delle foto di prova:", len(vietati), flush=True)
+    print("osservazioni già usate:", len(gia[0]), flush=True)
     utenti, visti, cand = Counter(), set(), []
     for c in R["plant"]["classes"]:
         lab = c["label"]
@@ -108,7 +85,9 @@ def main():
         if not tid:
             print("taxon non trovato", lab, nome, flush=True)
             continue
-        trovate = cerca(tid, n, utenti, visti, gia, vietati)
+        trovate = cerca(tid, n, utenti, visti, gia)
+        if len(trovate) < n // 2:
+            trovate += cerca(tid, n - len(trovate), utenti, visti, gia, MED)
         for p in trovate:
             p["plant"] = lab
         cand += trovate

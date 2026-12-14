@@ -13,7 +13,7 @@ log() { echo "[$(date -u +%H:%M)] $*"; }
 step() { local name=$1; shift; if [ -f "$ST/$name.done" ]; then log "già fatto: $name"; return 0; fi
   log "inizio: $name"; "$@" || { log "ERRORE $name"; exit 1; }; touch "$ST/$name.done"; log "fatto: $name"; }
 bash scripts/giri/ripristina_shm.sh AV2c || exit 1
-step esporta bash -c "mkdir -p $W && python3 scripts/export_web_model.py --checkpoint 'models/vANd/$R/readers.pt' --out $W/plantcare.onnx --ensemble-dir models/vAWd --esperti models/vAWd --with-pest --bioclip2 --plantnet $PNFT --disease-ft models/disease_ft.pt --spinta-sana 0.2 --spinta-coltura models/vAWd/spinta_coltura.json && rm -f $W/plantcare_fp32.onnx"
+step esporta bash -c "mkdir -p $W && python3 scripts/export_web_model.py --checkpoint 'models/vANd/$R/readers.pt' --out $W/plantcare.onnx --ensemble-dir models/vAWd --esperti models/vAWd --uscita-bioclip2 --with-pest --bioclip2 --plantnet $PNFT --disease-ft models/disease_ft.pt --spinta-sana 0.2 --spinta-coltura models/vAWd/spinta_coltura.json && rm -f $W/plantcare_fp32.onnx"
 step readers_web python3 $S/prepara_readers.py models/vAWd app/data/readers.json $W/readers.json
 step prova_utente python3 scripts/prova_utente.py $W/plantcare.onnx $W/readers.json --base $V29/plantcare.onnx $V29/readers.json --json $S/prova_utente_AW.json
 step eval_AVprova bash -c "SINONIMI=1 THREADS=4 FONTI=afidi_agrumi PREDS=$S/preds_AW_AVprova.jsonl python3 scripts/giri/eval_web.py $W/plantcare.onnx $W/readers.json $S/evalAW_AVprova.json $S/manifest_AV_prova.csv"
