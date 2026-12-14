@@ -5,7 +5,8 @@ sulle prove del Sud, quasi tutte piante sane, sembra un guadagno anche quando il
 Qui, per ogni spinta b sul logaritmo di "healthy" (la spinta del modello web è 0,2), si contano sulle foto di campo
 di validazione e prova i falsi allarmi (FA: sane dette malate) e le malattie perse (MS: malate dette sane), con
 l'accuratezza su campo (c) e Sud (s). Un lettore è migliore solo se a parità di FA ha meno MS (e viceversa).
-Solo gli allievi distillati, senza ramo riaddestrato: serve al confronto, non alla misura del modello web.
+Solo gli allievi distillati (con gli esperti BioCLIP 2 se ci sono), senza ramo riaddestrato: serve al confronto,
+non alla misura del modello web.
 
 Uso: PLANTNET_FEATS=features_plantnet_sintomi_224 PYTHONPATH=src python scripts/confronta_soglia_sana.py \
        --manifest data/processed/manifest_v2_AP.csv --escludi sane_inat v26=models/vANd AP=models/vAPd
@@ -21,10 +22,9 @@ import torch.nn.functional as F
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-import improve_readers as ir  # noqa: E402
 import estrai_bioclip as eb  # noqa: E402
-import distilla_lettori as dl  # noqa: E402
 import lettori_plantnet as lp  # noqa: E402
+import prova_stagioni as ps  # noqa: E402
 from plantcare import readers as rd  # noqa: E402
 from plantcare.data.pipeline import read_manifest  # noqa: E402
 
@@ -65,9 +65,9 @@ def main():
         print(f"== {split}: foto di campo {int(campo.sum())}, di cui sane {int(((y == H) & campo).sum())}")
         for m in args.modelli:
             nome, cartella = m.split("=", 1)
-            ck, studs = dl.carica(ROOT / cartella / "ensemble_disease.pt", X.shape[1])
-            with torch.no_grad():
-                lpr = (ir.probs(studs, hd.X[split]).clamp_min(1e-9).log() / float(ck["temperature"])).log_softmax(1)
+            with torch.no_grad():  # lettore congiunto, più gli esperti BioCLIP 2 se ci sono (giro AW)
+                lpr = ps.probabilita_X(cartella, "disease", len(hd.classes), hd.X[split], X.shape[1])
+                lpr = lpr.clamp_min(1e-9).log()
             riga = []
             for b in map(float, args.spinte.split(",")):
                 pr = (lpr + b * F.one_hot(torch.tensor(H), lpr.shape[1])).argmax(1)

@@ -1755,7 +1755,7 @@ gli insetti perdono 0,3 punti, cioè 3 foto. Serviva un'eccezione decisa dall'ut
 foto), in cambio +10,6 punti sulle colonie piccole di insetti degli agrumi e lettore degli insetti più sicuro sulle
 cocciniglie delle foto dell'utente. Ipotesi calibrate di nuovo sul modello AV2c (`scripts/giri/pubblicaAV2c.sh`).
 
-## 48. Giro AW: lettori esperti di BioCLIP 2 accanto ai lettori congiunti (13/12/2026) - in misura
+## 48. Giro AW: lettori esperti di BioCLIP 2 accanto ai lettori congiunti (13/12/2026) - in pubblicazione (v30)
 
 **Idea.** I lettori congiunti leggono 3.200 valori insieme (DINOv2-S, EfficientNet-B0, BioCLIP 2 e Pl@ntNet). Un
 lettore che legge solo la parte BioCLIP 2 (768 valori) vede le stesse foto "con altri occhi". Le due risposte si uniscono
@@ -1775,7 +1775,38 @@ poi si sceglie la temperatura che rende minimo l'errore di calibrazione, sempre 
 | insetti, errore di calibrazione | 2,62% | 2,49% |
 
 Pesi scelti: malattie 0,820 (congiunto) e 0,598 (esperto), con temperatura 1,10; insetti 0,540 e 0,656, temperatura
-1,06. La misura sul modello web quantizzato (`scripts/giri/pipelineAW.sh`) parte dopo la pubblicazione della v29.
+1,06. La misura sul modello web quantizzato (`scripts/giri/pipelineAW.sh`):
+
+| prova (modello web quantizzato) | v29 | AW |
+|---|---|---|
+| PlantDoc, malattie | 81,6 | 81,4 |
+| iNaturalist Calabria, malattie / insetti | 87,4 / 91,3 | 91,0 / 93,1 |
+| iNaturalist Sud, malattie | 91,3 | 93,4 |
+| iNaturalist Mediterraneo, malattie | 89,7 | 92,1 |
+| banco di prova agrumi, malattie / insetti | 81,2 / 90,8 | 87,2 / 93,4 |
+| agrumi di campo (giro AF), insetti | 81,8 | 90,9 |
+| foto AV (infestazioni leggere), malattie / insetti | 71,6 / 85,1 | 75,7 / 83,0 |
+| banchi olivo / vite / pomodoro, malattie | 100 / 88,8 / 86,7 | 100 / 91,2 / 96,7 |
+| piante sane del Sud (75 foto) dette sane | 61,3 | 80,0 |
+| Bugwood, malattie | 87,3 | 84,7 |
+| PlantVillage (laboratorio), malattie | 95,2 | 94,2 |
+| ritagli, insetti | 90,4 | 89,2 |
+
+Contributi invariati; foto dell'utente: nessuna peggiorata. Le perdite sono su una fonte americana (Bugwood, 5 foto),
+sul laboratorio (4 foto), su 2 ritagli e su 1 delle 47 foto AV di insetti; le prove di campo del Sud migliorano tutte.
+
+**Stessa soglia "sana" (§41**, `scripts/confronta_soglia_sana.py`, ora con gli esperti). Alla spinta del modello web
+(0,2) falsi allarmi e malattie perse restano quasi uguali, mentre l'accuratezza sale: il guadagno viene dal
+distinguere meglio le malattie fra loro, non dal dire "sana" più spesso.
+
+| foto di campo, spinta 0,2 | falsi allarmi | malattie date per sane | accuratezza campo / Sud |
+|---|---|---|---|
+| prova, v29 | 134 | 79 | 89,11 / 88,78 |
+| prova, AW | 136 | 79 | 89,72 / 90,73 |
+| validazione, v29 | 114 | 87 | 88,79 / 90,87 |
+| validazione, AW | 126 | 80 | 89,54 / 92,45 |
+
+Le regole sono rispettate senza eccezioni: si pubblica come v30 (`scripts/giri/pubblicaAW.sh`).
 
 **Altre strategie provate sugli stessi lettori, senza guadagno** (`scripts/incrocia_lettori.py`,
 `scripts/esperti_campo.py`, `scripts/esperto_testo.py`):
@@ -1835,7 +1866,7 @@ stesse regole dell'app (`scripts/giri/zoom_guidato.py`; letture senza specchio):
 Lo zoom guadagna una sola foto (una foto dell'utente con cocciniglie, dove vede anche gli afidi). Però perde una foto
 dell'utente con fumaggine e una di monilia, e costa 4 letture in più sul telefono. Resta la griglia di 9 riquadri.
 
-## 51. Insetti e acari riconosciuti dal nome con BioCLIP 2 (14/12/2026) - pronto, con il prossimo modello
+## 51. Insetti e acari riconosciuti dal nome con BioCLIP 2 (14/12/2026) - nell'app con la v30
 
 Alcune specie del Disciplinare della Calabria non sono classi del lettore degli insetti perché su iNaturalist non ci
 sono foto aperte (sono minuscole): psilla del pero, ragnetto rosso dei fruttiferi, cicaline, tripidi, eriofidi,
@@ -1867,6 +1898,10 @@ una volta su due. Le altre restano nel confronto, perché una foto non venga att
 di alternative. Il risultato mostra "Possibile anche: …, riconosciuta dal nome scientifico con BioCLIP 2 … Verifica con
 la lente prima di trattare" e non cambia le probabilità dei lettori. Serve l'impronta BioCLIP 2 della foto: il
 modello la dà come uscita in più (`export_web_model.py --uscita-bioclip2`), a partire dal giro AW.
+
+Prova sul modello web quantizzato del giro AW (`app/data/dal_nome.json` applicato come nell'app): sulle prime 8 foto
+di ogni specie verificata 31 su 34 segnalate giuste; sulle foto di campo di prova di insetti già noti 0 falsi allarmi
+su 300.
 
 ## 52. Copia leggera di BioCLIP 2 (14/12/2026) - non fatta
 
