@@ -1971,6 +1971,47 @@ pianta intera. È lo stesso caso dell'utente che aggiunge foto.
     PYTHONPATH=src python scripts/prova_piu_foto.py models/vAWd --manifest data/processed/manifest_stessa_pianta.csv
   ```
 
+## 54. Giro AY: auto-addestramento con foto del Sud senza diagnosi (14/12/2026) - non pubblicato
+
+**Idea.**
+- Da iNaturalist si prendono foto delle colture del Sud senza diagnosi (`scripts/import_pseudo_sud.py`).
+  - Sono 4.070 foto di 3.166 osservazioni: Calabria, Sicilia, Puglia, Campania, Basilicata, poi resto d'Italia e
+    Mediterraneo.
+  - Licenze CC0, CC BY e CC BY-NC; al massimo 8 osservazioni per autore.
+  - Sono esclusi gli autori delle foto di validazione e di prova.
+- La coltura è quella vera di iNaturalist. La malattia la dà il modello v30 con la coltura nota, e si tiene solo dove
+  è sicurissimo, con probabilità ≥ 0,9 (`scripts/pseudo_etichette.py`).
+- Il lettore delle malattie si aggiorna con peso 0,5 alle foto nuove. Il peso degli esperti BioCLIP 2 si sceglie di
+  nuovo sulla validazione.
+- Script: `scripts/giri/pipelineAY.sh`.
+
+**Risultato.** Le foto etichettate sono 3.309 su 4.070, ma 3.208 sono "pianta sana": dove il modello è sicurissimo
+la pianta è quasi sempre sana. Il lettore impara quindi a dire "sana" più spesso.
+
+Misura sulle foto di campo, con il solo lettore congiunto (senza esperti):
+
+| | sane dette malate, val | sane dette malate, prova | malate dette sane, val | malate dette sane, prova |
+|---|---|---|---|---|
+| prima | 114 | 134 | 87 | 79 |
+| dopo | 108 | 122 | 112 | 129 |
+
+Con gli esperti, AW (v30) contro AY:
+
+| malattie | AW (v30) | AY |
+|---|---|---|
+| Sud, validazione | 92,45 | 91,32 |
+| Sud, prova | 90,73 | 90,85 |
+| PlantDoc, prova | 80,04 | 79,38 |
+| tutte, prova | 90,33 | 90,16 |
+| infestazioni leggere sugli agrumi (74 foto) | 77,03 | 83,78 |
+
+**Conclusione: non pubblicato.**
+- Il Sud perde 1,1 punti sulla validazione.
+- I falsi allarmi calano solo perché il lettore dice più spesso "sana", e intanto sfuggono molte più malattie.
+- Il guadagno sulle infestazioni leggere degli agrumi c'è anche nel giro AZ, che non usa queste foto.
+- Per riprovarlo servirebbero foto etichettate malate in proporzione, ma il modello è sicurissimo quasi solo sulle
+  piante sane.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
