@@ -1755,7 +1755,7 @@ gli insetti perdono 0,3 punti, cioè 3 foto. Serviva un'eccezione decisa dall'ut
 foto), in cambio +10,6 punti sulle colonie piccole di insetti degli agrumi e lettore degli insetti più sicuro sulle
 cocciniglie delle foto dell'utente. Ipotesi calibrate di nuovo sul modello AV2c (`scripts/giri/pubblicaAV2c.sh`).
 
-## 48. Giro AW: lettori esperti di BioCLIP 2 accanto ai lettori congiunti (13/12/2026) - in pubblicazione (v30)
+## 48. Giro AW: lettori esperti di BioCLIP 2 accanto ai lettori congiunti (13/12/2026) - pubblicato (v30)
 
 **Idea.** I lettori congiunti leggono 3.200 valori insieme (DINOv2-S, EfficientNet-B0, BioCLIP 2 e Pl@ntNet). Un
 lettore che legge solo la parte BioCLIP 2 (768 valori) vede le stesse foto "con altri occhi". Le due risposte si uniscono
@@ -1806,7 +1806,10 @@ distinguere meglio le malattie fra loro, non dal dire "sana" più spesso.
 | validazione, v29 | 114 | 87 | 88,79 / 90,87 |
 | validazione, AW | 126 | 80 | 89,54 / 92,45 |
 
-Le regole sono rispettate senza eccezioni: si pubblica come v30 (`scripts/giri/pubblicaAW.sh`).
+Le regole sono rispettate senza eccezioni: **pubblicato come v30** (14/12/2026, `scripts/giri/pubblicaAW.sh`; test
+automatici passati; prova nel browser senza errori). Con le ipotesi ricalibrate, sulle foto di prova: malattie giuste
+al primo posto 86,8% (v29: 86,3%), insetti 75,4% (v29: 74,5%); l'elenco di ipotesi al 95% per gli insetti scende in
+media da 6,1 a 3,8 voci, a parità di copertura.
 
 **Altre strategie provate sugli stessi lettori, senza guadagno** (`scripts/incrocia_lettori.py`,
 `scripts/esperti_campo.py`, `scripts/esperto_testo.py`):
@@ -1866,7 +1869,7 @@ stesse regole dell'app (`scripts/giri/zoom_guidato.py`; letture senza specchio):
 Lo zoom guadagna una sola foto (una foto dell'utente con cocciniglie, dove vede anche gli afidi). Però perde una foto
 dell'utente con fumaggine e una di monilia, e costa 4 letture in più sul telefono. Resta la griglia di 9 riquadri.
 
-## 51. Insetti e acari riconosciuti dal nome con BioCLIP 2 (14/12/2026) - nell'app con la v30
+## 51. Insetti e acari riconosciuti dal nome con BioCLIP 2 (14/12/2026) - nell'app (v30)
 
 Alcune specie del Disciplinare della Calabria non sono classi del lettore degli insetti perché su iNaturalist non ci
 sono foto aperte (sono minuscole): psilla del pero, ragnetto rosso dei fruttiferi, cicaline, tripidi, eriofidi,
@@ -1902,6 +1905,8 @@ modello la dà come uscita in più (`export_web_model.py --uscita-bioclip2`), a 
 Prova sul modello web quantizzato del giro AW (`app/data/dal_nome.json` applicato come nell'app): sulle prime 8 foto
 di ogni specie verificata 31 su 34 segnalate giuste; sulle foto di campo di prova di insetti già noti 0 falsi allarmi
 su 300.
+Nel browser con la v30: foto di Oulema melanopus e di Gortyna xanthenes segnalate ("Possibile anche", 99% e 100%),
+nessuna segnalazione sulla foto del carciofo con le mine.
 
 ## 52. Copia leggera di BioCLIP 2 (14/12/2026) - non fatta
 
