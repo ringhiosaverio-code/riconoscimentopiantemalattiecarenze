@@ -7,7 +7,9 @@ Le osservazioni di iNaturalist hanno spesso più foto dello stesso individuo (fo
   coltura, malattie e carenze), media dei logaritmi (prodotto normalizzato: ogni foto è un indizio indipendente) e
   massimo per classe (ora nell'app per gli insetti).
 
-Uso: PLANTNET_FEATS=features_plantnet_sintomi_224 PYTHONPATH=src python scripts/prova_piu_foto.py models/vAWd
+Uso: PLANTNET_FEATS=features_plantnet_sintomi_224 PYTHONPATH=src python scripts/prova_piu_foto.py models/vAWd \
+       [--manifest data/processed/manifest_stessa_pianta.csv]  (con le altre foto delle stesse osservazioni,
+       scripts/foto_stessa_pianta.py)
 """
 import argparse
 import collections
@@ -85,15 +87,17 @@ def main():
             gruppi = collections.defaultdict(list)
             for j, i in enumerate(idx):
                 o = obs.get(chiave_foto(sub[i]["path"]))
-                if o:
-                    gruppi[(sub[i]["source"], o)].append(j)
-            gruppi = {k: v[:6] for k, v in gruppi.items() if len(v) >= 2}
+                if o:  # stessa osservazione = stessa pianta, anche con fonti diverse (le foto in più di stessa_pianta)
+                    gruppi[o].append(j)
+            # prima la foto già nel manifest, poi le altre della stessa osservazione
+            gruppi = {k: sorted(v, key=lambda j: sub[idx[j]]["source"] == "stessa_pianta")[:6]
+                      for k, v in gruppi.items() if len(v) >= 2}
             with torch.no_grad():  # lettore congiunto, più gli esperti BioCLIP 2 se ci sono
                 p = ps.probabilita(args.base, head, hd, X, split)
             y = hd.y[split]
             H = hd.classes.index("healthy") if "healthy" in hd.classes else -1
             conta = collections.Counter()
-            for (src, o), js in gruppi.items():
+            for o, js in gruppi.items():
                 yy = int(y[js[0]])
                 if any(int(y[j]) != yy for j in js):
                     continue  # etichette diverse nella stessa osservazione: si salta
