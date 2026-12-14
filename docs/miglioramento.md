@@ -1751,6 +1751,129 @@ nessun danno, ma una domanda inutile).
 complessivo è uguale; sulle foto nuove degli agrumi gli insetti guadagnano 10,6 punti. Il Sud però non migliora:
 gli insetti perdono 0,3 punti, cioè 3 foto. **Non pubblicato**: serve un'eccezione decisa dall'utente.
 
+## 48. Giro AW: lettori esperti di BioCLIP 2 accanto ai lettori congiunti (13/12/2026) - in misura
+
+**Idea.** I lettori congiunti leggono 3.200 valori insieme (DINOv2-S, EfficientNet-B0, BioCLIP 2 e Pl@ntNet). Un
+lettore che legge solo la parte BioCLIP 2 (768 valori) vede le stesse foto "con altri occhi". Le due risposte si uniscono
+come fanno due agronomi che si consultano: si sommano i logaritmi delle probabilità, ognuno con il suo peso
+(p = softmax(w0 · log p_congiunto + w1 · log p_esperto)). I pesi sono scelti sulla validazione (verosimiglianza),
+poi si sceglie la temperatura che rende minimo l'errore di calibrazione, sempre sulla validazione
+(`scripts/esperti_lettori.py`, 3 esperti per lettore; lettori in `models/vAWd`; esportazione con `--esperti`).
+
+| prova (lettori, prima del modello web) | AV2c (v29) | AW |
+|---|---|---|
+| malattie, test: tutte / campo / Sud | 89,78 / 89,11 / 88,78 | 90,33 / 89,72 / **90,73** |
+| malattie, test: PlantDoc / foto AV | 80,27 / 68,9 | 80,04 / 77,0 |
+| malattie, errore di calibrazione | 2,62% | 1,68% |
+| malattie, validazione Sud | 90,87 | 92,45 |
+| insetti, test: tutte / campo / Sud | 80,03 / 93,85 / 93,48 | 80,89 / 94,71 / **94,51** |
+| insetti, test: foto AV | 85,1 | 83,0 |
+| insetti, errore di calibrazione | 2,62% | 2,49% |
+
+Pesi scelti: malattie 0,820 (congiunto) e 0,598 (esperto), con temperatura 1,10; insetti 0,540 e 0,656, temperatura
+1,06. La misura sul modello web quantizzato (`scripts/giri/pipelineAW.sh`) parte dopo la pubblicazione della v29.
+
+**Altre strategie provate sugli stessi lettori, senza guadagno** (`scripts/incrocia_lettori.py`,
+`scripts/esperti_campo.py`, `scripts/esperto_testo.py`):
+- media dei pesi di due modelli (WiSE-FT) e media delle risposte: ±1-2 foto, cioè rumore;
+- frequenze delle classi al Sud stimate sulle foto (metodo EM): peggio (insetti al Sud da 93,48 a 93,17, malattie
+  da 88,78 a 86,59);
+- esperti addestrati solo sulle foto di campo: peso scelto 0,06-0,1, nessun guadagno;
+- esperto "dal nome" (BioCLIP 2 confronta la foto con il nome scientifico delle classi): sulle foto di campo degli
+  insetti indovina da solo l'88%, ma unito agli altri pesa 0,078 e aggiunge 0,13 punti al Sud. Non serve per le classi
+  già note, serve per quelle senza foto (sezione 51).
+
+## 49. Data e luogo dello scatto (14/12/2026) - nell'app
+
+**Nell'app.** Quando si sceglie una foto dal telefono, l'app legge dai dati EXIF del JPEG la data di scatto e, se
+c'è, la posizione GPS. Tutto resta nel telefono: nulla viene inviato. Senza dati EXIF (PNG, HEIC, foto scattata
+dall'app) vale la data di oggi. Il mese della foto sostituisce il mese di oggi:
+- nel periodo tipico delle malattie (le malattie fuori periodo scendono nell'ordine);
+- nella fase della coltura proposta per i prodotti.
+
+Sotto il risultato compare per esempio "Foto scattata il 17/04/2025, al Sud (dati della foto, letti solo nel
+telefono)". Prova nel browser con una foto con data e GPS di Reggio Calabria: corretta, nessun errore.
+
+**Stagionalità delle classi al Sud: misurata, non usata.** `scripts/stagionalita.py` scarica da iNaturalist quante
+osservazioni ha ogni insetto e ogni malattia in ogni mese, in Calabria, Sicilia, Puglia, Campania e Basilicata (con
+l'Italia intera se al Sud sono meno di 30). Il conteggio si divide per quello di tutti gli insetti (o funghi) nello
+stesso mese, perché d'estate si fotografa di più. Poi si liscia con i mesi vicini e si limita tra 1/4 e 4 volte.
+Risultato: 137 classi su 442 con un calendario (`app/data/stagioni.json`).
+
+La prova (`scripts/prova_stagioni.py`) usa le 9.563 foto di validazione e di prova con la data dell'osservazione.
+Dagli istogrammi si tolgono le osservazioni di queste foto, altrimenti la misura sarebbe troppo ottimista. Risultati
+sul test:
+
+| spinta beta | insetti (2.255 foto) | malattie (1.538) | malattie al Sud (289) |
+|---|---|---|---|
+| 0 | 95,03 | 92,13 | 93,77 |
+| 0,25 | 95,08 | 92,00 | 93,77 |
+| 0,5 | 95,08 | 91,94 | 93,77 |
+| 1 | 94,86 | 91,55 | 92,73 |
+
+Per gli insetti cambia una foto; per le malattie va sempre peggio, perché solo 30 malattie su 201 hanno abbastanza
+osservazioni. La spinta è nel codice dell'app (`applicaStagione`) ma resta spenta: si accende solo se
+`stagioni.json` contiene un valore di beta scelto sulla validazione.
+
+## 50. Zoom guidato al posto della griglia di riquadri (14/12/2026) - non adottato
+
+Idea: invece dei 9 riquadri fissi, prendere i 4 quadranti, scegliere il più sospetto ((1 - sana) + somma dei gruppi di
+insetti) e guardarlo 4 volte più da vicino. Prova sulle stesse 224 foto incerte e sulle foto dell'utente, con le
+stesse regole dell'app (`scripts/giri/zoom_guidato.py`; letture senza specchio):
+
+| schema | domande dai riquadri sulle malattie | domanda sugli insetti (agrumi, soglia 0,4) |
+|---|---|---|
+| A: 9 riquadri (attuale) | +10 foto giuste, 42 domande | +2, 19 domande |
+| B: 4 quadranti + 4 ingranditi | +8, 46 domande | +3, 18 domande |
+| C: 9 riquadri + 4 ingranditi (13 letture) | +9, 51 domande | +3, 25 domande |
+| D: solo 4 quadranti | +9, 32 domande | +2, 11 domande |
+
+Lo zoom guadagna una sola foto (una foto dell'utente con cocciniglie, dove vede anche gli afidi). Però perde una foto
+dell'utente con fumaggine e una di monilia, e costa 4 letture in più sul telefono. Resta la griglia di 9 riquadri.
+
+## 51. Insetti e acari riconosciuti dal nome con BioCLIP 2 (14/12/2026) - pronto, con il prossimo modello
+
+Alcune specie del Disciplinare della Calabria non sono classi del lettore degli insetti perché su iNaturalist non ci
+sono foto aperte (sono minuscole): psilla del pero, ragnetto rosso dei fruttiferi, cicaline, tripidi, eriofidi,
+cocciniglia grigia. BioCLIP 2 è addestrato su immagini e nomi dell'albero della vita: confronta la foto con il testo
+"a photo of <nome scientifico>." anche senza foto di addestramento (`scripts/classi_dal_nome.py`).
+
+Per misurare si sono scaricate le poche foto esistenti (qualunque licenza, al massimo 40 per specie, solo per la prova:
+mai in git né nel quiz). Il confronto è tra tutte le 241 classi degli insetti e le 13 specie nuove:
+
+| specie | foto | giusta |
+|---|---|---|
+| Nottua del carciofo (Gortyna xanthenes) | 16 | 100% |
+| Depressaria del carciofo (Depressaria erinaceella) | 2 | 100% |
+| Lema dei cereali (Oulema melanopus) | 40 | 95% |
+| Mosca minatrice dei cereali (Hydrellia griseola) | 34 | 76% |
+| Psilla del pero (Cacopsylla pyri) | 35 | 57% |
+| Ragnetto rosso dei fruttiferi (Panonychus ulmi) | 28 | 25% |
+| Cicalina verde (Asymmetrasca decedens) | 14 | 21% |
+| Acariosi della vite (Calepitrimerus vitis) | 7 | 0% (57% fra le prime 3) |
+| Cocciniglia grigia degli agrumi (Parlatoria pergandii) | 28 | 0% (presa per altre cocciniglie) |
+| Tripidi dell'olivo e della vite | 2 + 2 | 0% |
+| Cicalina africana della vite, cocciniglia della vite | 0 | non misurabile |
+
+Soglia 0,3 sulla probabilità della specie nuova: sulle foto di campo di insetti già noti dà un allarme sbagliato nello
+0,21% delle foto di validazione (2.409) e nello 0,30% di quelle di prova (2.303).
+
+**Nell'app** (`app/data/dal_nome.json`, testi in int8): si segnalano solo le 5 specie verificate, cioè giuste almeno
+una volta su due. Le altre restano nel confronto, perché una foto non venga attribuita a una specie vicina per mancanza
+di alternative. Il risultato mostra "Possibile anche: …, riconosciuta dal nome scientifico con BioCLIP 2 … Verifica con
+la lente prima di trattare" e non cambia le probabilità dei lettori. Serve l'impronta BioCLIP 2 della foto: il
+modello la dà come uscita in più (`export_web_model.py --uscita-bioclip2`), a partire dal giro AW.
+
+## 52. Copia leggera di BioCLIP 2 (14/12/2026) - non fatta
+
+L'utente l'ha chiesta solo se non si perde accuratezza. Le prove già fatte dicono che si perderebbe:
+- togliendo solo 2 dei 24 blocchi di BioCLIP 2, gli insetti perdono 5,5 punti (sezione 45);
+- la copia distillata del giro AS (`scripts/distilla_bioclip2.py`) arrivava a un coseno di circa 0,90 con BioCLIP 2;
+  serve molto di più per non perdere gli insetti;
+- sul processore del cloud ogni passata sulle 102 mila foto richiede più di 4 ore, e ne servono molte.
+
+BioCLIP 2 resta intero nell'app.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
