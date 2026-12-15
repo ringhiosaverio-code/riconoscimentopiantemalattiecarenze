@@ -15,7 +15,8 @@ log() { echo "[$(date -u +%H:%M)] $*"; }
 step() { local name=$1; shift; if [ -f "$ST/$name.done" ]; then log "già fatto: $name"; return 0; fi
   log "inizio: $name"; "$@" || { log "ERRORE $name"; exit 1; }; touch "$ST/$name.done"; log "fatto: $name"; }
 bash scripts/giri/ripristina_shm.sh || exit 1
-if [ ! -f $W/plantcare.onnx ]; then rm -f $ST/esporta.done; fi
+if [ ! -f $W/plantcare.onnx ]; then rm -f $ST/esporta.done; fi  # /dev/shm si svuota a ogni riavvio
+if [ ! -f $W/readers.json ]; then rm -f $ST/readers_web.done; fi
 step esporta bash -c "mkdir -p $W && python3 scripts/export_web_model.py --checkpoint 'models/vANd/$R/readers.pt' --out $W/plantcare.onnx --ensemble-dir models/vAZd --esperti models/vAZd --uscita-bioclip2 --with-pest --bioclip2 --plantnet $PNFT --disease-ft models/disease_ft.pt --spinta-sana 0.2 --spinta-coltura models/vAZd/spinta_coltura.json && rm -f $W/plantcare_fp32.onnx"
 step readers_web python3 $S/prepara_readers.py models/vAZd app/data/readers.json $W/readers.json
 step prova_utente python3 scripts/prova_utente.py $W/plantcare.onnx $W/readers.json --base $V30 app/data/readers.json --json $S/prova_utente_AZ.json
