@@ -45,7 +45,17 @@ for k in os.environ.get('FONTI', '').split(','):  # fonti nuove non elencate sop
 sets = {k: v for k, v in sets.items() if v and (not os.environ.get('FONTI') or k in os.environ['FONTI'].split(','))}
 so = ort.SessionOptions(); so.intra_op_num_threads = int(os.environ.get('THREADS', 4))
 so.add_session_config_entry('session.intra_op.allow_spinning', '0')
-pf = open(os.environ['PREDS'], 'w') if os.environ.get('PREDS') else None
+# RIPRENDI=1 (con PREDS): le foto già nel file PREDS non si rileggono, si contano dalla riga scritta (dopo un riavvio
+# della macchina la valutazione riparte da dove era)
+fatte = {}
+if os.environ.get('RIPRENDI') == '1' and os.environ.get('PREDS') and os.path.exists(os.environ['PREDS']):
+    for l in open(os.environ['PREDS']):
+        try: x = json.loads(l); fatte[(x['fonte'], x['path'])] = x
+        except (ValueError, KeyError): pass
+    print('riprendo:', len(fatte), 'foto già lette', flush=True)
+    with open(os.environ['PREDS'], 'w') as g:  # riscrive solo le righe intere
+        for x in fatte.values(): g.write(json.dumps(x, ensure_ascii=False) + '\n')
+pf = open(os.environ['PREDS'], 'a' if fatte else 'w') if os.environ.get('PREDS') else None
 def prob(v):
     v = v.mean(0)
     if abs(v.sum() - 1) > 1e-3 or v.min() < 0: v = np.exp(v - v.max()); v = v / v.sum()
@@ -55,6 +65,13 @@ out = {}
 for sname, rs in sets.items():
     res = {h: [0, 0] for h in heads}
     for r in rs:
+        x = fatte.get((sname, r['path']))
+        if x is not None:
+            for h in heads:
+                vera = canon(h, r.get(h) or '')
+                if vera and vera in cls[h] and h in x:
+                    res[h][0] += int(x[h]['top'][0][0] == vera); res[h][1] += 1
+            continue
         o = dict(zip(names, s.run(None, {'image': prep(root / 'data' / r['path'])})))
         if pf:
             rec = {'fonte': sname, 'path': r['path']}

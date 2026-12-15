@@ -26,7 +26,7 @@ step eval_sane bash -c "FONTI=sane_inat SINONIMI=1 THREADS=3 PREDS=$S/preds_AZ_s
 step eval_colture bash -c "SINONIMI=1 THREADS=3 PREDS=$S/preds_AZ_colture.jsonl python3 scripts/giri/eval_web.py $W/plantcare.onnx $W/readers.json $S/evalAZ_colture.json data/processed/manifest_banco_colture.csv"
 step eval_prova_AF bash -c "SINONIMI=1 THREADS=3 PREDS=$S/preds_AZ_AFprova.jsonl python3 scripts/giri/eval_web.py $W/plantcare.onnx $W/readers.json $S/evalAZ_AFprova.json data/processed/manifest_AF_prova.csv"
 step eval_ritagli bash -c "SINONIMI=1 THREADS=3 python3 scripts/giri/eval_web.py $W/plantcare.onnx $W/readers.json $S/evalAZ_ritagli.json data/processed/manifest_AE_ritagli_prova.csv"
-step eval_Z bash -c "SINONIMI=1 THREADS=3 PREDS=$S/preds_AZ_Zs.jsonl python3 scripts/giri/eval_web.py $W/plantcare.onnx $W/readers.json $S/evalAZ_Zs.json data/processed/manifest_v2_Z.csv"
+step eval_Z bash -c "RIPRENDI=1 SINONIMI=1 THREADS=4 PREDS=$S/preds_AZ_Zs.jsonl python3 scripts/giri/eval_web.py $W/plantcare.onnx $W/readers.json $S/evalAZ_Zs.json data/processed/manifest_v2_Z.csv"
 step riq_AZ bash -c "THREADS=3 python3 scripts/giri/riquadri_app.py $W/plantcare.onnx $S/riqapp_AZ.jsonl @$S/riq_AT_elenco.txt data/prova_utente/*.jpg"
 step riq_v30 bash -c "THREADS=3 python3 scripts/giri/riquadri_app.py $V30 $S/riqapp_v30.jsonl @$S/riq_AT_elenco.txt data/prova_utente/*.jpg"
 log "AZweb FINITA"
