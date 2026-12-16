@@ -2061,6 +2061,53 @@ delle foto di campo.
   102 → 105 e fumaggine 75 → 76, agrumi uguali. È lo stesso guadagno della domanda già nell'app, quindi l'app resta
   com'è.
 
+## 56. Giro BA: lettore delle carenze con BioCLIP 2 e Pl@ntNet (16/12/2026) - pubblicato (v31)
+
+**Problema.** Il lettore delle carenze era ancora quello della Y. Aveva 2 lettori e vedeva solo DINOv2-S ed
+EfficientNet-B0 (1664 valori), senza BioCLIP 2 né Pl@ntNet. Sulle foto di campo delle carenze ("aperti") arrivava al
+70%, e il suo errore di calibrazione era del 5%, sopra il limite del 3%.
+
+**Cosa cambia.**
+- 3 lettori sull'ingresso dei lettori di malattie e insetti: 1664 + BioCLIP 2 ×10 + Pl@ntNet sintomi ×10 = 3200 valori
+  (`scripts/carenze_bioclip2.py`).
+- Stesse foto di prima. Per 186 foto di carenze degli agrumi mancavano le caratteristiche BioCLIP 2 e Pl@ntNet: sono
+  state calcolate (`data/processed/features_bioclip2_carenze.npz`). Le foto sane di pomodoro di agml_tom2024 sono
+  campionate come per gli altri lettori (4.458 in addestramento).
+- Gli altri lettori sono quelli della v30: sulle 1.620 foto di prova danno le stesse risposte, quindi restano anche le
+  ipotesi della v30.
+- Script: `scripts/giri/pipelineBAweb.sh` (modello web e misure), `scripts/giri/pubblicaBA.sh`.
+
+**Misura sul modello web** (quantizzato, foto e specchio), sulle 1.620 foto di prova con una carenza:
+
+| | v30 | BA |
+|---|---|---|
+| tutte | 96,91% | 97,65% |
+| F1 medio delle classi | 0,871 | 0,907 |
+| errore di calibrazione | 1,95% | 1,19% |
+| senza le foto sane di pomodoro in più (739 foto): tutte / calibrazione | 93,23% / 5,02% | 94,86% / 2,87% |
+| foto di campo "aperti" (134) | 70,15% | 77,61% |
+| peperoncino agml_chili (51) | 88,2% | 92,2% |
+| carenza di potassio (18) | 12 | 17 |
+| sintomi di carenza di più elementi (50) | 26 | 33 |
+
+Nessuna classe peggiora. Sulla validazione (PyTorch) le foto "aperti" passano da 72,9% a 79,3%.
+
+**Nell'app.**
+- Prima, quando il lettore delle malattie vedeva un "disturbo nutrizionale", la conclusione restava generica: il
+  nutriente indicato dal lettore delle carenze contava poco, perché la causa era già "spiegata".
+- Ora la conclusione aggiunge il nutriente più probabile per il lettore delle carenze, se supera il 30%, con l'invito
+  all'analisi fogliare. Il calcio si indica solo sulle colture del marciume apicale.
+- Misura: sulle 111 foto di prova con una carenza precisa in cui il lettore delle malattie dice "disturbo
+  nutrizionale", il primo nutriente oltre il 30% è giusto 111 volte su 111 (con la v30: 108 su 110).
+- Non cambia invece la regola della pianta sana: se il lettore delle malattie dice "sana", la carenza resta tra le
+  cause da tenere d'occhio. Dare la precedenza alla carenza recupererebbe 3-4 carenze su 8 al prezzo di 2-6 falsi
+  allarmi su 279 piante sane.
+
+**Regole.** Le carenze migliorano su tutte le fonti e la calibrazione torna sotto il 3%. Coltura, malattie e insetti
+sono identici alla v30, quindi non perdono nulla; non ci sono foto di carenze del Sud su cui misurare. Foto dell'utente:
+1 su 6 come la v30 (sono malattie e insetti). Test dell'app passati, prova nel browser senza errori.
+**Pubblicato come v31** (16/12/2026), versione dell'app 20261216a, cache v52.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:

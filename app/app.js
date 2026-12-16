@@ -1627,6 +1627,19 @@
       c5 = 'diagnosi <strong>non certa</strong>: la più probabile è ' + esc(d0.nome) + ' (' + pct(d0.p) + '), ma le altre cause del passo 3 non sono escluse.';
       c6 = 'non trattare a caso: fai i controlli del passo 4; se restano dubbi, fotografa da vicino la parte colpita (anche il rovescio della foglia) o porta un campione al tecnico o al laboratorio.';
     }
+    // disturbo nutrizionale visto dal lettore delle malattie: il lettore delle carenze dice quale nutriente (giro BA,
+    // docs/miglioramento.md §56: nelle foto di prova con una carenza precisa il primo nutriente oltre il 30% era giusto
+    // 111 volte su 111)
+    var nutr = null;
+    if (d0 && d0.causa === 'nutrizionale' && res.deficiency && !/^(carenza|eccesso)_/.test(d0.label || '') && c5 && c5.indexOf(esc(d0.nome)) >= 0) {
+      var CALCIO_OK = ['solanum_lycopersicum', 'capsicum_annuum', 'solanum_melongena', 'cucurbita_pepo', 'cucumis_sativus', 'malus_domestica'];
+      res.deficiency.forEach(function (q, i) {
+        var l = F[i].label;
+        if (/nessun|sintomi_di_carenza/.test(l) || (/calcio/.test(l) && cropK && CALCIO_OK.indexOf(cropK) < 0)) return;
+        if (q >= 0.3 && (!nutr || q > nutr.p)) nutr = { nome: F[i].name, label: l, p: q };
+      });
+      if (nutr) c5 += ' Il lettore delle carenze indica soprattutto <strong>' + esc(nutr.nome) + '</strong> (' + pct(nutr.p) + '): confermalo con l\'analisi fogliare prima di concimare.';
+    }
     // perché: da cosa è dedotta la diagnosi (foto, coltura, indizi), in parole semplici sotto l'esito
     var perche = [], SCH = (DATA.quizTips || {}).schede || {}, nfP = res.nFoto || 1;
     var segniDi = function (x) {
@@ -1638,9 +1651,11 @@
     else if (princ) {
       var come = princ.insetto ? 'il lettore degli insetti riconosce forma, colore e dimensioni di ' :
         princ.causa === 'insetto' || princ.causa === 'acaro' ? 'il lettore delle malattie riconosce i danni tipici di ' :
+        princ.causa === 'nutrizionale' && !/^(carenza|eccesso)_/.test(princ.label || '') ? 'il lettore delle malattie riconosce ingiallimenti e necrosi tipici di un ' :
         princ.causa === 'nutrizionale' ? 'il lettore delle carenze riconosce il disegno di ingiallimenti e necrosi tipico di ' :
         'il lettore delle malattie riconosce l\'aspetto delle lesioni (forma, colore, bordi, muffe) tipico di ';
       perche.push('<strong>Dalla foto:</strong> ' + come + '<strong>' + esc(princ.nome) + '</strong> (' + pct(princ.p) + ')' + (nfP > 1 ? ', unendo ' + nfP + ' foto' : '') + '.');
+      if (nutr && princ === d0) perche.push('<strong>Quale nutriente:</strong> il lettore delle carenze riconosce il disegno tipico di <strong>' + esc(nutr.nome) + '</strong> (' + pct(nutr.p) + '). Sulle foglie vecchie azoto, magnesio e potassio; sulle giovani ferro, manganese, zinco e calcio.');
       var sg = segniDi(princ);
       if (sg) perche.push('<strong>Segni di questa causa</strong> (controlla che ci siano davvero sulla tua pianta): ' + esc(sg));
       else if (princ.causa && CONTROLLI[princ.causa]) perche.push('<strong>Come confermarlo:</strong> ' + CONTROLLI[princ.causa]);
