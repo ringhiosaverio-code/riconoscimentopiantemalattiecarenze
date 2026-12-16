@@ -2012,6 +2012,55 @@ Con gli esperti, AW (v30) contro AY:
 - Per riprovarlo servirebbero foto etichettate malate in proporzione, ma il modello è sicurissimo quasi solo sulle
   piante sane.
 
+## 55. Giro AZ: lettura per parti anche in addestramento (15/12/2026) - non pubblicato
+
+**Idea.** L'app legge la foto intera e 9 riquadri ravvicinati (§46). I lettori però avevano imparato solo su foto
+intere, quindi i riquadri si leggono peggio della foto. In AZ si aggiungono all'addestramento i riquadri d'angolo
+delle foto di campo.
+- Sono 5.933 riquadri di 134 classi (`scripts/giri/ritagli_AZ.py`).
+- Si tiene un riquadro solo se la classe della foto è fra le prime 3 dei lettori v30, con almeno 0,2: così il riquadro
+  mostra davvero il sintomo.
+- I lettori delle malattie e degli insetti si aggiornano come in AO e AV (`scripts/aggiorna_lettori.py`). Il peso
+  degli esperti BioCLIP 2 si sceglie di nuovo sulla validazione.
+- Script: `scripts/giri/pipelineAZ.sh` (lettori) e `scripts/giri/pipelineAZweb.sh` (modello web e misure). La lettura
+  a riquadri come nell'app è in `scripts/giri/riquadri_app.py`.
+
+**Foto intera, modello web AZ contro v30:**
+
+| | v30 | AZ |
+|---|---|---|
+| tutte le prove, malattie / insetti | 90,0 / 75,3 | 89,9 / 74,8 |
+| campo, malattie / insetti | 89,5 / 93,5 | 89,5 / 93,4 |
+| Sud, malattie / insetti | 88,6 / 90,5 | 88,5 / 90,4 |
+| PlantDoc e contributi, malattie | 81,2 | 81,7 |
+| errore di calibrazione, malattie / insetti | 1,64 / 2,97 | 1,53 / 2,77 |
+| infestazioni leggere sugli agrumi (74 foto) | 75,7 | 81,1 |
+| banco agrumi (117 foto) | 87,2 | 84,6 |
+| agrumi sani iNaturalist (75 foto) | 80,0 | 82,7 |
+| banco vite | 91,2 | 93,8 |
+| foto dell'utente | 1 su 6 | 1 su 6 |
+
+**Lettura a riquadri** (1.261 foto di agrumi, banco, fumaggine e altre colture; malattie):
+
+| | v30 | AZ |
+|---|---|---|
+| riquadri giusti, in media (agrumi) | 46,5% | 52,0% |
+| foto con la maggioranza dei riquadri giusta (agrumi) | 285 su 666 | 338 su 666 |
+| foto con almeno un riquadro giusto (agrumi) | 567 | 587 |
+| risultato dell'app con la domanda dai riquadri, agrumi | 613 su 666 | 613 su 666 |
+| risultato dell'app con la domanda dai riquadri, banco | 105 su 117 | 102 su 117 |
+| domanda sugli insetti nei riquadri (§46), banco | 104 su 133 | 101 su 133 |
+
+**Conclusione: non pubblicato.**
+- I riquadri si leggono meglio (+5,5 punti), ma l'app usa i riquadri solo per fare una domanda quando la foto è incerta.
+  Con la domanda il risultato finale è uguale sugli agrumi e peggiore di 3 foto sul banco.
+- Sulla foto intera il Sud non migliora (−0,1), quindi la regola 1 non è rispettata.
+- Il guadagno sulle infestazioni leggere (+5,4) e sugli agrumi sani (+2,7) è reale ma su poche foto, e il banco
+  agrumi perde 3 foto: tre casi al limite (minatrice letta come aleurodidi, sana letta come greening o macchia grassa).
+- Prova a margine: unire foto e riquadri in media (metà e metà, solo quando la foto è incerta) dà con la v30 banco
+  102 → 105 e fumaggine 75 → 76, agrumi uguali. È lo stesso guadagno della domanda già nell'app, quindi l'app resta
+  com'è.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
