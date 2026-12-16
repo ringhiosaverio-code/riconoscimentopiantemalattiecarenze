@@ -221,7 +221,7 @@
   }
 
   // ------------------------------------------------------------------ schede
-  var TABS = ['reader', 'consigli', 'calendario', 'quiz', 'tank', 'info'];
+  var TABS = ['reader', 'consigli', 'calendario', 'quiz', 'corsi', 'tank', 'info'];
   function showTab(name) {
     TABS.forEach(function (t) {
       $('tab-' + t).hidden = t !== name;
@@ -230,6 +230,7 @@
     if (name === 'tank') ready.then(initTank);
     if (name === 'consigli') catReady.then(initConsigli, function () { $('cs-status').textContent = 'Catalogo non disponibile: ricarica la pagina.'; });
     if (name === 'calendario') catReady.then(initCalendario, function () { $('kl-status').textContent = 'Catalogo non disponibile: ricarica la pagina.'; });
+    if (name === 'corsi') initCorsi();
     window.scrollTo(0, 0);
   }
   TABS.forEach(function (t) { $('t-' + t).addEventListener('click', function () { showTab(t); }); });
@@ -2414,7 +2415,9 @@
   function nextQuestion() {
     ready.then(function () {
       var cat = $('q-cat').value;
+      var corso = cat.indexOf('corso:') === 0 ? corsoDa(cat.slice(6)) : null;
       var pool = DATA.quiz.filter(function (q) {
+        if (corso) return Corsi.contiene(corso, q);
         if (cat === 'organ') return q.organ && q.organ !== 'leaf';
         if (cat === 'cal') return q.cal || q.sud;
         return cat === 'any' || q.head === cat;
@@ -2670,6 +2673,8 @@
       if (q.opts[i] === q.item.label) b.classList.add('ok'); else if (q.opts[i] === choice) b.classList.add('ko');
     });
     score.tot++; if (right) score.ok++;
+    // storico per i corsi (prima di aggiornare il ripasso: la prima volta parte dagli argomenti già da ripassare)
+    var st = storicoCorsi(); Corsi.registra(st, q.item, right); storicoCorsiSave(st);
     var errs = quizErrors(), ek = q.item.head + '|' + q.item.label;
     if (right) { if (errs[ek]) { errs[ek]--; if (errs[ek] <= 0) delete errs[ek]; } } else { errs[ek] = Math.min(5, (errs[ek] || 0) + 2); }
     quizErrorsSave(errs);
@@ -2682,10 +2687,127 @@
         (q.item.head === 'deficiency' && q.item.label !== 'nessun_disturbo_nutrizionale')) h += schedaQuiz(q.item);
     if (!right) h += explainWrong(q.item.head, q.item.label, choice);
     var nErr = Object.keys(quizErrors()).length;
-    if (nErr) h += '<p class="muted">Argomenti da ripassare: ' + nErr + '. Torneranno più spesso finché non rispondi giusto.</p>';
+    var dv = !right && DATA.corsi && Corsi.dove(DATA.corsi.corsi, q.item);
+    if (dv) h += '<p>Per ripassare: <a href="#" id="q-corso">corso «' + esc(dv.corso.titolo) + '», lezione «' + esc(dv.corso.lezioni[dv.lezione].titolo) + '»</a>.</p>';
+    if (nErr) h += '<p class="muted">Argomenti da ripassare: ' + nErr + '. Torneranno più spesso finché non rispondi giusto' +
+      (DATA.corsi ? '; nella scheda Corsi trovi i <a href="#" id="q-corsi">corsi consigliati</a>' : '') + '.</p>';
     h += '<p><button type="button" id="q-next">Domanda successiva &rarr;</button></p>';
     $('q-exp').innerHTML = h + '</div>';
     $('q-next').addEventListener('click', nextQuestion);
+    if (dv) $('q-corso').addEventListener('click', function (e) { e.preventDefault(); apriCorso(dv.corso.id, dv.lezione); });
+    if ($('q-corsi')) $('q-corsi').addEventListener('click', function (e) { e.preventDefault(); coAperto = null; showTab('corsi'); });
+  }
+
+  // ------------------------------------------------------------------ corsi
+  // Corsi di riconoscimento (app/data/corsi.json, da configs/corsi.yaml con scripts/corsi.py): lezioni con le foto
+  // del quiz. Quali consigliare lo decide app/corsi.js dallo storico delle risposte, che resta nel telefono.
+  var STORICO_KEY = 'plantcare-corsi-storico', coAperto = null;
+  function storicoCorsi() {
+    try { var t = localStorage.getItem(STORICO_KEY); if (t) return JSON.parse(t) || {}; } catch (e) { return {}; }
+    return Corsi.daErrori(quizErrors());
+  }
+  function storicoCorsiSave(o) { try { localStorage.setItem(STORICO_KEY, JSON.stringify(o)); } catch (e) { /* senza memoria si va avanti */ } }
+  var corsiReady = getJSON('corsi.json').then(function (d) {
+    DATA.corsi = d;
+    // il quiz si può fare anche solo sulle foto di un corso
+    var g = document.createElement('optgroup'); g.label = 'Solo le foto di un corso';
+    d.corsi.forEach(function (c) { var op = document.createElement('option'); op.value = 'corso:' + c.id; op.textContent = 'Corso: ' + c.titolo; g.appendChild(op); });
+    $('q-cat').appendChild(g);
+    return d;
+  });
+  corsiReady.catch(function () { DATA.corsi = null; });
+  function corsoDa(id) { return DATA.corsi ? DATA.corsi.corsi.filter(function (c) { return c.id === id; })[0] || null : null; }
+  var nomeK = function (k) { var i = k.indexOf('|'); return nameOf(k.slice(0, i), k.slice(i + 1)); };
+  var creditoDi = null;
+  function credito(img) {
+    if (!creditoDi) { creditoDi = {}; DATA.quiz.forEach(function (q) { creditoDi[q.img] = q.credit; }); }
+    return creditoDi[img] || '';
+  }
+  function initCorsi() {
+    corsiReady.then(function () { return ready; }).then(function () {
+      if (coAperto && corsoDa(coAperto.id)) renderCorso(coAperto.id, coAperto.lezione); else { coAperto = null; renderCorsi(); }
+    }, function () { $('co-top').textContent = 'Corsi non disponibili: ricarica la pagina.'; });
+  }
+  function apriCorso(id, lezione) { coAperto = { id: id, lezione: lezione }; if ($('tab-corsi').hidden) showTab('corsi'); else initCorsi(); }
+  var elenco = function (ks, n) {
+    var nomi = ks.slice(0, n).map(function (k) { return esc(nomeK(k)); });
+    return nomi.join(', ') + (ks.length > n ? ' e altri ' + (ks.length - n) : '');
+  };
+  function corsoBox(c, s, consigliato) {
+    var h = '<button type="button" class="co-item' + (consigliato ? ' cons' : '') + '" data-corso="' + esc(c.id) + '"' +
+      (consigliato && s.lezione != null ? ' data-lez="' + s.lezione + '"' : '') + '><strong>' + esc(c.titolo) + '</strong>';
+    if (!consigliato && s.daRipassare.length) h += '<span class="tag-ko">' + s.daRipassare.length + ' da ripassare</span>';
+    else if (s.tot >= 10 && s.quota >= 0.9 && !s.daRipassare.length) h += '<span class="tag-ok">lo conosci bene</span>';
+    h += '<p class="muted">' + esc(c.breve) + ' · ' + c.lezioni.length + ' lezioni, ' + c.n_classi + ' specie o casi, ' + c.n_foto + ' foto</p>';
+    if (s.tot) h += '<div class="progress"><span style="width:' + Math.round(100 * s.quota) + '%"></span></div><p class="small muted">Nel quiz: ' + s.ok + ' giuste su ' + s.tot + '</p>';
+    if (consigliato) {
+      h += '<p class="small">Da ripassare: ' + elenco(s.daRipassare, 4) + '.</p>';
+      if (s.lezione != null) h += '<p class="small"><strong>Parti dalla lezione «' + esc(c.lezioni[s.lezione].titolo) + '»</strong></p>';
+    }
+    return h + '</button>';
+  }
+  function collegaCorsi(box) {
+    Array.prototype.forEach.call(box.querySelectorAll('[data-corso]'), function (b) {
+      b.addEventListener('click', function () {
+        var l = b.getAttribute('data-lez');
+        apriCorso(b.getAttribute('data-corso'), l == null ? null : +l);
+      });
+    });
+  }
+  function renderCorsi() {
+    var C = DATA.corsi.corsi, st = storicoCorsi(), n = Corsi.risposte(st), cons = Corsi.consigliati(C, st, 3), h;
+    $('co-cons').hidden = $('co-lista').hidden = false; $('co-corso').hidden = true;
+    if (!n) h = '<p>Non hai ancora risposto al quiz. Fai qualche domanda: qui compariranno i corsi da seguire in base alle risposte sbagliate.</p>' +
+      '<div class="row"><button type="button" id="co-vai">Vai al quiz</button></div>';
+    else if (!cons.length) h = '<p class="ok"><strong>Niente da ripassare.</strong> Su ' + n + ' risposte al quiz hai già rimediato a tutti gli errori. Prova un\'altra categoria del quiz o segui un corso qui sotto.</p>';
+    else h = '<h3>Consigliati per te</h3><p class="muted">Dalle tue ' + n + ' risposte al quiz: prima i corsi in cui hai più risposte sbagliate ancora da ripassare.</p>' +
+      cons.map(function (x) { return corsoBox(x.corso, x.stato, true); }).join('');
+    $('co-top').innerHTML = h;
+    if ($('co-vai')) $('co-vai').addEventListener('click', function () { showTab('quiz'); nextQuestion(); });
+    var gruppo = function (tipo, titolo) {
+      return '<h3>' + titolo + '</h3>' + C.filter(function (c) { return c.tipo === tipo; }).map(function (c) { return corsoBox(c, Corsi.stato(c, st), false); }).join('');
+    };
+    $('co-lista').innerHTML = '<h2>Tutti i corsi</h2>' + gruppo('argomento', 'Per argomento') + gruppo('coltura', 'Per coltura') +
+      (n ? '<details class="more"><summary>Azzera i progressi</summary><p class="muted">Cancella lo storico delle risposte usato per i consigli (il ripasso del quiz resta).</p>' +
+        '<button type="button" class="secondary" id="co-reset">Azzera</button></details>' : '');
+    collegaCorsi($('co-top')); collegaCorsi($('co-lista'));
+    if ($('co-reset')) $('co-reset').addEventListener('click', function () { storicoCorsiSave({}); renderCorsi(); });
+  }
+  function renderCorso(id, lezione) {
+    var c = corsoDa(id), st = storicoCorsi(), s = Corsi.stato(c, st), info = DATA.corsi.classi, ko = {};
+    s.daRipassare.forEach(function (k) { ko[k] = true; });
+    var apri = lezione != null ? lezione : (s.lezione != null ? s.lezione : 0);
+    var h = '<p><button type="button" class="secondary" id="co-back">&larr; Tutti i corsi</button></p><h2>' + esc(c.titolo) + '</h2>' +
+      '<p class="muted">' + esc(c.perche) + '</p>';
+    if (s.tot) h += '<div class="progress"><span style="width:' + Math.round(100 * s.quota) + '%"></span></div><p class="small muted">Nel quiz: ' + s.ok + ' giuste su ' + s.tot +
+      (s.daRipassare.length ? '. Da ripassare (bordo rosso): ' + elenco(s.daRipassare, 6) : '') + '.</p>';
+    c.lezioni.forEach(function (le, i) {
+      var nKo = le.classi.filter(function (x) { return ko[x[0]]; }).length;
+      h += '<details class="lez"' + (i === apri ? ' open' : '') + ' id="co-lez-' + i + '"><summary>' + (i + 1) + '. ' + esc(le.titolo) +
+        (le.classi.length ? ' <span class="muted small">(' + le.classi.length + ')</span>' : '') + (nKo ? '<span class="tag-ko">' + nKo + ' da ripassare</span>' : '') + '</summary>';
+      if (le.testo && le.testo.length) h += '<ul class="testo">' + le.testo.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      if (le.classi.length) h += '<div class="co-classi">' + le.classi.map(function (x) {
+        var k = x[0], nome = nomeK(k), g = (info[k] || {}).guarda, cr = credito(x[1]);
+        return '<figure' + (ko[k] ? ' class="ko"' : '') + '><img loading="lazy" src="app/quiz/' + esc(x[1]) + '" alt="' + esc(nome) + '">' +
+          '<figcaption><strong>' + esc(nome) + '</strong>' + (ko[k] ? '<span class="tag-ko" style="margin:2px 0 0">da ripassare</span>' : '') +
+          (g ? '<span class="muted">' + esc(g) + '</span>' : '') + (cr ? '<span class="muted cr">Foto: ' + esc(cr) + '</span>' : '') + '</figcaption></figure>';
+      }).join('') + '</div>';
+      h += '</details>';
+    });
+    if (c.coppie && c.coppie.length) {
+      var lab = {};
+      Object.keys(Corsi.membri(c)).forEach(function (k) { lab[k.slice(k.indexOf('|') + 1)] = k; });
+      h += '<h3 style="margin-top:14px">Come si distinguono</h3>' + c.coppie.filter(function (p) { return lab[p.a] && lab[p.b]; }).map(function (p) {
+        return '<div class="coppia"><p><strong>' + esc(nomeK(lab[p.a])) + '</strong> o <strong>' + esc(nomeK(lab[p.b])) + '</strong>?</p><p class="muted">' + esc(p.tip) + '</p></div>';
+      }).join('');
+    }
+    h += '<div class="row"><button type="button" id="co-quiz">Esercitati: quiz solo su questo corso</button></div>';
+    $('co-corso').innerHTML = h;
+    $('co-cons').hidden = $('co-lista').hidden = true; $('co-corso').hidden = false;
+    $('co-back').addEventListener('click', function () { coAperto = null; renderCorsi(); window.scrollTo(0, 0); });
+    $('co-quiz').addEventListener('click', function () { $('q-cat').value = 'corso:' + c.id; showTab('quiz'); nextQuestion(); });
+    var el = lezione != null && $('co-lez-' + lezione);
+    if (el) setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 0); else window.scrollTo(0, 0);
   }
 
   // ------------------------------------------------------------------ consigli

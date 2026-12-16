@@ -1,0 +1,521 @@
+# Corsi di riconoscimento della scheda "Corsi" dell'app (scripts/corsi.py -> app/data/corsi.json).
+# Ogni corso raccoglie le classi del quiz (colture, malattie, insetti, carenze) con una regola, le divide in lezioni
+# e aggiunge i concetti da sapere. In base alle risposte sbagliate del quiz l'app consiglia i corsi da seguire
+# (app/corsi.js). Le foto di esempio sono quelle del quiz (fonti ripubblicabili); le descrizioni delle singole
+# classi vengono dalle schede del quiz (configs/schede_quiz.yaml) e dalle schede dei lettori.
+#
+# Regole. Devono valere tutte (dentro una lista basta un valore):
+#   testa: plant | disease | pest | deficiency (o lista)
+#   causa: fungo, batterio, virus, nematode, insetto, acaro, abiotico, nutrizionale, sano (della classe malattia)
+#   coltura: gruppo di colture (gruppi_colture qui sotto) della foto del quiz
+# e poi "chi è", in alternativa tra loro:
+#   ordine / famiglia: per insetti e acari con la scheda iNaturalist (se la classe ce l'ha, decide questa)
+#   nome: espressione regolare sul nome italiano, senza maiuscole/minuscole (classi senza ordine e famiglia)
+#   etichetta: elenco di etichette esatte
+# Una lezione prende, tra le classi del corso, quelle che rispettano la sua regola e non sono già in una lezione
+# precedente; le classi rimaste vanno nella lezione finale "Altri casi". Una lezione senza regola è solo teoria.
+
+gruppi_colture:
+  agrumi: ["^citrus_", "^agrumi$", "^inat:citrus_"]
+  olivo: ["^olea_europaea$", "^olivo$"]
+  vite: ["^vitis_vinifera$", "^vite$"]
+  orticole: ["^solanum_", "^capsicum_", "^pomodoro$", "^cucurbita_", "^inat:citrullus_", "^brassica_", "^cavolo$",
+             "^allium_", "^cipolla$", "^fava$", "^inat:vicia_faba$", "^cynara_", "^inat:foeniculum_", "^barbabietola$"]
+  fruttiferi: ["^malus_", "^melo$", "^pyrus_", "^prunus_", "^inat:prunus_", "^pesco$", "^ficus_", "^inat:ficus_",
+               "^fico$", "^punica_", "^inat:punica_", "^castagno$", "^inat:castanea_", "^nocciolo$", "^corylus_",
+               "^actinidia", "^inat:juglans_", "^fragola$", "^fragaria_", "^opuntia_", "^altro:lampone$", "^altro:mirtillo$"]
+
+corsi:
+  # ------------------------------------------------------------------ per argomento
+  - id: colture
+    tipo: argomento
+    titolo: "Riconoscere le colture"
+    breve: "Foglie, frutti e portamento delle colture del Sud"
+    perche: "Sapere su che coltura si è cambia tutto: le malattie e gli insetti possibili, i prodotti registrati e le soglie del Disciplinare. Anche il lettore dell'app sbaglia la coltura con foglie viste dal rovescio o controluce."
+    membri: {testa: plant}
+    lezioni:
+      - titolo: "Come si guarda una pianta"
+        testo:
+          - "Prima l'insieme: albero, arbusto, rampicante o pianta erbacea; sempreverde o caduca."
+          - "Poi la foglia: semplice o composta (divisa in foglioline), forma, margine (intero, dentato, lobato), consistenza (coriacea e lucida o sottile e pelosa)."
+          - "La disposizione: foglie alterne, opposte o a rosetta; presenza di viticci, spine o lattice."
+          - "Frutti e fiori, quando ci sono, tolgono quasi ogni dubbio: guardali per primi."
+          - "Attenzione alle foglie viste dal rovescio o controluce: il colore cambia e la nervatura sembra diversa."
+      - titolo: "Agrumi"
+        testo:
+          - "Foglie coriacee, lucide, sempreverdi, con ghiandole oleifere: strofinate profumano."
+          - "Il picciolo è il carattere chiave: alato e largo nell'arancio amaro e nel pompelmo, poco alato nell'arancio dolce, quasi senza ala nel limone e nel mandarino."
+          - "Mandarino: foglie più piccole e strette, rametti sottili e fitti. Limone: foglie più grandi, appuntite, nuova vegetazione rossastra. Cedro: foglie grandi e ovali, rami con spine robuste."
+        membri: {coltura: agrumi}
+      - titolo: "Olivo e vite"
+        testo:
+          - "Olivo: foglie strette e lanceolate, opposte, verde scuro sopra e argentate sotto per i peli a scudetto."
+          - "Vite: foglia palmata a 3-5 lobi con margine dentato, viticci opposti alle foglie, corteccia che si sfalda a strisce."
+        membri: {coltura: [olivo, vite]}
+      - titolo: "Fruttiferi"
+        testo:
+          - "Drupacee (pesco, albicocco, susino, ciliegio, mandorlo): foglie semplici e dentellate, spesso con piccole ghiandole sul picciolo; pesco e mandorlo hanno foglie lunghe e strette."
+          - "Pomacee (melo, pero): foglie ovali; il melo ha la pagina inferiore pelosa, il pero foglie lucide e glabre con picciolo lungo."
+          - "Fico: foglie grandi, ruvide, lobate, con lattice bianco. Melograno: foglie piccole, lucide, opposte. Kiwi: foglie tonde e pelose sotto, liana."
+        membri: {coltura: fruttiferi}
+      - titolo: "Orticole"
+        testo:
+          - "Solanacee: pomodoro con foglie composte, pelose e odorose; patata con foglie composte più lisce; melanzana con foglie grandi, intere e lanuginose; peperone con foglie intere, lisce e lucide."
+          - "Cucurbitacee (zucchina, anguria, melone, cetriolo): foglie grandi e ruvide, portamento strisciante o con viticci; l'anguria ha foglie profondamente lobate."
+          - "Crucifere (cavoli, broccolo): foglie spesse e cerose, grigio-azzurre. Cipolla: foglie cave e tubolari. Fava: foglie composte grigio-verdi, fusto quadrangolare."
+        membri: {coltura: orticole}
+      - titolo: "Cereali, legumi e tropicali"
+        testo:
+          - "Mais: foglie lunghe a nastro con nervatura centrale chiara. Soia: foglie composte da tre foglioline pelose. Banano: foglie enormi a nastro che si lacerano col vento."
+        membri: {nome: "mais|soia|banano"}
+
+  - id: funghi
+    tipo: argomento
+    titolo: "Malattie da funghi e peronospore"
+    breve: "Oidi, peronospore, ruggini, macchie fogliari, marciumi"
+    perche: "Sono la maggior parte delle malattie delle colture del Sud. Riconoscere il gruppo (oidio, peronospora, ruggine) indica già il tipo di prodotto e il momento giusto per intervenire."
+    membri: {testa: disease, causa: fungo}
+    lezioni:
+      - titolo: "Come si riconosce un fungo"
+        testo:
+          - "Macchie con bordo netto, spesso con anelli concentrici o alone giallo."
+          - "Segni del fungo: polvere bianca (oidio), muffa grigia o bianca, pustole colorate (ruggini), puntini neri nelle macchie (fruttificazioni)."
+          - "Con umidità e piogge si allarga in pochi giorni; nelle annate secche resta ferma."
+          - "Una lente 10x aiuta a vedere muffe e fruttificazioni: se non c'è nulla, pensa anche a batteri, acari o cause non parassitarie."
+      - titolo: "Oidi (mal bianco)"
+        testo:
+          - "Patina bianca e polverulenta sulla pagina superiore che si toglie strofinando con un dito."
+          - "Ama il caldo asciutto e l'umidità notturna, non la pioggia: tipico di fine primavera ed estate."
+          - "Sulla vite colpisce anche i grappoli (acini che si spaccano); su zucchine e melone copre tutta la foglia."
+        membri: {nome: "oidio|mal bianco"}
+      - titolo: "Peronospore"
+        testo:
+          - "Macchie giallastre o oleose sopra la foglia (sulla vite 'macchie d'olio') e muffa bianco-grigia sotto, sulla pagina inferiore."
+          - "Vuole acqua: piogge, bagnatura e temperature miti. Dopo una pioggia di almeno 10 mm a 10 °C sulla vite si attende l'incubazione."
+          - "Non è un vero fungo (è un oomicete): servono prodotti specifici, diversi da quelli per l'oidio."
+          - "La ruggine bianca delle crucifere (Albugo) è parente delle peronospore: pustole bianche e rilevate sotto la foglia."
+        membri: {nome: "peronospora|ruggine bianca"}
+      - titolo: "Ruggini"
+        testo:
+          - "Pustole rilevate color ruggine, arancio o bruno, che sporcano le dita di polvere."
+          - "Di solito sotto la foglia, con macchie gialle corrispondenti sopra."
+          - "Ogni ruggine colpisce poche specie: fava, fagiolo, susino, fico, aglio e cipolla hanno la loro."
+        membri: {nome: "ruggine"}
+      - titolo: "Ticchiolature, maculature e macchie delle foglie"
+        testo:
+          - "Macchie tonde o angolose, scure, a volte con il centro chiaro che cade lasciando un foro (corineo)."
+          - "Occhio di pavone dell'olivo: macchie tonde scure con alone giallo, come l'occhio della penna del pavone; le foglie cadono."
+          - "Alternaria e septoria del pomodoro: macchie con anelli concentrici (alternaria) o piccole e numerose con puntini neri al centro (septoria)."
+          - "Bolla del pesco: foglie deformate, ispessite e arrossate in primavera."
+        membri: {nome: "ticchiolatura|maculatura|cercospor|septori|alternari|elmintospor|sigatoka|occhio di pavone|corineo|stemfili|vaiolatura|macchia|melanosi|curvulari|cladospor|bolla"}
+      - titolo: "Marciumi, muffe e antracnosi"
+        testo:
+          - "Colpiscono frutti, fiori e germogli: tessuti molli o secchi con muffa in superficie."
+          - "Muffa grigia (Botrytis): feltro grigio e polveroso su frutti e fiori, con umidità alta."
+          - "Monilia: marciume bruno con cuscinetti di muffa in cerchi concentrici; i frutti mummificati restano sull'albero."
+          - "Antracnosi e lebbra dell'olivo: macchie infossate sui frutti, spesso con gocce rosate di spore."
+        membri: {nome: "marciume|muffa|monilia|antracnosi|lebbra|black rot"}
+      - titolo: "Funghi del legno e dei vasi"
+        testo:
+          - "Il fungo entra nel legno o nei vasi: rami che seccano all'improvviso, foglie che appassiscono pur con terreno umido."
+          - "Mal secco degli agrumi (soprattutto limone): rametti secchi dalla cima, legno interno rosato o arancio al taglio."
+          - "Tagliando il ramo si vede l'imbrunimento dei vasi: utile per distinguerlo dalla siccità."
+        membri: {nome: "mal secco|cancro|fusari|avvizziment|disseccamento"}
+      - titolo: "Fumaggine"
+        testo:
+          - "Patina nera e fuligginosa sopra foglie e frutti, che si stacca strofinando."
+          - "Non attacca la pianta: cresce sulla melata di cocciniglie, afidi, aleurodidi e psille. Va trattato l'insetto, non il fungo."
+        membri: {nome: "fumaggine"}
+
+  - id: batteri_virus
+    tipo: argomento
+    titolo: "Batteriosi, virosi e nematodi"
+    breve: "Cancri, rogna, colpo di fuoco, Xylella, mosaici e accartocciamenti"
+    perche: "Non si curano come i funghi: contro virus e molti batteri contano la prevenzione, il materiale sano e il controllo dei vettori. Alcuni sono organismi da quarantena con obbligo di segnalazione."
+    membri: {testa: disease, causa: [batterio, virus, nematode]}
+    lezioni:
+      - titolo: "Batteri: come si riconoscono"
+        testo:
+          - "Macchie angolose, delimitate dalle nervature, con aspetto oleoso o bagnato e alone giallo."
+          - "Cancri e tumori sul legno (rogna dell'olivo: escrescenze legnose sui rametti), essudati gommosi o mucillaginosi."
+          - "Non si vede muffa: la lente non mostra fruttificazioni come nei funghi."
+          - "Si diffondono con pioggia, vento, ferite (grandine, potatura) e attrezzi: disinfetta le forbici."
+      - titolo: "Macchie, cancri e rogna"
+        testo:
+          - "Cancro batterico degli agrumi: pustole sugheroso-rilevate con alone giallo su foglie e frutti (da quarantena nell'UE)."
+          - "Colpo di fuoco di pero e melo: germogli piegati a pastorale e anneriti come bruciati."
+          - "Cancro batterico del kiwi: essudati rosso-ruggine dal tronco a fine inverno, macchie angolose con alone sulle foglie."
+        membri: {nome: "maculatura|batteriosi|cancro|rogna|colpo di fuoco|batterico"}
+      - titolo: "Batteri dei vasi: Xylella e greening"
+        testo:
+          - "Xylella: disseccamenti di rami e chiome a settori, foglie bruciate all'apice e al margine; la diffondono la sputacchina e altre cicaline."
+          - "Huanglongbing (greening): foglie con macchie gialle asimmetriche e frutti piccoli e deformi; la diffondono le psille asiatica e africana. Da quarantena: va segnalato al Servizio fitosanitario."
+        membri: {nome: "xylella|huanglongbing|greening|avvizziment"}
+      - titolo: "Virus"
+        testo:
+          - "Mosaico: chiazze irregolari verde chiaro e scuro; accartocciamento e ingiallimento delle foglie giovani; piante nane."
+          - "Non si cura: si estirpano le piante colpite, si usano piantine e varietà resistenti e si controllano i vettori (afidi, aleurodidi, tripidi)."
+          - "Si confonde con carenze ed erbicidi: i virus fanno sintomi irregolari e a chiazze, le carenze sono più simmetriche."
+        membri: {causa: virus}
+      - titolo: "Nematodi"
+        testo:
+          - "Piante stentate a chiazze nel campo, che appassiscono nelle ore calde; sulle radici galle o lesioni."
+          - "Per la conferma serve l'analisi del terreno o delle radici in laboratorio."
+        membri: {causa: nematode}
+
+  - id: succhiatori
+    tipo: argomento
+    titolo: "Insetti che pungono e succhiano"
+    breve: "Afidi, aleurodidi, psille, cocciniglie, cicaline, cimici, tripidi"
+    perche: "Succhiano la linfa, producono melata e fumaggine e molti trasmettono virus e batteri. Distinguerli serve per scegliere il prodotto e capire quando la presenza diventa dannosa."
+    membri: {testa: pest, ordine: [Hemiptera, Thysanoptera], nome: "afid|cocciniglia|aleurodid|mosca bianca|psill|cicalin|cimic|mirid|ligo|tripid|fillossera|fulgorid|metcalfa|sputacchina|cotonell|crisonfalo|flatide"}
+    lezioni:
+      - titolo: "Come si riconoscono"
+        testo:
+          - "Hanno un apparato boccale a stiletto: non fanno fori, ma lasciano foglie accartocciate, punteggiate o ingiallite."
+          - "Segnali indiretti: melata appiccicosa, fumaggine nera, formiche che salgono sulla pianta."
+          - "Guarda la pagina inferiore delle foglie e i germogli giovani, dove si concentrano."
+          - "Prima di trattare cerca gli utili: larve di coccinella, di sirfidi e di crisopa tra gli afidi, e afidi gonfi e dorati (mummie parassitizzate) sono un buon segno."
+      - titolo: "Afidi"
+        testo:
+          - "Piccoli (1-3 mm), corpo a pera, in colonie sui germogli; molti hanno due cornetti (sifoni) sul dorso dell'addome."
+          - "Foglie dei germogli accartocciate, melata e formiche; colori diversi: verdi, neri, grigi cerosi."
+          - "Afide lanigero del melo: colonie coperte di lanugine bianca sui rami."
+        membri: {famiglia: [Aphididae, Phylloxeridae], nome: "afid|fillossera"}
+      - titolo: "Aleurodidi (mosche bianche)"
+        testo:
+          - "Adulti bianchi di 1-2 mm che volano a nuvola scuotendo la pianta; stadi giovanili piatti e immobili sotto le foglie."
+          - "Aleurodide fioccoso degli agrumi: neanidi coperte di filamenti cerosi bianchi e tanta melata. Aleurodide spinoso: pupari neri con spine e frangia bianca."
+        membri: {famiglia: [Aleyrodidae], nome: "aleurodid|mosca bianca"}
+      - titolo: "Psille"
+        testo:
+          - "Piccole cicale che saltano, con forme giovanili appiattite che producono melata o cera."
+          - "Cotonello dell'olivo (Euphyllura): ammassi bianchi cotonosi sulle mignole in primavera."
+          - "Psille del greening degli agrumi (Diaphorina, Trioza): da quarantena, vanno segnalate."
+        membri: {famiglia: [Psyllidae, Triozidae, Liviidae], nome: "psill"}
+      - titolo: "Cocciniglie e cotonelli"
+        testo:
+          - "Immobili da adulte, fissate a rami, foglie e frutti: sembrano scudetti, gusci o batuffoli di cera."
+          - "Diaspini (cocciniglia rossa forte, a virgola, bianca): scudetto piatto e staccabile, nessuna melata."
+          - "Lecanidi (mezzo grano di pepe, cocciniglie cerose e molli): corpo a cupola, tanta melata e fumaggine."
+          - "Cotonelli e cocciniglie farinose: corpo coperto di cera bianca farinosa, nei punti riparati (ombelico dei frutti, grappoli)."
+        membri: {famiglia: [Diaspididae, Coccidae, Pseudococcidae, Monophlebidae], nome: "cocciniglia|cotonell|crisonfalo"}
+      - titolo: "Cicaline, sputacchine e metcalfa"
+        testo:
+          - "Saltano e volano via di lato quando si toccano le foglie; le forme giovani camminano di sbieco."
+          - "Cicaline verdi della vite e del pesco: bordi delle foglie che ingialliscono o arrossano e si accartocciano."
+          - "Sputacchina: le forme giovani vivono in una schiuma bianca sulle erbe in primavera; è il principale vettore di Xylella."
+          - "Metcalfa: adulti grigi a forma di cuneo e forme giovani coperte di cera bianca, molta melata."
+        membri: {famiglia: [Cicadellidae, Aphrophoridae, Flatidae, Fulgoridae, Delphacidae], nome: "cicalin|sputacchina|metcalfa|fulgorid|flatide"}
+      - titolo: "Cimici"
+        testo:
+          - "Corpo a scudo, zampe e antenne lunghe; molte emettono un odore sgradevole."
+          - "Pungono frutti e semi: macchie infossate, frutti deformati (cimice asiatica sulle pesche e sulle pere, cimice del nocciolo sulle nocciole)."
+          - "Cimicetta del mandorlo: foglie punteggiate di bianco con escrementi neri sotto."
+        membri: {famiglia: [Pentatomidae, Coreidae, Tingidae, Miridae], nome: "cimic|mirid|ligo"}
+      - titolo: "Tripidi"
+        testo:
+          - "Insetti sottilissimi (1-2 mm) con ali frangiate, nei fiori e sotto le foglie."
+          - "Lasciano zone argentate con puntini neri di escrementi; sui frutti rugginosità e cicatrici."
+          - "Il tripide occidentale dei fiori trasmette il virus dell'avvizzimento maculato del pomodoro."
+        membri: {ordine: [Thysanoptera], nome: "tripid"}
+
+  - id: masticatori
+    tipo: argomento
+    titolo: "Insetti che rodono e scavano"
+    breve: "Larve di farfalle, minatrici, mosche della frutta, coleotteri, tentredini"
+    perche: "Mangiano foglie, frutti, legno o radici: il danno si vede subito (fori, gallerie, rosura), ma l'insetto spesso è nascosto. Riconoscerlo dice quando metterlo sotto controllo (trappole, voli, soglie)."
+    membri: {testa: pest, ordine: [Lepidoptera, Coleoptera, Diptera, Hymenoptera, Orthoptera, Dermaptera, Stylommatophora], nome: "nottu|tortric|tignol|piralid|bruco|falena|sfinge|sesia|pieride|macaone|limacodid|rodilegno|minatric|mosca|moscerino|cecidomi|punteruolo|coleottero|dorifora|altic|criocera|elaterid|ferretti|maggiolino|cetonia|meloid|cerambic|scolit|scarabeid|cleono|fitonomo|crisomelid|tentredine|cinipide|calcide|grillotalpa|cavallett|locust|forficola|chiocciola|limaccia|formica"}
+    lezioni:
+      - titolo: "Come si riconoscono"
+        testo:
+          - "Hanno mandibole: lasciano fori, margini rosi, gallerie, rosura (segatura) ed escrementi."
+          - "Le larve di farfalle (bruchi) hanno 3 paia di zampe vere e fino a 5 paia di false zampe; le larve di tentredini ne hanno di più (6-8 paia)."
+          - "Le larve delle mosche non hanno zampe né capo distinto (vermetti bianchi); quelle dei coleotteri hanno capo scuro e 3 paia di zampe."
+          - "Per molti si seguono i voli degli adulti con trappole a feromoni: la data del primo volo dice quando controllare."
+      - titolo: "Minatrici delle foglie"
+        testo:
+          - "La larva scava sotto l'epidermide: gallerie serpentine (minatrice degli agrumi, Liriomyza) o mine larghe a chiazza (Tuta absoluta)."
+          - "Controluce la mina è trasparente e si vede la larva o gli escrementi neri dentro."
+        membri: {famiglia: [Agromyzidae, Gracillariidae, Lyonetiidae], nome: "minatric|mina"}
+      - titolo: "Mosche della frutta"
+        testo:
+          - "La femmina punge il frutto e depone l'uovo; la larva scava la polpa, il frutto marcisce o cade."
+          - "Mosca delle olive: punture triangolari sulle drupe, poi fori di uscita tondi. Mosca mediterranea: ali con bande gialle, attacca pesche, agrumi, fichi e cachi."
+          - "Si controllano con trappole e campionando i frutti: la soglia è nel Disciplinare."
+        membri: {famiglia: [Tephritidae, Drosophilidae], nome: "mosca della frutta|mosca delle olive|mosca delle ciliegie|mosca degli agrumi|mosca orientale|moscerino"}
+      - titolo: "Tignole, tortrici e altre larve dei frutti"
+        testo:
+          - "Larve che entrano nei frutti o nei germogli: carpocapsa nelle mele, tignola orientale nei germogli e frutti di pesco, tignoletta e tignola nei grappoli."
+          - "Segni: foro d'ingresso con rosura, germogli che appassiscono in cima, grappoli con fili sericei e acini rosi."
+          - "Tignola dell'olivo: tre generazioni (foglie, fiori, frutti), con le olive che cadono a inizio estate."
+        membri: {famiglia: [Tortricidae, Gelechiidae, Praydidae, Pyralidae], nome: "tignol|tortric|carpocapsa|cidia|eulia|anarsia|pandemis|ricamatrice"}
+      - titolo: "Nottue e altri bruchi delle foglie"
+        testo:
+          - "Bruchi che rodono foglie e frutti, spesso di notte: di giorno si nascondono nel terreno o tra le foglie."
+          - "Nottua del pomodoro (Helicoverpa): fori tondi nelle bacche verdi. Nottue terricole: piantine tagliate al colletto."
+          - "Cavolaia e tignola delle crucifere: fori nelle foglie dei cavoli fino alle sole nervature."
+        membri: {famiglia: [Noctuidae, Erebidae, Crambidae, Pieridae, Plutellidae, Sphingidae, Papilionidae, Limacodidae, Sesiidae], nome: "nottu|piralid|bruco|falena|sfinge|sesia|cavolaia|pieride|macaone|limacodid|margaronia|orgia"}
+      - titolo: "Rodilegno"
+        testo:
+          - "Larve grandi che scavano gallerie nel tronco e nei rami: fori con rosura ed escrementi alla base, rami che si spezzano."
+        membri: {famiglia: [Cossidae], nome: "rodilegno"}
+      - titolo: "Coleotteri"
+        testo:
+          - "Ali anteriori dure (elitre) che coprono il corpo; adulti e larve possono essere entrambi dannosi."
+          - "Punteruoli e curculionidi: capo allungato a rostro (punteruolo rosso delle palme, oziorrinco che rode a semicerchio i margini delle foglie dell'olivo)."
+          - "Scolitidi (fleotribo e ilesino dell'olivo): piccoli fori sui rami con rosura; altiche: forellini rotondi sulle foglie."
+          - "Larve nel terreno (ferretti, vermi bianchi) rodono radici e tuberi."
+        membri: {ordine: [Coleoptera], nome: "punteruolo|coleottero|dorifora|altic|criocera|elaterid|ferretti|maggiolino|cetonia|meloid|cerambic|scolit|scarabeid|cleono|fitonomo|crisomelid|oziorrinco|fleotribo|ilesino|capnode|balanino"}
+      - titolo: "Altre mosche, cecidomie e imenotteri"
+        testo:
+          - "Mosche della cipolla e del cavolo: larve nel colletto e nelle radici, piantine che appassiscono."
+          - "Cecidomie: piccole galle o deformazioni su foglie e germogli (cecidomia delle foglie dell'olivo)."
+          - "Tentredini e cinipidi: larve simili a bruchi ma con più false zampe; il cinipide del castagno forma galle sui germogli."
+        membri: {ordine: [Diptera, Hymenoptera], nome: "mosca|cecidomi|tentredine|cinipide|calcide"}
+      - titolo: "Lumache, forbicine, formiche e cavallette"
+        testo:
+          - "Chiocciole e limacce: rosure irregolari e scie di bava lucida, di notte e dopo le piogge."
+          - "Forficole: rosure su frutti maturi e germogli; formiche: allevano afidi e cocciniglie e ne disturbano i nemici naturali."
+        membri: {ordine: [Stylommatophora, Dermaptera, Orthoptera, Hymenoptera], nome: "chiocciola|limaccia|forficola|formica|grillotalpa|cavallett|locust"}
+
+  - id: acari
+    tipo: argomento
+    titolo: "Acari"
+    breve: "Ragnetti rossi, eriofidi, tarsonemidi"
+    perche: "Gli acari sono quasi invisibili a occhio nudo: si riconoscono dal danno. Non sono insetti e molti insetticidi non li controllano."
+    membri: {testa: [pest, disease], ordine: [Trombidiformes, Sarcoptiformes], nome: "acar|ragnett|eriofid|erinosi"}
+    lezioni:
+      - titolo: "Come si riconoscono"
+        testo:
+          - "Hanno 8 zampe da adulti e sono lunghi meno di mezzo millimetro: serve una lente 10-20x sulla pagina inferiore."
+          - "Danno tipico: fitta punteggiatura chiara (decolorazione) che diventa bronzatura; foglie che seccano e cadono."
+          - "Si moltiplicano con caldo e secco, e dopo trattamenti che hanno ucciso i loro predatori (acari fitoseidi)."
+      - titolo: "Ragnetti rossi"
+        testo:
+          - "Foglie punteggiate di giallo, poi bronzate; con forti attacchi sottili ragnatele sui germogli."
+          - "Sugli agrumi il ragnetto rosso e l'acaro texano fanno foglie argentee o grigie e frutti scoloriti."
+        membri: {famiglia: [Tetranychidae], nome: "ragnetto|acaro texano|acari \\(ragnetti\\)"}
+      - titolo: "Eriofidi"
+        testo:
+          - "Acari ancora più piccoli, allungati, invisibili anche con la lente semplice."
+          - "Erinosi della vite: bollosità sopra la foglia e feltro bianco-rosato sotto (non confonderla con la peronospora: il feltro non si toglie e non ci sono macchie d'olio)."
+          - "Eriofide rugginoso del pomodoro: fusti e foglie basse che diventano bronzati e lucidi, dal basso verso l'alto."
+        membri: {famiglia: [Eriophyidae], nome: "eriofid|erinosi|acariosi|rugginoso"}
+      - titolo: "Altri acari"
+        testo:
+          - "Acaro tarsonemide (Polyphagotarsonemus): foglie giovani piccole, deformate, indurite e bronzate sotto, apici che si bloccano; frequente su peperone e melanzana in serra."
+          - "Quando la foto mostra solo il danno (punteggiatura, bronzatura), guarda sotto la foglia con la lente per capire se sono acari o tripidi."
+        membri: {nome: "acar"}
+
+  - id: danni
+    tipo: argomento
+    titolo: "Riconoscere il danno senza vedere l'insetto"
+    breve: "Mine, fori, cocciniglie sulle foglie, fumaggine e melata"
+    perche: "Spesso in campo l'insetto è già andato via o è nascosto: resta il danno. Dal tipo di danno si risale all'insetto e si decide dove cercarlo."
+    membri: {testa: disease, causa: [insetto]}
+    lezioni:
+      - titolo: "Leggere il danno"
+        testo:
+          - "Fori e margini rosi: larve o coleotteri. Gallerie sotto l'epidermide: minatrici."
+          - "Foglie accartocciate e appiccicose: afidi, psille o aleurodidi. Fumaggine nera: insetti con melata sulla pianta o sopra."
+          - "Punteggiatura chiara e bronzatura: acari o tripidi. Frutti con punture e marciume interno: mosche della frutta."
+          - "Cerca sempre l'insetto dove il danno è fresco: germogli giovani, pagina inferiore, interno dei frutti."
+      - titolo: "Mine e gallerie"
+        testo:
+          - "Minatrice serpentina degli agrumi: gallerie argentee e sinuose sulle foglie giovani, che si accartocciano."
+          - "Tuta absoluta: mine larghe e trasparenti a chiazza sulle foglie del pomodoro, fori con rosura nelle bacche."
+        membri: {nome: "minatric|tignola del pomodoro|tuta"}
+      - titolo: "Fori, rosure e bruchi"
+        membri: {nome: "fori|bruchi|larve|nottua|defogliatric|tignola del carrubo|insetti"}
+        testo:
+          - "Fori nelle foglie e nei frutti con escrementi vicino: cerca le larve, anche di notte con una torcia."
+      - titolo: "Cocciniglie sulle foglie e melata"
+        testo:
+          - "Sulle foglie degli agrumi la cocciniglia rossa lascia macchie gialle tonde sotto ogni scudetto."
+          - "Dove c'è fumaggine cerca sopra: l'insetto che produce melata può stare sui rami o sulle foglie più in alto."
+        membri: {nome: "cocciniglia"}
+
+  - id: carenze
+    tipo: argomento
+    titolo: "Carenze e disturbi nutrizionali"
+    breve: "Azoto, magnesio, ferro, manganese, zinco, calcio"
+    perche: "Una carenza scambiata per malattia porta a trattamenti inutili. Il punto della pianta dove compare il sintomo dice già quale nutriente manca; la conferma è l'analisi fogliare."
+    membri: {testa: deficiency}
+    lezioni:
+      - titolo: "Foglie vecchie o foglie giovani?"
+        testo:
+          - "Nutrienti mobili (azoto, fosforo, potassio, magnesio): la pianta li sposta verso le foglie nuove, quindi i sintomi compaiono prima sulle foglie vecchie, in basso."
+          - "Nutrienti poco mobili (ferro, manganese, zinco, calcio, boro, zolfo): i sintomi compaiono sulle foglie giovani e nei frutti."
+          - "Le carenze sono simmetriche e regolari (stesso disegno su tante foglie); malattie e insetti fanno macchie irregolari."
+          - "Spesso la causa è il terreno (calcare, ristagni, siccità, pH alto) più che la mancanza del nutriente: guarda anche le radici."
+      - titolo: "Azoto e magnesio: foglie vecchie"
+        testo:
+          - "Azoto: foglie vecchie gialle in modo uniforme, vegetazione stentata e chiara."
+          - "Magnesio: sulle foglie vecchie una V verde rovesciata alla base, mentre la punta e i lati ingialliscono (tipico degli agrumi)."
+        membri: {etichetta: [carenza_di_azoto, carenza_di_magnesio]}
+      - titolo: "Ferro, manganese e zinco: foglie giovani"
+        testo:
+          - "Ferro: foglie giovani gialle con nervature verdi fini e nette (clorosi ferrica, nei terreni calcarei)."
+          - "Manganese: foglie giovani con nervature verdi su fondo verde chiaro, a disegno meno netto del ferro."
+          - "Zinco: foglie piccole, strette e appuntite, a rosetta, con chiazze gialle tra le nervature."
+        membri: {etichetta: [carenza_di_ferro, carenza_di_manganese, carenza_di_zinco]}
+      - titolo: "Calcio ed eccesso di azoto"
+        testo:
+          - "Calcio: marciume apicale del pomodoro e del peperone, una macchia scura e secca all'apice del frutto. Dipende più dall'irrigazione irregolare che dalla mancanza di calcio nel terreno."
+          - "Eccesso di azoto: foglie verde scuro, grandi e tenere, vegetazione lussureggiante, più afidi e malattie."
+        membri: {etichetta: [carenza_di_calcio, eccesso_di_azoto]}
+      - titolo: "Carente o in salute?"
+        testo:
+          - "Una foglia uniforme, verde e senza disegni è in buono stato; piccole differenze di tono con la luce non sono sintomi."
+        membri: {etichetta: [nessun_disturbo_nutrizionale, sintomi_di_carenza]}
+
+  - id: sano
+    tipo: argomento
+    titolo: "Pianta sana, stress o malattia?"
+    breve: "Evitare i falsi allarmi: piante sane, scottature, disseccamenti"
+    perche: "Trattare una pianta sana costa e fa male all'ambiente. Molti danni hanno cause non parassitarie: sole, vento, siccità, freddo, erbicidi."
+    membri: {testa: disease, causa: [sano, abiotico, nutrizionale]}
+    lezioni:
+      - titolo: "Quando non è una malattia"
+        testo:
+          - "Danni non parassitari: colpiscono tutte le piante della stessa esposizione (lato al sole, filari al vento), compaiono tutti insieme e non si allargano."
+          - "Scottature: zone sbiancate o bronzate solo sul lato esposto al sole di frutti e foglie."
+          - "Siccità e vento: margini secchi su tante foglie, senza muffe né alone."
+          - "Le malattie invece partono da pochi punti e si allargano nel tempo, spesso dopo piogge."
+        membri: {causa: [abiotico, nutrizionale]}
+      - titolo: "Pianta sana"
+        testo:
+          - "Foglie di colore uniforme, senza macchie, muffe, fori o deformazioni; riflessi, gocce d'acqua e polvere non sono sintomi."
+          - "Ogni varietà ha il suo colore e la sua forma: confronta con le piante vicine della stessa varietà."
+        membri: {causa: [sano]}
+
+  # ------------------------------------------------------------------ per coltura
+  - id: agrumi
+    tipo: coltura
+    titolo: "Agrumi: avversità da riconoscere"
+    breve: "Arancio, limone, mandarino, cedro"
+    perche: "Gli agrumi sono la coltura simbolo della Calabria: cocciniglie, aleurodidi, minatrice, acari, mal secco, gommosi e carenze si sommano e si confondono tra loro."
+    membri: {coltura: agrumi}
+    lezioni:
+      - titolo: "Cosa controllare nell'agrumeto"
+        testo:
+          - "Germogli giovani: afidi, minatrice serpentina, psille (le psille del greening sono da quarantena)."
+          - "Pagina inferiore delle foglie: aleurodidi, cocciniglie, acari; sopra, fumaggine e melata."
+          - "Rami e tronco: cocciniglie, mal secco (soprattutto sul limone), gommosi al colletto."
+          - "Frutti: cocciniglie, acari (frutti argentati o bronzati), mosca mediterranea, melanosi e antracnosi."
+      - titolo: "Riconoscere la specie"
+        membri: {testa: plant}
+        testo:
+          - "Guarda l'ala del picciolo, la forma della foglia e il profumo strofinandola."
+      - titolo: "Insetti e acari"
+        membri: {testa: pest}
+        testo:
+          - "Cocciniglie e aleurodidi sono le cause più frequenti di melata e fumaggine sugli agrumi."
+      - titolo: "Malattie e danni"
+        membri: {testa: disease}
+        testo:
+          - "Separa prima i danni da insetti e acari (fumaggine, mine, cocciniglie) dalle malattie vere (mal secco, antracnosi, melanosi)."
+      - titolo: "Carenze"
+        membri: {testa: deficiency}
+        testo:
+          - "Negli agrumeti su terreni calcarei sono frequenti le carenze di ferro, manganese e zinco sulle foglie giovani e di magnesio sulle foglie vecchie."
+
+  - id: olivo
+    tipo: coltura
+    titolo: "Olivo: avversità da riconoscere"
+    breve: "Mosca, tignola, cocciniglie, occhio di pavone, lebbra, rogna, Xylella"
+    perche: "Dalla difesa dell'olivo dipendono quantità e qualità dell'olio: la mosca e la lebbra in autunno, l'occhio di pavone dopo le piogge, la Xylella da segnalare subito."
+    membri: {coltura: olivo}
+    lezioni:
+      - titolo: "Cosa controllare nell'oliveto"
+        testo:
+          - "Foglie: occhio di pavone (macchie tonde con alone), cecidomia, cocciniglie e fumaggine."
+          - "Mignole in primavera: cotonello e tignola (generazione dei fiori)."
+          - "Drupe: punture della mosca e marciumi della lebbra da fine estate."
+          - "Rami: rogna (tumori legnosi), scolitidi, disseccamenti; i disseccamenti a settori della chioma vanno segnalati per la Xylella."
+      - titolo: "Insetti"
+        membri: {testa: pest}
+        testo:
+          - "La mosca delle olive è l'insetto chiave: si segue con trappole e campionando le drupe."
+      - titolo: "Malattie e danni"
+        membri: {testa: disease}
+        testo:
+          - "Occhio di pavone e lebbra si controllano con interventi preventivi dopo le piogge."
+      - titolo: "Riconoscere l'olivo"
+        membri: {testa: plant}
+
+  - id: vite
+    tipo: coltura
+    titolo: "Vite: avversità da riconoscere"
+    breve: "Peronospora, oidio, black rot, erinosi, tignoletta, cicaline"
+    perche: "Peronospora e oidio decidono l'annata: riconoscerle presto e distinguerle dall'erinosi e dai danni delle cicaline evita trattamenti sbagliati."
+    membri: {coltura: vite}
+    lezioni:
+      - titolo: "Cosa controllare nel vigneto"
+        testo:
+          - "Dopo le piogge di primavera: macchie d'olio della peronospora sopra e muffa bianca sotto le foglie."
+          - "Da fine fioritura: oidio sui grappoli (polvere bianca, acini spaccati)."
+          - "Grappoli: nidi sericei e acini rosi della tignoletta, marciumi."
+          - "Foglie con bordi gialli o rossi accartocciati: cicaline o, se a settori su tutta la pianta, giallumi da segnalare."
+      - titolo: "Malattie e danni"
+        membri: {testa: disease}
+        testo:
+          - "Erinosi: il feltro è sotto bollosità rilevate e non si toglie; la peronospora fa muffa che si stacca e macchie piatte."
+      - titolo: "Insetti e acari"
+        membri: {testa: pest}
+        testo:
+          - "La cicalina della flavescenza dorata (Scaphoideus) è oggetto di lotta obbligatoria nelle zone indicate dal Servizio fitosanitario."
+      - titolo: "Riconoscere la vite"
+        membri: {testa: plant}
+
+  - id: orticole
+    tipo: coltura
+    titolo: "Orticole: avversità da riconoscere"
+    breve: "Pomodoro, patata, peperone, melanzana, zucchina, cavoli, cipolla, fava"
+    perche: "Nelle orticole i cicli sono brevi e i danni rapidi: Tuta, aleurodidi, tripidi, acari, peronospora e virus vanno riconosciuti al primo segno."
+    membri: {coltura: orticole}
+    lezioni:
+      - titolo: "Cosa controllare nell'orto e in serra"
+        testo:
+          - "Pomodoro: mine della Tuta, aleurodidi e virus trasmessi (accartocciamento giallo), peronospora dopo le piogge, eriofide rugginoso sui fusti."
+          - "Cucurbitacee: oidio, afidi e virus del mosaico. Crucifere: cavolaia, tignola delle crucifere, afide ceroso, altiche."
+          - "Usa trappole cromotropiche gialle (aleurodidi, minatrici) e blu (tripidi) per accorgerti presto dei voli."
+      - titolo: "Malattie e danni"
+        membri: {testa: disease}
+        testo:
+          - "Separa le macchie con anelli (alternaria) da quelle oleose con muffa sotto (peronospora) e da quelle piccole con puntini neri (septoria)."
+      - titolo: "Insetti e acari"
+        membri: {testa: pest}
+        testo:
+          - "Molti insetti delle orticole sono vettori di virus: il controllo precoce protegge anche dalle virosi."
+      - titolo: "Carenze"
+        membri: {testa: deficiency}
+        testo:
+          - "Il marciume apicale di pomodoro e peperone dipende soprattutto da irrigazioni irregolari."
+      - titolo: "Riconoscere le orticole"
+        membri: {testa: plant}
+
+  - id: fruttiferi
+    tipo: coltura
+    titolo: "Fruttiferi: avversità da riconoscere"
+    breve: "Pesco, melo, pero, susino, ciliegio, fico, melograno, castagno, kiwi"
+    perche: "Ogni fruttifero ha le sue malattie chiave (bolla, ticchiolatura, monilia, corineo) e i suoi insetti dei frutti (carpocapsa, tignole, mosche): riconoscerli indica il momento di intervento."
+    membri: {coltura: fruttiferi}
+    lezioni:
+      - titolo: "Cosa controllare nel frutteto"
+        testo:
+          - "Germogliamento: bolla del pesco, afidi sui germogli, ticchiolatura su melo e pero."
+          - "Fioritura: colpo di fuoco su pero e melo, monilia sui fiori delle drupacee."
+          - "Accrescimento dei frutti: carpocapsa, tignola orientale, cidia del susino, mosche della frutta e delle ciliegie, cimici."
+          - "Legno: cocciniglia di San José, rodilegno, scolitidi, cancri."
+      - titolo: "Malattie e danni"
+        membri: {testa: disease}
+        testo:
+          - "Corineo: macchie piccole sulle foglie che si staccano lasciando fori tondi (aspetto 'a impallinatura')."
+      - titolo: "Insetti e acari"
+        membri: {testa: pest}
+        testo:
+          - "Per gli insetti dei frutti contano le trappole a feromoni e la data dei voli."
+      - titolo: "Riconoscere i fruttiferi"
+        membri: {testa: plant}

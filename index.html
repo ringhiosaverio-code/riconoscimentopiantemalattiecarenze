@@ -55,8 +55,11 @@ label>select,label>input{margin-top:4px;font-weight:400}
 video,img.preview{width:100%;max-height:360px;object-fit:cover;border-radius:12px;background:#000;display:block;margin-top:8px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .row>*{flex:1}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(6,1fr);background:var(--nav);border-top:1px solid var(--line);padding:4px max(4px,env(safe-area-inset-left)) calc(4px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px rgba(0,30,60,.08)}
-.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;color:var(--muted);border:0;border-radius:12px;padding:6px 0 4px;min-height:56px;font-size:.72rem;font-weight:600;position:relative}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(7,1fr);background:var(--nav);border-top:1px solid var(--line);padding:4px max(4px,env(safe-area-inset-left)) calc(4px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px rgba(0,30,60,.08)}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;color:var(--muted);border:0;border-radius:12px;padding:6px 0 4px;min-height:56px;font-size:.7rem;min-width:0;font-weight:600;position:relative}
+.tabs button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:400px){.tabs button{font-size:.6rem;letter-spacing:-.01em}}
+@media (max-width:340px){.tabs button{font-size:.55rem}}
 .tabs button[aria-selected="true"]{color:var(--head)}
 .tabs button[aria-selected="true"]::before{content:"";position:absolute;top:-4px;left:22%;right:22%;height:4px;border-radius:0 0 4px 4px;background:var(--green)}
 .tabs button[aria-selected="true"] .ic{stroke-width:2.4}
@@ -130,6 +133,27 @@ h3.dettagli{margin:20px 0 4px;font-size:.95rem;color:var(--muted);text-transform
 .prep li{margin:6px 0}
 .progress{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0}
 .progress span{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
+.co-item{display:block;width:100%;text-align:left;background:var(--card);color:var(--fg);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;font-weight:400;min-height:0}
+.co-item strong{color:var(--head);font-size:1.02rem}
+.co-item.cons{border-color:var(--green);background:var(--tint)}
+.co-item p{margin:3px 0}
+.co-item .progress{margin:6px 0 2px;height:6px}
+.tag-ko{display:inline-block;border-radius:20px;padding:0 8px;font-size:.75rem;font-weight:700;background:var(--ko);color:#fff;margin-left:6px;vertical-align:middle}
+.tag-ok{display:inline-block;border-radius:20px;padding:0 8px;font-size:.75rem;font-weight:700;background:var(--green);color:#00264d;margin-left:6px;vertical-align:middle}
+details.lez{border-top:1px solid var(--line);padding:4px 0}
+details.lez>summary{font-size:1.02rem}
+details.lez ul.testo{padding-left:20px;margin:4px 0 10px}
+details.lez ul.testo li{margin:3px 0}
+.co-classi{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 12px}
+.co-classi figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.co-classi figure.ko{border:2px solid var(--ko)}
+.co-classi img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#0001}
+.co-classi figcaption{padding:6px 8px 8px;font-size:.88rem;line-height:1.35}
+.co-classi figcaption strong{display:block}
+.co-classi figcaption .muted{display:block;font-size:.8rem;margin-top:2px}
+.co-classi figcaption .cr{font-size:.7rem;margin-top:4px;overflow-wrap:anywhere}
+.coppia{border-left:3px solid var(--green);padding-left:10px;margin:10px 0}
+.coppia p{margin:2px 0}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .topbar{background:#0f2747}:root:not([data-theme="light"]) .steps li::before,:root:not([data-theme="light"]) .num{background:var(--green);color:#0b1422}:root:not([data-theme="light"]) .pick-card{border-color:var(--green)}}
 :root[data-theme="dark"] .topbar{background:#0f2747}:root[data-theme="dark"] .steps li::before,:root[data-theme="dark"] .num{background:var(--green);color:#0b1422}:root[data-theme="dark"] .pick-card{border-color:var(--green)}
 </style>
@@ -148,6 +172,7 @@ h3.dettagli{margin:20px 0 4px;font-size:.95rem;color:var(--muted);text-transform
 <button type="button" role="tab" id="t-calendario" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Calendario</span></button>
 <button type="button" role="tab" id="t-tank" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span>Botte</span></button>
 <button type="button" role="tab" id="t-quiz" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.7"/><path d="M12 17.3v.01"/></svg><span>Quiz</span></button>
+<button type="button" role="tab" id="t-corsi" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5C5.7 5.3 9 5.3 12 7c3-1.7 6.3-1.7 9-.5V19c-2.7-1.2-6-1.2-9 .5-3-1.7-6.3-1.7-9-.5z"/><path d="M12 7v12.5"/></svg><span>Corsi</span></button>
 <button type="button" role="tab" id="t-info" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span>Info</span></button>
 </nav>
 
@@ -305,6 +330,16 @@ h3.dettagli{margin:20px 0 4px;font-size:.95rem;color:var(--muted);text-transform
 </section>
 </div>
 
+<div id="tab-corsi" hidden>
+<section class="card" id="co-cons">
+<h2>Corsi di riconoscimento</h2>
+<p class="muted intro">Lezioni brevi con le foto del quiz: colture, malattie, insetti e acari, carenze. I corsi consigliati vengono dalle risposte sbagliate del quiz; i progressi restano solo su questo telefono.</p>
+<div id="co-top" aria-live="polite"></div>
+</section>
+<section class="card" id="co-lista"></section>
+<section class="card" id="co-corso" hidden></section>
+</div>
+
 <div id="tab-tank" hidden>
 <section class="card">
 <h2>Prepara la botte</h2>
@@ -339,10 +374,11 @@ h3.dettagli{margin:20px 0 4px;font-size:.95rem;color:var(--muted);text-transform
 </div>
 </main>
 <script src="app/ort/ort.wasm.min.js"></script>
-<script src="app/sprayer.js?v=20261216b"></script>
-<script src="app/consigli.js?v=20261216b"></script>
-<script src="app/calendario.js?v=20261216b"></script>
-<script src="app/domande.js?v=20261216b"></script>
-<script src="app/app.js?v=20261216b"></script>
+<script src="app/sprayer.js?v=20261216c"></script>
+<script src="app/consigli.js?v=20261216c"></script>
+<script src="app/calendario.js?v=20261216c"></script>
+<script src="app/domande.js?v=20261216c"></script>
+<script src="app/corsi.js?v=20261216c"></script>
+<script src="app/app.js?v=20261216c"></script>
 </body>
 </html>

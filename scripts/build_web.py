@@ -121,6 +121,16 @@ SUD = {"olea_europaea", "olivo", "citrus_limon", "citrus_sinensis", "citrus_reti
        "fragaria_ananassa", "inat:foeniculum_vulgare", "inat:vicia_faba", "Calabria"}
 
 
+def build_corsi() -> None:
+    """Corsi di riconoscimento (configs/corsi.yaml -> app/data/corsi.json, scripts/corsi.py): lezioni con le foto del
+    quiz, consigliati nell'app in base alle risposte sbagliate. Va rifatto ogni volta che cambia il quiz."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("corsi", ROOT / "scripts" / "corsi.py")
+    corsi = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(corsi)
+    corsi.main()
+
+
 def build_quiz(ck, heads, names: dict) -> None:
     """Foto del quiz: fonti ripubblicabili (e IP102 per uso accademico), fonti alternate, nomi stabili."""
     import zlib
@@ -346,6 +356,7 @@ def main() -> None:
     quiz_heads = HEADS + ["pest"]
     if args.quiz_only:
         build_quiz(ck, quiz_heads, class_names(ck, kb, tax, label_map, quiz_heads))
+        build_corsi()
         return
     report = json.load(open(ckpt_dir / "report.json", encoding="utf-8"))
     improved = json.load(open(args.improve_results, encoding="utf-8")) if args.improve_results else None
@@ -511,6 +522,7 @@ def main() -> None:
               open(APP / "data" / "sources.json", "w", encoding="utf-8"), ensure_ascii=False)
 
     build_quiz(ck, quiz_heads, class_names(ck, kb, tax, label_map, quiz_heads))
+    build_corsi()
 
     # --- modello e motore ---
     # Il modello si divide in parti (app/model/parti.json): GitHub non accetta file oltre i 100 MB e l'app le

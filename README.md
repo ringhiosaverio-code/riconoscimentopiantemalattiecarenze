@@ -88,6 +88,17 @@ Le risposte sbagliate tornano più spesso (4 domande su 10 sono di ripasso) finc
 
 Nella versione con server il quiz è attivo quando ci sono le immagini e il manifest (`data/processed/manifest_v2.csv`, oppure `PLANTCARE_QUIZ_MANIFEST` e `PLANTCARE_QUIZ_DATA`).
 
+## Corsi
+
+La scheda **Corsi** dell'app raccoglie le foto del quiz in 14 corsi di riconoscimento, ciascuno diviso in lezioni brevi: una lezione introduttiva su come si guarda (cosa controllare, con quale lente, in che stagione), poi i gruppi di specie con una foto d'esempio, cosa guardare e l'autore della foto, e alla fine le coppie che si confondono di più e come si distinguono.
+
+- **Per argomento**: riconoscere le colture; malattie da funghi e peronospore (oidi, peronospore, ruggini, macchie fogliari, marciumi, funghi del legno, fumaggine); batteriosi, virosi e nematodi; insetti che pungono e succhiano (afidi, aleurodidi, psille, cocciniglie, cicaline, cimici, tripidi); insetti che rodono e scavano (minatrici, mosche della frutta, tignole e tortrici, nottue, rodilegno, coleotteri); acari; riconoscere il danno senza vedere l'insetto; carenze e disturbi nutrizionali; pianta sana, stress o malattia.
+- **Per coltura**: agrumi, olivo, vite, orticole, fruttiferi; solo con le foto di quelle colture.
+
+I corsi consigliati vengono dalle risposte del quiz: l'app ricorda, solo nel telefono, quante risposte sono giuste e sbagliate per ogni specie e coltura della foto. Consiglia i corsi con specie sbagliate all'ultima risposta, prima quelli con più errori e la quota di errori più alta (al più un corso per coltura, che altrimenti raccoglierebbe errori di argomenti diversi), e indica da quale lezione partire. Quando si risponde giusto a una specie sbagliata prima, il consiglio sparisce. Dopo una risposta sbagliata il quiz indica il corso e la lezione da ripassare; da ogni corso si può fare il quiz solo sulle sue foto.
+
+I corsi si scrivono in `configs/corsi.yaml` (titoli, testi delle lezioni, regole per scegliere le specie: lettore, causa, ordine o famiglia, nome, coltura) e `scripts/corsi.py` li costruisce in `app/data/corsi.json` dalle foto del quiz (chiamato anche da `scripts/build_web.py`). La scelta dei corsi da consigliare è in `app/corsi.js` (`tests/test_corsi.py`).
+
 ## Consigli di difesa
 
 La scheda **Consigli** prepara una ricetta come farebbe un tecnico della difesa integrata. Si scelgono:
