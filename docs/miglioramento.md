@@ -2108,6 +2108,39 @@ sono identici alla v30, quindi non perdono nulla; non ci sono foto di carenze de
 1 su 6 come la v30 (sono malattie e insetti). Test dell'app passati, prova nel browser senza errori.
 **Pubblicato come v31** (16/12/2026), versione dell'app 20261216a, cache v52.
 
+## 57. Fumaggine e insetto con melata: una diagnosi sola (16/12/2026) - nell'app
+
+**Problema.** Sulla foto dell'utente "limone con fumaggine 1", nell'app il lettore delle malattie dava già
+fumaggine al 73%, ma il lettore degli insetti vedeva aleurodidi all'88%. L'app li trattava come due ipotesi in
+alternativa e concludeva "due cause possibili, insetto e malattia: decide il controllo". Per un agronomo non sono in
+alternativa: la fumaggine cresce sulla melata dell'insetto.
+
+**Regola nuova** (`app/app.js`, conclusione del ragionamento). L'app dà una diagnosi sola quando valgono insieme tre
+condizioni:
+- il lettore degli insetti è sicuro di un insetto che produce melata (l'elenco `melata.insetti` di
+  `app/data/chiave_sintomi.json`: cocciniglie molli, cotonello, aleurodidi, afidi, psille);
+- l'insetto è in conflitto con una malattia (il lettore delle malattie dà almeno il 30% a una causa che non è un insetto);
+- la fumaggine è tra le cause possibili con almeno il 30%.
+
+La diagnosi è "Fumaggine sulla melata di …". Il consiglio è trattare l'insetto oltre la soglia del Disciplinare: niente
+fungicidi, la patina si stacca quando l'insetto è sotto controllo.
+
+Inoltre, quando c'è un conflitto, il "perché" ora attribuisce l'insetto al lettore degli insetti. Prima diceva
+"il lettore delle malattie riconosce i danni tipici di".
+
+**Misura** sulle 1.261 foto della lettura a riquadri (vista centrale della v30):
+- la regola scatta su 11 foto, tutte di fumaggine vera, che prima finivano su "due cause possibili";
+- non scatta su nessuna delle foto di agrumi, del banco o di altre colture senza fumaggine.
+
+Nell'app la foto 1 dell'utente passa da "Da confermare: due cause possibili" a "Problema riconosciuto: Fumaggine (73%)
+sulla melata di aleurodidi (88%)". Le altre foto dell'utente restano come prima:
+- fumaggine 3: fumaggine 51%, con la domanda "si toglie strofinando?";
+- fumaggine 2, sui frutti: melanosi 53%, con la domanda che la separa;
+- cocciniglie e fumaggine: danno da insetti, con cocciniglie fra le cause;
+- cocciniglie e fumaggine, seconda foto: pianta sana.
+
+Versione dell'app 20261216b, cache v53.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:

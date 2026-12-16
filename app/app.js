@@ -1468,7 +1468,7 @@
     passi.push(['Segni dell\'agente', c2]);
     // 3. cause possibili (insetto, malattie, carenza), con la compatibilità con la coltura
     var ip = [];
-    if (o.ci && !o.ci.utile && (o.insettoSicuro || o.conflitto)) ip.push({ nome: o.ci.name, label: o.ci.label, p: o.pIns, causa: /acar|ragnet/i.test(o.ci.name) ? 'acaro' : 'insetto' });
+    if (o.ci && !o.ci.utile && (o.insettoSicuro || o.conflitto)) ip.push({ nome: o.ci.name, label: o.ci.label, p: o.pIns, causa: /acar|ragnet/i.test(o.ci.name) ? 'acaro' : 'insetto', insetto: true });
     if (o.daVerificare) {
       // acari e galligeni: il lettore degli insetti li propone su quasi ogni foglia dell'ospite (Colomerus vitis su
       // 25 foglie di vite sane su 27 e su 14 con oidio su 16, banco della vite). Conta il danno visto dal lettore
@@ -1602,6 +1602,13 @@
     // danni da insetti o acari riconosciuti dal lettore delle malattie (colonie, galle, mine...): insieme possono essere sicuri
     var pDanni = 0; res.disease.forEach(function (q, i) { if (D[i].cause === 'insetto' || D[i].cause === 'acaro') pDanni += q; });
     var dannoDaLettore = anamnesi.insetti !== 'no' && !o.insettoSicuro && !o.conflitto && !(o.ci && o.ci.utile) && pDanni >= THRESHOLD && d0 && (d0.causa === 'insetto' || d0.causa === 'acaro');
+    // fumaggine con un insetto che produce melata (aleurodidi, cocciniglie molli, cotonello, afidi, psille) visto dal
+    // lettore degli insetti: un'unica diagnosi, la fumaggine e la sua causa (catena insetto -> melata -> fumaggine)
+    var MEL = (DATA.chiave || {}).melata, fumMelata = null;
+    if (o.conflitto && MEL && o.ci && MEL.insetti.indexOf(o.ci.label) >= 0) {
+      var fumI = ip.filter(function (x) { return MEL.classi.indexOf(x.label) >= 0 && x.p >= 0.3; })[0], insI = ip.filter(function (x) { return x.insetto; })[0];
+      if (fumI && insI) fumMelata = { fum: fumI, ins: insI };
+    }
     var top0 = ip.filter(function (x) { return x.assente; }).sort(function (a, b) { return b.p - a.p; })[0];
     var assentePrima = top0 && !ip.some(function (x) { return !x.assente && x.p > top0.p; });
     if (assentePrima && !o.insettoSicuro) {
@@ -1613,6 +1620,12 @@
     else if (o.ci && o.ci.utile) { tono = 'sano'; c5 = 'insetto utile, nessun danno da attribuirgli.'; c6 = 'non trattare contro di lui; se ci sono anche parassiti, scegli mezzi selettivi che lo rispettino.'; }
     else if (o.insettoSicuro && !o.conflitto) { tono = 'malato'; c5 = '<strong>danno da insetto o acaro: ' + esc(o.ci.name) + '</strong>. Colonie, melata, fumaggine o deformazioni nella foto dipendono da questo parassita, non da una malattia.'; c6 = 'conta gli insetti e tratta solo oltre la soglia del Disciplinare, con i mezzi a basso impatto per primi: vedi «Come intervenire» nel lettore degli insetti, poi «Consigli» e «Calendario».'; }
     else if (dannoDaLettore) { tono = 'malato'; c5 = '<strong>danno da insetti o acari</strong> (' + pct(pDanni) + ' in tutto): ' + ip.filter(function (x) { return x.causa === 'insetto' || x.causa === 'acaro'; }).map(function (x) { return esc(x.nome); }).join('; ') + '.'; c6 = 'conferma con la lente quale parassita è presente e tratta solo oltre la soglia del Disciplinare: il lettore degli insetti e la scheda «Come intervenire» sono qui sotto.'; }
+    else if (fumMelata) {
+      // fumaggine e insetto con melata non sono due ipotesi in alternativa: la fumaggine cresce sulla melata dell'insetto
+      tono = 'malato';
+      c5 = '<strong>' + esc(fumMelata.fum.nome) + '</strong> (' + pct(fumMelata.fum.p) + ') sulla melata di <strong>' + esc(fumMelata.ins.nome) + '</strong> (' + pct(fumMelata.ins.p) + '): la patina nera è un fungo che cresce sulla melata dell\'insetto, non entra nella foglia.';
+      c6 = 'la causa da trattare è l\'insetto: conferma con la lente sotto le foglie e sui rametti e intervieni solo oltre la soglia del Disciplinare (vedi «Come intervenire» nel lettore degli insetti); la fumaggine si stacca da sola o con un lavaggio quando l\'insetto è sotto controllo. Non servono fungicidi.';
+    }
     else if (o.conflitto) { c5 = 'due cause possibili, insetto e malattia, anche insieme: decide il controllo del passo 4.'; c6 = 'intervieni solo su ciò che il controllo conferma (insetto oltre la soglia, oppure malattia con le condizioni favorevoli).'; }
     else if (!ip.length) { if (sanaC.cause === 'sano' && sana[0] >= THRESHOLD) tono = 'sano'; c5 = sanaC.cause === 'sano' && sana[0] >= THRESHOLD ? 'pianta sana.' : 'diagnosi non possibile da questa foto.'; c6 = sanaC.cause === 'sano' && sana[0] >= THRESHOLD ? 'nessun intervento.' : 'nessun trattamento finché la causa non è chiara.'; }
     else if (d0.p >= 0.8) {
@@ -1660,7 +1673,8 @@
       if (sg) perche.push('<strong>Segni di questa causa</strong> (controlla che ci siano davvero sulla tua pianta): ' + esc(sg));
       else if (princ.causa && CONTROLLI[princ.causa]) perche.push('<strong>Come confermarlo:</strong> ' + CONTROLLI[princ.causa]);
       var alt2 = ip.filter(function (x) { return x.nome !== princ.nome; })[0];
-      if (alt2) perche.push('<strong>Seconda ipotesi:</strong> ' + esc(alt2.nome) + ' (' + pct(alt2.p) + ')' + (alt2.p < princ.p / 2 ? ', molto meno probabile.' : ', non esclusa: guarda «Come distinguerle in campo» nel ragionamento.'));
+      if (fumMelata && alt2 === fumMelata.fum) perche.push('<strong>Insieme:</strong> ' + esc(alt2.nome) + ' (' + pct(alt2.p) + '), che cresce sulla melata di questo insetto.');
+      else if (alt2) perche.push('<strong>Seconda ipotesi:</strong> ' + esc(alt2.nome) + ' (' + pct(alt2.p) + ')' + (alt2.p < princ.p / 2 ? ', molto meno probabile.' : ', non esclusa: guarda «Come distinguerle in campo» nel ragionamento.'));
       if (cropK && !princ.insetto && princ.causa !== 'nutrizionale') perche.push(princ.fuori ? '<strong>Coltura:</strong> ' + esc(princ.nome) + ' di solito non è segnalata su ' + esc(nomeP(cropK)) + ': per questo è meno sicura.' : '<strong>Coltura:</strong> ' + c1 + ' La causa è compatibile con questa coltura.');
       else perche.push('<strong>Coltura:</strong> ' + c1);
     } else perche.push('<strong>Coltura:</strong> ' + c1);
