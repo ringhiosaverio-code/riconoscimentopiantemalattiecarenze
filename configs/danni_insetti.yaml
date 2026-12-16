@@ -90,6 +90,8 @@ collegamenti:
     {tipo: danno, insetti: ["inat:liriomyza_trifolii", "inat:liriomyza_huidobrensis"], nota: "Gallerie sottili e tortuose, biancastre o giallastre, che si allargano verso la fine, con una linea scura di escrementi dentro: larve di mosche minatrici (Liriomyza) su carciofo, orticole e ornamentali. Le mine larghe a chiazza su pomodoro e patata sono invece della tignola Tuta absoluta."}
   danno:erinosi_vite:
     {tipo: danno, insetti: ["inat:colomerus_vitis"], nota: "Bollosità sulla pagina superiore e feltro biancastro poi rossiccio sotto: acaro eriofide Colomerus vitis. Di solito non serve trattare: lo zolfo usato contro l'oidio lo tiene già sotto controllo."}
+  danno:mosca_olive:
+    {tipo: danno, insetti: ["inat:bactrocera_oleae"], nota: "Punture triangolari sulla buccia, poi macchie scure e molli, fori di uscita tondi di circa 1 mm e gallerie con larve bianche nella polpa: mosca delle olive. Le olive punte cadono o danno olio più acido: controlla le trappole e il campione di drupe (soglia del Disciplinare)."}
   danno:aleurodidi:
     {tipo: danno, insetti: ["inat:aleurothrixus_floccosus", "inat:dialeurodes_citri", "inat:aleurocanthus_spiniferus", "inat:trialeurodes_vaporariorum", "inat:bemisia_tabaci"], nota: "Forme giovanili piatte o coperte di cera sotto le foglie, adulti bianchi che volano se si scuote la pianta, melata e fumaggine: aleurodidi. Sugli agrumi Aleurothrixus (fiocchi cerosi), Dialeurodes (forme piatte traslucide) e Aleurocanthus (nere con frangia bianca, da quarantena); sulle orticole Trialeurodes e Bemisia."}
   danno:cocciniglie:

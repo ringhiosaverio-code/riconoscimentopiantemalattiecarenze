@@ -41,6 +41,8 @@ FIELD = {"plantdoc": 3.0, "inatag": 3.0, "plantwild": 3.0, "inat_calabria": 2.0,
          "sane_inat": 3.0,
          # giro AV: agrumi in campo con colonie piccole di afidi, cocciniglie, cotonello e aleurodidi (iNaturalist)
          "afidi_agrumi": 3.0,
+         # giro BB: olive punte dalla mosca e mine della Tuta in campo, da iNaturalist (verificate a vista)
+         "danni_inat": 2.0,
          # piante sane del Sud che il modello V dava per malate (fiori, frutti, piante intere): falsi allarmi da evitare
          "inat_sud": 3.0,
          # le stesse colture nel resto del Mediterraneo (Spagna, Grecia, Israele, Sardegna...), verificate allo stesso modo

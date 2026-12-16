@@ -32,7 +32,7 @@ MANUALE = {
     "danno:cotonello": "Pseudococcidae", "danno:mine_mosche_minatrici": "Agromyzidae",
     "danno:ragnatele_acari": "Tetranychus urticae", "danno:tripidi": "Thysanoptera", "danno:cimici": "Pentatomidae",
     "danno:carpocapsa_tortrici": "Cydia pomonella", "danno:erinosi_vite": "Colomerus vitis",
-    "danno:galle_cinipide_castagno": "Dryocosmus kuriphilus",
+    "danno:galle_cinipide_castagno": "Dryocosmus kuriphilus", "danno:mosca_olive": "Bactrocera oleae",
     "agml_lemon:Sooty Mould": "Capnodiaceae", "agml_citrusuat:Red_scale": "Aonidiella aurantii",
     "agml_citrusuat:Citrus_leafminer": "Phyllocnistis citrella",
     "grapevine_downy_mildew": "Plasmopara viticola", "apple_scab": "Venturia inaequalis",

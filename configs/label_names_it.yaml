@@ -159,6 +159,8 @@
 "danno:piralide": "Gallerie della piralide del mais e del peperone (Ostrinia nubilalis)"
 "danno:mine_mosche_minatrici": "Mine serpentine di mosche minatrici (Liriomyza) su carciofo, orticole e ornamentali"
 "danno:erinosi_vite": "Erinosi della vite (acaro Colomerus vitis)"
+# giro BB: olive punte dalla mosca, con fori di uscita e gallerie (iNaturalist e Bugwood, verificate a vista)
+"danno:mosca_olive": "Punture e gallerie della mosca delle olive (Bactrocera oleae) nelle drupe"
 # colonie sulle foglie e sui rami (foto iNaturalist scelte con CLIP e verificate a vista, configs/colonie_inat.json)
 "danno:aleurodidi": "Colonie di aleurodidi (mosche bianche) sulla pagina inferiore delle foglie"
 "danno:cocciniglie": "Cocciniglie su foglie, rami e frutti (scudetti e corpi cerosi)"

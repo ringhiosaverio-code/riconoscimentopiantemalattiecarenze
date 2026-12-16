@@ -10,6 +10,8 @@ malattie:
   # 27/11/2026: malattie di orticole e fruttiferi con poche foto aperte su iNaturalist
   - {sci: "Colletotrichum lindemuthianum", classe: "bw:colletotrichum_lindemuthianum", coltura: ""}
   - {sci: "Didymella bryoniae", classe: "bw:didymella_bryoniae", coltura: ""}
+  # 16/12/2026 (giro BC): su Bugwood il cancro gommoso è sotto il nome attuale del fungo
+  - {sci: "Stagonosporopsis cucurbitacearum", classe: "bw:didymella_bryoniae", coltura: ""}
   - {sci: "Stemphylium vesicarium", classe: "bw:stemphylium_vesicarium", coltura: ""}
   - {sci: "Xanthomonas fragariae", classe: "bw:xanthomonas_fragariae", coltura: fragaria_ananassa}
   - {sci: "Botrytis fabae", classe: "bw:botrytis_fabae", coltura: vicia_faba}

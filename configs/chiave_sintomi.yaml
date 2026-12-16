@@ -99,6 +99,13 @@ segni:
     insetti: ["inat:frankliniella_occidentalis", "inat:thrips_tabaci"]
     nota: "Sono tripidi: raschiano i tessuti e succhiano il contenuto delle cellule; i puntini neri sono i loro escrementi."
     colture: []
+  - id: olive_punte
+    domanda: "Sulle olive ci sono punture o macchie scure e molli, fori tondi di circa 1 mm, oppure, aprendole, gallerie con piccole larve bianche?"
+    breve: "olive punte, con fori o larve dentro"
+    classi: ["danno:mosca_olive"]
+    insetti: ["inat:bactrocera_oleae"]
+    nota: "È la mosca delle olive (Bactrocera oleae): la femmina depone un uovo sotto la buccia, la larva scava una galleria nella polpa ed esce da un foro tondo. Controlla le trappole e un campione di drupe per decidere se trattare."
+    colture: [olea_europaea]
   - id: occhio_pavone
     domanda: "Sulle foglie di olivo ci sono macchie tonde scure con un alone giallastro, come un occhio, e le foglie cadono?"
     breve: "macchie tonde ad occhio sulle foglie di olivo"

@@ -1088,6 +1088,41 @@ def import_afidi_agrumi(seed: int = 42) -> list[ManifestRow]:
     return rows
 
 
+def import_danni_inat(seed: int = 42) -> list[ManifestRow]:
+    """Giro BB (scripts/danni_inat.py): danni visti senza l'insetto, da iNaturalist (licenze aperte), scelti a vista uno
+    per uno (configs/verificate_BB.json): olive punte e con le gallerie della mosca (danno:mosca_olive), mine e frutti
+    bucati dalla Tuta in campo (tomato_leafminer_damage). Split per autore della foto (20% test, 20% val): le classi
+    nuove hanno poche foto e servono foto di prova per misurarle. Le voci "rietichetta" (foto già presenti con il solo
+    insetto) si applicano con rietichetta_danni_inat."""
+    elenco = ROOT / "configs" / "verificate_BB.json"
+    if not elenco.exists():
+        return []
+    rows = []
+    for f in json.load(open(elenco, encoding="utf-8")):
+        if f.get("rietichetta") or not (DATA / f["path"]).exists():
+            continue
+        h = zlib.crc32(f"{seed}:{f['user']}".encode()) % 100
+        split = "test" if h < 20 else ("val" if h < 40 else "train")
+        rows.append(ManifestRow(path=f["path"], source="danni_inat", split=split, plant=f.get("pianta", ""),
+                                disease=f["disease"], pest=f.get("pest", ""), organ=""))
+    return rows
+
+
+def rietichetta_danni_inat(rows: list[dict]) -> int:
+    """Foto già nel manifest con il solo insetto (mosca delle olive, Tuta) che mostrano il danno: si aggiunge la classe
+    del danno (configs/verificate_BB.json, voci "rietichetta"), in ogni split."""
+    elenco = ROOT / "configs" / "verificate_BB.json"
+    if not elenco.exists():
+        return 0
+    voci = {f["path"]: f["disease"] for f in json.load(open(elenco, encoding="utf-8")) if f.get("rietichetta")}
+    n = 0
+    for r in rows:
+        if r["path"] in voci and not r.get("disease"):
+            r["disease"] = voci[r["path"]]
+            n += 1
+    return n
+
+
 def import_agrumi_ag() -> list[ManifestRow]:
     """Giro AG (scripts/giri/verificate_AG.py, configs/verificate_AG.json): agrumi con fumaggine, cocciniglie,
     cotonello e aleurodidi scelti a vista dalle pagine indicate dall'utente (fonte agrumi_web, solo addestramento,

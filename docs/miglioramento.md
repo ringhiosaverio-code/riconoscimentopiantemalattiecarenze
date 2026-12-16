@@ -2141,6 +2141,73 @@ sulla melata di aleurodidi (88%)". Le altre foto dell'utente restano come prima:
 
 Versione dell'app 20261216b, cache v53.
 
+## 58. Giro BB: danni della mosca delle olive e mine della Tuta in campo (16/12/2026) - misurato, in pubblicazione (v32)
+
+**Problema.** Tra le avversità del Disciplinare senza classe (`docs/danni_mancanti.md`) c'erano i danni di tre insetti
+chiave del Sud: la mosca delle olive (punture e gallerie nelle drupe), la tignoletta della vite (nidi sui grappoli) e le
+cicaline (foglie che ingialliscono dal bordo). La Tuta del pomodoro una classe l'aveva, ma con 1 sola foto di campo:
+le altre erano di serra (agml_tuta) e sulle foto di campo il modello web la riconosceva 0 volte su 22.
+
+**Ricerca delle foto** (`scripts/danni_inat.py`): osservazioni iNaturalist con licenza aperta (CC0, CC BY, CC BY-NC) di
+Bactrocera oleae, Lobesia botrana e Phthorimaea absoluta, al massimo 2 per autore (6 nel secondo passaggio), escluse
+quelle già presenti e gli autori dei banchi di prova. Ogni foto ha un punteggio CLIP "danno" contro "adulto, trappola,
+microscopio"; poi tutte le candidate sono state guardate a vista su fogli numerati.
+- Mosca delle olive: 633 osservazioni; quasi tutte adulti sulle trappole. A vista 31 foto nuove di olive punte, con fori
+  o larve, più 26 foto già nel manifest come "insetto mosca delle olive" che mostrano il danno: 57 foto.
+- Tuta: 1.199 osservazioni, molte di larve di nottue identificate male. 22 foto nuove di mine e frutti bucati, più 44
+  foto già nel manifest (Bugwood e iNaturalist verificate) che avevano solo l'etichetta dell'insetto: 66 foto di campo.
+- Tignoletta della vite: 3 foto del danno su 388 (quasi tutti adulti), Bugwood 0: classe rinviata.
+- Cicaline: su iNaturalist solo adulti (Jacobiasca e Zygina senza osservazioni aperte); Bugwood 14 foto di Empoasca
+  fabae: rinviate.
+- Elenco delle foto, licenze e autori: `configs/verificate_BB.json`. Divisione per autore: 20% prova, 20% validazione.
+
+**Lettore delle malattie.** Si aggiorna quello della v31 come nel giro AN (`scripts/aggiorna_lettori.py`), senza
+riaddestrare da zero:
+- l'ultimo strato dei 3 lettori e dei 3 esperti BioCLIP 2 si allarga alla classe nuova "danno:mosca_olive" (202 classi);
+  i pesi delle classi vecchie restano, quelli della nuova partono piccoli;
+- 6 passate: le foto già note imitano le risposte della v31, le 123 foto nuove o rietichettate imparano l'etichetta
+  (0,8) e la risposta della v31 (0,2), e ricorrono in ogni gruppo di 512 foto;
+- gli altri lettori (coltura, insetti, carenze) sono quelli della v31.
+- script: `scripts/giri/pipelineBB.sh` (modello web e misure), `scripts/giri/pubblicaBB.sh`.
+
+Nell'app la classe nuova è collegata alla mosca delle olive (`configs/danni_insetti.yaml`), ha la sua domanda nella
+chiave dei sintomi ("olive punte, con fori o larve dentro") e la stagionalità.
+
+**Misura sul modello web** (quantizzato, foto e specchio), foto di validazione e di prova delle due classi:
+
+| | v31 | BB |
+|---|---|---|
+| danno da mosca delle olive, campo (13) | classe assente | 13 |
+| Tuta, campo (22) | 0 | 17 |
+| Tuta, serra agml_tuta + agml_tom2024 (36) | 34 | 33 |
+
+Le altre prove:
+
+| | v31 | BB |
+|---|---|---|
+| test Z, malattie: tutte le fonti (4.364) | 89,64% | 89,55% (-4 foto) |
+| test di campo PlantDoc e contributi (453) | 81,24% | 81,46% (+1 foto) |
+| prove di campo del Sud: Calabria, Sud, Mediterraneo, verificate (964) | 87,14% | 86,72% (-4 foto) |
+| test Z, insetti (3.719) | 75,24% | uguale |
+| banchi di campo olivo / pomodoro / vite | 100 / 96,67 / 91,25% | uguali (anche gli insetti) |
+| banco agrumi (117) | 87,18% | 86,32% (-1 foto) |
+| agrumi sani iNaturalist (75) | 80,00% | 78,67% (-1 foto) |
+| infestazioni leggere di afidi sugli agrumi (74) | 75,68% | 82,43% (+5 foto) |
+| ritagli ingranditi (638) | 96,39% | 96,24% (-1 foto) |
+| prova AF (agrumi con cocciniglie e fumaggine) | | uguale |
+
+Sulle foto di prova in PyTorch il lettore arriva all'89,94% (v31: 89,89%), errore di calibrazione 2,71%. Sulle piante
+sane di campo i falsi allarmi passano da 136 a 140 su 1.466.
+
+**Regole.** Sul test di campo PlantDoc e contributi il lettore guadagna 1 foto. Le prove del Sud del test Z perdono 4 foto su
+964 (0,4 punti). È ammesso, perché si aggiunge una classe e le classi nuove sono riconosciute almeno nel 75% dei casi:
+mosca delle olive 13 su 13, Tuta in campo 17 su 22 (77%). Contando anche le foto di campo delle due classi e gli afidi
+sugli agrumi, le prove del Sud migliorano. Errore di calibrazione 2,71%, sotto il 3%; test complessivo -0,1 punti.
+Foto dell'utente: nessuna sbagliata in più rispetto alla v31.
+Tra le 26 foto del test Z che cambiano risposta, una drupa scura con una macchia di muffa grigia (da un articolo di
+Phytopathologia Mediterranea) ora è letta come danno da mosca delle olive.
+**Da pubblicare come v32** (16/12/2026), versione dell'app 20261216d, cache v55: manca la taratura delle ipotesi (scripts/giri/pubblicaBB.sh).
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:

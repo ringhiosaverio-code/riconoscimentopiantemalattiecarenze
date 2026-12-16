@@ -19,25 +19,25 @@ danni:
     insetti: ["inat:bactrocera_oleae"]
     colture: [olivo]
     priorita: 1
-    stato: "da fare"
+    stato: "in pubblicazione (v32, giro BB: 57 foto di campo verificate a vista)"
   - nome: "Grappoli rosi e marci da tignoletta dell'uva (Lobesia botrana)"
     classe: "danno:tignoletta_uva"
     insetti: ["inat:lobesia_botrana"]
     colture: [vite]
     priorita: 1
-    stato: "da fare"
+    stato: "da fare: su iNaturalist 3 foto del danno su 388 (giro BB, quasi tutti adulti), Bugwood 0; servono altre fonti"
   - nome: "Mine larghe a chiazza della tignola del pomodoro (Tuta absoluta) in campo"
     classe: "tomato_leafminer_damage"
     insetti: ["inat:phthorimaea_absoluta"]
     colture: [pomodoro, patata, melanzana]
     priorita: 1
-    stato: "da fare (classe esistente con 1 sola foto di campo)"
+    stato: "in pubblicazione (v32, giro BB: 66 foto di campo verificate a vista, prima 1)"
   - nome: "Bordi delle foglie arrossati o ingialliti da cicaline (Empoasca, Jacobiasca, Zygina)"
     classe: "danno:cicaline"
     insetti: ["inat:empoasca_vitis"]
     colture: [vite, pesco, patata, fagiolo]
     priorita: 1
-    stato: "da fare"
+    stato: "da fare: su iNaturalist solo adulti (Jacobiasca e Zygina senza osservazioni aperte), Bugwood 14 foto di Empoasca fabae"
   - nome: "Bronzatura di fusti e foglie da eriofide rugginoso (Aculops lycopersici)"
     classe: "danno:eriofide_pomodoro"
     insetti: ["inat:aculops_lycopersici"]

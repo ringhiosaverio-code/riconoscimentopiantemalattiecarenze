@@ -1,0 +1,1128 @@
+[
+{
+"path": "external/images/danni_inat/766774988.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "chrismalumphy",
+"photo_id": 766774988,
+"osservazione": 416356937,
+"license": "cc-by-nc",
+"attribution": "(c) Chris Malumphy, some rights reserved (CC BY-NC)",
+"luogo": "Menara, Marrakesh, Morocco"
+},
+{
+"path": "external/images/danni_inat/753231830.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "e_gilgen",
+"photo_id": 753231830,
+"osservazione": 409637276,
+"license": "cc-by-nc",
+"attribution": "(c) GIlgen Erwin, some rights reserved (CC BY-NC)",
+"luogo": "Donja Banda, Kroatien"
+},
+{
+"path": "external/images/danni_inat/753232766.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "e_gilgen",
+"photo_id": 753232766,
+"osservazione": 409637276,
+"license": "cc-by-nc",
+"attribution": "(c) GIlgen Erwin, some rights reserved (CC BY-NC)",
+"luogo": "Donja Banda, Kroatien"
+},
+{
+"path": "external/images/danni_inat/744895372.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "michalmanas",
+"photo_id": 744895372,
+"osservazione": 405532935,
+"license": "cc-by",
+"attribution": "(c) Michal Maňas, some rights reserved (CC BY)",
+"luogo": "Uble, Chorvatsko"
+},
+{
+"path": "external/images/danni_inat/739963034.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "cdobson31",
+"photo_id": 739963034,
+"osservazione": 403044727,
+"license": "cc-by-nc",
+"attribution": "(c) Carl Dobson, some rights reserved (CC BY-NC)",
+"luogo": "Santa Clara County, CA, USA"
+},
+{
+"path": "external/images/danni_inat/594060762.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "manuela9012",
+"photo_id": 594060762,
+"osservazione": 327878199,
+"license": "cc-by",
+"attribution": "(c) Manuela Fiorini, some rights reserved (CC BY)",
+"luogo": "Treia, Marche, IT"
+},
+{
+"path": "external/images/danni_inat/594061365.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "manuela9012",
+"photo_id": 594061365,
+"osservazione": 327878199,
+"license": "cc-by",
+"attribution": "(c) Manuela Fiorini, some rights reserved (CC BY)",
+"luogo": "Treia, Marche, IT"
+},
+{
+"path": "external/images/danni_inat/586751926.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "dblanco",
+"photo_id": 586751926,
+"osservazione": 324205879,
+"license": "cc0",
+"attribution": "no rights reserved",
+"luogo": "Northeast Los Angeles, Los Angeles, CA, USA"
+},
+{
+"path": "external/images/danni_inat/471380186.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "marcogasponi",
+"photo_id": 471380186,
+"osservazione": 262381141,
+"license": "cc-by-nc",
+"attribution": "(c) Marco Gasponi, some rights reserved (CC BY-NC)",
+"luogo": "05022 Amelia TR, Italia"
+},
+{
+"path": "external/images/danni_inat/440455128.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "neontetraploid",
+"photo_id": 440455128,
+"osservazione": 246695698,
+"license": "cc-by-nc",
+"attribution": "(c) Steven Kurniawidjaja, some rights reserved (CC BY-NC)",
+"luogo": "City of Hope Comprehensive Cancer Center - Duarte"
+},
+{
+"path": "external/images/danni_inat/337807461.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "okbirdman",
+"photo_id": 337807461,
+"osservazione": 192375950,
+"license": "cc-by-nc",
+"attribution": "(c) Richard Hasegawa, some rights reserved (CC BY-NC)",
+"luogo": "Pardee Ln, Oakland, CA, US"
+},
+{
+"path": "external/images/danni_inat/332108684.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "etrusko25",
+"photo_id": 332108684,
+"osservazione": 189561043,
+"license": "cc-by",
+"attribution": "(c) etrusko25, some rights reserved (CC BY)",
+"luogo": "Madonnino, 58100 Grosseto GR, Italia"
+},
+{
+"path": "external/images/danni_inat/304527648.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "ali__ali",
+"photo_id": 304527648,
+"osservazione": 175241388,
+"license": "cc-by-nc",
+"attribution": "(c) Ali Ali, some rights reserved (CC BY-NC)",
+"luogo": "Safita, SY-TA, SY"
+},
+{
+"path": "external/images/danni_inat/243676616.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "etrusko25",
+"photo_id": 243676616,
+"osservazione": 142156152,
+"license": "cc-by",
+"attribution": "(c) etrusko25, some rights reserved (CC BY)",
+"luogo": "58051 Magliano in Toscana GR, Italia"
+},
+{
+"path": "external/images/danni_inat/471382193.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "marcogasponi",
+"photo_id": 471382193,
+"osservazione": 262381141,
+"license": "cc-by-nc",
+"attribution": "(c) Marco Gasponi, some rights reserved (CC BY-NC)",
+"luogo": "05022 Amelia TR, Italia"
+},
+{
+"path": "external/images/danni_inat/100093891.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "catchang",
+"photo_id": 100093891,
+"osservazione": 62468991,
+"license": "cc-by-nc",
+"attribution": "(c) Cat Chang, some rights reserved (CC BY-NC)",
+"luogo": "Smith Ranch Rd, San Rafael, CA, US"
+},
+{
+"path": "external/images/danni_inat/569164726.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "imasongster",
+"photo_id": 569164726,
+"osservazione": 315085412,
+"license": "cc-by",
+"attribution": "(c) Mark Richman, some rights reserved (CC BY)",
+"luogo": "Lanzarote, Yaiza, Palmas, ES"
+},
+{
+"path": "external/images/danni_inat/225148435.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "graysquirrel",
+"photo_id": 225148435,
+"osservazione": 132230862,
+"license": "cc-by-nc",
+"attribution": "(c) Krissa Klein, some rights reserved (CC BY-NC)",
+"luogo": "San Rafael, CA, USA"
+},
+{
+"path": "external/images/danni_inat/337863100.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "imasongster",
+"photo_id": 337863100,
+"osservazione": 192460230,
+"license": "cc-by",
+"attribution": "(c) Mark Richman, some rights reserved (CC BY)",
+"luogo": "Dyer St, La Crescenta, CA, US"
+},
+{
+"path": "external/images/danni_inat/337863114.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "imasongster",
+"photo_id": 337863114,
+"osservazione": 192460230,
+"license": "cc-by",
+"attribution": "(c) Mark Richman, some rights reserved (CC BY)",
+"luogo": "Dyer St, La Crescenta, CA, US"
+},
+{
+"path": "external/images/danni_inat/569164688.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "imasongster",
+"photo_id": 569164688,
+"osservazione": 315085412,
+"license": "cc-by",
+"attribution": "(c) Mark Richman, some rights reserved (CC BY)",
+"luogo": "Lanzarote, Yaiza, Palmas, ES"
+},
+{
+"path": "external/images/danni_inat/576417116.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "nathan-braschi",
+"photo_id": 576417116,
+"osservazione": 318906914,
+"license": "cc-by-nc",
+"attribution": "(c) Nathanzus-rex, some rights reserved (CC BY-NC)",
+"luogo": "Via Cà Ferro, Montescudo-Monte Colombo, Emilia-Romagna, IT"
+},
+{
+"path": "external/images/danni_inat/304527808.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "ali__ali",
+"photo_id": 304527808,
+"osservazione": 175241388,
+"license": "cc-by-nc",
+"attribution": "(c) Ali Ali, some rights reserved (CC BY-NC)",
+"luogo": "Safita, SY-TA, SY"
+},
+{
+"path": "external/images/danni_inat/440455139.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "neontetraploid",
+"photo_id": 440455139,
+"osservazione": 246695698,
+"license": "cc-by-nc",
+"attribution": "(c) Steven Kurniawidjaja, some rights reserved (CC BY-NC)",
+"luogo": "City of Hope Comprehensive Cancer Center - Duarte"
+},
+{
+"path": "external/images/danni_inat/765646065.jpg",
+"disease": "tomato_leafminer_damage",
+"pest": "inat:phthorimaea_absoluta",
+"pianta": "",
+"user": "juan_jose64480",
+"photo_id": 765646065,
+"osservazione": 415778129,
+"license": "cc-by-nc",
+"attribution": "(c) juan jose arango, some rights reserved (CC BY-NC)",
+"luogo": "El Santuario, Antioquia, Colombia"
+},
+{
+"path": "external/images/danni_inat/563811797.jpg",
+"disease": "tomato_leafminer_damage",
+"pest": "inat:phthorimaea_absoluta",
+"pianta": "",
+"user": "hellogoodbye_",
+"photo_id": 563811797,
+"osservazione": 312288084,
+"license": "cc-by-nc",
+"attribution": "(c) Sajti Emese, some rights reserved (CC BY-NC)",
+"luogo": "Rákóczi utca, Szigetszentmiklós, Pest County, HU"
+},
+{
+"path": "external/images/danni_inat/434315426.jpg",
+"disease": "tomato_leafminer_damage",
+"pest": "inat:phthorimaea_absoluta",
+"pianta": "",
+"user": "parkera80",
+"photo_id": 434315426,
+"osservazione": 243558889,
+"license": "cc-by",
+"attribution": "(c) Andrew Parker, some rights reserved (CC BY)",
+"luogo": "Huaxi District, Guiyang, Guizhou, China"
+},
+{
+"path": "external/images/danni_inat/353782708.jpg",
+"disease": "tomato_leafminer_damage",
+"pest": "inat:phthorimaea_absoluta",
+"pianta": "",
+"user": "pablosilvestre",
+"photo_id": 353782708,
+"osservazione": 200511112,
+"license": "cc-by-nc",
+"attribution": "(c) Pablo Silvestre Pérez, some rights reserved (CC BY-NC)",
+"luogo": "41100 Coria del Río, Sevilla, España"
+},
+{
+"path": "external/images/danni_inat/634770564.jpg",
+"disease": "tomato_leafminer_damage",
+"pest": "inat:phthorimaea_absoluta",
+"pianta": "",
+"user": "lidia16576",
+"photo_id": 634770564,
+"osservazione": 348082969,
+"license": "cc-by-nc",
+"attribution": "(c) Lidia Castañeda, some rights reserved (CC BY-NC)",
+"luogo": ""
+},
+{
+"path": "external/images/danni_inat/563811798.jpg",
+"disease": "tomato_leafminer_damage",
+"pest": "inat:phthorimaea_absoluta",
+"pianta": "",
+"user": "hellogoodbye_",
+"photo_id": 563811798,
+"osservazione": 312288084,
+"license": "cc-by-nc",
+"attribution": "(c) Sajti Emese, some rights reserved (CC BY-NC)",
+"luogo": "Rákóczi utca, Szigetszentmiklós, Pest County, HU"
+},
+{
+"path": "external/images/danni_inat/329713169.jpg",
+"disease": "tomato_leafminer_damage",
+"pest": "inat:phthorimaea_absoluta",
+"pianta": "",
+"user": "tom-kirschey",
+"photo_id": 329713169,
+"osservazione": 188389798,
+"license": "cc-by-nc",
+"attribution": "(c) Tom Kirschey, some rights reserved (CC BY-NC)",
+"luogo": "13156 Berlin, Deutschland"
+},
+{
+"path": "external/images/danni_inat/521601606.jpg",
+"disease": "tomato_leafminer_damage",
+"pest": "inat:phthorimaea_absoluta",
+"pianta": "",
+"user": "infi",
+"photo_id": 521601606,
+"osservazione": 289976743,
+"license": "cc-by-nc",
+"attribution": "(c) Infi Nito, some rights reserved (CC BY-NC)",
+"luogo": "9273+6H, Las Mariposas, Chillán, Ñuble, Chile"
+},
+{
+"path": "external/images/danni_inat/744818123.jpg",
+"disease": "tomato_leafminer_damage",
+"pest": "inat:phthorimaea_absoluta",
+"pianta": "",
+"user": "f_biguzzi",
+"photo_id": 744818123,
+"osservazione": 405492682,
+"license": "cc0",
+"attribution": "no rights reserved",
+"luogo": "Capannaguzzo, 47521 Cesena FC, Italia"
+},
+{
+"path": "external/images/danni_inat/189438712.jpg",
+"disease": "tomato_leafminer_damage",
+"pest": "inat:phthorimaea_absoluta",
+"pianta": "",
+"user": "mreith",
+"photo_id": 189438712,
+"osservazione": 112163852,
+"license": "cc-by-nc",
+"attribution": "(c) Martin Reith, some rights reserved (CC BY-NC)",
+"luogo": "Gaspar Hernández, DO-ES, DO"
+},
+{
+"path": "external/images/danni_inat/689450931.jpg",
+"disease": "tomato_leafminer_damage",
+"pest": "inat:phthorimaea_absoluta",
+"pianta": "",
+"user": "cotimarinr",
+"photo_id": 689450931,
+"osservazione": 377043863,
+"license": "cc-by-nc",
+"attribution": "(c) Coti Marín R., some rights reserved (CC BY-NC)",
+"luogo": "Cordillera, CL-RM, CL"
+},
+{
+"path": "external/images/danni_inat/650750924.jpg",
+"disease": "tomato_leafminer_damage",
+"pest": "inat:phthorimaea_absoluta",
+"pianta": "",
+"user": "kanika56",
+"photo_id": 650750924,
+"osservazione": 356827685,
+"license": "cc-by-nc",
+"attribution": "(c) Kanika Joshi, some rights reserved (CC BY-NC)",
+"luogo": "WQC7+WVF, Sisai Khera, Dohra, Bidauri, Uttarakhand 262405, India"
+},
+{
+"path": "external/images/danni_inat/189438734.jpg",
+"disease": "tomato_leafminer_damage",
+"pest": "inat:phthorimaea_absoluta",
+"pianta": "",
+"user": "mreith",
+"photo_id": 189438734,
+"osservazione": 112163852,
+"license": "cc-by-nc",
+"attribution": "(c) Martin Reith, some rights reserved (CC BY-NC)",
+"luogo": "Gaspar Hernández, DO-ES, DO"
+},
+{
+"path": "external/images/danni_inat/746399580.jpg",
+"disease": "tomato_leafminer_damage",
+"pest": "inat:phthorimaea_absoluta",
+"pianta": "",
+"user": "hellogoodbye_",
+"photo_id": 746399580,
+"osservazione": 406272403,
+"license": "cc-by-nc",
+"attribution": "(c) Sajti Emese, some rights reserved (CC BY-NC)",
+"luogo": "Békés, HU"
+},
+{
+"path": "external/images/danni_inat/506136703.jpg",
+"disease": "tomato_leafminer_damage",
+"pest": "inat:phthorimaea_absoluta",
+"pianta": "",
+"user": "gerrit_oehm",
+"photo_id": 506136703,
+"osservazione": 281751632,
+"license": "cc-by-nc",
+"attribution": "(c) Gerrit Öhm, some rights reserved (CC BY-NC)",
+"luogo": "Erongo, Namibia"
+},
+{
+"path": "external/images/danni_inat/506136640.jpg",
+"disease": "tomato_leafminer_damage",
+"pest": "inat:phthorimaea_absoluta",
+"pianta": "",
+"user": "gerrit_oehm",
+"photo_id": 506136640,
+"osservazione": 281751632,
+"license": "cc-by-nc",
+"attribution": "(c) Gerrit Öhm, some rights reserved (CC BY-NC)",
+"luogo": "Erongo, Namibia"
+},
+{
+"path": "external/images/danni_inat/650750852.jpg",
+"disease": "tomato_leafminer_damage",
+"pest": "inat:phthorimaea_absoluta",
+"pianta": "",
+"user": "kanika56",
+"photo_id": 650750852,
+"osservazione": 356827685,
+"license": "cc-by-nc",
+"attribution": "(c) Kanika Joshi, some rights reserved (CC BY-NC)",
+"luogo": "WQC7+WVF, Sisai Khera, Dohra, Bidauri, Uttarakhand 262405, India"
+},
+{
+"path": "external/images/danni_inat/430836742.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "faluke",
+"photo_id": 430836742,
+"osservazione": 241721587,
+"license": "cc-by-nc",
+"attribution": "(c) faluke, some rights reserved (CC BY-NC)",
+"luogo": "Almería, España"
+},
+{
+"path": "external/images/danni_inat/430836731.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "faluke",
+"photo_id": 430836731,
+"osservazione": 241721584,
+"license": "cc-by-nc",
+"attribution": "(c) faluke, some rights reserved (CC BY-NC)",
+"luogo": "Almería, España"
+},
+{
+"path": "external/images/danni_inat/430836719.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "faluke",
+"photo_id": 430836719,
+"osservazione": 241721583,
+"license": "cc-by-nc",
+"attribution": "(c) faluke, some rights reserved (CC BY-NC)",
+"luogo": "Almería, España"
+},
+{
+"path": "external/images/danni_inat/238216805.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "gerrit_oehm",
+"photo_id": 238216805,
+"osservazione": 139327325,
+"license": "cc-by-nc",
+"attribution": "(c) Gerrit Öhm, some rights reserved (CC BY-NC)",
+"luogo": "63064 Cupra Marittima, Ascoli Piceno, Italien"
+},
+{
+"path": "external/images/danni_inat/26542223.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "catchang",
+"photo_id": 26542223,
+"osservazione": 17457281,
+"license": "cc-by-nc",
+"attribution": "(c) Cat Chang, some rights reserved (CC BY-NC)",
+"luogo": "201–231 Parker Ave, San Francisco, CA, US"
+},
+{
+"path": "external/images/danni_inat/11793909.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "catchang",
+"photo_id": 11793909,
+"osservazione": 8786939,
+"license": "cc-by-nc",
+"attribution": "(c) Cat Chang, some rights reserved (CC BY-NC)",
+"luogo": "6446 Strathgordon Ln, Dixon, CA, US"
+},
+{
+"path": "external/images/danni_inat/11793906.jpg",
+"disease": "danno:mosca_olive",
+"pest": "inat:bactrocera_oleae",
+"pianta": "olea_europaea",
+"user": "catchang",
+"photo_id": 11793906,
+"osservazione": 8786939,
+"license": "cc-by-nc",
+"attribution": "(c) Cat Chang, some rights reserved (CC BY-NC)",
+"luogo": "6446 Strathgordon Ln, Dixon, CA, US"
+},
+{
+"path": "external/images/danni_inat/563811530.jpg",
+"disease": "tomato_leafminer_damage",
+"pest": "inat:phthorimaea_absoluta",
+"pianta": "",
+"user": "hellogoodbye_",
+"photo_id": 563811530,
+"osservazione": 312287963,
+"license": "cc-by-nc",
+"attribution": "(c) Sajti Emese, some rights reserved (CC BY-NC)",
+"luogo": "Rákóczi utca, Szigetszentmiklós, Pest County, HU"
+},
+{
+"path": "external/images/danni_inat/586319787.jpg",
+"disease": "tomato_leafminer_damage",
+"pest": "inat:phthorimaea_absoluta",
+"pianta": "",
+"user": "obala",
+"photo_id": 586319787,
+"osservazione": 323988053,
+"license": "cc-by-nc",
+"attribution": "(c) F.Obala, some rights reserved (CC BY-NC)",
+"luogo": "Mwea, Kenya"
+},
+{
+"path": "external/images/danni_inat/563811528.jpg",
+"disease": "tomato_leafminer_damage",
+"pest": "inat:phthorimaea_absoluta",
+"pianta": "",
+"user": "hellogoodbye_",
+"photo_id": 563811528,
+"osservazione": 312287963,
+"license": "cc-by-nc",
+"attribution": "(c) Sajti Emese, some rights reserved (CC BY-NC)",
+"luogo": "Rákóczi utca, Szigetszentmiklós, Pest County, HU"
+},
+{
+"path": "external/images/danni_inat/551744688.jpg",
+"disease": "tomato_leafminer_damage",
+"pest": "inat:phthorimaea_absoluta",
+"pianta": "",
+"user": "hellogoodbye_",
+"photo_id": 551744688,
+"osservazione": 305979098,
+"license": "cc-by-nc",
+"attribution": "(c) Sajti Emese, some rights reserved (CC BY-NC)",
+"luogo": "Szigetszentmiklós, 2310 Magyarország"
+},
+{
+"path": "external/images/danni_inat/732542332.jpg",
+"disease": "tomato_leafminer_damage",
+"pest": "inat:phthorimaea_absoluta",
+"pianta": "",
+"user": "mbentoworld",
+"photo_id": 732542332,
+"osservazione": 399282948,
+"license": "cc-by-nc",
+"attribution": "(c) Manjunath Badiger, some rights reserved (CC BY-NC)",
+"luogo": "5J9H+7Q, Hosur, Karnataka 591221, India"
+},
+{
+"path": "external/images/observation/bactrocera_oleae/4956460751.jpg",
+"rietichetta": true,
+"disease": "danno:mosca_olive",
+"fonte_originale": "observation",
+"split": "train"
+},
+{
+"path": "external/images/observation/bactrocera_oleae/4460524994.jpg",
+"rietichetta": true,
+"disease": "danno:mosca_olive",
+"fonte_originale": "observation",
+"split": "train"
+},
+{
+"path": "external/images/arsac_pdf/arsac14552_003_003.jpg",
+"rietichetta": true,
+"disease": "danno:mosca_olive",
+"fonte_originale": "verificate",
+"split": "train"
+},
+{
+"path": "external/images/arsac_pdf/arsac14552_003_004.jpg",
+"rietichetta": true,
+"disease": "danno:mosca_olive",
+"fonte_originale": "verificate",
+"split": "train"
+},
+{
+"path": "external/images/dispense_pdf/disp_be0ca017_015_007_0.jpg",
+"rietichetta": true,
+"disease": "danno:mosca_olive",
+"fonte_originale": "verificate",
+"split": "train"
+},
+{
+"path": "external/images/dispense_pdf/disp_be0ca017_034_025_0.jpg",
+"rietichetta": true,
+"disease": "danno:mosca_olive",
+"fonte_originale": "verificate",
+"split": "train"
+},
+{
+"path": "external/images/dispense_pdf/disp_eb5e5763_003_005_0.jpg",
+"rietichetta": true,
+"disease": "danno:mosca_olive",
+"fonte_originale": "verificate",
+"split": "train"
+},
+{
+"path": "external/images/dispense_pdf/disp_eb5e5763_003_008_0.jpg",
+"rietichetta": true,
+"disease": "danno:mosca_olive",
+"fonte_originale": "verificate",
+"split": "train"
+},
+{
+"path": "external/images/inat_calabria/bactrocera_oleae/761644306.jpg",
+"rietichetta": true,
+"disease": "danno:mosca_olive",
+"fonte_originale": "inat_calabria",
+"split": "train"
+},
+{
+"path": "external/images/inat_calabria/bactrocera_oleae/580570361.jpg",
+"rietichetta": true,
+"disease": "danno:mosca_olive",
+"fonte_originale": "inat_calabria",
+"split": "test"
+},
+{
+"path": "external/images/inat_calabria/bactrocera_oleae/579282566.jpg",
+"rietichetta": true,
+"disease": "danno:mosca_olive",
+"fonte_originale": "inat_calabria",
+"split": "train"
+},
+{
+"path": "external/images/inat_calabria/bactrocera_oleae/571340521.jpg",
+"rietichetta": true,
+"disease": "danno:mosca_olive",
+"fonte_originale": "inat_calabria",
+"split": "train"
+},
+{
+"path": "external/images/inat_calabria/bactrocera_oleae/461232922.jpg",
+"rietichetta": true,
+"disease": "danno:mosca_olive",
+"fonte_originale": "inat_calabria",
+"split": "train"
+},
+{
+"path": "external/images/bugwood/bactrocera_oleae/5430505.jpg",
+"rietichetta": true,
+"disease": "danno:mosca_olive",
+"fonte_originale": "bugwood",
+"split": "train"
+},
+{
+"path": "external/images/bugwood/bactrocera_oleae/5430506.jpg",
+"rietichetta": true,
+"disease": "danno:mosca_olive",
+"fonte_originale": "bugwood",
+"split": "train"
+},
+{
+"path": "external/images/bugwood/bactrocera_oleae/5430532.jpg",
+"rietichetta": true,
+"disease": "danno:mosca_olive",
+"fonte_originale": "bugwood",
+"split": "train"
+},
+{
+"path": "external/images/observation/bactrocera_oleae/4930758709.jpg",
+"rietichetta": true,
+"disease": "danno:mosca_olive",
+"fonte_originale": "observation",
+"split": "val"
+},
+{
+"path": "external/images/arsac_pdf/arsac14870_002_006.jpg",
+"rietichetta": true,
+"disease": "danno:mosca_olive",
+"fonte_originale": "verificate",
+"split": "train"
+},
+{
+"path": "external/images/inat_calabria/bactrocera_oleae/721295844.jpg",
+"rietichetta": true,
+"disease": "danno:mosca_olive",
+"fonte_originale": "inat_calabria",
+"split": "val"
+},
+{
+"path": "external/images/inat_calabria/bactrocera_oleae/455104870.jpg",
+"rietichetta": true,
+"disease": "danno:mosca_olive",
+"fonte_originale": "inat_calabria",
+"split": "train"
+},
+{
+"path": "external/images/dispense_pdf/disp_be0ca017_019_013_0.jpg",
+"rietichetta": true,
+"disease": "danno:mosca_olive",
+"fonte_originale": "verificate",
+"split": "train"
+},
+{
+"path": "external/images/dispense_pdf/disp_be0ca017_018_011_0.jpg",
+"rietichetta": true,
+"disease": "danno:mosca_olive",
+"fonte_originale": "verificate",
+"split": "train"
+},
+{
+"path": "external/images/bugwood/bactrocera_oleae/5430504.jpg",
+"rietichetta": true,
+"disease": "danno:mosca_olive",
+"fonte_originale": "bugwood",
+"split": "train"
+},
+{
+"path": "external/images/dispense_nuove_pdf/a2249de7-arsia.difesaolivo_050_027_0.jpg",
+"rietichetta": true,
+"disease": "danno:mosca_olive",
+"fonte_originale": "verificate",
+"split": "test"
+},
+{
+"path": "external/images/inat_calabria/bactrocera_oleae/583833180.jpg",
+"rietichetta": true,
+"disease": "danno:mosca_olive",
+"fonte_originale": "inat_calabria",
+"split": "train"
+},
+{
+"path": "external/images/dispense_pdf/disp_be0ca017_024_016_0.jpg",
+"rietichetta": true,
+"disease": "danno:mosca_olive",
+"fonte_originale": "verificate",
+"split": "train"
+},
+{
+"path": "external/images/observation/phthorimaea_absoluta/2833160390.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "observation",
+"split": "train"
+},
+{
+"path": "external/images/observation/phthorimaea_absoluta/2836368130.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "observation",
+"split": "train"
+},
+{
+"path": "external/images/observation/phthorimaea_absoluta/1961296173.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "observation",
+"split": "train"
+},
+{
+"path": "external/images/arsac_pdf/arsac614_008_1242.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "verificate",
+"split": "train"
+},
+{
+"path": "external/images/arsac_pdf/arsac614_013_1814.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "verificate",
+"split": "train"
+},
+{
+"path": "external/images/europepmc/PMC11855745_insects_16_00166_g001_jpg_0.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "verificate",
+"split": "train"
+},
+{
+"path": "external/images/europepmc/PMC13463870_biology_15_01308_g001_jpg_3.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "verificate",
+"split": "test"
+},
+{
+"path": "external/images/inat_calabria/phthorimaea_absoluta/628560027.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "inat_calabria",
+"split": "val"
+},
+{
+"path": "external/images/inat_calabria/phthorimaea_absoluta/613956553.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "inat_calabria",
+"split": "train"
+},
+{
+"path": "external/images/inat_calabria/phthorimaea_absoluta/43651829.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "inat_calabria",
+"split": "train"
+},
+{
+"path": "external/images/bugwood/phthorimaea_absoluta/5583210.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "bugwood",
+"split": "train"
+},
+{
+"path": "external/images/bugwood/phthorimaea_absoluta/5558331.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "bugwood",
+"split": "val"
+},
+{
+"path": "external/images/bugwood/phthorimaea_absoluta/5558330.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "bugwood",
+"split": "val"
+},
+{
+"path": "external/images/bugwood/phthorimaea_absoluta/5558328.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "bugwood",
+"split": "val"
+},
+{
+"path": "external/images/bugwood/phthorimaea_absoluta/5558327.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "bugwood",
+"split": "val"
+},
+{
+"path": "external/images/bugwood/phthorimaea_absoluta/5558326.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "bugwood",
+"split": "val"
+},
+{
+"path": "external/images/bugwood/phthorimaea_absoluta/5595360.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "bugwood",
+"split": "train"
+},
+{
+"path": "external/images/bugwood/phthorimaea_absoluta/5595359.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "bugwood",
+"split": "train"
+},
+{
+"path": "external/images/bugwood/phthorimaea_absoluta/5595353.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "bugwood",
+"split": "train"
+},
+{
+"path": "external/images/bugwood/phthorimaea_absoluta/5595350.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "bugwood",
+"split": "train"
+},
+{
+"path": "external/images/bugwood/phthorimaea_absoluta/5595349.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "bugwood",
+"split": "train"
+},
+{
+"path": "external/images/observation/phthorimaea_absoluta/4881207567.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "observation",
+"split": "train"
+},
+{
+"path": "external/images/bugwood/phthorimaea_absoluta/5595358.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "bugwood",
+"split": "train"
+},
+{
+"path": "external/images/bugwood/phthorimaea_absoluta/5595354.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "bugwood",
+"split": "train"
+},
+{
+"path": "external/images/bugwood/phthorimaea_absoluta/5595355.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "bugwood",
+"split": "train"
+},
+{
+"path": "external/images/inat_calabria/phthorimaea_absoluta/606903312.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "inat_calabria",
+"split": "train"
+},
+{
+"path": "external/images/observation/phthorimaea_absoluta/1952079150.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "observation",
+"split": "train"
+},
+{
+"path": "external/images/emiliaromagna/tignola-del-pomodoro/mina-fogliare.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "emiliaromagna",
+"split": "train"
+},
+{
+"path": "external/images/observation/phthorimaea_absoluta/4886792663.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "observation",
+"split": "val"
+},
+{
+"path": "external/images/bugwood/phthorimaea_absoluta/5595356.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "bugwood",
+"split": "train"
+},
+{
+"path": "external/images/inat_calabria/phthorimaea_absoluta/665637753.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "inat_calabria",
+"split": "train"
+},
+{
+"path": "external/images/emiliaromagna/tignola-del-pomodoro/2.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "emiliaromagna",
+"split": "train"
+},
+{
+"path": "external/images/inat_calabria/phthorimaea_absoluta/249945896.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "inat_calabria",
+"split": "train"
+},
+{
+"path": "external/images/observation/phthorimaea_absoluta/4886350566.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "observation",
+"split": "val"
+},
+{
+"path": "external/images/arsac_pdf/arsac614_013_1813.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "verificate",
+"split": "train"
+},
+{
+"path": "external/images/inat_calabria/phthorimaea_absoluta/609965265.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "inat_calabria",
+"split": "val"
+},
+{
+"path": "external/images/inat_calabria/phthorimaea_absoluta/295261867.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "inat_calabria",
+"split": "train"
+},
+{
+"path": "external/images/observation/phthorimaea_absoluta/1965131324.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "observation",
+"split": "test"
+},
+{
+"path": "external/images/inat_calabria/phthorimaea_absoluta/600959415.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "inat_calabria",
+"split": "train"
+},
+{
+"path": "external/images/inat_calabria/phthorimaea_absoluta/219878363.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "inat_calabria",
+"split": "val"
+},
+{
+"path": "external/images/arsac_pdf/arsac614_011_1527.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "verificate",
+"split": "train"
+},
+{
+"path": "external/images/bugwood/phthorimaea_absoluta/5431766.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "bugwood",
+"split": "train"
+},
+{
+"path": "external/images/inat_calabria/phthorimaea_absoluta/654996078.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "inat_calabria",
+"split": "train"
+},
+{
+"path": "external/images/bugwood/phthorimaea_absoluta/5431767.jpg",
+"rietichetta": true,
+"disease": "tomato_leafminer_damage",
+"fonte_originale": "bugwood",
+"split": "train"
+}
+]
