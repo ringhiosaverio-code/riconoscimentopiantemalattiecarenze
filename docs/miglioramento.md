@@ -2227,6 +2227,31 @@ addestramento; `scripts/giri/pipelineBC.sh`); gli altri lettori sono quelli dell
 **Regole.** Non rispettate: la classe nuova è riconosciuta nel 6% delle foto di campo (serve il 75%).
 Non pubblicato; la v32 resta. Per riprovare servono foto di foglie con le macchie tipiche, non solo fusti e frutti.
 
+## 60. Giro BD: BioCLIP 2.5 al posto di BioCLIP 2 (17/12/2026) - misura, non pubblicato
+
+BioCLIP 2.5 (`imageomics/bioclip-2.5-vith14`, ViT-H/14, 1024 valori, MIT, febbraio 2026) è il successore di BioCLIP 2.
+Pesa 3,9 GB in float32: troppo per l'app (BioCLIP 2 è già 304 MB dei 481), quindi si prova come caratteristica per i
+lettori e, se vince, come maestro per la distillazione. Peso scaricato in `/dev/shm` (disco quasi pieno), 0,25 s per
+foto con 4 thread in bfloat16. `scripts/estrai_bioclip25.py`, `scripts/prova_bioclip25.py`.
+
+**Prova.** Foto di campo: prova 7497 (tutte), validazione 3007, addestramento 11043 (al più 40 per classe), stesse
+foto per tutti gli ingressi, 3 lettori per ingresso come nei giri pubblicati ([DINOv2-S, EffNet, BioCLIP x10,
+Pl@ntNet x10]). Le cifre assolute sono basse perché l'addestramento è un sottoinsieme: conta il confronto.
+
+| Lettore | BioCLIP 2 (v32) | BioCLIP 2.5 al posto | BioCLIP 2 + 2.5 |
+|---|---|---|---|
+| malattie, tutte | 68,8 | 70,0 | **71,4** |
+| malattie, PlantDoc | 66,5 | 67,0 | 68,5 |
+| malattie, iNaturalist Sud | 11,9 | 13,9 | **19,2** |
+| malattie, iNaturalist Mediterraneo | 10,6 | 12,3 | 14,7 |
+| insetti, tutte | 89,4 | 92,2 | 92,7 |
+| solo vicini (senza addestrare), malattie / insetti | 60,0 / 91,0 | 63,3 / 93,3 | - |
+
+**Lettura.** BioCLIP 2.5 è meglio in ogni misura: +1,2 (al posto) e +2,6 (insieme) sulle malattie, +2,8 e +3,3 sugli
+insetti, con il salto maggiore sulle foto del Sud, e già da sola senza addestramento (vicini) separa meglio le classi
+(Sud 5,2 → 19,9). Non è ancora un modello: nell'app non può entrare. Prossimo passo: estrarre 2.5 su tutte le foto
+di addestramento e usarlo come maestro nella distillazione verso un modello leggero. Non pubblicato.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
