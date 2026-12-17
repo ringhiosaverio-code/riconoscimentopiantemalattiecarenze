@@ -1,0 +1,104 @@
+[
+{
+"head": "pest",
+"label": "inat:aculops_lycopersici",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:acyrthosiphon_pisum",
+"finita": true
+},
+{
+"img": "cff90a783.webp",
+"head": "pest",
+"label": "inat:agriotes",
+"name": "Elateridi o ferretti (Agriotes)",
+"plant": "pomodoro",
+"vista": "larva",
+"credit": "(c) Татьяна Абазова, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/184026655",
+"sud": 0
+},
+{
+"head": "pest",
+"label": "inat:agriotes",
+"finita": true
+},
+{
+"img": "c843e4b43.webp",
+"head": "pest",
+"label": "inat:agrotis_ipsilon",
+"name": "Nottua dei seminati (Agrotis ipsilon)",
+"plant": "pomodoro",
+"vista": "larva",
+"credit": "(c) James Bryan, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/327041693",
+"sud": 0
+},
+{
+"img": "cc48109a0.webp",
+"head": "pest",
+"label": "inat:agrotis_ipsilon",
+"name": "Nottua dei seminati (Agrotis ipsilon)",
+"plant": "pomodoro",
+"vista": "larva",
+"credit": "(c) Liam Stevens, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/176161862",
+"sud": 0
+},
+{
+"img": "c5ebe547d.webp",
+"head": "pest",
+"label": "inat:agrotis_ipsilon",
+"name": "Nottua dei seminati (Agrotis ipsilon)",
+"plant": "pomodoro",
+"vista": "pupa",
+"credit": "(c) David Smart, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/205358176",
+"sud": 0
+},
+{
+"img": "cbe765df0.webp",
+"head": "pest",
+"label": "inat:agrotis_ipsilon",
+"name": "Nottua dei seminati (Agrotis ipsilon)",
+"plant": "pomodoro",
+"vista": "danno",
+"credit": "(c) nzfernbird, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/252983898",
+"sud": 0
+},
+{
+"head": "pest",
+"label": "inat:agrotis_ipsilon",
+"finita": true
+},
+{
+"img": "c49914010.webp",
+"head": "pest",
+"label": "inat:agrotis_segetum",
+"name": "Nottua delle messi (Agrotis segetum)",
+"plant": "pomodoro",
+"vista": "larva",
+"credit": "(c) Sofia, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/304255316",
+"sud": 0
+},
+{
+"img": "c52b12701.webp",
+"head": "pest",
+"label": "inat:agrotis_segetum",
+"name": "Nottua delle messi (Agrotis segetum)",
+"plant": "pomodoro",
+"vista": "larva",
+"credit": "(c) Олег Кудров, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/97745920",
+"sud": 0
+},
+{
+"head": "pest",
+"label": "inat:agrotis_segetum",
+"finita": true
+}
+]
