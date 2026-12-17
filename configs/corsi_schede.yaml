@@ -1,0 +1,1085 @@
+# Schede approfondite dei corsi (scheda "Corsi" dell'app, scripts/corsi.py -> app/data/corsi.json).
+# Si aggiungono alle schede del quiz (configs/schede_quiz.yaml): qui i campi nuovi e le classi che non hanno scheda.
+#
+# Colture: portamento, foglia, fiore, frutto, fusto (tronco o fusto), radice (radici, tuberi, bulbi), fasi (il ciclo
+#   dell'anno al Sud, dalla ripresa vegetativa al riposo, con le fasi BBCH principali), simili.
+# Insetti e acari: stadi (uova, larva o ninfa, pupa, adulto: come sono e dove si trovano), ciclo (come passa l'anno),
+#   quando (quando guardare), e per le classi senza scheda del quiz anche descrizione, danno, guarda, lotta.
+# Malattie: fasi (ciclo della malattia: come sverna, quando infetta, incubazione, sintomi iniziali e avanzati),
+#   fenologia (le fasi della coltura in cui è pericolosa), organi (cosa si vede su foglia, frutto, ramo...).
+# Fonti: Disciplinari di produzione integrata della Regione Calabria, schede EPPO, dispense dell'utente
+# (configs/sources.yaml), manuali di patologia ed entomologia agraria. Indicazioni di massima.
+
+colture:
+  citrus_limon:
+    portamento: "Alberello sempreverde di 3-6 m, chioma aperta e irregolare, rami con spine corte. Rifiorisce più volte l'anno (limone 'quattro stagioni')."
+    foglia: "Ovale-allungata e appuntita, 8-12 cm, verde chiaro, margine leggermente seghettato; picciolo con ala quasi assente. I germogli nuovi sono rossastri, come i boccioli."
+    fiore: "Boccioli e petali sfumati di viola-rosso all'esterno, bianchi dentro, profumati; fiori isolati o a piccoli grappoli."
+    frutto: "Esperidio ovale con umbone (capezzolo) all'apice, buccia gialla e rugosa ricca di ghiandole oleifere; i frutti verdelli di fine estate restano verdi."
+    fusto: "Corteccia grigio-verde liscia; sul tronco attenzione al colletto (gommosi) e ai rami secchi dall'alto (mal secco)."
+    fasi:
+      - "Fine inverno-primavera (febbraio-aprile): germogliamento e fioritura principale (zagara); vegetazione tenera sensibile ad afidi, minatrice e mal secco."
+      - "Maggio-giugno: allegagione e cascola fisiologica dei frutticini."
+      - "Estate: accrescimento dei frutti; forzatura per i verdelli (stress idrico in luglio e poi irrigazione); seconda fioritura."
+      - "Autunno-inverno: maturazione e raccolta scalare dei 'primofiore' (ottobre-marzo); le piogge e il freddo aprono la strada al mal secco."
+    simili:
+      - "Cedro: foglie più grandi e arrotondate, frutti enormi a buccia spessa."
+      - "Arancio: germogli e boccioli bianchi, non rossastri; frutto rotondo e arancione."
+  citrus_sinensis:
+    portamento: "Albero sempreverde di 4-8 m, chioma tondeggiante e densa, rami con poche spine."
+    foglia: "Ovale, 7-10 cm, verde scuro lucido sopra; picciolo con ala stretta (più stretta che nell'arancio amaro). Strofinata profuma."
+    fiore: "Bianco, 5 petali carnosi, molto profumato (zagara); boccioli bianchi."
+    frutto: "Esperidio rotondo, buccia arancione con ghiandole; le varietà Navel hanno l'ombelico (secondo frutticino) all'apice, le pigmentate (Tarocco, Moro, Sanguinello) polpa rossa."
+    fusto: "Tronco grigio; spesso innestato su arancio amaro o citrange: il punto d'innesto si vede come un gradino."
+    fasi:
+      - "Marzo-aprile: germogliamento primaverile e fioritura; i germogli teneri attirano afidi, minatrice serpentina e tripidi."
+      - "Maggio-giugno: allegagione e cascola di giugno."
+      - "Estate: accrescimento dei frutti, flussi vegetativi estivi (minatrice, cocciniglie, acari con il caldo secco)."
+      - "Autunno-inverno: invaiatura e maturazione (Navel da novembre, Tarocco da dicembre, Valencia fino a maggio); raccolta."
+    simili:
+      - "Mandarino: foglie più piccole e strette, frutto schiacciato che si sbuccia facilmente."
+      - "Limone: germogli rossastri e frutto ovale con capezzolo."
+  citrus_reticulata:
+    portamento: "Alberello sempreverde più piccolo dell'arancio, chioma fitta con rametti sottili."
+    foglia: "Piccola e lanceolata (5-8 cm), stretta, verde scuro; picciolo quasi senza ala; profumo caratteristico."
+    fiore: "Bianco, piccolo, profumato, spesso isolato all'ascella delle foglie."
+    frutto: "Esperidio schiacciato ai poli, buccia sottile e poco aderente che si stacca facilmente; clementine quasi senza semi."
+    fusto: "Rametti sottili e numerosi, spine assenti o corte."
+    fasi:
+      - "Primavera: germogliamento e fioritura (aprile)."
+      - "Estate: accrescimento; le clementine soffrono la spaccatura dei frutti con irrigazioni irregolari."
+      - "Autunno-inverno: maturazione precoce (clementine da ottobre-novembre, mandarini da dicembre)."
+    simili:
+      - "Arancio: foglie più larghe, frutto tondo con buccia aderente."
+  inat:citrus_medica:
+    portamento: "Arbusto o alberello irregolare, rami lunghi e con spine robuste; tipico della Riviera dei Cedri (Cosenza)."
+    foglia: "Grande (10-18 cm), ovale-arrotondata, margine seghettato, picciolo senza ala."
+    fiore: "Grande, sfumato di viola come nel limone, rifiorente."
+    frutto: "Molto grande, oblungo e bitorzoluto, buccia spessissima con albedo bianco abbondante e poca polpa."
+    fusto: "Rami lunghi e flessibili con spine robuste all'ascella delle foglie; legno sensibile al freddo."
+    fasi:
+      - "Fioriture ripetute da primavera all'autunno; raccolta tra fine estate e autunno (anche verde per la canditura)."
+    simili:
+      - "Limone: foglie più piccole, frutto più piccolo con buccia sottile."
+  olea_europaea:
+    portamento: "Albero sempreverde longevo, tronco contorto e cavo nelle piante vecchie, chioma grigio-argentea."
+    foglia: "Lanceolata e stretta (4-8 cm), opposta, coriacea; verde scuro sopra, argentata sotto per i peli a scudetto."
+    fiore: "Piccolissimi, bianco-crema, a grappoli (mignole) all'ascella delle foglie, in maggio."
+    frutto: "Drupa ovale: verde, poi invaiata (viola) e nera a maturazione; nocciolo duro."
+    fusto: "Corteccia grigia e liscia da giovane, poi screpolata; sul legno si cercano tubercoli (rogna) e rami secchi (Xylella, fleotribo)."
+    fasi:
+      - "Marzo-aprile: ripresa vegetativa e formazione delle mignole (tignola antofaga, occhio di pavone con le piogge)."
+      - "Maggio-giugno: fioritura e allegagione; cascola dei frutticini (tignola carpofaga)."
+      - "Luglio-settembre: indurimento del nocciolo e accrescimento della drupa; da agosto le olive diventano recettive alla mosca."
+      - "Ottobre-dicembre: invaiatura e raccolta; con le piogge autunnali lebbra e occhio di pavone."
+      - "Inverno: riposo; potatura (attenzione alla rogna sui tagli e dopo le grandinate)."
+    simili:
+      - "Oleastro (olivo selvatico): foglie più piccole e tonde, rami spinosi, frutti piccoli."
+      - "Fillirea e alaterno: foglie più larghe e senza riflesso argenteo sotto."
+  vitis_vinifera:
+    portamento: "Liana legnosa a foglia caduca, allevata a spalliera, alberello o tendone; viticci opposti alle foglie."
+    foglia: "Palmata, 3-5 lobi, margine dentato, seno peziolare più o meno chiuso secondo la varietà; in autunno ingiallisce o arrossa (uve nere)."
+    fiore: "Piccolissimi, verdi, in grappolini; il cappuccio (corolla saldata) si stacca alla fioritura."
+    frutto: "Grappolo di acini: verdi e duri dopo l'allegagione, poi invaiano (si colorano e si ammorbidiscono) e maturano."
+    fusto: "Ceppo con corteccia che si sfalda a strisce; tralci (rami dell'anno) bruni in inverno con gemme; il tronco mostra il mal dell'esca e i tagli di potatura."
+    fasi:
+      - "Marzo-aprile: pianto e germogliamento; germogli di 10 cm e temperature sopra 10 °C con pioggia: prime infezioni di peronospora."
+      - "Maggio-giugno: grappoli separati, fioritura e allegagione: momento più delicato per peronospora e oidio; prima generazione di tignoletta."
+      - "Luglio: chiusura del grappolo e invaiatura; seconda generazione di tignoletta, oidio sugli acini, scottature."
+      - "Agosto-ottobre: maturazione e vendemmia; muffa grigia con piogge e acini spaccati."
+      - "Novembre-febbraio: caduta delle foglie e riposo; potatura secca."
+    simili:
+      - "Vite americana e viti selvatiche: foglie spesso intere, pelose o lucide, grappoli piccoli."
+  malus_domestica:
+    portamento: "Albero a foglia caduca di 3-6 m, allevato a fusetto o palmetta."
+    foglia: "Ovale, margine seghettato, pagina inferiore pelosa e grigiastra; picciolo corto."
+    fiore: "Bianco-rosato, 5 petali, in corimbi di 5-6 fiori; il fiore centrale apre per primo."
+    frutto: "Pomo tondo con cavità al peduncolo e al calice; buccia verde, gialla o rossa."
+    fusto: "Corteccia grigio-bruna che si sfoglia a placche; lamburde (rametti corti fruttiferi) e brindilli."
+    fasi:
+      - "Marzo-aprile: rottura delle gemme, orecchiette di topo, mazzetti fiorali: con la pioggia partono le infezioni primarie di ticchiolatura."
+      - "Aprile-maggio: fioritura e caduta petali; oidio sui germogli, afidi grigi."
+      - "Maggio-agosto: accrescimento dei frutti; carpocapsa in 2-3 generazioni."
+      - "Agosto-ottobre: maturazione e raccolta; poi caduta delle foglie e riposo."
+    simili:
+      - "Pero: foglie lucide e glabre con picciolo lungo, frutto allungato con cellule pietrose."
+  pyrus_communis:
+    portamento: "Albero a foglia caduca, portamento più verticale del melo."
+    foglia: "Ovale-tonda, lucida e glabra, margine finemente seghettato, picciolo lungo quasi quanto la lamina."
+    fiore: "Bianco con antere rosso-violacee, in corimbi; fiorisce prima del melo."
+    frutto: "Pomo piriforme o tondo, polpa con cellule pietrose (granulosa)."
+    fusto: "Corteccia grigia che con gli anni si screpola in piccole placche squadrate."
+    fasi:
+      - "Marzo: rottura gemme e fioritura (rischio colpo di fuoco con caldo umido in fioritura)."
+      - "Aprile-giugno: allegagione e crescita: psilla, ticchiolatura del pero, maculatura bruna."
+      - "Luglio-settembre: maturazione e raccolta secondo la varietà."
+    simili:
+      - "Melo: foglie pelose sotto, picciolo corto, frutto senza cellule pietrose."
+  prunus_persica:
+    portamento: "Albero a foglia caduca di 3-5 m, allevato a vaso basso."
+    foglia: "Lanceolata e lunga (8-15 cm), stretta, finemente seghettata, con ghiandole sul picciolo; ripiegata a doccia."
+    fiore: "Rosa, quasi sessile sui rami, prima delle foglie (febbraio-marzo)."
+    frutto: "Drupa tonda con solco laterale; pesca con buccia vellutata, nettarina liscia; nocciolo rugoso."
+    fusto: "Corteccia bruno-rossastra liscia con lenticelle orizzontali; gommosi su rami e tronco dopo ferite o cancri."
+    fasi:
+      - "Fine inverno: rigonfiamento gemme: momento chiave contro bolla e corineo (rame alla caduta foglie e a gemme gonfie)."
+      - "Febbraio-marzo: fioritura; poi allegagione e germogli (afidi verdi, tripidi)."
+      - "Aprile-agosto: accrescimento e maturazione scalare (cidia, anarsia, mosca della frutta, monilia vicino alla raccolta)."
+      - "Autunno: caduta foglie e riposo."
+    simili:
+      - "Mandorlo: foglie simili ma fiore bianco-rosa precoce e frutto secco e peloso."
+  inat:prunus_dulcis:
+    portamento: "Albero a foglia caduca rustico, tipico delle colline aride del Sud."
+    foglia: "Lanceolata e stretta come il pesco, ma più piccola e grigio-verde."
+    fiore: "Bianco o rosa pallido, fiorisce per primo (gennaio-febbraio), prima delle foglie."
+    frutto: "Drupa verde e vellutata che a maturità si apre e lascia il guscio con il seme (mandorla)."
+    fusto: "Corteccia scura e screpolata; gommosi e cancri da Fusicoccum sui rami."
+    fasi:
+      - "Gennaio-febbraio: fioritura precoce (rischio gelate)."
+      - "Marzo-giugno: accrescimento del frutto e del seme; cimicetta del mandorlo e afidi in primavera."
+      - "Agosto-settembre: deiscenza del mallo e raccolta."
+    simili:
+      - "Pesco: foglie più lunghe e verdi, frutto carnoso."
+  inat:prunus_armeniaca:
+    portamento: "Albero a foglia caduca di 4-6 m, chioma tondeggiante."
+    foglia: "Tonda o cuoriforme con punta, lucida, finemente seghettata, picciolo rossastro."
+    fiore: "Bianco o rosato, sessile, a fine inverno prima delle foglie."
+    frutto: "Drupa arancione e vellutata con solco laterale, nocciolo liscio."
+    fusto: "Corteccia bruno-rossastra; sensibile a cancri e gommosi."
+    fasi:
+      - "Febbraio-marzo: fioritura (monilia sui fiori con pioggia)."
+      - "Aprile-giugno: accrescimento e maturazione precoce; corineo e monilia sui frutti."
+    simili:
+      - "Susino: foglie ovali e più piccole, frutto liscio con pruina."
+  prunus_avium:
+    portamento: "Albero alto a foglia caduca, tronco dritto."
+    foglia: "Ovale-allungata, grande, margine seghettato e pendula; due ghiandole rosse sul picciolo."
+    fiore: "Bianco, a mazzetti su lamburde, in marzo-aprile."
+    frutto: "Drupa piccola e tonda con peduncolo lungo, rossa o nera."
+    fusto: "Corteccia lucida bruno-rossastra che si stacca ad anelli orizzontali, con lenticelle evidenti."
+    fasi:
+      - "Marzo-aprile: fioritura e allegagione; afide nero del ciliegio sui germogli."
+      - "Maggio-giugno: maturazione e raccolta: mosca delle ciliegie e Drosophila suzukii, spacco con la pioggia."
+    simili:
+      - "Susino: corteccia scura e foglie più piccole."
+  prunus_domestica:
+    portamento: "Albero a foglia caduca di 4-6 m."
+    foglia: "Ovale, rugosa, margine crenato, pelosa sotto."
+    fiore: "Bianco, piccoli, a gruppi di 1-3, prima o con le foglie."
+    frutto: "Drupa ovale o tonda, viola, gialla o verde, con pruina cerosa."
+    fusto: "Corteccia bruna e screpolata; rami a volte spinosi nelle forme selvatiche."
+    fasi:
+      - "Marzo: fioritura; aprile-maggio afidi (Brachycaudus) e tentredine sui frutticini."
+      - "Giugno-settembre: maturazione; cidia del susino e monilia."
+    simili:
+      - "Albicocco: foglie tonde e lucide, frutto vellutato."
+  inat:prunus_domestica:
+    portamento: "Albero a foglia caduca di 4-6 m."
+    foglia: "Ovale, rugosa, margine crenato, pelosa sotto."
+    fiore: "Bianco, piccoli, a gruppi di 1-3."
+    frutto: "Drupa con pruina cerosa, colore secondo la varietà."
+    fusto: "Corteccia bruna e screpolata."
+    fasi:
+      - "Marzo: fioritura; giugno-settembre maturazione."
+  ficus_carica: &fico
+    portamento: "Albero o grande arbusto a foglia caduca, rami grossi e grigi; lattice bianco da ogni ferita."
+    foglia: "Grande (10-25 cm), ruvida, palmata a 3-5 lobi profondi, nervature in rilievo."
+    fiore: "Non si vedono: sono chiusi dentro il siconio (il 'frutto'), impollinati da un piccolo imenottero nelle varietà che ne hanno bisogno."
+    frutto: "Siconio a pera, verde, viola o nero: fioroni a giugno sui rami dell'anno prima, forniti (fichi veri) da agosto."
+    fusto: "Corteccia grigia e liscia; sul legno attenzione al punteruolo e ai rami secchi."
+    fasi:
+      - "Marzo-aprile: germogliamento; maggio-giugno fioroni."
+      - "Luglio-settembre: fichi principali; mosca della frutta, Drosophila, ruggine sulle foglie a fine estate."
+      - "Autunno: caduta precoce delle foglie con la ruggine."
+    simili:
+      - "Gelso: foglie lobate ma più lisce e frutto a mora."
+  inat:ficus_carica: *fico
+  punica_granatum: &melograno
+    portamento: "Arbusto o alberello a foglia caduca, rami sottili e spinosi."
+    foglia: "Piccola, lanceolata, lucida e intera, opposta; rossastra quando spunta."
+    fiore: "Rosso-arancio vivo, a imbuto con calice carnoso che resta sul frutto (corona)."
+    frutto: "Balausta tonda con corona all'apice, buccia coriacea rossa o gialla, arilli rossi dentro."
+    fusto: "Corteccia grigia; polloni numerosi alla base."
+    fasi:
+      - "Aprile: germogliamento; maggio-luglio fioritura scalare."
+      - "Estate: accrescimento (afidi sui germogli, scottature e spaccature)."
+      - "Settembre-novembre: maturazione; tignola del carrubo e marciumi dentro il frutto."
+    simili:
+      - "Oleandro: foglie più lunghe e coriacee, velenoso, senza frutti carnosi."
+  inat:punica_granatum: *melograno
+  actinidia_chinensis:
+    portamento: "Liana legnosa a foglia caduca allevata a tendone o pergoletta; piante maschili e femminili separate."
+    foglia: "Grande e tonda, cuoriforme alla base, verde scuro sopra e feltrosa bianca sotto; picciolo peloso."
+    fiore: "Bianco-crema poi giallastro, 5-6 petali, a maggio."
+    frutto: "Bacca ovale con buccia bruna pelosa (Hayward) o liscia (gialli); polpa verde o gialla con semini neri."
+    fusto: "Tralci pelosi e bruni; dal legno e dalle gemme possono colare essudati rossastri (cancro batterico, PSA)."
+    fasi:
+      - "Marzo-aprile: germogliamento (sensibile alle gelate e alla PSA)."
+      - "Maggio: fioritura e impollinazione."
+      - "Estate: accrescimento; moria del kiwi con ristagni d'acqua e caldo."
+      - "Ottobre-novembre: raccolta; inverno: potatura, momento di ingresso della PSA nelle ferite."
+    simili:
+      - "Vite: foglie lobate e glabre, viticci."
+  inat:castanea_sativa:
+    portamento: "Grande albero a foglia caduca dei boschi collinari e montani."
+    foglia: "Lunga (12-20 cm) e lanceolata, margine con denti appuntiti regolari come una sega."
+    fiore: "Amenti gialli lunghi e profumati a giugno."
+    frutto: "Riccio spinoso con 1-3 castagne, si apre in ottobre."
+    fusto: "Corteccia grigia che si fessura a spirale; cancri arancioni da Cryphonectria."
+    fasi:
+      - "Maggio: germogliamento; galle del cinipide sui germogli."
+      - "Giugno: fioritura; estate accrescimento dei ricci (cidie)."
+      - "Ottobre: raccolta."
+    simili:
+      - "Noce: foglie composte; quercia: foglie lobate."
+  corylus_avellana:
+    portamento: "Arbusto cespuglioso a foglia caduca con molti polloni."
+    foglia: "Tonda e cuoriforme, ruvida e pelosa, margine doppiamente seghettato, punta corta."
+    fiore: "Amenti maschili gialli pendenti in inverno; fiori femminili come piccole gemme con stimmi rossi."
+    frutto: "Nocciola in un involucro fogliaceo sfrangiato, a gruppi."
+    fusto: "Polloni dritti con corteccia liscia bruna e lenticelle."
+    fasi:
+      - "Dicembre-febbraio: fioritura invernale."
+      - "Aprile-giugno: germogliamento e allegagione (cimici, balanino)."
+      - "Agosto-settembre: raccolta da terra; oidio del nocciolo a fine estate."
+    simili:
+      - "Carpino e ontano: foglie simili ma frutti diversi."
+  inat:juglans_regia:
+    portamento: "Grande albero a foglia caduca, chioma ampia."
+    foglia: "Composta, 5-9 foglioline intere, aromatica se strofinata."
+    fiore: "Amenti maschili verdi e fiori femminili piccoli all'apice dei germogli."
+    frutto: "Drupa con mallo verde che annerisce e si apre lasciando la noce."
+    fusto: "Corteccia grigio-argentea, liscia da giovane poi fessurata."
+    fasi:
+      - "Aprile-maggio: germogliamento e fioritura (batteriosi del noce con piogge)."
+      - "Estate: accrescimento del frutto (carpocapsa, mosca del noce)."
+      - "Settembre-ottobre: raccolta."
+    simili:
+      - "Ailanto: foglie composte molto lunghe con odore sgradevole."
+  opuntia_ficus_indica:
+    portamento: "Pianta grassa arborescente fatta di cladodi (pale) appiattiti."
+    foglia: "Le foglie vere sono minuscole e cadono presto; le 'pale' sono fusti con areole spinose e glochidi."
+    fiore: "Giallo o arancione, sul bordo delle pale, in maggio-giugno."
+    frutto: "Bacca ovale con glochidi, gialla, arancione o rossa; la scozzolatura dà i bastardoni autunnali."
+    fusto: "Le pale vecchie lignificano e formano un tronco; cocciniglia del carminio come fiocchi bianchi."
+    fasi:
+      - "Primavera: nuove pale e fioritura; estate: frutti agostani; dopo la scozzolatura, frutti autunnali."
+    simili:
+      - "Altre Opuntia ornamentali: pale più piccole e frutti non eduli."
+  fragaria_ananassa:
+    portamento: "Erbacea perenne a rosetta con stoloni; coltivata in serra o pieno campo su pacciamatura."
+    foglia: "Composta da 3 foglioline dentate, pelose, su picciolo lungo."
+    fiore: "Bianco con 5 petali e centro giallo."
+    frutto: "Falso frutto rosso e carnoso con gli acheni (semini) in superficie."
+    fusto: "Corona breve alla base e stoloni striscianti."
+    radice: "Apparato radicale superficiale, sensibile ai marciumi del colletto e alle larve di oziorrinco."
+    fasi:
+      - "Autunno: trapianto; inverno-primavera in serra fioritura e raccolta scalare (muffa grigia, oidio, tripidi, ragnetto rosso)."
+      - "Primavera-estate in pieno campo; stoloni dopo la raccolta."
+    simili:
+      - "Fragolina di bosco e potentille: foglie simili ma piante più piccole."
+  altro:lampone:
+    portamento: "Arbusto con fusti (polloni) biennali, spinosi o inermi."
+    foglia: "Composta da 3-5 foglioline seghettate, bianche e feltrose sotto."
+    fiore: "Piccolo, bianco, con petali stretti."
+    frutto: "Frutto composto di drupeole rosse, si stacca vuoto dal ricettacolo."
+    fusto: "Canne del primo anno verdi, del secondo bruni e fruttiferi."
+    fasi:
+      - "Primavera: germogli; estate: raccolta (unifere) o estate-autunno (rifiorenti); Drosophila suzukii sui frutti."
+    simili:
+      - "Rovo (mora): foglie verdi sotto, frutto che si stacca con il ricettacolo."
+  altro:mirtillo:
+    portamento: "Arbusto acidofilo di 1-2 m a foglia caduca."
+    foglia: "Ovale, intera, verde; in autunno rossa."
+    fiore: "Campanule bianche o rosate pendenti a grappoli."
+    frutto: "Bacca blu con pruina e corona del calice all'apice."
+    fusto: "Rami verdi o rossastri, poi grigi."
+    fasi:
+      - "Primavera: fioritura; giugno-agosto raccolta scalare."
+    simili:
+      - "Mirtillo nero di bosco: pianta bassa, bacche singole."
+  solanum_lycopersicum:
+    portamento: "Erbacea annuale, a crescita indeterminata (tutori) o determinata (pieno campo); tutta la pianta ha odore forte."
+    foglia: "Composta, con foglioline irregolari e dentate intercalate a foglioline piccole; pelosa e ghiandolare."
+    fiore: "Giallo, a stella, a grappoli (palchi)."
+    frutto: "Bacca rossa (o gialla) tonda, allungata o costoluta, con calice verde a stella."
+    fusto: "Fusto peloso che alla base si lignifica; radici avventizie lungo il fusto. Sul fusto: macchie di peronospora, cancri, gallerie di Tuta."
+    radice: "Fascicolata; galle sulle radici = nematodi galligeni."
+    fasi:
+      - "Piantina (vivaio, 4-6 foglie): marciumi del colletto, aleurodidi, tripidi."
+      - "Trapianto e accrescimento: nottue, afidi, Tuta sulle foglie."
+      - "Fioritura e allegagione (dal primo al quinto palco): oidio, peronospora con umidità, virus da aleurodidi e tripidi."
+      - "Ingrossamento e invaiatura dei frutti: marciume apicale, Helicoverpa, Tuta sui frutti, alternaria."
+      - "Raccolta (scalare in serra; luglio-settembre in pieno campo)."
+    simili:
+      - "Patata: foglie composte simili ma foglioline più regolari e meno odorose, fiori bianchi o viola."
+  solanum_tuberosum:
+    portamento: "Erbacea annuale coltivata per i tuberi; da seme-tubero."
+    foglia: "Composta, con 7-9 foglioline ovali e foglioline piccole intercalate, meno pelosa e odorosa del pomodoro."
+    fiore: "Bianco, rosa o viola, con antere gialle a cono; può dare bacche verdi simili a piccoli pomodori (tossiche)."
+    frutto: "Bacca verde tonda, non commestibile; la parte raccolta è il tubero."
+    fusto: "Fusti angolosi, eretti poi sdraiati."
+    radice: "Tuberi sugli stoloni sotterranei: buccia gialla, rossa o viola, con 'occhi'; marciumi, scabbia, rosure di ferretti e tignola."
+    fasi:
+      - "Semina (gennaio-marzo al Sud): emergenza (dorifora, altiche)."
+      - "Accrescimento e chiusura delle file: peronospora con piogge e notti umide."
+      - "Fioritura = inizio tuberizzazione: alternaria, afidi vettori di virus."
+      - "Senescenza della pianta e raccolta (maggio-luglio); tignola della patata sui tuberi lasciati al sole."
+    simili:
+      - "Pomodoro: foglie più odorose e pelose, fiore giallo."
+  solanum_melongena:
+    portamento: "Erbacea annuale robusta, fusti legnosi alla base, spesso spinosi."
+    foglia: "Grande, ovale, lobata a onde, grigio-verde e lanuginosa per peli stellati; nervature a volte viola."
+    fiore: "Viola, a stella, isolato o in piccoli gruppi, pendulo."
+    frutto: "Bacca viola scuro, bianca o striata, lucida, con calice grande e spinoso."
+    fusto: "Fusto peloso, viola-verde; avvizzimenti da verticillium e fusarium con imbrunimento dei vasi."
+    fasi:
+      - "Trapianto in primavera: altiche e dorifora sulle piantine."
+      - "Estate: fioritura e raccolta scalare; ragnetto rosso, aleurodidi, tripidi, afidi."
+    simili:
+      - "Peperone: foglie lisce e lucide, fiore bianco."
+  capsicum_annuum:
+    portamento: "Erbacea annuale a portamento eretto e ramificato a forcella."
+    foglia: "Intera, ovale-lanceolata, liscia e lucida, verde brillante, senza odore."
+    fiore: "Bianco (o viola chiaro), piccolo, singolo all'ascella dei rami."
+    frutto: "Bacca cava, verde poi rossa, gialla o arancione; peperoncini piccoli e piccanti."
+    fusto: "Fusto liscio con nodi evidenti; marciume del colletto (Phytophthora capsici) alla base."
+    fasi:
+      - "Piantina e trapianto: afidi, tripidi (virus TSWV), nottue."
+      - "Fioritura e allegagione: oidio (Leveillula) sotto le foglie, cascola dei fiori con il caldo."
+      - "Frutti: marciume apicale, piralide, scottature, maculatura batterica."
+    simili:
+      - "Melanzana: foglie pelose e grigie; pomodoro: foglie composte."
+  cucurbita_pepo:
+    portamento: "Erbacea annuale a cespuglio (zucchina) o strisciante, con grandi foglie e fusti cavi."
+    foglia: "Grande, palmato-lobata, ruvida e spinulosa, spesso con macchie argentate naturali lungo le nervature (da non scambiare per oidio)."
+    fiore: "Giallo-arancio a campana, grande; fiori maschili su lungo stelo e femminili con l'ovario (il frutto) sotto."
+    frutto: "Peponide allungato, verde scuro, chiaro o striato (zucchina) o tondo."
+    fusto: "Cavo e spinoso, con viticci nelle forme rampicanti."
+    fasi:
+      - "Primavera: semina o trapianto, piantina sensibile alle lumache e agli afidi."
+      - "Fioritura e raccolta continua: oidio (macchie bianche polverose), virus da afidi (mosaico giallo), aleurodidi in serra."
+    simili:
+      - "Cetriolo e melone: foglie meno lobate e più tenere; anguria: foglie profondamente frastagliate."
+  inat:citrullus_lanatus:
+    portamento: "Erbacea annuale strisciante con fusti lunghi e viticci."
+    foglia: "Profondamente divisa in lobi frastagliati, grigio-verde, ruvida."
+    fiore: "Giallo pallido, più piccolo di quello della zucchina."
+    frutto: "Grande peponide verde o striato, polpa rossa (o gialla) con semi neri."
+    fusto: "Sottile, peloso, strisciante; avvizzimenti da fusarium."
+    fasi:
+      - "Trapianto (aprile-maggio), sviluppo dei tralci, fioritura, raccolta (luglio-agosto)."
+    simili:
+      - "Melone: foglie tonde poco lobate."
+  brassica_oleracea_italica:
+    portamento: "Erbacea biennale coltivata come annuale autunno-invernale."
+    foglia: "Grande, spessa, cerosa e grigio-azzurra, picciolo lungo, lamina lobata alla base."
+    fiore: "Il broccolo è l'infiorescenza chiusa (boccioli verdi); se si lascia fiorire: fiori gialli a croce."
+    frutto: "Siliqua sottile (solo nelle piante portate a seme)."
+    fusto: "Fusto grosso e carnoso, cicatrici delle foglie cadute."
+    fasi:
+      - "Fine estate: trapianto (cavolaia, nottue, altiche, aleurodide del cavolo sulle piantine)."
+      - "Autunno: accrescimento (afide ceroso, peronospora con umidità)."
+      - "Inverno: formazione e raccolta dei corimbi."
+    simili:
+      - "Cavolfiore e cavolo cappuccio: stesse foglie cerose, diversa parte raccolta."
+  allium_cepa_tropea:
+    portamento: "Erbacea biennale coltivata per il bulbo; la Rossa di Tropea è IGP della costa vibonese."
+    foglia: "Cave, tubolari, cerose e grigio-verdi, che escono dal bulbo."
+    fiore: "Infiorescenza globosa (ombrella) bianca in cima a uno stelo cavo e rigonfio, nel secondo anno."
+    frutto: "Capsule con semi neri angolosi."
+    fusto: "Il fusto vero è un disco piatto alla base del bulbo; lo stelo fiorale è cavo."
+    radice: "Bulbo rosso-violaceo a tuniche, ovale o schiacciato; radici fascicolate bianche sotto il disco."
+    fasi:
+      - "Autunno-inverno: semina o trapianto; inverno-primavera: accrescimento (peronospora e muffe con piogge, tripidi in primavera)."
+      - "Primavera: ingrossamento del bulbo e raccolta (cipollotto da febbraio, bulbo in maggio-luglio)."
+    simili:
+      - "Aglio e porro: foglie piatte, non cave."
+  inat:foeniculum_vulgare:
+    portamento: "Erbacea; il finocchio coltivato forma un grumolo (le guaine fogliari ingrossate)."
+    foglia: "Finissime e filiformi (piumose), verde-azzurro, profumo di anice."
+    fiore: "Ombrelle gialle."
+    frutto: "Acheni (semi) allungati e costoluti, aromatici."
+    fusto: "Stelo cavo e striato quando la pianta va a fiore."
+    radice: "Il grumolo bianco e il fittone; marciumi del colletto."
+    fasi:
+      - "Estate-autunno: semina o trapianto; inverno: raccolta del grumolo; la salita a seme con il caldo deprezza il prodotto."
+    simili:
+      - "Aneto: foglie simili, senza grumolo."
+  cynara_cardunculus:
+    portamento: "Erbacea perenne a cespo grande, rinnovata dai carducci (polloni)."
+    foglia: "Grandi, profondamente divise, grigio-argentee e lanose sotto, a volte spinose."
+    fiore: "Il capolino (la parte mangiata) con brattee; se si apre, fiori viola-blu."
+    frutto: "Acheni con pappo."
+    fusto: "Stelo robusto e costoluto che porta il capolino; gallerie di nottua del carciofo e depressaria."
+    fasi:
+      - "Estate: risveglio dei carducci (dopo il riposo estivo); autunno-primavera: capolini (rifiorenti da ottobre)."
+    simili:
+      - "Cardo: senza capolini grandi, si mangiano le coste."
+  inat:vicia_faba:
+    portamento: "Erbacea annuale a fusto eretto e quadrangolare, cavo."
+    foglia: "Composta, con 2-6 foglioline ovali grigio-verdi, senza viticci."
+    fiore: "Bianco con macchia nera sulle ali, a grappoli all'ascella delle foglie, profumato."
+    frutto: "Baccello grande, verde e carnoso con semi grandi e piatti."
+    fusto: "Quadrangolare; afide nero della fava in colonie sulla cima."
+    fasi:
+      - "Autunno: semina; inverno: accrescimento (ruggine, peronospora, botrite con umidità)."
+      - "Febbraio-aprile: fioritura e baccelli (afide nero, sitona sulle foglie, orobanche alle radici)."
+    simili:
+      - "Pisello: viticci e foglioline più piccole."
+  altro:soia:
+    portamento: "Erbacea annuale leguminosa estiva, coltivata in pieno campo."
+    foglia: "Composta da 3 foglioline ovali e pelose."
+    fiore: "Piccoli, bianchi o viola, all'ascella delle foglie."
+    frutto: "Baccelli pelosi con 2-3 semi."
+    fusto: "Eretto e peloso."
+    fasi:
+      - "Semina primaverile, fioritura estiva, raccolta a fine estate."
+  zea_mays:
+    portamento: "Graminacea annuale alta 1,5-3 m, fusto unico."
+    foglia: "Lunga a nastro, alterna, con nervatura centrale chiara e margine ondulato."
+    fiore: "Pennacchio maschile in cima; femminile sulla spiga laterale con i 'capelli' (sete)."
+    frutto: "Spiga (pannocchia) con le cariossidi in file, avvolta dalle brattee."
+    fusto: "Culmo pieno con nodi; gallerie della piralide e rotture."
+    radice: "Fascicolata con radici avventizie aeree alla base; danni da diabrotica e ferretti."
+    fasi:
+      - "Emergenza: elateridi e nottue grigie tagliano le piantine."
+      - "Levata: piralide, afidi, ruggine ed elmintosporiosi."
+      - "Fioritura (pennacchio e sete) e riempimento della granella; raccolta a fine estate."
+    simili:
+      - "Sorgo: foglie simili ma pannocchia apicale."
+  musa_spp:
+    portamento: "Grande erbacea perenne con pseudofusto di guaine fogliari; in Sicilia e Calabria solo in zone riparate."
+    foglia: "Enormi, a nastro, che si lacerano col vento."
+    fiore: "Infiorescenza pendula con brattee viola."
+    frutto: "Caschi di bacche allungate (banane)."
+    fusto: "Pseudofusto fatto di guaine; il fusto vero è il rizoma sotterraneo."
+    fasi:
+      - "Ogni pseudofusto fruttifica una volta e viene sostituito dai polloni."
+    simili:
+      - "Strelitzia: foglie più piccole e coriacee."
+
+# ------------------------------------------------------------------ insetti e acari
+# stadi per famiglia (o ordine): valgono per tutte le classi della famiglia che non hanno stadi propri
+stadi_famiglia:
+  Aphididae:
+    uova: "Nere e lucide, minuscole, deposte in autunno su rametti e gemme delle piante ospiti legnose: svernano lì."
+    ninfa: "Neanidi e ninfe: come l'adulto ma più piccole, in colonie fitte sotto le foglie e sui germogli; lasciano le esuvie bianche."
+    adulto: "Atteri (senza ali) a forma di pera con due sifoni (cornetti) sull'addome; in primavera e autunno compaiono gli alati, che migrano."
+    ciclo: "Molte generazioni l'anno per partenogenesi (femmine senza maschi): le colonie esplodono in poche settimane con temperature miti."
+    quando: "Germogli teneri in primavera e in autunno; guardare l'apice dei germogli e il rovescio delle foglie accartocciate, e le formiche che salgono."
+  Phylloxeridae:
+    uova: "Gialle, deposte in gruppi dentro le galle o sulle radici."
+    ninfa: "Piccole e gialle, mobili (neanidi migranti) poi fisse."
+    adulto: "Simile a un afide senza sifoni, giallo-arancio, chiuso nelle galle sulle foglie o sulle radici."
+    ciclo: "Forme sulle foglie (galle) e sulle radici; sulle viti europee innestate il danno alle radici è evitato dai portinnesti americani."
+    quando: "Galle sulla pagina inferiore delle foglie in estate."
+  Aleyrodidae:
+    uova: "Minuscole, a forma di fuso, attaccate con un peduncolo sotto le foglie giovani, a semicerchio o sparse."
+    ninfa: "Quattro stadi a forma di scaglia piatta e traslucida (giallina, o nera con frangia di cera bianca negli aleurodidi spinosi), fisse sotto le foglie; il quarto stadio (pupario) mostra gli occhi rossi."
+    adulto: "Piccolissimo (1-2 mm), con ali coperte di polvere cerosa bianca; si alza in volo se si scuote la pianta."
+    ciclo: "Molte generazioni l'anno, continue in serra; producono melata e fumaggine e trasmettono virus (Bemisia)."
+    quando: "Rovescio delle foglie giovani; trappole gialle cromotropiche."
+  Psyllidae: &psille
+    uova: "Gialle-arancio, allungate, deposte sulle gemme e sui germogli in apertura."
+    ninfa: "Piatte e larghe, gialle poi brune, con abbozzi alari; immerse nella melata o con filamenti cerosi."
+    adulto: "Come una piccola cicala (2-4 mm), salta e vola; ali tenute a tetto."
+    ciclo: "Più generazioni l'anno; producono abbondante melata e alcune trasmettono batteri (greening degli agrumi)."
+    quando: "Germogli in accrescimento, da fine inverno."
+  Triozidae: *psille
+  Liviidae: *psille
+  Coccidae:
+    uova: "Sotto lo scudo della femmina, centinaia di uova rosa o arancio."
+    ninfa: "Neanidi di prima età mobili (crawler), piatte e giallo-arancio, che migrano su foglie e rametti; poi si fissano lungo le nervature."
+    adulto: "Femmina a scudetto convesso (lecanio), bruna, nera o cerosa, fissa sui rametti; il maschio è raro."
+    ciclo: "1-2 generazioni l'anno al Sud (Saissetia, Ceroplastes), più nel mollo; producono molta melata e fumaggine."
+    quando: "Le neanidi mobili si vedono in estate (giugno-luglio): è il momento più vulnerabile."
+  Diaspididae:
+    uova: "Sotto lo scudetto della femmina, o nascono già neanidi."
+    ninfa: "Neanide mobile (crawler) gialla, si sposta per poche ore e poi si fissa e costruisce lo scudetto."
+    adulto: "Scudetto ceroso staccato dal corpo: tondo (femmina) o allungato e bianco (maschio), su foglie, rami e frutti; sotto, la femmina gialla o rossa."
+    ciclo: "2-4 generazioni l'anno al Sud; non producono melata ma succhiano e lasciano macchie gialle o rosse."
+    quando: "Si contano le neanidi mobili con nastri biadesivi sui rami in primavera-estate."
+  Pseudococcidae:
+    uova: "In un ovisacco cotonoso bianco."
+    ninfa: "Simili alla femmina ma più piccole, mobili, coperte di cera."
+    adulto: "Femmina ovale e appiattita, coperta di cera bianca polverosa con filamenti laterali; si muove lentamente."
+    ciclo: "Più generazioni l'anno; si riparano tra i frutti, sotto il calice e nelle fessure della corteccia; producono melata."
+    quando: "Estate-autunno nei punti riparati (calice degli agrumi, grappoli d'uva)."
+  Monophlebidae:
+    uova: "In un grande ovisacco bianco cotonoso e scanalato."
+    ninfa: "Rosse con zampe e antenne scure, mobili."
+    adulto: "Femmina rossa con l'ovisacco bianco attaccato (Icerya): sembra un fiocco di cotone sui rami."
+    ciclo: "2-3 generazioni l'anno; controllata bene dalla coccinella Rodolia."
+    quando: "Rami e foglie in primavera ed estate."
+  Cicadellidae:
+    uova: "Dentro i tessuti delle foglie (nervature), invisibili."
+    ninfa: "Verdi o giallastre, senza ali, corrono di lato sul rovescio delle foglie."
+    adulto: "Piccolo (3-4 mm), affusolato, verde o giallo, salta e vola appena disturbato."
+    ciclo: "2-4 generazioni l'anno; alcune trasmettono fitoplasmi (flavescenza dorata) o Xylella."
+    quando: "Estate; trappole gialle e conteggio delle ninfe sotto le foglie."
+  Aphrophoridae:
+    uova: "Deposte in autunno su residui vegetali o nelle fessure."
+    ninfa: "Vive dentro una schiuma bianca (sputacchio) sulle erbe in primavera."
+    adulto: "Bruno-grigio, 5-7 mm, salta; vettore di Xylella fastidiosa (Philaenus spumarius)."
+    ciclo: "Una generazione l'anno: ninfe in marzo-maggio sulle erbe, adulti da maggio sugli olivi."
+    quando: "Contare le schiume sulle erbe del frutteto in primavera."
+  Flatidae:
+    uova: "In file nelle fessure della corteccia, svernanti."
+    ninfa: "Bianche, coperte di filamenti cerosi, in gruppo sui rametti."
+    adulto: "Grigio-azzurro a forma di cuneo con ali a tetto (Metcalfa), fermo sui rami."
+    ciclo: "Una generazione l'anno; molta cera e melata."
+    quando: "Ninfe a fine primavera, adulti in estate."
+  Pentatomidae: &cimici
+    uova: "A barilotto, in gruppi ordinati sotto le foglie."
+    ninfa: "Cinque stadi senza ali, tondeggianti, spesso colorati diversamente dall'adulto."
+    adulto: "A scudo, con lo scutello triangolare sul dorso; emette odore sgradevole."
+    ciclo: "1-3 generazioni l'anno; gli adulti svernano in ripari (anche nelle case: cimice asiatica)."
+    quando: "Estate, sui frutti e sui semi in formazione."
+  Coreidae: *cimici
+  Tingidae:
+    uova: "Infisse nella foglia, coperte di escrementi neri."
+    ninfa: "Spinose, scure, in gruppo sotto le foglie."
+    adulto: "Piccolo (2-3 mm) con ali a rete trasparenti, sotto le foglie."
+    ciclo: "Più generazioni l'anno; le foglie diventano punteggiate di bianco e sotto ci sono macchie nere di escrementi."
+    quando: "Estate, rovescio delle foglie."
+  Miridae: *cimici
+  Thripidae:
+    uova: "Inserite nei tessuti di foglie, fiori e frutticini."
+    ninfa: "Larve gialline, allungate e senza ali, nei fiori e sotto le foglie; le prepupe e pupe stanno nel terreno."
+    adulto: "Allungato (1-2 mm), con ali frangiate; si vede scuotendo i fiori su un foglio bianco."
+    ciclo: "Molte generazioni l'anno; alcuni trasmettono virus (TSWV)."
+    quando: "Fioritura e frutticini; trappole blu o gialle."
+  Tetranychidae:
+    uova: "Tonde e lucide, minuscole, sotto le foglie (rosse quelle svernanti del ragnetto dei fruttiferi sui rami)."
+    ninfa: "Larva a 6 zampe poi ninfe a 8 zampe, simili all'adulto."
+    adulto: "Mezzo millimetro, giallo-verde con due macchie scure o rosso; con la lente 10x si vede sotto le foglie tra fili sottili."
+    ciclo: "Una generazione in 1-2 settimane con il caldo secco: esplodono in estate."
+    quando: "Estate calda e secca; lente sul rovescio delle foglie con puntini gialli o bronzati."
+  Eriophyidae:
+    uova: "Invisibili a occhio nudo."
+    ninfa: "Simili agli adulti, microscopiche."
+    adulto: "Vermiformi a 4 zampe, 0,2 mm: si vedono solo con lente forte o al microscopio."
+    ciclo: "Molte generazioni l'anno; svernano nelle gemme."
+    quando: "Si riconoscono dal danno: erinosi (feltro sotto le foglie), galle, rugginosità di frutti e foglie."
+  Tortricidae:
+    uova: "Piatte e trasparenti come gocce di cera, isolate o a placche sulle foglie o sui frutti."
+    larva: "Bruco verde, rosato o bruno con capo scuro, vivace: arrotola o lega le foglie con la seta o scava nei frutti."
+    pupa: "Crisalide bruna dentro un bozzolo tra le foglie legate, nella corteccia o nel frutto."
+    adulto: "Piccola farfalla (1-2 cm) con ali a campana ripiegate a tetto, colori bruni o marmorizzati; vola al crepuscolo."
+    ciclo: "2-4 generazioni l'anno al Sud; gli adulti si seguono con trappole a feromoni per decidere il trattamento."
+    quando: "Voli in trappola; poi uova e penetrazioni sui frutti dopo 1-2 settimane."
+  Gelechiidae: &tignole
+    uova: "Minuscole, isolate su foglie, fiori o frutti."
+    larva: "Bruchetto piccolo (fino a 1 cm), scava mine nelle foglie o gallerie nei frutti e nei germogli."
+    pupa: "Nel terreno, nelle foglie o nel frutto, in un bozzoletto."
+    adulto: "Farfallina stretta e grigiastra, ali posteriori frangiate."
+    ciclo: "Molte generazioni l'anno (Tuta absoluta 10-12 in serra)."
+    quando: "Trappole a feromoni; mine e fori nei frutti."
+  Praydidae: *tignole
+  Gracillariidae:
+    uova: "Isolate sulla pagina delle foglie."
+    larva: "Piatta e minatrice, vive dentro la foglia: mina serpentina o a macchia."
+    pupa: "Dentro la mina, al bordo della foglia ripiegata."
+    adulto: "Farfallina di pochi millimetri, argentea con ali frangiate."
+    ciclo: "Molte generazioni l'anno in coincidenza con i germogli."
+    quando: "Germogli teneri in estate e autunno."
+  Lyonetiidae: &minatrici_lep
+    uova: "Isolate sulle foglie."
+    larva: "Minatrice: scava gallerie dentro la foglia."
+    pupa: "Bozzoletto bianco a forma di amaca sotto la foglia."
+    adulto: "Farfallina bianco-argentea di pochi millimetri."
+    ciclo: "3-5 generazioni l'anno."
+    quando: "Mine sulle foglie in estate."
+  Noctuidae: &nottue
+    uova: "Emisferiche e costolute, isolate o a gruppi, sotto le foglie."
+    larva: "Bruco grosso (3-5 cm), verde, grigio o bruno, liscio: di notte rode foglie e frutti; le nottue terricole tagliano le piantine al colletto e di giorno stanno arrotolate nel terreno."
+    pupa: "Crisalide bruna e lucida nel terreno."
+    adulto: "Falena robusta con ali anteriori grigio-brune disegnate, tenute a tetto; vola di notte."
+    ciclo: "2-5 generazioni l'anno; alcune migrano dall'Africa (Helicoverpa, Spodoptera)."
+    quando: "Trappole a feromoni o luminose; bruchi giovani nelle rosure 'a finestra'."
+  Erebidae: *nottue
+  Crambidae: &piralidi
+    uova: "Piatte, a placche embricate sotto le foglie."
+    larva: "Bruco chiaro con punti scuri, scava nei fusti, nelle spighe o nei frutti, o lega le foglie."
+    pupa: "Nella galleria o tra le foglie."
+    adulto: "Falena gialla o bruna con ali triangolari, vola di notte."
+    ciclo: "2-3 generazioni l'anno."
+    quando: "Trappole luminose e a feromoni; rosure e fori di entrata con rosura."
+  Pyralidae: *piralidi
+  Pieridae:
+    uova: "Gialle a forma di birillo, a gruppi sotto le foglie dei cavoli."
+    larva: "Bruco verde-giallo con macchie nere (cavolaia) o verde vellutato (rapaiola)."
+    pupa: "Crisalide angolosa attaccata a muri o fusti con un filo."
+    adulto: "Farfalla bianca con macchie nere sulle ali, vola di giorno."
+    ciclo: "3-4 generazioni l'anno."
+    quando: "Primavera-autunno sui cavoli."
+  Plutellidae:
+    uova: "Piccolissime, isolate sotto le foglie."
+    larva: "Verde chiaro, piccola, si contorce e si lascia cadere appesa a un filo; fa 'finestre' nelle foglie."
+    pupa: "Bozzoletto a rete sotto le foglie."
+    adulto: "Farfallina grigia con una fascia chiara a rombi sul dorso a ali chiuse."
+    ciclo: "Molte generazioni l'anno."
+    quando: "Tutto l'anno sui cavoli del Sud."
+  Cossidae:
+    uova: "A gruppi nelle fessure della corteccia."
+    larva: "Grossa (fino a 6-10 cm), rossa o gialla con punti neri, scava gallerie nel legno per 1-2 anni; dai fori esce rosura."
+    pupa: "Dentro la galleria vicino all'uscita."
+    adulto: "Falena grande, bianca a punti blu-neri (Zeuzera) o grigia (Cossus)."
+    ciclo: "Ciclo di 1-3 anni."
+    quando: "Rametti che seccano e fori con rosura in estate; trappole a feromoni."
+  Sesiidae: *nottue
+  Tephritidae:
+    uova: "Deposte dentro il frutto con l'ovopositore: in superficie resta solo la puntura."
+    larva: "Bianca, senza zampe e senza capo distinto (asticciola appuntita davanti), salta piegandosi; scava nella polpa."
+    pupa: "Pupario a barilotto bruno o giallo, nel terreno o nel frutto."
+    adulto: "Mosca piccola (4-5 mm) con ali macchiate o a bande e scutello chiaro."
+    ciclo: "Molte generazioni l'anno al Sud, finché ci sono frutti recettivi."
+    quando: "Trappole (attrattivi alimentari o feromoni) e campionamento dei frutti."
+  Drosophilidae:
+    uova: "Dentro i frutti, con due filamenti che escono dalla buccia."
+    larva: "Piccola larva bianca nella polpa dei piccoli frutti."
+    pupa: "Pupario bruno nel frutto o nel terreno."
+    adulto: "Moscerino con occhi rossi; il maschio di Drosophila suzukii ha una macchia scura all'apice delle ali."
+    ciclo: "Generazioni di 1-2 settimane d'estate."
+    quando: "Piccoli frutti e ciliegie in maturazione; trappole ad aceto."
+  Agromyzidae:
+    uova: "Inserite nella foglia, con punture di nutrizione come puntini bianchi."
+    larva: "Bianco-gialla, senza zampe, scava mine serpentine dentro la foglia."
+    pupa: "Pupario giallo-bruno, nella foglia o a terra."
+    adulto: "Moscerino nero e giallo di 2 mm."
+    ciclo: "Molte generazioni l'anno in serra."
+    quando: "Mine e punture su foglie di orticole."
+  Anthomyiidae:
+    uova: "Bianche, al colletto delle piante."
+    larva: "Bianca senza zampe, scava nel colletto, nelle radici o nei bulbi."
+    pupa: "Pupario bruno nel terreno."
+    adulto: "Mosca grigia simile a quella domestica, più piccola."
+    ciclo: "2-4 generazioni l'anno."
+    quando: "Piantine che appassiscono; larve al colletto."
+  Cecidomyiidae:
+    uova: "Nelle gemme o nei germogli."
+    larva: "Piccola, arancio o bianca, provoca galle o deformazioni."
+    pupa: "Nel terreno o nella galla."
+    adulto: "Moscerino delicato con zampe lunghe."
+    ciclo: "Più generazioni l'anno."
+    quando: "Germogli deformati e galle in primavera."
+  Curculionidae:
+    uova: "Nel terreno, nelle gemme o nei frutti, dentro una piccola cavità fatta con il rostro."
+    larva: "Bianca, curva a C, senza zampe, con capo bruno: nelle radici, nei frutti o nel legno."
+    pupa: "Bianca nel terreno o nella galleria."
+    adulto: "Coleottero con rostro (proboscide) e antenne a gomito; spesso di notte rode le foglie a semicerchio (oziorrinco)."
+    ciclo: "Una o poche generazioni l'anno."
+    quando: "Rosure a festone sul margine delle foglie, adulti di notte con la torcia."
+  Chrysomelidae:
+    uova: "Gialle-arancio a gruppi sotto le foglie (dorifora) o isolate."
+    larva: "Tozza e molle, rossa o gialla con punti neri (dorifora) o vermiforme nel terreno (diabrotica, altiche)."
+    pupa: "Nel terreno."
+    adulto: "Coleottero tondeggiante e colorato, a volte saltatore (altiche: piccoli e lucidi, fanno fori a pallini)."
+    ciclo: "1-3 generazioni l'anno."
+    quando: "Piantine e foglie giovani in primavera."
+  Scarabaeidae:
+    uova: "Nel terreno."
+    larva: "Verme bianco a C, grosso, con zampe e capo bruno: rode le radici."
+    pupa: "Nel terreno."
+    adulto: "Coleottero robusto, a volte metallico (cetonie, popillia), rode foglie e fiori."
+    ciclo: "Ciclo di 1-3 anni."
+    quando: "Larve nel terreno in autunno-primavera, adulti in estate."
+  Cerambycidae:
+    uova: "Nelle fessure della corteccia."
+    larva: "Grossa, bianca e piatta, scava nel legno per 1-3 anni."
+    pupa: "Nella galleria."
+    adulto: "Coleottero allungato con antenne lunghissime."
+    ciclo: "Pluriennale."
+    quando: "Fori d'uscita ovali e rosura alla base dei tronchi."
+  Buprestidae:
+    uova: "Sulla corteccia o al colletto."
+    larva: "Bianca, con il primo segmento allargato (a chiodo), scava nel legno e nelle radici."
+    pupa: "Nel legno."
+    adulto: "Coleottero metallico o nero opaco (capnode), allungato."
+    ciclo: "Uno-due anni."
+    quando: "Adulti al sole in estate; piante deperite con larve al colletto."
+  Tenthredinidae:
+    uova: "Inserite nei tessuti con l'ovopositore a sega."
+    larva: "Simile a un bruco ma con più di 5 paia di false zampe; alcune scavano nei frutticini."
+    pupa: "In un bozzolo nel terreno."
+    adulto: "Imenottero tozzo, senza 'vita' stretta."
+    ciclo: "Una o più generazioni l'anno."
+    quando: "Dalla fioritura alla caduta dei frutticini."
+  Cynipidae:
+    uova: "Nelle gemme."
+    larva: "Dentro la galla, bianca."
+    pupa: "Dentro la galla."
+    adulto: "Vespetta nera di 2-3 mm."
+    ciclo: "Una generazione l'anno."
+    quando: "Galle verdi o rosse sui germogli in primavera (cinipide del castagno)."
+  Formicidae:
+    uova: "Nel nido."
+    larva: "Nel nido, accudite dalle operaie."
+    pupa: "Nel nido (bozzoli bianchi)."
+    adulto: "Operaie che salgono sulle piante per la melata e proteggono afidi e cocciniglie dai nemici naturali."
+    ciclo: "Colonie perenni."
+    quando: "File di formiche sui tronchi: segnale di afidi o cocciniglie."
+  Forficulidae:
+    uova: "Nel terreno, curate dalla femmina."
+    ninfa: "Simili agli adulti, chiare."
+    adulto: "Bruno con pinze all'estremità dell'addome; di notte rode frutti maturi e germogli, ma preda anche afidi."
+    ciclo: "Una o due generazioni l'anno."
+    quando: "Di notte o nei ripari (bande di cartone)."
+  Helicidae: &lumache
+    uova: "Perline bianche in nidi nel terreno umido."
+    ninfa: "Giovani lumache, piccole e trasparenti."
+    adulto: "Chiocciola o limaccia; di notte e con l'umido rode foglie e frutti lasciando scie di muco argentato."
+    ciclo: "Attive con piogge e irrigazioni; svernano o estivano nascoste."
+    quando: "Di sera o dopo la pioggia; trappole a tegola."
+  Agriolimacidae: *lumache
+
+ordini:
+  Lepidoptera: "Metamorfosi completa: uovo, larva (bruco con 3 paia di zampe vere e fino a 5 paia di false zampe), crisalide, farfalla. Danneggia quasi sempre la larva."
+  Coleoptera: "Metamorfosi completa: uovo, larva (con zampe o a C senza zampe), pupa, adulto con ali anteriori dure (elitre). Possono danneggiare sia le larve sia gli adulti."
+  Diptera: "Metamorfosi completa: uovo, larva senza zampe e senza capo distinto (asticciola), pupario a barilotto, mosca con 2 sole ali. Danneggia la larva."
+  Hymenoptera: "Metamorfosi completa: le larve delle tentredini sembrano bruchi con molte false zampe, quelle dei cinipidi stanno nelle galle."
+  Hemiptera: "Metamorfosi incompleta: uovo, neanidi e ninfe simili all'adulto ma senza ali, adulto. Tutti gli stadi pungono e succhiano: il danno è fatto da ninfe e adulti insieme."
+  Thysanoptera: "Metamorfosi intermedia: uovo nei tessuti, due stadi larvali attivi, prepupa e pupa nel terreno, adulto con ali frangiate."
+  Orthoptera: "Metamorfosi incompleta: le ninfe somigliano agli adulti senza ali e danneggiano allo stesso modo."
+  Dermaptera: "Metamorfosi incompleta: ninfe e adulti simili."
+  Trombidiformes: "Acari: uovo, larva a 6 zampe, due stadi di ninfa a 8 zampe, adulto. Non sono insetti: niente ali né antenne."
+  Sarcoptiformes: "Acari microscopici: uovo, larva, ninfe, adulto."
+  Stylommatophora: "Molluschi: uova in nidi nel terreno, i giovani sono lumache in miniatura."
+
+# stadi e ciclo propri di alcune specie importanti al Sud (si aggiungono a quelli della famiglia)
+insetti:
+  inat:bactrocera_oleae:
+    stadi:
+      uova: "Una per oliva, sotto la buccia: si vede la puntura a triangolo, che poi diventa una macchia scura."
+      larva: "Bianca, fino a 7-8 mm, scava una galleria nella polpa; la terza età prepara una 'finestrella' sotto la buccia."
+      pupa: "Pupario bruno-giallo nella drupa (estate) o nel terreno (autunno-inverno)."
+      adulto: "Mosca di 4-5 mm, torace bruno con strisce grigie, scutello giallo-crema, una macchietta scura all'apice delle ali."
+    quando: "Da luglio-agosto (olive con nocciolo indurito) a raccolta: trappole e campione di 100 olive per le punture."
+  inat:prays_oleae:
+    stadi:
+      uova: "Piatte, sui calici dei fiori (antofaga), sui frutticini al peduncolo (carpofaga) o sulle foglie (fillofaga)."
+      larva: "Verde-bruna, fino a 8 mm: mina le foglie in inverno, lega i fiori in primavera, entra nel nocciolo dei frutticini in estate."
+      pupa: "In un bozzoletto di seta tra i fiori o le foglie."
+      adulto: "Farfallina grigio-argentea di 6 mm, ali con piccole macchie scure."
+    quando: "Mignolatura e fioritura (antofaga), allegagione (carpofaga)."
+  inat:saissetia_oleae:
+    stadi:
+      uova: "Sotto lo scudo della femmina, fino a 2.000, rosa-arancio."
+      ninfa: "Neanidi gialle e piatte sulle nervature delle foglie in estate; poi sui rametti, dove svernano."
+      adulto: "Scudo emisferico bruno-nero di 3-5 mm con il rilievo a forma di H sul dorso."
+    quando: "Neanidi mobili a fine giugno-luglio: momento del controllo; fumaggine come segnale."
+  inat:aonidiella_aurantii:
+    stadi:
+      ninfa: "Neanide gialla mobile, poi scudetto bianco tondo che diventa rosso."
+      adulto: "Scudetto tondo rosso-bruno di 2 mm su foglie, rami e frutti; il maschio ha scudetto allungato."
+    quando: "3-4 generazioni l'anno; si guarda il frutto in estate-autunno; trappole a feromoni per i maschi."
+  inat:planococcus_citri:
+    stadi:
+      uova: "In ovisacchi cotonosi bianchi tra i frutti e sotto il calice."
+      ninfa: "Gialle-rosate, coperte di cera, mobili."
+      adulto: "Femmina ovale di 3-4 mm, bianca farinosa con 18 paia di filamenti laterali corti."
+    quando: "Estate-autunno: calice dei frutti, frutti a contatto, grappoli d'uva."
+  inat:ceratitis_capitata:
+    stadi:
+      larva: "Bianca, nella polpa dei frutti maturi; i frutti marciscono e cadono."
+      pupa: "Nel terreno sotto la chioma."
+      adulto: "Mosca di 4-5 mm, ali con bande gialle e macchie scure, torace lucido nero-argento: il maschio ha due setole a spatola sul capo."
+    quando: "Estate-autunno su pesche, fichi, agrumi precoci, cachi; trappole con attrattivi."
+  inat:phyllocnistis_citrella:
+    stadi:
+      uova: "Isolate sul rovescio delle foglie giovanissime, vicino alla nervatura."
+      larva: "Gialla e trasparente, scava una mina serpentina argentata con la linea centrale di escrementi."
+      pupa: "Al margine della foglia, che si ripiega a cartoccio."
+      adulto: "Farfallina di 4 mm, bianco-argentea con una macchia nera all'apice delle ali."
+    quando: "Flussi vegetativi estivi e autunnali; i germogli primaverili sono poco colpiti."
+  inat:phthorimaea_absoluta:
+    stadi:
+      uova: "Bianco-crema, minuscole, isolate sulle foglie apicali e sui sepali."
+      larva: "Verde-rosata, fino a 8 mm, con una fascia scura dietro il capo: mine larghe e trasparenti sulle foglie, gallerie nei frutti."
+      pupa: "Nel terreno, sulle foglie o nella mina."
+      adulto: "Farfallina grigio-argentea di 7 mm con antenne lunghe; vola all'alba."
+    quando: "Tutto l'anno in serra; trappole a feromoni dal trapianto."
+  inat:lobesia_botrana:
+    stadi:
+      uova: "Lenticolari e traslucide, isolate su bottoni fiorali e acini."
+      larva: "Verde-bruna con capo bruno chiaro, molto vivace: lega i fiori (prima generazione) e scava gli acini (seconda e terza)."
+      pupa: "Crisalide in un bozzolo nel grappolo o sotto la corteccia."
+      adulto: "Farfallina di 6 mm con ali a mosaico bruno, grigio e azzurro."
+    quando: "Prima generazione in fioritura (nidi), seconda all'allegagione-chiusura grappolo, terza all'invaiatura."
+  inat:tetranychus_urticae:
+    stadi:
+      uova: "Tonde e trasparenti sotto le foglie, tra i fili di seta."
+      adulto: "Femmina di 0,5 mm giallo-verde con due macchie scure (rossa in autunno), sotto le foglie con ragnatele fini."
+    quando: "Estate calda e secca, serre; foglie punteggiate di giallo e bronzate."
+  inat:panonychus_citri:
+    stadi:
+      uova: "Rosse con un peduncolo, sulle foglie e sui frutti."
+      adulto: "Rosso vivo con setole bianche su tubercoli, sulla pagina superiore delle foglie."
+    quando: "Primavera e autunno; foglie grigio-argentate."
+  inat:aleurothrixus_floccosus:
+    stadi:
+      ninfa: "Ninfe sotto le foglie coperte di fiocchi cerosi bianchi e gocce di melata."
+      adulto: "Piccola mosca bianca."
+    quando: "Estate-autunno su agrumi; molta melata e fumaggine."
+  inat:aleurocanthus_spiniferus:
+    stadi:
+      ninfa: "Puparî neri, lucidi e spinosi con frangia di cera bianca, in colonie sotto le foglie di agrumi."
+      adulto: "Ali grigio-blu scure con macchie bianche."
+    quando: "Estate-autunno; da segnalare (organismo da quarantena)."
+  inat:philaenus_spumarius:
+    stadi:
+      ninfa: "Dentro la schiuma bianca sulle erbe spontanee in primavera."
+      adulto: "5-7 mm, colori variabili dal grigio al bruno, salta."
+    quando: "Ninfe marzo-maggio (si controllano lavorando le erbe), adulti sugli olivi da maggio."
+  inat:toxoptera_aurantii:
+    stadi:
+      adulto: "Nero lucido, sifoni e cauda neri; colonie fitte sui germogli di agrumi che stridulano se disturbate."
+    quando: "Germogli primaverili e autunnali."
+  inat:aphis_spiraecola:
+    stadi:
+      adulto: "Verde-giallo con sifoni e cauda neri; accartoccia fortemente le foglie dei germogli di agrumi."
+    quando: "Primavera: è l'afide più dannoso degli agrumi del Sud."
+  inat:icerya_purchasi:
+    stadi:
+      ninfa: "Rosse con zampe scure, sulle foglie lungo le nervature."
+      adulto: "Femmina rossa con un ovisacco bianco scanalato lungo il doppio del corpo."
+    quando: "Primavera-estate; la coccinella Rodolia cardinalis la controlla da sola."
+  inat:cydia_pomonella:
+    stadi:
+      larva: "Bianco-rosata con capo bruno, scava fino ai semi; dal foro esce rosura bruna."
+      adulto: "Farfallina grigia con una macchia color rame all'apice delle ali."
+    quando: "2-3 generazioni da aprile a settembre; trappole a feromoni e confusione sessuale."
+  inat:helicoverpa_armigera:
+    stadi:
+      uova: "Bianche e costolute, isolate su fiori e foglie apicali."
+      larva: "Fino a 4 cm, colore variabile (verde, bruno, rosato) con strisce laterali chiare; buca i frutti di pomodoro, peperone e le spighe di mais."
+      pupa: "Nel terreno."
+      adulto: "Falena giallo-ocra con una macchia scura a rene sulle ali anteriori."
+    quando: "Estate-autunno, ondate migratorie."
+
+# ------------------------------------------------------------------ malattie
+# ciclo per gruppo: vale per le classi il cui nome corrisponde all'espressione (la prima che corrisponde)
+fasi_gruppo:
+  - nome: "oidio|mal bianco"
+    fasi:
+      - "Svernamento: micelio nelle gemme o corpi fruttiferi neri (casmoteci) sulla corteccia e sulle foglie cadute."
+      - "Infezione: non serve la pioggia; bastano umidità dell'aria alta e 20-27 °C; il sole forte e le piogge battenti la frenano."
+      - "Sintomi iniziali: macchie piccole e tonde di feltro bianco, spesso prima sulla pagina inferiore o sui germogli."
+      - "Avanzato: polvere bianco-grigia su tutto l'organo, foglie che si accartocciano e seccano, frutti rugginosi o spaccati."
+    organi:
+      foglia: "Feltro bianco polveroso che si toglie col dito; sotto, il tessuto ingiallisce."
+      frutto: "Patina bianca poi rugginosità e reticolatura; acini d'uva spaccati."
+      germoglio: "Germogli bianchi e deformati (melo, pesco)."
+  - nome: "peronospora|ruggine bianca"
+    fasi:
+      - "Svernamento: oospore nelle foglie cadute e nel terreno."
+      - "Infezione primaria: pioggia di almeno 10 mm, temperatura sopra 10-12 °C, organi sensibili (regola dei tre dieci nella vite)."
+      - "Incubazione di 5-15 giorni, poi la 'macchia d'olio' (decolorazione traslucida)."
+      - "Evasione: con notti umide sotto la macchia compare una muffa bianca o grigio-viola che produce le spore delle infezioni secondarie."
+      - "Avanzato: tessuto necrotico bruno, defogliazione, frutti marci."
+    organi:
+      foglia: "Macchie giallo-oleose sopra e muffa bianca o grigia sotto dopo le notti umide."
+      frutto: "Grappoli o frutti bruni e molli (pomodoro: macchie brune marmorizzate e dure)."
+      germoglio: "Germogli e grappolini piegati a S e ricoperti di muffa."
+  - nome: "ruggine"
+    fasi:
+      - "Svernamento: spore resistenti su foglie cadute o su un ospite alternativo."
+      - "Infezione con foglie bagnate per alcune ore e temperature miti."
+      - "Sintomi: puntini clorotici, poi pustole rilevate che si rompono e liberano polvere arancio, bruna o nera."
+      - "Avanzato: foglie ingiallite e cadute anticipate."
+    organi:
+      foglia: "Pustole polverose (che sporcano il dito) soprattutto sulla pagina inferiore."
+  - nome: "ticchiolatura|occhio di pavone|maculatura|cercospor|septori|alternari|elmintospor|stemfili|vaiolatura|corineo|antracnosi|macchia"
+    fasi:
+      - "Svernamento: su foglie cadute, rametti con cancretti o semi infetti."
+      - "Infezione: con la pioggia (schizzi) e periodi di bagnatura di molte ore; le foglie giovani sono le più sensibili."
+      - "Sintomi iniziali: piccole macchie tonde o angolose, spesso con alone giallo."
+      - "Avanzato: macchie che confluiscono, centro secco che può cadere (impallinatura), defogliazione e frutti macchiati o spaccati."
+    organi:
+      foglia: "Macchie scure, a volte con anelli concentrici (alternaria) o con puntini neri (picnidi) al centro."
+      frutto: "Macchie crostose, suberose o infossate; screpolature."
+      ramo: "Piccoli cancri sui rametti dove sverna il fungo."
+  - nome: "marciume|muffa|monilia|botrit|black rot|lebbra"
+    fasi:
+      - "Svernamento: frutti mummificati, cancri sui rametti, residui colturali, sclerozi nel terreno."
+      - "Infezione: fioritura e pre-raccolta con pioggia; ingresso facilitato da ferite (grandine, insetti, spaccature)."
+      - "Sintomi: macchia bruna e molle che si allarga in pochi giorni."
+      - "Avanzato: muffa grigia (botrite), cuscinetti grigio-nocciola a cerchi (monilia), puntini neri; il frutto mummifica."
+    organi:
+      fiore: "Fiori e rametti fioriti che appassiscono e restano attaccati (monilia, botrite)."
+      frutto: "Marciume molle con muffa; frutti mummificati sulla pianta."
+  - nome: "mal secco|cancro|fusari|avvizziment|disseccamento|xylella|verticill"
+    fasi:
+      - "Il patogeno entra da ferite, radici o tramite insetti vettori e invade il legno o i vasi."
+      - "Incubazione lunga (settimane o mesi): la pianta sembra sana."
+      - "Sintomi: appassimento di foglie o rami da un lato, imbrunimento del legno sotto la corteccia."
+      - "Avanzato: rami interi secchi con le foglie attaccate, deperimento e morte della pianta."
+    organi:
+      ramo: "Rami secchi dall'apice; tagliando il legno si vedono vasi colorati (rosa-salmone nel mal secco, bruni nelle tracheomicosi)."
+      pianta: "Appassimento di settori della chioma o di tutta la pianta."
+  - nome: "batteri|batterio|pseudomonas|rogna|colpo di fuoco|xanthomonas"
+    fasi:
+      - "I batteri svernano in cancri, gemme, semi o sulla superficie delle foglie."
+      - "Infezione: con pioggia, grandine, vento e ferite (anche di potatura); escono come essudati appiccicosi."
+      - "Sintomi iniziali: macchie piccole e acquose, a volte angolose (delimitate dalle nervature), con alone giallo."
+      - "Avanzato: necrosi, cancri, tubercoli (rogna), essudati, organi che seccano a uncino (colpo di fuoco)."
+  - nome: "virus|mosaico|accartocciamento|virosi|bronzatura|giallume"
+    fasi:
+      - "Trasmissione: insetti vettori (afidi, aleurodidi, tripidi), semi, materiale di propagazione, attrezzi."
+      - "Infezione: il virus si diffonde in tutta la pianta; i sintomi compaiono sulle foglie nuove."
+      - "Sintomi: mosaico verde chiaro e scuro, ingiallimenti, accartocciamento, nanismo, frutti deformi o maculati."
+      - "Non si cura: si estirpa la pianta e si combattono i vettori."
+
+malattie:
+  grapevine_downy_mildew: &peronospora_vite
+    fenologia: "Da germogli di 10 cm (aprile) fino all'invaiatura; fasi più pericolose: pre-fioritura, fioritura e allegagione (grappoli). Dopo l'invaiatura gli acini non si infettano più, le foglie sì (peronospora a mosaico in fine estate)."
+    organi:
+      foglia: "Macchia d'olio sopra, muffa bianca sotto; in fine estate macchie piccole e angolose a mosaico."
+      frutto: "Grappolini piegati a S e coperti di muffa (peronospora larvata); acini grigi poi bruni e raggrinziti."
+  inat:plasmopara_viticola: *peronospora_vite
+  powdery_mildew_grapevine: &oidio_vite
+    fenologia: "Dalla ripresa vegetativa (germogli bandiera bianchi) all'invaiatura; acini sensibili dall'allegagione fino a 8-10 °Babo di zucchero."
+    organi:
+      foglia: "Polvere bianco-grigia su entrambe le pagine, foglie accartocciate."
+      frutto: "Acini coperti di polvere, poi spaccati con i semi in vista; reticolatura bruna."
+      germoglio: "Tralci con macchie brune ramificate che restano visibili in inverno."
+  inat:erysiphe_necator: *oidio_vite
+  tomato_late_blight: &peronospora_pomodoro
+    fenologia: "Tutto il ciclo con notti fresche e umide (10-25 °C) e piogge: in pieno campo primavera e autunno, in serra in inverno."
+    organi:
+      foglia: "Grandi macchie verde-scuro poi brune, con bordo chiaro e muffa bianca sotto."
+      frutto: "Macchie bruno-marmorizzate, dure, sulla parte alta del frutto verde."
+      fusto: "Lesioni brune che circondano il fusto."
+  inat:phytophthora_infestans: *peronospora_pomodoro
+  tomato_early_blight: &alternaria_pom
+    fenologia: "Estate, dalla fioritura: prima sulle foglie vecchie in basso, con piante stressate o cariche di frutti."
+    organi:
+      foglia: "Macchie bruno-scure con anelli concentrici a bersaglio e alone giallo."
+      frutto: "Macchie scure infossate al peduncolo."
+      fusto: "Cancri scuri al colletto nelle piantine."
+  inat:alternaria_solani: *alternaria_pom
+  agml_tom2024:alternaria-d: *alternaria_pom
+  apple_scab: &ticchiolatura
+    fenologia: "Infezioni primarie dalla rottura delle gemme alla fine del volo delle ascospore (maggio-giugno), a ogni pioggia con bagnatura sufficiente; poi infezioni secondarie fino all'estate."
+    organi:
+      foglia: "Macchie vellutate verde-oliva poi nere, sfrangiate."
+      frutto: "Macchie nere crostose che spaccano la buccia; frutti deformi se colpiti da piccoli."
+  inat:venturia_inaequalis: *ticchiolatura
+  inat:venturia_pyrina: *ticchiolatura
+  inat:venturia_oleaginea:
+    fenologia: "Infezioni in autunno e primavera con piogge e 10-20 °C; incubazione lunga, le macchie compaiono dopo settimane. In estate calda si ferma."
+    organi:
+      foglia: "Macchie tonde verde-scuro poi con alone giallo concentrico (occhio di pavone); foglie che cadono."
+      frutto: "Raramente macchie sul peduncolo con cascola."
+  inat:colletotrichum:
+    fenologia: "Olive dall'invaiatura alla raccolta, con piogge autunnali e alta umidità; le olive colpite marciscono e mummificano."
+    organi:
+      frutto: "Macchia bruna infossata con anelli concentrici e masse arancio di spore; olive raggrinzite."
+      ramo: "Rametti secchi e defogliazione nelle annate gravi."
+  citrus_anthracnose:
+    fenologia: "Germogli e frutti con piogge e ferite; dopo la raccolta e in magazzino."
+    organi:
+      foglia: "Macchie bruno-chiare con puntini neri, spesso dall'apice."
+      frutto: "Macchie bruno-scure e infossate, marciume post-raccolta."
+      ramo: "Rametti secchi dall'apice."
+  eppo:DEUTTR:
+    fenologia: "Infezioni da ottobre a marzo con pioggia, vento e freddo (ferite da gelo e grandine); sintomi da primavera; il limone è il più colpito."
+    organi:
+      foglia: "Foglie dei rametti apicali che ingialliscono lungo le nervature e cadono lasciando il picciolo attaccato."
+      ramo: "Rami secchi con legno color rosa-salmone sotto la corteccia; picnidi neri sui rami secchi."
+      pianta: "Seccume da un settore della chioma verso il basso; con il 'mal nero' la pianta muore."
+  inat:xylella_fastidiosa:
+    fenologia: "Trasmessa dalla sputacchina da maggio all'autunno; i sintomi compaiono 1-2 anni dopo, d'estate."
+    organi:
+      foglia: "Disseccamento dall'apice e dal margine delle foglie, a bruciatura."
+      ramo: "Rami secchi sparsi nella chioma, poi interi settori."
+      pianta: "Disseccamento rapido e morte dell'olivo in pochi anni. Organismo da quarantena: va segnalato."
+  inat:taphrina_deformans:
+    fenologia: "Infezione al rigonfiamento delle gemme con pioggia e 10-20 °C; sintomi su foglie giovani in aprile; poi si ferma con il caldo."
+    organi:
+      foglia: "Foglie bollose, ispessite, rosse o giallastre, poi coperte di pruina bianca e cadute."
+      germoglio: "Germogli deformati e raccorciati."
+  inat:wilsonomyces_carpophilus:
+    fenologia: "Infezioni in autunno (caduta foglie) e in primavera con piogge."
+    organi:
+      foglia: "Macchie rosso-violacee che seccano e cadono: foglie impallinate."
+      frutto: "Macchie piccole, rilevate e gommose."
+      ramo: "Cancretti con gomma sui rametti."
+  inat:monilinia_fructigena: &monilia
+    fenologia: "Fiori in fioritura con pioggia (monilia laxa), frutti dall'invaiatura alla raccolta con ferite."
+    organi:
+      fiore: "Fiori e rametti che appassiscono e restano attaccati, con gomma."
+      frutto: "Marciume bruno con cuscinetti di spore a cerchi concentrici; frutti mummificati."
+  inat:botrytis_cinerea:
+    fenologia: "Fioritura (infezioni latenti) e maturazione-raccolta con piogge e umidità; serre poco arieggiate in inverno."
+    organi:
+      fiore: "Petali e fiori marci con muffa grigia."
+      frutto: "Marciume molle coperto di muffa grigia polverosa (fragola, uva, pomodoro)."
+      foglia: "Macchie a V dal margine con anelli."
+  inat:erwinia_amylovora:
+    fenologia: "Fioritura con caldo umido (oltre 18 °C), poi germogli in crescita e grandinate. Organismo regolamentato."
+    organi:
+      fiore: "Fiori che anneriscono come bruciati."
+      germoglio: "Germogli con l'apice ripiegato a pastorale e foglie nere che restano attaccate."
+      ramo: "Cancri con essudati color ambra."
+  inat:pseudomonas_savastanoi: &rogna
+    fenologia: "Infezioni da ferite: potatura, grandine, gelo, raccolta con bacchiatura; con piogge, soprattutto in autunno-inverno e primavera."
+    organi:
+      ramo: "Tubercoli (galle) verdi poi bruni e screpolati su rami e rametti, anche su foglie e peduncoli."
+  eppo:PSDMSA: *rogna
+  eppo:PSDMAK:
+    fenologia: "Inverno-primavera con freddo umido; ingresso da ferite di potatura e gelate; sintomi più forti al germogliamento."
+    organi:
+      foglia: "Macchie angolose brune con alone giallo."
+      ramo: "Essudati bianchi poi rosso-ruggine da gemme e corteccia; cancri e tralci che seccano."
+      fiore: "Boccioli che anneriscono."
+  Orange___Haunglongbing_(Citrus_greening):
+    fenologia: "Trasmesso dalle psille degli agrumi sui germogli nuovi; sintomi dopo mesi. Non presente in Italia: va segnalato."
+    organi:
+      foglia: "Ingiallimento asimmetrico a chiazze (marezzatura), diverso dalle carenze che sono simmetriche."
+      frutto: "Piccoli, deformi, verdi alla base, amari."
+  agml_lemon:Citrus Canker:
+    fenologia: "Germogli e frutti giovani con pioggia e vento; favorito dalle gallerie della minatrice."
+    organi:
+      foglia: "Macchie rilevate e suberose con alone giallo, visibili da entrambe le pagine."
+      frutto: "Pustole crostose brune."
+  inat:cryphonectria_parasitica:
+    fenologia: "Ingresso da ferite della corteccia; evoluzione lenta per anni."
+    organi:
+      ramo: "Cancri arancio-rossastri con fessure e puntini arancio; rami secchi con foglie secche attaccate."
+  agml_citrusuat:Greasy_spot:
+    fenologia: "Infezioni in estate con piogge e umidità; sintomi in autunno-inverno."
+    organi:
+      foglia: "Macchie giallo-brune untuose e rilevate sotto la foglia, poi nere; caduta delle foglie."
+  agml_citrusfruit:melanose:
+    fenologia: "Frutti giovani nelle prime settimane dopo l'allegagione con piogge; il fungo vive sui rametti secchi."
+    organi:
+      frutto: "Puntini bruno-rossastri rilevati e ruvidi, a volte a 'colatura'."
+      foglia: "Puntini rilevati e ruvidi al tatto."
+  inat:capnodium: &fumaggine
+    fenologia: "Segue sempre insetti che producono melata (cocciniglie, afidi, aleurodidi, psille, metcalfa): estate-autunno."
+    organi:
+      foglia: "Patina nera come fuliggine che si stacca strofinando."
+      frutto: "Frutti sporchi di nero, da lavare."
+      ramo: "Rametti neri sotto le colonie di cocciniglie."
+  agml_lemon:Sooty Mould: *fumaggine
+  tomato_yellow_leaf_curl:
+    fenologia: "Trasmesso dall'aleurodide Bemisia tabaci: infezioni precoci (dalla piantina alla fioritura) fanno perdere quasi tutta la produzione; estate-autunno in serra."
+    organi:
+      foglia: "Foglie piccole, gialle ai margini, accartocciate verso l'alto a cucchiaio."
+      pianta: "Piante nane con internodi corti e fiori che cadono."
+  tomato_mosaic_virus:
+    fenologia: "Trasmissione per contatto (mani, attrezzi) e semi; tutto il ciclo."
+    organi:
+      foglia: "Mosaico verde chiaro e scuro, foglie filiformi o bollose."
+      frutto: "Maturazione irregolare a chiazze, necrosi interne."
+  inat:cucumovirus_cmv:
+    fenologia: "Trasmesso dagli afidi in pochi secondi di puntura: primavera e autunno, con i voli degli afidi."
+    organi:
+      foglia: "Mosaico, foglie strette e deformi (a felce nel pomodoro)."
+      frutto: "Frutti piccoli, deformi o con anelli."
+  inat:emaravirus_fici:
+    fenologia: "Trasmesso dall'acaro eriofide del fico e con le talee."
+    organi:
+      foglia: "Mosaico giallo e verde con macchie a forma di anello, foglie deformi."

@@ -2787,10 +2787,15 @@
         (le.classi.length ? ' <span class="muted small">(' + le.classi.length + ')</span>' : '') + (nKo ? '<span class="tag-ko">' + nKo + ' da ripassare</span>' : '') + '</summary>';
       if (le.testo && le.testo.length) h += '<ul class="testo">' + le.testo.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
       if (le.classi.length) h += '<div class="co-classi">' + le.classi.map(function (x) {
-        var k = x[0], nome = nomeK(k), g = (info[k] || {}).guarda, cr = credito(x[1]);
-        return '<figure' + (ko[k] ? ' class="ko"' : '') + '><img loading="lazy" src="app/quiz/' + esc(x[1]) + '" alt="' + esc(nome) + '">' +
+        var k = x[0], nome = nomeK(k), ik = info[k] || {}, g = ik.guarda, cr = credito(x[1]);
+        var viste = [];
+        (ik.foto || []).forEach(function (f) { var v = VISTA_NOME[f[1]]; if (v && viste.indexOf(v) < 0) viste.push(v); });
+        return '<figure class="cls' + (ko[k] ? ' ko' : '') + '" data-cls="' + esc(k) + '" data-lez="' + i + '" tabindex="0" role="button">' +
+          '<img loading="lazy" src="app/quiz/' + esc(x[1]) + '" alt="' + esc(nome) + '">' +
           '<figcaption><strong>' + esc(nome) + '</strong>' + (ko[k] ? '<span class="tag-ko" style="margin:2px 0 0">da ripassare</span>' : '') +
-          (g ? '<span class="muted">' + esc(g) + '</span>' : '') + (cr ? '<span class="muted cr">Foto: ' + esc(cr) + '</span>' : '') + '</figcaption></figure>';
+          (g ? '<span class="muted">' + esc(g) + '</span>' : '') +
+          '<span class="apri">Apri la scheda' + ((ik.foto || []).length > 1 ? ' · ' + ik.foto.length + ' foto' + (viste.length ? ': ' + esc(viste.join(', ').toLowerCase()) : '') : '') + ' ›</span>' +
+          (cr ? '<span class="muted cr">Foto: ' + esc(cr) + '</span>' : '') + '</figcaption></figure>';
       }).join('') + '</div>';
       h += '</details>';
     });
@@ -2806,8 +2811,51 @@
     $('co-cons').hidden = $('co-lista').hidden = true; $('co-corso').hidden = false;
     $('co-back').addEventListener('click', function () { coAperto = null; renderCorsi(); window.scrollTo(0, 0); });
     $('co-quiz').addEventListener('click', function () { $('q-cat').value = 'corso:' + c.id; showTab('quiz'); nextQuestion(); });
+    Array.prototype.forEach.call($('co-corso').querySelectorAll('[data-cls]'), function (f) {
+      var vai = function () { renderScheda(c.id, +f.getAttribute('data-lez'), f.getAttribute('data-cls')); };
+      f.addEventListener('click', vai);
+      f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); vai(); } });
+    });
     var el = lezione != null && $('co-lez-' + lezione);
     if (el) setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 0); else window.scrollTo(0, 0);
+  }
+
+  // scheda di una classe: galleria per vista (organi della pianta, stadi dell'insetto), mesi al Sud, testi approfonditi
+  var VISTA_NOME = { piantina: 'Piantina', foglia: 'Foglia', fiore: 'Fiore', frutto: 'Frutto', tronco: 'Tronco o fusto',
+    'radice o tubero': 'Radici, tuberi, bulbi', 'pianta intera': 'Pianta intera', 'ramo o tronco': 'Ramo o tronco',
+    'radice o colletto': 'Radice o colletto', uova: 'Uova', larva: 'Larva', ninfa: 'Neanide o ninfa', pupa: 'Pupa',
+    adulto: 'Adulto', colonia: 'Colonia', danno: 'Danno' };
+  var MESI = ['G', 'F', 'M', 'A', 'M', 'G', 'L', 'A', 'S', 'O', 'N', 'D'];
+  function renderScheda(id, lez, k) {
+    var c = corsoDa(id), ik = DATA.corsi.classi[k] || {}, st = storicoCorsi(), nome = nomeK(k);
+    var ko = Corsi.stato(c, st).daRipassare.indexOf(k) >= 0, piante = c.piante;
+    var foto = (ik.foto || []).slice();
+    if (piante) foto.sort(function (a, b) { return (piante.indexOf(a[2]) < 0) - (piante.indexOf(b[2]) < 0); });
+    var h = '<p><button type="button" class="secondary" id="co-back2">&larr; ' + esc(c.titolo) + '</button></p><h2>' + esc(nome) + '</h2>' +
+      (ko ? '<p><span class="tag-ko" style="margin:0">da ripassare</span> nel quiz l\'ultima volta l\'hai sbagliata.</p>' : '');
+    if (foto.length) h += '<div class="co-gal">' + foto.map(function (f) {
+      var cr = f[3] || credito(f[0]), v = VISTA_NOME[f[1]];
+      return '<figure><img loading="lazy" src="app/quiz/' + esc(f[0]) + '" alt="' + esc(nome + (v ? ' - ' + v : '')) + '"><figcaption>' +
+        (v ? '<strong>' + esc(v) + '</strong>' : '') + (cr ? '<span class="muted cr">' + esc(cr) + '</span>' : '') + '</figcaption></figure>';
+    }).join('') + '</div>';
+    if (ik.mesi) {
+      var mx = Math.max.apply(null, ik.mesi) || 1;
+      h += '<h3>Quando si vede al Sud</h3><div class="mesi">' + ik.mesi.map(function (v, i) {
+        var a = Math.max(0.08, v / mx);
+        return '<span style="background:rgba(0,133,62,' + a.toFixed(2) + ')' + (a > 0.55 ? ';color:#fff' : '') + '" title="' + esc(String(v)) + '">' + MESI[i] + '</span>';
+      }).join('') + '</div><p class="small muted">Osservazioni su iNaturalist nel Sud Italia mese per mese: più scuro, più frequente.</p>';
+    }
+    if (ik.sezioni && ik.sezioni.length) h += '<div class="co-sez">' + ik.sezioni.map(function (s) {
+      return '<h3>' + esc(s[0]) + '</h3><ul>' + s[1].map(function (r) {
+        return '<li>' + (Array.isArray(r) ? '<strong>' + esc(r[0]) + ':</strong> ' + esc(r[1]) : esc(r)) + '</li>';
+      }).join('') + '</ul>';
+    }).join('') + '</div>';
+    else if (ik.guarda) h += '<p>' + esc(ik.guarda) + '</p>';
+    h += '<div class="row"><button type="button" id="co-quiz2">Esercitati: quiz su questo corso</button></div>';
+    $('co-corso').innerHTML = h;
+    $('co-back2').addEventListener('click', function () { renderCorso(id, lez); });
+    $('co-quiz2').addEventListener('click', function () { $('q-cat').value = 'corso:' + c.id; showTab('quiz'); nextQuestion(); });
+    window.scrollTo(0, 0);
   }
 
   // ------------------------------------------------------------------ consigli

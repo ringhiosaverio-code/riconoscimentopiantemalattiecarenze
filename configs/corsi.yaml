@@ -41,6 +41,20 @@ corsi:
           - "La disposizione: foglie alterne, opposte o a rosetta; presenza di viticci, spine o lattice."
           - "Frutti e fiori, quando ci sono, tolgono quasi ogni dubbio: guardali per primi."
           - "Attenzione alle foglie viste dal rovescio o controluce: il colore cambia e la nervatura sembra diversa."
+      - titolo: "Gli organi: cosa guardare"
+        testo:
+          - "Foglia: forma, margine, picciolo (alato negli agrumi), consistenza, peli, odore strofinata. È l'organo che c'è quasi sempre."
+          - "Fiore: colore e forma tolgono quasi ogni dubbio (fiore rosa sessile del pesco, bianco con antere viola del pero, boccioli violacei del limone)."
+          - "Frutto: il carattere più sicuro quando c'è; attenzione ai frutticini appena allegati, che si somigliano tutti."
+          - "Tronco e rami: corteccia liscia, a placche, ad anelli (ciliegio), sfogliata a strisce (vite); spine, viticci, lattice (fico)."
+          - "Radici, tuberi e bulbi: patata, cipolla, finocchio si riconoscono anche da sotto terra."
+          - "Piantina: le prime foglie (cotiledoni) sono diverse dalle foglie vere; nei vivai guarda il cartellino o aspetta le prime foglie vere."
+      - titolo: "Le fasi della coltura (scala BBCH)"
+        testo:
+          - "La scala BBCH numera le fasi di tutte le colture allo stesso modo: 0 germinazione o germogliamento, 1 sviluppo delle foglie, 3 allungamento dei germogli, 5 comparsa dei fiori, 6 fioritura, 7 sviluppo dei frutti, 8 maturazione, 9 senescenza e riposo."
+          - "Il Disciplinare e le etichette dei prodotti indicano spesso la fase (es. 'da BBCH 53 a 69' = dai bottoni fiorali alla fine della fioritura)."
+          - "Ogni fase ha le sue avversità: i germogli teneri attirano afidi e minatrici, la fioritura è il momento di monilia, colpo di fuoco e tignole antofaghe, la maturazione di mosche della frutta e marciumi."
+          - "Nelle gallerie dei corsi le foto mostrano la stessa pianta in fasi diverse: piantina, foglie, fiore, frutto, tronco."
       - titolo: "Agrumi"
         testo:
           - "Foglie coriacee, lucide, sempreverdi, con ghiandole oleifere: strofinate profumano."
@@ -82,6 +96,21 @@ corsi:
           - "Segni del fungo: polvere bianca (oidio), muffa grigia o bianca, pustole colorate (ruggini), puntini neri nelle macchie (fruttificazioni)."
           - "Con umidità e piogge si allarga in pochi giorni; nelle annate secche resta ferma."
           - "Una lente 10x aiuta a vedere muffe e fruttificazioni: se non c'è nulla, pensa anche a batteri, acari o cause non parassitarie."
+      - titolo: "Il ciclo di una malattia fungina"
+        testo:
+          - "Svernamento (inoculo): il fungo passa l'inverno su foglie cadute, frutti mummificati, cancri dei rami, gemme o nel terreno. Togliere questi residui riduce la malattia dell'anno dopo."
+          - "Infezione primaria: le spore arrivano sugli organi giovani con pioggia, vento o schizzi; servono acqua libera o umidità e una temperatura adatta per un certo numero di ore (bagnatura)."
+          - "Incubazione: dai giorni alle settimane senza sintomi. Per questo si tratta in prevenzione, seguendo i modelli e i bollettini, non quando si vedono le macchie."
+          - "Sintomi e sporulazione: compaiono le macchie, poi la muffa o le pustole che producono nuove spore: partono le infezioni secondarie, molto più numerose."
+          - "Fine stagione: il fungo forma le strutture di svernamento e il ciclo ricomincia."
+      - titolo: "Le fasi della coltura più a rischio"
+        testo:
+          - "Germogliamento e foglie giovani: bolla del pesco, ticchiolatura, occhio di pavone, peronospora (dalle prime piogge calde)."
+          - "Prefioritura, fioritura e allegagione: peronospora e oidio della vite, monilia e botrite sui fiori, colpo di fuoco (batterio)."
+          - "Accrescimento dei frutti: oidio sugli acini, alternaria e septoria sulle orticole d'estate, macchie dei frutti."
+          - "Maturazione e raccolta: marciumi (monilia, botrite, antracnosi e lebbra dell'olivo), soprattutto dopo piogge, grandine o punture di insetti."
+          - "Autunno e inverno: occhio di pavone dell'olivo, mal secco del limone, cancri del legno attraverso le ferite di potatura e gelo."
+          - "Nelle gallerie dei corsi le foto mostrano la malattia su organi diversi: foglia, frutto, ramo o tronco."
       - titolo: "Oidi (mal bianco)"
         testo:
           - "Patina bianca e polverulenta sulla pagina superiore che si toglie strofinando con un dito."
@@ -134,6 +163,12 @@ corsi:
     perche: "Non si curano come i funghi: contro virus e molti batteri contano la prevenzione, il materiale sano e il controllo dei vettori. Alcuni sono organismi da quarantena con obbligo di segnalazione."
     membri: {testa: disease, causa: [batterio, virus, nematode]}
     lezioni:
+      - titolo: "Come si diffondono e quando"
+        testo:
+          - "Batteri: entrano da ferite e aperture naturali con pioggia, vento, grandine, gelo, potatura e raccolta. I periodi a rischio sono le piogge di autunno e primavera e i giorni dopo una grandinata."
+          - "Virus: arrivano con gli insetti vettori (afidi, aleurodidi, tripidi, cicaline), con semi e piantine infetti, con innesti e attrezzi. Il momento a rischio è quando i vettori volano sulle piantine giovani."
+          - "Fitoplasmi e batteri dei vasi (Xylella, greening): trasmessi da cicaline, sputacchine e psille; i sintomi compaiono mesi o anni dopo l'infezione."
+          - "Le malattie da quarantena (Xylella, greening, cancro batterico degli agrumi) vanno segnalate al Servizio fitosanitario regionale."
       - titolo: "Batteri: come si riconoscono"
         testo:
           - "Macchie angolose, delimitate dalle nervature, con aspetto oleoso o bagnato e alone giallo."
@@ -176,6 +211,19 @@ corsi:
           - "Segnali indiretti: melata appiccicosa, fumaggine nera, formiche che salgono sulla pianta."
           - "Guarda la pagina inferiore delle foglie e i germogli giovani, dove si concentrano."
           - "Prima di trattare cerca gli utili: larve di coccinella, di sirfidi e di crisopa tra gli afidi, e afidi gonfi e dorati (mummie parassitizzate) sono un buon segno."
+      - titolo: "Stadi e ciclo: metamorfosi incompleta"
+        testo:
+          - "Afidi, cocciniglie, aleurodidi, psille, cicaline, cimici: dall'uovo escono neanidi simili all'adulto ma senza ali; dopo alcune mute diventano ninfe (con abbozzi alari) e poi adulti."
+          - "Tutti gli stadi pungono e succhiano: il danno lo fanno insieme giovani e adulti, e le colonie si vedono con tutti gli stadi mescolati."
+          - "Nelle cocciniglie e negli aleurodidi solo la prima età (neanide mobile, 'crawler') cammina: poi si fissa. È lo stadio più facile da colpire, perché non è ancora protetto dallo scudetto o dalla cera."
+          - "Molti hanno più generazioni l'anno: con il caldo una generazione dura poche settimane e la popolazione esplode."
+          - "Le uova svernanti degli afidi stanno sui rami (piccole, nere e lucide), quelle di cocciniglie e cotonello sotto lo scudetto o nell'ovisacco bianco."
+      - titolo: "Come e quando controllarli"
+        testo:
+          - "Germogli e rovescio delle foglie, con una lente 10x: si contano le foglie o i germogli occupati su un campione (es. 100 germogli) e si confronta con la soglia del Disciplinare."
+          - "Trappole cromotropiche gialle (aleurodidi, cicaline, psille, afidi alati) e blu (tripidi); nastri biadesivi sui rami per le neanidi mobili delle cocciniglie."
+          - "Melata (foglie lucide e appiccicose), formiche che salgono sul tronco e fumaggine sono segnali indiretti."
+          - "Controlla anche i nemici naturali (coccinelle, crisope, sirfidi, parassitoidi: afidi mummificati dorati, cocciniglie con fori d'uscita): spesso bastano loro."
       - titolo: "Afidi"
         testo:
           - "Piccoli (1-3 mm), corpo a pera, in colonie sui germogli; molti hanno due cornetti (sifoni) sul dorso dell'addome."
@@ -233,6 +281,20 @@ corsi:
           - "Le larve di farfalle (bruchi) hanno 3 paia di zampe vere e fino a 5 paia di false zampe; le larve di tentredini ne hanno di più (6-8 paia)."
           - "Le larve delle mosche non hanno zampe né capo distinto (vermetti bianchi); quelle dei coleotteri hanno capo scuro e 3 paia di zampe."
           - "Per molti si seguono i voli degli adulti con trappole a feromoni: la data del primo volo dice quando controllare."
+      - titolo: "Stadi e ciclo: metamorfosi completa"
+        testo:
+          - "Farfalle, coleotteri, mosche e tentredini passano per quattro stadi diversi tra loro: uovo, larva, pupa, adulto."
+          - "Quasi sempre il danno lo fa la larva (bruco, verme, larva minatrice): l'adulto vola, si accoppia e depone le uova. Nei coleotteri anche gli adulti possono rodere (oziorrinco, altiche, popillia)."
+          - "Uova: spesso minuscole e isolate (tortrici, mosche dentro il frutto), a volte a gruppi ben visibili (cavolaia, nottue, dorifora)."
+          - "Larve: i bruchi hanno 3 paia di zampe vere e fino a 5 di false zampe; le larve di coleotteri hanno zampe vere o sono a C senza zampe; quelle delle mosche non hanno zampe né capo distinto."
+          - "Pupe: crisalidi nel terreno, nel bozzolo tra le foglie, nella galleria o nel frutto; sono il modo in cui molte specie passano l'inverno."
+          - "Il trattamento va fatto sullo stadio giusto: ovicida o larvicida alla schiusa delle uova, prima che la larva entri nel frutto; contro gli adulti si usano trappole, esche e confusione sessuale."
+      - titolo: "Come e quando controllarli"
+        testo:
+          - "Trappole a feromoni (catturano i maschi delle tortrici, tignole e nottue): il picco dei voli dice quando cercare uova e larve."
+          - "Trappole alimentari o cromotropiche per le mosche della frutta e campioni di frutti per contare punture e larve."
+          - "Controllo visivo: rosure, fori con rosura, mine, foglie legate dalla seta, escrementi; la larva è spesso dentro o sotto."
+          - "Somma termica (gradi giorno): per carpocapsa, tignoletta e Tuta i modelli prevedono la schiusa delle uova."
       - titolo: "Minatrici delle foglie"
         testo:
           - "La larva scava sotto l'epidermide: gallerie serpentine (minatrice degli agrumi, Liriomyza) o mine larghe a chiazza (Tuta absoluta)."
@@ -291,6 +353,13 @@ corsi:
           - "Hanno 8 zampe da adulti e sono lunghi meno di mezzo millimetro: serve una lente 10-20x sulla pagina inferiore."
           - "Danno tipico: fitta punteggiatura chiara (decolorazione) che diventa bronzatura; foglie che seccano e cadono."
           - "Si moltiplicano con caldo e secco, e dopo trattamenti che hanno ucciso i loro predatori (acari fitoseidi)."
+      - titolo: "Stadi e ciclo degli acari"
+        testo:
+          - "Uovo, larva a 6 zampe, due stadi di ninfa a 8 zampe, adulto. Con 30 °C una generazione di ragnetto rosso dura 7-10 giorni."
+          - "Ragnetti rossi (Tetranichidi): mezzo millimetro, visibili con la lente; fili di seta sotto le foglie, foglie punteggiate di giallo poi bronzate."
+          - "Eriofidi: 0,2 mm, invisibili anche con la lente comune; si riconoscono dal danno (erinosi, galle, rugginosità dei frutti, foglie deformate)."
+          - "Svernano come uova sui rami (ragnetto rosso dei fruttiferi), come femmine nelle fessure o nelle gemme (eriofidi)."
+          - "Esplodono con caldo secco, polvere e dopo trattamenti che uccidono gli acari predatori (Fitoseidi): proteggere i predatori è la prima difesa."
       - titolo: "Ragnetti rossi"
         testo:
           - "Foglie punteggiate di giallo, poi bronzate; con forti attacchi sottili ragnatele sui germogli."
@@ -404,6 +473,13 @@ corsi:
           - "Pagina inferiore delle foglie: aleurodidi, cocciniglie, acari; sopra, fumaggine e melata."
           - "Rami e tronco: cocciniglie, mal secco (soprattutto sul limone), gommosi al colletto."
           - "Frutti: cocciniglie, acari (frutti argentati o bronzati), mosca mediterranea, melanosi e antracnosi."
+      - titolo: "L'anno nell'agrumeto: cosa guardare fase per fase"
+        testo:
+          - "Inverno (riposo relativo, raccolta): mal secco sul limone dopo freddo e vento, gommosi al colletto con ristagni, cocciniglie svernanti sui rami, carenze di ferro dopo le piogge."
+          - "Germogliamento primaverile (marzo-aprile, BBCH 0-1): afide verde e nero sui germogli, prime minatrici, tripidi; controlla 100 germogli."
+          - "Fioritura (aprile-maggio, BBCH 6): tripidi e tignola della zagara (Prays citri) sul limone; non trattare con insetticidi dannosi per le api."
+          - "Allegagione e accrescimento (maggio-agosto, BBCH 7): neanidi mobili delle cocciniglie (giugno-luglio), aleurodidi, ragnetto rosso e acaro texano con il caldo, minatrice sui flussi estivi, melanosi sui frutticini con piogge."
+          - "Invaiatura e maturazione (settembre-dicembre, BBCH 8): mosca della frutta sulle varietà precoci, cocciniglia rossa sui frutti, cotonello al calice, antracnosi e marciumi dopo le piogge."
       - titolo: "Riconoscere la specie"
         membri: {testa: plant}
         testo:
@@ -434,6 +510,13 @@ corsi:
           - "Mignole in primavera: cotonello e tignola (generazione dei fiori)."
           - "Drupe: punture della mosca e marciumi della lebbra da fine estate."
           - "Rami: rogna (tumori legnosi), scolitidi, disseccamenti; i disseccamenti a settori della chioma vanno segnalati per la Xylella."
+      - titolo: "L'anno nell'oliveto: cosa guardare fase per fase"
+        testo:
+          - "Inverno: rogna sui rami dopo potatura e gelate, occhio di pavone sulle foglie, generazione fillofaga della tignola (mine nelle foglie), cocciniglia mezzo grano di pepe sui rametti."
+          - "Ripresa vegetativa e mignolatura (marzo-aprile): occhio di pavone con le piogge, tignola antofaga sulle mignole, margaronia sui germogli giovani."
+          - "Fioritura e allegagione (maggio-giugno): tignola carpofaga (cascola di frutticini), primi adulti di sputacchina sulle chiome (vettore di Xylella), neanidi della cocciniglia."
+          - "Indurimento del nocciolo e accrescimento (luglio-settembre): mosca delle olive appena le drupe sono recettive, cecidomia e tripide; il caldo estremo ferma la mosca."
+          - "Invaiatura e raccolta (ottobre-dicembre): mosca (generazioni autunnali), lebbra con le piogge, occhio di pavone; raccogliere presto nelle annate di forte attacco."
       - titolo: "Insetti"
         membri: {testa: pest}
         testo:
@@ -458,6 +541,14 @@ corsi:
           - "Da fine fioritura: oidio sui grappoli (polvere bianca, acini spaccati)."
           - "Grappoli: nidi sericei e acini rosi della tignoletta, marciumi."
           - "Foglie con bordi gialli o rossi accartocciati: cicaline o, se a settori su tutta la pianta, giallumi da segnalare."
+      - titolo: "L'anno nel vigneto: cosa guardare fase per fase"
+        testo:
+          - "Pianto e germogliamento (marzo-aprile, BBCH 0-9): erinosi e acariosi sulle prime foglie, nottue che rodono le gemme, germogli bandiera di oidio."
+          - "Germogli di 10-30 cm e grappoli visibili (aprile-maggio, BBCH 12-57): prime infezioni di peronospora con la 'regola dei tre dieci', oidio, prima generazione di tignoletta sui fiori."
+          - "Fioritura e allegagione (maggio-giugno, BBCH 61-71): fase più delicata per peronospora (grappoli) e oidio; nidi di tignoletta."
+          - "Chiusura del grappolo e invaiatura (luglio, BBCH 77-83): oidio sugli acini, seconda generazione di tignoletta, cicaline, scottature."
+          - "Maturazione e vendemmia (agosto-ottobre, BBCH 85-89): terza generazione di tignoletta, muffa grigia e marciume acido con piogge, peronospora a mosaico sulle foglie."
+          - "Riposo (novembre-febbraio): potatura; mal dell'esca e cancri del legno entrano dai tagli."
       - titolo: "Malattie e danni"
         membri: {testa: disease}
         testo:
@@ -481,6 +572,13 @@ corsi:
           - "Pomodoro: mine della Tuta, aleurodidi e virus trasmessi (accartocciamento giallo), peronospora dopo le piogge, eriofide rugginoso sui fusti."
           - "Cucurbitacee: oidio, afidi e virus del mosaico. Crucifere: cavolaia, tignola delle crucifere, afide ceroso, altiche."
           - "Usa trappole cromotropiche gialle (aleurodidi, minatrici) e blu (tripidi) per accorgerti presto dei voli."
+      - titolo: "L'anno nell'orto: cosa guardare fase per fase"
+        testo:
+          - "Semenzaio e piantina: marciumi del colletto (moria delle piantine), afidi, tripidi e aleurodidi che portano virus, lumache e nottue terricole che tagliano le piantine."
+          - "Trapianto e accrescimento: altiche e dorifora su melanzana e patata, cavolaia e nottue sui cavoli, Tuta absoluta sul pomodoro, minatrici fogliari."
+          - "Fioritura e allegagione: oidio (anche Leveillula sotto le foglie di pomodoro e peperone), peronospora con piogge e notti umide, cascola dei fiori con il caldo."
+          - "Ingrossamento e maturazione dei frutti: nottua del pomodoro (Helicoverpa) e piralide nei frutti, marciume apicale (calcio e irrigazione irregolare), alternaria, ragnetto rosso con il caldo secco."
+          - "Fine ciclo e serre d'inverno: muffa grigia, peronospora, aleurodidi e virus in serra; residui colturali da togliere perché ospitano patogeni e insetti."
       - titolo: "Malattie e danni"
         membri: {testa: disease}
         testo:
@@ -509,6 +607,13 @@ corsi:
           - "Fioritura: colpo di fuoco su pero e melo, monilia sui fiori delle drupacee."
           - "Accrescimento dei frutti: carpocapsa, tignola orientale, cidia del susino, mosche della frutta e delle ciliegie, cimici."
           - "Legno: cocciniglia di San José, rodilegno, scolitidi, cancri."
+      - titolo: "L'anno nel frutteto: cosa guardare fase per fase"
+        testo:
+          - "Caduta foglie e riposo (novembre-febbraio): cancri e gommosi sui rami, cocciniglie svernanti (San José, bianca del pesco), uova di afidi e ragnetto rosso; trattamenti al bruno con rame contro bolla e corineo."
+          - "Rigonfiamento gemme e fioritura (febbraio-aprile, BBCH 51-69): bolla del pesco, monilia sui fiori, colpo di fuoco su pero e melo, ticchiolatura dalle orecchiette di topo, afidi sui germogli."
+          - "Allegagione e accrescimento (aprile-giugno, BBCH 71-79): carpocapsa e cidie (primi voli in trappola), oidio, tentredini sui frutticini, ticchiolatura secondaria."
+          - "Maturazione e raccolta (giugno-settembre, BBCH 81-89): mosca della frutta, Drosophila suzukii su ciliegie e piccoli frutti, monilia sui frutti feriti, cimici."
+          - "Dopo la raccolta: le foglie servono ancora alla pianta; controlla acari, cocciniglie e minatrici prima della caduta."
       - titolo: "Malattie e danni"
         membri: {testa: disease}
         testo:
