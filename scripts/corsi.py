@@ -162,7 +162,7 @@ def galleria(head, items, viste):
     quelle del Sud e le più tipiche. Le foto senza vista riconosciuta completano solo una galleria corta."""
     per = defaultdict(list)
     for q in items:
-        v = q.get("vista") or (viste.get(q["img"]) or [None])[0]
+        v = q.get("vista") or ((viste.get(q["img"]) or {}).get(head) or [None])[0]
         per[v].append(q)
     chiave = lambda q: (0 if (q.get("sud") or q.get("cal")) else 1, q["d"] if q.get("d") is not None else 0.5, q["img"])  # noqa: E731
     out, visti = [], set()

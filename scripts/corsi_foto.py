@@ -10,7 +10,8 @@ mondo; al massimo una foto per osservazione e due per autore e classe):
 - colture: osservazioni annotate con fiori o frutti; per foglia, tronco, piantina e tubero non c'è annotazione e
   si scelgono con BioCLIP 2 (scripts/corsi_viste.py) tra 40 foto candidate in piccolo;
 - malattie: foto candidate scelte con BioCLIP 2 per organo (foglia, frutto, ramo o tronco).
-Le foto scelte si salvano in app/quiz/ (webp, lato massimo 720) e si elencano in configs/corsi_foto.json con
+Le foto scelte da BioCLIP 2 si guardano a vista: quelle sbagliate si elencano in configs/corsi_foto_scartate.yaml e
+non si usano (né si riscaricano). Le foto scelte si salvano in app/quiz/ (webp, lato massimo 720) e si elencano in configs/corsi_foto.json con
 autore, licenza, osservazione e vista. Le foto candidate scartate restano solo in memoria (/dev/shm).
 
 Uso: HF_HUB_OFFLINE=1 python scripts/corsi_foto.py [--max-nuove 1500]
@@ -25,6 +26,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -115,6 +117,13 @@ class Scegli:
         self.model.eval()
         torch.set_num_threads(4)
         self.T = testi()
+        # punteggi centrati come in corsi_viste.py: media di ogni vista sulle foto del quiz della stessa testa
+        F = np.load(ROOT / "data" / "processed" / "corsi_bioclip2.npz", allow_pickle=True)["d"].item()
+        Q = json.load(open(ROOT / "app" / "data" / "quiz.json", encoding="utf-8"))
+        self.centro = {}
+        for head, (_, M) in self.T.items():
+            imgs = sorted({q["img"] for q in Q if q["head"] == head and q["img"] in F})
+            self.centro[head] = (np.stack([F[i].astype(np.float32) for i in imgs]) @ M.T).mean(0)
 
     def viste(self, head, cand):
         from PIL import Image
@@ -132,7 +141,7 @@ class Scegli:
         with self.torch.no_grad():
             X = F.normalize(self.model.encode_image(self.torch.stack(imgs)).float(), dim=1).numpy()
         nomi, M = self.T[head]
-        S = X @ M.T
+        S = X @ M.T - self.centro[head]
         out = []
         for f, s in zip(ok, S):
             o = np.argsort(-s)
@@ -151,6 +160,8 @@ def main():
     viste = json.load(open(ROOT / "configs" / "corsi_viste.json", encoding="utf-8"))
     nuove = json.load(open(OUT, encoding="utf-8")) if OUT.exists() else []
     fatte = {(f["head"], f["label"]) for f in nuove if f.get("finita")}
+    sc_path = ROOT / "configs" / "corsi_foto_scartate.yaml"
+    scartate = set((yaml.safe_load(open(sc_path, encoding="utf-8")) or {}).get("osservazioni", [])) if sc_path.exists() else set()
     per = defaultdict(list)
     for q in Q:
         per[(q["head"], q["label"])].append(q)
@@ -164,7 +175,7 @@ def main():
             nome = somm.get("name") or NOMI.get(label)
             if not nome:
                 continue
-            ci_sono = Counter(viste[q["img"]][0] for q in items if q["img"] in viste)
+            ci_sono = Counter(viste[q["img"]][h][0] for q in items if h in viste.get(q["img"], {}))
             ci_sono.update(f["vista"] for f in nuove if f["label"] == label and f["head"] == h)
             if head == "pest":
                 volute = (["uova", "larva", "pupa", "adulto"] if somm.get("ordine") in COMPLETA
@@ -186,7 +197,7 @@ def main():
             if not info:
                 print("non trovato:", nome, flush=True)
                 continue
-            presi, autori, oss = [], Counter(), {q.get("obs") for q in items}
+            presi, autori, oss = [], Counter(), {q.get("obs") for q in items} | scartate
             def prendi(f, vista):  # noqa: E306
                 if not f or f["obs"] in oss or autori[f["user"]] >= 2:
                     return False
@@ -215,7 +226,7 @@ def main():
                 for v in resto:
                     serve = 2 - ci_sono[v]
                     for m, f in sorted(per_v.get(v, []), key=lambda x: -x[0]):
-                        if serve > 0 and prendi(f, v):
+                        if serve > 0 and prendi({**f, "bioclip2": True}, v):
                             serve -= 1
             nomi = []
             for v, f in presi:
@@ -225,7 +236,8 @@ def main():
                     print("  foto non scaricata", f["pid"], e, flush=True)
                     continue
                 nuove.append({"img": img, "head": h, "label": label, "name": items[0]["name"], "plant": items[0]["plant"],
-                              "vista": v, "credit": f["credit"], "obs": f["obs"], "sud": f["sud"]})
+                              "vista": v, "credit": f["credit"], "obs": f["obs"], "sud": f["sud"],
+                              **({"bioclip2": True} if f.get("bioclip2") else {})})
                 nomi.append(v)
                 aggiunte += 1
             nuove.append({"head": h, "label": label, "finita": True})

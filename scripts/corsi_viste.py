@@ -8,7 +8,8 @@ Due fonti, nell'ordine:
    bark"; si tiene la vista più simile solo se stacca la seconda di un margine (MARGINE), altrimenti la foto resta
    senza vista e nelle gallerie non va sotto nessuna etichetta.
 
-Scrive configs/corsi_viste.json: {nome foto: [vista, fonte, punteggio]}. Le caratteristiche BioCLIP 2 si salvano in
+Scrive configs/corsi_viste.json: {nome foto: {testa: [vista, fonte, punteggio]}} (la stessa foto può servire
+per la coltura e per la malattia). Le caratteristiche BioCLIP 2 si salvano in
 data/processed/corsi_bioclip2.npz (si ricalcolano solo le foto nuove).
 
 Uso: HF_HUB_OFFLINE=1 python scripts/corsi_viste.py [cartella foto ...]   (di default app/quiz)
@@ -136,6 +137,14 @@ def obs_id(url):
     return m.group(1) if m else None
 
 
+# viste che BioCLIP 2 riconosce bene senza addestramento (controllate a vista su campioni di 12 foto per vista);
+# le altre (uova, pupa, larva, piantina, tronco, tubero...) sono troppo spesso sbagliate e vengono solo dalle
+# annotazioni di iNaturalist o dalle foto cercate apposta e guardate a vista (scripts/corsi_foto.py)
+AMMESSE = {"plant": {"fiore", "foglia", "frutto"}, "disease": {"foglia", "frutto"}, "pest": {"colonia"},
+           "deficiency": {"foglia"}}
+ORGANO = {"leaf": "foglia", "fruit": "frutto"}  # organo indicato dalla fonte della foto (quiz.json)
+
+
 def main():
     dirs = [Path(a) for a in sys.argv[1:]] or [ROOT / "app" / "quiz"]
     voci = json.load(open(ROOT / "app" / "data" / "quiz.json", encoding="utf-8"))
@@ -146,33 +155,38 @@ def main():
     paths = sorted({p for d in dirs for p in d.glob("*.webp")})
     feats = caratteristiche(paths)
     T = testi()
+    # punteggi centrati: a ogni vista si toglie la sua media sulle foto della stessa testa, perché alcune frasi
+    # sono più "vicine" a tutte le foto (es. tuberi, frutti) e vincerebbero sempre
+    centro = {}
+    for head, (nomi, M) in T.items():
+        imgs = sorted({q["img"] for q in voci if q["head"] == head and q["img"] in feats})
+        if imgs:
+            centro[head] = (np.stack([feats[i].astype(np.float32) for i in imgs]) @ M.T).mean(0)
     out = {}
     for q in voci:
         img, head = q["img"], q["head"]
-        if img in out and out[img][1] == "inat":
-            continue
         a = ann.get(obs_id(q.get("obs")) or "", {})
-        vista = None
+        vista, fonte, p = None, None, 1.0
+        if q.get("vista"):  # foto cercata apposta per quella vista (configs/corsi_foto.json)
+            vista, fonte = q["vista"], "ricerca"
         for campo in (("stadio", "prova") if head == "pest" else ("fenologia",) if head == "plant" else ()):
-            vista = vista or DA_INAT[campo].get(a.get(campo))
-        if q.get("vista"):  # vista scelta quando la foto è stata cercata apposta (configs/corsi_foto.json)
-            out[img] = [q["vista"], "ricerca", 1.0]
-            continue
+            if not vista and DA_INAT[campo].get(a.get(campo)):
+                vista, fonte = DA_INAT[campo][a[campo]], "inat"
+        if not vista and ORGANO.get(q.get("organ")):
+            vista, fonte = ORGANO[q["organ"]], "fonte"
+        if not vista and img in feats and head in centro:
+            nomi, M = T[head]
+            s = M @ feats[img].astype(np.float32) - centro[head]
+            o = np.argsort(-s)
+            if nomi[o[0]] in AMMESSE[head] and s[o[0]] - s[o[1]] >= MARGINE:
+                vista, fonte, p = nomi[o[0]], "bioclip2", round(float(s[o[0]] - s[o[1]]), 3)
         if vista:
-            out[img] = [vista, "inat", 1.0]
-            continue
-        if img not in feats:
-            continue
-        nomi, M = T[head]
-        s = M @ feats[img].astype(np.float32)
-        o = np.argsort(-s)
-        if s[o[0]] - s[o[1]] >= MARGINE:
-            out[img] = [nomi[o[0]], "bioclip2", round(float(s[o[0]] - s[o[1]]), 3)]
+            out.setdefault(img, {})[head] = [vista, fonte, p]
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     from collections import Counter
     for head in VISTE:
         imgs = {q["img"] for q in voci if q["head"] == head}
-        print(head, len(imgs), Counter((out[i][0], out[i][1]) for i in imgs if i in out).most_common())
+        print(head, len(imgs), Counter((out[i][head][0], out[i][head][1]) for i in imgs if head in out.get(i, {})).most_common())
 
 
 if __name__ == "__main__":
