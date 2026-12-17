@@ -97,6 +97,20 @@ La scheda **Corsi** dell'app raccoglie le foto del quiz in 14 corsi di riconosci
 
 I corsi consigliati vengono dalle risposte del quiz: l'app ricorda, solo nel telefono, quante risposte sono giuste e sbagliate per ogni specie e coltura della foto. Consiglia i corsi con specie sbagliate all'ultima risposta, prima quelli con più errori e la quota di errori più alta (al più un corso per coltura, che altrimenti raccoglierebbe errori di argomenti diversi), e indica da quale lezione partire. Quando si risponde giusto a una specie sbagliata prima, il consiglio sparisce. Dopo una risposta sbagliata il quiz indica il corso e la lezione da ripassare; da ogni corso si può fare il quiz solo sulle sue foto.
 
+Ogni specie dei corsi apre una **scheda approfondita**:
+- **galleria per organo o stadio**: per le colture foglia, fiore, frutto, tronco o fusto, piantina, tuberi e bulbi; per insetti e acari uova, larva, neanide o ninfa, pupa, adulto, colonia e danno; per le malattie la foglia, il frutto, il ramo o il tronco;
+- **quando si vede al Sud**: mese per mese, dalle osservazioni di iNaturalist;
+- **testi**: per le colture portamento, organi e l'anno della coltura al Sud (fasi BBCH); per gli insetti gli stadi, il ciclo, quando e dove guardare; per le malattie il ciclo (svernamento, infezione, incubazione, sintomi), le fasi della coltura a rischio e i sintomi su ogni organo; poi danno, confusioni, situazione in Calabria e difesa.
+
+I corsi per argomento hanno anche lezioni su ciclo e stadi (metamorfosi completa e incompleta, monitoraggio) e sul ciclo delle malattie fungine; i corsi per coltura hanno l'anno della coltura fase per fase, con le avversità da cercare in ciascuna.
+
+Da dove viene la vista di ogni foto, nell'ordine:
+1. le annotazioni di iNaturalist dell'osservazione: stadio, mina, galla, fiori e frutti (`scripts/corsi_annotazioni.py`);
+2. l'organo indicato dalla fonte;
+3. BioCLIP 2 senza addestramento, solo per le viste che riconosce bene: fiore, foglia, frutto, colonia (`scripts/corsi_viste.py`).
+
+Le foto mancanti sono state cercate su iNaturalist (`scripts/corsi_foto.py`): licenza CC0, CC BY o CC BY-NC, autore citato. Sono 231, tutte guardate a vista; le 89 scartate sono elencate in `configs/corsi_foto_scartate.yaml`. I testi delle schede sono in `configs/corsi_schede.yaml`.
+
 I corsi si scrivono in `configs/corsi.yaml` (titoli, testi delle lezioni, regole per scegliere le specie: lettore, causa, ordine o famiglia, nome, coltura) e `scripts/corsi.py` li costruisce in `app/data/corsi.json` dalle foto del quiz (chiamato anche da `scripts/build_web.py`). La scelta dei corsi da consigliare è in `app/corsi.js` (`tests/test_corsi.py`).
 
 ## Consigli di difesa

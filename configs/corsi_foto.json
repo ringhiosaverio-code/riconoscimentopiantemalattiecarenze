@@ -18,7 +18,8 @@
 "vista": "larva",
 "credit": "(c) Татьяна Абазова, some rights reserved (CC BY-NC), iNaturalist",
 "obs": "https://www.inaturalist.org/observations/184026655",
-"sud": 0
+"sud": 0,
+"verificata": true
 },
 {
 "head": "pest",
@@ -34,7 +35,8 @@
 "vista": "larva",
 "credit": "(c) James Bryan, some rights reserved (CC BY-NC), iNaturalist",
 "obs": "https://www.inaturalist.org/observations/327041693",
-"sud": 0
+"sud": 0,
+"verificata": true
 },
 {
 "img": "cc48109a0.webp",
@@ -45,7 +47,8 @@
 "vista": "larva",
 "credit": "(c) Liam Stevens, some rights reserved (CC BY-NC), iNaturalist",
 "obs": "https://www.inaturalist.org/observations/176161862",
-"sud": 0
+"sud": 0,
+"verificata": true
 },
 {
 "img": "c5ebe547d.webp",
@@ -56,7 +59,8 @@
 "vista": "pupa",
 "credit": "(c) David Smart, some rights reserved (CC BY-NC), iNaturalist",
 "obs": "https://www.inaturalist.org/observations/205358176",
-"sud": 0
+"sud": 0,
+"verificata": true
 },
 {
 "img": "cbe765df0.webp",
@@ -64,10 +68,11 @@
 "label": "inat:agrotis_ipsilon",
 "name": "Nottua dei seminati (Agrotis ipsilon)",
 "plant": "pomodoro",
-"vista": "danno",
+"vista": "adulto",
 "credit": "(c) nzfernbird, some rights reserved (CC BY-NC), iNaturalist",
 "obs": "https://www.inaturalist.org/observations/252983898",
-"sud": 0
+"sud": 0,
+"verificata": true
 },
 {
 "head": "pest",
@@ -83,7 +88,8 @@
 "vista": "larva",
 "credit": "(c) Sofia, some rights reserved (CC BY-NC), iNaturalist",
 "obs": "https://www.inaturalist.org/observations/304255316",
-"sud": 0
+"sud": 0,
+"verificata": true
 },
 {
 "img": "c52b12701.webp",
@@ -94,11 +100,3695 @@
 "vista": "larva",
 "credit": "(c) Олег Кудров, some rights reserved (CC BY), iNaturalist",
 "obs": "https://www.inaturalist.org/observations/97745920",
-"sud": 0
+"sud": 0,
+"verificata": true
 },
 {
 "head": "pest",
 "label": "inat:agrotis_segetum",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:aleurocanthus_spiniferus",
+"finita": true
+},
+{
+"img": "ce5366448.webp",
+"head": "pest",
+"label": "inat:aleurothrixus_floccosus",
+"name": "Aleurodide fioccoso degli agrumi",
+"plant": "agrumi",
+"vista": "adulto",
+"credit": "(c) dromensis, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/393174839",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c5c3e14f9.webp",
+"head": "pest",
+"label": "inat:aleurothrixus_floccosus",
+"name": "Aleurodide fioccoso degli agrumi",
+"plant": "agrumi",
+"vista": "adulto",
+"credit": "(c) Emili García-Berthou, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/287900553",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:aleurothrixus_floccosus",
+"finita": true
+},
+{
+"img": "c9f4f67ab.webp",
+"head": "pest",
+"label": "inat:aleyrodes_proletella",
+"name": "Aleurodide del cavolo (Aleyrodes proletella)",
+"plant": "cavolo",
+"vista": "ninfa",
+"credit": "(c) reinderw, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/210677182",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:aleyrodes_proletella",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:anarsia_lineatella",
+"finita": true
+},
+{
+"img": "cf8c1301f.webp",
+"head": "pest",
+"label": "inat:aonidiella_aurantii",
+"name": "Cocciniglia rossa forte",
+"plant": "agrumi",
+"vista": "ninfa",
+"credit": "(c) botswanabugs, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/251449762",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:aonidiella_aurantii",
+"finita": true
+},
+{
+"img": "c668cc92c.webp",
+"head": "pest",
+"label": "inat:aphis_fabae",
+"name": "Afide nero della fava (Aphis fabae)",
+"plant": "fava",
+"vista": "ninfa",
+"credit": "(c) pbulman, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/60732306",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c5b6cbfa4.webp",
+"head": "pest",
+"label": "inat:aphis_fabae",
+"name": "Afide nero della fava (Aphis fabae)",
+"plant": "fava",
+"vista": "ninfa",
+"credit": "(c) chrisj468, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/413323148",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:aphis_fabae",
+"finita": true
+},
+{
+"img": "c4e085c1a.webp",
+"head": "pest",
+"label": "inat:aphis_gossypii",
+"name": "Afide del cotone",
+"plant": "pomodoro",
+"vista": "ninfa",
+"credit": "(c) victorsh, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/329865741",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "ce5fb2971.webp",
+"head": "pest",
+"label": "inat:aphis_gossypii",
+"name": "Afide del cotone",
+"plant": "pomodoro",
+"vista": "ninfa",
+"credit": "(c) Cherre Bezerra Da Silva, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/336837117",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c232f08e8.webp",
+"head": "pest",
+"label": "inat:aphis_gossypii",
+"name": "Afide del cotone",
+"plant": "pomodoro",
+"vista": "danno",
+"credit": "no rights reserved, iNaturalist",
+"obs": "https://www.inaturalist.org/observations/383799880",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c9f398944.webp",
+"head": "pest",
+"label": "inat:aphis_gossypii",
+"name": "Afide del cotone",
+"plant": "pomodoro",
+"vista": "danno",
+"credit": "(c) Jamie O'Neill, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/364407568",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:aphis_gossypii",
+"finita": true
+},
+{
+"img": "ca3417b38.webp",
+"head": "pest",
+"label": "inat:aphis_spiraecola",
+"name": "Afide verde degli agrumi (Aphis spiraecola)",
+"plant": "agrumi",
+"vista": "ninfa",
+"credit": "(c) Jacqui Geux, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/98579367",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c110421a9.webp",
+"head": "pest",
+"label": "inat:aphis_spiraecola",
+"name": "Afide verde degli agrumi (Aphis spiraecola)",
+"plant": "agrumi",
+"vista": "ninfa",
+"credit": "(c) yukioz, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/43546548",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "cf76b39c7.webp",
+"head": "pest",
+"label": "inat:aphis_spiraecola",
+"name": "Afide verde degli agrumi (Aphis spiraecola)",
+"plant": "agrumi",
+"vista": "danno",
+"credit": "(c) faluke, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/134331552",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:aphis_spiraecola",
+"finita": true
+},
+{
+"img": "c9bb3e63a.webp",
+"head": "pest",
+"label": "inat:archips_podana",
+"name": "Ricamatrice dei fruttiferi (Archips podana)",
+"plant": "melo",
+"vista": "larva",
+"credit": "(c) Céline, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/118775201",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c5fe4f930.webp",
+"head": "pest",
+"label": "inat:archips_podana",
+"name": "Ricamatrice dei fruttiferi (Archips podana)",
+"plant": "melo",
+"vista": "larva",
+"credit": "(c) ingridaltmann, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/171359452",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "cb5681dee.webp",
+"head": "pest",
+"label": "inat:archips_podana",
+"name": "Ricamatrice dei fruttiferi (Archips podana)",
+"plant": "melo",
+"vista": "pupa",
+"credit": "(c) Birdworld, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/134018891",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c11f97628.webp",
+"head": "pest",
+"label": "inat:archips_podana",
+"name": "Ricamatrice dei fruttiferi (Archips podana)",
+"plant": "melo",
+"vista": "pupa",
+"credit": "(c) Вадим Рыбаков, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/370237549",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "cb83144c7.webp",
+"head": "pest",
+"label": "inat:archips_podana",
+"name": "Ricamatrice dei fruttiferi (Archips podana)",
+"plant": "melo",
+"vista": "adulto",
+"credit": "(c) Gábor Keresztes, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/326514569",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:archips_podana",
+"finita": true
+},
+{
+"img": "c66775ac9.webp",
+"head": "pest",
+"label": "inat:argyrotaenia_ljungiana",
+"name": "Eulia (Argyrotaenia ljungiana)",
+"plant": "melo",
+"vista": "larva",
+"credit": "(c) sabine-g, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/236789143",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c57ec8aa4.webp",
+"head": "pest",
+"label": "inat:argyrotaenia_ljungiana",
+"name": "Eulia (Argyrotaenia ljungiana)",
+"plant": "melo",
+"vista": "larva",
+"credit": "(c) sabine-g, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/320708152",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:argyrotaenia_ljungiana",
+"finita": true
+},
+{
+"img": "c1fc270a9.webp",
+"head": "pest",
+"label": "inat:aromia_bungii",
+"name": "Cerambice dal collo rosso (Aromia bungii, da quarantena)",
+"plant": "pesco",
+"vista": "larva",
+"credit": "(c) seseragi_jii, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/378353445",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c394ce9de.webp",
+"head": "pest",
+"label": "inat:aromia_bungii",
+"name": "Cerambice dal collo rosso (Aromia bungii, da quarantena)",
+"plant": "pesco",
+"vista": "larva",
+"credit": "(c) seseragi_jii, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/367339909",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:aromia_bungii",
+"finita": true
+},
+{
+"img": "c0a019948.webp",
+"head": "pest",
+"label": "inat:aspidiotus_nerii",
+"name": "Cocciniglia bianca dell'oleandro (Aspidiotus nerii)",
+"plant": "agrumi",
+"vista": "ninfa",
+"credit": "(c) Grey Smith, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/264437420",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c1966d5ed.webp",
+"head": "pest",
+"label": "inat:aspidiotus_nerii",
+"name": "Cocciniglia bianca dell'oleandro (Aspidiotus nerii)",
+"plant": "agrumi",
+"vista": "danno",
+"credit": "(c) faluke, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/134711243",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:aspidiotus_nerii",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:asymmetrasca_decedens",
+"finita": true
+},
+{
+"img": "c303319cd.webp",
+"head": "pest",
+"label": "inat:athalia_rosae",
+"name": "Tentredine delle crucifere (Athalia rosae)",
+"plant": "cavolo",
+"vista": "adulto",
+"credit": "(c) Соколков Юрий Павлович, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/335126323",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:athalia_rosae",
+"finita": true
+},
+{
+"img": "c5c1dae8a.webp",
+"head": "pest",
+"label": "inat:autographa_gamma",
+"name": "Nottua gamma (Autographa gamma)",
+"plant": "pomodoro",
+"vista": "uova",
+"credit": "(c) Paolo Mazzei, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/35742818",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "c34b7510f.webp",
+"head": "pest",
+"label": "inat:autographa_gamma",
+"name": "Nottua gamma (Autographa gamma)",
+"plant": "pomodoro",
+"vista": "pupa",
+"credit": "(c) Karol Ox, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/336923130",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c5166b963.webp",
+"head": "pest",
+"label": "inat:autographa_gamma",
+"name": "Nottua gamma (Autographa gamma)",
+"plant": "pomodoro",
+"vista": "pupa",
+"credit": "(c) Anita Sprungk, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/180739111",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c4e5c62e0.webp",
+"head": "pest",
+"label": "inat:autographa_gamma",
+"name": "Nottua gamma (Autographa gamma)",
+"plant": "pomodoro",
+"vista": "adulto",
+"credit": "(c) Maaike Verschueren, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/224623159",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c0a967619.webp",
+"head": "pest",
+"label": "inat:autographa_gamma",
+"name": "Nottua gamma (Autographa gamma)",
+"plant": "pomodoro",
+"vista": "adulto",
+"credit": "(c) 05gi02el03, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/217934822",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:autographa_gamma",
+"finita": true
+},
+{
+"img": "cfeff15d0.webp",
+"head": "pest",
+"label": "inat:bactrocera_dorsalis",
+"name": "Mosca orientale della frutta (Bactrocera dorsalis, da quarantena)",
+"plant": "pesco",
+"vista": "larva",
+"credit": "(c) Yvan, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/79137787",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c585436e9.webp",
+"head": "pest",
+"label": "inat:bactrocera_dorsalis",
+"name": "Mosca orientale della frutta (Bactrocera dorsalis, da quarantena)",
+"plant": "pesco",
+"vista": "larva",
+"credit": "no rights reserved, iNaturalist",
+"obs": "https://www.inaturalist.org/observations/340227376",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:bactrocera_dorsalis",
+"finita": true
+},
+{
+"img": "c4cf9b506.webp",
+"head": "pest",
+"label": "inat:bactrocera_oleae",
+"name": "Mosca delle olive",
+"plant": "olivo",
+"vista": "larva",
+"credit": "(c) Cat Chang, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/8786939",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c81c471a8.webp",
+"head": "pest",
+"label": "inat:bactrocera_oleae",
+"name": "Mosca delle olive",
+"plant": "olivo",
+"vista": "larva",
+"credit": "no rights reserved, iNaturalist",
+"obs": "https://www.inaturalist.org/observations/254116923",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c6dc9ce8d.webp",
+"head": "pest",
+"label": "inat:bactrocera_oleae",
+"name": "Mosca delle olive",
+"plant": "olivo",
+"vista": "danno",
+"credit": "(c) faluke, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/134337646",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:bactrocera_oleae",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:bemisia_tabaci",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:brachycaudus_helichrysi",
+"finita": true
+},
+{
+"img": "ca6b02438.webp",
+"head": "pest",
+"label": "inat:brevicoryne_brassicae",
+"name": "Afide ceroso del cavolo (Brevicoryne brassicae)",
+"plant": "cavolo",
+"vista": "ninfa",
+"credit": "(c) Matthias Franz, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/415430348",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:brevicoryne_brassicae",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:cacopsylla_pyri",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:calepitrimerus_vitis",
+"finita": true
+},
+{
+"img": "ca2b7b8f1.webp",
+"head": "pest",
+"label": "inat:capnodis_tenebrionis",
+"name": "Capnode",
+"plant": "pesco",
+"vista": "larva",
+"credit": "(c) ATZ ID, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/315773051",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c164a061e.webp",
+"head": "pest",
+"label": "inat:capnodis_tenebrionis",
+"name": "Capnode",
+"plant": "pesco",
+"vista": "larva",
+"credit": "(c) ATZ ID, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/315776191",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:capnodis_tenebrionis",
+"finita": true
+},
+{
+"img": "cd10186e8.webp",
+"head": "pest",
+"label": "inat:ceratitis_capitata",
+"name": "Mosca mediterranea della frutta",
+"plant": "agrumi",
+"vista": "larva",
+"credit": "no rights reserved, iNaturalist",
+"obs": "https://www.inaturalist.org/observations/250795053",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "c518613d9.webp",
+"head": "pest",
+"label": "inat:ceratitis_capitata",
+"name": "Mosca mediterranea della frutta",
+"plant": "agrumi",
+"vista": "larva",
+"credit": "no rights reserved, iNaturalist",
+"obs": "https://www.inaturalist.org/observations/329108912",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:ceratitis_capitata",
+"finita": true
+},
+{
+"img": "cd967556c.webp",
+"head": "pest",
+"label": "inat:ceroplastes_rusci",
+"name": "Cocciniglia del fico (Ceroplastes rusci)",
+"plant": "agrumi",
+"vista": "ninfa",
+"credit": "(c) Andrés Paniagua, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/294148719",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c792f595e.webp",
+"head": "pest",
+"label": "inat:ceroplastes_rusci",
+"name": "Cocciniglia del fico (Ceroplastes rusci)",
+"plant": "agrumi",
+"vista": "ninfa",
+"credit": "(c) Benoît Segerer, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/314585689",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:ceroplastes_rusci",
+"finita": true
+},
+{
+"img": "ce5045723.webp",
+"head": "pest",
+"label": "inat:ceroplastes_sinensis",
+"name": "Cocciniglia cerosa (Ceroplastes sinensis)",
+"plant": "agrumi",
+"vista": "adulto",
+"credit": "(c) Caiden, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/294282155",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c12829f37.webp",
+"head": "pest",
+"label": "inat:ceroplastes_sinensis",
+"name": "Cocciniglia cerosa (Ceroplastes sinensis)",
+"plant": "agrumi",
+"vista": "adulto",
+"credit": "(c) rmsantosp, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/117906559",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:ceroplastes_sinensis",
+"finita": true
+},
+{
+"img": "c1e481bd4.webp",
+"head": "pest",
+"label": "inat:chrysodeixis_chalcites",
+"name": "Nottua verde delle orticole (Chrysodeixis chalcites)",
+"plant": "pomodoro",
+"vista": "larva",
+"credit": "(c) kater_kat, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/320750847",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "cf79eb75c.webp",
+"head": "pest",
+"label": "inat:chrysodeixis_chalcites",
+"name": "Nottua verde delle orticole (Chrysodeixis chalcites)",
+"plant": "pomodoro",
+"vista": "pupa",
+"credit": "(c) pouffffffff, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/404436755",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c6290b25b.webp",
+"head": "pest",
+"label": "inat:chrysodeixis_chalcites",
+"name": "Nottua verde delle orticole (Chrysodeixis chalcites)",
+"plant": "pomodoro",
+"vista": "pupa",
+"credit": "(c) pouffffffff, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/404146289",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "cd26dfeac.webp",
+"head": "pest",
+"label": "inat:chrysodeixis_chalcites",
+"name": "Nottua verde delle orticole (Chrysodeixis chalcites)",
+"plant": "pomodoro",
+"vista": "adulto",
+"credit": "(c) Adrián Villar Fernández, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/420225529",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:chrysodeixis_chalcites",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:chrysomphalus_dictyospermi",
+"finita": true
+},
+{
+"img": "c2c475b05.webp",
+"head": "pest",
+"label": "inat:coccus_hesperidum",
+"name": "Cocciniglia mollo",
+"plant": "agrumi",
+"vista": "ninfa",
+"credit": "(c) jfb22, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/65480131",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:coccus_hesperidum",
+"finita": true
+},
+{
+"img": "c08c16a3a.webp",
+"head": "pest",
+"label": "inat:colomerus_vitis",
+"name": "Erinosi della vite (Colomerus vitis)",
+"plant": "vite",
+"vista": "danno",
+"credit": "(c) z_kia_r, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/271366598",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:colomerus_vitis",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:comstockaspis_perniciosa",
+"finita": true
+},
+{
+"img": "c72a1b42b.webp",
+"head": "pest",
+"label": "inat:cornu_aspersum",
+"name": "Chiocciola (Cornu aspersum)",
+"plant": "pomodoro",
+"vista": "uova",
+"credit": "(c) Mauricio Ruvalcaba, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/70181308",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c1652b7ba.webp",
+"head": "pest",
+"label": "inat:cornu_aspersum",
+"name": "Chiocciola (Cornu aspersum)",
+"plant": "pomodoro",
+"vista": "uova",
+"credit": "(c) Susan Kruss, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/70469302",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:cornu_aspersum",
+"finita": true
+},
+{
+"img": "c06ff93ad.webp",
+"head": "pest",
+"label": "inat:cossus_cossus",
+"name": "Rodilegno rosso (Cossus cossus)",
+"plant": "melo",
+"vista": "pupa",
+"credit": "(c) Corinna Herr, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/69825736",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "cf0311a85.webp",
+"head": "pest",
+"label": "inat:cossus_cossus",
+"name": "Rodilegno rosso (Cossus cossus)",
+"plant": "melo",
+"vista": "pupa",
+"credit": "(c) sariai, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/53040120",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c2fdca156.webp",
+"head": "pest",
+"label": "inat:cossus_cossus",
+"name": "Rodilegno rosso (Cossus cossus)",
+"plant": "melo",
+"vista": "larva",
+"credit": "(c) Rasmus Holm, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/236275703",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:cossus_cossus",
+"finita": true
+},
+{
+"img": "cfc6aac1e.webp",
+"head": "pest",
+"label": "inat:crioceris_asparagi",
+"name": "Criocera dell'asparago (Crioceris asparagi)",
+"plant": "pomodoro",
+"vista": "uova",
+"credit": "(c) Greg Wood, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/172723978",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c4b9fa9a6.webp",
+"head": "pest",
+"label": "inat:crioceris_asparagi",
+"name": "Criocera dell'asparago (Crioceris asparagi)",
+"plant": "pomodoro",
+"vista": "uova",
+"credit": "(c) beetleinahaystack, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/117137449",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "cea85faf8.webp",
+"head": "pest",
+"label": "inat:crioceris_asparagi",
+"name": "Criocera dell'asparago (Crioceris asparagi)",
+"plant": "pomodoro",
+"vista": "larva",
+"credit": "(c) APDP, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/83737059",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c0b3320be.webp",
+"head": "pest",
+"label": "inat:crioceris_asparagi",
+"name": "Criocera dell'asparago (Crioceris asparagi)",
+"plant": "pomodoro",
+"vista": "larva",
+"credit": "(c) lkrauel, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/118825523",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:crioceris_asparagi",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:cryptoblabes_gnidiella",
+"finita": true
+},
+{
+"img": "cb9f39371.webp",
+"head": "pest",
+"label": "inat:curculio_elephas",
+"name": "Balanino delle castagne",
+"plant": "castagno",
+"vista": "larva",
+"credit": "(c) thehowlingwindbeckons, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/320804128",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:curculio_elephas",
+"finita": true
+},
+{
+"img": "cf643be3e.webp",
+"head": "pest",
+"label": "inat:cydia_pomonella",
+"name": "Carpocapsa",
+"plant": "melo",
+"vista": "larva",
+"credit": "(c) Chris Roberts, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/396721028",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:cydia_pomonella",
+"finita": true
+},
+{
+"img": "c45a09105.webp",
+"head": "pest",
+"label": "inat:cydia_splendana",
+"name": "Tortrice tardiva delle castagne",
+"plant": "castagno",
+"vista": "larva",
+"credit": "no rights reserved, iNaturalist",
+"obs": "https://www.inaturalist.org/observations/239134977",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:cydia_splendana",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:dasineura_oleae",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:delia_antiqua",
+"finita": true
+},
+{
+"img": "c09177b91.webp",
+"head": "pest",
+"label": "inat:delia_radicum",
+"name": "Mosca del cavolo (Delia radicum)",
+"plant": "cavolo",
+"vista": "larva",
+"credit": "(c) David Hanam, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/142520366",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:delia_radicum",
+"finita": true
+},
+{
+"img": "c4c064c35.webp",
+"head": "pest",
+"label": "inat:deroceras_reticulatum",
+"name": "Limaccia grigia (Deroceras reticulatum)",
+"plant": "pomodoro",
+"vista": "uova",
+"credit": "(c) Saryu Mae 前 朝琉, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/132894769",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:deroceras_reticulatum",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:dialeurodes_citri",
+"finita": true
+},
+{
+"img": "c1fa1ba2b.webp",
+"head": "pest",
+"label": "inat:diaphorina_citri",
+"name": "Psilla asiatica degli agrumi (Diaphorina citri, vettore del greening, da quarantena)",
+"plant": "agrumi",
+"vista": "ninfa",
+"credit": "(c) Ron Matsumoto, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/7149359",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:diaphorina_citri",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:drosophila_suzukii",
+"finita": true
+},
+{
+"img": "ca9af96cf.webp",
+"head": "pest",
+"label": "inat:dryocosmus_kuriphilus",
+"name": "Cinipide galligeno del castagno",
+"plant": "castagno",
+"vista": "danno",
+"credit": "(c) Jose Castro, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/310509643",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c5fc7daab.webp",
+"head": "pest",
+"label": "inat:dryocosmus_kuriphilus",
+"name": "Cinipide galligeno del castagno",
+"plant": "castagno",
+"vista": "danno",
+"credit": "(c) Andy Deans, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/28249543",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:dryocosmus_kuriphilus",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:dysaphis_plantaginea",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:empoasca_vitis",
+"finita": true
+},
+{
+"img": "c9814ddbc.webp",
+"head": "pest",
+"label": "inat:epitrix",
+"name": "Altiche della patata (Epitrix)",
+"plant": "pomodoro",
+"vista": "danno",
+"credit": "(c) Sir Rattius III, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/381988941",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:epitrix",
+"finita": true
+},
+{
+"img": "ca203923c.webp",
+"head": "pest",
+"label": "inat:eriophyes_pyri",
+"name": "Eriofide vescicoloso del pero (Eriophyes pyri)",
+"plant": "melo",
+"vista": "danno",
+"credit": "(c) Denis Ivanov, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/50383742",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "ca440e577.webp",
+"head": "pest",
+"label": "inat:eriophyes_pyri",
+"name": "Eriofide vescicoloso del pero (Eriophyes pyri)",
+"plant": "melo",
+"vista": "danno",
+"credit": "(c) Анна Мостовая, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/416701950",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:eriophyes_pyri",
+"finita": true
+},
+{
+"img": "c9c40fe33.webp",
+"head": "pest",
+"label": "inat:eriosoma_lanigerum",
+"name": "Afide lanigero del melo",
+"plant": "melo",
+"vista": "adulto",
+"credit": "(c) sophoclesm, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/398737220",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:eriosoma_lanigerum",
+"finita": true
+},
+{
+"img": "c67e9ab85.webp",
+"head": "pest",
+"label": "inat:euphyllura_olivina",
+"name": "Cotonello dell'olivo",
+"plant": "olivo",
+"vista": "ninfa",
+"credit": "(c) Charcos Companhia, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/103948451",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:euphyllura_olivina",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:eupoecilia_ambiguella",
+"finita": true
+},
+{
+"img": "cc7689835.webp",
+"head": "pest",
+"label": "inat:forficula_auricularia",
+"name": "Forficola (Forficula auricularia)",
+"plant": "pesco",
+"vista": "uova",
+"credit": "(c) Diego González Dopico, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/329130206",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "cadcb23b8.webp",
+"head": "pest",
+"label": "inat:forficula_auricularia",
+"name": "Forficola (Forficula auricularia)",
+"plant": "pesco",
+"vista": "ninfa",
+"credit": "(c) Gaia Lucia M., some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/282823312",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "c454c70da.webp",
+"head": "pest",
+"label": "inat:forficula_auricularia",
+"name": "Forficola (Forficula auricularia)",
+"plant": "pesco",
+"vista": "ninfa",
+"credit": "(c) Francesco R, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/197974339",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "c8ce50c59.webp",
+"head": "pest",
+"label": "inat:forficula_auricularia",
+"name": "Forficola (Forficula auricularia)",
+"plant": "pesco",
+"vista": "adulto",
+"credit": "(c) Adrienne van den Beemt, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/405560725",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:forficula_auricularia",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:frankliniella_occidentalis",
+"finita": true
+},
+{
+"img": "c07009325.webp",
+"head": "pest",
+"label": "inat:gonocerus_acuteangulatus",
+"name": "Cimice del nocciolo (Gonocerus acuteangulatus)",
+"plant": "pesco",
+"vista": "uova",
+"credit": "(c) Lars Willighagen, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/286399145",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:gonocerus_acuteangulatus",
+"finita": true
+},
+{
+"img": "c9c55d0a5.webp",
+"head": "pest",
+"label": "inat:grapholita_funebrana",
+"name": "Cidia del susino (Grapholita funebrana)",
+"plant": "pesco",
+"vista": "danno",
+"credit": "(c) Fyodor Pudovikov, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/399898563",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:grapholita_funebrana",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:grapholita_molesta",
+"finita": true
+},
+{
+"img": "c3ef94505.webp",
+"head": "pest",
+"label": "inat:halyomorpha_halys",
+"name": "Cimice asiatica",
+"plant": "pesco",
+"vista": "uova",
+"credit": "(c) Valentina, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/31945556",
+"sud": 1,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:halyomorpha_halys",
+"finita": true
+},
+{
+"img": "c86a0c5d4.webp",
+"head": "pest",
+"label": "inat:helicoverpa_armigera",
+"name": "Nottua del pomodoro",
+"plant": "pomodoro",
+"vista": "pupa",
+"credit": "(c) David Akers, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/105301185",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "caf82b508.webp",
+"head": "pest",
+"label": "inat:helicoverpa_armigera",
+"name": "Nottua del pomodoro",
+"plant": "pomodoro",
+"vista": "pupa",
+"credit": "(c) Mohammad Marafi, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/91788393",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c7b62be35.webp",
+"head": "pest",
+"label": "inat:helicoverpa_armigera",
+"name": "Nottua del pomodoro",
+"plant": "pomodoro",
+"vista": "danno",
+"credit": "(c) faluke, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/134771273",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:helicoverpa_armigera",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:hoplocampa_flava",
+"finita": true
+},
+{
+"img": "c84664eb7.webp",
+"head": "pest",
+"label": "inat:hyalopterus_pruni",
+"name": "Afide farinoso del susino",
+"plant": "pesco",
+"vista": "ninfa",
+"credit": "(c) portioid, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/6719905",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c2469abe8.webp",
+"head": "pest",
+"label": "inat:hyalopterus_pruni",
+"name": "Afide farinoso del susino",
+"plant": "pesco",
+"vista": "colonia",
+"credit": "(c) Tamás Klózer, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/186513840",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:hyalopterus_pruni",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:hylesinus_oleiperda",
+"finita": true
+},
+{
+"img": "c36790302.webp",
+"head": "pest",
+"label": "inat:icerya_purchasi",
+"name": "Cocciniglia cotonosa australiana (Icerya purchasi)",
+"plant": "agrumi",
+"vista": "uova",
+"credit": "(c) grinnin, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/414465672",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "cf5bfcc25.webp",
+"head": "pest",
+"label": "inat:icerya_purchasi",
+"name": "Cocciniglia cotonosa australiana (Icerya purchasi)",
+"plant": "agrumi",
+"vista": "ninfa",
+"credit": "(c) brunoparisotto, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/160599776",
+"sud": 1,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:icerya_purchasi",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:jacobiasca_lybica",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:lepidosaphes_beckii",
+"finita": true
+},
+{
+"img": "caf670b86.webp",
+"head": "pest",
+"label": "inat:leptinotarsa_decemlineata",
+"name": "Dorifora della patata",
+"plant": "pomodoro",
+"vista": "uova",
+"credit": "(c) Andrea Peterlongo, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/46409943",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "c75c8591a.webp",
+"head": "pest",
+"label": "inat:leptinotarsa_decemlineata",
+"name": "Dorifora della patata",
+"plant": "pomodoro",
+"vista": "larva",
+"credit": "(c) Martín García Vázquez, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/383718913",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c06de95a5.webp",
+"head": "pest",
+"label": "inat:leptinotarsa_decemlineata",
+"name": "Dorifora della patata",
+"plant": "pomodoro",
+"vista": "adulto",
+"credit": "(c) charliekilo520, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/219137259",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c270edb4a.webp",
+"head": "pest",
+"label": "inat:leptinotarsa_decemlineata",
+"name": "Dorifora della patata",
+"plant": "pomodoro",
+"vista": "adulto",
+"credit": "(c) Artem Petrov, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/295705668",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "ca8ac08ed.webp",
+"head": "pest",
+"label": "inat:leptinotarsa_decemlineata",
+"name": "Dorifora della patata",
+"plant": "pomodoro",
+"vista": "adulto",
+"credit": "(c) bb, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/290429698",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c1435279b.webp",
+"head": "pest",
+"label": "inat:leptinotarsa_decemlineata",
+"name": "Dorifora della patata",
+"plant": "pomodoro",
+"vista": "adulto",
+"credit": "(c) Michal Maňas, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/289285785",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:leptinotarsa_decemlineata",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:leucoptera_malifoliella",
+"finita": true
+},
+{
+"img": "c5570f14c.webp",
+"head": "pest",
+"label": "inat:lichtensia_viburni",
+"name": "Cocciniglia del viburno sull'olivo (Lichtensia viburni)",
+"plant": "olivo",
+"vista": "adulto",
+"credit": "(c) Σάββας Ζαφειρίου (Savvas Zafeiriou), some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/39412758",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:lichtensia_viburni",
+"finita": true
+},
+{
+"img": "c26ec9ef1.webp",
+"head": "pest",
+"label": "inat:linepithema_humile",
+"name": "Formica argentina (Linepithema humile)",
+"plant": "agrumi",
+"vista": "uova",
+"credit": "(c) A Rocha Portugal, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/283104251",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "cab8e9108.webp",
+"head": "pest",
+"label": "inat:linepithema_humile",
+"name": "Formica argentina (Linepithema humile)",
+"plant": "agrumi",
+"vista": "uova",
+"credit": "(c) TeamTzibim, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/329833395",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:linepithema_humile",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:liothrips_oleae",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:liriomyza_huidobrensis",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:liriomyza_trifolii",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:lobesia_botrana",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:macrosiphum_euphorbiae",
+"finita": true
+},
+{
+"img": "cb86a0b59.webp",
+"head": "pest",
+"label": "inat:mamestra_brassicae",
+"name": "Nottua del cavolo (Mamestra brassicae)",
+"plant": "cavolo",
+"vista": "uova",
+"credit": "(c) Tina Ellegaard Poulsen, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/310258111",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c79f47a67.webp",
+"head": "pest",
+"label": "inat:mamestra_brassicae",
+"name": "Nottua del cavolo (Mamestra brassicae)",
+"plant": "cavolo",
+"vista": "larva",
+"credit": "(c) Bonardi Carlo, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/337933076",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "c974b6955.webp",
+"head": "pest",
+"label": "inat:mamestra_brassicae",
+"name": "Nottua del cavolo (Mamestra brassicae)",
+"plant": "cavolo",
+"vista": "larva",
+"credit": "(c) Charmant Christian, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/98796745",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:mamestra_brassicae",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:metcalfa_pruinosa",
+"finita": true
+},
+{
+"img": "caffd8db6.webp",
+"head": "pest",
+"label": "inat:monosteira_unicostata",
+"name": "Cimicetta del mandorlo (Monosteira unicostata)",
+"plant": "pesco",
+"vista": "ninfa",
+"credit": "(c) hino, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/390054600",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c5dd185d1.webp",
+"head": "pest",
+"label": "inat:monosteira_unicostata",
+"name": "Cimicetta del mandorlo (Monosteira unicostata)",
+"plant": "pesco",
+"vista": "ninfa",
+"credit": "(c) loreline_s, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/396163425",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c163deadb.webp",
+"head": "pest",
+"label": "inat:monosteira_unicostata",
+"name": "Cimicetta del mandorlo (Monosteira unicostata)",
+"plant": "pesco",
+"vista": "danno",
+"credit": "(c) Pedro Antonio Lázaro Molinero, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/188870008",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c558c299a.webp",
+"head": "pest",
+"label": "inat:monosteira_unicostata",
+"name": "Cimicetta del mandorlo (Monosteira unicostata)",
+"plant": "pesco",
+"vista": "danno",
+"credit": "(c) Pedro Antonio Lázaro Molinero, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/188870016",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:monosteira_unicostata",
+"finita": true
+},
+{
+"img": "cbfc7e132.webp",
+"head": "pest",
+"label": "inat:myzus_cerasi",
+"name": "Afide nero del ciliegio (Myzus cerasi)",
+"plant": "pesco",
+"vista": "danno",
+"credit": "(c) Sten van Houwelingen, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/288516533",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "cf751356f.webp",
+"head": "pest",
+"label": "inat:myzus_cerasi",
+"name": "Afide nero del ciliegio (Myzus cerasi)",
+"plant": "pesco",
+"vista": "adulto",
+"credit": "(c) Stephen Luk, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/87607295",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:myzus_cerasi",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:myzus_persicae",
+"finita": true
+},
+{
+"img": "c1f59fc5d.webp",
+"head": "pest",
+"label": "inat:nezara_viridula",
+"name": "Cimice verde",
+"plant": "pomodoro",
+"vista": "uova",
+"credit": "(c) Monica, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/32168153",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "cfaed8c37.webp",
+"head": "pest",
+"label": "inat:nezara_viridula",
+"name": "Cimice verde",
+"plant": "pomodoro",
+"vista": "uova",
+"credit": "(c) Stefano Vaninetti, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/173923612",
+"sud": 1,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:nezara_viridula",
+"finita": true
+},
+{
+"img": "c915453a0.webp",
+"head": "pest",
+"label": "inat:orgyia_antiqua",
+"name": "Orgia (Orgyia antiqua)",
+"plant": "melo",
+"vista": "pupa",
+"credit": "(c) Flor Susana, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/102723413",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c5f9c6fdb.webp",
+"head": "pest",
+"label": "inat:orgyia_antiqua",
+"name": "Orgia (Orgyia antiqua)",
+"plant": "melo",
+"vista": "larva",
+"credit": "(c) Paweł, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/394188281",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c35b1866b.webp",
+"head": "pest",
+"label": "inat:orgyia_antiqua",
+"name": "Orgia (Orgyia antiqua)",
+"plant": "melo",
+"vista": "larva",
+"credit": "(c) vanyathegentle, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/390816889",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:orgyia_antiqua",
+"finita": true
+},
+{
+"img": "cf7c5754c.webp",
+"head": "pest",
+"label": "inat:ostrinia_nubilalis",
+"name": "Piralide del mais (Ostrinia nubilalis)",
+"plant": "pomodoro",
+"vista": "larva",
+"credit": "(c) mich8, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/32632453",
+"sud": 1,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:ostrinia_nubilalis",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:otiorhynchus_cribricollis",
+"finita": true
+},
+{
+"img": "c785d810c.webp",
+"head": "pest",
+"label": "inat:palomena_prasina",
+"name": "Cimice verde dei boschi (Palomena prasina)",
+"plant": "pesco",
+"vista": "uova",
+"credit": "(c) Enrico Gabrielli, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/132525393",
+"sud": 1,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:palomena_prasina",
+"finita": true
+},
+{
+"img": "c8ec14538.webp",
+"head": "pest",
+"label": "inat:palpita_vitrealis",
+"name": "Margaronia",
+"plant": "olivo",
+"vista": "larva",
+"credit": "(c) brudermann, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/249655855",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c7d832dfe.webp",
+"head": "pest",
+"label": "inat:palpita_vitrealis",
+"name": "Margaronia",
+"plant": "olivo",
+"vista": "pupa",
+"credit": "(c) sabine-g, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/247153728",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:palpita_vitrealis",
+"finita": true
+},
+{
+"img": "c45b8dcce.webp",
+"head": "pest",
+"label": "inat:pandemis_cerasana",
+"name": "Pandemis (Pandemis cerasana)",
+"plant": "melo",
+"vista": "larva",
+"credit": "(c) Kit Law, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/194286165",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c6d855c44.webp",
+"head": "pest",
+"label": "inat:pandemis_cerasana",
+"name": "Pandemis (Pandemis cerasana)",
+"plant": "melo",
+"vista": "larva",
+"credit": "(c) Bøje Rauff, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/365649842",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:pandemis_cerasana",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:panonychus_citri",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:panonychus_ulmi",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:parlatoria_oleae",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:philaenus_spumarius",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:phloeotribus_scarabaeoides",
+"finita": true
+},
+{
+"img": "c05a9b24b.webp",
+"head": "pest",
+"label": "inat:phthorimaea_absoluta",
+"name": "Tignola del pomodoro (Tuta absoluta)",
+"plant": "pomodoro",
+"vista": "danno",
+"credit": "(c) Sally Adam, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/331291296",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:phthorimaea_absoluta",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:phthorimaea_operculella",
+"finita": true
+},
+{
+"img": "cfc9e2a71.webp",
+"head": "pest",
+"label": "inat:phyllocnistis_citrella",
+"name": "Minatrice serpentina degli agrumi (Phyllocnistis citrella)",
+"plant": "agrumi",
+"vista": "pupa",
+"credit": "(c) eyeo, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/260971296",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "cf9ad6ad5.webp",
+"head": "pest",
+"label": "inat:phyllocnistis_citrella",
+"name": "Minatrice serpentina degli agrumi (Phyllocnistis citrella)",
+"plant": "agrumi",
+"vista": "adulto",
+"credit": "(c) Yi-Shan Zhao, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/175367177",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:phyllocnistis_citrella",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:phyllonorycter_blancardella",
+"finita": true
+},
+{
+"img": "c29cabda8.webp",
+"head": "pest",
+"label": "inat:phyllotreta",
+"name": "Altiche delle crucifere (Phyllotreta)",
+"plant": "cavolo",
+"vista": "adulto",
+"credit": "(c) Juan, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/172371365",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c874c0b11.webp",
+"head": "pest",
+"label": "inat:phyllotreta",
+"name": "Altiche delle crucifere (Phyllotreta)",
+"plant": "cavolo",
+"vista": "adulto",
+"credit": "(c) tinso, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/366093754",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:phyllotreta",
+"finita": true
+},
+{
+"img": "cfe857ddb.webp",
+"head": "pest",
+"label": "inat:pieris_brassicae",
+"name": "Cavolaia (Pieris brassicae)",
+"plant": "cavolo",
+"vista": "uova",
+"credit": "(c) bracchettogiallo, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/41901811",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "c228c9fab.webp",
+"head": "pest",
+"label": "inat:pieris_brassicae",
+"name": "Cavolaia (Pieris brassicae)",
+"plant": "cavolo",
+"vista": "uova",
+"credit": "(c) diegoreggianti, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/137715489",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "c3b127433.webp",
+"head": "pest",
+"label": "inat:pieris_brassicae",
+"name": "Cavolaia (Pieris brassicae)",
+"plant": "cavolo",
+"vista": "pupa",
+"credit": "(c) Filippo, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/146690962",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "c65baf9b0.webp",
+"head": "pest",
+"label": "inat:pieris_brassicae",
+"name": "Cavolaia (Pieris brassicae)",
+"plant": "cavolo",
+"vista": "larva",
+"credit": "(c) Arthur, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/308659291",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c2280fede.webp",
+"head": "pest",
+"label": "inat:pieris_brassicae",
+"name": "Cavolaia (Pieris brassicae)",
+"plant": "cavolo",
+"vista": "larva",
+"credit": "(c) hoveactually, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/233058408",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:pieris_brassicae",
+"finita": true
+},
+{
+"img": "c07800839.webp",
+"head": "pest",
+"label": "inat:planococcus_citri",
+"name": "Cotonello degli agrumi",
+"plant": "agrumi",
+"vista": "adulto",
+"credit": "(c) Ernesto “Estuary”, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/233431829",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:planococcus_citri",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:planococcus_ficus",
+"finita": true
+},
+{
+"img": "ca310bc4e.webp",
+"head": "pest",
+"label": "inat:plutella_xylostella",
+"name": "Tignola delle crucifere (Plutella xylostella)",
+"plant": "cavolo",
+"vista": "larva",
+"credit": "no rights reserved, iNaturalist",
+"obs": "https://www.inaturalist.org/observations/70568424",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c222f09c8.webp",
+"head": "pest",
+"label": "inat:plutella_xylostella",
+"name": "Tignola delle crucifere (Plutella xylostella)",
+"plant": "cavolo",
+"vista": "larva",
+"credit": "no rights reserved, iNaturalist",
+"obs": "https://www.inaturalist.org/observations/246283325",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c65385662.webp",
+"head": "pest",
+"label": "inat:plutella_xylostella",
+"name": "Tignola delle crucifere (Plutella xylostella)",
+"plant": "cavolo",
+"vista": "larva",
+"credit": "(c) augochlora, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/226334823",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c1632b883.webp",
+"head": "pest",
+"label": "inat:plutella_xylostella",
+"name": "Tignola delle crucifere (Plutella xylostella)",
+"plant": "cavolo",
+"vista": "pupa",
+"credit": "(c) botswanabugs, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/65583129",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "cee3097b0.webp",
+"head": "pest",
+"label": "inat:plutella_xylostella",
+"name": "Tignola delle crucifere (Plutella xylostella)",
+"plant": "cavolo",
+"vista": "danno",
+"credit": "(c) Erika Mitchell, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/104683492",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:plutella_xylostella",
+"finita": true
+},
+{
+"img": "cc021eaf0.webp",
+"head": "pest",
+"label": "inat:popillia_japonica",
+"name": "Coleottero giapponese (Popillia japonica, da quarantena)",
+"plant": "vite",
+"vista": "uova",
+"credit": "(c) Emmett Collins-Sussman, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/88722075",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c9eaef186.webp",
+"head": "pest",
+"label": "inat:popillia_japonica",
+"name": "Coleottero giapponese (Popillia japonica, da quarantena)",
+"plant": "vite",
+"vista": "larva",
+"credit": "(c) valagroter, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/42739878",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "cfe948f8f.webp",
+"head": "pest",
+"label": "inat:popillia_japonica",
+"name": "Coleottero giapponese (Popillia japonica, da quarantena)",
+"plant": "vite",
+"vista": "larva",
+"credit": "(c) Mila C., some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/141218990",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "ccf0d9272.webp",
+"head": "pest",
+"label": "inat:popillia_japonica",
+"name": "Coleottero giapponese (Popillia japonica, da quarantena)",
+"plant": "vite",
+"vista": "danno",
+"credit": "(c) Cristiano Citterio, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/298729266",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "cf1b31068.webp",
+"head": "pest",
+"label": "inat:popillia_japonica",
+"name": "Coleottero giapponese (Popillia japonica, da quarantena)",
+"plant": "vite",
+"vista": "adulto",
+"credit": "(c) Cristiano Citterio, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/295645407",
+"sud": 1,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:popillia_japonica",
+"finita": true
+},
+{
+"img": "c7ec2278d.webp",
+"head": "pest",
+"label": "inat:prays_oleae",
+"name": "Tignola dell'olivo",
+"plant": "olivo",
+"vista": "danno",
+"credit": "(c) MrShentz, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/245419531",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:prays_oleae",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:pseudaulacaspis_pentagona",
+"finita": true
+},
+{
+"img": "c419e7dd8.webp",
+"head": "pest",
+"label": "inat:rhagoletis_cerasi",
+"name": "Mosca delle ciliegie",
+"plant": "pesco",
+"vista": "larva",
+"credit": "no rights reserved, iNaturalist",
+"obs": "https://www.inaturalist.org/observations/220239912",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:rhagoletis_cerasi",
+"finita": true
+},
+{
+"img": "c21055b90.webp",
+"head": "pest",
+"label": "inat:rhynchophorus_ferrugineus",
+"name": "Punteruolo rosso delle palme",
+"plant": "palme",
+"vista": "larva",
+"credit": "(c) Luigi Ragusa, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/140759468",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "c5687dcb7.webp",
+"head": "pest",
+"label": "inat:rhynchophorus_ferrugineus",
+"name": "Punteruolo rosso delle palme",
+"plant": "palme",
+"vista": "larva",
+"credit": "(c) Katja Schulz, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/95461",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c80bfff6a.webp",
+"head": "pest",
+"label": "inat:rhynchophorus_ferrugineus",
+"name": "Punteruolo rosso delle palme",
+"plant": "palme",
+"vista": "pupa",
+"credit": "(c) Suzan James, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/8825128",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:rhynchophorus_ferrugineus",
+"finita": true
+},
+{
+"img": "cbc7a32c3.webp",
+"head": "pest",
+"label": "inat:saissetia_oleae",
+"name": "Cocciniglia mezzo grano di pepe",
+"plant": "olivo",
+"vista": "ninfa",
+"credit": "(c) Grey Smith, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/293497215",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:saissetia_oleae",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:scaphoideus_titanus",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:scolytus_rugulosus",
+"finita": true
+},
+{
+"img": "c68a3298e.webp",
+"head": "pest",
+"label": "inat:spodoptera_exigua",
+"name": "Nottua piccola (Spodoptera exigua)",
+"plant": "pomodoro",
+"vista": "larva",
+"credit": "(c) portioid, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/72005065",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "ce382ef4f.webp",
+"head": "pest",
+"label": "inat:spodoptera_exigua",
+"name": "Nottua piccola (Spodoptera exigua)",
+"plant": "pomodoro",
+"vista": "larva",
+"credit": "(c) drukru, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/337563504",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "cca6dd469.webp",
+"head": "pest",
+"label": "inat:spodoptera_exigua",
+"name": "Nottua piccola (Spodoptera exigua)",
+"plant": "pomodoro",
+"vista": "pupa",
+"credit": "(c) portioid, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/72005066",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:spodoptera_exigua",
+"finita": true
+},
+{
+"img": "c64f75f92.webp",
+"head": "pest",
+"label": "inat:spodoptera_frugiperda",
+"name": "Nottua americana del mais (Spodoptera frugiperda, da quarantena)",
+"plant": "pomodoro",
+"vista": "uova",
+"credit": "(c) Big Papa Ollie, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/414795611",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "cc3486e55.webp",
+"head": "pest",
+"label": "inat:spodoptera_frugiperda",
+"name": "Nottua americana del mais (Spodoptera frugiperda, da quarantena)",
+"plant": "pomodoro",
+"vista": "uova",
+"credit": "(c) madalynrogers, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/309126375",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:spodoptera_frugiperda",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:spodoptera_littoralis",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:tetranychus_urticae",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:thrips_tabaci",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:toxoptera_aurantii",
+"finita": true
+},
+{
+"img": "c0a58b131.webp",
+"head": "pest",
+"label": "inat:trialeurodes_vaporariorum",
+"name": "Mosca bianca delle serre (Trialeurodes vaporariorum)",
+"plant": "pomodoro",
+"vista": "ninfa",
+"credit": "(c) Jean Suplick, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/220294884",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c88bfe6cf.webp",
+"head": "pest",
+"label": "inat:trialeurodes_vaporariorum",
+"name": "Mosca bianca delle serre (Trialeurodes vaporariorum)",
+"plant": "pomodoro",
+"vista": "ninfa",
+"credit": "(c) Graeme Rigg, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/176910549",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:trialeurodes_vaporariorum",
+"finita": true
+},
+{
+"head": "pest",
+"label": "inat:trioza_erytreae",
+"finita": true
+},
+{
+"img": "ce3ab7615.webp",
+"head": "pest",
+"label": "inat:udea_ferrugalis",
+"name": "Piralide delle orticole (Udea ferrugalis)",
+"plant": "pomodoro",
+"vista": "larva",
+"credit": "(c) brudermann, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/183694104",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c1a6dd237.webp",
+"head": "pest",
+"label": "inat:udea_ferrugalis",
+"name": "Piralide delle orticole (Udea ferrugalis)",
+"plant": "pomodoro",
+"vista": "adulto",
+"credit": "(c) Tobias Gratzer, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/264303830",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c5fc48f09.webp",
+"head": "pest",
+"label": "inat:udea_ferrugalis",
+"name": "Piralide delle orticole (Udea ferrugalis)",
+"plant": "pomodoro",
+"vista": "pupa",
+"credit": "(c) Brad Hean, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/326223198",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:udea_ferrugalis",
+"finita": true
+},
+{
+"img": "cc5178882.webp",
+"head": "pest",
+"label": "inat:zeuzera_pyrina",
+"name": "Rodilegno giallo",
+"plant": "olivo",
+"vista": "uova",
+"credit": "(c) Mehmet Çelik, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/155366937",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c160c75bb.webp",
+"head": "pest",
+"label": "inat:zeuzera_pyrina",
+"name": "Rodilegno giallo",
+"plant": "olivo",
+"vista": "pupa",
+"credit": "(c) Csaba Béla Eötvös, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/284736360",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "cf873a88b.webp",
+"head": "pest",
+"label": "inat:zeuzera_pyrina",
+"name": "Rodilegno giallo",
+"plant": "olivo",
+"vista": "pupa",
+"credit": "(c) c Martinez, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/163765287",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "pest",
+"label": "inat:zeuzera_pyrina",
+"finita": true
+},
+{
+"head": "plant",
+"label": "actinidia_chinensis",
+"finita": true
+},
+{
+"img": "c1a51799a.webp",
+"head": "plant",
+"label": "allium_cepa_tropea",
+"name": "Cipolla rossa di Tropea",
+"plant": "allium_cepa_tropea",
+"vista": "fiore",
+"credit": "(c) Marco Grandis, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/136246497",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "cb4ac5f2b.webp",
+"head": "plant",
+"label": "allium_cepa_tropea",
+"name": "Cipolla rossa di Tropea",
+"plant": "allium_cepa_tropea",
+"vista": "fiore",
+"credit": "(c) Abdulnaser Abdulkarim, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/279203620",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "ca6fabf3e.webp",
+"head": "plant",
+"label": "allium_cepa_tropea",
+"name": "Cipolla rossa di Tropea",
+"plant": "allium_cepa_tropea",
+"vista": "frutto",
+"credit": "(c) Martin Hoffmann, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/383546038",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "ca6dc0d09.webp",
+"head": "plant",
+"label": "allium_cepa_tropea",
+"name": "Cipolla rossa di Tropea",
+"plant": "allium_cepa_tropea",
+"vista": "frutto",
+"credit": "(c) Лях Анастасия, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/173167733",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "cb9fe36f4.webp",
+"head": "plant",
+"label": "allium_cepa_tropea",
+"name": "Cipolla rossa di Tropea",
+"plant": "allium_cepa_tropea",
+"vista": "radice o tubero",
+"credit": "(c) petitcrabe, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/198413599",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c0207d3f3.webp",
+"head": "plant",
+"label": "allium_cepa_tropea",
+"name": "Cipolla rossa di Tropea",
+"plant": "allium_cepa_tropea",
+"vista": "fiore",
+"credit": "(c) Steve Parr, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/338435885",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "plant",
+"label": "allium_cepa_tropea",
+"finita": true
+},
+{
+"img": "cc633e07b.webp",
+"head": "plant",
+"label": "altro:lampone",
+"name": "Lampone",
+"plant": "altro:lampone",
+"vista": "fiore",
+"credit": "(c) paddeladdi, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/106196020",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "c0a1ff1f6.webp",
+"head": "plant",
+"label": "altro:lampone",
+"name": "Lampone",
+"plant": "altro:lampone",
+"vista": "fiore",
+"credit": "(c) Francesco Santoro, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/169818823",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "cf7b0f072.webp",
+"head": "plant",
+"label": "altro:lampone",
+"name": "Lampone",
+"plant": "altro:lampone",
+"vista": "frutto",
+"credit": "(c) Massimo Tabone, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/93251204",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "c15ff5dfb.webp",
+"head": "plant",
+"label": "altro:lampone",
+"name": "Lampone",
+"plant": "altro:lampone",
+"vista": "frutto",
+"credit": "(c) Federico Matranga, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/392390551",
+"sud": 1,
+"verificata": true
+},
+{
+"head": "plant",
+"label": "altro:lampone",
+"finita": true
+},
+{
+"img": "c2a628bcd.webp",
+"head": "plant",
+"label": "altro:mirtillo",
+"name": "Mirtillo",
+"plant": "altro:mirtillo",
+"vista": "fiore",
+"credit": "(c) Nate Hartley, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/74952201",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c6fbdfa5a.webp",
+"head": "plant",
+"label": "altro:mirtillo",
+"name": "Mirtillo",
+"plant": "altro:mirtillo",
+"vista": "fiore",
+"credit": "(c) Ken Chamberlain, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/22831370",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "cc46c3f38.webp",
+"head": "plant",
+"label": "altro:mirtillo",
+"name": "Mirtillo",
+"plant": "altro:mirtillo",
+"vista": "frutto",
+"credit": "(c) Alan Wells, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/228074357",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c0d44270d.webp",
+"head": "plant",
+"label": "altro:mirtillo",
+"name": "Mirtillo",
+"plant": "altro:mirtillo",
+"vista": "frutto",
+"credit": "(c) Tom Scavo, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/180422226",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "plant",
+"label": "altro:mirtillo",
+"finita": true
+},
+{
+"img": "c8cf65025.webp",
+"head": "plant",
+"label": "altro:soia",
+"name": "Soia",
+"plant": "altro:soia",
+"vista": "fiore",
+"credit": "(c) Christopher David Benda, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/183297447",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c090f6b72.webp",
+"head": "plant",
+"label": "altro:soia",
+"name": "Soia",
+"plant": "altro:soia",
+"vista": "fiore",
+"credit": "no rights reserved, iNaturalist",
+"obs": "https://www.inaturalist.org/observations/18531320",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c368778ee.webp",
+"head": "plant",
+"label": "altro:soia",
+"name": "Soia",
+"plant": "altro:soia",
+"vista": "frutto",
+"credit": "(c) castle_pendragon, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/318355658",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c85834733.webp",
+"head": "plant",
+"label": "altro:soia",
+"name": "Soia",
+"plant": "altro:soia",
+"vista": "pianta intera",
+"credit": "(c) cassi saari, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/16675897",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "cfea101c0.webp",
+"head": "plant",
+"label": "altro:soia",
+"name": "Soia",
+"plant": "altro:soia",
+"vista": "pianta intera",
+"credit": "(c) avery oldenkamp, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/399416465",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "plant",
+"label": "altro:soia",
+"finita": true
+},
+{
+"img": "c00d506fb.webp",
+"head": "plant",
+"label": "brassica_oleracea_italica",
+"name": "Broccolo",
+"plant": "brassica_oleracea_italica",
+"vista": "fiore",
+"credit": "(c) giubbe verdi Manu, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/11017702",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "c504b5d6c.webp",
+"head": "plant",
+"label": "brassica_oleracea_italica",
+"name": "Broccolo",
+"plant": "brassica_oleracea_italica",
+"vista": "frutto",
+"credit": "(c) mircogruppi, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/222740972",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "c1eb9773f.webp",
+"head": "plant",
+"label": "brassica_oleracea_italica",
+"name": "Broccolo",
+"plant": "brassica_oleracea_italica",
+"vista": "piantina",
+"credit": "(c) nebrooks, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/257245396",
+"sud": 1,
+"verificata": true
+},
+{
+"head": "plant",
+"label": "brassica_oleracea_italica",
+"finita": true
+},
+{
+"img": "cb4b12b8d.webp",
+"head": "plant",
+"label": "capsicum_annuum",
+"name": "Peperone",
+"plant": "capsicum_annuum",
+"vista": "fiore",
+"credit": "(c) plantperson7654, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/216939790",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "plant",
+"label": "capsicum_annuum",
+"finita": true
+},
+{
+"head": "plant",
+"label": "citrus_limon",
+"finita": true
+},
+{
+"head": "plant",
+"label": "citrus_reticulata",
+"finita": true
+},
+{
+"img": "cc1829a50.webp",
+"head": "plant",
+"label": "corylus_avellana",
+"name": "Nocciolo",
+"plant": "corylus_avellana",
+"vista": "tronco",
+"credit": "(c) Paola Casale, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/5499447",
+"sud": 1,
+"verificata": true
+},
+{
+"head": "plant",
+"label": "corylus_avellana",
+"finita": true
+},
+{
+"head": "plant",
+"label": "cucurbita_pepo",
+"finita": true
+},
+{
+"img": "cb711538a.webp",
+"head": "plant",
+"label": "cynara_cardunculus",
+"name": "Carciofo",
+"plant": "cynara_cardunculus",
+"vista": "frutto",
+"credit": "(c) Kyle Eaton, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/104833336",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "plant",
+"label": "cynara_cardunculus",
+"finita": true
+},
+{
+"img": "c448a63e2.webp",
+"head": "plant",
+"label": "ficus_carica",
+"name": "Fico",
+"plant": "ficus_carica",
+"vista": "frutto",
+"credit": "(c) catia79, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/360828212",
+"sud": 1,
+"verificata": true
+},
+{
+"head": "plant",
+"label": "ficus_carica",
+"finita": true
+},
+{
+"img": "cddcb71a5.webp",
+"head": "plant",
+"label": "fragaria_ananassa",
+"name": "Fragola",
+"plant": "fragaria_ananassa",
+"vista": "fiore",
+"credit": "(c) carrievaughn, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/74610862",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c7795ba87.webp",
+"head": "plant",
+"label": "fragaria_ananassa",
+"name": "Fragola",
+"plant": "fragaria_ananassa",
+"vista": "fiore",
+"credit": "(c) Марина Горбунова-Ëлкина, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/21660913",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "cc5ea318b.webp",
+"head": "plant",
+"label": "fragaria_ananassa",
+"name": "Fragola",
+"plant": "fragaria_ananassa",
+"vista": "frutto",
+"credit": "(c) Jane, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/120829012",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "cfb27ae25.webp",
+"head": "plant",
+"label": "fragaria_ananassa",
+"name": "Fragola",
+"plant": "fragaria_ananassa",
+"vista": "frutto",
+"credit": "(c) Raina Akua, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/230548164",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "plant",
+"label": "fragaria_ananassa",
+"finita": true
+},
+{
+"img": "c5ec67972.webp",
+"head": "plant",
+"label": "inat:castanea_sativa",
+"name": "Castagno",
+"plant": "inat:castanea_sativa",
+"vista": "fiore",
+"credit": "(c) martina_89_, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/371168963",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "c3045e359.webp",
+"head": "plant",
+"label": "inat:castanea_sativa",
+"name": "Castagno",
+"plant": "inat:castanea_sativa",
+"vista": "fiore",
+"credit": "(c) olrett, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/123273737",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "cd1f55fee.webp",
+"head": "plant",
+"label": "inat:castanea_sativa",
+"name": "Castagno",
+"plant": "inat:castanea_sativa",
+"vista": "tronco",
+"credit": "(c) Tobias Ferraro, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/302114519",
+"sud": 1,
+"verificata": true
+},
+{
+"head": "plant",
+"label": "inat:castanea_sativa",
+"finita": true
+},
+{
+"head": "plant",
+"label": "inat:citrullus_lanatus",
+"finita": true
+},
+{
+"head": "plant",
+"label": "inat:citrus_medica",
+"finita": true
+},
+{
+"head": "plant",
+"label": "inat:ficus_carica",
+"finita": true
+},
+{
+"img": "c2e9ddbfc.webp",
+"head": "plant",
+"label": "inat:foeniculum_vulgare",
+"name": "Finocchio",
+"plant": "inat:foeniculum_vulgare",
+"vista": "fiore",
+"credit": "(c) Stefano Doglio, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/8916957",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "c7882a975.webp",
+"head": "plant",
+"label": "inat:foeniculum_vulgare",
+"name": "Finocchio",
+"plant": "inat:foeniculum_vulgare",
+"vista": "pianta intera",
+"credit": "(c) Gabriele La Grasta, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/316797320",
+"sud": 1,
+"verificata": true
+},
+{
+"head": "plant",
+"label": "inat:foeniculum_vulgare",
+"finita": true
+},
+{
+"head": "plant",
+"label": "inat:juglans_regia",
+"finita": true
+},
+{
+"img": "c852131bf.webp",
+"head": "plant",
+"label": "inat:prunus_armeniaca",
+"name": "Albicocco",
+"plant": "inat:prunus_armeniaca",
+"vista": "tronco",
+"credit": "(c) mauro_orru, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/411766421",
+"sud": 1,
+"verificata": true
+},
+{
+"head": "plant",
+"label": "inat:prunus_armeniaca",
+"finita": true
+},
+{
+"head": "plant",
+"label": "inat:prunus_domestica",
+"finita": true
+},
+{
+"img": "cf1826838.webp",
+"head": "plant",
+"label": "inat:prunus_dulcis",
+"name": "Mandorlo",
+"plant": "inat:prunus_dulcis",
+"vista": "pianta intera",
+"credit": "(c) bang-berthelsen, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/410051463",
+"sud": 1,
+"verificata": true
+},
+{
+"head": "plant",
+"label": "inat:prunus_dulcis",
+"finita": true
+},
+{
+"head": "plant",
+"label": "inat:punica_granatum",
+"finita": true
+},
+{
+"img": "ce55ae04f.webp",
+"head": "plant",
+"label": "inat:vicia_faba",
+"name": "Fava",
+"plant": "inat:vicia_faba",
+"vista": "frutto",
+"credit": "(c) Samuele Papeschi, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/304706673",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "c1b8a1f17.webp",
+"head": "plant",
+"label": "inat:vicia_faba",
+"name": "Fava",
+"plant": "inat:vicia_faba",
+"vista": "pianta intera",
+"credit": "(c) adele_schittone, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/159513101",
+"sud": 1,
+"verificata": true
+},
+{
+"head": "plant",
+"label": "inat:vicia_faba",
+"finita": true
+},
+{
+"head": "plant",
+"label": "malus_domestica",
+"finita": true
+},
+{
+"img": "c3cd5a712.webp",
+"head": "plant",
+"label": "musa_spp",
+"name": "Banano",
+"plant": "musa_spp",
+"vista": "fiore",
+"credit": "(c) MP Zhou, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/87868500",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "ceca9abe7.webp",
+"head": "plant",
+"label": "musa_spp",
+"name": "Banano",
+"plant": "musa_spp",
+"vista": "frutto",
+"credit": "(c) Mehd Halaouate, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/79634182",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c074d86c6.webp",
+"head": "plant",
+"label": "musa_spp",
+"name": "Banano",
+"plant": "musa_spp",
+"vista": "tronco",
+"credit": "(c) marcdurano, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/194262859",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "plant",
+"label": "musa_spp",
+"finita": true
+},
+{
+"img": "c15e9971c.webp",
+"head": "plant",
+"label": "olea_europaea",
+"name": "Olivo",
+"plant": "olea_europaea",
+"vista": "fiore",
+"credit": "(c) Drepanostoma, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/4486548",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "c7e2fbb59.webp",
+"head": "plant",
+"label": "olea_europaea",
+"name": "Olivo",
+"plant": "olea_europaea",
+"vista": "tronco",
+"credit": "(c) janko_k, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/344150253",
+"sud": 1,
+"verificata": true
+},
+{
+"head": "plant",
+"label": "olea_europaea",
+"finita": true
+},
+{
+"head": "plant",
+"label": "opuntia_ficus_indica",
+"finita": true
+},
+{
+"img": "c90a381f9.webp",
+"head": "plant",
+"label": "prunus_avium",
+"name": "Ciliegio dolce",
+"plant": "prunus_avium",
+"vista": "tronco",
+"credit": "(c) Gabriele La Grasta, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/324290326",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "c8241cd7c.webp",
+"head": "plant",
+"label": "prunus_avium",
+"name": "Ciliegio dolce",
+"plant": "prunus_avium",
+"vista": "tronco",
+"credit": "(c) Giovanni Perico, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/70575812",
+"sud": 1,
+"verificata": true
+},
+{
+"head": "plant",
+"label": "prunus_avium",
+"finita": true
+},
+{
+"img": "c19ef4454.webp",
+"head": "plant",
+"label": "prunus_domestica",
+"name": "Susino",
+"plant": "prunus_domestica",
+"vista": "fiore",
+"credit": "(c) Elio Giacone, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/202636138",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "ca52ed912.webp",
+"head": "plant",
+"label": "prunus_domestica",
+"name": "Susino",
+"plant": "prunus_domestica",
+"vista": "fiore",
+"credit": "(c) Flo, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/343103987",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "plant",
+"label": "prunus_domestica",
+"finita": true
+},
+{
+"head": "plant",
+"label": "prunus_persica",
+"finita": true
+},
+{
+"img": "c0002ef2a.webp",
+"head": "plant",
+"label": "punica_granatum",
+"name": "Melograno",
+"plant": "punica_granatum",
+"vista": "fiore",
+"credit": "(c) Simone, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/282692818",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "c3be31faa.webp",
+"head": "plant",
+"label": "punica_granatum",
+"name": "Melograno",
+"plant": "punica_granatum",
+"vista": "fiore",
+"credit": "(c) Claudio Flamigni, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/164254054",
+"sud": 1,
+"verificata": true
+},
+{
+"head": "plant",
+"label": "punica_granatum",
+"finita": true
+},
+{
+"head": "plant",
+"label": "pyrus_communis",
+"finita": true
+},
+{
+"head": "plant",
+"label": "solanum_lycopersicum",
+"finita": true
+},
+{
+"head": "plant",
+"label": "solanum_melongena",
+"finita": true
+},
+{
+"img": "c9f82a747.webp",
+"head": "plant",
+"label": "solanum_tuberosum",
+"name": "Patata",
+"plant": "solanum_tuberosum",
+"vista": "frutto",
+"credit": "(c) Chris Range, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/294826471",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c4ef08d5e.webp",
+"head": "plant",
+"label": "solanum_tuberosum",
+"name": "Patata",
+"plant": "solanum_tuberosum",
+"vista": "fiore",
+"credit": "(c) Laura, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/256430029",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c41fb19f7.webp",
+"head": "plant",
+"label": "solanum_tuberosum",
+"name": "Patata",
+"plant": "solanum_tuberosum",
+"vista": "piantina",
+"credit": "(c) Anonimous Pug, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/397420337",
+"sud": 1,
+"verificata": true
+},
+{
+"img": "c5a1536ab.webp",
+"head": "plant",
+"label": "solanum_tuberosum",
+"name": "Patata",
+"plant": "solanum_tuberosum",
+"vista": "radice o tubero",
+"credit": "(c) Anonimous Pug, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/371334346",
+"sud": 1,
+"verificata": true
+},
+{
+"head": "plant",
+"label": "solanum_tuberosum",
+"finita": true
+},
+{
+"img": "c65b0098c.webp",
+"head": "plant",
+"label": "vitis_vinifera",
+"name": "Vite",
+"plant": "vitis_vinifera",
+"vista": "fiore",
+"credit": "(c) olrett, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/119716964",
+"sud": 1,
+"verificata": true
+},
+{
+"head": "plant",
+"label": "vitis_vinifera",
+"finita": true
+},
+{
+"img": "c6365f565.webp",
+"head": "plant",
+"label": "zea_mays",
+"name": "Mais",
+"plant": "zea_mays",
+"vista": "frutto",
+"credit": "(c) Karina Oseguera, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/409590955",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c4139114c.webp",
+"head": "plant",
+"label": "zea_mays",
+"name": "Mais",
+"plant": "zea_mays",
+"vista": "frutto",
+"credit": "(c) maiofg, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/247951834",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c2b5e26bb.webp",
+"head": "plant",
+"label": "zea_mays",
+"name": "Mais",
+"plant": "zea_mays",
+"vista": "pianta intera",
+"credit": "no rights reserved, iNaturalist",
+"obs": "https://www.inaturalist.org/observations/334914399",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c762de552.webp",
+"head": "plant",
+"label": "zea_mays",
+"name": "Mais",
+"plant": "zea_mays",
+"vista": "pianta intera",
+"credit": "(c) mafer18gr, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/244041960",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "plant",
+"label": "zea_mays",
+"finita": true
+},
+{
+"head": "disease",
+"label": "eppo:DEUTTR",
+"finita": true
+},
+{
+"head": "disease",
+"label": "eppo:PERODE",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:albugo_candida",
+"finita": true
+},
+{
+"img": "c06681dea.webp",
+"head": "disease",
+"label": "inat:alternaria_solani",
+"name": "Alternariosi del pomodoro",
+"plant": "pomodoro",
+"vista": "frutto",
+"credit": "(c) maricel patino, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/128551488",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "disease",
+"label": "inat:alternaria_solani",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:botrytis_cinerea",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:bremia_lactucae",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:capnodium",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:cercospora_beticola",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:cerotelium_fici",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:colletotrichum",
+"finita": true
+},
+{
+"img": "cd4c71f08.webp",
+"head": "disease",
+"label": "inat:cryphonectria_parasitica",
+"name": "Cancro corticale del castagno",
+"plant": "castagno",
+"vista": "ramo o tronco",
+"credit": "(c) chris buelow, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/417125410",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "ce0b8d73f.webp",
+"head": "disease",
+"label": "inat:cryphonectria_parasitica",
+"name": "Cancro corticale del castagno",
+"plant": "castagno",
+"vista": "ramo o tronco",
+"credit": "(c) Joe Franckiewicz, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/252318079",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "disease",
+"label": "inat:cryphonectria_parasitica",
+"finita": true
+},
+{
+"img": "c23097a50.webp",
+"head": "disease",
+"label": "inat:cucumovirus_cmv",
+"name": "Mosaico del cetriolo (virus CMV, molte orticole)",
+"plant": "pomodoro",
+"vista": "foglia",
+"credit": "(c) Cherie Cornmesser, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/365216662",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "disease",
+"label": "inat:cucumovirus_cmv",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:elsinoe_ampelina",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:emaravirus_fici",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:erwinia_amylovora",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:erysiphe_corylacearum",
+"finita": true
+},
+{
+"img": "ca97c176c.webp",
+"head": "disease",
+"label": "inat:erysiphe_cruciferarum",
+"name": "Oidio delle crucifere",
+"plant": "cavolo",
+"vista": "foglia",
+"credit": "(c) Albert Rainbow, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/376310807",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "disease",
+"label": "inat:erysiphe_cruciferarum",
+"finita": true
+},
+{
+"img": "c65c4e802.webp",
+"head": "disease",
+"label": "inat:erysiphe_necator",
+"name": "Oidio della vite",
+"plant": "vite",
+"vista": "frutto",
+"credit": "(c) Alex Press, some rights reserved (CC BY), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/394783217",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "disease",
+"label": "inat:erysiphe_necator",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:erysiphe_pisi",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:hyaloperonospora_parasitica",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:leveillula_taurica",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:monilinia_fructigena",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:peronospora_viciae",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:phyllosticta_ampelicida",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:phytophthora_infestans",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:plasmopara_viticola",
+"finita": true
+},
+{
+"img": "c4bd40b69.webp",
+"head": "disease",
+"label": "inat:podosphaera_leucotricha",
+"name": "Oidio del melo",
+"plant": "melo",
+"vista": "foglia",
+"credit": "(c) Calum McLennan, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/121991458",
+"sud": 0,
+"verificata": true
+},
+{
+"img": "c0cec7cb6.webp",
+"head": "disease",
+"label": "inat:podosphaera_leucotricha",
+"name": "Oidio del melo",
+"plant": "melo",
+"vista": "foglia",
+"credit": "(c) Gerrit Öhm, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/391376216",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "disease",
+"label": "inat:podosphaera_leucotricha",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:podosphaera_pannosa",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:podosphaera_xanthii",
+"finita": true
+},
+{
+"img": "cc3eda580.webp",
+"head": "disease",
+"label": "inat:pseudomonas_savastanoi",
+"name": "Rogna (Pseudomonas savastanoi, su olivo e oleandro)",
+"plant": "olivo",
+"vista": "ramo o tronco",
+"credit": "(c) Will Donnelley, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/411809773",
+"sud": 1,
+"verificata": true
+},
+{
+"head": "disease",
+"label": "inat:pseudomonas_savastanoi",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:puccinia_allii",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:ramularia_grevilleana",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:taphrina_deformans",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:tranzschelia_pruni_spinosae",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:uromyces_appendiculatus",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:uromyces_viciae_fabae",
+"finita": true
+},
+{
+"img": "c3d2a43a6.webp",
+"head": "disease",
+"label": "inat:venturia_inaequalis",
+"name": "Ticchiolatura del melo",
+"plant": "melo",
+"vista": "foglia",
+"credit": "(c) mairzy, some rights reserved (CC BY-NC), iNaturalist",
+"obs": "https://www.inaturalist.org/observations/375982829",
+"sud": 0,
+"verificata": true
+},
+{
+"head": "disease",
+"label": "inat:venturia_inaequalis",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:venturia_oleaginea",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:venturia_pyrina",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:wilsonomyces_carpophilus",
+"finita": true
+},
+{
+"head": "disease",
+"label": "inat:xylella_fastidiosa",
 "finita": true
 }
 ]

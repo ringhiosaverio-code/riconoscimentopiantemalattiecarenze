@@ -574,9 +574,15 @@ stadi_famiglia:
     larva: "Bruchetto piccolo (fino a 1 cm), scava mine nelle foglie o gallerie nei frutti e nei germogli."
     pupa: "Nel terreno, nelle foglie o nel frutto, in un bozzoletto."
     adulto: "Farfallina stretta e grigiastra, ali posteriori frangiate."
-    ciclo: "Molte generazioni l'anno (Tuta absoluta 10-12 in serra)."
+    ciclo: "Molte generazioni l'anno; in serra anche 10-12 (Tuta absoluta)."
     quando: "Trappole a feromoni; mine e fori nei frutti."
-  Praydidae: *tignole
+  Praydidae:
+    uova: "Minuscole, piatte, isolate su fiori, frutticini o foglie."
+    larva: "Bruchetto verde-bruno di pochi millimetri: mina le foglie, lega i fiori, entra nei frutticini."
+    pupa: "In un bozzoletto di seta tra fiori o foglie."
+    adulto: "Farfallina grigio-argentea di 6 mm, con ali strette e frangiate."
+    ciclo: "Tre generazioni l'anno legate alle fasi della pianta (fiori, frutti, foglie)."
+    quando: "Fioritura e allegagione."
   Gracillariidae:
     uova: "Isolate sulla pagina delle foglie."
     larva: "Piatta e minatrice, vive dentro la foglia: mina serpentina o a macchia."
