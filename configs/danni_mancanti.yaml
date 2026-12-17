@@ -19,7 +19,7 @@ danni:
     insetti: ["inat:bactrocera_oleae"]
     colture: [olivo]
     priorita: 1
-    stato: "in pubblicazione (v32, giro BB: 57 foto di campo verificate a vista)"
+    stato: "nel modello (v32, giro BB: 57 foto di campo verificate a vista)"
   - nome: "Grappoli rosi e marci da tignoletta dell'uva (Lobesia botrana)"
     classe: "danno:tignoletta_uva"
     insetti: ["inat:lobesia_botrana"]
@@ -31,7 +31,7 @@ danni:
     insetti: ["inat:phthorimaea_absoluta"]
     colture: [pomodoro, patata, melanzana]
     priorita: 1
-    stato: "in pubblicazione (v32, giro BB: 66 foto di campo verificate a vista, prima 1)"
+    stato: "nel modello (v32, giro BB: 66 foto di campo verificate a vista, prima 1)"
   - nome: "Bordi delle foglie arrossati o ingialliti da cicaline (Empoasca, Jacobiasca, Zygina)"
     classe: "danno:cicaline"
     insetti: ["inat:empoasca_vitis"]

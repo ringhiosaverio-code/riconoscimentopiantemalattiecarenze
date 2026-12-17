@@ -1,6 +1,6 @@
 # Danni mancanti
 
-Generato da `scripts/danni_mancanti.py`. Righe del Disciplinare della Calabria (difesa integrata) che il modello collega solo all'insetto e non a un danno visibile: 232 su 323.
+Generato da `scripts/danni_mancanti.py`. Righe del Disciplinare della Calabria (difesa integrata) che il modello collega solo all'insetto e non a un danno visibile: 231 su 323.
 
 ## Danni da aggiungere (elenco curato, `configs/danni_mancanti.yaml`)
 
@@ -9,9 +9,9 @@ Generato da `scripts/danni_mancanti.py`. Righe del Disciplinare della Calabria (
 | 1 | Bordi delle foglie arrossati o ingialliti da cicaline (Empoasca, Jacobiasca, Zygina) | Cicalina verde della vite (Empoasca vitis) | vite, pesco, patata, fagiolo | da fare: su iNaturalist solo adulti (Jacobiasca e Zygina senza osservazioni aperte), Bugwood 14 foto di Empoasca fabae |
 | 1 | Fumaggine (patina nera sulla melata) su agrumi, olivo e altre colture | Cocciniglia mezzo grano di pepe (Saissetia oleae), Aleurodide fioccoso degli agrumi (Aleurothrixus floccosus), Afide nero degli agrumi (Toxoptera aurantii), Afide verde degli agrumi (Aphis spiraecola) | agrumi, olivo, alloro, oleandro | giro AB (classe esistente con foto di campo nuove) |
 | 1 | Grappoli rosi e marci da tignoletta dell'uva (Lobesia botrana) | Tignoletta della vite (Lobesia botrana) | vite | da fare: su iNaturalist 3 foto del danno su 388 (giro BB, quasi tutti adulti), Bugwood 0; servono altre fonti |
-| 1 | Mine larghe a chiazza della tignola del pomodoro (Tuta absoluta) in campo | Tignola del pomodoro (Tuta absoluta) (Phthorimaea absoluta) | pomodoro, patata, melanzana | giro BB (classe esistente: 66 foto di campo verificate a vista, prima 1) |
+| 1 | Mine larghe a chiazza della tignola del pomodoro (Tuta absoluta) in campo | Tignola del pomodoro (Tuta absoluta) (Phthorimaea absoluta) | pomodoro, patata, melanzana | nel modello (v32, giro BB: 66 foto di campo verificate a vista, prima 1) |
 | 1 | Mine serpentine di mosche minatrici (Liriomyza) su carciofo, orticole e ornamentali | Minatrice fogliare americana (Liriomyza trifolii), Minatrice serpentina delle orticole (Liriomyza huidobrensis) | carciofo, pomodoro, melanzana, peperone, cucurbitacee, lattuga, fagiolo, ornamentali | giro AB |
-| 1 | Punture e gallerie della mosca delle olive nelle drupe | Mosca delle olive (Bactrocera oleae) | olivo | giro BB (57 foto di campo verificate a vista) |
+| 1 | Punture e gallerie della mosca delle olive nelle drupe | Mosca delle olive (Bactrocera oleae) | olivo | nel modello (v32, giro BB: 57 foto di campo verificate a vista) |
 | 2 | Bronzatura di fusti e foglie da eriofide rugginoso (Aculops lycopersici) | Eriofide rugginoso del pomodoro (Aculops lycopersici) | pomodoro, melanzana, peperone | da fare |
 | 2 | Fori con rosura nel tronco e nei rami da rodilegno (Zeuzera pyrina, Cossus cossus) | Rodilegno giallo (Zeuzera pyrina), Rodilegno rosso (Cossus cossus) | olivo, melo, pero, pesco, noce | da fare |
 | 2 | Fori e rosure sulle foglie da larve (nottue, cavolaia, tentredini, tignola delle crucifere) | Cavolaia (Pieris brassicae), Tignola delle crucifere (Plutella xylostella), Nottua gamma (Autographa gamma), Tentredine delle crucifere (Athalia rosae) | cavoli, lattuga, pomodoro, bietola | da fare |
@@ -83,7 +83,6 @@ Generato da `scripts/danni_mancanti.py`. Righe del Disciplinare della Calabria (
 | Afide verde degli agrumi (Aphis spiraecola) | Agrumi | Afidi (Aphis citricola, A.gossypii, Toxoptera aurantii) |
 | Ricamatrice dei fruttiferi (Archips podana) | Ciliegio | Cheimatobia o Falena (Operophthera brumata) Tignola delle gemme (Argyrestia ephipella) Archips rosana (Archips rosanus) Tignola dei fruttiferi (Recurvaria nanel |
 | Cocciniglia bianca dell'oleandro (Aspidiotus nerii) | Agrumi | Altri diaspini: Cocciniglia bianca (Aspidiotus nerii) Parlatoria (Parlatoria pergandei) Cocciniglia a virgola e serpetta (Lepidosaphes beckii, Lepidosaphes glov |
-| Mosca delle olive (Bactrocera oleae) | Olivo | Mosca delle olive (Bactrocera oleae) |
 | Afide verde del susino (Brachycaudus helichrysi) | Mandorlo | Afidi (Brachycaudus spp., Myzus persicae, Hyalopterus pruni) |
 | Cocciniglia del fico (Ceroplastes rusci) | Agrumi | Coccidi: Mezzo grano di pepe (Saissetia oleae) Ceroplaste del fico (Ceroplastes rusci) Cocciniglia elmetto (Ceroplastes sinensis) Cocciniglia piatta e Coccinigl |
 | Cocciniglia cerosa (Ceroplastes sinensis) | Agrumi | Coccidi: Mezzo grano di pepe (Saissetia oleae) Ceroplaste del fico (Ceroplastes rusci) Cocciniglia elmetto (Ceroplastes sinensis) Cocciniglia piatta e Coccinigl |

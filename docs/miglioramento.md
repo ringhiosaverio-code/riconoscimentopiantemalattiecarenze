@@ -2141,7 +2141,7 @@ sulla melata di aleurodidi (88%)". Le altre foto dell'utente restano come prima:
 
 Versione dell'app 20261216b, cache v53.
 
-## 58. Giro BB: danni della mosca delle olive e mine della Tuta in campo (16/12/2026) - misurato, in pubblicazione (v32)
+## 58. Giro BB: danni della mosca delle olive e mine della Tuta in campo (16/12/2026) - pubblicato (v32)
 
 **Problema.** Tra le avversità del Disciplinare senza classe (`docs/danni_mancanti.md`) c'erano i danni di tre insetti
 chiave del Sud: la mosca delle olive (punture e gallerie nelle drupe), la tignoletta della vite (nidi sui grappoli) e le
@@ -2206,7 +2206,7 @@ sugli agrumi, le prove del Sud migliorano. Errore di calibrazione 2,71%, sotto i
 Foto dell'utente: nessuna sbagliata in più rispetto alla v31.
 Tra le 26 foto del test Z che cambiano risposta, una drupa scura con una macchia di muffa grigia (da un articolo di
 Phytopathologia Mediterranea) ora è letta come danno da mosca delle olive.
-**Da pubblicare come v32** (16/12/2026), versione dell'app 20261216d, cache v55: manca la taratura delle ipotesi (scripts/giri/pubblicaBB.sh).
+**Pubblicato come v32** (17/12/2026), versione dell'app 20261216d, cache v55.
 
 ## Regole per accettare un nuovo modello
 
