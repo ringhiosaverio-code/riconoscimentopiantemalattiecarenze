@@ -2208,6 +2208,25 @@ Tra le 26 foto del test Z che cambiano risposta, una drupa scura con una macchia
 Phytopathologia Mediterranea) ora è letta come danno da mosca delle olive.
 **Pubblicato come v32** (17/12/2026), versione dell'app 20261216d, cache v55.
 
+## 59. Giro BC: cancro gommoso delle cucurbitacee da Bugwood (17/12/2026) - non pubblicato
+
+La classe `bw:didymella_bryoniae` (cancro gommoso, *Stagonosporopsis cucurbitacearum*) aveva 16 foto di prova e
+nessuna di addestramento. Da Bugwood sono arrivate 231 foto, 172 tenute dopo il controllo a vista
+(`configs/verificate_BC.json`), su anguria, melone, cetriolo e zucchina di 12 autori. Il lettore delle malattie del
+giro BB è stato aggiornato allargando l'ultimo strato alla classe (`scripts/aggiorna_lettori.py`, 159 foto nuove di
+addestramento; `scripts/giri/pipelineBC.sh`); gli altri lettori sono quelli della v32.
+
+**Misure (versione web, stesse prove del giro BB).**
+- Classe nuova: Bugwood 7 su 7, ma sulle 16 foto di campo verificate (figure di articoli Europe PMC) solo 1 su 16.
+  Le altre diventano mosaico giallo dello zucchino, avvizzimento batterico, maculatura angolare del cetriolo o "sana":
+  le foto di Bugwood sono quasi tutte di fusti e frutti con essudato, le foto di prova sono foglie con macchie a V
+  dal margine.
+- Altre classi: banco agrumi 86,3 → 84,6 (2 foto su 117), piante sane del Sud 78,7 → 82,7, afidi sugli agrumi
+  82,4 → 83,8; test Z: PlantDoc 81,6 → 81,2, iNaturalist Sud 93,0 → 94,1, Mediterraneo 92,5 → 91,4.
+
+**Regole.** Non rispettate: la classe nuova è riconosciuta nel 6% delle foto di campo (serve il 75%).
+Non pubblicato; la v32 resta. Per riprovare servono foto di foglie con le macchie tipiche, non solo fusti e frutti.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
