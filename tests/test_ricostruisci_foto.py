@@ -46,3 +46,7 @@ def test_banchi_mai_in_addestramento():
 
 def test_richieste_senza_nome_del_progetto():
     assert "plantcare" not in str(rf.UA).lower()
+    for f in [*(ROOT / "scripts").rglob("*.py"), *(ROOT / "src").rglob("*.py")]:
+        for riga in f.read_text(encoding="utf-8").splitlines():
+            if "User-Agent" in riga:
+                assert "plantcare" not in riga.lower(), f"{f.name}: {riga.strip()}"

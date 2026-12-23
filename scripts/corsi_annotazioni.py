@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "configs" / "annotazioni_inat.json"
 API = "https://api.inaturalist.org/v1/observations?per_page=200&id="
-UA = {"User-Agent": "plantcare-corsi/1.0"}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; photo-fetch/1.0)"}
 # termini controllati di iNaturalist (api.inaturalist.org/v1/controlled_terms)
 TERMINI = {1: "stadio", 12: "fenologia", 36: "foglie", 22: "prova"}
 VALORI = {2: "adulto", 3: "adulto", 4: "pupa", 5: "ninfa", 6: "larva", 7: "uovo", 8: "giovane", 16: "adulto",

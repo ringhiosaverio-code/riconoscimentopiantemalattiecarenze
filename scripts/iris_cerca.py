@@ -15,7 +15,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HEAD = {"User-Agent": "PlantCare/1.0 (progetto accademico)"}
+HEAD = {"User-Agent": "Mozilla/5.0 (compatible; photo-fetch/1.0)"}
 NS = {"oai": "http://www.openarchives.org/OAI/2.0/", "dc": "http://purl.org/dc/elements/1.1/"}
 ORGANISMI = re.compile(
     r"(?i)phytophthora|colletotrichum|plenodomus|phoma tracheiphila|mal secco|xylella|pseudomonas (savastanoi|syringae)|"

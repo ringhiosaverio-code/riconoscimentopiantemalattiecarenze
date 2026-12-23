@@ -24,7 +24,7 @@ API = "https://api.inaturalist.org/v1"
 OUT = ROOT / "data" / "external" / "inat_quiz"
 IMG = ROOT / "data" / "external" / "images" / "inat_quiz"
 LICENSES = ("cc0", "cc-by", "cc-by-nc")
-HEADERS = {"User-Agent": "PlantCare-quiz/1.0 (progetto accademico)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; photo-fetch/1.0)"}
 
 
 def get(url, params=None, pause=1.1):

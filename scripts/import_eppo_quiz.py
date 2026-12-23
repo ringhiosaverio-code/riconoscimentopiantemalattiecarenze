@@ -31,7 +31,7 @@ TAXA = [
 
 def get(url):
     time.sleep(1.0)
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "PlantCare-quiz/1.0 (progetto accademico)"}), timeout=60) as r:
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; photo-fetch/1.0)"}), timeout=60) as r:
         return r.read()
 
 

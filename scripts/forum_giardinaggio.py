@@ -26,7 +26,7 @@ BASE = "https://forum.giardinaggio.it"
 SEZIONI = {"parassiti-e-malattie.29": 911, "orto-e-frutteto.21": 2000}
 OUT = ROOT / "data" / "external" / "forum_giardinaggio"
 IMG = ROOT / "data" / "external" / "images" / "forum_giardinaggio"
-HEAD = {"User-Agent": "PlantCare/1.0 (progetto accademico)"}
+HEAD = {"User-Agent": "Mozilla/5.0 (compatible; photo-fetch/1.0)"}
 
 
 def get(url):

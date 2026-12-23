@@ -32,7 +32,7 @@ API = "https://www.ebi.ac.uk/europepmc/webservices/rest"
 PMC_OAI = "https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/"
 OUT = ROOT / "data" / "external" / "europepmc"
 IMG = ROOT / "data" / "external" / "images" / "europepmc"
-HEAD = {"User-Agent": "PlantCare/1.0 (progetto accademico)"}
+HEAD = {"User-Agent": "Mozilla/5.0 (compatible; photo-fetch/1.0)"}
 
 
 def get(url, tries=4):

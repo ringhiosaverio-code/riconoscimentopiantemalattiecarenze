@@ -33,7 +33,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from plantcare import difesa as df  # noqa: E402
 
 DIFESA = ROOT / "configs" / "difesa"
-HEAD = {"User-Agent": "PlantCare/1.0 (progetto accademico; aggiornamento norme)"}
+HEAD = {"User-Agent": "Mozilla/5.0 (compatible; photo-fetch/1.0)"}
 ARSAC_MEDIA = "https://www.arsacweb.it/wp-json/wp/v2/media?search={q}&per_page=100&orderby=date&_fields=id,date,title,source_url,mime_type"
 UE_API = "https://api.datalake.sante.service.ec.europa.eu/sante/pesticides/active-substances?format=json&api-version=v3.0"
 UE_PAGINA = "https://ec.europa.eu/food/plant/pesticides/eu-pesticides-database/start/screen/active-substances"

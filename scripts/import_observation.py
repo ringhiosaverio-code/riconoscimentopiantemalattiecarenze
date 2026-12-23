@@ -27,7 +27,7 @@ GBIF = "https://api.gbif.org/v1"
 DATASET = "8a863029-f435-446a-821e-275f4f641165"  # Observation.org, Nature data from around the World
 OUT = ROOT / "data" / "external" / "observation"
 IMG = ROOT / "data" / "external" / "images" / "observation"
-HEAD = {"User-Agent": "PlantCare/1.0 (progetto accademico)"}
+HEAD = {"User-Agent": "Mozilla/5.0 (compatible; photo-fetch/1.0)"}
 MEDITERRANEO = ["IT", "MT", "ES", "PT", "GR", "CY", "HR", "FR", "SI", "AL", "TR", "IL", "TN", "MA"]
 
 

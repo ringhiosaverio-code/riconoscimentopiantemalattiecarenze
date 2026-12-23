@@ -60,7 +60,7 @@ def main():
         if not f.exists():
             try:
                 time.sleep(0.3)
-                req = urllib.request.Request(x["@id"] + "/@@images/image/large", headers={"User-Agent": "PlantCare/1.0 (progetto accademico)"})
+                req = urllib.request.Request(x["@id"] + "/@@images/image/large", headers={"User-Agent": "Mozilla/5.0 (compatible; photo-fetch/1.0)"})
                 with urllib.request.urlopen(req, timeout=60) as r:
                     data = r.read()
                 f.parent.mkdir(parents=True, exist_ok=True)

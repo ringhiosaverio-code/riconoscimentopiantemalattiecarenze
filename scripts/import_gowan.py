@@ -120,7 +120,7 @@ def scarica(dest, pausa=2.0):
     una richiesta ogni `pausa` secondi. Le etichette passano da una pagina che reindirizza al PDF."""
     import time
     import urllib.request
-    head = {"User-Agent": "PlantCare/1.0 (progetto accademico; aggiornamento norme)"}
+    head = {"User-Agent": "Mozilla/5.0 (compatible; photo-fetch/1.0)"}
 
     def get(url):
         time.sleep(pausa)

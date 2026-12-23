@@ -25,7 +25,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "external" / "danni"
 IMG = ROOT / "data" / "external" / "images" / "danni"
-HEAD = {"User-Agent": "PlantCare-dataset/1.0 (progetto accademico)"}
+HEAD = {"User-Agent": "Mozilla/5.0 (compatible; photo-fetch/1.0)"}
 BW = "https://api.bugwoodcloud.org/v2"
 
 # classe -> (specie Bugwood, viste ammesse, specie iNaturalist già scaricate e verificate, coltura)

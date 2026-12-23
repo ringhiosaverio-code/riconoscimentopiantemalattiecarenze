@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "external" / "aperti"
 IMG = ROOT / "data" / "external" / "images" / "aperti"
 DL = Path("/home/user/dl_aperti")  # zip già scaricati da Zenodo/Mendeley
-HEAD = {"User-Agent": "PlantCare-dataset/1.0 (progetto accademico)"}
+HEAD = {"User-Agent": "Mozilla/5.0 (compatible; photo-fetch/1.0)"}
 MENDELEY = "https://data.mendeley.com/public-api/datasets"
 
 # fonte Mendeley: cartella (nome) -> classe del lettore delle malattie ("" = si scarta)

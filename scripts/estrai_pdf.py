@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from plantcare.data.testo_classi import classi_da_testo  # noqa: E402
 
 CAPTION = re.compile(r"(?im)^\s*(fig\.?|figura|figure|foto|photo|plate|tav\.?)\s*[\d\.IVX]*[a-z]?[\.:\-–)]?\s.{0,400}")
-HEAD = {"User-Agent": "PlantCare/1.0 (progetto accademico)"}
+HEAD = {"User-Agent": "Mozilla/5.0 (compatible; photo-fetch/1.0)"}
 FILI = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--fili=")), 4))
 PAUSA = float(next((a.split("=")[1] for a in sys.argv if a.startswith("--pausa=")), 0))
 

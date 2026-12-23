@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 API = "https://api.bugwoodcloud.org/v2"
 OUT = ROOT / "data" / "external" / "bugwood"
 IMG = ROOT / "data" / "external" / "images" / "bugwood"
-HEAD = {"User-Agent": "PlantCare/1.0 (progetto accademico)"}
+HEAD = {"User-Agent": "Mozilla/5.0 (compatible; photo-fetch/1.0)"}
 SCARTA = re.compile(r"(?i)cultur|spore|micro|conidi|mycel|slide|drawing|illustrat|diagram|map|museum|specimen|"
                     r"sem\b|cross.?section|asci|hyph|chart|lab|test|isolat|petri|herbarium|label|logo|trap|research|"
                     r"sampl|survey|people|equipment|display|management|graphic|control|inspection|greenhouse|n/a")

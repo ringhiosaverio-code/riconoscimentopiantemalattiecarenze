@@ -30,7 +30,7 @@ IMG = ROOT / "data" / "external" / "images" / "inat_quiz"
 OUT = ROOT / "data" / "processed" / "ospiti_quiz"
 SCELTE = ROOT / "configs" / "quiz_ospiti.json"  # foto scelte a vista, con i dati per citarle
 LICENSES = ("cc0", "cc-by", "cc-by-nc")
-HEADERS = {"User-Agent": "PlantCare-quiz/1.0 (progetto accademico)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; photo-fetch/1.0)"}
 
 # per ogni malattia: descrizioni della coltura ospite giusta e di quelle sbagliate viste nelle foto
 OSPITI = {

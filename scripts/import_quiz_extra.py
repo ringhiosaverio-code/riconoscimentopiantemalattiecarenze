@@ -25,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "external" / "quiz_extra"
 IMG = ROOT / "data" / "external" / "images" / "quiz_extra"
-HEAD = {"User-Agent": "PlantCare-quiz/1.0 (progetto accademico)"}
+HEAD = {"User-Agent": "Mozilla/5.0 (compatible; photo-fetch/1.0)"}
 BUGWOOD = "https://api.bugwoodcloud.org/v2"
 SCARTA = re.compile(r"(?i)cultur|spore|micro|conidi|mycel|slide|drawing|illustrat|diagram|map|museum|specimen|"
                     r"sem\b|section|asci|hyph|chart|lab|isolat|petri|herbarium|label|logo|trap|people|equipment")

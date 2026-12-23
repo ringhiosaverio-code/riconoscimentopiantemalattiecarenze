@@ -26,7 +26,7 @@ API = "https://api.inaturalist.org/v1"
 SUD = "9323,96908,13069,9703,8763"  # Calabria, Sicilia, Puglia, Campania, Basilicata
 ITALIA = "6973"
 MIN = 30
-UA = {"User-Agent": "plantcare-research/1.0"}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; photo-fetch/1.0)"}
 MANUALE = {
     "danno:afidi": "Aphididae", "danno:aleurodidi": "Aleyrodidae", "danno:cocciniglie": "Coccoidea",
     "danno:cotonello": "Pseudococcidae", "danno:mine_mosche_minatrici": "Agromyzidae",

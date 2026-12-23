@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "external" / "commons"
 IMG = ROOT / "data" / "external" / "images" / "commons"
 API = "https://commons.wikimedia.org/w/api.php"
-UA = {"User-Agent": "PlantCareAcademic/1.0 (progetto accademico; riconoscimento malattie delle piante)"}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; photo-fetch/1.0)"}
 TARGETS = {
     "verticilliosi": ["Category:Verticillium dahliae", "Category:Verticillium wilt"],
     "lebbra_olivo": ["Category:Colletotrichum gloeosporioides", "Category:Colletotrichum acutatum", "Category:Olive anthracnose"],
