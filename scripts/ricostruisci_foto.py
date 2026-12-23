@@ -44,11 +44,14 @@ FILI_HOST = {"observation.org": 4}  # sito piccolo: poche richieste insieme
 
 
 def elenco_w():
-    """Righe degli elenchi W e T: vale la W (etichette corrette a vista); della T solo le foto che la W non ha."""
+    """Righe degli elenchi W e T: vale la W (etichette corrette a vista); della T solo le foto che la W non ha.
+    Più la raccolta larga da iNaturalist (BH, scripts/raccolta_inat.py)."""
     righe = {}
-    for nome in ("T", "W"):
-        with gzip.open(DATA / f"elenchi/foto_scaricabili_{nome}.csv.gz", "rt", encoding="utf-8") as fh:
-            righe.update({r["path"]: r for r in csv.DictReader(fh)})
+    for nome in ("T", "W", "BH"):
+        f = DATA / f"elenchi/foto_scaricabili_{nome}.csv.gz"
+        if f.exists():
+            with gzip.open(f, "rt", encoding="utf-8") as fh:
+                righe.update({r["path"]: r for r in csv.DictReader(fh)})
     return list(righe.values())
 
 
@@ -167,7 +170,7 @@ def scrivi_manifest():
              + im.import_fumaggine_altre())
     viste = {r.path for r in nuove}  # l'elenco fatto dopo ha l'etichetta più recente
     righe = [{k: r.get(k, "") for k in MANIFEST_COLUMNS} for r in elenco_w()
-             if r["path"] not in viste and (DATA / r["path"]).exists()]
+             if r["path"] not in viste and (DATA / r["path"]).exists() and not r["disease"].startswith("nuova:")]
     righe += [{k: asdict(r).get(k, "") for k in MANIFEST_COLUMNS} for r in nuove]
     im.rietichetta_danni_inat(righe)
     path = OUT / "manifest_campo.csv"

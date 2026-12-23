@@ -1108,17 +1108,25 @@ def import_danni_inat(seed: int = 42) -> list[ManifestRow]:
     return rows
 
 
+def autori_banchi() -> set[str]:
+    """Chi ha scattato le foto dei banchi di prova: le sue altre foto non si usano per addestrare."""
+    out = set()
+    for f in (ROOT / "configs").glob("banco_*.json"):
+        out |= {str(v.get("autore") or "").strip().lower() for v in json.load(open(f, encoding="utf-8"))}
+    return out - {""}
+
+
 def import_fumaggine_altre(seed: int = 42) -> list[ManifestRow]:
     """Giro BG: fumaggine su altre piante, da iNaturalist (licenze aperte), scelta a vista (configs/verificate_BG.json).
     La patina nera è la stessa su ogni pianta e sugli agrumi in rete ci sono poche foto: tenute le foglie e i frutti
     con la patina ben visibile, scartati tronchi, rametti, microscopio, piante lontane e macchie separate.
-    Split per autore della foto (10% test, 10% val)."""
+    Split per autore della foto (10% test, 10% val); fuori gli autori dei banchi di prova."""
     elenco = ROOT / "configs" / "verificate_BG.json"
     if not elenco.exists():
         return []
-    rows = []
+    rows, fuori = [], autori_banchi()
     for f in json.load(open(elenco, encoding="utf-8")):
-        if not (DATA / f["path"]).exists():
+        if not (DATA / f["path"]).exists() or f["user"].strip().lower() in fuori:
             continue
         h = zlib.crc32(f"{seed}:{f['user']}".encode()) % 100
         split = "test" if h < 10 else ("val" if h < 20 else "train")

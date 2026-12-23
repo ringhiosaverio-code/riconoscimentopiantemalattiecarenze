@@ -13,8 +13,14 @@ Regole:
 L'elenco finale sta in git (data/elenchi/foto_scaricabili_BH.csv.gz): dopo un cambio di macchina le foto si
 riscaricano con scripts/ricostruisci_foto.py. Gli elenchi dei giri AM e AO non c'erano e si sono persi.
 
+Le foto delle malattie passano da un filtro: un classificatore lineare sulle caratteristiche BioCLIP 2 impara dalle foto
+guardate a vista quali non servono (vetrini al microscopio, pianta intera da lontano, insetto in mano, sintomo che non
+si vede) e toglie le peggiori di ogni specie.
+
 Uso: PYTHONPATH=src python scripts/raccolta_inat.py cerca [--insetti 350] [--malattie 500]
      PYTHONPATH=src python scripts/raccolta_inat.py scarica [--fili 16]
+     PYTHONPATH=src python scripts/raccolta_inat.py filtra --cache CARTELLA --giudizi giudizi.json [altri.json]
+     PYTHONPATH=src python scripts/raccolta_inat.py elenco [--soglia 0.5]
 """
 import argparse
 import csv
@@ -118,7 +124,7 @@ def specie():
     out.update({t: ("", c) for t, c in IP102.items()})
     out.update({e["taxon"]: (e["classe"], "") for e in cfg["addestramento_malattie"]})
     out.update(MALATTIE)
-    return out
+    return dict(sorted(out.items(), key=lambda v: not v[1][0]))  # prima le malattie: vanno guardate a vista
 
 
 def cerca(n_ins, n_mal):
@@ -188,6 +194,60 @@ def scarica(fili):
     print("SCARICATE", ok, "di", len(voci), flush=True)
 
 
+def filtra(cache, giudizi):
+    """Punteggio "non serve" (0-1) per ogni foto di malattia: scrive punteggi.json. Prima misura il filtro lasciando
+    fuori una specie per volta, perché un voto dato alle foto della stessa specie sarebbe troppo ottimista."""
+    import numpy as np
+    from estrai_encoder import leggi
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.metrics import roc_auc_score
+    ha = {p for f in Path(cache).glob("blocco_*.txt") for p in f.read_text(encoding="utf-8").splitlines()}
+    si, no = [], []
+    for g in giudizi:
+        d = json.load(open(g, encoding="utf-8"))
+        si += [p for p in d["si"] if p in ha]
+        no += [p for p in d["no"] if p in ha]
+    norma = lambda X: X / np.linalg.norm(X, axis=1, keepdims=True)  # noqa: E731
+    X, y = norma(leggi(cache, si + no)), np.r_[np.zeros(len(si)), np.ones(len(no))]
+    gruppo = np.array([str(Path(p).parent) for p in si + no])
+    modello = lambda: LogisticRegression(C=1.0, class_weight="balanced", max_iter=3000)  # noqa: E731
+    fuori = np.zeros(len(y))
+    for g in sorted(set(gruppo)):
+        t = gruppo == g
+        if len(set(y[~t])) == 2:
+            fuori[t] = modello().fit(X[~t], y[~t]).predict_proba(X[t])[:, 1]
+            if len(set(y[t])) == 2:
+                print(f"  {Path(g).name}: {int(y[t].sum())} da scartare su {t.sum()}, AUC {roc_auc_score(y[t], fuori[t]):.2f}")
+    voci = [v for lista in json.load(open(OUT / "candidate.json", encoding="utf-8")).values() for v in lista if v["disease"]]
+    paths = [p for p in dict.fromkeys(percorso(v) for v in voci) if p in ha]
+    s = modello().fit(X, y).predict_proba(norma(leggi(cache, paths)))[:, 1]
+    punti = dict(zip(paths, (round(float(v), 3) for v in s)))
+    punti.update({p: 0.0 for p in si if p in punti} | {p: 1.0 for p in no if p in punti})  # il giudizio a vista vale di più
+    json.dump(punti, open(OUT / "punteggi.json", "w"))
+    print("PUNTEGGI", len(punti), "foto; sopra 0,5:", sum(v > 0.5 for v in punti.values()), flush=True)
+
+
+def elenco(soglia):
+    """L'elenco che va in git: insetti tutti, malattie solo sotto la soglia del filtro."""
+    f = OUT / "punteggi.json"
+    punti = json.load(open(f)) if f.exists() else {}
+    righe, tolte = {}, Counter()
+    for nome, lista in json.load(open(OUT / "candidate.json", encoding="utf-8")).items():
+        for v in lista:
+            p = percorso(v)
+            if v["disease"] and punti.get(p, 1.0) > soglia:
+                tolte[nome] += 1
+            elif (DATA / p).exists():
+                righe[p] = {"path": p, "url": v["url"], "source": "raccolta_BH", "split": divisione(v["user"]), "plant": "",
+                            "disease": v["disease"], "pest": v["pest"], "deficiency": "", "organ": "", "autore": v["user"],
+                            "licenza": v["license"], "attribuzione": v["attribution"], "osservazione": v["osservazione"]}
+    with gzip.open(DATA / "elenchi/foto_scaricabili_BH.csv.gz", "wt", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, list(next(iter(righe.values()))))
+        w.writeheader()
+        w.writerows(righe.values())
+    print("ELENCO", len(righe), "foto,", sum(tolte.values()), "tolte dal filtro", dict(Counter(r["split"] for r in righe.values())), flush=True)
+
+
 def percorso(v):
     return f"external/images/raccolta_BH/{slug(v['pest'] or v['disease'])}/{v['photo_id']}.jpg"
 
@@ -199,15 +259,16 @@ def divisione(user, seed=42):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cosa", choices=["cerca", "scarica"])
+    ap.add_argument("cosa", choices=["cerca", "scarica", "filtra", "elenco"])
     ap.add_argument("--insetti", type=int, default=350)
     ap.add_argument("--malattie", type=int, default=500)
     ap.add_argument("--fili", type=int, default=16)
+    ap.add_argument("--cache", default="")
+    ap.add_argument("--giudizi", nargs="*", default=[])
+    ap.add_argument("--soglia", type=float, default=0.5)
     a = ap.parse_args()
-    if a.cosa == "cerca":
-        cerca(a.insetti, a.malattie)
-    else:
-        scarica(a.fili)
+    {"cerca": lambda: cerca(a.insetti, a.malattie), "scarica": lambda: scarica(a.fili),
+     "filtra": lambda: filtra(a.cache, a.giudizi), "elenco": lambda: elenco(a.soglia)}[a.cosa]()
 
 
 if __name__ == "__main__":

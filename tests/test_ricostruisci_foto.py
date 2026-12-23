@@ -44,6 +44,15 @@ def test_banchi_mai_in_addestramento():
     assert not banchi & train
 
 
+def test_autori_dei_banchi_mai_nelle_raccolte_nuove():
+    """Dai giri BG e BH in poi: chi ha scattato le foto dei banchi non entra nell'addestramento con altre foto."""
+    fuori = rf.im.autori_banchi()
+    assert len(fuori) > 300
+    assert not [r["path"] for r in rf.elenco_w() if (r.get("autore") or "").strip().lower() in fuori]
+    utenti = {v["path"]: v["user"].strip().lower() for v in json.load(open(ROOT / "configs/verificate_BG.json", encoding="utf-8"))}
+    assert not [r.path for r in rf.im.import_fumaggine_altre() if utenti[r.path] in fuori]
+
+
 def test_richieste_senza_nome_del_progetto():
     assert "plantcare" not in str(rf.UA).lower()
     for f in [*(ROOT / "scripts").rglob("*.py"), *(ROOT / "src").rglob("*.py")]:
