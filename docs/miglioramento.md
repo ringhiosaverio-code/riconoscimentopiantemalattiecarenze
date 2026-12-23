@@ -2235,8 +2235,8 @@ lettori e, se vince, come maestro per la distillazione. Peso scaricato in `/dev/
 foto con 4 thread in bfloat16. `scripts/estrai_bioclip25.py`, `scripts/prova_bioclip25.py`.
 
 **Prova.** Foto di campo: prova 7497 (tutte), validazione 3007, addestramento 11043 (al più 40 per classe), stesse
-foto per tutti gli ingressi, 3 lettori per ingresso come nei giri pubblicati ([DINOv2-S, EffNet, BioCLIP x10,
-Pl@ntNet x10]). Le cifre assolute sono basse perché l'addestramento è un sottoinsieme: conta il confronto.
+foto per tutti gli ingressi, 3 lettori per ingresso ([DINOv2-S, EffNet, BioCLIP 2 o 2.5 x10, Pl@ntNet x10]). Le cifre
+assolute sono basse perché l'addestramento è un sottoinsieme: conta il confronto.
 
 | Lettore | BioCLIP 2 (v32) | BioCLIP 2.5 al posto | BioCLIP 2 + 2.5 |
 |---|---|---|---|
@@ -2247,10 +2247,43 @@ Pl@ntNet x10]). Le cifre assolute sono basse perché l'addestramento è un sotto
 | insetti, tutte | 89,4 | 92,2 | 92,7 |
 | solo vicini (senza addestrare), malattie / insetti | 60,0 / 91,0 | 63,3 / 93,3 | - |
 
-**Lettura.** BioCLIP 2.5 è meglio in ogni misura: +1,2 (al posto) e +2,6 (insieme) sulle malattie, +2,8 e +3,3 sugli
-insetti, con il salto maggiore sulle foto del Sud, e già da sola senza addestramento (vicini) separa meglio le classi
-(Sud 5,2 → 19,9). Non è ancora un modello: nell'app non può entrare. Prossimo passo: estrarre 2.5 su tutte le foto
-di addestramento e usarlo come maestro nella distillazione verso un modello leggero. Non pubblicato.
+**Lettura (corretta il 23/12/2026).** BioCLIP 2.5 vede meglio di BioCLIP 2, ma due conclusioni scritte qui il 17/12
+erano sbagliate.
+- **I numeri del Sud non valgono come prova.** Le foto di prova inat_sud e inat_med (287 + 292) sono quasi tutte piante
+  sane (574 su 579, §26). Con al più 40 foto per classe, le "sane" in addestramento erano solo 40, e quelle righe
+  misurano quante volte il lettore dice "sana" con quel taglio: 12-19%, contro il 93% del modello pubblicato sulla
+  stessa fonte. Senza quelle foto le malattie fanno 76,9 (BioCLIP 2), 78,0 (2.5 al posto, +1,1) e 79,0 (insieme, +2,1)
+  su 4.121 foto. Sugli insetti il guadagno resta +2,8 e +3,3. Il lettore della coltura non è stato misurato.
+- **Il passo successivo proposto (2.5 come maestro dei lettori dell'app) era già stato provato con BioCLIP 2 ed era
+  fallito** (giro AR, §43): il maestro guadagnava 3,6 punti sugli insetti di campo, gli allievi 0,2, e sulle malattie
+  del Sud perdevano 0,4. Le impronte che l'app calcola non contengono quello che vede il maestro. Il guadagno sta
+  nell'estrattore, non nei lettori.
+
+Metterlo nell'app non è possibile: con lo stesso peso per parametro misurato a 4 bit su BioCLIP 2 (194 MB per la ViT-L, §43)
+la ViT-H peserebbe circa 400 MB, da aggiungere ai 481 perché BioCLIP 2 resta, e sarebbe più lenta. Non pubblicato.
+
+## 61. Macchina nuova: cosa si recupera da git, e la strada scelta (23/12/2026)
+
+La sessione è passata su una macchina nuova: foto, impronte, manifest e lettori in PyTorch non c'erano più.
+
+**Si recupera quasi tutto il necessario.**
+- Il modello pubblicato si ricompone dalle parti in `app/model`. Sui banchi di prova riscaricati (356 foto su 356) dà i
+  numeri pubblicati: agrumi 86,3% malattie e 93,4% insetti, olivo 100%, vite 91,2%, pomodoro 96,7%.
+- `scripts/ricostruisci_foto.py` riscarica le foto di campo dagli elenchi in git (44.621: iNaturalist, Observation.org,
+  foto scelte a vista) e riscrive il manifest con le stesse etichette e la stessa divisione. Nessuna chiave.
+- I dataset pubblici (PlantDoc, PlantWild, AgML, IP102) si riscaricano da `configs/external_datasets.yaml`.
+- Mancano: le foto di prova dell'utente, le foto di pagine non aperte e i manifest dei giri dopo il W.
+
+**Strada scelta: riaddestrare gli ultimi blocchi di BioCLIP 2 sui sintomi (giro BE).** Tocca l'estrattore senza cambiare
+peso e velocità dell'app, e BioCLIP 2 resta. Un indizio a favore, non una prova: Pl@ntNet riaddestrato allo stesso modo sul
+Mac (§22) è, da solo, il migliore dei quattro estrattori sulle malattie pur essendo più piccolo (§43: 65,4 contro 64,7 di
+BioCLIP 2 con i vicini). Rischi noti:
+- più falsi allarmi sulle piante sane, come con DINOv2 riaddestrato (§25): servono molte piante sane in addestramento e
+  la misura dei falsi allarmi a parità di malattie perse (§41);
+- la risposta "dal nome" (§51) usa le impronte originali di BioCLIP 2: va rimisurata, o servono tutte e due le uscite.
+
+Si comincia da una prova piccola: BioCLIP 2 riaddestrato contro l'originale, stesse foto e stessi lettori. Si va avanti
+solo se guadagna in campo senza più falsi allarmi.
 
 ## Regole per accettare un nuovo modello
 
