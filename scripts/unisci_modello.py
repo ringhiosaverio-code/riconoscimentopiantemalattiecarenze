@@ -1,9 +1,12 @@
-"""Aggiunge al modello dell'app un secondo parere senza toccare il resto (giri BE e BF).
+"""Aggiunge al modello dell'app un secondo parere senza toccare il resto (giri BE, BF e BH).
 
-Il file pubblicato resta com'è: le sue risposte su malattie e insetti entrano in un pezzo nuovo insieme agli occhi nuovi,
-che possono essere
-- un encoder intero che guarda la foto (Pl@ntDINO), oppure
-- un ramo: gli ultimi blocchi di BioCLIP 2 riaddestrati sui sintomi, che partono dai gettoni già calcolati nel modello.
+Il file pubblicato resta com'è: le sue risposte su malattie e insetti entrano in un pezzo nuovo insieme a quello che
+guardano gli esperti. L'ingresso di ogni esperto ha il nome usato in scripts/prova_aggiunta.py, pezzi uniti da "+":
+- bioclip2, plantnet            la caratteristica finale, già calcolata nel modello;
+- bioclip2:cls4, bioclip2:med6  riassunto o media dei pezzetti a una profondità di BioCLIP 2: l'app calcola già quei
+                                valori, quindi l'aggiunta pesa solo i lettori;
+- bioclip2@NOME (con --delta)   gli ultimi blocchi di BioCLIP 2 riaddestrati sui sintomi, come ramo in più;
+- plantdino                     un encoder intero che guarda la foto.
 Il pezzo nuovo contiene anche gli esperti e il pool (scripts/prova_aggiunta.py --salva), e dà le risposte finali con gli
 stessi nomi di prima: per l'app non cambia nulla.
 
@@ -25,48 +28,95 @@ from torch import nn
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import estrai_encoder as ee  # noqa: E402
+import lettori_pubblicati as lp  # noqa: E402
 import riaddestra_encoder as rie  # noqa: E402
 from plantcare import readers as rd  # noqa: E402
+
+
+FATTI = {"bioclip2": lp.F_BIOCLIP2, "plantnet": lp.F_PLANTNET}  # già unitari x10 nel modello pubblicato
+
+
+def gettoni(blocco):
+    return f"/bioclip/transformer/resblocks.{blocco - 1}/Add_1_output_0"
+
+
+def sorgente(p, strati, coda):
+    """Valore del modello pubblicato da cui parte un pezzo dell'ingresso di un esperto."""
+    if p in FATTI:
+        return FATTI[p]
+    if "@" in p:
+        return gettoni(24 - len(coda.blocchi))
+    if p.startswith("bioclip2:"):
+        return gettoni(strati[int(p.split(":")[1][3:])])
+    return "image"
 
 
 def media(v):
     return torch.tensor(v).view(1, 3, 1, 1)
 
 
+def unita10(f):
+    return f / f.norm(dim=1, keepdim=True) * 10
+
+
 class Aggiunta(nn.Module):
-    def __init__(self, occhi, esperti, da_foto, medie=None, px=0):
+    """sorgenti: valori del modello pubblicato (o la foto) da cui partono i pezzi; poi le risposte pubblicate."""
+
+    def __init__(self, esperti, sorgenti, norma, strati, coda=None, foto=None):
         super().__init__()
-        self.occhi, self.da_foto, self.px = occhi, da_foto, px
-        if da_foto:
-            self.register_buffer("mu", media(medie[0]))
-            self.register_buffer("sd", media(medie[1]))
+        self.sorgenti, self.norma, self.strati, self.coda = sorgenti, norma, strati, coda
+        self.foto = Intero(foto) if foto else None
+        if foto:
+            self.px = foto.px
+            self.register_buffer("mu", media(foto.medie[0]))
+            self.register_buffer("sd", media(foto.medie[1]))
         self.teste = [t for t in ("disease", "pest") if t in esperti]
+        self.ingressi = {t: esperti[t]["ingresso"].split("+") for t in self.teste}
         self.heads = nn.ModuleDict()
         for t in self.teste:
             e, ms = esperti[t], nn.ModuleList()
             for st in e["models"]:
-                r = rd.Reader(st["net.0.weight"].shape[0], len(e["voto"]), hidden=1024)
+                r = rd.Reader(st["net.0.weight"].shape[0], len(e["vecchie"]) + len(e["nuove"]), hidden=1024)
                 r.load_state_dict(st)
                 ms.append(r.eval())
             self.heads[t] = ms
-            self.register_buffer(f"voto_{t}", torch.tensor(e["voto"], dtype=torch.long))
+            for n in ("voto", "vecchie", "nuove"):
+                self.register_buffer(f"{n}_{t}", torch.tensor(e[n], dtype=torch.long))
         self.w = {t: [float(v) for v in esperti[t]["pesi"]] for t in self.teste}
 
-    def forward(self, x, *app):
-        if self.da_foto:
-            x = ((x * media(ee.IMAGENET[1]) + media(ee.IMAGENET[0])) - self.mu) / self.sd
-            if self.px and self.px != 224:
-                x = F.interpolate(x, size=(self.px, self.px), mode="bilinear", align_corners=False)
-        f = self.occhi(x)
-        f = f / f.norm(dim=1, keepdim=True) * 10
+    def pezzo(self, p, valori):
+        x = valori[sorgente(p, self.strati, self.coda)]
+        if p in FATTI:
+            return x
+        if "@" in p:
+            return unita10(self.coda(x))
+        if ":" in p:
+            k = self.norma(x)
+            return unita10(k[:, 0] if ":cls" in p else k[:, 1:].mean(1))
+        x = ((x * media(ee.IMAGENET[1]) + media(ee.IMAGENET[0])) - self.mu) / self.sd
+        if self.px != 224:
+            x = F.interpolate(x, size=(self.px, self.px), mode="bilinear", align_corners=False)
+        return unita10(self.foto(x))
+
+    def forward(self, *entrate):
+        valori, app, fatti = dict(zip(self.sorgenti, entrate)), entrate[len(self.sorgenti):], {}
         out = []
         for t, p0 in zip(self.teste, app):
+            for p in self.ingressi[t]:
+                if p not in fatti:
+                    fatti[p] = self.pezzo(p, valori)
+            f = torch.cat([fatti[p] for p in self.ingressi[t]], 1)
             voto, (w0, w1) = getattr(self, f"voto_{t}"), self.w[t]
             pe = torch.stack([torch.softmax(m(f), 1) for m in self.heads[t]]).mean(0)
+            q = None
+            if len(getattr(self, f"nuove_{t}")):  # classi che l'app non aveva: in coda, con la probabilità degli esperti
+                q, pe = pe.index_select(1, getattr(self, f"nuove_{t}")), pe.index_select(1, getattr(self, f"vecchie_{t}"))
+                pe = pe / pe.sum(1, keepdim=True).clamp_min(1e-9)
             l0 = p0.clamp_min(1e-9).log()
             massa = p0.index_select(1, voto).sum(1, keepdim=True)
             le = l0.index_copy(1, voto, (pe * massa).clamp_min(1e-9).log())
-            out.append(torch.softmax(w0 * l0 + w1 * le, 1))
+            p = torch.softmax(w0 * l0 + w1 * le, 1)
+            out.append(p if q is None else torch.cat([p * (1 - q.sum(1, keepdim=True)), q], 1))
         return tuple(out)
 
 
@@ -117,31 +167,34 @@ def main():
     e = torch.load(a.esperti, map_location="cpu", weights_only=True)
     base = onnx.load(str(a.pubblicato))
     R = {o.name: o for o in base.graph.output}
-    n_cl = {t: len(e["classi_app"][t]) for t in e["teste"]}
-    enc = ee.Encoder(e["encoder"], None)
+    n_cl = {t: len(e["classi_app"][t]) - len(e["teste"][t]["nuove"]) for t in e["teste"]}
+    pezzi = list(dict.fromkeys(p for t in e["teste"].values() for p in t["ingresso"].split("+")))
+    interi = [p for p in pezzi if p not in FATTI and ":" not in p and "@" not in p]
+    assert len(interi) <= 1, interi
+    b2 = ee.Encoder("bioclip2", None) if any(":" in p or "@" in p for p in pezzi) else None
+    coda = None
     if a.delta:
-        d = applica(enc, a.delta)
-        occhi = rie.Coda(enc, d["blocchi"])
-        k = len(enc.blocchi) - d["blocchi"] - 1
-        gettoni = [o for n in base.graph.node for o in n.output if f"resblocks.{k}/" in o and o.endswith("Add_1_output_0")]
-        assert len(gettoni) == 1, gettoni
-        ingresso, x = gettoni[0], torch.randn(2, 257, 1024)
-        mod = Aggiunta(occhi, e["teste"], da_foto=False).eval()
-    else:
-        ingresso, x = "image", torch.randn(2, 3, 224, 224)
-        mod = Aggiunta(Intero(enc), e["teste"], da_foto=True, medie=enc.medie, px=enc.px).eval()
+        coda = rie.Coda(b2, applica(b2, a.delta)["blocchi"])
+    foto = ee.Encoder(interi[0], None) if interi else None
+    strati = b2.strati if b2 else []
+    sorgenti = list(dict.fromkeys(sorgente(p, strati, coda) for p in pezzi))
+    valori = {o for n in base.graph.node for o in n.output} | {"image"}
+    assert set(sorgenti) <= valori, set(sorgenti) - valori
+    mod = Aggiunta(e["teste"], sorgenti, b2.norma if b2 else None, strati, coda, foto).eval()
+    forme = {"image": (2, 3, 224, 224), lp.F_BIOCLIP2: (2, 768), lp.F_PLANTNET: (2, 768)}
+    x = [torch.randn(*forme.get(s, (2, 257, 1024))) for s in sorgenti]
     app = [torch.full((2, n_cl[t]), 1 / n_cl[t]) for t in mod.teste]
-    entrate = ["occhi_nuovi"] + [f"{t}_app" for t in mod.teste]
+    entrate = [f"entrata_{i}" for i in range(len(sorgenti))] + [f"{t}_app" for t in mod.teste]
     fp32, rid = a.nuovo.with_suffix(".fp32.onnx"), a.nuovo.with_suffix(".pezzo.onnx")
     with torch.no_grad():
-        prova = [o.numpy() for o in mod(x, *app)]
-        torch.onnx.export(mod, (x, *app), str(fp32), input_names=entrate, output_names=[f"{t}_nuova" for t in mod.teste],
+        prova = [o.numpy() for o in mod(*x, *app)]
+        torch.onnx.export(mod, (*x, *app), str(fp32), input_names=entrate, output_names=[f"{t}_nuova" for t in mod.teste],
                           dynamic_axes={n: {0: "batch"} for n in entrate + [f"{t}_nuova" for t in mod.teste]},
                           opset_version=17, dynamo=False)
-    del mod, enc
+    del mod, b2, foto, coda
     gc.collect()
     import onnxruntime as ort
-    dati = dict(zip(entrate, [x.numpy()] + [v.numpy() for v in app]))
+    dati = dict(zip(entrate, [v.numpy() for v in (*x, *app)]))
     r = ort.InferenceSession(str(fp32)).run(None, dati)
     print("scarto fra PyTorch e ONNX a 32 bit:", max(float(np.abs(p - q).max()) for p, q in zip(prova, r)))
     riduci(fp32, rid, a.bit)
@@ -151,7 +204,7 @@ def main():
     # le risposte pubblicate diventano valori interni; quelle nuove prendono il loro nome
     rinomina = {f"nuovo/{t}_app": f"{t}_app" for t in e["teste"]}
     rinomina.update({f"nuovo/{t}_nuova": t for t in e["teste"]})
-    rinomina["nuovo/occhi_nuovi"] = ingresso
+    rinomina.update({f"nuovo/entrata_{i}": s for i, s in enumerate(sorgenti)})
     for n in base.graph.node:
         for lista in (n.input, n.output):
             for i, v in enumerate(lista):

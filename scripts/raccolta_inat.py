@@ -73,6 +73,10 @@ IP102 = {"Gryllotalpa": "ip102_016", "Daktulosphaira vitifoliae": "ip102_060", "
          "Sitobion avenae": "ip102_028", "Schizaphis graminum": "ip102_029", "Hypera postica": "ip102_045",
          "Adelphocoris lineolatus": "ip102_047", "Epicauta": "ip102_051", "Cephus": "ip102_035", "Xylotrechus": "ip102_069"}
 
+# su iNaturalist sono quasi solo cardi selvatici sbiancati (pv. tagetis), non le colture: fuori dalla raccolta
+ESCLUSE = {"Pseudomonas syringae"}
+# verde (P. digitatum) e azzurra (P. italicum) si trovano insieme sullo stesso frutto e si curano allo stesso modo
+UNITE = {"nuova:muffa_verde_agrumi": "nuova:muffa_penicillium_agrumi", "nuova:muffa_azzurra_agrumi": "nuova:muffa_penicillium_agrumi"}
 _ultima = [0.0]
 
 
@@ -124,7 +128,8 @@ def specie():
     out.update({t: ("", c) for t, c in IP102.items()})
     out.update({e["taxon"]: (e["classe"], "") for e in cfg["addestramento_malattie"]})
     out.update(MALATTIE)
-    return dict(sorted(out.items(), key=lambda v: not v[1][0]))  # prima le malattie: vanno guardate a vista
+    # prima le malattie: vanno guardate a vista
+    return dict(sorted(((n, c) for n, c in out.items() if n not in ESCLUSE), key=lambda v: not v[1][0]))
 
 
 def cerca(n_ins, n_mal):
@@ -158,7 +163,9 @@ def cerca(n_ins, n_mal):
             sotto = r[-1]["id"]
         fatto[nome] = voci[:n]
         print(f"{nome}: {len(fatto[nome])}" + ("" if tid else " (specie non trovata)"), flush=True)
-        json.dump(fatto, open(f, "w", encoding="utf-8"), ensure_ascii=False)
+        tmp = f.with_suffix(".part")  # scrittura in un colpo solo: intanto altri comandi leggono l'elenco
+        tmp.write_text(json.dumps(fatto, ensure_ascii=False), encoding="utf-8")
+        tmp.replace(f)
     print("CERCATE", len(fatto), "specie,", sum(map(len, fatto.values())), "foto", flush=True)
 
 
@@ -233,13 +240,13 @@ def elenco(soglia):
     punti = json.load(open(f)) if f.exists() else {}
     righe, tolte = {}, Counter()
     for nome, lista in json.load(open(OUT / "candidate.json", encoding="utf-8")).items():
-        for v in lista:
+        for v in lista if nome not in ESCLUSE else []:
             p = percorso(v)
             if v["disease"] and punti.get(p, 1.0) > soglia:
                 tolte[nome] += 1
             elif (DATA / p).exists():
                 righe[p] = {"path": p, "url": v["url"], "source": "raccolta_BH", "split": divisione(v["user"]), "plant": "",
-                            "disease": v["disease"], "pest": v["pest"], "deficiency": "", "organ": "", "autore": v["user"],
+                            "disease": UNITE.get(v["disease"], v["disease"]), "pest": v["pest"], "deficiency": "", "organ": "", "autore": v["user"],
                             "licenza": v["license"], "attribuzione": v["attribution"], "osservazione": v["osservazione"]}
     with gzip.open(DATA / "elenchi/foto_scaricabili_BH.csv.gz", "wt", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, list(next(iter(righe.values()))))

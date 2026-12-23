@@ -6,6 +6,9 @@ mettono tre lettori addestrati solo sull'ingresso da provare, uniti come gli esp
 con i pesi scelti sulla validazione. Gli esperti votano solo sulle classi che hanno foto qui; sulle altre si astengono
 (vale la risposta dell'app), quindi le classi senza foto non possono peggiorare per colpa loro.
 
+Classi nuove (--nuove): malattie che l'app non ha (etichetta "nuova:..."). La probabilità della classe nuova è quella degli
+esperti, il resto si divide fra le classi di prima come sopra: p = [(1 - q) * pool, q].
+
 La prova sta tutta sulle foto che nessuno dei due ha visto. Si guardano: malattie giuste, piante sane dette malate e
 malattie dette sane, la differenza con l'app sulle stesse foto con l'intervallo al 95%, e i banchi di campo.
 
@@ -56,6 +59,15 @@ def unisci(lp0, pe_, voto, w):
     le = lp0.clone()
     le[:, voto] = (pe_ * massa).clamp_min(1e-9).log()
     return F.log_softmax(w[0] * lp0 + w[1] * le, 1)
+
+
+def con_nuove(lp0, pe_, voto, w, vecchie, nuove):
+    """Pool sulle classi di prima e, in coda, le classi nuove con la probabilità data dagli esperti."""
+    if not len(nuove):
+        return unisci(lp0, pe_, voto, w).exp()
+    q = pe_[:, nuove]
+    resto = pe_[:, vecchie] / pe_[:, vecchie].sum(1, keepdim=True).clamp_min(1e-9)
+    return torch.cat([unisci(lp0, resto, voto, w).exp() * (1 - q.sum(1, keepdim=True)), q], 1)
 
 
 def scegli_pesi(lp0, pe_, voto, y):
@@ -116,6 +128,8 @@ def main():
     ap.add_argument("--lettori", type=int, default=3)
     ap.add_argument("--cap", type=int, default=0, help="al più tante foto di addestramento per classe (10 volte per le sane)")
     ap.add_argument("--senza-fonti", nargs="*", default=[], help="fonti da non usare per addestrare gli esperti")
+    ap.add_argument("--senza-classi", nargs="*", default=[], help="classi su cui gli esperti si astengono (foto non adatte)")
+    ap.add_argument("--nuove", nargs="*", default=[], help="classi che l'app non ha, da aggiungere in coda")
     ap.add_argument("--guarda", nargs="*", default=[], help="classi di cui scrivere anche giuste e falsi (es. fumaggine)")
     ap.add_argument("--thread", type=int, default=4)
     ap.add_argument("--out", default="")
@@ -125,6 +139,7 @@ def main():
     C, S = Path(a.cartella), sinonimi(a.testa)
     R = json.load(open(ROOT / "app/data/readers.json", encoding="utf-8"))
     V = [S.get(c["label"], c["label"]) for c in R[a.testa]["classes"]]
+    n_app, V = len(V), V + a.nuove
     pos, s = {c: i for i, c in enumerate(V)}, V.index(SANA) if SANA in V else None
 
     rows = [r for r in csv.DictReader(open(C / "righe.csv", encoding="utf-8")) if r[a.testa]]
@@ -135,7 +150,7 @@ def main():
     hanno = set.intersection(*[fatte(C, e) for e in nuovi])
     app = set.intersection(*[fatte(C, e) for e in ("leggeri", "bioclip2", "plantnet")])
     rows = [r for r in rows if r["path"] in hanno and (r["split"] == "train" or r["path"] in app)]
-    rows = [r for r in rows if r["split"] != "train" or r["source"] not in a.senza_fonti]
+    rows = [r for r in rows if r["split"] != "train" or (r["source"] not in a.senza_fonti and r[a.testa] not in a.senza_classi)]
     if a.cap:
         rng, viste, tenute = random.Random(1), Counter(), []
         for r in rng.sample(rows, len(rows)):
@@ -153,7 +168,8 @@ def main():
     if B:
         L0["banchi"] = torch.from_numpy(lp.risposte(a.pezzi, C, [b[0] for b in B], a.thread)[a.testa]).clamp_min(1e-9).log()
     y, src = Y["test"].numpy(), np.array([r["source"] for r in parti["test"]])
-    p0 = L0["test"].exp().numpy()
+    vuote = lambda p: np.pad(p, ((0, 0), (0, len(a.nuove))))  # noqa: E731 - l'app non conosce le classi nuove
+    p0 = vuote(L0["test"].exp().numpy())
     ris = {"app": misure(p0, y, src, s)}
     ok0 = p0.argmax(1) == y
 
@@ -177,24 +193,32 @@ def main():
         X = {sp: car[sp].ingresso(nome) for sp in parti}
         hd = rd.prepare_head([r for sp in parti for r in parti[sp]], np.concatenate([X[sp] for sp in parti]), a.testa)
         E = [ir.fit(hd, hd.X["train"].shape[1], k, ir.FIELD) for k in range(a.lettori)]
-        voto = torch.tensor([pos[c] for c in hd.classes])
+        tutte = torch.tensor([pos[c] for c in hd.classes])
+        vecchie, nuove = (tutte < n_app).nonzero()[:, 0], (tutte >= n_app).nonzero()[:, 0]
+        assert tutte[nuove].tolist() == list(range(n_app, len(V))), "una classe nuova non ha foto"
+        voto = tutte[vecchie]
         P = {sp: ir.probs(E, torch.from_numpy(X[sp])) for sp in ("val", "test")}
-        w = scegli_pesi(L0["val"], P["val"], voto, Y["val"])
-        p = unisci(L0["test"], P["test"], voto, w).exp().numpy()
+        note = Y["val"] < n_app
+        pv = P["val"][note][:, vecchie]
+        w = scegli_pesi(L0["val"][note], pv / pv.sum(1, keepdim=True), voto, Y["val"][note])
+        p = con_nuove(L0["test"], P["test"], voto, w, vecchie, nuove).numpy()
         r = misure(p, y, src, s)
         r["pesi"] = [round(float(v), 3) for v in w]
         r["valori"], r["classi_esperto"] = int(X["test"].shape[1]), len(hd.classes)
         ok = p.argmax(1) == y
         r["diff"] = pe.differenza(ok, ok0)
-        solo = np.isin(y, voto.numpy())
-        r["esperto_da_solo"] = round(100 * float((voto.numpy()[P["test"].numpy().argmax(1)] == y)[solo].mean()), 2)
+        solo = np.isin(y, tutte.numpy())
+        r["esperto_da_solo"] = round(100 * float((tutte.numpy()[P["test"].numpy().argmax(1)] == y)[solo].mean()), 2)
+        if a.nuove:
+            prima = y < n_app
+            r["diff_classi_di_prima"] = pe.differenza(ok[prima], ok0[prima])
         if s is not None:
             r["diff_malate"] = pe.differenza(ok[y != s], ok0[y != s])
             r["malate_perse_pari_allarmi"] = [perse_a_pari_allarmi(p0, y, s, ris["app"]["sane_dette_malate"]),
                                               perse_a_pari_allarmi(p, y, s, ris["app"]["sane_dette_malate"])]
         if B:
             xb = pe.Caratteristiche(C, [b[0] for b in B]).ingresso(nome)
-            r["banchi"] = riga_banchi(unisci(L0["banchi"], ir.probs(E, torch.from_numpy(xb)), voto, w).numpy())
+            r["banchi"] = riga_banchi(con_nuove(L0["banchi"], ir.probs(E, torch.from_numpy(xb)), voto, w, vecchie, nuove).numpy())
         if a.guarda:
             r["guarda"] = guarda(p.argmax(1))
         ris["+" + nome] = r
@@ -204,9 +228,8 @@ def main():
     if a.salva:  # una testa per volta: l'altra, se c'è già nel file, resta
         f = Path(a.salva)
         d = torch.load(f, map_location="cpu", weights_only=True) if f.exists() else {"teste": {}, "classi_app": {}}
-        assert d.get("encoder", nome) == nome, "il file ha gli esperti di un altro encoder"
-        d["encoder"] = nome
-        d["teste"][a.testa] = {"models": [m.state_dict() for m in E], "voto": voto.tolist(), "pesi": [float(v) for v in w]}
+        d["teste"][a.testa] = {"models": [m.state_dict() for m in E], "voto": voto.tolist(), "pesi": [float(v) for v in w],
+                               "ingresso": nome, "vecchie": vecchie.tolist(), "nuove": nuove.tolist()}
         d["classi_app"][a.testa] = V
         torch.save(d, f)
 
