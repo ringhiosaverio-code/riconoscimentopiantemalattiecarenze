@@ -17,7 +17,7 @@ def _id(path):
 
 
 def _banchi():
-    return [v for n in ("banco_agrumi", "banco_colture") for v in json.load(open(ROOT / f"configs/{n}.json", encoding="utf-8"))]
+    return [v for n in ("banco_agrumi", "banco_colture", "banco_casi") for v in json.load(open(ROOT / f"configs/{n}.json", encoding="utf-8"))]
 
 
 def test_elenco_completo_e_percorsi_sicuri():

@@ -1,0 +1,655 @@
+[
+ {
+  "path": "external/images/banco_casi/456214932.jpg",
+  "fonte": "banco_casi",
+  "caso": "fumaggine sugli agrumi",
+  "disease": "agml_lemon:Sooty Mould",
+  "accettate": [
+   "agml_lemon:Sooty Mould"
+  ],
+  "pianta": "",
+  "taxon_inat": "Citrus deliciosa",
+  "nota": "Enfermito (fumagina)… 🧼",
+  "osservazione": 254671674,
+  "photo_id": 456214932,
+  "autore": "jazam_pan",
+  "licenza": "cc-by-nc",
+  "attribuzione": "(c) José Alfredo Zambrano Pantoja, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/254671674"
+ },
+ {
+  "path": "external/images/banco_casi/53569383.jpg",
+  "fonte": "banco_casi",
+  "caso": "fumaggine sugli agrumi",
+  "disease": "agml_lemon:Sooty Mould",
+  "accettate": [
+   "agml_lemon:Sooty Mould"
+  ],
+  "pianta": "",
+  "taxon_inat": "Citrus × aurantium",
+  "nota": "Blood orange - has some kind of sooty mold on leaves",
+  "osservazione": 34066500,
+  "photo_id": 53569383,
+  "autore": "tbuzz",
+  "licenza": "cc-by-nc",
+  "attribuzione": "(c) tbuzz, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/34066500"
+ },
+ {
+  "path": "external/images/banco_casi/371370887.jpg",
+  "fonte": "banco_casi",
+  "caso": "fumaggine sugli agrumi",
+  "disease": "agml_lemon:Sooty Mould",
+  "accettate": [
+   "agml_lemon:Sooty Mould"
+  ],
+  "pianta": "",
+  "taxon_inat": "Capnodiaceae",
+  "nota": "Black sooty mould on lemon tree",
+  "osservazione": 209906015,
+  "photo_id": 371370887,
+  "autore": "karen61753",
+  "licenza": "tutti i diritti riservati",
+  "attribuzione": "(c) Karen Bayne, all rights reserved",
+  "url": "https://www.inaturalist.org/observations/209906015"
+ },
+ {
+  "path": "external/images/banco_casi/513615291.jpg",
+  "fonte": "banco_casi",
+  "caso": "fumaggine sugli agrumi",
+  "disease": "agml_lemon:Sooty Mould",
+  "accettate": [
+   "agml_lemon:Sooty Mould",
+   "danno:cocciniglie"
+  ],
+  "pianta": "",
+  "taxon_inat": "Ascomycota",
+  "nota": "Sooty mold on scale insect honeydew on lemon tree",
+  "osservazione": 285741392,
+  "photo_id": 513615291,
+  "autore": "brnhn",
+  "licenza": "cc-by-nc",
+  "attribuzione": "(c) brnhn, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/285741392"
+ },
+ {
+  "path": "external/images/banco_casi/649399616.jpg",
+  "fonte": "banco_casi",
+  "caso": "fumaggine sugli agrumi",
+  "disease": "agml_lemon:Sooty Mould",
+  "accettate": [
+   "agml_lemon:Sooty Mould"
+  ],
+  "pianta": "",
+  "taxon_inat": "Aithaloderma citri",
+  "nota": "Sooty mold on citrus",
+  "osservazione": 356107860,
+  "photo_id": 649399616,
+  "autore": "serpophaga",
+  "licenza": "cc-by",
+  "attribuzione": "(c) Adam J. Searcy, some rights reserved (CC BY)",
+  "url": "https://www.inaturalist.org/observations/356107860"
+ },
+ {
+  "path": "external/images/banco_casi/609948852.jpg",
+  "fonte": "banco_casi",
+  "caso": "fumaggine sugli agrumi",
+  "disease": "agml_lemon:Sooty Mould",
+  "accettate": [
+   "agml_lemon:Sooty Mould"
+  ],
+  "pianta": "",
+  "taxon_inat": "Bradybaena similaris",
+  "nota": "Snail eating black sooty mold on citrus leaf.",
+  "osservazione": 335723487,
+  "photo_id": 609948852,
+  "autore": "plangley",
+  "licenza": "tutti i diritti riservati",
+  "attribuzione": "(c) plangley, all rights reserved",
+  "url": "https://www.inaturalist.org/observations/335723487"
+ },
+ {
+  "path": "external/images/banco_casi/330686251.jpg",
+  "fonte": "banco_casi",
+  "caso": "fumaggine sugli agrumi",
+  "disease": "agml_lemon:Sooty Mould",
+  "accettate": [
+   "agml_lemon:Sooty Mould"
+  ],
+  "pianta": "",
+  "taxon_inat": "Aithaloderma citri",
+  "nota": "Sooty Mold on Citrus",
+  "osservazione": 188864995,
+  "photo_id": 330686251,
+  "autore": "ongzi",
+  "licenza": "cc-by-sa",
+  "attribuzione": "(c) Ong Jyh Seng, some rights reserved (CC BY-SA)",
+  "url": "https://www.inaturalist.org/observations/188864995"
+ },
+ {
+  "path": "external/images/banco_casi/271610259.jpg",
+  "fonte": "banco_casi",
+  "caso": "fumaggine sugli agrumi",
+  "disease": "agml_lemon:Sooty Mould",
+  "accettate": [
+   "agml_lemon:Sooty Mould"
+  ],
+  "pianta": "",
+  "taxon_inat": "Pezizomycotina",
+  "nota": "Sooty mold on Citrus (lime) leaves",
+  "osservazione": 157054232,
+  "photo_id": 271610259,
+  "autore": "robcruickshank",
+  "licenza": "cc-by-sa",
+  "attribuzione": "(c) Rob Cruickshank, some rights reserved (CC BY-SA)",
+  "url": "https://www.inaturalist.org/observations/157054232"
+ },
+ {
+  "path": "external/images/banco_casi/269965970.jpg",
+  "fonte": "banco_casi",
+  "caso": "fumaggine sugli agrumi",
+  "disease": "agml_lemon:Sooty Mould",
+  "accettate": [
+   "agml_lemon:Sooty Mould",
+   "danno:cotonello"
+  ],
+  "pianta": "",
+  "taxon_inat": "Pseudococcidae",
+  "nota": "On citrus with sooty mold,",
+  "osservazione": 156144201,
+  "photo_id": 269965970,
+  "autore": "ctrubo",
+  "licenza": "cc-by-nc",
+  "attribuzione": "(c) Cindy Trubovitz, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/156144201"
+ },
+ {
+  "path": "external/images/banco_casi/59867583.jpg",
+  "fonte": "banco_casi",
+  "caso": "fumaggine sugli agrumi",
+  "disease": "agml_lemon:Sooty Mould",
+  "accettate": [
+   "agml_lemon:Sooty Mould"
+  ],
+  "pianta": "",
+  "taxon_inat": "Chaetasbolisia falcata",
+  "nota": "A sooty mold on sap-sucker exudate on grapefruit leaves. Usually loosely called Capnodium citri in the literature - a name covering multiple species. In this ca",
+  "osservazione": 37728199,
+  "photo_id": 59867583,
+  "autore": "cooperj",
+  "licenza": "cc-by",
+  "attribuzione": "(c) Jerry Cooper, some rights reserved (CC BY)",
+  "url": "https://www.inaturalist.org/observations/37728199"
+ },
+ {
+  "path": "external/images/banco_casi/424627846.jpg",
+  "fonte": "banco_casi",
+  "caso": "fumaggine sugli agrumi",
+  "disease": "agml_lemon:Sooty Mould",
+  "accettate": [
+   "agml_lemon:Sooty Mould",
+   "danno:cocciniglie"
+  ],
+  "pianta": "",
+  "taxon_inat": "Coccus hesperidum",
+  "nota": "Not confident on this one. This is a Meyer lemon with some kind of scale.",
+  "osservazione": 238506625,
+  "photo_id": 424627846,
+  "autore": "umistephgardens",
+  "licenza": "tutti i diritti riservati",
+  "attribuzione": "(c) Stephanie Ramos, all rights reserved",
+  "url": "https://www.inaturalist.org/observations/238506625"
+ },
+ {
+  "path": "external/images/banco_casi/222275988.jpg",
+  "fonte": "banco_casi",
+  "caso": "fumaggine sugli agrumi",
+  "disease": "danno:aleurodidi",
+  "accettate": [
+   "danno:aleurodidi",
+   "agml_lemon:Sooty Mould"
+  ],
+  "pianta": "",
+  "taxon_inat": "Aleurothrixus floccosus",
+  "nota": "En limonero",
+  "osservazione": 130681914,
+  "photo_id": 222275988,
+  "autore": "tunaaa",
+  "licenza": "tutti i diritti riservati",
+  "attribuzione": "(c) juni krause, all rights reserved",
+  "url": "https://www.inaturalist.org/observations/130681914"
+ },
+ {
+  "path": "external/images/banco_casi/222276083.jpg",
+  "fonte": "banco_casi",
+  "caso": "fumaggine sugli agrumi",
+  "disease": "danno:aleurodidi",
+  "accettate": [
+   "danno:aleurodidi",
+   "agml_lemon:Sooty Mould"
+  ],
+  "pianta": "",
+  "taxon_inat": "Aleurothrixus floccosus",
+  "nota": "En limonero",
+  "osservazione": 130681914,
+  "photo_id": 222276083,
+  "autore": "tunaaa",
+  "licenza": "tutti i diritti riservati",
+  "attribuzione": "(c) juni krause, all rights reserved",
+  "url": "https://www.inaturalist.org/observations/130681914"
+ },
+ {
+  "path": "external/images/banco_casi/16866888.jpg",
+  "fonte": "banco_casi",
+  "caso": "cocciniglie sugli agrumi",
+  "disease": "danno:cocciniglie",
+  "accettate": [
+   "danno:cocciniglie"
+  ],
+  "pianta": "",
+  "taxon_inat": "Citrus × latifolia",
+  "nota": "Scale in separate post",
+  "osservazione": 12081233,
+  "photo_id": 16866888,
+  "autore": "catchang",
+  "licenza": "cc-by-nc",
+  "attribuzione": "(c) Cat Chang, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/12081233"
+ },
+ {
+  "path": "external/images/banco_casi/60699710.jpg",
+  "fonte": "banco_casi",
+  "caso": "cocciniglie sugli agrumi",
+  "disease": "danno:cocciniglie",
+  "accettate": [
+   "danno:cocciniglie"
+  ],
+  "pianta": "",
+  "taxon_inat": "Aonidiella aurantii",
+  "nota": "Red/ brown scale on lemon tree.",
+  "osservazione": 38212771,
+  "photo_id": 60699710,
+  "autore": "ndpzim",
+  "licenza": "tutti i diritti riservati",
+  "attribuzione": "(c) NDP, all rights reserved",
+  "url": "https://www.inaturalist.org/observations/38212771"
+ },
+ {
+  "path": "external/images/banco_casi/609250313.jpg",
+  "fonte": "banco_casi",
+  "caso": "cocciniglie sugli agrumi",
+  "disease": "danno:cocciniglie",
+  "accettate": [
+   "danno:cocciniglie"
+  ],
+  "pianta": "",
+  "taxon_inat": "Aonidiella aurantii",
+  "nota": "En un limonero",
+  "osservazione": 335377705,
+  "photo_id": 609250313,
+  "autore": "lucazooch",
+  "licenza": "cc-by-nc",
+  "attribuzione": "(c) Luca Chiavassa, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/335377705"
+ },
+ {
+  "path": "external/images/banco_casi/261495368.jpg",
+  "fonte": "banco_casi",
+  "caso": "cocciniglie sugli agrumi",
+  "disease": "danno:cocciniglie",
+  "accettate": [
+   "danno:cocciniglie"
+  ],
+  "pianta": "",
+  "taxon_inat": "Lepidosaphes beckii",
+  "nota": "In lemon tree",
+  "osservazione": 151546230,
+  "photo_id": 261495368,
+  "autore": "amanithor",
+  "licenza": "tutti i diritti riservati",
+  "attribuzione": "(c) VitordaSilva, all rights reserved",
+  "url": "https://www.inaturalist.org/observations/151546230"
+ },
+ {
+  "path": "external/images/banco_casi/450272127.jpg",
+  "fonte": "banco_casi",
+  "caso": "cocciniglie sugli agrumi",
+  "disease": "danno:cocciniglie",
+  "accettate": [
+   "danno:cocciniglie"
+  ],
+  "pianta": "",
+  "taxon_inat": "Coccus hesperidum",
+  "nota": "On a lemon tree.",
+  "osservazione": 251627918,
+  "photo_id": 450272127,
+  "autore": "curious-",
+  "licenza": "cc-by-nc",
+  "attribuzione": "(c) curious-, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/251627918"
+ },
+ {
+  "path": "external/images/banco_casi/424627871.jpg",
+  "fonte": "banco_casi",
+  "caso": "cocciniglie sugli agrumi",
+  "disease": "danno:cocciniglie",
+  "accettate": [
+   "danno:cocciniglie"
+  ],
+  "pianta": "",
+  "taxon_inat": "Coccus hesperidum",
+  "nota": "Not confident on this one. This is a Meyer lemon with some kind of scale.",
+  "osservazione": 238506625,
+  "photo_id": 424627871,
+  "autore": "umistephgardens",
+  "licenza": "tutti i diritti riservati",
+  "attribuzione": "(c) Stephanie Ramos, all rights reserved",
+  "url": "https://www.inaturalist.org/observations/238506625"
+ },
+ {
+  "path": "external/images/banco_casi/186040059.jpg",
+  "fonte": "banco_casi",
+  "caso": "cocciniglie sugli agrumi",
+  "disease": "danno:cocciniglie",
+  "accettate": [
+   "danno:cocciniglie"
+  ],
+  "pianta": "",
+  "taxon_inat": "Coccus hesperidum",
+  "nota": "On lemon tree",
+  "osservazione": 110297788,
+  "photo_id": 186040059,
+  "autore": "jodygreen",
+  "licenza": "cc-by",
+  "attribuzione": "(c) Jody, some rights reserved (CC BY)",
+  "url": "https://www.inaturalist.org/observations/110297788"
+ },
+ {
+  "path": "external/images/banco_casi/176351185.jpg",
+  "fonte": "banco_casi",
+  "caso": "cocciniglie sugli agrumi",
+  "disease": "danno:cocciniglie",
+  "accettate": [
+   "danno:cocciniglie"
+  ],
+  "pianta": "",
+  "taxon_inat": "Coccus hesperidum",
+  "nota": "On lemon plant",
+  "osservazione": 105144956,
+  "photo_id": 176351185,
+  "autore": "f_martoni",
+  "licenza": "cc-by-nc",
+  "attribuzione": "(c) Francesco Martoni, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/105144956"
+ },
+ {
+  "path": "external/images/banco_casi/81934753.jpg",
+  "fonte": "banco_casi",
+  "caso": "cocciniglie sugli agrumi",
+  "disease": "danno:cocciniglie",
+  "accettate": [
+   "danno:cocciniglie"
+  ],
+  "pianta": "",
+  "taxon_inat": "Coccus hesperidum",
+  "nota": "on Lemon",
+  "osservazione": 51564349,
+  "photo_id": 81934753,
+  "autore": "alexis_orion",
+  "licenza": "cc-by",
+  "attribuzione": "(c) Alexis Tinker-Tsavalas, some rights reserved (CC BY)",
+  "url": "https://www.inaturalist.org/observations/51564349"
+ },
+ {
+  "path": "external/images/banco_casi/61896615.jpg",
+  "fonte": "banco_casi",
+  "caso": "cocciniglie sugli agrumi",
+  "disease": "danno:cocciniglie",
+  "accettate": [
+   "danno:cocciniglie"
+  ],
+  "pianta": "",
+  "taxon_inat": "Coccus hesperidum",
+  "nota": "Seen on the leaves of our indoor lemon tree",
+  "osservazione": 38981727,
+  "photo_id": 61896615,
+  "autore": "katymightvedone",
+  "licenza": "cc-by-nc",
+  "attribuzione": "(c) Kate Estrop, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/38981727"
+ },
+ {
+  "path": "external/images/banco_casi/282810702.jpg",
+  "fonte": "banco_casi",
+  "caso": "cocciniglie sugli agrumi",
+  "disease": "danno:cocciniglie",
+  "accettate": [
+   "danno:cocciniglie"
+  ],
+  "pianta": "",
+  "taxon_inat": "Coccus hesperidum",
+  "nota": "On Citrus limon",
+  "osservazione": 163510255,
+  "photo_id": 282810702,
+  "autore": "emilvus",
+  "licenza": "cc-by",
+  "attribuzione": "(c) Emil Jantke, some rights reserved (CC BY)",
+  "url": "https://www.inaturalist.org/observations/163510255"
+ },
+ {
+  "path": "external/images/banco_casi/247111570.jpg",
+  "fonte": "banco_casi",
+  "caso": "cocciniglie sugli agrumi",
+  "disease": "danno:cocciniglie",
+  "accettate": [
+   "danno:cocciniglie"
+  ],
+  "pianta": "",
+  "taxon_inat": "Coccus hesperidum",
+  "nota": "",
+  "osservazione": 144026831,
+  "photo_id": 247111570,
+  "autore": "jon_sullivan",
+  "licenza": "cc-by",
+  "attribuzione": "(c) Jon Sullivan, some rights reserved (CC BY)",
+  "url": "https://www.inaturalist.org/observations/144026831"
+ },
+ {
+  "path": "external/images/banco_casi/6339741.jpg",
+  "fonte": "banco_casi",
+  "caso": "cocciniglie sugli agrumi",
+  "disease": "danno:cocciniglie",
+  "accettate": [
+   "danno:cocciniglie"
+  ],
+  "pianta": "",
+  "taxon_inat": "Saissetia oleae",
+  "nota": "4mm dia. scales on lemon tree",
+  "osservazione": 5147128,
+  "photo_id": 6339741,
+  "autore": "ecoman",
+  "licenza": "cc-by",
+  "attribuzione": "(c) Mike Bowie, some rights reserved (CC BY)",
+  "url": "https://www.inaturalist.org/observations/5147128"
+ },
+ {
+  "path": "external/images/banco_casi/705658409.jpg",
+  "fonte": "banco_casi",
+  "caso": "mine sul carciofo",
+  "disease": "danno:mine_mosche_minatrici",
+  "accettate": [
+   "danno:mine_mosche_minatrici"
+  ],
+  "pianta": "cynara_cardunculus",
+  "taxon_inat": "Phytomyzinae",
+  "nota": "On cynara",
+  "osservazione": 385454175,
+  "photo_id": 705658409,
+  "autore": "eloraa",
+  "licenza": "cc-by-nc",
+  "attribuzione": "(c) Elora, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/385454175"
+ },
+ {
+  "path": "external/images/banco_casi/705658400.jpg",
+  "fonte": "banco_casi",
+  "caso": "mine sul carciofo",
+  "disease": "danno:mine_mosche_minatrici",
+  "accettate": [
+   "danno:mine_mosche_minatrici"
+  ],
+  "pianta": "cynara_cardunculus",
+  "taxon_inat": "Phytomyzinae",
+  "nota": "On cynara",
+  "osservazione": 385454175,
+  "photo_id": 705658400,
+  "autore": "eloraa",
+  "licenza": "cc-by-nc",
+  "attribuzione": "(c) Elora, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/385454175"
+ },
+ {
+  "path": "external/images/banco_casi/465478328.jpg",
+  "fonte": "banco_casi",
+  "caso": "mine sul carciofo",
+  "disease": "danno:mine_mosche_minatrici",
+  "accettate": [
+   "danno:mine_mosche_minatrici"
+  ],
+  "pianta": "cynara_cardunculus",
+  "taxon_inat": "Agromyzidae",
+  "nota": "on Cynara cardunculus",
+  "osservazione": 259322086,
+  "photo_id": 465478328,
+  "autore": "gerrit_oehm",
+  "licenza": "cc-by-nc",
+  "attribuzione": "(c) Gerrit Öhm, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/259322086"
+ },
+ {
+  "path": "external/images/banco_casi/465479168.jpg",
+  "fonte": "banco_casi",
+  "caso": "mine sul carciofo",
+  "disease": "danno:mine_mosche_minatrici",
+  "accettate": [
+   "danno:mine_mosche_minatrici"
+  ],
+  "pianta": "cynara_cardunculus",
+  "taxon_inat": "Agromyzidae",
+  "nota": "on Cynara cardunculus",
+  "osservazione": 259322086,
+  "photo_id": 465479168,
+  "autore": "gerrit_oehm",
+  "licenza": "cc-by-nc",
+  "attribuzione": "(c) Gerrit Öhm, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/259322086"
+ },
+ {
+  "path": "external/images/banco_casi/386130639.jpg",
+  "fonte": "banco_casi",
+  "caso": "mine sul carciofo",
+  "disease": "danno:mine_mosche_minatrici",
+  "accettate": [
+   "danno:mine_mosche_minatrici"
+  ],
+  "pianta": "cynara_cardunculus",
+  "taxon_inat": "Phytomyza",
+  "nota": "On leaves of globe artichoke (*Cynara cardunculus*) planted in garden.",
+  "osservazione": 218081860,
+  "photo_id": 386130639,
+  "autore": "josscarr",
+  "licenza": "cc-by",
+  "attribuzione": "(c) Joss Carr, some rights reserved (CC BY)",
+  "url": "https://www.inaturalist.org/observations/218081860"
+ },
+ {
+  "path": "external/images/banco_casi/386130696.jpg",
+  "fonte": "banco_casi",
+  "caso": "mine sul carciofo",
+  "disease": "danno:mine_mosche_minatrici",
+  "accettate": [
+   "danno:mine_mosche_minatrici"
+  ],
+  "pianta": "cynara_cardunculus",
+  "taxon_inat": "Phytomyza",
+  "nota": "On leaves of globe artichoke (*Cynara cardunculus*) planted in garden.",
+  "osservazione": 218081860,
+  "photo_id": 386130696,
+  "autore": "josscarr",
+  "licenza": "cc-by",
+  "attribuzione": "(c) Joss Carr, some rights reserved (CC BY)",
+  "url": "https://www.inaturalist.org/observations/218081860"
+ },
+ {
+  "path": "external/images/banco_casi/573591545.jpg",
+  "fonte": "banco_casi",
+  "caso": "mine sul carciofo",
+  "disease": "danno:mine_mosche_minatrici",
+  "accettate": [
+   "danno:mine_mosche_minatrici"
+  ],
+  "pianta": "cynara_cardunculus",
+  "taxon_inat": "Phytomyza syngenesiae",
+  "nota": "On artichoke",
+  "osservazione": 317430353,
+  "photo_id": 573591545,
+  "autore": "sardinemachine",
+  "licenza": "cc0",
+  "attribuzione": "no rights reserved",
+  "url": "https://www.inaturalist.org/observations/317430353"
+ },
+ {
+  "path": "external/images/banco_casi/266787955.jpg",
+  "fonte": "banco_casi",
+  "caso": "mine sul carciofo",
+  "disease": "danno:mine_mosche_minatrici",
+  "accettate": [
+   "danno:mine_mosche_minatrici"
+  ],
+  "pianta": "cynara_cardunculus",
+  "taxon_inat": "Phytomyzinae",
+  "nota": "gall on artichoke",
+  "osservazione": 154403138,
+  "photo_id": 266787955,
+  "autore": "sbushes",
+  "licenza": "cc-by-nc",
+  "attribuzione": "(c) Sam R, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/154403138"
+ },
+ {
+  "path": "external/images/banco_casi/82396677.jpg",
+  "fonte": "banco_casi",
+  "caso": "mine sul carciofo",
+  "disease": "danno:mine_mosche_minatrici",
+  "accettate": [
+   "danno:mine_mosche_minatrici"
+  ],
+  "pianta": "cynara_cardunculus",
+  "taxon_inat": "Phytomyza syngenesiae",
+  "nota": "Host Artichoke",
+  "osservazione": 51848630,
+  "photo_id": 82396677,
+  "autore": "finatic",
+  "licenza": "cc-by-nc",
+  "attribuzione": "(c) BJ Stacey, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/51848630"
+ },
+ {
+  "path": "external/images/banco_casi/51675813.jpg",
+  "fonte": "banco_casi",
+  "caso": "mine sul carciofo",
+  "disease": "danno:mine_mosche_minatrici",
+  "accettate": [
+   "danno:mine_mosche_minatrici"
+  ],
+  "pianta": "cynara_cardunculus",
+  "taxon_inat": "Liriomyza",
+  "nota": "Leafminers on artichoke plant.",
+  "osservazione": 32925094,
+  "photo_id": 51675813,
+  "autore": "shelley_b",
+  "licenza": "cc-by-nc",
+  "attribuzione": "(c) shelley_b, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/32925094"
+ }
+]

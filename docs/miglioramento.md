@@ -2272,7 +2272,8 @@ La sessione è passata su una macchina nuova: foto, impronte, manifest e lettori
 - `scripts/ricostruisci_foto.py` riscarica le foto di campo dagli elenchi in git (44.621: iNaturalist, Observation.org,
   foto scelte a vista) e riscrive il manifest con le stesse etichette e la stessa divisione. Nessuna chiave.
 - I dataset pubblici (PlantDoc, PlantWild, AgML, IP102) si riscaricano da `configs/external_datasets.yaml`.
-- Mancano: le foto di prova dell'utente, le foto di pagine non aperte e i manifest dei giri dopo il W.
+- Mancano: le foto di prova dell'utente (non esistono più nemmeno sul suo telefono, al loro posto c'è il banco dei casi
+  della §62), le foto di pagine non aperte e i manifest dei giri dopo il W.
 
 **Strada scelta: riaddestrare gli ultimi blocchi di BioCLIP 2 sui sintomi (giro BE).** Tocca l'estrattore senza cambiare
 peso e velocità dell'app, e BioCLIP 2 resta. Un indizio a favore, non una prova: Pl@ntNet riaddestrato allo stesso modo sul
@@ -2285,6 +2286,23 @@ BioCLIP 2 con i vicini). Rischi noti:
 Si comincia da una prova piccola: BioCLIP 2 riaddestrato contro l'originale, stesse foto e stessi lettori. Si va avanti
 solo se guadagna in campo senza più falsi allarmi.
 
+## 62. Banco dei casi al posto delle foto dell'utente (23/12/2026)
+
+Le 6 foto dell'utente (limoni con fumaggine e cocciniglie, carciofo con mine) non esistono più. Al loro posto ci sono 36
+foto di iNaturalist, da 31 osservazioni, che ripetono gli stessi casi: `configs/banco_casi.json`. Sono state scelte a vista
+tra 456 foto mai usate, nessuna è nell'addestramento e servono solo a misurare. Si riscaricano con
+`scripts/ricostruisci_foto.py` e si misurano con `scripts/prova_utente.py`, come prima.
+
+| caso | v32, prima risposta giusta |
+|---|---|
+| cocciniglie sugli agrumi | 11 su 13 |
+| mine sul carciofo | 7 su 10 |
+| **fumaggine sugli agrumi** | **5 su 13** |
+| totale | 23 su 36 |
+
+È una misura con una sola vista per foto, senza i riquadri dell'app. Il punto debole è la fumaggine: quando copre tutta la
+foglia il modello dice "sana" o greening, quando è a chiazze dice macchia grassa.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
@@ -2293,7 +2311,8 @@ Un nuovo modello sostituisce quello pubblicato solo se:
    2 punti quando le nuove sono riconosciute almeno nel 75% dei casi;
 2. l'errore di calibrazione resta sotto il 3%;
 3. sul test complessivo non perde più di 1 punto;
-4. i test automatici passano e la versione web (quantizzata) conferma le stesse misure.
+4. i test automatici passano e la versione web (quantizzata) conferma le stesse misure;
+5. sul banco dei casi (`scripts/prova_utente.py`, §62) non sbaglia più foto del modello pubblicato.
 
 ## Misure da riportare a ogni ciclo
 

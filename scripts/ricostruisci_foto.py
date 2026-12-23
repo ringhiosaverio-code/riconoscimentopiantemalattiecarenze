@@ -4,7 +4,7 @@ Le foto non stanno nel repository (licenze e peso): quando la macchina cambia, s
 con questi le foto si riscaricano dalle fonti pubbliche, senza chiavi:
 - data/elenchi/foto_scaricabili_{W,T}.csv.gz: iNaturalist e Observation.org, con indirizzo, etichette e divisione;
 - configs/verificate*.json e configs/verificate/*.json: foto di iNaturalist scelte a vista nei giri successivi;
-- configs/banco_agrumi.json e configs/banco_colture.json: banchi di prova, solo per misurare.
+- configs/banco_agrumi.json, configs/banco_colture.json e configs/banco_casi.json: banchi di prova, solo per misurare.
 
 Riprendibile: le foto già presenti non si riscaricano. Alla fine scrive:
 - data/processed/manifest_campo.csv: foto di campo con etichette, divisione fra addestramento, validazione e prova;
@@ -74,7 +74,7 @@ def indirizzi(voce):
 def voci():
     """Tutte le foto da riprendere: {percorso: [indirizzi]}."""
     out = {r["path"]: [r["url"]] for r in elenco_w()}
-    for f in [CONF / "banco_agrumi.json", CONF / "banco_colture.json", *sorted(CONF.glob("verificate_*.json")),
+    for f in [CONF / "banco_agrumi.json", CONF / "banco_colture.json", CONF / "banco_casi.json", *sorted(CONF.glob("verificate_*.json")),
               *sorted((CONF / "verificate").glob("*.json"))]:
         dati = json.load(open(f, encoding="utf-8"))
         for v in dati if isinstance(dati, list) else []:

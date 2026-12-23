@@ -1,4 +1,9 @@
-"""Foto di prova dell'utente (configs/prova_utente.yaml): casi reali in cui l'app ha sbagliato, rimisurati a ogni giro.
+"""Casi reali in cui l'app ha sbagliato, rimisurati a ogni giro.
+
+Le 6 foto dell'utente (configs/prova_utente.yaml, cartella data/prova_utente) non esistono più: se mancano si saltano.
+Al loro posto c'è un banco di foto online che ripetono gli stessi casi (configs/banco_casi.json: fumaggine e cocciniglie
+sugli agrumi, anche in controluce, e mine sul carciofo), guardate a vista e mai usate per addestrare; si riscaricano con
+scripts/ricostruisci_foto.py. La risposta è giusta se la prima malattia è una di quelle accettate per la foto.
 
 Passa ogni foto al modello web (ONNX + readers.json) come fa il browser (ritaglio centrale 224 px, media con la foto
 specchiata) e dice, per coltura, malattia e insetto, se la prima risposta è una di quelle attese. Con due modelli
@@ -8,6 +13,7 @@ Uso: python scripts/prova_utente.py MODELLO.onnx READERS.json [--base PUBBLICATO
 """
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -16,7 +22,19 @@ import yaml
 from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
-CARTELLA = ROOT / "data" / "prova_utente"
+DATI = ROOT / "data"
+
+
+def carica_casi():
+    """Foto dell'utente (solo quelle presenti) + banco dei casi simili."""
+    casi = [{**c, "foto": f"prova_utente/{c['foto']}"}
+            for c in yaml.safe_load(open(ROOT / "configs" / "prova_utente.yaml", encoding="utf-8"))["casi"]
+            if (DATI / "prova_utente" / c["foto"]).exists()]
+    for v in json.load(open(ROOT / "configs" / "banco_casi.json", encoding="utf-8")):
+        casi.append({"foto": v["path"], "malattia": v["accettate"], "gruppo": v["caso"], "nota": v["nota"]})
+    return casi
+
+
 MEAN = np.array([0.485, 0.456, 0.406], np.float32)
 STD = np.array([0.229, 0.224, 0.225], np.float32)
 CAMPI = {"coltura": "plant", "malattia": "disease", "insetto": "pest"}
@@ -42,16 +60,18 @@ def probabilita(v):
 def valuta(modello, readers_path, casi):
     import onnxruntime as ort
     readers = json.load(open(readers_path, encoding="utf-8"))
-    ses = ort.InferenceSession(str(modello))
+    opz = ort.SessionOptions()
+    opz.intra_op_num_threads = int(os.environ.get("THREADS", 0))
+    ses = ort.InferenceSession(str(modello), opz)
     nomi = [o.name for o in ses.get_outputs()]
     esiti = []
     for c in casi:
-        foto = CARTELLA / c["foto"]
+        foto = DATI / c["foto"]
         if not foto.exists():
-            esiti.append({"foto": c["foto"], "manca": True})
+            esiti.append({"foto": c["foto"], "manca": True, "gruppo": c.get("gruppo", "foto dell'utente")})
             continue
         out = dict(zip(nomi, ses.run(None, {"image": prepara(foto)})))
-        e = {"foto": c["foto"], "letture": {}, "ok": True}
+        e = {"foto": c["foto"], "letture": {}, "ok": True, "gruppo": c.get("gruppo", "foto dell'utente")}
         for campo, head in CAMPI.items():
             attese = c.get(campo)
             if not attese or head not in out:
@@ -72,9 +92,12 @@ def valuta(modello, readers_path, casi):
 
 def stampa(titolo, esiti):
     print(f"== {titolo}: {sum(e.get('ok', False) for e in esiti)}/{len(esiti)} foto riconosciute")
+    for g in dict.fromkeys(e["gruppo"] for e in esiti):
+        v = [e.get("ok", False) for e in esiti if e["gruppo"] == g]
+        print(f"   {g}: {sum(v)}/{len(v)}")
     for e in esiti:
         if e.get("manca"):
-            print(f"  {e['foto']}: foto mancante in {CARTELLA}")
+            print(f"  {e['foto']}: foto mancante in {DATI}")
             continue
         print(f"  {e['foto']}: {'OK' if e['ok'] else 'SBAGLIATA'}")
         for campo, x in e["letture"].items():
@@ -88,7 +111,7 @@ def main():
     ap.add_argument("--base", nargs=2, metavar=("MODELLO", "READERS"), help="modello pubblicato, per il confronto")
     ap.add_argument("--json", help="scrive qui gli esiti")
     a = ap.parse_args()
-    casi = yaml.safe_load(open(ROOT / "configs" / "prova_utente.yaml", encoding="utf-8"))["casi"]
+    casi = carica_casi()
     nuovo = valuta(a.modello, a.readers, casi)
     stampa("modello nuovo", nuovo)
     risultato = {"nuovo": nuovo}
@@ -97,7 +120,7 @@ def main():
         stampa("modello pubblicato", base)
         risultato["pubblicato"] = base
         peggio = sum(e.get("ok", False) for e in base) > sum(e.get("ok", False) for e in nuovo)
-        print("ESITO:", "il modello nuovo sbaglia più foto dell'utente" if peggio else "il modello nuovo non sbaglia più foto dell'utente")
+        print("ESITO:", "il modello nuovo sbaglia più casi" if peggio else "il modello nuovo non sbaglia più casi")
     if a.json:
         json.dump(risultato, open(a.json, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return 0
