@@ -159,7 +159,7 @@ def main():
     rows = [r for r in rows if r[a.testa] in pos]
     nuovi = set(a.servono).union(*[encoder_di(n) for n in a.aggiunte])
     voti = {n: Voti(n) for n in a.aggiunte if n.startswith("voti:")}
-    hanno = set.intersection(*[fatte(C, e) for e in nuovi | {"bioclip2"}])
+    hanno = set.intersection(*[fatte(C, e) for e in nuovi or {"bioclip2"}])
     app = set.intersection(*[fatte(C, e) for e in ("leggeri", "bioclip2", "plantnet")])
     for v in voti.values():
         app &= set(v.dove)
