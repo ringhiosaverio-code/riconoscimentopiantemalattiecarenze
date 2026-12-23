@@ -62,7 +62,7 @@ def unita10(f):
 class Aggiunta(nn.Module):
     """sorgenti: valori del modello pubblicato (o la foto) da cui partono i pezzi; poi le risposte pubblicate."""
 
-    def __init__(self, esperti, sorgenti, norma, strati, coda=None, foto=None):
+    def __init__(self, esperti, sorgenti, norma, strati, coda=None, foto=None, n_cl=None):
         super().__init__()
         self.sorgenti, self.norma, self.strati, self.coda = sorgenti, norma, strati, coda
         self.foto = Intero(foto) if foto else None
@@ -83,6 +83,10 @@ class Aggiunta(nn.Module):
             for n in ("voto", "vecchie", "nuove"):
                 self.register_buffer(f"{n}_{t}", torch.tensor(e[n], dtype=torch.long))
         self.w = {t: [float(v) for v in esperti[t]["pesi"]] for t in self.teste}
+        self.sana = {t: esperti[t].get("sana") for t in self.teste}  # l'app decide quanto è probabile "sana" (§63)
+        for t in self.teste:
+            if self.sana[t] is not None:
+                self.register_buffer(f"via_{t}", F.one_hot(torch.tensor(self.sana[t]), n_cl[t]).float()[None])
 
     def pezzo(self, p, valori):
         x = valori[sorgente(p, self.strati, self.coda)]
@@ -98,6 +102,20 @@ class Aggiunta(nn.Module):
             x = F.interpolate(x, size=(self.px, self.px), mode="bilinear", align_corners=False)
         return unita10(self.foto(x))
 
+    def solo_malattie(self, t, p0, pe, voto, w0, w1):
+        """Come unisci(..., sana) di prova_aggiunta.py: la probabilità di "sana" resta quella dell'app."""
+        via, i = getattr(self, f"via_{t}"), self.sana[t]
+        malata = 1 - p0[:, i:i + 1]
+        pm = p0 * (1 - via)
+        lm = (pm / pm.sum(1, keepdim=True).clamp_min(1e-9)).clamp_min(1e-13).log()
+        vota = (voto != i).to(p0.dtype)[None]  # il voto dell'esperto su "sana" non conta
+        q = pe * vota
+        q = q / q.sum(1, keepdim=True).clamp_min(1e-9)
+        massa = (lm.exp().index_select(1, voto) * vota).sum(1, keepdim=True)
+        le = lm.index_copy(1, voto, (q * massa).clamp_min(1e-9).log())
+        r = torch.softmax(w0 * lm + w1 * le - 1e4 * via, 1)
+        return r * malata + p0 * via
+
     def forward(self, *entrate):
         valori, app, fatti = dict(zip(self.sorgenti, entrate)), entrate[len(self.sorgenti):], {}
         out = []
@@ -112,10 +130,13 @@ class Aggiunta(nn.Module):
             if len(getattr(self, f"nuove_{t}")):  # classi che l'app non aveva: in coda, con la probabilità degli esperti
                 q, pe = pe.index_select(1, getattr(self, f"nuove_{t}")), pe.index_select(1, getattr(self, f"vecchie_{t}"))
                 pe = pe / pe.sum(1, keepdim=True).clamp_min(1e-9)
-            l0 = p0.clamp_min(1e-9).log()
-            massa = p0.index_select(1, voto).sum(1, keepdim=True)
-            le = l0.index_copy(1, voto, (pe * massa).clamp_min(1e-9).log())
-            p = torch.softmax(w0 * l0 + w1 * le, 1)
+            if self.sana[t] is None:
+                l0 = p0.clamp_min(1e-9).log()
+                massa = p0.index_select(1, voto).sum(1, keepdim=True)
+                le = l0.index_copy(1, voto, (pe * massa).clamp_min(1e-9).log())
+                p = torch.softmax(w0 * l0 + w1 * le, 1)
+            else:
+                p = self.solo_malattie(t, p0, pe, voto, w0, w1)
             out.append(p if q is None else torch.cat([p * (1 - q.sum(1, keepdim=True)), q], 1))
         return tuple(out)
 
@@ -180,7 +201,7 @@ def main():
     sorgenti = list(dict.fromkeys(sorgente(p, strati, coda) for p in pezzi))
     valori = {o for n in base.graph.node for o in n.output} | {"image"}
     assert set(sorgenti) <= valori, set(sorgenti) - valori
-    mod = Aggiunta(e["teste"], sorgenti, b2.norma if b2 else None, strati, coda, foto).eval()
+    mod = Aggiunta(e["teste"], sorgenti, b2.norma if b2 else None, strati, coda, foto, n_cl).eval()
     forme = {"image": (2, 3, 224, 224), lp.F_BIOCLIP2: (2, 768), lp.F_PLANTNET: (2, 768)}
     x = [torch.randn(*forme.get(s, (2, 257, 1024))) for s in sorgenti]
     app = [torch.full((2, n_cl[t]), 1 / n_cl[t]) for t in mod.teste]

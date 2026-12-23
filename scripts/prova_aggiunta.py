@@ -6,6 +6,9 @@ mettono tre lettori addestrati solo sull'ingresso da provare, uniti come gli esp
 con i pesi scelti sulla validazione. Gli esperti votano solo sulle classi che hanno foto qui; sulle altre si astengono
 (vale la risposta dell'app), quindi le classi senza foto non possono peggiorare per colpa loro.
 
+Per le malattie gli esperti non votano su "sana" (--sana app): se votano, i falsi allarmi sulle piante sane quasi
+raddoppiano (§63).
+
 Classi nuove (--nuove): malattie che l'app non ha (etichetta "nuova:..."). La probabilità della classe nuova è quella degli
 esperti, il resto si divide fra le classi di prima come sopra: p = [(1 - q) * pool, q].
 
@@ -64,34 +67,55 @@ class Voti:
         return self.p[[self.dove[p] for p in paths]]
 
 
-def unisci(lp0, pe_, voto, w):
-    """Pool log-lineare; voto = classi dell'esperto dentro quelle dell'app; sulle altre l'esperto ripete l'app."""
-    massa = lp0.exp()[:, voto].sum(1, keepdim=True)
-    le = lp0.clone()
-    le[:, voto] = (pe_ * massa).clamp_min(1e-9).log()
-    return F.log_softmax(w[0] * lp0 + w[1] * le, 1)
+def unisci(lp0, pe_, voto, w, sana=None):
+    """Pool log-lineare; voto = classi dell'esperto dentro quelle dell'app; sulle altre l'esperto ripete l'app.
+    Con sana (indice della classe "sana") quanto è probabile che la pianta sia sana lo decide l'app, e gli esperti dicono
+    solo quale malattia è: la validazione non ha piante sane del Sud, quindi un loro voto su "sana" non si può pesare."""
+    if sana is None:
+        massa = lp0.exp()[:, voto].sum(1, keepdim=True)
+        le = lp0.clone()
+        le[:, voto] = (pe_ * massa).clamp_min(1e-9).log()
+        return F.log_softmax(w[0] * lp0 + w[1] * le, 1)
+    k = voto != sana
+    via = F.one_hot(torch.tensor(sana), lp0.shape[1]).to(lp0) * -1e4
+    lm = F.log_softmax(lp0 + via, 1)  # solo malattie
+    massa = lm.exp()[:, voto[k]].sum(1, keepdim=True)
+    le = lm.clamp_min(-30).clone()
+    q = pe_[:, k] / pe_[:, k].sum(1, keepdim=True).clamp_min(1e-9)
+    le[:, voto[k]] = (q * massa).clamp_min(1e-9).log()
+    r = F.log_softmax(w[0] * lm.clamp_min(-30) + w[1] * le + via, 1)
+    ls = lp0[:, sana:sana + 1]
+    r = r + torch.log1p(-ls.exp().clamp_max(1 - 1e-7))
+    return torch.where(via.bool(), ls, r)
 
 
-def con_nuove(lp0, pe_, voto, w, vecchie, nuove):
+def con_nuove(lp0, pe_, voto, w, vecchie, nuove, sana=None):
     """Pool sulle classi di prima e, in coda, le classi nuove con la probabilità data dagli esperti."""
     if not len(nuove):
-        return unisci(lp0, pe_, voto, w).exp()
+        return unisci(lp0, pe_, voto, w, sana).exp()
     q = pe_[:, nuove]
     resto = pe_[:, vecchie] / pe_[:, vecchie].sum(1, keepdim=True).clamp_min(1e-9)
-    return torch.cat([unisci(lp0, resto, voto, w).exp() * (1 - q.sum(1, keepdim=True)), q], 1)
+    return torch.cat([unisci(lp0, resto, voto, w, sana).exp() * (1 - q.sum(1, keepdim=True)), q], 1)
 
 
-def scegli_pesi(lp0, pe_, voto, y):
+def scegli_pesi(lp0, pe_, voto, y, sana=None):
+    if sana is not None:  # si pesano solo le foto di piante malate
+        lp0, pe_, y = lp0[y != sana], pe_[y != sana], y[y != sana]
     w = torch.tensor([1.0, 0.2], requires_grad=True)
     opt = torch.optim.LBFGS([w], lr=0.2, max_iter=60)
 
     def passo():
         opt.zero_grad()
-        perdita = F.nll_loss(unisci(lp0, pe_, voto, w), y)
+        l = unisci(lp0, pe_, voto, w, sana)
+        if sana is not None:  # quanto è "sana" non dipende dai pesi: conta l'ordine fra le malattie
+            l = l - torch.log1p(-lp0[:, sana:sana + 1].exp().clamp_max(1 - 1e-7))
+        perdita = F.nll_loss(l, y)
         perdita.backward()
         return perdita
     opt.step(passo)
     w = w.detach().clamp_min(0)
+    if sana is not None:
+        return w
     # stessa direzione, scala scelta sull'errore di calibrazione della validazione (come per gli esperti, §48)
     prove = []
     for t in np.arange(0.7, 1.41, 0.02):
@@ -140,6 +164,7 @@ def main():
     ap.add_argument("--cap", type=int, default=0, help="al più tante foto di addestramento per classe (10 volte per le sane)")
     ap.add_argument("--senza-fonti", nargs="*", default=[], help="fonti da non usare per addestrare gli esperti")
     ap.add_argument("--senza-classi", nargs="*", default=[], help="classi su cui gli esperti si astengono (foto non adatte)")
+    ap.add_argument("--sana", choices=["app", "vota"], default="app", help="chi decide se la pianta è sana (malattie)")
     ap.add_argument("--nuove", nargs="*", default=[], help="classi che l'app non ha, da aggiungere in coda")
     ap.add_argument("--guarda", nargs="*", default=[], help="classi di cui scrivere anche giuste e falsi (es. fumaggine)")
     ap.add_argument("--thread", type=int, default=4)
@@ -222,8 +247,9 @@ def main():
         voto = tutte[vecchie]
         note = Y["val"] < n_app
         pv = P["val"][note][:, vecchie]
-        w = scegli_pesi(L0["val"][note], pv / pv.sum(1, keepdim=True), voto, Y["val"][note])
-        p = con_nuove(L0["test"], P["test"], voto, w, vecchie, nuove).numpy()
+        sana = s if a.sana == "app" else None
+        w = scegli_pesi(L0["val"][note], pv / pv.sum(1, keepdim=True), voto, Y["val"][note], sana)
+        p = con_nuove(L0["test"], P["test"], voto, w, vecchie, nuove, sana).numpy()
         r = misure(p, y, src, s)
         r["pesi"] = [round(float(v), 3) for v in w]
         r["valori"], r["classi_esperto"] = valori, len(tutte)
@@ -239,7 +265,7 @@ def main():
             r["malate_perse_pari_allarmi"] = [perse_a_pari_allarmi(p0, y, s, ris["app"]["sane_dette_malate"]),
                                               perse_a_pari_allarmi(p, y, s, ris["app"]["sane_dette_malate"])]
         if B:
-            r["banchi"] = riga_banchi(con_nuove(L0["banchi"], pb, voto, w, vecchie, nuove).numpy())
+            r["banchi"] = riga_banchi(con_nuove(L0["banchi"], pb, voto, w, vecchie, nuove, sana).numpy())
         if a.guarda:
             r["guarda"] = guarda(p.argmax(1))
         ris["+" + nome] = r
@@ -250,7 +276,7 @@ def main():
         f = Path(a.salva)
         d = torch.load(f, map_location="cpu", weights_only=True) if f.exists() else {"teste": {}, "classi_app": {}}
         d["teste"][a.testa] = {"models": [m.state_dict() for m in E], "voto": voto.tolist(), "pesi": [float(v) for v in w],
-                               "ingresso": nome, "vecchie": vecchie.tolist(), "nuove": nuove.tolist()}
+                               "ingresso": nome, "vecchie": vecchie.tolist(), "nuove": nuove.tolist(), "sana": sana}
         d["classi_app"][a.testa] = V
         torch.save(d, f)
 
