@@ -24,7 +24,6 @@ from pathlib import Path
 
 import numpy as np
 import torch
-import torch.nn.functional as F
 from torch import nn
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,23 +31,6 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import estrai_encoder as ee  # noqa: E402
 import prova_gettoni as pg  # noqa: E402
 import unisci_modello as um  # noqa: E402
-
-class Lettore(nn.Module):
-    """LettoreGettoni con lo stesso conto scritto a moltiplicazioni semplici, che ogni ONNX Runtime sa fare."""
-
-    def __init__(self, st, dim_tok, domande):
-        super().__init__()
-        classi = st["testa.net.4.weight"].shape[0]
-        dim_base = st["testa.net.0.weight"].shape[0] - st["norma.weight"].shape[0]
-        self.l = pg.LettoreGettoni(dim_base, dim_tok, classi, domande)
-        self.l.load_state_dict(st)
-        self.l.eval()
-
-    def forward(self, x, tok):
-        r = self.l
-        a = torch.matmul(r.k(tok), r.q.t()).transpose(1, 2) / r.k.out_features ** 0.5
-        z = torch.matmul(torch.softmax(a, -1), r.v(tok)).flatten(1)
-        return torch.softmax(r.testa(torch.cat([x, r.norma(z)], 1)), 1)
 
 
 class Parere(nn.Module):
@@ -60,16 +42,12 @@ class Parere(nn.Module):
         self.lato = e["lato"]
         self.register_buffer("mu", um.media(enc.medie[0]))
         self.register_buffer("sd", um.media(enc.medie[1]))
-        self.heads = nn.ModuleList([Lettore(st, 1024, e["domande"]) for st in e["models"]])
-        self.passo = enc.m.config.patch_size
+        self.heads = nn.ModuleList([pg.LettoreSemplice(st, e["domande"]) for st in e["models"]])
 
     def forward(self, image, bioclip2=None):
         x = ((image * um.media(ee.IMAGENET[1]) + um.media(ee.IMAGENET[0])) - self.mu) / self.sd
         u = self.m(pixel_values=x)
-        n = self.px // self.passo
-        t = u.last_hidden_state[:, self.prima:].transpose(1, 2).reshape(-1, 1024, n, n)
-        t = F.avg_pool2d(t, 16 // self.lato).flatten(2).transpose(1, 2)  # come le cache: 16x16 pezzetti a gruppi
-        t = t / (t.norm(dim=-1, keepdim=True) + 1e-6)
+        t = pg.riquadri(u.last_hidden_state[:, self.prima:], self.lato)
         pronti = {"bioclip2": bioclip2, None: None}
         base = torch.cat([um.unita10(u.pooler_output if p != "bioclip2" else pronti[p]) for p in self.pezzi], 1)
         return torch.stack([h(base, t) for h in self.heads]).mean(0)

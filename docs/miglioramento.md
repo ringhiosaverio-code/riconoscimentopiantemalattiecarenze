@@ -2336,6 +2336,23 @@ nostre foto di campo (12.187 per le malattie, 7.372 per gli insetti). I pesi dei
   aggiunge davvero sono i sintomi piccoli.
 - Gli altri esperti, che costano 2-3 MB, sull'insieme delle foto guadagnano quanto Pl@ntDINO.
 
+**Conferma su foto mai viste.** Le varianti qui sopra sono state confrontate tutte sulle stesse foto, quindi la migliore
+poteva esserlo per caso. Prova pulita: 775 foto della raccolta BH, 43 malattie, 282 autori mai visti né dall'app né da chi ha
+scelto i pesi, guardate una per una a vista (`configs/verificate/giudizi_BH.json`). Gli intervalli si ricavano ripescando gli
+autori.
+
+| | giuste | differenza (95%) | giuste nelle foto incerte |
+|---|---|---|---|
+| (solo v32) | 77,3% | | 29,2% |
+| Pl@ntDINO a pezzetti, sempre | 79,0% | +1,7 (da +0,4 a +3,0) | 35,7% |
+| **Pl@ntDINO a pezzetti, solo sotto il 50% di sicurezza** | 78,7% | +1,4 (da +0,3 a +2,6) | 35,7% |
+| strati interni di BioCLIP 2, solo sotto il 50% | 78,3% | +1,0 (da -0,2 a +2,4) | 33,9% |
+| BioCLIP 2 a pezzetti, solo sotto il 50% | 78,1% | +0,8 (da -0,5 a +2,1) | 32,7% |
+
+Il guadagno c'è. Le foto incerte sono di più che nel banco vecchio (22% contro 8%) perché queste foto sono più difficili. Il
+grosso degli errori però viene da poche malattie che l'app non ha quasi mai visto in campo: limacina del pero 0 giuste su 59,
+oidio del melo 9 su 31, afide lanigero 10 su 23. Lì nessun secondo parere basta: servono foto di addestramento (raccolta BH).
+
 **Insetti** (1.938 foto di campo di prova): app 95,36%, con Pl@ntDINO 95,41% (da -0,3 a +0,4). Da solo si ferma al 77,8%
 contro il 94,5% di un lettore su BioCLIP 2: ha visto solo piante. Non si usa per gli insetti.
 

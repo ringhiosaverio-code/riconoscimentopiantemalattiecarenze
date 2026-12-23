@@ -7,6 +7,8 @@ guardano gli esperti. L'ingresso di ogni esperto ha il nome usato in scripts/pro
                                 valori, quindi l'aggiunta pesa solo i lettori;
 - bioclip2@NOME (con --delta)   gli ultimi blocchi di BioCLIP 2 riaddestrati sui sintomi, come ramo in più;
 - plantdino                     un encoder intero che guarda la foto.
+Gli esperti a pezzetti (scripts/prova_gettoni.py --voti, encoder bioclip2) leggono anche i 256 pezzetti dell'ultimo strato
+di BioCLIP 2, che l'app calcola già.
 Il pezzo nuovo contiene anche gli esperti e il pool (scripts/prova_aggiunta.py --salva), e dà le risposte finali con gli
 stessi nomi di prima: per l'app non cambia nulla.
 
@@ -29,6 +31,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import estrai_encoder as ee  # noqa: E402
 import lettori_pubblicati as lp  # noqa: E402
+import prova_gettoni as pg  # noqa: E402
 import riaddestra_encoder as rie  # noqa: E402
 from plantcare import readers as rd  # noqa: E402
 
@@ -72,10 +75,13 @@ class Aggiunta(nn.Module):
             self.register_buffer("sd", media(foto.medie[1]))
         self.teste = [t for t in ("disease", "pest") if t in esperti]
         self.ingressi = {t: esperti[t]["ingresso"].split("+") for t in self.teste}
-        self.heads = nn.ModuleDict()
+        self.heads, self.lato = nn.ModuleDict(), {t: esperti[t].get("lato") for t in self.teste}
         for t in self.teste:
             e, ms = esperti[t], nn.ModuleList()
             for st in e["models"]:
+                if self.lato[t]:
+                    ms.append(pg.LettoreSemplice(st, e["domande"]))
+                    continue
                 r = rd.Reader(st["net.0.weight"].shape[0], len(e["vecchie"]) + len(e["nuove"]), hidden=1024)
                 r.load_state_dict(st)
                 ms.append(r.eval())
@@ -125,7 +131,11 @@ class Aggiunta(nn.Module):
                     fatti[p] = self.pezzo(p, valori)
             f = torch.cat([fatti[p] for p in self.ingressi[t]], 1)
             voto, (w0, w1) = getattr(self, f"voto_{t}"), self.w[t]
-            pe = torch.stack([torch.softmax(m(f), 1) for m in self.heads[t]]).mean(0)
+            if self.lato[t]:
+                tok = pg.riquadri(self.norma(valori[gettoni(24)])[:, 1:], self.lato[t])
+                pe = torch.stack([m(f, tok) for m in self.heads[t]]).mean(0)
+            else:
+                pe = torch.stack([torch.softmax(m(f), 1) for m in self.heads[t]]).mean(0)
             q = None
             if len(getattr(self, f"nuove_{t}")):  # classi che l'app non aveva: in coda, con la probabilità degli esperti
                 q, pe = pe.index_select(1, getattr(self, f"nuove_{t}")), pe.index_select(1, getattr(self, f"vecchie_{t}"))
@@ -192,13 +202,14 @@ def main():
     pezzi = list(dict.fromkeys(p for t in e["teste"].values() for p in t["ingresso"].split("+")))
     interi = [p for p in pezzi if p not in FATTI and ":" not in p and "@" not in p]
     assert len(interi) <= 1, interi
-    b2 = ee.Encoder("bioclip2", None) if any(":" in p or "@" in p for p in pezzi) else None
+    a_pezzetti = any(t.get("lato") for t in e["teste"].values())
+    b2 = ee.Encoder("bioclip2", None) if a_pezzetti or any(":" in p or "@" in p for p in pezzi) else None
     coda = None
     if a.delta:
         coda = rie.Coda(b2, applica(b2, a.delta)["blocchi"])
     foto = ee.Encoder(interi[0], None) if interi else None
     strati = b2.strati if b2 else []
-    sorgenti = list(dict.fromkeys(sorgente(p, strati, coda) for p in pezzi))
+    sorgenti = list(dict.fromkeys([sorgente(p, strati, coda) for p in pezzi] + [gettoni(24)] * a_pezzetti))
     valori = {o for n in base.graph.node for o in n.output} | {"image"}
     assert set(sorgenti) <= valori, set(sorgenti) - valori
     mod = Aggiunta(e["teste"], sorgenti, b2.norma if b2 else None, strati, coda, foto, n_cl).eval()

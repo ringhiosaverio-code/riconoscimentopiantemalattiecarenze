@@ -62,6 +62,7 @@ class Voti:
     def __init__(self, nome):
         d = torch.load(nome[5:], map_location="cpu", weights_only=True)
         self.classi, self.p, self.dove = d["classi"], d["p"], {p: i for i, p in enumerate(d["paths"])}
+        self.lettori = {k: d[k] for k in ("models", "encoder", "base", "lato", "domande") if k in d}
 
     def __call__(self, paths):
         return self.p[[self.dove[p] for p in paths]]
@@ -275,8 +276,14 @@ def main():
     if a.salva:  # una testa per volta: l'altra, se c'è già nel file, resta
         f = Path(a.salva)
         d = torch.load(f, map_location="cpu", weights_only=True) if f.exists() else {"teste": {}, "classi_app": {}}
-        d["teste"][a.testa] = {"models": [m.state_dict() for m in E], "voto": voto.tolist(), "pesi": [float(v) for v in w],
-                               "ingresso": nome, "vecchie": vecchie.tolist(), "nuove": nuove.tolist(), "sana": sana}
+        if nome in voti:  # lettori a pezzetti: nel modello dell'app ci sono solo i pezzetti di BioCLIP 2
+            v = voti[nome].lettori
+            assert v.get("models") and v["encoder"] == "bioclip2", "servono i pesi di lettori su BioCLIP 2"
+            lettori = {"models": v["models"], "ingresso": v["base"], "lato": v["lato"], "domande": v["domande"]}
+        else:
+            lettori = {"models": [m.state_dict() for m in E], "ingresso": nome}
+        d["teste"][a.testa] = {**lettori, "voto": voto.tolist(), "pesi": [float(v) for v in w],
+                               "vecchie": vecchie.tolist(), "nuove": nuove.tolist(), "sana": sana}
         d["classi_app"][a.testa] = V
         torch.save(d, f)
 

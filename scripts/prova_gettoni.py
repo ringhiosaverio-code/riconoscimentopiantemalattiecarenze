@@ -11,6 +11,8 @@ Confronto sulle stesse foto e con la stessa ricetta di improve_readers.fit:
 
 Con --voti FILE non fa il confronto: addestra gli esperti (--base più i pezzetti del primo encoder) e salva le loro risposte
 sulle foto di validazione, di prova e dei banchi; scripts/prova_aggiunta.py le unisce all'app con --aggiunte voti:FILE.
+Un encoder che nell'app non può stare può fare da maestro: --incrocia salva le sue risposte sulle foto di addestramento e
+--maestro le usa come obiettivo in più per i lettori di un altro encoder.
 
 Uso: PYTHONPATH=src python scripts/prova_gettoni.py CARTELLA --encoder bioclip2 [--testa disease] [--domande 8]
      PYTHONPATH=src python scripts/prova_gettoni.py CARTELLA --encoder bioclip2 --base bioclip2 --voti voti.pt
@@ -53,6 +55,33 @@ class LettoreGettoni(nn.Module):
         return self.testa(torch.cat([x, self.norma(z)], 1))
 
 
+class LettoreSemplice(nn.Module):
+    """LettoreGettoni già addestrato, con lo stesso conto scritto a moltiplicazioni semplici, che ogni ONNX Runtime sa
+    fare. Risponde con le probabilità."""
+
+    def __init__(self, st, domande):
+        super().__init__()
+        classi = st["testa.net.4.weight"].shape[0]
+        dim_base = st["testa.net.0.weight"].shape[0] - st["norma.weight"].shape[0]
+        self.l = LettoreGettoni(dim_base, st["k.weight"].shape[1], classi, domande)
+        self.l.load_state_dict(st)
+        self.l.eval()
+
+    def forward(self, x, tok):
+        r = self.l
+        a = torch.matmul(r.k(tok), r.q.t()).transpose(1, 2) / r.k.out_features ** 0.5
+        z = torch.matmul(torch.softmax(a, -1), r.v(tok)).flatten(1)
+        return torch.softmax(r.testa(torch.cat([x, r.norma(z)], 1)), 1)
+
+
+def riquadri(t, lato):
+    """Pezzetti (foto x 256 x valori) uniti a gruppi fino a lato x lato, poi solo la direzione: come nelle cache."""
+    n = int(t.shape[1] ** 0.5)
+    t = t.transpose(1, 2).reshape(-1, t.shape[2], n, n)
+    t = F.avg_pool2d(t, n // lato).flatten(2).transpose(1, 2)
+    return t / (t.norm(dim=-1, keepdim=True) + 1e-6)
+
+
 class Gettoni:
     """Gettoni a 8 bit letti dalle cache di estrai_encoder.py; in memoria restano a 8 bit. Con lato=8 i 16x16 pezzetti si
     uniscono a gruppi di 4 (un quarto della memoria)."""
@@ -87,9 +116,11 @@ class Gettoni:
         return t / (t.norm(dim=-1, keepdim=True) + 1e-6)  # la direzione conta, la scala per foto no
 
 
-def addestra(X, tok, y, src, tr, va, classi, a, seme):
+def addestra(X, tok, y, src, tr, va, classi, a, seme, molle=None):
+    """molle: risposte del maestro (una riga per foto, zeri dove non ha risposto); contano per --peso-maestro."""
     torch.manual_seed(seme)
-    r = LettoreGettoni(X.shape[1], tok.x.shape[2], classi, a.domande, p_oscura=a.oscura) if tok else rd.Reader(X.shape[1], classi, hidden=1024)
+    r = (LettoreGettoni(X.shape[1], tok.x.shape[2], classi, a.domande, p_oscura=a.oscura) if tok
+         else rd.Reader(X.shape[1], classi, hidden=1024))
     n = torch.bincount(y[tr], minlength=classi).float().clamp(min=1)
     cw = (n.sum() / n).sqrt()
     cw = cw / cw.mean()
@@ -105,7 +136,11 @@ def addestra(X, tok, y, src, tr, va, classi, a, seme):
             b = perm[i:i + 512]
             with torch.autocast("cpu", dtype=torch.bfloat16):
                 z = r(X[b], tok[b]) if tok else r(X[b])
-            loss = (F.cross_entropy(z.float(), y[b], weight=cw, label_smoothing=0.05, reduction="none") * sw[b]).mean()
+            errore = F.cross_entropy(z.float(), y[b], weight=cw, label_smoothing=0.05, reduction="none")
+            if molle is not None:
+                m, w = molle[b], a.peso_maestro * (molle[b].sum(1) > 0)
+                errore = (1 - w) * errore - w * cw[y[b]] * (m * F.log_softmax(z.float(), 1)).sum(1)
+            loss = (errore * sw[b]).mean()
             opt.zero_grad()
             loss.backward()
             opt.step()
@@ -162,10 +197,31 @@ def salva_voti(a):
     va = torch.tensor([i for i, r in enumerate(rows) if r["split"] == "val" and r[a.testa] in pos])
     fuori = torch.tensor([i for i, r in enumerate(rows) if r["split"] != "train"] + list(range(len(rows), len(paths))))
     print(a.testa, "classi", len(classi), "addestramento", len(tr), "validazione", len(va), "risposte", len(fuori), flush=True)
+    if a.incrocia:  # risposte del maestro: ogni foto la giudicano lettori che non l'hanno vista in addestramento
+        t = tr.tolist()
+        ordine = {i: k for k, i in enumerate(sorted(t, key=lambda i: paths[i]))}  # foto vicine (stessa osservazione) insieme
+        parte = torch.tensor([ordine[i] // 10 % a.incrocia for i in t])
+        p = torch.zeros(len(t), len(classi))
+        for f in range(a.incrocia):
+            t0 = time.time()
+            m = addestra(X, tok, y, src, tr[parte != f], va, len(classi), a, f)
+            p[parte == f] = prevedi(m, X, tok, tr[parte == f])
+            giuste = float((p[parte == f].argmax(1) == y[tr[parte == f]]).float().mean())
+            print(f"  parte {f} in {time.time() - t0:.0f} s, giuste {100 * giuste:.1f}%", flush=True)
+        torch.save({"classi": classi, "paths": [paths[i] for i in t], "p": p}, a.voti)
+        return
+    molle = None
+    if a.maestro:
+        z = torch.load(a.maestro, map_location="cpu", weights_only=False)
+        dove, colonne = {q: i for i, q in enumerate(z["paths"])}, [pos[c] for c in z["classi"]]
+        molle = torch.zeros(len(paths), len(classi))
+        con = [i for i, r in enumerate(rows) if r["split"] == "train" and r["path"] in dove]
+        molle[torch.tensor(con)[:, None], torch.tensor(colonne)[None]] = z["p"][[dove[paths[i]] for i in con]].float()
+        print("  maestro:", a.maestro, "risposte per", len(con), "foto di addestramento", flush=True)
     p, lettori = 0, []
     for s in range(a.lettori):
         t0 = time.time()
-        m = addestra(X, tok, y, src, tr, va, len(classi), a, s)
+        m = addestra(X, tok, y, src, tr, va, len(classi), a, s, molle)
         p = p + prevedi(m, X, tok, fuori) / a.lettori
         lettori.append(m.state_dict())
         print(f"  lettore {s} in {time.time() - t0:.0f} s", flush=True)
@@ -179,6 +235,9 @@ def main():
     ap.add_argument("--voti", default="", help="salva le risposte degli esperti per prova_aggiunta.py e finisce lì")
     ap.add_argument("--lato", type=int, default=8, help="con --voti: pezzetti per lato (16 = tutti)")
     ap.add_argument("--anche", default="", help="con --voti: elenco di altre foto a cui rispondere (non entrano in addestramento)")
+    ap.add_argument("--incrocia", type=int, default=0, help="con --voti: risposte a rotazione sulle foto di addestramento")
+    ap.add_argument("--maestro", default="", help="con --voti: file scritto da --incrocia con un altro encoder")
+    ap.add_argument("--peso-maestro", type=float, default=0.5)
     ap.add_argument("--senza-classi", nargs="*", default=[])
     ap.add_argument("--nuove", nargs="*", default=[])
     ap.add_argument("--encoder", nargs="*", default=["bioclip2"])
