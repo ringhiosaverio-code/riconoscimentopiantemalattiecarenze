@@ -18,6 +18,7 @@ Uso: PYTHONPATH=src python scripts/estrai_encoder.py plantdino elenco.txt CARTEL
      (elenco.txt: un percorso per riga, relativo a data/)
 """
 import argparse
+import copy
 import os
 import time
 from pathlib import Path
@@ -52,9 +53,9 @@ class Foto(torch.utils.data.Dataset):
 class Encoder(torch.nn.Module):
     """Modello con gli stessi nomi per tutti: blocchi, norma finale, quanti gettoni prima di quelli della foto."""
 
-    def __init__(self, nome, px):
+    def __init__(self, nome, px, bf16=False):
         super().__init__()
-        self.nome, self.medie, self.px = nome, IMAGENET, px
+        self.nome, self.medie, self.px, self.bf16 = nome, IMAGENET, px, bf16
         d = MODELLI / nome
         if nome in ("plantdino", "simdino"):
             from transformers import AutoModel
@@ -107,6 +108,9 @@ class Encoder(torch.nn.Module):
         self.eval()
         n = len(self.blocchi)
         self.strati = sorted({n // 2, 2 * n // 3, 3 * n // 4, 5 * n // 6, n - 2, n - 1, n} - {0}) if n else []
+        if bf16:  # tutto a 16 bit: circa 1,5 volte più veloce, stesse caratteristiche (coseno minimo 0,9999)
+            self.norma = copy.deepcopy(self.norma) if n else None  # la norma dei gettoni salvati resta a 32 bit
+            self.m.to(torch.bfloat16)
 
     @torch.no_grad()
     def forward(self, x, gettoni=False):
@@ -115,8 +119,11 @@ class Encoder(torch.nn.Module):
             def gancio(_m, _i, out, k=k):
                 presi[k] = out[0] if isinstance(out, tuple) else out
             ganci.append(self.blocchi[k - 1].register_forward_hook(gancio))
-        with torch.autocast("cpu", dtype=torch.bfloat16):
-            g = self.finale(x)
+        if self.bf16:
+            g = self.finale(x.to(torch.bfloat16))
+        else:
+            with torch.autocast("cpu", dtype=torch.bfloat16):
+                g = self.finale(x)
         for h in ganci:
             h.remove()
         r = {"g": g.float().numpy().astype(np.float16)}
@@ -138,7 +145,7 @@ class Encoder(torch.nn.Module):
         return r
 
 
-def estrai(nome, paths, dest, px=None, gettoni=False, batch=32):
+def estrai(nome, paths, dest, px=None, gettoni=False, batch=4, bf16=True):
     dest.mkdir(parents=True, exist_ok=True)
     fatte = set()
     blocchi = sorted(dest.glob("blocco_*.txt"))
@@ -148,13 +155,13 @@ def estrai(nome, paths, dest, px=None, gettoni=False, batch=32):
     print(f"{nome}: {len(paths)} foto, {len(todo)} da calcolare", flush=True)
     if not todo:
         return
-    enc = Encoder(nome, px)
+    enc = Encoder(nome, px, bf16)
     print("strati", enc.strati, "px", enc.px, flush=True)
     t0, base = time.time(), len(blocchi)
     for c in range(0, len(todo), BLOCCO):
         sub = todo[c:c + BLOCCO]
         parti = []
-        for x in torch.utils.data.DataLoader(Foto(sub, enc.px, enc.medie), batch_size=batch, num_workers=2):
+        for x in torch.utils.data.DataLoader(Foto(sub, enc.px, enc.medie), batch_size=batch, num_workers=2, prefetch_factor=8):
             parti.append(enc(x, gettoni))
         unite = {k: np.concatenate([p[k] for p in parti]) for k in parti[0]}
         stem = dest / f"blocco_{base + c // BLOCCO:05d}"
@@ -183,10 +190,12 @@ def main():
     ap.add_argument("--px", type=int, default=None)
     ap.add_argument("--gettoni", action="store_true")
     ap.add_argument("--thread", type=int, default=4)
+    ap.add_argument("--batch", type=int, default=4, help="4 è il più veloce sui processori con AMX (i dati stanno nella cache)")
+    ap.add_argument("--32bit", dest="bf16", action="store_false", help="conti misti come nelle prime estrazioni")
     a = ap.parse_args()
     torch.set_num_threads(a.thread)
     paths = [p for p in Path(a.elenco).read_text(encoding="utf-8").splitlines() if p]
-    estrai(a.nome, paths, Path(a.cartella), a.px, a.gettoni)
+    estrai(a.nome, paths, Path(a.cartella), a.px, a.gettoni, a.batch, a.bf16)
 
 
 if __name__ == "__main__":

@@ -1108,6 +1108,25 @@ def import_danni_inat(seed: int = 42) -> list[ManifestRow]:
     return rows
 
 
+def import_fumaggine_altre(seed: int = 42) -> list[ManifestRow]:
+    """Giro BG: fumaggine su altre piante, da iNaturalist (licenze aperte), scelta a vista (configs/verificate_BG.json).
+    La patina nera è la stessa su ogni pianta e sugli agrumi in rete ci sono poche foto: tenute le foglie e i frutti
+    con la patina ben visibile, scartati tronchi, rametti, microscopio, piante lontane e macchie separate.
+    Split per autore della foto (10% test, 10% val)."""
+    elenco = ROOT / "configs" / "verificate_BG.json"
+    if not elenco.exists():
+        return []
+    rows = []
+    for f in json.load(open(elenco, encoding="utf-8")):
+        if not (DATA / f["path"]).exists():
+            continue
+        h = zlib.crc32(f"{seed}:{f['user']}".encode()) % 100
+        split = "test" if h < 10 else ("val" if h < 20 else "train")
+        rows.append(ManifestRow(path=f["path"], source="fumaggine_altre", split=split, plant=f.get("pianta", ""),
+                                disease=f["disease"], organ=""))
+    return rows
+
+
 def rietichetta_danni_inat(rows: list[dict]) -> int:
     """Foto già nel manifest con il solo insetto (mosca delle olive, Tuta) che mostrano il danno: si aggiunge la classe
     del danno (configs/verificate_BB.json, voci "rietichetta"), in ogni split."""

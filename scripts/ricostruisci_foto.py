@@ -163,7 +163,8 @@ def righe_inat_regione(fonte):
 def scrivi_manifest():
     OUT.mkdir(parents=True, exist_ok=True)
     nuove = (righe_inat_regione("inat_sud") + righe_inat_regione("inat_med") + righe_danni() + im.import_fumaggine()
-             + im.import_agrumi_campo() + im.import_afidi_agrumi() + im.import_danni_inat())
+             + im.import_agrumi_campo() + im.import_afidi_agrumi() + im.import_danni_inat()
+             + im.import_fumaggine_altre())
     viste = {r.path for r in nuove}  # l'elenco fatto dopo ha l'etichetta più recente
     righe = [{k: r.get(k, "") for k in MANIFEST_COLUMNS} for r in elenco_w()
              if r["path"] not in viste and (DATA / r["path"]).exists()]
