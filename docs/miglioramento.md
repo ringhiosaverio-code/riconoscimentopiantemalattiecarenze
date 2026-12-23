@@ -2319,6 +2319,8 @@ nostre foto di campo (12.187 per le malattie, 7.372 per gli insetti). I pesi dei
 | Pl@ntNet dell'app, solo quale malattia | 89,33% | +0,4 (da -0,1 a +0,9) | 55 | 34 | 24/36 | 237/266 |
 | strati interni di BioCLIP 2, solo quale malattia | 89,36% | +0,4 (da 0,0 a +0,9) | 54 | 33 | 25/36 | 240/266 |
 | BioCLIP 2 + Pl@ntNet + Pl@ntDINO in un solo lettore, solo quale malattia | 89,50% | +0,6 (da 0,0 a +1,1) | 56 | 33 | 26/36 | 237/266 |
+| **Pl@ntDINO letto a pezzetti**, solo quale malattia | 89,40% | +0,5 (da -0,1 a +1,1) | 54 | 34 | 29/36 | 244/266 |
+| BioCLIP 2 letto a pezzetti, solo quale malattia | 89,30% | +0,4 (da -0,1 a +0,9) | 55 | 36 | 24/36 | 241/266 |
 
 - **Se vota anche su "sana", peggiora**: i falsi allarmi quasi raddoppiano. La validazione non ha piante sane del Sud
   (solo PlantDoc), quindi i pesi non vedevano il danno. Regola nuova: quanto è probabile "sana" lo decide l'app, gli
@@ -2327,6 +2329,11 @@ nostre foto di campo (12.187 per le malattie, 7.372 per gli insetti). I pesi dei
   43,7% in validazione); sopra il 60% non cambia nulla o peggiora di poco. Usato solo sotto il 50% di sicurezza (8%
   delle foto) il totale fa +0,2 (da -0,2 a +0,7) e i casi salgono a 28/36.
 - I casi guadagnati sono i sintomi piccoli: cocciniglie (13 su 13), mine (9 su 10), fumaggine sugli agrumi (7 su 13).
+- **Letto a pezzetti rende di più** (`scripts/prova_gettoni.py --voti`). Finora ogni lettore usava solo il riassunto finale
+  della foto; qui impara anche dove guardare fra 64 riquadri. Da -0,1 passa a +0,5, senza perdere nei banchi. Usato solo
+  sotto il 50% di sicurezza dell'app (8% delle foto) resta +0,5 (da 0,0 a +0,9), con 28 casi su 36.
+- La stessa lettura su BioCLIP 2 guadagna quasi uguale in media, ma i casi restano 24 su 36: quello che Pl@ntDINO
+  aggiunge davvero sono i sintomi piccoli.
 - Gli altri esperti, che costano 2-3 MB, sull'insieme delle foto guadagnano quanto Pl@ntDINO.
 
 **Insetti** (1.938 foto di campo di prova): app 95,36%, con Pl@ntDINO 95,41% (da -0,3 a +0,4). Da solo si ferma al 77,8%
@@ -2339,7 +2346,8 @@ contro il 94,5% di un lettore su BioCLIP 2: ha visto solo piante. Non si usa per
 | 8 bit per canale | 309 MB | 1,4 s | 0,80 (inservibile così com'è, vedi §64) |
 | 4 bit a blocchi di 32 | 194 MB | 3,0 s | 0,989 |
 
-L'app pubblicata occupa 763 MB e GitHub Pages ne ammette 1.000: ci sta solo la versione a 4 bit.
+GitHub Pages ammette 1.000 MB per sito. L'app ne occupa 764, quindi ci sta solo la versione a 4 bit (958). Oggi però il
+sito pubblica l'intero ramo, 875 MB con pesi, elenchi e script: prima di aggiungere Pl@ntDINO vanno esclusi dal sito.
 
 **Licenza.** Il modello è sotto licenza DINOv3 (si può ridistribuire allegando il testo e scrivendo "Built with
 DINOv3"), ma la pagina del modello porta ancora una nota degli autori che chiede di non distribuirlo finché Pl@ntNet
