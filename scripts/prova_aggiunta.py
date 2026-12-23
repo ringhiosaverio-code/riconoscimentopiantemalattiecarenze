@@ -50,7 +50,18 @@ def fatte(cartella, encoder):
 
 
 def encoder_di(nome):
-    return {t.split(":")[0] for t in nome.split("+")}
+    return set() if nome.startswith("voti:") else {t.split(":")[0] for t in nome.split("+")}
+
+
+class Voti:
+    """Risposte di esperti addestrati altrove (scripts/prova_gettoni.py --voti): percorso -> probabilità delle loro classi."""
+
+    def __init__(self, nome):
+        d = torch.load(nome[5:], map_location="cpu", weights_only=True)
+        self.classi, self.p, self.dove = d["classi"], d["p"], {p: i for i, p in enumerate(d["paths"])}
+
+    def __call__(self, paths):
+        return self.p[[self.dove[p] for p in paths]]
 
 
 def unisci(lp0, pe_, voto, w):
@@ -147,8 +158,11 @@ def main():
         r[a.testa] = S.get(r[a.testa], r[a.testa])
     rows = [r for r in rows if r[a.testa] in pos]
     nuovi = set(a.servono).union(*[encoder_di(n) for n in a.aggiunte])
-    hanno = set.intersection(*[fatte(C, e) for e in nuovi])
+    voti = {n: Voti(n) for n in a.aggiunte if n.startswith("voti:")}
+    hanno = set.intersection(*[fatte(C, e) for e in nuovi | {"bioclip2"}])
     app = set.intersection(*[fatte(C, e) for e in ("leggeri", "bioclip2", "plantnet")])
+    for v in voti.values():
+        app &= set(v.dove)
     rows = [r for r in rows if r["path"] in hanno and (r["split"] == "train" or r["path"] in app)]
     rows = [r for r in rows if r["split"] != "train" or (r["source"] not in a.senza_fonti and r[a.testa] not in a.senza_classi)]
     if a.cap:
@@ -189,22 +203,30 @@ def main():
         ris["app"]["banchi"] = riga_banchi(L0["banchi"].numpy())
     print("app", json.dumps(ris["app"], ensure_ascii=False), flush=True)
     for nome in a.aggiunte:
-        car = {sp: pe.Caratteristiche(C, [r["path"] for r in parti[sp]]) for sp in parti}
-        X = {sp: car[sp].ingresso(nome) for sp in parti}
-        hd = rd.prepare_head([r for sp in parti for r in parti[sp]], np.concatenate([X[sp] for sp in parti]), a.testa)
-        E = [ir.fit(hd, hd.X["train"].shape[1], k, ir.FIELD) for k in range(a.lettori)]
-        tutte = torch.tensor([pos[c] for c in hd.classes])
+        if nome in voti:
+            tutte = torch.tensor([pos[c] for c in voti[nome].classi])
+            P = {sp: voti[nome]([r["path"] for r in parti[sp]]) for sp in ("val", "test")}
+            pb, valori = (voti[nome]([b[0] for b in B]) if B else None), 0
+        else:
+            car = {sp: pe.Caratteristiche(C, [r["path"] for r in parti[sp]]) for sp in parti}
+            X = {sp: car[sp].ingresso(nome) for sp in parti}
+            hd = rd.prepare_head([r for sp in parti for r in parti[sp]], np.concatenate([X[sp] for sp in parti]), a.testa)
+            E = [ir.fit(hd, hd.X["train"].shape[1], k, ir.FIELD) for k in range(a.lettori)]
+            tutte = torch.tensor([pos[c] for c in hd.classes])
+            P = {sp: ir.probs(E, torch.from_numpy(X[sp])) for sp in ("val", "test")}
+            pb, valori = None, int(X["test"].shape[1])
+            if B:
+                pb = ir.probs(E, torch.from_numpy(pe.Caratteristiche(C, [b[0] for b in B]).ingresso(nome)))
         vecchie, nuove = (tutte < n_app).nonzero()[:, 0], (tutte >= n_app).nonzero()[:, 0]
         assert tutte[nuove].tolist() == list(range(n_app, len(V))), "una classe nuova non ha foto"
         voto = tutte[vecchie]
-        P = {sp: ir.probs(E, torch.from_numpy(X[sp])) for sp in ("val", "test")}
         note = Y["val"] < n_app
         pv = P["val"][note][:, vecchie]
         w = scegli_pesi(L0["val"][note], pv / pv.sum(1, keepdim=True), voto, Y["val"][note])
         p = con_nuove(L0["test"], P["test"], voto, w, vecchie, nuove).numpy()
         r = misure(p, y, src, s)
         r["pesi"] = [round(float(v), 3) for v in w]
-        r["valori"], r["classi_esperto"] = int(X["test"].shape[1]), len(hd.classes)
+        r["valori"], r["classi_esperto"] = valori, len(tutte)
         ok = p.argmax(1) == y
         r["diff"] = pe.differenza(ok, ok0)
         solo = np.isin(y, tutte.numpy())
@@ -217,8 +239,7 @@ def main():
             r["malate_perse_pari_allarmi"] = [perse_a_pari_allarmi(p0, y, s, ris["app"]["sane_dette_malate"]),
                                               perse_a_pari_allarmi(p, y, s, ris["app"]["sane_dette_malate"])]
         if B:
-            xb = pe.Caratteristiche(C, [b[0] for b in B]).ingresso(nome)
-            r["banchi"] = riga_banchi(con_nuove(L0["banchi"], ir.probs(E, torch.from_numpy(xb)), voto, w, vecchie, nuove).numpy())
+            r["banchi"] = riga_banchi(con_nuove(L0["banchi"], pb, voto, w, vecchie, nuove).numpy())
         if a.guarda:
             r["guarda"] = guarda(p.argmax(1))
         ris["+" + nome] = r

@@ -9,7 +9,11 @@ Confronto sulle stesse foto e con la stessa ricetta di improve_readers.fit:
   base        solo l'ingresso di oggi (o quello indicato)
   +gettoni    ingresso di oggi + attenzione sui gettoni dell'encoder indicato
 
+Con --voti FILE non fa il confronto: addestra gli esperti (--base più i pezzetti del primo encoder) e salva le loro risposte
+sulle foto di validazione, di prova e dei banchi; scripts/prova_aggiunta.py le unisce all'app con --aggiunte voti:FILE.
+
 Uso: PYTHONPATH=src python scripts/prova_gettoni.py CARTELLA --encoder bioclip2 [--testa disease] [--domande 8]
+     PYTHONPATH=src python scripts/prova_gettoni.py CARTELLA --encoder bioclip2 --base bioclip2 --voti voti.pt
 """
 import argparse
 import csv
@@ -50,22 +54,31 @@ class LettoreGettoni(nn.Module):
 
 
 class Gettoni:
-    """Gettoni a 8 bit letti dalle cache di estrai_encoder.py; in memoria restano a 8 bit."""
+    """Gettoni a 8 bit letti dalle cache di estrai_encoder.py; in memoria restano a 8 bit. Con lato=8 i 16x16 pezzetti si
+    uniscono a gruppi di 4 (un quarto della memoria)."""
 
-    def __init__(self, cartella, paths):
+    def __init__(self, cartella, paths, lato=16):
         dove, self.f = {}, []
         for b, f in enumerate(sorted(Path(cartella).glob("blocco_*.txt"))):
             self.f.append(np.load(str(f)[:-4] + ".tok.npy", mmap_mode="r"))
             for i, p in enumerate(f.read_text(encoding="utf-8").splitlines()):
                 dove[p] = (b, i)
         n, (_, t, d) = len(paths), self.f[0].shape
+        k = int(t ** 0.5) // lato
+        t = t // k ** 2
         self.x = np.empty((n, t, d), np.int8)
         per_blocco = {}
         for j, p in enumerate(paths):
             per_blocco.setdefault(dove[p][0], []).append((dove[p][1], j))
         for b, v in per_blocco.items():
             v.sort()
-            self.x[[j for _, j in v]] = self.f[b][[i for i, _ in v]]
+            for c in range(0, len(v), 128):
+                w = v[c:c + 128]
+                x = self.f[b][[i for i, _ in w]]
+                if k > 1:
+                    x = x.reshape(len(w), lato, k, lato, k, d).astype(np.float32).mean((2, 4))
+                    x = np.round(x / (np.abs(x).max((1, 2, 3), keepdims=True) + 1e-6) * 127).astype(np.int8).reshape(len(w), t, d)
+                self.x[[j for _, j in w]] = x
         self.x = torch.from_numpy(self.x)
 
     def __getitem__(self, idx):
@@ -117,9 +130,50 @@ def prevedi(r, X, tok, idx):
     return F.softmax(torch.cat(out), 1)
 
 
+def salva_voti(a):
+    """Esperti addestrati sulle foto di addestramento; risposte sulle foto di validazione, di prova e dei banchi."""
+    import prova_aggiunta as pa
+    C, S = Path(a.cartella), pa.sinonimi(a.testa)
+    R = json.load(open(pa.ROOT / "app/data/readers.json", encoding="utf-8"))
+    note = {S.get(c["label"], c["label"]) for c in R[a.testa]["classes"]} | set(a.nuove)
+    enc = a.encoder[0]
+    ha = {p for f in (C / enc).glob("blocco_*.txt") if Path(str(f)[:-4] + ".tok.npy").exists()
+          for p in f.read_text(encoding="utf-8").splitlines()}
+    for e in pa.encoder_di(a.base):
+        ha &= pa.fatte(C, e)
+    rows = [r for r in csv.DictReader(open(C / "righe.csv", encoding="utf-8")) if r[a.testa] and r["path"] in ha]
+    for r in rows:
+        r[a.testa] = S.get(r[a.testa], r[a.testa])
+    rows = [r for r in rows if r[a.testa] in note]
+    classi = sorted({r[a.testa] for r in rows if r["split"] == "train"} - set(a.senza_classi))
+    rows = [r for r in rows if r["split"] != "train" or r[a.testa] in classi]
+    altre = [b[0] for b in pa.banchi(a.testa, S) if b[0] in ha]
+    paths = [r["path"] for r in rows] + altre
+    X = torch.from_numpy(pe.Caratteristiche(C, paths).ingresso(a.base))
+    tok = Gettoni(C / enc, paths, a.lato)
+    pos = {c: i for i, c in enumerate(classi)}
+    y = torch.tensor([pos.get(r[a.testa], 0) for r in rows] + [0] * len(altre))
+    src = [r["source"] for r in rows] + [""] * len(altre)
+    tr = torch.tensor([i for i, r in enumerate(rows) if r["split"] == "train"])
+    va = torch.tensor([i for i, r in enumerate(rows) if r["split"] == "val" and r[a.testa] in pos])
+    fuori = torch.tensor([i for i, r in enumerate(rows) if r["split"] != "train"] + list(range(len(rows), len(paths))))
+    print(a.testa, "classi", len(classi), "addestramento", len(tr), "validazione", len(va), "risposte", len(fuori), flush=True)
+    p = 0
+    for s in range(a.lettori):
+        t0 = time.time()
+        m = addestra(X, tok, y, src, tr, va, len(classi), a, s)
+        p = p + prevedi(m, X, tok, fuori) / a.lettori
+        print(f"  lettore {s} in {time.time() - t0:.0f} s", flush=True)
+    torch.save({"classi": classi, "paths": [paths[i] for i in fuori], "p": p}, a.voti)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cartella")
+    ap.add_argument("--voti", default="", help="salva le risposte degli esperti per prova_aggiunta.py e finisce lì")
+    ap.add_argument("--lato", type=int, default=8, help="con --voti: pezzetti per lato (16 = tutti)")
+    ap.add_argument("--senza-classi", nargs="*", default=[])
+    ap.add_argument("--nuove", nargs="*", default=[])
     ap.add_argument("--encoder", nargs="*", default=["bioclip2"])
     ap.add_argument("--base", default="app")
     ap.add_argument("--testa", default="disease")
@@ -132,6 +186,8 @@ def main():
     ap.add_argument("--out", default="")
     a = ap.parse_args()
     torch.set_num_threads(a.thread)
+    if a.voti:
+        return salva_voti(a)
     C = Path(a.cartella)
     rows = [r for r in csv.DictReader(open(C / "righe.csv", encoding="utf-8")) if r[a.testa]]
     if a.fonti:

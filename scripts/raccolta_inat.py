@@ -19,7 +19,7 @@ si vede) e toglie le peggiori di ogni specie.
 
 Uso: PYTHONPATH=src python scripts/raccolta_inat.py cerca [--insetti 350] [--malattie 500]
      PYTHONPATH=src python scripts/raccolta_inat.py scarica [--fili 16]
-     PYTHONPATH=src python scripts/raccolta_inat.py filtra --cache CARTELLA --giudizi giudizi.json [altri.json]
+     PYTHONPATH=src python scripts/raccolta_inat.py filtra --cache CARTELLA --giudizi configs/verificate/giudizi_BH.json [altri.json]
      PYTHONPATH=src python scripts/raccolta_inat.py elenco [--soglia 0.5]
 """
 import argparse
@@ -73,8 +73,10 @@ IP102 = {"Gryllotalpa": "ip102_016", "Daktulosphaira vitifoliae": "ip102_060", "
          "Sitobion avenae": "ip102_028", "Schizaphis graminum": "ip102_029", "Hypera postica": "ip102_045",
          "Adelphocoris lineolatus": "ip102_047", "Epicauta": "ip102_051", "Cephus": "ip102_035", "Xylotrechus": "ip102_069"}
 
-# su iNaturalist sono quasi solo cardi selvatici sbiancati (pv. tagetis), non le colture: fuori dalla raccolta
-ESCLUSE = {"Pseudomonas syringae"}
+# guardate a vista e lasciate fuori: Pseudomonas syringae su iNaturalist sono quasi solo cardi selvatici sbiancati (pv.
+# tagetis), Colletotrichum edera, hakea e paesaggi; le altre hanno già più di 400 foto in addestramento
+ESCLUSE = {"Pseudomonas syringae", "Colletotrichum", "Taphrina deformans", "Taphrina pruni", "Gymnosporangium sabinae",
+           "Podosphaera pannosa", "Podosphaera xanthii"}
 # verde (P. digitatum) e azzurra (P. italicum) si trovano insieme sullo stesso frutto e si curano allo stesso modo
 UNITE = {"nuova:muffa_verde_agrumi": "nuova:muffa_penicillium_agrumi", "nuova:muffa_azzurra_agrumi": "nuova:muffa_penicillium_agrumi"}
 _ultima = [0.0]
@@ -201,6 +203,15 @@ def scarica(fili):
     print("SCARICATE", ok, "di", len(voci), flush=True)
 
 
+def leggi_giudizi(f):
+    """(foto buone, foto da scartare) da un file di giudizi a vista: elenchi di percorsi, oppure cartella -> numeri delle foto
+    (configs/verificate/giudizi_BH.json)."""
+    d = json.load(open(f, encoding="utf-8"))
+    if "si" in d:
+        return d["si"], d["no"]
+    return tuple([f"external/images/raccolta_BH/{c}/{i}.jpg" for c, v in d.items() for i in v[k]] for k in ("si", "no"))
+
+
 def filtra(cache, giudizi):
     """Punteggio "non serve" (0-1) per ogni foto di malattia: scrive punteggi.json. Prima misura il filtro lasciando
     fuori una specie per volta, perché un voto dato alle foto della stessa specie sarebbe troppo ottimista."""
@@ -211,9 +222,9 @@ def filtra(cache, giudizi):
     ha = {p for f in Path(cache).glob("blocco_*.txt") for p in f.read_text(encoding="utf-8").splitlines()}
     si, no = [], []
     for g in giudizi:
-        d = json.load(open(g, encoding="utf-8"))
-        si += [p for p in d["si"] if p in ha]
-        no += [p for p in d["no"] if p in ha]
+        a, b = leggi_giudizi(g)
+        si += [p for p in a if p in ha]
+        no += [p for p in b if p in ha]
     norma = lambda X: X / np.linalg.norm(X, axis=1, keepdims=True)  # noqa: E731
     X, y = norma(leggi(cache, si + no)), np.r_[np.zeros(len(si)), np.ones(len(no))]
     gruppo = np.array([str(Path(p).parent) for p in si + no])
