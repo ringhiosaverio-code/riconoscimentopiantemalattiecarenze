@@ -47,6 +47,7 @@
   getJSON('note_legno.json').then(function (d) { DATA.noteLegno = d; }).catch(function () { DATA.noteLegno = []; });
   getJSON('stagioni.json').then(function (d) { DATA.stagioni = d; }).catch(function () { DATA.stagioni = null; });
   getJSON('dal_nome.json').then(function (d) { DATA.dalNome = d; }).catch(function () { DATA.dalNome = null; });
+  getJSON('secondo.json').then(function (d) { DATA.secondo = d; if ($('info-secondo')) $('info-secondo').innerHTML = secondoInfo(); }).catch(function () { DATA.secondo = null; });
   getJSON('valutazione.json').then(function (d) { DATA.val = d; if ($('info-val')) $('info-val').innerHTML = valHtml(); }).catch(function () { DATA.val = null; });
   // catalogo Gowan per Consigli e Botte (usi registrati, etichette, programmi, Disciplinare, stato UE)
   var CS = null;
@@ -239,22 +240,11 @@
   // Il modello si scarica una volta sola e resta nella memoria permanente dell'app (Cache Storage), legato
   // alla sua versione (app/model/parti.json): le volte successive si apre subito, anche senza rete.
   // Le parti (il modello completo supera i 100 MB ammessi da GitHub per file) si scaricano in parallelo.
-  var modelPromise = null, CACHE_MODELLO = 'plantcare-modello';
-  function loadModel(sottofondo) {
-    if (session) return Promise.resolve(session);
-    if (modelPromise) { if (!sottofondo) $('prog').hidden = false; return modelPromise; }
-    ort.env.wasm.wasmPaths = new URL('app/ort/', document.baseURI).href;  // URL assoluto: serve all'import() dinamico
-    // più processori quando la pagina è isolata (sw.js); altrimenti uno solo, come prima
-    var nc = navigator.hardwareConcurrency || 1;
-    ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.max(1, Math.min(4, nc - 1)) : 1;
-    $('prog').hidden = false;
-    $('model-status').textContent = 'Scaricamento del modello in corso…';
+  // Vale per il modello principale e per il secondo parere, ognuno con la sua cartella e la sua memoria.
+  // m: { cartella, cache, chiave (elenco delle parti salvato nel telefono), intero (nome senza parti), avanza(byte, totale) }
+  function scaricaModello(m) {
     var got = {}, total = 45e6;
-    function avanzamento() {
-      var g = Object.keys(got).reduce(function (a, k) { return a + got[k]; }, 0);
-      $('prog').firstElementChild.style.width = Math.min(100, g / total * 100).toFixed(0) + '%';
-      $('model-status').textContent = 'Scaricamento del modello: ' + Math.round(g / 1e6) + ' di ' + Math.round(total / 1e6) + ' MB (solo la prima volta)…';
-    }
+    function avanzamento() { m.avanza(Object.keys(got).reduce(function (a, k) { return a + got[k]; }, 0), total); }
     function leggi(resp, k) {
       var reader = resp.body.getReader(), chunks = [], n = 0;
       function pump() {
@@ -283,16 +273,16 @@
         });
       });
     }
-    var apri = (typeof caches !== 'undefined') ? caches.open(CACHE_MODELLO).catch(function () { return null; }) : Promise.resolve(null);
+    var apri = (typeof caches !== 'undefined') ? caches.open(m.cache).catch(function () { return null; }) : Promise.resolve(null);
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
-    modelPromise = Promise.all([fetch('app/model/parti.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }), apri])
+    return Promise.all([fetch(m.cartella + 'parti.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }), apri])
       .then(function (x) {
         var p = x[0], cache = x[1];
         // senza rete: l'elenco delle parti dell'ultima volta (salvato nel telefono)
-        try { if (p) localStorage.setItem('plantcare-parti', JSON.stringify(p)); else p = JSON.parse(localStorage.getItem('plantcare-parti') || 'null'); } catch (e) {}
-        var parti = p && p.parti ? p.parti : ['plantcare.onnx'], v = p && p.versione ? p.versione : 'senza-versione';
+        try { if (p) localStorage.setItem(m.chiave, JSON.stringify(p)); else p = JSON.parse(localStorage.getItem(m.chiave) || 'null'); } catch (e) {}
+        var parti = p && p.parti ? p.parti : [m.intero], v = p && p.versione ? p.versione : 'senza-versione';
         if (p && p.byte) total = p.byte;
-        var urls = parti.map(function (f) { return new URL('app/model/' + f + '?v=' + v, document.baseURI).href; });
+        var urls = parti.map(function (f) { return new URL(m.cartella + f + '?v=' + v, document.baseURI).href; });
         // via le versioni vecchie del modello dalla memoria
         if (cache) cache.keys().then(function (ks) { ks.forEach(function (rq) { if (urls.indexOf(rq.url) < 0) cache.delete(rq); }); }).catch(function () {});
         // ogni parte si copia subito al suo posto nel modello intero e si lascia andare: in memoria c'è una copia
@@ -315,16 +305,37 @@
           bufs.forEach(function (b) { buf.set(b, off); off += b.length; });
           return buf;
         });
-      }).then(function (buf) {
-        $('model-status').textContent = 'Preparazione del modello…';
-        return ort.InferenceSession.create(buf, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
-      }).then(function (s) {
-        session = s; $('prog').hidden = true; $('model-status').textContent = 'Modello pronto: resta nel telefono e funziona anche senza rete.'; return s;
-      }, function (err) {
-        modelPromise = null; $('prog').hidden = true;
-        $('model-status').textContent = 'Scaricamento del modello non riuscito: controlla la connessione e riprova.';
-        throw err;
       });
+  }
+  function preparaMotore() {
+    ort.env.wasm.wasmPaths = new URL('app/ort/', document.baseURI).href;  // URL assoluto: serve all'import() dinamico
+    // più processori quando la pagina è isolata (sw.js); altrimenti uno solo, come prima
+    var nc = navigator.hardwareConcurrency || 1;
+    ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.max(1, Math.min(4, nc - 1)) : 1;
+  }
+  var modelPromise = null, CACHE_MODELLO = 'plantcare-modello';
+  function loadModel(sottofondo) {
+    if (session) return Promise.resolve(session);
+    if (modelPromise) { if (!sottofondo) $('prog').hidden = false; return modelPromise; }
+    preparaMotore();
+    $('prog').hidden = false;
+    $('model-status').textContent = 'Scaricamento del modello in corso…';
+    modelPromise = scaricaModello({
+      cartella: 'app/model/', cache: CACHE_MODELLO, chiave: 'plantcare-parti', intero: 'plantcare.onnx',
+      avanza: function (g, total) {
+        $('prog').firstElementChild.style.width = Math.min(100, g / total * 100).toFixed(0) + '%';
+        $('model-status').textContent = 'Scaricamento del modello: ' + Math.round(g / 1e6) + ' di ' + Math.round(total / 1e6) + ' MB (solo la prima volta)…';
+      }
+    }).then(function (buf) {
+      $('model-status').textContent = 'Preparazione del modello…';
+      return ort.InferenceSession.create(buf, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
+    }).then(function (s) {
+      session = s; $('prog').hidden = true; $('model-status').textContent = 'Modello pronto: resta nel telefono e funziona anche senza rete.'; return s;
+    }, function (err) {
+      modelPromise = null; $('prog').hidden = true;
+      $('model-status').textContent = 'Scaricamento del modello non riuscito: controlla la connessione e riprova.';
+      throw err;
+    });
     return modelPromise;
   }
   // si comincia a scaricare appena l'app è aperta (non con "risparmio dati" attivo)
@@ -336,31 +347,33 @@
   })();
 
   // quadrato scelto (di base quello centrale) ridimensionato a 224 px, normalizzato;
-  // secondo elemento del batch: immagine specchiata (solo: batch di una sola immagine, senza specchio)
-  function toTensor(source, w, h, sq, solo) {
-    var c = $('canvas'); c.width = SIZE; c.height = SIZE;
+  // secondo elemento del batch: immagine specchiata (solo: batch di una sola immagine, senza specchio);
+  // px: lato diverso da 224, per il secondo parere
+  function toTensor(source, w, h, sq, solo, px) {
+    var lato = px || SIZE;
+    var c = $('canvas'); c.width = lato; c.height = lato;
     var ctx = c.getContext('2d', { willReadFrequently: true });
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
     if (sq && sq.intera) {  // foto intera, con bordi grigi fino al quadrato (niente si taglia)
-      var L = Math.max(w, h), k = SIZE / L;
-      ctx.fillStyle = 'rgb(124,116,104)'; ctx.fillRect(0, 0, SIZE, SIZE);
+      var L = Math.max(w, h), k = lato / L;
+      ctx.fillStyle = 'rgb(124,116,104)'; ctx.fillRect(0, 0, lato, lato);
       ctx.drawImage(source, 0, 0, w, h, (L - w) / 2 * k, (L - h) / 2 * k, w * k, h * k);
     } else {
       var s = sq ? sq.s : Math.min(w, h), x0 = sq ? sq.x : (w - s) / 2, y0 = sq ? sq.y : (h - s) / 2;
-      ctx.drawImage(source, x0, y0, s, s, 0, 0, SIZE, SIZE);
+      ctx.drawImage(source, x0, y0, s, s, 0, 0, lato, lato);
     }
-    var px = ctx.getImageData(0, 0, SIZE, SIZE).data, n = SIZE * SIZE;
+    var px = ctx.getImageData(0, 0, lato, lato).data, n = lato * lato;
     var B = solo ? 1 : 2, data = new Float32Array(B * 3 * n);
-    for (var y = 0; y < SIZE; y++) {
-      for (var x = 0; x < SIZE; x++) {
-        var i = (y * SIZE + x) * 4, j = y * SIZE + x, jf = y * SIZE + (SIZE - 1 - x);
+    for (var y = 0; y < lato; y++) {
+      for (var x = 0; x < lato; x++) {
+        var i = (y * lato + x) * 4, j = y * lato + x, jf = y * lato + (lato - 1 - x);
         for (var k = 0; k < 3; k++) {
           var v = (px[i + k] / 255 - MEAN[k]) / STD[k];
           data[k * n + j] = v; if (B === 2) data[3 * n + k * n + jf] = v;
         }
       }
     }
-    return new ort.Tensor('float32', data, [B, 3, SIZE, SIZE]);
+    return new ort.Tensor('float32', data, [B, 3, lato, lato]);
   }
 
   // ------------------------------------------------------------------ data e luogo dello scatto
@@ -504,8 +517,10 @@
     return c.toDataURL('image/jpeg', 0.8);
   }
   function unisciFoto(serie) {
-    if (serie.length === 1) return Object.assign({}, serie[0], { nFoto: 1 });
-    var out = { nFoto: serie.length, perFoto: serie };
+    var pareri = serie.filter(function (r) { return r.secondo; }).map(function (r) { return r.secondo; });
+    var chiede = serie.some(function (r) { return r.chiedeSecondo; });
+    if (serie.length === 1) return Object.assign({}, serie[0], { nFoto: 1, pareri: pareri });
+    var out = { nFoto: serie.length, perFoto: serie, pareri: pareri, chiedeSecondo: chiede };
     out.riquadri = [].concat.apply([], serie.map(function (r) { return r.riquadri || []; }));
     Object.keys(serie[0]).forEach(function (hd) {
       if (!Array.isArray(serie[0][hd]) || hd === 'riquadri') return;
@@ -593,8 +608,110 @@
       });
     }, Promise.resolve()).then(function () { out.secondi = (performance.now() - t0) / 1000; return out; });
   }
+  // ------------------------------------------------------------------ secondo parere
+  // Sulle foto in cui la prima risposta sulla malattia è debole si chiede a un secondo modello, Pl@ntDINO, che guarda
+  // la foto a pezzetti (app/secondo.js, docs/miglioramento.md §63). Sta in un file a parte (app/secondo/): si scarica
+  // quando l'utente lo chiede la prima volta, poi resta nel telefono e si usa da solo su tutte le foto incerte.
+  // Spento finché app/data/secondo.json non dice "attivo".
+  var CACHE_SECONDO = 'plantcare-secondo', secondoPromise = null, secondoQui = false, secondoInCorso = false;
+  function secondoNelTelefono() {
+    if (secondoQui) return Promise.resolve(true);
+    if (typeof caches === 'undefined') return Promise.resolve(false);
+    var n = 0;
+    try { n = JSON.parse(localStorage.getItem('plantcare-parti-secondo') || '{}').parti.length; } catch (e) { return Promise.resolve(false); }
+    return caches.open(CACHE_SECONDO).then(function (c) { return c.keys(); }).then(function (k) { secondoQui = n > 0 && k.length >= n; return secondoQui; })
+      .catch(function () { return false; });
+  }
+  function caricaSecondo(avanza) {
+    if (!secondoPromise) {
+      preparaMotore();
+      secondoPromise = scaricaModello({ cartella: 'app/secondo/', cache: CACHE_SECONDO, chiave: 'plantcare-parti-secondo', intero: 'secondo.onnx', avanza: avanza || function () {} })
+        .then(function (buf) { return ort.InferenceSession.create(buf, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' }); })
+        .catch(function (e) { secondoPromise = null; throw e; });
+    }
+    return secondoPromise;
+  }
+  // il secondo modello guarda la foto e le probabilità delle malattie di quella foto si aggiornano
+  function chiediSecondo(foto, source, w, h, sq, avanza) {
+    var S = DATA.secondo, B = S.specchio ? 2 : 1, t0 = 0;
+    return caricaSecondo(avanza).then(function (s) {
+      t0 = performance.now();
+      return s.run({ image: toTensor(source, w, h, sq, !S.specchio, S.px) });
+    }).then(function (outs) {
+      var o = outs.malattie.data, k = o.length / B, pe = [];
+      for (var i = 0; i < k; i++) pe.push(B === 2 ? (o[i] + o[k + i]) / 2 : o[i]);
+      var prima = top(foto.disease, 1)[0];
+      foto.disease = Secondo.unisci(foto.disease, pe, S);
+      foto.secondo = { prima: prima, dopo: top(foto.disease, 1)[0], secondi: (performance.now() - t0) / 1000 };
+      foto.chiedeSecondo = false;
+    });
+  }
+  // vero se il secondo parere serviva, era già nel telefono ed è arrivato
+  function secondoParere(foto, source, w, h, sq, avvisa) {
+    if (!foto.chiedeSecondo) return Promise.resolve(false);
+    return secondoNelTelefono().then(function (c) {
+      if (!c) return false;
+      if (avvisa) avvisa();
+      return chiediSecondo(foto, source, w, h, sq).then(function () { return true; });
+    }).catch(function () { return false; });
+  }
+  function ridisegna(secs) {
+    var r = unisciFoto(serieFoto);
+    r.crop = $('crop').value || null;
+    applicaColtura(r);
+    render(r, secs);
+  }
+  // pulsante nel risultato: scarica il secondo modello e lo chiede per le foto incerte già analizzate
+  function scaricaSecondo() {
+    var serie = serieFoto, ripeti = function (testo) { var e = $('secondo-stato'); if (e) e.textContent = testo; };
+    secondoInCorso = true;
+    if ($('btn-secondo')) $('btn-secondo').disabled = true;
+    return serie.filter(function (f) { return f.chiedeSecondo && f.copia; }).reduce(function (pr, f) {
+      return pr.then(function () {
+        return new Promise(function (ok, no) {
+          var img = new Image(); img.onload = function () { ok(img); }; img.onerror = no; img.src = f.copia.url;
+        }).then(function (img) {
+          var w = img.naturalWidth, h = img.naturalHeight, q = f.copia.sq;
+          return chiediSecondo(f, img, w, h, q ? { x: q.x * w, y: q.y * h, s: q.s * w } : null, function (g, tot) {
+            ripeti('Scaricamento del secondo modello: ' + Math.round(g / 1e6) + ' di ' + Math.round(tot / 1e6) + ' MB (solo la prima volta)…');
+          });
+        });
+      });
+    }, Promise.resolve()).then(function () {
+      secondoInCorso = false; secondoQui = true;
+      if (serieFoto === serie) ridisegna(lastSecs);
+    }).catch(function () {
+      secondoInCorso = false;
+      if ($('btn-secondo')) $('btn-secondo').disabled = false;
+      ripeti('Scaricamento non riuscito: controlla la connessione e riprova.');
+    });
+  }
+  function pareriHtml(res) {
+    var S = DATA.secondo, C = DATA.readers.disease.classes, h = '';
+    if (!S || !S.attivo) return '';
+    (res.pareri || []).forEach(function (x) {
+      var a = C[x.prima[1]].name, b = C[x.dopo[1]].name;
+      h += '<p><strong>Secondo parere (' + esc(S.modello) + '):</strong> ' + (a === b ? 'conferma ' + esc(b) + '.' :
+        'l\'app da sola avrebbe detto ' + esc(a) + ' (' + pct(x.prima[0]) + ', incerta); con il secondo modello la risposta è ' + esc(b) + '.') + '</p>';
+    });
+    if (h) h = '<div class="card">' + h + '</div>';
+    if (res.chiedeSecondo && !secondoQui) {
+      h += '<div class="card"><p><strong>Vuoi un secondo parere?</strong> Sulla malattia l\'app è incerta. Un secondo modello (' + esc(S.modello) +
+        '), che guarda i dettagli piccoli, può aiutare. Si scarica una volta sola (' + S.mb + ' MB, meglio con il Wi-Fi), poi funziona da solo e anche senza rete.</p>' +
+        '<p><button type="button" class="secondary" id="btn-secondo"' + (secondoInCorso ? ' disabled' : '') + '>Scarica e chiedi</button></p>' +
+        '<p class="muted" id="secondo-stato">' + (secondoInCorso ? 'Scaricamento in corso…' : '') + '</p></div>';
+    }
+    return h;
+  }
+  function secondoInfo() {
+    var S = DATA.secondo;
+    return S && S.attivo ? '<p><strong>Secondo parere.</strong> Sulle foto incerte l\'app può chiedere a ' + esc(S.modello) + ' di Pl@ntNet, un modello costruito con DINOv3 (Built with DINOv3; ' +
+      '<a href="app/secondo/LICENSE" target="_blank" rel="noopener">licenza</a>). Dice solo quale malattia vede: se la pianta è sana lo decide sempre l\'app.</p>' : '';
+  }
   // lotto: più foto scelte insieme ({i, n, ultimo}); il risultato si mostra dopo l'ultima
+  var giroAnalisi = 0;
   function analyze(source, w, h, sq, lotto) {
+    var giro = ++giroAnalisi;
     lastPhoto = keepPhoto(source, w, h);
     var pre = lotto && lotto.n > 1 ? 'Foto ' + (lotto.i + 1) + ' di ' + lotto.n + ': ' : '';
     $('out').innerHTML = '<div class="card">' + pre + 'Analisi in corso…</div>';
@@ -628,25 +745,32 @@
         aggiungiFoto = false;
         var foto = res, secs = (performance.now() - t0) / 1000;
         lottoSecs += secs;
-        if (lotto && !lotto.ultimo) return;  // foto intermedia di un lotto: si mostra tutto dopo l'ultima
+        foto.copia = { url: lastPhoto, sq: sq ? { x: sq.x / w, y: sq.y / h, s: sq.s / w } : null };
+        foto.chiedeSecondo = !!window.Secondo && Secondo.serve(foto.disease, DATA.secondo);
+        if (lotto && !lotto.ultimo) {  // foto intermedia di un lotto: si mostra tutto dopo l'ultima
+          return secondoParere(foto, source, w, h, sq).then(function (fatto) { if (fatto) lottoSecs += foto.secondo.secondi; });
+        }
         secs = lottoSecs; lottoSecs = 0;
         res = unisciFoto(serieFoto);
         res.crop = $('crop').value || null;
         applicaColtura(res);
         render(res, secs);
-        // incerto: la foto si guarda anche a riquadri (app/domande.js, punto 5); il risultato si aggiorna dopo
-        if (RIQUADRI.attivo && window.Domande && window.Domande.incerto(res.disease)) {
-          var mostrato = lastRes, stato = $('out').querySelector('.card');
-          if (stato) stato.insertAdjacentHTML('beforeend', '<p class="muted" id="riq-stato">Guardo la foto da vicino, a riquadri…</p>');
-          return leggiRiquadri(s, source, w, h).then(function (riq) {
-            foto.riquadri = riq;
-            if (lastRes !== mostrato) return;  // nel frattempo è partita un'altra analisi
-            var r2 = unisciFoto(serieFoto);
-            r2.crop = $('crop').value || null;
-            applicaColtura(r2);
-            render(r2, secs + riq.secondi);
-          }).catch(function () { var e2 = $('riq-stato'); if (e2) e2.remove(); });
-        }
+        // il risultato si rifà con quello che si aggiunge alla foto, se nel frattempo non è partita un'altra analisi
+        var attuale = function () { return giro === giroAnalisi && serieFoto.indexOf(foto) >= 0; };
+        var aggiorna = function (altri) { if (attuale()) { secs += altri; ridisegna(secs); } };
+        var stato = function (testo) {
+          var e2 = $('riq-stato'), c2 = $('out').querySelector('.card');
+          if (e2) e2.remove();
+          if (testo && c2) c2.insertAdjacentHTML('beforeend', '<p class="muted" id="riq-stato">' + testo + '</p>');
+        };
+        return secondoParere(foto, source, w, h, sq, function () { stato('Chiedo un secondo parere sulla malattia…'); }).then(function (fatto) {
+          stato('');
+          if (fatto) aggiorna(foto.secondo.secondi);
+          // incerto: la foto si guarda anche a riquadri (app/domande.js, punto 5); il risultato si aggiorna dopo
+          if (!attuale() || !RIQUADRI.attivo || !window.Domande || !window.Domande.incerto(lastRes.disease)) return;
+          stato('Guardo la foto da vicino, a riquadri…');
+          return leggiRiquadri(s, source, w, h).then(function (riq) { foto.riquadri = riq; aggiorna(riq.secondi); });
+        }).catch(function () { stato(''); });
       });
     }).catch(function (e) {
       $('prog').hidden = true;
@@ -1966,7 +2090,7 @@
     if (ci && !ci.ospiti && !ci.gruppo) ci = Object.assign({}, ci, { ospiti: ospitiDaNome(ci.name) });
     if (insettoSicuro && !conflitto && !ci.utile && !crop && ci.ospiti && ci.ospiti.length) dedotta = colturaDaInsetto(ci, res);
     h += ragionamento(res, { crop: crop, dedotta: dedotta, ci: ci, pIns: tp ? tp[0] : 0, insettoSicuro: insettoSicuro, conflitto: conflitto, daVerificare: daVerificare });
-    if (!insettoSicuro || conflitto) h += domandeDecisive(res);
+    if (!insettoSicuro || conflitto) h += pareriHtml(res) + domandeDecisive(res);
     if (conflitto) insettoSicuro = false;
     // risposta incerta: in alto, quale altra foto della stessa pianta aiuterebbe di più (strategia "più foto")
     var nfo = res.nFoto || 1, t2 = top(res.disease, 2), DC = DATA.readers.disease.classes;
@@ -2078,6 +2202,7 @@
     $('out').innerHTML = h;
     if (!anamnesi._risposta) $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
     if ($('zone-pest')) $('zone-pest').addEventListener('click', function () { zonePest(res.crop); });
+    if ($('btn-secondo')) $('btn-secondo').addEventListener('click', scaricaSecondo);
     // aggiungere foto della stessa pianta: dalla fotocamera (una) o dalla galleria (anche più insieme)
     [].forEach.call(document.querySelectorAll('#out .add-cam, #out .add-gal'), function (b) {
       b.addEventListener('click', function () {
@@ -2086,7 +2211,7 @@
         $(b.classList.contains('add-cam') ? 'file-cam' : 'file').click();
       });
     });
-    var rifai = function (serie) { serieFoto = serie; var r = unisciFoto(serieFoto); r.crop = $('crop').value || null; applicaColtura(r); render(r, lastSecs); };
+    var rifai = function (serie) { serieFoto = serie; ridisegna(lastSecs); };
     if ($('reset-foto')) $('reset-foto').addEventListener('click', function () { rifai(serieFoto.slice(-1)); });
     [].forEach.call(document.querySelectorAll('#out .togli-foto'), function (b) {
       b.addEventListener('click', function () {
@@ -3256,6 +3381,7 @@
       '<h2>Come funziona</h2>' +
       '<p><strong>Lettore.</strong> Una rete neurale riconosce coltura, malattia o danno, carenze e insetti. Usa quattro estrattori di immagini: DINOv2 ed EfficientNet-B0, BioCLIP (organismi viventi) e l\'estrattore di Pl@ntNet addestrato su circa 1,4 milioni di foto della flora dell\'Europa sud-occidentale (PlantCLEF 2024, Goëau, Bonnet, Joly e altri, Zenodo 10.5281/zenodo.10848263, licenza CC BY 4.0). Per ogni domanda decidono più lettori calibrati, addestrati da un gruppo più grande di lettori, e ne conta la media. ' +
       'La rete gira nel browser con ONNX Runtime Web: la foto non lascia il dispositivo. È addestrata su raccolte scientifiche aperte e su foto di campo del Sud Italia, anche di ARSAC, riviste e tesi, verificate a vista una per una.</p>' +
+      '<div id="info-secondo">' + secondoInfo() + '</div>' +
       '<div id="info-val">' + valHtml() + '</div>' +
       '<p><strong>Consigli.</strong> Scegli coltura, avversità, fase e situazione: l\'app ordina i prodotti Gowan registrati come un tecnico della difesa integrata e prepara la ricetta. ' +
       '<p><strong>Calendario.</strong> Da coltura, avversità (o carenza), fase di partenza e data di raccolta prepara le date dei trattamenti: rispetta numero massimo e intervalli dell\'etichetta, limiti del Disciplinare (anche quelli comuni a un gruppo di sostanze), carenze, fasi ammesse, alternanza FRAC/IRAC e rame massimo; si può aggiungere al calendario del telefono.</p>' +

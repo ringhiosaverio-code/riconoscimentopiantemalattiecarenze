@@ -59,7 +59,8 @@ class Gettoni:
 
     def __init__(self, cartella, paths, lato=16):
         dove, self.f = {}, []
-        for b, f in enumerate(sorted(Path(cartella).glob("blocco_*.txt"))):
+        con = [f for f in sorted(Path(cartella).glob("blocco_*.txt")) if Path(str(f)[:-4] + ".tok.npy").exists()]
+        for b, f in enumerate(con):  # non tutte le estrazioni salvano i pezzetti
             self.f.append(np.load(str(f)[:-4] + ".tok.npy", mmap_mode="r"))
             for i, p in enumerate(f.read_text(encoding="utf-8").splitlines()):
                 dove[p] = (b, i)
@@ -148,6 +149,9 @@ def salva_voti(a):
     classi = sorted({r[a.testa] for r in rows if r["split"] == "train"} - set(a.senza_classi))
     rows = [r for r in rows if r["split"] != "train" or r[a.testa] in classi]
     altre = [b[0] for b in pa.banchi(a.testa, S) if b[0] in ha]
+    if a.anche:
+        viste = {r["path"] for r in rows} | set(altre)
+        altre += [q for q in dict.fromkeys(Path(a.anche).read_text(encoding="utf-8").splitlines()) if q in ha - viste]
     paths = [r["path"] for r in rows] + altre
     X = torch.from_numpy(pe.Caratteristiche(C, paths).ingresso(a.base))
     tok = Gettoni(C / enc, paths, a.lato)
@@ -158,13 +162,15 @@ def salva_voti(a):
     va = torch.tensor([i for i, r in enumerate(rows) if r["split"] == "val" and r[a.testa] in pos])
     fuori = torch.tensor([i for i, r in enumerate(rows) if r["split"] != "train"] + list(range(len(rows), len(paths))))
     print(a.testa, "classi", len(classi), "addestramento", len(tr), "validazione", len(va), "risposte", len(fuori), flush=True)
-    p = 0
+    p, lettori = 0, []
     for s in range(a.lettori):
         t0 = time.time()
         m = addestra(X, tok, y, src, tr, va, len(classi), a, s)
         p = p + prevedi(m, X, tok, fuori) / a.lettori
+        lettori.append(m.state_dict())
         print(f"  lettore {s} in {time.time() - t0:.0f} s", flush=True)
-    torch.save({"classi": classi, "paths": [paths[i] for i in fuori], "p": p}, a.voti)
+    torch.save({"classi": classi, "paths": [paths[i] for i in fuori], "p": p, "models": lettori, "lato": a.lato,
+                "encoder": enc, "base": a.base, "domande": a.domande, "n_train": len(tr)}, a.voti)
 
 
 def main():
@@ -172,6 +178,7 @@ def main():
     ap.add_argument("cartella")
     ap.add_argument("--voti", default="", help="salva le risposte degli esperti per prova_aggiunta.py e finisce lì")
     ap.add_argument("--lato", type=int, default=8, help="con --voti: pezzetti per lato (16 = tutti)")
+    ap.add_argument("--anche", default="", help="con --voti: elenco di altre foto a cui rispondere (non entrano in addestramento)")
     ap.add_argument("--senza-classi", nargs="*", default=[])
     ap.add_argument("--nuove", nargs="*", default=[])
     ap.add_argument("--encoder", nargs="*", default=["bioclip2"])

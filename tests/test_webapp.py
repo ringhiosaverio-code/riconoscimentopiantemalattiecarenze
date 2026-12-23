@@ -99,3 +99,20 @@ def test_every_disease_class_has_a_known_cause():
     readers = json.load(open(APP / "data" / "readers.json", encoding="utf-8"))
     with_cause = [c for c in readers["disease"]["classes"] if "cause" in c]
     assert all(c["cause"] in names for c in with_cause)
+
+
+def test_second_opinion_is_off_or_complete():
+    """Il secondo parere (Pl@ntDINO) si accende solo con tutti i suoi file, licenza compresa, e classi coerenti."""
+    d = json.load(open(APP / "data" / "secondo.json", encoding="utf-8"))
+    sw = (ROOT / "sw.js").read_text(encoding="utf-8")
+    assert "./app/secondo.js" in sw and "./app/data/secondo.json" in sw
+    if not d["attivo"]:
+        assert not (APP / "secondo").exists()  # niente pesi pubblicati finché è spento
+        return
+    parti = json.load(open(APP / "secondo" / "parti.json", encoding="utf-8"))
+    assert sum((APP / "secondo" / f).stat().st_size for f in parti["parti"]) == parti["byte"]
+    assert "DINOv3" in (APP / "secondo" / "LICENSE").read_text(encoding="utf-8")
+    classi = json.load(open(APP / "data" / "readers.json", encoding="utf-8"))["disease"]["classes"]
+    assert classi[d["sana"]]["label"] == "healthy"
+    assert len(set(d["voto"])) == len(d["voto"]) and max(d["voto"]) < len(classi)
+    assert 0 < d["soglia"] <= 1 and all(w >= 0 for w in d["pesi"])

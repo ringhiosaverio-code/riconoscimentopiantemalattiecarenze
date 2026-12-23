@@ -527,21 +527,8 @@ def main() -> None:
     # --- modello e motore ---
     # Il modello si divide in parti (app/model/parti.json): GitHub non accetta file oltre i 100 MB e l'app le
     # scarica in parallelo e le conserva nella memoria permanente del telefono, legate alla versione.
-    mdir = APP / "model"
-    for old in list(mdir.glob("plantcare.onnx.*")) + [mdir / "parti.json", mdir / "plantcare.onnx"]:
-        old.unlink(missing_ok=True)
-    data = Path(args.model).read_bytes()
-    import hashlib
-    PARTE = 50_000_000  # parti da 50 MB: sotto il limite di GitHub e scaricate in parallelo dall'app
-    parti = []
-    for k in range(0, len(data), PARTE):
-        name = f"plantcare.onnx.{k // PARTE}"
-        (mdir / name).write_bytes(data[k:k + PARTE])
-        parti.append(name)
-    # la versione cambia con il modello: l'app tiene in memoria solo quella attuale; "inizi" (dove comincia ogni
-    # parte) permette all'app di scrivere ogni parte subito nel posto giusto, senza tenere in memoria due copie
-    json.dump({"parti": parti, "byte": len(data), "inizi": list(range(0, len(data), PARTE)),
-               "versione": hashlib.sha256(data).hexdigest()[:12]}, open(mdir / "parti.json", "w"))
+    from plantcare.modello_web import dividi
+    dividi(Path(args.model).read_bytes(), APP / "model", "plantcare.onnx")
     dist = Path(args.ort_dist)
     for f in ("ort.wasm.min.js", "ort-wasm-simd-threaded.wasm", "ort-wasm-simd-threaded.mjs"):
         shutil.copy(dist / f, APP / "ort" / f)
