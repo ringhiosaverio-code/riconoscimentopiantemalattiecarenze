@@ -1,0 +1,177 @@
+"""Giro BF: lettori che guardano anche i pezzetti della foto (gettoni), non solo il riassunto finale dell'encoder.
+
+Oggi i lettori dell'app usano un solo vettore per encoder (il gettone CLS). Un sintomo piccolo può restare fuori da
+quel riassunto anche se l'encoder lo vede: qui il lettore impara dove guardare fra i 256 pezzetti della foto
+(attenzione con poche domande imparate, "attentive probing") e aggiunge il risultato ai 3200 valori di oggi.
+Con i gettoni di BioCLIP 2 il peso e il tempo nell'app restano quasi uguali: l'encoder li calcola già.
+
+Confronto sulle stesse foto e con la stessa ricetta di improve_readers.fit:
+  base        solo l'ingresso di oggi (o quello indicato)
+  +gettoni    ingresso di oggi + attenzione sui gettoni dell'encoder indicato
+
+Uso: PYTHONPATH=src python scripts/prova_gettoni.py CARTELLA --encoder bioclip2 [--testa disease] [--domande 8]
+"""
+import argparse
+import csv
+import json
+import time
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+from torch import nn
+
+import improve_readers as ir
+import prova_encoder as pe
+from plantcare import readers as rd
+from plantcare.metrics import macro_f1
+
+
+class LettoreGettoni(nn.Module):
+    """Domande imparate che cercano nei pezzetti; il risultato si affianca all'ingresso di sempre."""
+
+    def __init__(self, dim_base, dim_tok, classi, domande=8, chiave=128, uscita=512, nascosti=1024, p_oscura=0.3):
+        super().__init__()
+        self.k = nn.Linear(dim_tok, chiave, bias=False)
+        self.q = nn.Parameter(torch.randn(domande, chiave) * 0.02)
+        self.v = nn.Linear(dim_tok, uscita // domande, bias=False)
+        self.norma = nn.LayerNorm(uscita // domande * domande)
+        self.testa = rd.Reader(dim_base + uscita // domande * domande, classi, hidden=nascosti)
+        self.p = p_oscura
+
+    def forward(self, x, tok):
+        a = torch.einsum("qk,ntk->nqt", self.q, self.k(tok)) / self.k.out_features ** 0.5
+        if self.training and self.p:
+            a = a.masked_fill(torch.rand(a.shape[0], 1, a.shape[2]) < self.p, -1e4)
+        z = (a.softmax(-1) @ self.v(tok)).flatten(1)
+        return self.testa(torch.cat([x, self.norma(z)], 1))
+
+
+class Gettoni:
+    """Gettoni a 8 bit letti dalle cache di estrai_encoder.py; in memoria restano a 8 bit."""
+
+    def __init__(self, cartella, paths):
+        dove, self.f = {}, []
+        for b, f in enumerate(sorted(Path(cartella).glob("blocco_*.txt"))):
+            self.f.append(np.load(str(f)[:-4] + ".tok.npy", mmap_mode="r"))
+            for i, p in enumerate(f.read_text(encoding="utf-8").splitlines()):
+                dove[p] = (b, i)
+        n, (_, t, d) = len(paths), self.f[0].shape
+        self.x = np.empty((n, t, d), np.int8)
+        per_blocco = {}
+        for j, p in enumerate(paths):
+            per_blocco.setdefault(dove[p][0], []).append((dove[p][1], j))
+        for b, v in per_blocco.items():
+            v.sort()
+            self.x[[j for _, j in v]] = self.f[b][[i for i, _ in v]]
+        self.x = torch.from_numpy(self.x)
+
+    def __getitem__(self, idx):
+        t = self.x[idx].float()
+        return t / (t.norm(dim=-1, keepdim=True) + 1e-6)  # la direzione conta, la scala per foto no
+
+
+def addestra(X, tok, y, src, tr, va, classi, a, seme):
+    torch.manual_seed(seme)
+    r = LettoreGettoni(X.shape[1], tok.x.shape[2], classi, a.domande, p_oscura=a.oscura) if tok else rd.Reader(X.shape[1], classi, hidden=1024)
+    n = torch.bincount(y[tr], minlength=classi).float().clamp(min=1)
+    cw = (n.sum() / n).sqrt()
+    cw = cw / cw.mean()
+    sw = torch.tensor([ir.FIELD.get(s, 1.0) for s in src])
+    opt = torch.optim.AdamW(r.parameters(), lr=1e-3, weight_decay=1e-4)
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=a.epoche)
+    g = torch.Generator().manual_seed(seme)
+    meglio, stato, male = -1, None, 0
+    for _ in range(a.epoche):
+        r.train()
+        perm = tr[torch.randperm(len(tr), generator=g)]
+        for i in range(0, len(perm), 512):
+            b = perm[i:i + 512]
+            with torch.autocast("cpu", dtype=torch.bfloat16):
+                z = r(X[b], tok[b]) if tok else r(X[b])
+            loss = (F.cross_entropy(z.float(), y[b], weight=cw, label_smoothing=0.05, reduction="none") * sw[b]).mean()
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+        sched.step()
+        s = macro_f1(y[va].numpy(), prevedi(r, X, tok, va).argmax(1).numpy())
+        if s > meglio:
+            meglio, stato, male = s, {k: v.clone() for k, v in r.state_dict().items()}, 0
+        else:
+            male += 1
+            if male >= 6:
+                break
+    r.load_state_dict(stato)
+    return r
+
+
+@torch.no_grad()
+def prevedi(r, X, tok, idx):
+    r.eval()
+    out = []
+    for i in range(0, len(idx), 512):
+        b = idx[i:i + 512]
+        out.append((r(X[b], tok[b]) if tok else r(X[b])).float())
+    return F.softmax(torch.cat(out), 1)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cartella")
+    ap.add_argument("--encoder", nargs="*", default=["bioclip2"])
+    ap.add_argument("--base", default="app")
+    ap.add_argument("--testa", default="disease")
+    ap.add_argument("--domande", type=int, default=8)
+    ap.add_argument("--oscura", type=float, default=0.3)
+    ap.add_argument("--epoche", type=int, default=40)
+    ap.add_argument("--lettori", type=int, default=2)
+    ap.add_argument("--fonti", nargs="*", default=[])
+    ap.add_argument("--thread", type=int, default=4)
+    ap.add_argument("--out", default="")
+    a = ap.parse_args()
+    torch.set_num_threads(a.thread)
+    C = Path(a.cartella)
+    rows = [r for r in csv.DictReader(open(C / "righe.csv", encoding="utf-8")) if r[a.testa]]
+    if a.fonti:
+        rows = [r for r in rows if r["source"] in a.fonti]
+    for enc in {"dinov2s", "effb0", "bioclip2", "plantnet", *a.encoder}:
+        f = {p for t in (C / enc).glob("blocco_*.txt") for p in t.read_text(encoding="utf-8").splitlines()}
+        rows = [r for r in rows if r["path"] in f]
+    n = Counter(r[a.testa] for r in rows if r["split"] == "train")
+    classi = sorted(c for c, k in n.items() if k >= 5)
+    rows = [r for r in rows if r[a.testa] in set(classi)]
+    paths = [r["path"] for r in rows]
+    X = torch.from_numpy(pe.Caratteristiche(C, paths).ingresso(a.base))
+    y = torch.tensor([classi.index(r[a.testa]) for r in rows])
+    src = [r["source"] for r in rows]
+    tr, va, te = (torch.tensor([i for i, r in enumerate(rows) if r["split"] == s]) for s in ("train", "val", "test"))
+    print(a.testa, "classi", len(classi), "foto", len(tr), len(va), len(te), flush=True)
+    ris, primo = {}, None
+    for nome in ["base"] + a.encoder:
+        t0 = time.time()
+        tok = None if nome == "base" else Gettoni(C / nome, paths)
+        p = sum(prevedi(addestra(X, tok, y, src, tr, va, len(classi), a, s), X, tok, te) for s in range(a.lettori)) / a.lettori
+        pr, yt = p.argmax(1).numpy(), y[te].numpy()
+        ok = pr == yt
+        r = {"tutte": round(100 * ok.mean(), 2), "n": len(ok)}
+        if pe.SANA in classi:
+            s = classi.index(pe.SANA)
+            r["malate"] = round(100 * ok[yt != s].mean(), 2)
+            r["sane_dette_malate"] = round(100 * (pr[yt == s] != s).mean(), 2)
+            r["malate_dette_sane"] = round(100 * (pr[yt != s] == s).mean(), 2)
+        st = np.array([src[i] for i in te])
+        r["per_fonte"] = {s: [round(100 * ok[st == s].mean(), 1), int((st == s).sum())] for s in sorted(set(st))}
+        if primo is None:
+            primo = ok
+        else:
+            r["diff"] = pe.differenza(ok, primo)
+        ris[nome] = r
+        print(f"{nome:12s} {r} ({time.time() - t0:.0f} s)", flush=True)
+        if a.out:
+            json.dump(ris, open(a.out, "w"), indent=1)
+
+
+if __name__ == "__main__":
+    main()
