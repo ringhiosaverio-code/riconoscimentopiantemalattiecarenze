@@ -2303,6 +2303,48 @@ tra 456 foto mai usate, nessuna è nell'addestramento e servono solo a misurare.
 È una misura con una sola vista per foto, senza i riquadri dell'app. Il punto debole è la fumaggine: quando copre tutta la
 foglia il modello dice "sana" o greening, quando è a chiazze dice macchia grassa.
 
+## 63. Giro BF: Pl@ntDINO accanto al modello dell'app (23/12/2026) - misura
+
+Pl@ntDINO (PlantNet/plantdino-vitl-290m, ViT-L/16) è DINOv3 riaddestrato da Pl@ntNet su 289 milioni di foto di piante.
+Misura: `scripts/prova_aggiunta.py`; il modello pubblicato resta com'è e accanto votano tre lettori addestrati sulle
+nostre foto di campo (12.187 per le malattie, 7.372 per gli insetti). I pesi dei due pareri si scelgono sulla validazione.
+
+**Malattie** (3.037 foto di campo di prova, 755 sane; casi = banco del §62, banchi = agrumi e colture del Sud):
+
+| accanto alla v32 | giuste | differenza (95%) | sane dette malate | malate dette sane | casi | banchi |
+|---|---|---|---|---|---|---|
+| (solo v32) | 88,94% | | 51 | 42 | 23/36 | 242/266 |
+| Pl@ntDINO, vota su tutto | 87,85% | -1,1 (da -1,9 a -0,3) | 92 | 23 | 29/36 | 221/266 |
+| Pl@ntDINO, solo quale malattia | 88,87% | -0,1 (da -0,7 a +0,6) | 57 | 35 | 29/36 | 244/266 |
+| Pl@ntNet dell'app, solo quale malattia | 89,33% | +0,4 (da -0,1 a +0,9) | 55 | 34 | 24/36 | 237/266 |
+| strati interni di BioCLIP 2, solo quale malattia | 89,36% | +0,4 (da 0,0 a +0,9) | 54 | 33 | 25/36 | 240/266 |
+| BioCLIP 2 + Pl@ntNet + Pl@ntDINO in un solo lettore, solo quale malattia | 89,50% | +0,6 (da 0,0 a +1,1) | 56 | 33 | 26/36 | 237/266 |
+
+- **Se vota anche su "sana", peggiora**: i falsi allarmi quasi raddoppiano. La validazione non ha piante sane del Sud
+  (solo PlantDoc), quindi i pesi non vedevano il danno. Regola nuova: quanto è probabile "sana" lo decide l'app, gli
+  esperti dicono solo **quale** malattia è.
+- **Aiuta dove l'app è incerta.** Sotto il 40% di sicurezza le diagnosi giuste passano dal 38,6% al 43,6% (dal 38,3% al
+  43,7% in validazione); sopra il 60% non cambia nulla o peggiora di poco. Usato solo sotto il 50% di sicurezza (8%
+  delle foto) il totale fa +0,2 (da -0,2 a +0,7) e i casi salgono a 28/36.
+- I casi guadagnati sono i sintomi piccoli: cocciniglie (13 su 13), mine (9 su 10), fumaggine sugli agrumi (7 su 13).
+- Gli altri esperti, che costano 2-3 MB, sull'insieme delle foto guadagnano quanto Pl@ntDINO.
+
+**Insetti** (1.938 foto di campo di prova): app 95,36%, con Pl@ntDINO 95,41% (da -0,3 a +0,4). Da solo si ferma al 77,8%
+contro il 94,5% di un lettore su BioCLIP 2: ha visto solo piante. Non si usa per gli insetti.
+
+**Quanto costa** (una vista da 224 px, Chromium, 3 thread, ONNX Runtime Web 1.31.1; la v32 intera ne impiega 3,1 s):
+
+| Pl@ntDINO | peso | tempo | somiglianza con i 32 bit |
+|---|---|---|---|
+| 8 bit per canale | 309 MB | 1,4 s | 0,80 (inservibile così com'è, vedi §64) |
+| 4 bit a blocchi di 32 | 194 MB | 3,0 s | 0,989 |
+
+L'app pubblicata occupa 763 MB e GitHub Pages ne ammette 1.000: ci sta solo la versione a 4 bit.
+
+**Licenza.** Il modello è sotto licenza DINOv3 (si può ridistribuire allegando il testo e scrivendo "Built with
+DINOv3"), ma la pagina del modello porta ancora una nota degli autori che chiede di non distribuirlo finché Pl@ntNet
+non ha approvato l'uscita (ricontrollata il 23/12/2026). Le misure qui sopra non lo distribuiscono; metterlo nell'app sì.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
