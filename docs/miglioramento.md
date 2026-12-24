@@ -2337,21 +2337,36 @@ nostre foto di campo (12.187 per le malattie, 7.372 per gli insetti). I pesi dei
 - Gli altri esperti, che costano 2-3 MB, sull'insieme delle foto guadagnano quanto Pl@ntDINO.
 
 **Conferma su foto mai viste.** Le varianti qui sopra sono state confrontate tutte sulle stesse foto, quindi la migliore
-poteva esserlo per caso. Prova pulita: 775 foto della raccolta BH, 43 malattie, 282 autori mai visti né dall'app né da chi ha
+poteva esserlo per caso. Prova pulita: 769 foto della raccolta BH, 43 malattie, 281 autori mai visti né dall'app né da chi ha
 scelto i pesi, guardate una per una a vista (`configs/verificate/giudizi_BH.json`). Gli intervalli si ricavano ripescando gli
 autori.
 
 | | giuste | differenza (95%) | giuste nelle foto incerte |
 |---|---|---|---|
-| (solo v32) | 77,3% | | 29,2% |
-| Pl@ntDINO a pezzetti, sempre | 79,0% | +1,7 (da +0,4 a +3,0) | 35,7% |
-| **Pl@ntDINO a pezzetti, solo sotto il 50% di sicurezza** | 78,7% | +1,4 (da +0,3 a +2,6) | 35,7% |
-| strati interni di BioCLIP 2, solo sotto il 50% | 78,3% | +1,0 (da -0,2 a +2,4) | 33,9% |
-| BioCLIP 2 a pezzetti, solo sotto il 50% | 78,1% | +0,8 (da -0,5 a +2,1) | 32,7% |
+| (solo v32) | 77,6% | | 30,4% |
+| Pl@ntDINO a pezzetti, sempre | 79,2% | +1,6 (da +0,3 a +2,9) | 36,9% |
+| **Pl@ntDINO a pezzetti, solo sotto il 50% di sicurezza** | 79,1% | +1,4 (da +0,3 a +2,6) | 36,9% |
+| strati interni di BioCLIP 2, solo sotto il 50% | 78,7% | +1,0 (da -0,4 a +2,4) | 35,1% |
+| BioCLIP 2 a pezzetti, solo sotto il 50% | 78,4% | +0,8 (da -0,6 a +2,0) | 33,9% |
 
 Il guadagno c'è. Le foto incerte sono di più che nel banco vecchio (22% contro 8%) perché queste foto sono più difficili. Il
 grosso degli errori però viene da poche malattie che l'app non ha quasi mai visto in campo: limacina del pero 0 giuste su 59,
 oidio del melo 9 su 31, afide lanigero 10 su 23. Lì nessun secondo parere basta: servono foto di addestramento (raccolta BH).
+
+**Il file per l'app.** Pl@ntDINO a 4 bit pesa 209 MB. Ridotto nel modo semplice perde una parte del vantaggio, perché gli
+errori di arrotondamento si sommano strato dopo strato. `scripts/quattro_bit.py` (metodo GPTQ) arrotonda guardando 96 foto di
+addestramento e compensa ogni errore sui pesi che restano: stesso peso e stessa velocità, risposte più fedeli. Diagnosi giuste
+sulle foto di prova in cui l'app è incerta:
+
+| | 239 foto di prova | 13 casi difficili | somiglianza con il modello intero |
+|---|---|---|---|
+| (solo v32) | 111 | 3 | |
+| Pl@ntDINO intero (1,2 GB) | 125 | 8 | |
+| a 4 bit, riduzione semplice | 119 | 7 | 0,989 |
+| **a 4 bit, riduzione tarata sulle foto** | **123** | **8** | 0,995 |
+
+Provato nell'app vera (Chromium su questa macchina): il secondo parere arriva 6 secondi dopo la risposta normale, solo sulle
+foto incerte; la memoria della pagina passa da 1,4 a 1,8 GB, da tenere d'occhio sui telefoni.
 
 **Insetti** (1.938 foto di campo di prova): app 95,36%, con Pl@ntDINO 95,41% (da -0,3 a +0,4). Da solo si ferma al 77,8%
 contro il 94,5% di un lettore su BioCLIP 2: ha visto solo piante. Non si usa per gli insetti.
