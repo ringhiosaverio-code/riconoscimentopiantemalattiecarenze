@@ -17,6 +17,8 @@ per gli insetti: la garanzia vale per foto simili a queste.
 Uso:
   PYTHONPATH=src python scripts/calibrate_hypotheses.py --model app/model/plantcare.onnx \
       --readers app/data/readers.json --out models/hypotheses.json
+  Se è cambiato un solo lettore: --teste disease --base app/data/hypotheses.json (gli altri restano come sono);
+  --manifest dice da dove prendere le foto, --processi quante copie del modello lavorano insieme.
 """
 import argparse
 import csv
@@ -49,9 +51,9 @@ def prep(path):
     return np.stack([a, a[:, :, ::-1]])
 
 
-def run_model(model, paths, heads):
+def run_model(model, paths, heads, thread=4):
     so = ort.SessionOptions()
-    so.intra_op_num_threads = 4
+    so.intra_op_num_threads = thread
     from plantcare.modello_web import byte_modello
     sess = ort.InferenceSession(byte_modello(model), so)
     names = [o.name for o in sess.get_outputs()]
@@ -63,6 +65,26 @@ def run_model(model, paths, heads):
         if k % 500 == 0:
             print(f"  {k}/{len(paths)}", flush=True)
     return {h: np.array(v, dtype=np.float64) for h, v in out.items()}
+
+
+def _parte(a):
+    return run_model(*a)
+
+
+def run_parallel(model, paths, heads, processi):
+    """Come run_model, con le foto divise fra più copie del modello (stesso ordine in uscita)."""
+    if processi < 2 or len(paths) < 2 * processi:
+        return run_model(model, paths, heads)
+    from concurrent.futures import ProcessPoolExecutor
+    from multiprocessing import get_context
+    with ProcessPoolExecutor(processi, mp_context=get_context("spawn")) as ex:
+        pezzi = list(ex.map(_parte, [(model, paths[i::processi], heads, max(1, 4 // processi)) for i in range(processi)]))
+    out = {}
+    for h in heads:
+        out[h] = np.zeros((len(paths), pezzi[0][h].shape[1]))
+        for i, p in enumerate(pezzi):
+            out[h][i::processi] = p[h]
+    return out
 
 
 def level_report(p_cal, y_cal, p_test, y_test):
@@ -98,15 +120,20 @@ def main():
     ap.add_argument("--readers", default=str(ROOT / "app/data/readers.json"))
     ap.add_argument("--out", default=str(ROOT / "models/hypotheses.json"))
     ap.add_argument("--limit", type=int, default=0, help="solo per prove: foto per gruppo")
+    ap.add_argument("--manifest", default=str(ROOT / "data/processed/manifest_v2.csv"))
+    ap.add_argument("--teste", nargs="*", default=["plant", "disease", "pest"])
+    ap.add_argument("--base", default="", help="ipotesi pubblicate da cui tenere i lettori non ricalcolati")
+    ap.add_argument("--processi", type=int, default=1)
     args = ap.parse_args()
     readers = json.load(open(args.readers, encoding="utf-8"))
-    heads = [h for h in ("plant", "disease", "pest") if h in readers]
+    heads = [h for h in ("plant", "disease", "pest") if h in readers and h in args.teste]
     labels = {h: [c["label"] for c in readers[h]["classes"]] for h in heads}
-    rows = list(csv.DictReader(open(ROOT / "data/processed/manifest_v2.csv", encoding="utf-8")))
+    rows = list(csv.DictReader(open(args.manifest, encoding="utf-8")))
     rng = random.Random(0)
     sel = {}
     for sp in ("val", "test"):
-        field = [r for r in rows if r["split"] == sp and r["source"] in FIELD["plant"]]
+        fonti = {f for h in heads if h != "pest" for f in FIELD[h]}
+        field = [r for r in rows if r["split"] == sp and r["source"] in fonti]
         by = defaultdict(list)
         for r in rows:
             if r["split"] == sp and r["source"] in ("ip102", "inat_calabria"):
@@ -115,14 +142,16 @@ def main():
         if args.limit:
             field, pest = field[:args.limit], pest[:args.limit]
         sel[sp] = field + pest
-    probs = {sp: run_model(args.model, [ROOT / "data" / r["path"] for r in sel[sp]], heads) for sp in sel}
+    probs = {sp: run_parallel(args.model, [ROOT / "data" / r["path"] for r in sel[sp]], heads, args.processi) for sp in sel}
 
     class_crops = defaultdict(set)  # colture viste per ogni malattia nell'addestramento
     for r in rows:
         if r["split"] == "train" and r.get("disease") and r.get("plant") and r["disease"] not in GENERIC_CLASSES:
             class_crops[r["disease"]].add(r["plant"])
+    base = json.load(open(args.base, encoding="utf-8")) if args.base else {}
     result = {"metodo": "predizione conforme, soglia sulle probabilità (LAC); calibrazione = validazione, verifica = test",
-              "fonti_calibrazione": {h: list(FIELD[h]) for h in heads}}
+              "fonti_calibrazione": {h: list(FIELD[h]) for h in ("plant", "disease", "pest") if h in heads or h in base}}
+    result.update({h: base[h] for h in ("plant", "disease", "pest") if h in base})
     for h in heads:
         idx = {c: i for i, c in enumerate(labels[h])}
         pick = {sp: [k for k, r in enumerate(sel[sp]) if r["source"] in FIELD[h] and r.get(h) in idx] for sp in sel}
@@ -133,7 +162,8 @@ def main():
         res = {"top1_test": round(float((p["test"].argmax(1) == y["test"]).mean()), 4),
                "livelli": level_report(p["val"], y["val"], p["test"], y["test"])}
         if h == "disease":
-            cc = [sorted(class_crops.get(c, ())) for c in labels[h]]
+            pubblicate = {c["label"]: c.get("crops") for c in readers[h]["classes"]}  # quelle che l'app usa già
+            cc = [sorted(pubblicate[c] if args.base else class_crops.get(c, ())) for c in labels[h]]
             crops = {sp: [sel[sp][k].get("plant", "") for k in pick[sp]] for sp in sel}
             pm = {sp: crop_mask(p[sp], crops[sp], [set(x) for x in cc]) for sp in sel}
             res["con_coltura"] = {"top1_test": round(float((pm["test"].argmax(1) == y["test"]).mean()), 4),

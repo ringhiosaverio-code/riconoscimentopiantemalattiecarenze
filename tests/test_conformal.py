@@ -1,12 +1,15 @@
 """Ipotesi calibrate (predizione conforme) e indicazioni sul laboratorio."""
+import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 import yaml
 
 from plantcare import conformal as cf
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
 
 
 def _toy(n, k=12, seed=0):
@@ -72,3 +75,22 @@ def test_laboratorio_fonti_e_organismi():
         assert set(o["classi"]) <= {"disease", "pest"} and all(o["classi"].values())
         if o["tipo"] == "quarantena":
             assert "2019/2072" in o["ue"]
+
+
+def test_piu_copie_del_modello_danno_le_stesse_risposte(tmp_path):
+    """calibrate_hypotheses --processi: le foto divise fra più copie tornano nello stesso ordine."""
+    onnx = pytest.importorskip("onnx")
+    pytest.importorskip("onnxruntime")
+    import calibrate_hypotheses as ch
+    from onnx import TensorProto as T
+    from onnx import helper as oh
+    from PIL import Image
+    g = oh.make_graph([oh.make_node("ReduceMean", ["image"], ["m"], axes=[2, 3], keepdims=0), oh.make_node("Softmax", ["m"], ["disease"], axis=1)],
+                      "g", [oh.make_tensor_value_info("image", T.FLOAT, ["n", 3, 224, 224])], [oh.make_tensor_value_info("disease", T.FLOAT, ["n", 3])])
+    onnx.save(oh.make_model(g, opset_imports=[oh.make_opsetid("", 17)], ir_version=8), str(tmp_path / "m.onnx"))
+    foto = []
+    for i in range(7):
+        foto.append(tmp_path / f"{i}.png")
+        Image.new("RGB", (40 + i, 30), (30 * i, 200 - 20 * i, 90)).save(foto[-1])
+    una, due = (ch.run_parallel(str(tmp_path / "m.onnx"), foto, ["disease"], n)["disease"] for n in (1, 2))
+    assert una.shape == (7, 3) and np.allclose(una, due, atol=1e-6) and np.ptp(una[:, 0]) > 0.01

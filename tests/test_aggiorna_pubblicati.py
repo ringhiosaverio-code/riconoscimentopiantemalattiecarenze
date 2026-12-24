@@ -122,3 +122,40 @@ def test_esempi_inventati_per_le_classi_senza_foto():
     assert x.shape == (10, 20) and t.shape == (10, 6)
     p = ag.medie(m, x)
     assert (p.argmax(1) == torch.tensor([1] * 5 + [4] * 5)).float().mean() > 0.8
+
+
+def test_media_dei_pesi_e_scelta(modello):
+    """La media sta fra i due modelli; si sceglie il peso più alto che sulla validazione non perde e non allarma di più."""
+    vecchia = ag.Testa(ag.Grafo(modello[0]), "disease", SANA, COLTURE)
+    nuova = ag.copy.deepcopy(vecchia)
+    with torch.no_grad():
+        for p in nuova.parameters():
+            p += 1.0
+    m = ag.mescola(vecchia, nuova, 0.25)
+    for a, b in zip(vecchia.parameters(), m.parameters()):
+        assert torch.allclose(b, a + 0.25, atol=1e-5)
+    assert torch.equal(ag.mescola(vecchia, nuova, 0.0).state_dict()["ramo.net.1.weight"], vecchia.state_dict()["ramo.net.1.weight"])
+    app = {"vecchie": 87.7, "ritrovate": 90.0, "allarmi": 20}
+    misure = {0.3: {"vecchie": 87.7, "ritrovate": 90.1, "allarmi": 20}, 0.5: {"vecchie": 87.5, "ritrovate": 89.8, "allarmi": 19},
+              0.7: {"vecchie": 87.6, "ritrovate": 88.0, "allarmi": 18}, 1.0: {"vecchie": 86.0, "ritrovate": 90.0, "allarmi": 18}}
+    assert ag.scegli_media(misure, app) == 0.5
+    assert ag.scegli_media({0.3: {"vecchie": 87.7, "allarmi": 21}}, {"vecchie": 87.7, "allarmi": 20}) == 0.0
+
+
+def test_gruppi_delle_righe(tmp_path):
+    testo = "path,source,split,disease\n"
+    (tmp_path / "righe.csv").write_text(testo + "a.jpg,raccolta_BH,train,x\nb.jpg,plantdoc,test,x\n")
+    (tmp_path / "righe_ritrovate.csv").write_text(testo + "c.jpg,agml_onion,val,y\n")
+    assert [(r["path"], r["gruppo"]) for r in ag.righe(tmp_path)] == [("a.jpg", "nuove"), ("b.jpg", "vecchie"), ("c.jpg", "ritrovate")]
+
+
+def test_maestro_sposta_solo_le_sue_classi(tmp_path):
+    """Il maestro non tocca "sana" né le classi che non conosce, e non cambia le foto a cui non ha risposto."""
+    classi = ["a", "b", ag.SANA, "c", "d"]
+    torch.save({"classi": ["c", ag.SANA, "a"], "paths": ["x.jpg"], "p": torch.tensor([[0.6, 0.3, 0.1]])}, tmp_path / "m.pt")
+    q, voto = ag.leggi_maestro(tmp_path / "m.pt", ["y.jpg", "x.jpg"], classi, T=1.0)
+    assert voto.tolist() == [3, 0] and q[0].sum() == 0 and torch.allclose(q[1], torch.tensor([6 / 7, 1 / 7]))
+    t = torch.tensor([[0.2, 0.1, 0.3, 0.2, 0.2]] * 2)
+    u = ag.con_maestro(t, q, voto, 0.5)
+    assert torch.equal(u[0], t[0]) and torch.equal(u[1, [1, 2, 4]], t[1, [1, 2, 4]])
+    assert torch.allclose(u.sum(1), torch.ones(2)) and u[1, 3] > t[1, 3] and u[1, 0] < t[1, 0]

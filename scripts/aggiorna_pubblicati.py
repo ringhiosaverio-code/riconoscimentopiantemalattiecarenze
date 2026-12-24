@@ -13,6 +13,13 @@ nessuna misura lo dica. Tre difese:
 - --nascondi N toglie dall'addestramento N classi che qui hanno foto e misura quanto peggiorano: è la stima di quello che
   succede alle classi senza foto.
 
+Meglio degli esempi inventati sono le foto vere: scripts/ricostruisci_campione.py riporta sulla macchina un campione di quasi
+tutte le classi rimaste senza foto (CARTELLA/righe_ritrovate.csv), e allora il peggioramento si misura.
+
+I pesi finali sono la media fra quelli pubblicati e quelli aggiornati (WiSE-FT, Wortsman et al. 2022: stesso peso e stessa
+velocità): impara quasi tutto il nuovo e dimentica quasi niente. Quanto pesano gli aggiornati si sceglie sulle foto di
+validazione (scegli_media); le foto di prova si guardano una volta sola, con la scelta fatta.
+
 Uso: PYTHONPATH=src python scripts/aggiorna_pubblicati.py controlla CARTELLA PEZZI [--testa disease]
      PYTHONPATH=src python scripts/aggiorna_pubblicati.py aggiorna CARTELLA PEZZI --fonti raccolta_BH --out NUOVI.pt
      PYTHONPATH=src python scripts/aggiorna_pubblicati.py scrivi MODELLO.onnx NUOVO.onnx --out NUOVI.pt
@@ -160,6 +167,23 @@ class Testa(nn.Module):
         return torch.where((p.argmax(1, keepdim=True) == self.sana), p, pm)
 
 
+def mescola(vecchia, nuova, a):
+    """Media dei pesi: a = quanto contano i lettori aggiornati."""
+    m, s0, s1 = copy.deepcopy(vecchia), vecchia.state_dict(), nuova.state_dict()
+    m.load_state_dict({k: (1 - a) * s0[k] + a * s1[k] if s0[k].is_floating_point() else s0[k] for k in s0})
+    return m.eval()
+
+
+def scegli_media(misure, app, perdita=0.3):
+    """Il peso più alto dei lettori aggiornati che sulla validazione non perde sulle foto già note (`perdita` punti al
+    massimo, anche sulle classi ritrovate) e non dà più falsi allarmi dell'app."""
+    def va(m):
+        return (m["vecchie"] >= app["vecchie"] - perdita and m.get("ritrovate", 0) >= app.get("ritrovate", 0) - perdita
+                and m["allarmi"] <= app["allarmi"])
+    buoni = [a for a, m in misure.items() if va(m)]
+    return max(buoni) if buoni else 0.0
+
+
 @torch.no_grad()
 def rispondi(testa, dati, batch=2048):
     testa.eval()
@@ -186,9 +210,34 @@ def medie(models, x, T=1.0):
         return p if T == 1 else F.softmax(p.clamp_min(1e-9).log() / T, 1)
 
 
-def obiettivi(models, x, y, nuove, classi_lettore, quota=0.8, T=2.0):
-    """Sulle foto note le risposte pubblicate; sulle nuove 0,8 all'etichetta e il resto alle risposte pubblicate."""
+def leggi_maestro(f, paths, classi, sana=SANA, T=2.0):
+    """Risposte a rotazione di un altro encoder (scripts/prova_gettoni.py --incrocia) sulle foto di addestramento:
+    (risposte, posto delle sue classi). Riga di zeri dove non ha risposto. Su "sana" non dice niente: resta all'app."""
+    z = torch.load(f, map_location="cpu", weights_only=False)
+    pos, dove = {c: i for i, c in enumerate(classi)}, {q: i for i, q in enumerate(z["paths"])}
+    k = [i for i, c in enumerate(z["classi"]) if c in pos and c != sana]
+    q = torch.zeros(len(paths), len(k))
+    con = [i for i, p in enumerate(paths) if p in dove]
+    p = F.softmax(z["p"].float()[:, k].clamp_min(1e-9).log() / T, 1)
+    q[torch.tensor(con, dtype=torch.long)] = p[torch.tensor([dove[paths[i]] for i in con], dtype=torch.long)]
+    return q, torch.tensor([pos[z["classi"][i]] for i in k])
+
+
+def con_maestro(t, q, voto, peso):
+    """Negli obiettivi `t` il maestro sposta solo la parte che va alle classi che conosce, senza cambiarne la somma."""
+    g, s = t[:, voto], q.sum(1, keepdim=True)
+    m = g.sum(1, keepdim=True)
+    t = t.clone()
+    t[:, voto] = torch.where(s > 0, (1 - peso) * g + peso * m * q / s.clamp_min(1e-9), g)
+    return t
+
+
+def obiettivi(models, x, y, nuove, classi_lettore, quota=0.8, T=2.0, maestro=None, peso=0.0):
+    """Sulle foto note le risposte pubblicate; sulle nuove 0,8 all'etichetta e il resto alle risposte pubblicate. Con un
+    maestro (risposte, classi) le risposte pubblicate si mescolano prima con le sue."""
     t = medie(models, x, T)
+    if maestro is not None and peso:
+        t = con_maestro(t, *maestro, peso)
     t[nuove] = quota * F.one_hot(y[nuove], classi_lettore).float() + (1 - quota) * t[nuove]
     return t
 
@@ -289,7 +338,7 @@ class Prove:
         C = Path(cartella)
         pos = {c: i for i, c in enumerate(V)}
         app = set.intersection(*[pa.fatte(C, e) for e in ("leggeri", "bioclip2", "plantnet")])
-        R = [dict(r) for r in csv.DictReader(open(C / "righe.csv", encoding="utf-8")) if r[testa]]
+        R = [r for r in righe(C) if r[testa]]
         for r in R:
             r[testa] = S.get(r[testa], r[testa])
         buone = None
@@ -306,6 +355,7 @@ class Prove:
         self.y = np.array([pos[r[testa]] for r in self.righe])
         self.src = np.array([r["source"] for r in self.righe])
         self.split = np.array([r["split"] for r in self.righe])
+        self.gruppo = np.array([r["gruppo"] for r in self.righe])
         self.V, self.sana = V, pos.get(SANA)
         self.dati = dati(C, pezzi, self.paths, thread)
         self.p0 = self.dati["app"][testa].numpy()
@@ -314,14 +364,14 @@ class Prove:
         n, te = len(self.y), self.split == "test"
         pr, pr0 = p[:n].argmax(1), self.p0[:n].argmax(1)
         ok, ok0 = pr == self.y, pr0 == self.y
-        bh, v = te & (self.src == "raccolta_BH"), te & (self.src != "raccolta_BH")
+        bh, v = te & (self.gruppo == "nuove"), te & (self.gruppo == "vecchie")
         r = {}
-        for nome, m in (("prova", v), ("nuove", bh)):
+        for nome, m in (("prova", v), ("nuove", bh), ("ritrovate", te & (self.gruppo == "ritrovate"))):
             if m.any():
                 r[nome] = round(100 * ok[m].mean(), 2)
                 r[f"{nome}_diff"] = [round(100 * (ok[m].mean() - ok0[m].mean()), 2), int((ok & ~ok0)[m].sum()), int((ok0 & ~ok)[m].sum())]
-                if nome == "nuove":
-                    r["nuove_per_classe"] = round(float(np.mean([100 * ok[m & (self.y == c)].mean() for c in set(self.y[m])])), 2)
+                if nome != "prova":
+                    r[f"{nome}_per_classe"] = round(float(np.mean([100 * ok[m & (self.y == c)].mean() for c in set(self.y[m])])), 2)
         if self.sana is not None:
             s = self.y == self.sana
             r["falsi_allarmi"], r["dette_sane"] = int((pr[v & s] != self.sana).sum()), int((pr[v & ~s] == self.sana).sum())
@@ -340,11 +390,36 @@ class Prove:
         return r
 
 
+    def validazione(self, p):
+        """Misure per scegliere: sulle foto di validazione, mai usate né per i pesi né per i risultati."""
+        n, va = len(self.y), self.split == "val"
+        pr, s = p[:n].argmax(1), self.y == self.sana if self.sana is not None else np.zeros(len(self.y), bool)
+        ok, r = pr == self.y, {}
+        for g in ("vecchie", "nuove", "ritrovate"):
+            m = va & (self.gruppo == g)
+            if m.any():
+                r[g] = round(100 * float(ok[m].mean()), 2)
+                r[f"{g}_per_classe"] = round(100 * float(np.mean([ok[m & (self.y == c)].mean() for c in set(self.y[m])])), 2)
+        r["allarmi"], r["perse"] = int((pr[va & s] != self.sana).sum()), int((pr[va & ~s] == self.sana).sum())
+        return r
+
+
+def righe(cartella):
+    """Righe di CARTELLA/righe.csv e, se c'è, righe_ritrovate.csv (campione delle classi rimaste senza foto), con il gruppo."""
+    C, out = Path(cartella), []
+    for f in ("righe.csv", "righe_ritrovate.csv"):
+        if (C / f).exists():
+            with open(C / f, encoding="utf-8") as fh:
+                out += [{**r, "gruppo": "ritrovate" if f != "righe.csv" else "nuove" if r["source"] == "raccolta_BH" else "vecchie"}
+                        for r in csv.DictReader(fh)]
+    return out
+
+
 def righe_addestramento(cartella, testa, V, S, senza_classi=(), senza_fonti=()):
     C, pos = Path(cartella), set(V)
     ha = set.intersection(*[pa.fatte(C, e) for e in ("leggeri", "bioclip2", "plantnet")])
     out = []
-    for r in csv.DictReader(open(C / "righe.csv", encoding="utf-8")):
+    for r in righe(C):
         c = S.get(r[testa], r[testa])
         if r["split"] == "train" and c in pos and r["path"] in ha and r["source"] not in senza_fonti:
             if c in senza_classi and r["source"] not in ("raccolta_BH",):
@@ -376,6 +451,9 @@ def main():
     ap.add_argument("--finte", type=int, default=0, help="esempi inventati per ogni classe senza foto")
     ap.add_argument("--peso-finte", type=float, default=0.3)
     ap.add_argument("--nascondi", type=int, default=0, help="classi con foto da trattare come se non ne avessero")
+    ap.add_argument("--maestro", default="", help="risposte di un altro encoder sulle foto di addestramento (prova_gettoni.py --incrocia)")
+    ap.add_argument("--peso-maestro", type=float, default=0.3)
+    ap.add_argument("--media", type=float, default=None, help="peso dei lettori aggiornati (predefinito: scelto sulla validazione)")
     ap.add_argument("--senza-classi", nargs="*", default=[])
     ap.add_argument("--dettagli", nargs="*", default=[])
     ap.add_argument("--thread", type=int, default=4)
@@ -386,7 +464,7 @@ def main():
     torch.set_num_threads(a.thread)
     V, S, n_col = vocabolario(a.testa)
     testa = Testa(Grafo(Path(a.pezzi) / "lettori.onnx"), a.testa, V.index(SANA) if SANA in V else None, n_col)
-    P = Prove(a.cartella, a.pezzi, a.testa, V, S, a.giudizi if Path(a.giudizi).exists() else "", a.thread)
+    P = Prove(a.cartella, a.pezzi, a.testa, V, S, a.giudizi if Path(a.giudizi).exists() else "", a.thread, con_val=True)
     p = rispondi(testa, P.dati).numpy()
     print(f"foto di prova {len(P.righe)}, banchi {len(P.banchi)}; stessa risposta dell'app sul "
           f"{100 * (p.argmax(1) == P.p0.argmax(1)).mean():.2f}% (scarto medio {np.abs(p - P.p0).max(1).mean():.4f})", flush=True)
@@ -408,19 +486,25 @@ def main():
     D = dati(a.cartella, a.pezzi, [r["path"] for r in R], a.thread, colture=False)
     senza = sorted(set(range(len(V))) - set(y.tolist()))
     print(f"addestramento {len(R)} foto, nuove {int(nuove.sum())}, classi senza foto {len(senza)}, nascoste {len(nascoste)}", flush=True)
+    maestro = leggi_maestro(a.maestro, [r["path"] for r in R], V) if a.maestro else None
+    if maestro:
+        print(f"maestro: risposte per {int((maestro[0].sum(1) > 0).sum())} foto, {len(maestro[1])} classi", flush=True)
     nuova, t0 = copy.deepcopy(testa), time.time()
     gruppi = [("allievi", D["x"], None), ("esperti", D["x"][:, BASE:BASE + B2].contiguous(), None)]
     if testa.ramo is not None:
         gruppi.append(("ramo", D["ramo"], testa.r))
     for nome, x, r in gruppi:
         ms = [testa.ramo] if nome == "ramo" else list(getattr(testa, nome))
-        yy, nn_, sws, senza_, xx = y, nuove, sw, senza, x
+        yy, nn_, sws, senza_, xx, mm = y, nuove, sw, senza, x, maestro
         if r is not None:  # il ramo ha le sue classi: quelle che non conosce non le può imparare
             di = {int(r["posto"][j]): i for i, j in enumerate(r["unisci"].argmax(1).tolist())}
             m = torch.tensor([int(v) in di for v in y])
             yy, nn_, sws, xx = torch.tensor([di[int(v)] for v in y[m]]), nuove[m], sw[m], x[m]
             senza_ = sorted(set(range(r["unisci"].shape[0])) - set(yy.tolist()))
-        t = obiettivi(ms, xx, yy, nn_, r["unisci"].shape[0] if r is not None else len(V))
+            if maestro:
+                k = torch.tensor([int(v) in di for v in maestro[1]])
+                mm = maestro[0][m][:, k], torch.tensor([di[int(v)] for v in maestro[1][k]])
+        t = obiettivi(ms, xx, yy, nn_, r["unisci"].shape[0] if r is not None else len(V), maestro=mm, peso=a.peso_maestro)
         finte = inventa(ms, xx, senza_, a.finte) if a.finte and senza_ else None
         nuovi = [continua(m_, xx, yy, sws, t, nn_, a, k, finte) for k, m_ in enumerate(ms)]
         if nome == "ramo":
@@ -428,6 +512,14 @@ def main():
         else:
             setattr(nuova, nome, nn.ModuleList(nuovi))
         print(f"  {nome} in {time.time() - t0:.0f} s", flush=True)
+    app, misure = P.validazione(P.p0), {}
+    print("validazione, app ", json.dumps(app), flush=True)
+    for k in (0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.0):
+        misure[k] = P.validazione(rispondi(mescola(testa, nuova, k), P.dati).numpy())
+        print(f"validazione, {k:.1f} ", json.dumps(misure[k]), flush=True)
+    media = a.media if a.media is not None else scegli_media(misure, app)
+    print("peso dei lettori aggiornati:", media, flush=True)
+    nuova = mescola(testa, nuova, media)
     pn = rispondi(nuova, P.dati).numpy()
     print("aggiornata", json.dumps(P.misura(pn, a.dettagli), ensure_ascii=False), flush=True)
     if nascoste:
@@ -436,7 +528,7 @@ def main():
         print(f"classi nascoste ({len(nascoste)}, {int(m.sum())} foto): prima {100 * (P.p0[:k].argmax(1) == P.y)[m].mean():.1f}, "
               f"dopo {100 * (pn[:k].argmax(1) == P.y)[m].mean():.1f}", flush=True)
     if a.out:
-        torch.save({"testa": a.testa, "classi": V, "stato": nuova.state_dict(), "opzioni": vars(a), "nascoste": nascoste}, a.out[0])
+        torch.save({"testa": a.testa, "classi": V, "stato": nuova.state_dict(), "opzioni": {**vars(a), "media": media}, "nascoste": nascoste}, a.out[0])
 
 
 if __name__ == "__main__":
