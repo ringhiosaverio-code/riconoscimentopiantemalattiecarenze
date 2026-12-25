@@ -13,6 +13,10 @@
    5. Lettura a riquadri: se il modello è incerto, la foto si guarda anche a pezzi (9 riquadri, metà del lato corto);
       se un riquadro vede come prima risposta una causa che ha un segno nella chiave e che non è la prima della foto
       intera (es. fumaggine su poche foglie), l'app chiede quel segno. Il riquadro non decide: decide la risposta.
+   6. Coltura e malattia che si contraddicono: se la malattia è riconosciuta bene (almeno il 50%) ma non colpisce la
+      coltura vista dal lettore, ha ragione la malattia (docs/miglioramento.md §66: giusta nel 94% dei casi, la
+      coltura nel 3%). Prima l'app faceva il contrario e scartava la malattia (es. la ruggine del frumento, con le
+      foglie prese per aglio).
    Funzioni pure su vettori di probabilità: le usa app.js e le provano i test con node. */
 (function (root) {
   'use strict';
@@ -91,6 +95,20 @@
       note.push((r === 'si' ? 'hai visto ' : 'non ci sono ') + q.breve + ': ' + q.nota);
     });
     return { plant: p, note: note };
+  }
+
+  // coltura e malattia insieme. ospiti = colture di ogni malattia (vuoto: tutte); assenti = malattie da quarantena che in
+  // Europa non ci sono (non bastano a smentire la coltura). Tipi: "foto" (coltura sicura: restano le malattie che la
+  // colpiscono), "malattia" (la malattia vista colpisce poche colture: la coltura è la più probabile tra quelle),
+  // "dubbia" (la malattia non colpisce la coltura vista, ma ne colpisce molte altre: va indicata), "incerta".
+  function colturaEMalattia(pPlant, pDisease, pLabels, ospiti, soglie, assenti) {
+    var S = soglie || {}, c = ordine(pPlant, 1)[0], d = ordine(pDisease, 1)[0], osp = ospiti[d[1]] || [];
+    var r = { tipo: c[0] >= (S.coltura || 0.9) ? 'foto' : 'incerta', vista: c[1], pVista: c[0], malattia: d[1], pMalattia: d[0] };
+    if (!osp.length || osp.indexOf(pLabels[c[1]]) >= 0 || d[0] < (S.malattia || 0.5) || (assenti && assenti[d[1]])) return r;
+    var note = indici(pLabels, osp).sort(function (a, b) { return pPlant[b] - pPlant[a]; });
+    if (note.length && osp.length <= (S.ospiti || 3)) { r.tipo = 'malattia'; r.coltura = note[0]; r.pColtura = pPlant[note[0]]; }
+    else r.tipo = 'dubbia';
+    return r;
   }
 
   // forza dell'indizio melata (0-1): la più alta tra la somma degli insetti che fanno melata nel lettore degli
@@ -180,6 +198,6 @@
   var api = { incerto: incerto, secondaCausa: secondaCausa, domandaRiquadri: domandaRiquadri,
               domandaInsettiRiquadri: domandaInsettiRiquadri, domandaDecisiva: domandaDecisiva, domandaColtura: domandaColtura,
               applicaColtura: applicaColtura, indizioMelata: indizioMelata, applicaMelata: applicaMelata,
-              applicaTrasferimenti: applicaTrasferimenti };
+              applicaTrasferimenti: applicaTrasferimenti, colturaEMalattia: colturaEMalattia };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Domande = api;
 })(this);

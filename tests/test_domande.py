@@ -177,3 +177,45 @@ def test_chiave_pubblicata_ha_coltura_e_melata():
     assert {"patina_nera", "puntini_ruvidi", "macchia_grassa"} <= ids
     for t in K["trasferimenti"]:
         assert {t["da"], t["a"]} <= malattie and set(t["colture"]) <= piante
+
+
+# coltura e malattia che si contraddicono (docs/miglioramento.md §66)
+PC = ["limone", "arancio", "mandarino", "frumento", "aglio", "vite", "melo", "pero"]
+OSP = [[], ["frumento"], ["vite", "melo", "pero", "limone", "arancio"], ["vite"], ["frumento"]]  # per malattia: [] = tutte
+
+
+def cem(piante, malattie, soglie="{}", assenti="null"):
+    return js(f"Q.colturaEMalattia({json.dumps(piante)}, {json.dumps(malattie)}, {json.dumps(PC)}, {json.dumps(OSP)}, "
+              f"{soglie}, {assenti})")
+
+
+def piante(**p):
+    return [p.get(c, 0.0) for c in PC]
+
+
+def test_coltura_sicura_e_compatibile():
+    e = cem(piante(vite=0.97, melo=0.02), [0.1, 0.0, 0.0, 0.9, 0.0])
+    assert e["tipo"] == "foto" and PC[e["vista"]] == "vite"
+
+
+def test_malattia_riconosciuta_smentisce_la_coltura_vista():
+    # la ruggine del frumento con le foglie prese per aglio (93%): la coltura è il frumento
+    e = cem(piante(aglio=0.93, frumento=0.05), [0.05, 0.9, 0.0, 0.0, 0.05])
+    assert e["tipo"] == "malattia" and PC[e["coltura"]] == "frumento" and e["pColtura"] == 0.05
+    # anche se la coltura è incerta
+    assert cem(piante(aglio=0.6, frumento=0.3), [0.05, 0.9, 0.0, 0.0, 0.05])["tipo"] == "malattia"
+
+
+def test_malattia_di_molte_colture_non_sceglie_la_coltura():
+    e = cem(piante(frumento=0.95), [0.02, 0.0, 0.95, 0.03, 0.0])
+    assert e["tipo"] == "dubbia" and PC[e["vista"]] == "frumento"
+
+
+def test_malattia_incerta_o_di_tutte_le_colture_non_smentisce():
+    assert cem(piante(aglio=0.95), [0.3, 0.45, 0.0, 0.25, 0.0])["tipo"] == "foto"  # sotto la soglia del 50%
+    assert cem(piante(aglio=0.95), [0.9, 0.05, 0.0, 0.05, 0.0])["tipo"] == "foto"  # vale per tutte le colture
+    assert cem(piante(aglio=0.5, frumento=0.3), [0.3, 0.45, 0.0, 0.25, 0.0])["tipo"] == "incerta"
+
+
+def test_quarantena_assente_non_smentisce_la_coltura():
+    assert cem(piante(aglio=0.93), [0.0, 0.9, 0.0, 0.1, 0.0], assenti="[false, true, false, false, false]")["tipo"] == "foto"

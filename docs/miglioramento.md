@@ -2385,6 +2385,37 @@ sito pubblica l'intero ramo, 875 MB con pesi, elenchi e script: prima di aggiung
 DINOv3"), ma la pagina del modello porta ancora una nota degli autori che chiede di non distribuirlo finché Pl@ntNet
 non ha approvato l'uscita (ricontrollata il 23/12/2026). Le misure qui sopra non lo distribuiscono; metterlo nell'app sì.
 
+## 66. Coltura e malattia che si contraddicono; colture ospiti complete (25/12/2026)
+
+**Il difetto.** Con la coltura vista dalla foto almeno al 90% l'app toglieva le malattie mai viste su quella coltura. Se la
+coltura era sbagliata (foglie e spighe di frumento prese per aglio, al 93-100%) spariva la malattia vera: sulle foto di campo
+di prova 86,0% di malattie giuste con il filtro, 88,9% senza.
+
+**Regola nuova** (`Domande.colturaEMalattia`, app/domande.js). Se la malattia è riconosciuta bene (50% o più) e non colpisce
+la coltura vista, ha ragione la malattia: nei 198 casi con coltura al 90% e malattia incompatibile, era giusta la malattia nel
+94% e la coltura nel 3%. Se la malattia colpisce poche colture (al massimo 3) l'app scrive «probabilmente» quella più
+probabile tra loro; se ne colpisce molte chiede di indicare la coltura. Le malattie da quarantena assenti in Europa non
+bastano a smentire la coltura.
+
+**Colture ospiti.** Melone, anguria, fagiolo, pisello, fava, cicoria, finocchio, asparago, albicocco, mandorlo e altre
+avevano poche malattie ammesse: indicandole, l'app scartava quelle vere. `configs/ospiti_classi.yaml` somma alle colture
+delle foto quelle del Disciplinare della Calabria e di EPPO (73 malattie con colture nuove; le classi di una sola coltura,
+come il ragnetto del pomodoro, restano sulla loro). `scripts/aggiorna_ospiti.py` le porta nell'app senza rifare il modello:
+il collegamento con il Disciplinare passa da 323 a 381 righe, gli usi registrati dei prodotti da 908 a 1.349.
+
+Misura con la logica vera dell'app (node) sulle risposte dei lettori v32, foto di prova:
+
+| foto | coltura giusta | coltura sbagliata | malattia giusta |
+|---|---|---|---|
+| vecchie di campo (3.037) | 82,9 → 91,2 | 10,1 → 4,1 | 86,04 → 88,87 |
+| nuove guardate a vista (769) | 67,4 → 78,5 | 14,4 → 6,3 | 75,68 → 77,76 |
+| classi ritrovate (1.708) | 99,6 → 99,6 | 0,0 → 0,1 | 89,99 → 90,05 |
+
+(Coltura giusta: dove si sa qual è; il resto l'app la chiede.) Sulle vecchie di prova i falsi allarmi passano da 48 a 50 e le
+piante malate date per sane da 50 a 43. Stesso verso in validazione (vecchie 84,70 → 87,63). La soglia del 50% non è stata
+ottimizzata; le soglie delle «ipotesi» con coltura indicata sono ancora quelle calcolate con gli elenchi vecchi e si rifanno
+con il prossimo modello.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:

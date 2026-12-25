@@ -32,7 +32,7 @@ CROPS = {
     "prunus_persica": (["PESCO"], ["Pesco-nettarine-percoche"]),
     "prunus_domestica": (["SUSINO"], ["Susino"]),
     "prunus_avium": (["CILIEGIO"], ["Ciliegio dolce e acido"]),
-    "prunus_armeniaca": (["ALBICOCCO"], ["Albicocco"]),
+    "prunus_armeniaca": (["ALBICOCCO", "ALBICCCO"], ["Albicocco"]),  # nel Disciplinare due pagine hanno il titolo sbagliato
     "prunus_dulcis": (["MANDORLO"], ["Mandorlo"]),
     "capsicum_annuum": (["PEPERONE"], ["Peperone"]),
     "solanum_melongena": (["MELANZANA"], ["Melanzana"]),
@@ -52,6 +52,18 @@ CROPS = {
     "cynara_cardunculus": (["CARCIOFO"], ["Carciofo"]),
     "punica_granatum": (["MELOGRANO"], ["Melograno"]),
     "ficus_carica": (["FICO"], []),
+    "cucumis_melo": (["MELONE"], ["Melone", "Cucurbitacee"]),
+    "citrullus_lanatus": (["COCOMERO"], ["Cocomero", "Cucurbitacee"]),
+    "phaseolus_vulgaris": (["FAGIOLO", "FAGIOLINO"], ["Fagiolo", "Fagiolino"]),
+    "pisum_sativum": (["PISELLO"], ["Pisello"]),
+    "vicia_faba": (["FAVA"], ["Fava"]),
+    "cichorium_spp": (["CICORIA", "RADICCHIO", "INDIVIA RICCIA E SCAROLA"], ["Cicoria", "Radicchio", "Scarola", "Indivia"]),
+    "foeniculum_vulgare": (["FINOCCHIO"], ["Finocchio"]),
+    "asparagus_officinalis": (["ASPARAGO"], ["Asparago"]),
+    "eruca_vesicaria": (["RUCOLA"], ["Rucola"]),
+    "castanea_sativa": ([], ["Castagno"]),
+    "altro:lampone": ([], ["Lampone"]),
+    "altro:mirtillo": ([], ["Mirtillo americano", "Mirtillo nero", "Mirtillo rosso"]),
 }
 BINOMIAL = re.compile(r"\b([A-Z][a-z]{2,})\s+(?:[a-z]\.\s+)?([a-z][a-z\-]{2,})\b")
 NOT_SPECIES = {"spp", "sp", "pv", "var", "ceppo", "subsp", "complex", "group", "virus", "e", "ed", "o"}

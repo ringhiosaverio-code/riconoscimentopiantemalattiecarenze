@@ -19,6 +19,7 @@
 ],
 "Orange___Haunglongbing_(Citrus_greening)": [
 "citrus_limon",
+"citrus_reticulata",
 "citrus_sinensis"
 ],
 "Strawberry___Leaf_scorch": [
@@ -98,27 +99,37 @@
 ],
 "agml_citrusfruit:black_spot": [
 "citrus_limon",
+"citrus_reticulata",
 "citrus_sinensis"
 ],
 "agml_citrusfruit:melanose": [
 "citrus_limon",
+"citrus_reticulata",
 "citrus_sinensis"
 ],
 "agml_citrusfruit:scab": [
 "citrus_limon",
+"citrus_reticulata",
 "citrus_sinensis"
 ],
 "agml_citrusuat:Citrus_leafminer": [
 "citrus_limon",
+"citrus_reticulata",
 "citrus_sinensis"
 ],
 "agml_citrusuat:Greasy_spot": [
+"citrus_limon",
+"citrus_reticulata",
 "citrus_sinensis"
 ],
 "agml_citrusuat:Red_scale": [
+"citrus_limon",
+"citrus_reticulata",
 "citrus_sinensis"
 ],
 "agml_citrusuat:Texas_mite": [
+"citrus_limon",
+"citrus_reticulata",
 "citrus_sinensis"
 ],
 "agml_eggplant:Insect Pest Disease": [
@@ -143,25 +154,85 @@
 "vitis_vinifera"
 ],
 "agml_lemon:Bacterial Blight": [
-"citrus_limon"
+"citrus_limon",
+"citrus_reticulata",
+"citrus_sinensis"
 ],
 "agml_lemon:Citrus Canker": [
 "citrus_limon",
+"citrus_reticulata",
 "citrus_sinensis"
 ],
 "agml_lemon:Curl Virus": [
 "citrus_limon"
 ],
 "agml_lemon:Dry Leaf": [
-"citrus_limon"
+"citrus_limon",
+"citrus_reticulata",
+"citrus_sinensis"
 ],
 "agml_lemon:Sooty Mould": [
+"acca_sellowiana",
+"actinidia_chinensis",
+"allium_cepa_tropea",
+"allium_sativum",
+"altro:lampone",
+"altro:mirtillo",
+"altro:soia",
+"annona_cherimola",
+"asparagus_officinalis",
+"brassica_oleracea_italica",
+"capsicum_annuum",
+"carica_papaya",
+"castanea_sativa",
+"ceratonia_siliqua",
+"cichorium_spp",
+"citrullus_lanatus",
 "citrus_limon",
+"citrus_reticulata",
 "citrus_sinensis",
-"mangifera_indica"
+"corylus_avellana",
+"cucumis_melo",
+"cucumis_sativus",
+"cucurbita_pepo",
+"cynara_cardunculus",
+"diospyros_kaki",
+"eriobotrya_japonica",
+"eruca_vesicaria",
+"ficus_carica",
+"foeniculum_vulgare",
+"fragaria_ananassa",
+"lactuca_sativa",
+"malus_domestica",
+"mangifera_indica",
+"musa_spp",
+"olea_europaea",
+"opuntia_ficus_indica",
+"passiflora_edulis",
+"persea_americana",
+"phaseolus_vulgaris",
+"pistacia_vera",
+"pisum_sativum",
+"prunus_armeniaca",
+"prunus_avium",
+"prunus_domestica",
+"prunus_dulcis",
+"prunus_persica",
+"punica_granatum",
+"pyrus_communis",
+"solanum_lycopersicum",
+"solanum_melongena",
+"solanum_tuberosum",
+"triticum_aestivum",
+"triticum_durum",
+"vicia_faba",
+"vitis_vinifera",
+"zea_mays"
 ],
 "agml_lemon:Spider Mites": [
-"citrus_limon"
+"citrus_limon",
+"citrus_reticulata",
+"citrus_sinensis"
 ],
 "agml_onion:Iris yellow virus": [
 "allium_cepa_tropea"
@@ -203,7 +274,10 @@
 "zea_mays"
 ],
 "agml_tom2024:alternaria-d": [
-"allium_cepa_tropea"
+"allium_cepa_tropea",
+"cichorium_spp",
+"eruca_vesicaria",
+"foeniculum_vulgare"
 ],
 "agml_tom2024:alternaria-mite-d": [
 "solanum_lycopersicum"
@@ -212,23 +286,47 @@
 "zea_mays"
 ],
 "agml_tom2024:bacterial-floundering-d": [
-"solanum_lycopersicum"
+"capsicum_annuum",
+"solanum_lycopersicum",
+"solanum_melongena",
+"solanum_tuberosum"
 ],
 "agml_tom2024:bulb-blight-d": [
 "allium_cepa_tropea"
 ],
 "agml_tom2024:caterpillar-p": [
-"allium_cepa_tropea"
+"allium_cepa_tropea",
+"brassica_oleracea_italica",
+"capsicum_annuum",
+"cichorium_spp",
+"citrullus_lanatus",
+"cucumis_melo",
+"cynara_cardunculus",
+"eruca_vesicaria",
+"foeniculum_vulgare",
+"fragaria_ananassa",
+"lactuca_sativa",
+"phaseolus_vulgaris",
+"pisum_sativum",
+"solanum_lycopersicum",
+"solanum_melongena",
+"solanum_tuberosum"
 ],
 "agml_tom2024:curvulariosis-d": [
 "zea_mays"
 ],
 "agml_tom2024:fusarium-d": [
 "allium_cepa_tropea",
+"asparagus_officinalis",
+"citrullus_lanatus",
+"cucumis_melo",
+"eruca_vesicaria",
 "solanum_lycopersicum"
 ],
 "agml_tom2024:helicoverpa-armigera-p": [
-"solanum_lycopersicum"
+"capsicum_annuum",
+"solanum_lycopersicum",
+"solanum_melongena"
 ],
 "agml_tom2024:mite-d": [
 "solanum_lycopersicum"
@@ -243,17 +341,40 @@
 "zea_mays"
 ],
 "agml_tom2024:sunburn-d": [
-"solanum_lycopersicum"
+"capsicum_annuum",
+"citrullus_lanatus",
+"cucumis_melo",
+"cucumis_sativus",
+"cucurbita_pepo",
+"malus_domestica",
+"solanum_lycopersicum",
+"solanum_melongena",
+"vitis_vinifera"
 ],
 "agml_tom2024:virosis-d": [
 "allium_cepa_tropea",
-"solanum_lycopersicum"
+"capsicum_annuum",
+"citrullus_lanatus",
+"cucumis_melo",
+"cucumis_sativus",
+"cucurbita_pepo",
+"cynara_cardunculus",
+"lactuca_sativa",
+"phaseolus_vulgaris",
+"pisum_sativum",
+"solanum_lycopersicum",
+"solanum_melongena",
+"solanum_tuberosum",
+"vicia_faba"
 ],
 "agml_vegleaf:Anthracnose lesions": [
+"citrullus_lanatus",
+"cucumis_melo",
 "cucumis_sativus"
 ],
 "agml_vegleaf:Downy mildew": [
-"brassica_oleracea_italica"
+"brassica_oleracea_italica",
+"eruca_vesicaria"
 ],
 "agml_vegleaf:Eggplant Cercopora leaf spot": [
 "solanum_melongena"
@@ -265,8 +386,15 @@
 "solanum_lycopersicum"
 ],
 "apple_brown_rot": [
+"corylus_avellana",
+"eriobotrya_japonica",
+"malus_domestica",
+"prunus_armeniaca",
+"prunus_avium",
 "prunus_domestica",
-"prunus_persica"
+"prunus_dulcis",
+"prunus_persica",
+"pyrus_communis"
 ],
 "apple_scab": [
 "malus_domestica"
@@ -278,10 +406,12 @@
 "musa_spp"
 ],
 "broccoli_alternaria": [
-"brassica_oleracea_italica"
+"brassica_oleracea_italica",
+"eruca_vesicaria"
 ],
 "broccoli_black_rot": [
-"brassica_oleracea_italica"
+"brassica_oleracea_italica",
+"eruca_vesicaria"
 ],
 "bw:alternaria_alternata": [
 "actinidia_chinensis",
@@ -294,7 +424,8 @@
 "solanum_lycopersicum"
 ],
 "bw:colletotrichum_lindemuthianum": [
-"altro:leguminose"
+"altro:leguminose",
+"phaseolus_vulgaris"
 ],
 "bw:cryphonectria_parasitica": [
 "castanea_sativa"
@@ -320,6 +451,8 @@
 ],
 "bw:phytophthora_capsici": [
 "capsicum_annuum",
+"citrullus_lanatus",
+"cucumis_melo",
 "cucumis_sativus",
 "cucurbita_pepo",
 "solanum_lycopersicum",
@@ -334,15 +467,25 @@
 "bw:stemphylium_vesicarium": [
 "allium_cepa_tropea",
 "allium_sativum",
+"asparagus_officinalis",
 "pyrus_communis"
 ],
 "bw:verticillium_dahliae": [
 "capsicum_annuum",
+"citrullus_lanatus",
+"cucumis_melo",
+"cucumis_sativus",
 "cucurbita_pepo",
 "cynara_cardunculus",
 "fragaria_ananassa",
+"lactuca_sativa",
 "olea_europaea",
+"persea_americana",
+"pistacia_vera",
+"prunus_armeniaca",
 "prunus_avium",
+"prunus_domestica",
+"prunus_dulcis",
 "prunus_persica",
 "solanum_lycopersicum",
 "solanum_melongena",
@@ -355,12 +498,19 @@
 "prunus_avium"
 ],
 "citrus_anthracnose": [
-"citrus_limon"
+"citrus_limon",
+"citrus_reticulata",
+"citrus_sinensis"
 ],
 "cucumber_angular_leaf_spot": [
-"cucumis_sativus"
+"citrullus_lanatus",
+"cucumis_melo",
+"cucumis_sativus",
+"cucurbita_pepo"
 ],
 "cucurbit_downy_mildew": [
+"citrullus_lanatus",
+"cucumis_melo",
 "cucumis_sativus",
 "cucurbita_pepo"
 ],
@@ -369,87 +519,166 @@
 ],
 "danno:afidi": [
 "actinidia_chinensis",
+"allium_cepa_tropea",
+"altro:lampone",
+"altro:mirtillo",
+"altro:soia",
+"asparagus_officinalis",
 "brassica_oleracea_italica",
 "capsicum_annuum",
+"castanea_sativa",
+"cichorium_spp",
+"citrullus_lanatus",
 "citrus_limon",
 "citrus_reticulata",
 "citrus_sinensis",
 "corylus_avellana",
+"cucumis_melo",
 "cucumis_sativus",
 "cucurbita_pepo",
 "cynara_cardunculus",
+"eriobotrya_japonica",
+"eruca_vesicaria",
 "ficus_carica",
+"foeniculum_vulgare",
 "fragaria_ananassa",
 "lactuca_sativa",
 "malus_domestica",
 "olea_europaea",
+"phaseolus_vulgaris",
+"pisum_sativum",
+"prunus_armeniaca",
 "prunus_avium",
 "prunus_domestica",
+"prunus_dulcis",
 "prunus_persica",
 "punica_granatum",
 "pyrus_communis",
 "solanum_lycopersicum",
 "solanum_melongena",
-"solanum_tuberosum"
+"solanum_tuberosum",
+"triticum_aestivum",
+"triticum_durum",
+"vicia_faba",
+"zea_mays"
 ],
 "danno:aleurodidi": [
 "actinidia_chinensis",
+"altro:soia",
 "brassica_oleracea_italica",
 "capsicum_annuum",
+"citrullus_lanatus",
 "citrus_limon",
 "citrus_reticulata",
 "citrus_sinensis",
+"cucumis_melo",
 "cucumis_sativus",
 "cucurbita_pepo",
+"diospyros_kaki",
+"eriobotrya_japonica",
+"eruca_vesicaria",
+"ficus_carica",
+"fragaria_ananassa",
+"lactuca_sativa",
+"passiflora_edulis",
+"persea_americana",
+"phaseolus_vulgaris",
 "punica_granatum",
+"pyrus_communis",
 "solanum_lycopersicum",
-"solanum_melongena"
+"solanum_melongena",
+"vitis_vinifera"
 ],
 "danno:carpocapsa_tortrici": [
+"castanea_sativa",
 "malus_domestica",
+"prunus_armeniaca",
 "prunus_avium",
 "prunus_domestica",
+"prunus_dulcis",
 "prunus_persica",
 "pyrus_communis"
 ],
 "danno:cimici": [
 "actinidia_chinensis",
+"altro:lampone",
+"altro:soia",
 "capsicum_annuum",
 "corylus_avellana",
+"diospyros_kaki",
+"ficus_carica",
 "malus_domestica",
 "olea_europaea",
+"phaseolus_vulgaris",
+"pistacia_vera",
+"prunus_armeniaca",
 "prunus_avium",
 "prunus_domestica",
+"prunus_dulcis",
 "prunus_persica",
 "pyrus_communis",
 "solanum_lycopersicum",
-"solanum_melongena"
+"solanum_melongena",
+"vitis_vinifera"
 ],
 "danno:cocciniglie": [
+"acca_sellowiana",
 "actinidia_chinensis",
+"altro:lampone",
+"altro:mirtillo",
+"annona_cherimola",
+"carica_papaya",
+"castanea_sativa",
+"ceratonia_siliqua",
 "citrus_limon",
 "citrus_reticulata",
 "citrus_sinensis",
 "corylus_avellana",
+"diospyros_kaki",
+"eriobotrya_japonica",
 "ficus_carica",
 "malus_domestica",
+"mangifera_indica",
+"musa_spp",
 "olea_europaea",
 "opuntia_ficus_indica",
+"passiflora_edulis",
+"persea_americana",
+"pistacia_vera",
+"prunus_armeniaca",
 "prunus_avium",
 "prunus_domestica",
+"prunus_dulcis",
 "prunus_persica",
 "punica_granatum",
 "pyrus_communis",
 "vitis_vinifera"
 ],
 "danno:cotonello": [
+"acca_sellowiana",
+"actinidia_chinensis",
+"annona_cherimola",
+"carica_papaya",
+"ceratonia_siliqua",
 "citrus_limon",
 "citrus_reticulata",
 "citrus_sinensis",
+"diospyros_kaki",
+"eriobotrya_japonica",
 "ficus_carica",
+"malus_domestica",
+"mangifera_indica",
+"musa_spp",
 "olea_europaea",
 "opuntia_ficus_indica",
+"passiflora_edulis",
+"persea_americana",
+"prunus_armeniaca",
+"prunus_domestica",
+"prunus_dulcis",
+"prunus_persica",
 "punica_granatum",
+"pyrus_communis",
 "vitis_vinifera"
 ],
 "danno:cotonosita_psilla_olivo": [
@@ -461,50 +690,82 @@
 "danno:galle_cinipide_castagno": [
 "castanea_sativa"
 ],
+"danno:mosca_olive": [
+"olea_europaea"
+],
 "danno:piralide": [
 "capsicum_annuum",
+"phaseolus_vulgaris",
 "solanum_lycopersicum",
 "solanum_melongena",
 "zea_mays"
 ],
 "danno:ragnatele_acari": [
 "actinidia_chinensis",
+"altro:lampone",
+"altro:soia",
 "capsicum_annuum",
+"carica_papaya",
+"cichorium_spp",
+"citrullus_lanatus",
 "citrus_limon",
 "citrus_reticulata",
 "citrus_sinensis",
 "corylus_avellana",
+"cucumis_melo",
 "cucumis_sativus",
 "cucurbita_pepo",
+"eruca_vesicaria",
 "fragaria_ananassa",
 "malus_domestica",
+"passiflora_edulis",
+"phaseolus_vulgaris",
+"prunus_armeniaca",
+"prunus_avium",
 "prunus_domestica",
+"prunus_dulcis",
 "prunus_persica",
 "pyrus_communis",
 "solanum_lycopersicum",
 "solanum_melongena",
-"vitis_vinifera"
+"vitis_vinifera",
+"zea_mays"
 ],
 "danno:tripidi": [
 "allium_cepa_tropea",
 "allium_sativum",
+"brassica_oleracea_italica",
 "capsicum_annuum",
+"cichorium_spp",
+"citrullus_lanatus",
 "citrus_limon",
 "citrus_reticulata",
 "citrus_sinensis",
+"cucumis_melo",
 "cucumis_sativus",
 "cucurbita_pepo",
+"diospyros_kaki",
+"eruca_vesicaria",
 "fragaria_ananassa",
 "lactuca_sativa",
+"mangifera_indica",
+"persea_americana",
+"phaseolus_vulgaris",
+"pisum_sativum",
+"prunus_armeniaca",
+"prunus_domestica",
 "prunus_persica",
 "solanum_lycopersicum",
 "solanum_melongena",
+"vicia_faba",
 "vitis_vinifera"
 ],
 "diamos:pear_leaf_spot": [
 "pyrus_communis"
 ],
 "diamos:pear_slug": [
+"prunus_avium",
+"prunus_domestica",
 "pyrus_communis"
 ],
 "disturbo_nutrizionale": [
@@ -523,6 +784,7 @@
 "solanum_melongena"
 ],
 "garlic_rust": [
+"allium_cepa_tropea",
 "allium_sativum"
 ],
 "grapevine_downy_mildew": [
@@ -579,24 +841,40 @@
 "zea_mays"
 ],
 "inat:albugo_candida": [
-"brassica_oleracea_italica"
+"brassica_oleracea_italica",
+"eruca_vesicaria"
 ],
 "inat:botrytis_cinerea": [
 "actinidia_chinensis",
+"altro:lampone",
+"altro:mirtillo",
+"asparagus_officinalis",
 "capsicum_annuum",
+"cichorium_spp",
 "citrus_limon",
+"citrus_reticulata",
+"citrus_sinensis",
+"cucumis_melo",
 "cucumis_sativus",
 "cucurbita_pepo",
 "cynara_cardunculus",
+"diospyros_kaki",
+"eruca_vesicaria",
 "fragaria_ananassa",
 "lactuca_sativa",
 "malus_domestica",
+"phaseolus_vulgaris",
+"pisum_sativum",
+"prunus_armeniaca",
 "prunus_avium",
 "prunus_domestica",
+"prunus_dulcis",
 "prunus_persica",
+"punica_granatum",
 "pyrus_communis",
 "solanum_lycopersicum",
 "solanum_melongena",
+"vicia_faba",
 "vitis_vinifera"
 ],
 "inat:cercospora_beticola": [
@@ -607,34 +885,47 @@
 ],
 "inat:colletotrichum": [
 "altro:leguminose",
+"altro:mirtillo",
 "annona_cherimola",
 "capsicum_annuum",
 "carica_papaya",
+"citrullus_lanatus",
 "citrus_limon",
 "citrus_reticulata",
 "citrus_sinensis",
+"corylus_avellana",
+"cucumis_melo",
 "cucumis_sativus",
 "cucurbita_pepo",
+"diospyros_kaki",
+"eriobotrya_japonica",
 "fragaria_ananassa",
 "malus_domestica",
 "mangifera_indica",
 "musa_spp",
 "olea_europaea",
+"passiflora_edulis",
 "persea_americana",
 "prunus_avium",
+"prunus_dulcis",
 "prunus_persica",
 "punica_granatum",
 "pyrus_communis",
-"solanum_lycopersicum"
+"solanum_lycopersicum",
+"solanum_melongena"
 ],
 "inat:cucumovirus_cmv": [
 "capsicum_annuum",
+"citrullus_lanatus",
+"cucumis_melo",
 "cucumis_sativus",
 "cucurbita_pepo",
 "cynara_cardunculus",
 "lactuca_sativa",
+"phaseolus_vulgaris",
 "solanum_lycopersicum",
-"solanum_melongena"
+"solanum_melongena",
+"vicia_faba"
 ],
 "inat:cytospora": [
 "corylus_avellana",
@@ -654,6 +945,7 @@
 "ficus_carica"
 ],
 "inat:erwinia_amylovora": [
+"eriobotrya_japonica",
 "malus_domestica",
 "pyrus_communis"
 ],
@@ -661,21 +953,30 @@
 "corylus_avellana"
 ],
 "inat:erysiphe_cruciferarum": [
-"brassica_oleracea_italica"
+"brassica_oleracea_italica",
+"eruca_vesicaria"
 ],
 "inat:erysiphe_pisi": [
-"altro:leguminose"
+"altro:leguminose",
+"altro:soia",
+"phaseolus_vulgaris",
+"pisum_sativum",
+"vicia_faba"
 ],
 "inat:gymnosporangium_sabinae": [
 "malus_domestica",
 "pyrus_communis"
 ],
 "inat:peronospora_viciae": [
-"altro:leguminose"
+"altro:leguminose",
+"pisum_sativum",
+"vicia_faba"
 ],
 "inat:podosphaera_pannosa": [
+"prunus_armeniaca",
 "prunus_avium",
 "prunus_domestica",
+"prunus_dulcis",
 "prunus_persica"
 ],
 "inat:polystigma_rubrum": [
@@ -692,21 +993,33 @@
 ],
 "inat:sclerotinia_sclerotiorum": [
 "actinidia_chinensis",
+"altro:soia",
 "brassica_oleracea_italica",
 "capsicum_annuum",
+"cichorium_spp",
+"citrullus_lanatus",
+"cucumis_melo",
 "cucumis_sativus",
 "cucurbita_pepo",
 "cynara_cardunculus",
+"eruca_vesicaria",
+"foeniculum_vulgare",
 "lactuca_sativa",
+"phaseolus_vulgaris",
+"pisum_sativum",
 "solanum_lycopersicum",
 "solanum_melongena",
-"solanum_tuberosum"
+"solanum_tuberosum",
+"vicia_faba"
 ],
 "inat:uromyces_appendiculatus": [
-"altro:leguminose"
+"altro:leguminose",
+"phaseolus_vulgaris"
 ],
 "inat:uromyces_viciae_fabae": [
-"altro:leguminose"
+"altro:leguminose",
+"pisum_sativum",
+"vicia_faba"
 ],
 "inat:venturia_oleaginea": [
 "olea_europaea"
@@ -715,21 +1028,28 @@
 "pyrus_communis"
 ],
 "inat:wilsonomyces_carpophilus": [
+"prunus_armeniaca",
 "prunus_avium",
 "prunus_domestica",
+"prunus_dulcis",
 "prunus_persica"
 ],
 "inat:xylella_fastidiosa": [
 "citrus_limon",
 "citrus_reticulata",
 "citrus_sinensis",
+"ficus_carica",
 "olea_europaea",
+"prunus_armeniaca",
 "prunus_avium",
 "prunus_domestica",
+"prunus_dulcis",
 "prunus_persica",
 "vitis_vinifera"
 ],
 "lettuce_downy_mildew": [
+"cichorium_spp",
+"cynara_cardunculus",
 "lactuca_sativa"
 ],
 "lit:plenodomus_tracheiphilus": [
@@ -753,21 +1073,29 @@
 "mangifera_indica"
 ],
 "peach_bacterial_spot": [
+"prunus_armeniaca",
 "prunus_domestica",
+"prunus_dulcis",
 "prunus_persica"
 ],
 "peach_leaf_curl": [
+"prunus_dulcis",
 "prunus_persica"
 ],
 "peach_plum_pox": [
-"prunus_domestica"
+"prunus_armeniaca",
+"prunus_domestica",
+"prunus_persica"
 ],
 "pepper_bacterial_spot": [
 "capsicum_annuum",
 "solanum_lycopersicum"
 ],
 "pepper_powdery_mildew": [
-"capsicum_annuum"
+"capsicum_annuum",
+"cynara_cardunculus",
+"solanum_lycopersicum",
+"solanum_melongena"
 ],
 "phytophthora:colletto": [
 "actinidia_chinensis",
@@ -776,13 +1104,20 @@
 "citrus_limon",
 "citrus_reticulata",
 "citrus_sinensis",
+"eriobotrya_japonica",
 "fragaria_ananassa",
 "malus_domestica",
 "olea_europaea",
+"passiflora_edulis",
 "persea_americana",
+"pistacia_vera",
 "prunus_armeniaca",
+"prunus_avium",
+"prunus_domestica",
 "prunus_dulcis",
-"prunus_persica"
+"prunus_persica",
+"punica_granatum",
+"pyrus_communis"
 ],
 "plantwild:banana anthracnose": [
 "musa_spp"
@@ -821,15 +1156,21 @@
 "vitis_vinifera"
 ],
 "plantwild:lettuce mosaic virus": [
+"cichorium_spp",
 "lactuca_sativa"
 ],
 "plantwild:peach anthracnose": [
 "prunus_persica"
 ],
 "plantwild:peach rust": [
+"prunus_armeniaca",
+"prunus_dulcis",
 "prunus_persica"
 ],
 "plantwild:peach scab": [
+"prunus_armeniaca",
+"prunus_domestica",
+"prunus_dulcis",
 "prunus_persica"
 ],
 "plantwild:plum pocket disease": [
@@ -865,6 +1206,9 @@
 "cucurbita_pepo"
 ],
 "plantwild:zucchini yellow mosaic virus": [
+"citrullus_lanatus",
+"cucumis_melo",
+"cucumis_sativus",
 "cucurbita_pepo"
 ],
 "powdery_mildew_grapevine": [
@@ -876,16 +1220,25 @@
 ],
 "tomato_late_blight": [
 "solanum_lycopersicum",
+"solanum_melongena",
 "solanum_tuberosum"
 ],
 "tomato_leafminer_damage": [
-"solanum_lycopersicum"
+"capsicum_annuum",
+"solanum_lycopersicum",
+"solanum_melongena",
+"solanum_tuberosum"
 ],
 "tomato_mosaic_virus": [
+"capsicum_annuum",
 "solanum_lycopersicum"
 ],
 "tomato_spotted_wilt": [
-"solanum_lycopersicum"
+"capsicum_annuum",
+"cynara_cardunculus",
+"lactuca_sativa",
+"solanum_lycopersicum",
+"solanum_melongena"
 ],
 "tomato_yellow_leaf_curl": [
 "solanum_lycopersicum"
@@ -903,6 +1256,8 @@
 "triticum_durum"
 ],
 "zucchini_powdery_mildew": [
+"citrullus_lanatus",
+"cucumis_melo",
 "cucumis_sativus",
 "cucurbita_pepo"
 ]

@@ -828,6 +828,8 @@
   // Prima la coltura, poi le malattie: con la coltura indicata dall'utente o riconosciuta con sicurezza dalla foto
   // (almeno COLTURA_FOTO) restano solo le malattie possibili su quella coltura (es. su limone niente mal bianco del
   // pesco). Sotto la soglia la coltura è incerta e le malattie restano tutte, ordinate dal ragionamento.
+  // Se però la malattia è riconosciuta bene e non colpisce la coltura vista, sbaglia quasi sempre la coltura
+  // (Domande.colturaEMalattia): la malattia resta e la coltura si corregge o si chiede.
   var COLTURA_FOTO = 0.9;
   // Coltura ricordata: in un giro di campo si fotografano molte piante della stessa coltura. La scelta resta per
   // 12 ore (poi si torna a "La riconosce il lettore"); se il lettore della coltura è sicuro di un'altra coltura,
@@ -850,14 +852,29 @@
   function applicaColtura(res) {
     applicaStagione(res);
     res.dalNome = dalNome(res);
-    var crop = res.crop;
-    if (!crop && res.plant) {
-      var t = top(res.plant, 1)[0];
-      if (t[0] >= COLTURA_FOTO) { crop = DATA.readers.plant.classes[t[1]].label; res.cropFoto = crop; }
-    }
+    var crop = res.crop || decidiColtura(res);
     if (crop) res.disease = cropMask(res.disease, crop);
-    else res.cropIndizi = colturaDaIndizi(res);
     return res;
+  }
+  // coltura non indicata dall'utente: scrive in res che cosa se ne sa (cropFoto, cropIndizi o cropDubbia) e
+  // restituisce quella con cui filtrare le malattie, se la foto basta
+  function decidiColtura(res) {
+    res.cropFoto = null; res.cropIndizi = null; res.cropDubbia = null;
+    if (!res.plant || !window.Domande) return null;
+    var P = DATA.readers.plant.classes, D = DATA.readers.disease.classes;
+    var e = window.Domande.colturaEMalattia(res.plant, res.disease, P.map(function (c) { return c.label; }),
+      D.map(function (c) { return c.crops || []; }), { coltura: COLTURA_FOTO }, D.map(assenteInEuropa));
+    if (e.tipo === 'foto') return (res.cropFoto = P[e.vista].label);
+    var da = { da: D[e.malattia].name, pDa: e.pMalattia, malattia: true };
+    if (e.tipo === 'malattia') res.cropIndizi = Object.assign({ label: P[e.coltura].label, nome: P[e.coltura].name, p: e.pColtura }, da);
+    else if (e.tipo === 'dubbia') res.cropDubbia = Object.assign({ label: P[e.vista].label, nome: P[e.vista].name, p: e.pVista }, da);
+    else res.cropIndizi = colturaDaIndizi(res);
+    return null;
+  }
+  // organismo da quarantena che in Europa non c'è (lista EPPO A1)
+  function assenteInEuropa(c) {
+    var o = c.reg != null && DATA.lab ? DATA.lab.organismi_regolamentati[c.reg] : null;
+    return !!(o && /^A1/.test(o.lista_eppo || ''));
   }
   // coltura incerta (sotto COLTURA_FOTO): un insetto o una malattia di poche colture (al massimo 3), abbastanza
   // probabile, che non vive sulla coltura proposta ma su un'altra tra quelle possibili, indica quest'ultima
@@ -1560,11 +1577,12 @@
     var tpl = top(res.plant, 1)[0], cropK = null, c1;
     if (o.crop) { cropK = o.crop; c1 = esc(nomeP(o.crop)) + ', indicata da te.'; }
     else if (o.dedotta && o.dedotta.cambiata) { cropK = o.dedotta.cls.label; c1 = esc(o.dedotta.nome) + (o.dedotta.gruppo ? ' (' + esc(o.dedotta.gruppo) + ')' : '') + ': l\'insetto riconosciuto vive solo su ' + esc(o.dedotta.ospitiNomi.join(', ')) + ' (il lettore della coltura proponeva ' + esc(P[tpl[1]].name) + ', ma sbaglia con foglie viste dal rovescio o coperte di insetti).'; }
-    else if (res.cropIndizi) { cropK = res.cropIndizi.label; c1 = 'probabilmente ' + esc(res.cropIndizi.nome) + ': il lettore della coltura proponeva ' + esc(P[tpl[1]].name) + ' (' + pct(tpl[0]) + '), ma ' + esc(res.cropIndizi.da) + ' (' + pct(res.cropIndizi.pDa) + ') non vive su ' + esc(P[tpl[1]].name) + '. Se è un\'altra coltura, indicala nel menu «Coltura».'; }
+    else if (res.cropIndizi) { cropK = res.cropIndizi.label; c1 = 'probabilmente ' + esc(res.cropIndizi.nome) + ': il lettore della coltura proponeva ' + esc(P[tpl[1]].name) + ' (' + pct(tpl[0]) + '), ma ' + esc(res.cropIndizi.da) + ' (' + pct(res.cropIndizi.pDa) + ') non ' + (res.cropIndizi.malattia ? 'colpisce ' : 'vive su ') + esc(P[tpl[1]].name) + '. Se è un\'altra coltura, indicala nel menu «Coltura».'; }
+    else if (res.cropDubbia) c1 = 'da indicare: il lettore della coltura propone ' + esc(res.cropDubbia.nome) + ' (' + pct(res.cropDubbia.p) + '), ma la malattia riconosciuta, ' + esc(res.cropDubbia.da) + ' (' + pct(res.cropDubbia.pDa) + '), non la colpisce, e in questi casi quasi sempre è la coltura a essere sbagliata. Indicala nel menu «Coltura»: consigli e prodotti dipendono da questa.';
     else if (tpl[0] >= 0.9) { cropK = P[tpl[1]].label; c1 = esc(P[tpl[1]].name) + (res._colturaRisposta ? ', dalla foto e dalle tue risposte (' : ', riconosciuta dalla foto (') + pct(tpl[0]) + ')' + (res.cropFoto ? ': considero solo le malattie che colpiscono ' + esc(P[tpl[1]].name) + ' (se è un\'altra coltura, indicala nel menu «Coltura»).' : '.'); }
     else if (tpl[0] >= THRESHOLD) { cropK = P[tpl[1]].label; c1 = 'probabilmente ' + esc(P[tpl[1]].name) + ' (' + pct(tpl[0]) + '): se è un\'altra, indicala nel menu «Coltura» e ripeti l\'analisi.'; }
     else c1 = 'incerta (' + top(res.plant, 3).map(function (x) { return esc(P[x[1]].name) + ' ' + pct(x[0]); }).join(', ') + '): indicala nel menu «Coltura» e ripeti l\'analisi, la diagnosi diventa più precisa.';
-    var cropSicura = !!(o.crop || (o.dedotta && o.dedotta.cambiata) || tpl[0] >= 0.9);
+    var cropSicura = !!(o.crop || (o.dedotta && o.dedotta.cambiata) || (tpl[0] >= 0.9 && !res.cropIndizi && !res.cropDubbia));
     if (!cropSicura) {
       // coltura incerta: se la malattia più probabile colpisce una coltura tra quelle possibili, è più
       // probabile quella (es. olive con lebbra scambiate per susine)
@@ -1915,6 +1933,7 @@
   function colturaDi(res) {  // coltura indicata dall'utente o, se sicura, quella del lettore della coltura
     if (res.crop) return res.crop;
     if (res.cropIndizi) return res.cropIndizi.label;
+    if (res.cropDubbia) return null;
     var t = res.plant ? top(res.plant, 1)[0] : null;
     return t && t[0] >= THRESHOLD ? DATA.readers.plant.classes[t[1]].label : null;
   }
@@ -1998,9 +2017,8 @@
       var PL = DATA.readers.plant.classes.map(lab), ac = Q.applicaColtura(DATA.chiave.coltura, res.plant, PL, anamnesi);
       if (ac.note.length) {
         out.plant = ac.plant; out._colturaRisposta = true; note = note.concat(ac.note);
-        var tc = top(out.plant, 1)[0];
-        if (tc[0] >= COLTURA_FOTO) { out.cropFoto = PL[tc[1]]; out.disease = cropMask(out.disease, out.cropFoto); out.cropIndizi = null; }
-        else out.cropIndizi = colturaDaIndizi(out);
+        var cf = decidiColtura(out);
+        if (cf) out.disease = cropMask(out.disease, cf);
       }
     }
     var crop = colturaDi(out);
@@ -2123,6 +2141,13 @@
         h += '<div class="reader"><h3>Coltura: ' + esc(dedotta.nome) + (dedotta.gruppo ? ' (' + esc(dedotta.gruppo) + ')' : '') + '</h3><p>Dedotta dall\'insetto: ' + esc(ci.name) +
           ' vive solo su ' + esc(dedotta.ospitiNomi.join(', ')) + '. Il lettore della coltura ' + (dedotta.cambiata ? 'proponeva ' : 'era incerto: ') + esc(best.name) + ' (' + pct(t[0][0]) +
           (dedotta.cambiata ? '), ma sbaglia' : '); sbaglia facilmente') + ' con foglie viste dal rovescio, controluce o coperte di insetti. Se è un\'altra coltura, indicala nel menu «Coltura» e ripeti l\'analisi.</p></div>';
+        return;
+      }
+      if (hd === 'plant' && !crop && (res.cropDubbia || (res.cropIndizi && res.cropIndizi.malattia))) {  // la malattia smentisce la coltura vista
+        var cx = res.cropIndizi || res.cropDubbia, giusta = res.cropIndizi ? R.classes.filter(function (c) { return c.label === cx.label; })[0] : null;
+        answers.plant = giusta || null;
+        h += '<div class="reader"><h3>Coltura: ' + (giusta ? 'probabilmente ' + esc(giusta.name) : 'da indicare') + '</h3><p>Il lettore della coltura propone ' + esc(best.name) + ' (' + pct(t[0][0]) + '), ma ' +
+          esc(cx.da) + ' (' + pct(cx.pDa) + ') non la colpisce' + (giusta ? ' e colpisce ' + esc(giusta.name) : '') + '. Se è un\'altra coltura, indicala nel menu «Coltura» e ripeti l\'analisi.</p></div>';
         return;
       }
       if (hd === 'disease' && insettoSicuro && !ci.utile) {

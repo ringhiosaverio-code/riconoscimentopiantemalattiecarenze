@@ -42,6 +42,10 @@ agenti:
   tomato_yellow_leaf_curl: [Tomato yellow leaf curl virus]
   tomato_spotted_wilt: [Tomato spotted wilt virus]
   tomato_mosaic_virus: [Tomato mosaic virus]
+  "inat:cucumovirus_cmv": [Cucumber mosaic virus]
+  "plantwild:zucchini yellow mosaic virus": [Zucchini yellow mosaic virus]
+  "plantwild:lettuce mosaic virus": [Lettuce mosaic virus]
+  "inat:emaravirus_fici": [Fig mosaic virus]
   "agml_citrusuat:Red_scale": [Aonidiella aurantii]
   "agml_citrusuat:Citrus_leafminer": [Phyllocnistis citrella]
   "agml_lemon:Spider Mites": [Tetranychus urticae, Panonychus citri]
@@ -110,7 +114,15 @@ sinonimi:
   erysiphe cichoracearum: golovinomyces cichoracearum
   tranzschelia pruni-spinosae: tranzschelia pruni
   plasmopara viticola: plasmopara viticola
+  leivellula taurica: leveillula taurica
+  uromyces fabae: uromyces viciae-fabae
+  peronospora pisi: peronospora viciae
+  erysiphe polygoni: erysiphe pisi
   # sigle dei virus usate nel Disciplinare
+  cmv: cucumber mosaic virus
+  zymv: zucchini yellow mosaic virus
+  lemv: lettuce mosaic virus
+  fmv: fig mosaic virus
   tylcv: tomato yellow leaf curl virus
   tswv: tomato spotted wilt virus
   tomv: tomato mosaic virus

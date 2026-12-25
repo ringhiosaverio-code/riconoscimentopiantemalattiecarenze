@@ -94,9 +94,6 @@ def quiz_img(src: Path, qdir: Path, min_side: int = 0) -> str | None:
     return name
 
 
-GENERIC_CLASSES = {"healthy", "disturbo_nutrizionale"}  # non legate a una coltura
-
-
 def load_yaml(p: Path) -> dict:
     with open(p, encoding="utf-8") as fh:
         return yaml.safe_load(fh)
@@ -376,9 +373,9 @@ def main() -> None:
     for r in csv.DictReader(open(ROOT / "data" / "processed" / "manifest_v2.csv", encoding="utf-8")):
         if r["split"] == "train" and r.get("disease") and r.get("plant"):
             crops_of[r["disease"]].add(r["plant"])
-    # colture ospiti delle classi senza coltura nelle foto (iNaturalist, Bugwood, articoli): configs/ospiti_classi.yaml
-    for raw, hosts in (load_yaml(ROOT / "configs" / "ospiti_classi.yaml").get("ospiti") or {}).items():
-        crops_of[raw] |= set(hosts)
+    # colture ospiti che le foto non mostrano: configs/ospiti_classi.yaml (src/plantcare/ospiti.py)
+    from plantcare import ospiti as osp
+    crops_of = osp.aggiungi(crops_of, ck["readers"]["plant"]["classes"] if "plant" in ck["readers"] else [])
     OSPITI_INSETTI = load_yaml(ROOT / "configs" / "ospiti_insetti.yaml").get("ospiti") or {}
     UTILI = {re.sub(r"[^a-z0-9]+", "_", e["taxon"].lower()).strip("_"): bool(e.get("utile"))
              for e in load_yaml(ROOT / "configs" / "quiz_calabria.yaml").get("parassiti", [])}
@@ -406,7 +403,7 @@ def main() -> None:
                 if pc:  # classe generica: nome e scheda specifici per coltura (es. PSA sul kiwi)
                     item["per_coltura"] = {k: {"name": tax.diseases[v]["common"], "card": kb.disease_card(v)} for k, v in pc.items() if v in tax.diseases}
                 # classi valide per ogni coltura (pianta sana, disturbo nutrizionale): mai filtrate
-                item["crops"] = [] if raw in GENERIC_CLASSES else sorted(crops_of.get(raw, ()))
+                item["crops"] = osp.nell_app(raw, crops_of)
             elif h == "pest":
                 item["name"] = pest_name(raw, ip_en, ip_it)
                 if raw in OSPITI_INSETTI:  # piante ospiti degli insetti specializzati (configs/ospiti_insetti.yaml)

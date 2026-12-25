@@ -2,7 +2,7 @@
 // Rete prima: con la rete si prende sempre la versione nuova (e si aggiorna la copia); senza rete si usa la copia.
 // I modelli (app/model, app/secondo) li gestisce l'app nelle sue cache e non passano di qui. Le foto del quiz si salvano
 // man mano che si vedono.
-const CACHE = 'plantcare-app-v57';
+const CACHE = 'plantcare-app-v58';
 const BASE = [
   './', './index.html', './manifest.webmanifest', './app/icona-192.png', './app/icona-512.png',
   './app/app.js', './app/consigli.js', './app/calendario.js', './app/sprayer.js', './app/domande.js', './app/secondo.js', './app/corsi.js',
