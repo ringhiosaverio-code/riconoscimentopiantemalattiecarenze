@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from plantcare.modello_web import byte_modello, dividi  # noqa: E402
 
-VOCI = ("test_accuracy", "test_macro_f1", "calibration_error", "field", "prova")
+VOCI = ("test_accuracy", "test_macro_f1", "calibration_error", "field", "prova", "test_note")
 
 
 def forma(dati):

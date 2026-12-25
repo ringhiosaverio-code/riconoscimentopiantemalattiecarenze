@@ -2192,7 +2192,7 @@
         h += hypHtml(set, function (i) { return hd === 'disease' ? perColtura(R.classes[i], crop || (answers.plant && answers.plant.label)).name : R.classes[i].name; }, lev, hd === 'disease' ? 99 : 95, 'Ipotesi');
       }
       var field = R.field && (R.field.plantdoc || R.field.inatag);
-      h += '<p class="muted">Affidabilità sul test: ' + pct(R.test_accuracy) + (field ? '; su foto di campo: ' + pct(field.accuracy) : '') + '.</p></div>';
+      h += '<p class="muted">Affidabilità sul test: ' + pct(R.test_accuracy) + (R.test_note ? ' (' + esc(R.test_note) + ')' : '') + (field ? '; su foto di campo: ' + pct(field.accuracy) : '') + '.</p></div>';
     });
     var dannoInsetto = insettoSicuro && !ci.utile;
     var cz = dannoInsetto ? { html: '<div class="reader"><h3>Causa dei sintomi: ' + (/acar|ragnet|eriofid/i.test(ci.name) ? 'acaro' : 'insetto') + '</h3></div>', best: null, pests: 1, ids: [] } : causeBlock(res.disease);
@@ -3379,14 +3379,14 @@
     var h = '<table><tr><th>Lettore e foto di prova</th><th class="n">Giuste</th></tr>';
     ['plant', 'disease', 'pest', 'deficiency'].forEach(function (hd) {
       if (!R[hd]) return;
-      h += '<tr><td colspan="2"><strong>' + names[hd] + '</strong> <span class="muted">(' + R[hd].classes.length + ' classi; prova mista con foto di laboratorio: ' + pct(R[hd].test_accuracy) + ')</span></td></tr>';
+      h += '<tr><td colspan="2"><strong>' + names[hd] + '</strong> <span class="muted">(' + R[hd].classes.length + ' classi; prova mista con foto di laboratorio: ' + pct(R[hd].test_accuracy) + (R[hd].test_note ? ', ' + esc(R[hd].test_note) : '') + ')</span></td></tr>';
       v.prove.filter(function (p) { return p.lettore === hd; }).forEach(function (p) {
-        h += '<tr><td>' + esc(p.nome) + '</td><td class="n">' + pct(p.accuratezza) + '</td></tr>';
+        h += '<tr><td>' + esc(p.nome) + (p.prima ? ' <span class="muted">¹</span>' : '') + '</td><td class="n">' + pct(p.accuratezza) + '</td></tr>';
       });
     });
     return h + '</table><p class="muted">Modello ' + esc(v.modello) + ' del ' + esc(v.data.split('-').reverse().join('/')) + '. La prova mista include foto di laboratorio ed è ottimistica; ' +
       'le foto di campo sono più vicine all\'uso reale. La prova "esperti del Sud" usa foto di bollettini, riviste e tesi (legno, cancri, essudati) che il modello non ha mai visto: ' +
-      'è la più difficile e mostra dove serve ancora lavoro. Le carenze hanno pochi esempi: indicazione preliminare. Quando il lettore non è sicuro mostra più ipotesi invece di una sola.</p>';
+      'è la più difficile e mostra dove serve ancora lavoro.' + (v.prove.some(function (p) { return p.prima; }) ? ' ¹ Misurata su un modello precedente.' : '') + ' Le carenze hanno pochi esempi: indicazione preliminare. Quando il lettore non è sicuro mostra più ipotesi invece di una sola.</p>';
   }
   function quizHtml() {
     var q = DATA.quiz || [];
