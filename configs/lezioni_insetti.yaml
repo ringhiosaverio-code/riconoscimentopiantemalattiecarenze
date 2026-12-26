@@ -206,3 +206,173 @@ lezioni:
       - {titolo: "Genome-enabled insights into the biology of thrips as crop pests (BMC Biology, 2020)", url: "https://doi.org/10.1186/s12915-020-00862-9"}
       - {titolo: "Integrated pest management in western flower thrips: past, present and future (Pest Management Science, 2017)", url: "https://doi.org/10.1002/ps.4531"}
       - {titolo: "Corso dell'app: Insetti che pungono e succhiano - Tripidi", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- cicaline e sputacchine
+  - id: cicaline
+    gruppo: insetti
+    scena: cicaline
+    titolo: "Cicaline e sputacchine: saltano e portano malattie dei vasi"
+    breve: "Come si riconoscono, che danni fanno alle foglie, perché la sputacchina fa la schiuma e quali portano Xylella e la flavescenza dorata."
+    chiavi: [cicaline, cicalina, sputacchina, sputacchine, schiuma, metcalfa, Philaenus spumarius, Scaphoideus titanus, flavescenza dorata, fitoplasma, giallumi, Xylella, vettore, cicalina verde]
+    capitoli: [[succhiatori, "Cicaline, sputacchine e metcalfa"]]
+    passi:
+      - {titolo: "Saltano e volano di lato", testo: "Le cicaline saltano e volano via di lato quando si toccano le foglie; le forme giovani camminano di sbieco. Pungono e succhiano la linfa con lo stiletto, come gli altri insetti succhiatori."}
+      - {titolo: "Foglie con il bordo giallo o rosso", testo: "Le cicaline verdi della vite e del pesco fanno ingiallire o arrossare i bordi delle foglie, che poi si accartocciano. Se i sintomi compaiono a settori su tutta la pianta possono essere giallumi: vanno segnalati."}
+      - {titolo: "Sputacchine: la schiuma", testo: "In primavera le forme giovani della sputacchina vivono dentro una schiuma bianca sulle erbe: dentro c'è la neanide che succhia la linfa. Gli adulti sono marroni e saltano."}
+      - {titolo: "Alcune portano malattie dei vasi", testo: "Xylella è un batterio dello xilema e la sputacchina è il suo vettore principale in Europa. La flavescenza dorata della vite è dovuta a un fitoplasma del floema, portato dalla cicalina Scaphoideus titanus: la ninfa lo prende da una pianta malata e dopo un periodo di latenza può trasmetterlo."}
+      - {titolo: "Metcalfa e controlli", testo: "La metcalfa ha adulti grigi a cuneo e forme giovani coperte di cera bianca, con molta melata. Le trappole cromotropiche gialle servono a contare gli adulti. La lotta contro la cicalina della flavescenza dorata è obbligatoria nelle zone indicate dal Servizio fitosanitario."}
+    semplice:
+      - "Una cicalina è un piccolo insetto che salta: punge la foglia e beve la linfa."
+      - "Alcune cicaline, pungendo una pianta malata e poi una sana, passano la malattia."
+    ricorda:
+      - "Saltano e volano di lato: la prova più facile per riconoscerle."
+      - "Bordi gialli o rossi e accartocciati: cicaline. Gialli a settori su tutta la pianta: forse giallumi, da segnalare."
+      - "I sintomi di Xylella e flavescenza compaiono mesi o anni dopo l'infezione."
+    attenzione:
+      - "Le zone e gli interventi obbligatori li decide il Servizio fitosanitario: la lezione spiega il perché, non dà ricette."
+      - "Foglie accartocciate e ingiallite possono avere altre cause: solo il laboratorio conferma un fitoplasma o un batterio."
+    verifica:
+      - domanda: "Cosa fa una cicalina se tocchi la foglia su cui sta?"
+        opzioni: ["Salta e vola via di lato", "Cade a terra e resta immobile", "Si nasconde senza muoversi"]
+        giusta: 0
+        perche: "Saltare e volare via di lato è il comportamento tipico delle cicaline."
+      - domanda: "Dove vivono le forme giovani della sputacchina in primavera?"
+        opzioni: ["In una schiuma bianca sulle erbe", "Dentro i frutti", "Nel terreno, attaccate alle radici"]
+        giusta: 0
+        perche: "La schiuma bianca sulle erbe contiene la neanide che succhia la linfa."
+      - domanda: "Chi porta la flavescenza dorata da una vite all'altra?"
+        opzioni: ["La cicalina Scaphoideus titanus", "La sputacchina del prato", "Il vento e la pioggia"]
+        giusta: 0
+        perche: "Il fitoplasma del floema è trasmesso dalla cicalina Scaphoideus titanus."
+    fonti:
+      - {titolo: "Dispersal of Philaenus spumarius, a vector of Xylella fastidiosa, in olive grove and meadow agroecosystems (Environmental Entomology, 2021)", url: "https://doi.org/10.1093/ee/nvaa140"}
+      - {titolo: "When a Palearctic bacterium meets a Nearctic insect vector: the emergence of the grapevine Flavescence dorée epidemics in Europe (PLoS Pathogens, 2020)", url: "https://doi.org/10.1371/journal.ppat.1007967"}
+      - {titolo: "Corso dell'app: Cicaline, sputacchine e metcalfa", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- cimici
+  - id: cimici
+    gruppo: insetti
+    scena: cimici
+    titolo: "Cimici: pungono frutti e semi"
+    breve: "Come sono fatte, che segni lasciano sui frutti, come passano da uova a adulto e dove guardare."
+    chiavi: [cimici, cimice, cimice asiatica, Halyomorpha halys, cimice del nocciolo, cimicetta del mandorlo, frutti deformati, macchie infossate, polifaga, uova, neanidi]
+    capitoli: [[succhiatori, "Cimici"]]
+    passi:
+      - {titolo: "Corpo a scudo", testo: "Le cimici hanno il corpo a scudo, antenne e zampe lunghe; molte emettono un odore sgradevole. Come tutti gli emitteri, hanno una bocca a stiletto per pungere e succhiare."}
+      - {titolo: "Pungono frutti e semi", testo: "Con le punture lasciano macchie infossate e frutti deformati. La cimice asiatica colpisce soprattutto pesche e pere, la cimice del nocciolo le nocciole. La cimice asiatica è fortemente polifaga: attacca molte piante diverse."}
+      - {titolo: "Uova a gruppi, neanidi vicine", testo: "Le uova sono deposte a gruppi sotto le foglie. Da ogni gruppo nascono neanidi che restano vicine e crescono per mute, età dopo età, fino all'adulto alato."}
+      - {titolo: "La cimicetta del mandorlo", testo: "La cimicetta del mandorlo punteggia le foglie di bianco e lascia sotto gli escrementi neri. Quando la foto mostra solo la punteggiatura, guarda sotto la foglia con la lente."}
+      - {titolo: "Dove guardare", testo: "In primavera-estate cerca uova e neanidi sotto le foglie; guarda i frutti per le macchie infossate e per gli adulti. In autunno la cimice asiatica cerca riparo, anche in edifici e altre costruzioni."}
+    semplice:
+      - "Una cimice è come una piccola siringa con le zampe: punge il frutto e ne beve il succo, lasciando una macchia infossata."
+      - "I giovani non hanno ali ma sono già simili all'adulto."
+    ricorda:
+      - "Macchie infossate e frutti deformati: pensa alle cimici."
+      - "Le uova stanno a gruppi sotto le foglie."
+      - "Punteggiatura bianca sulle foglie e escrementi neri sotto: cimicetta del mandorlo."
+    attenzione:
+      - "Non tutte le macchie sui frutti sono cimici: guarda anche la presenza di uova, neanidi e adulti."
+      - "Soglie e prodotti sono quelli del Disciplinare e dell'etichetta."
+    verifica:
+      - domanda: "Dove depone le uova la cimice asiatica?"
+        opzioni: ["A gruppi sotto le foglie", "Una per una dentro il frutto", "Nel terreno, vicino alle radici"]
+        giusta: 0
+        perche: "Le uova stanno a gruppi sotto le foglie: le neanidi appena nate restano vicine."
+      - domanda: "Cosa lasciano le cimici sui frutti?"
+        opzioni: ["Macchie infossate e deformazioni", "Gallerie serpentine", "Polvere arancio"]
+        giusta: 0
+        perche: "Pungendo frutti e semi lasciano macchie infossate e frutti deformati."
+      - domanda: "Dove guardi per riconoscere la cimicetta del mandorlo?"
+        opzioni: ["Sotto la foglia: escrementi neri", "Sulle radici", "Solo sui frutti"]
+        giusta: 0
+        perche: "Sopra la foglia resta la punteggiatura bianca, sotto gli escrementi neri."
+    fonti:
+      - {titolo: "Brown marmorated stink bug, Halyomorpha halys, genome: polyphagy, insecticide resistance and biology of a top worldwide pest (BMC Genomics, 2020)", url: "https://doi.org/10.1186/s12864-020-6510-7"}
+      - {titolo: "Potential geographic distribution of brown marmorated stink bug invasion, Halyomorpha halys (PLoS ONE, 2012)", url: "https://doi.org/10.1371/journal.pone.0031246"}
+      - {titolo: "Corso dell'app: Insetti che pungono e succhiano - Cimici", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- minatrici
+  - id: minatrici
+    gruppo: insetti
+    scena: minatrici
+    titolo: "Minatrici: la larva che vive dentro la foglia"
+    breve: "Due tipi di mine, come nasce una mina, come si vede la larva controluce e quando controllare."
+    chiavi: [minatrici, minatrice, mine, galleria serpentina, mina a chiazza, Tuta absoluta, Liriomyza, minatrice degli agrumi, Phyllocnistis citrella, controluce, pomodoro]
+    capitoli: [[masticatori, "Minatrici delle foglie"]]
+    passi:
+      - {titolo: "La larva vive dentro la foglia", testo: "Le minatrici sono larve che scavano sotto l'epidermide, tra le due pagine della foglia. Si nutrono del tessuto verde e lasciano una galleria: la larva è protetta da ogni lato."}
+      - {titolo: "Due tipi di mine", testo: "La minatrice degli agrumi e Liriomyza scavano gallerie serpentine; la Tuta absoluta del pomodoro scava mine larghe a chiazza. Cambia la forma della mina, non il metodo: la larva sta sempre dentro la foglia."}
+      - {titolo: "Dall'uovo alla mina", testo: "Nella Tuta le uova sono deposte sulla pagina superiore e si schiudono dopo 4-5 giorni; le larve appena nate penetrano nella foglia e si nutrono del mesofillo, scavando mine sottili e irregolari. La minatrice degli agrumi ripiega la foglia per trasformarsi in pupa."}
+      - {titolo: "Controluce si vede la larva", testo: "Se guardi la foglia controluce la mina è trasparente: si vedono la larva e gli escrementi neri dentro la galleria. Senza luce dietro, la mina appare solo come una scia chiara."}
+      - {titolo: "Quando e come controllare", testo: "La minatrice degli agrumi colpisce vivai, impianti giovani e foglie tenere, soprattutto nelle fioriture di primavera e di estate. La Tuta ha molte generazioni e resta attiva anche negli inverni mediterranei. Le trappole gialle servono per gli adulti e si contano le foglie con mine su un campione."}
+    semplice:
+      - "La minatrice è un verme che mangia l'interno della foglia: non lo vedi, vedi solo la galleria che scava."
+      - "Controluce la galleria si illumina e si vede la larva."
+    ricorda:
+      - "Galleria serpentina: minatrici degli agrumi e Liriomyza. Chiazza: Tuta absoluta."
+      - "Controluce: larva ed escrementi neri dentro la mina."
+      - "Le foglie giovani e tenere sono le più colpite."
+    attenzione:
+      - "Una mina vecchia può essere vuota: guarda se c'è la larva o gli escrementi freschi."
+      - "Soglie, gradi giorno e prodotti sono quelli del Disciplinare."
+    verifica:
+      - domanda: "Dove vive la larva di una minatrice?"
+        opzioni: ["Dentro la foglia, tra le due pagine", "Sulla pagina superiore, allo scoperto", "Nel terreno"]
+        giusta: 0
+        perche: "La larva scava sotto l'epidermide e si nutre del tessuto verde."
+      - domanda: "Come si vede la larva dentro la mina?"
+        opzioni: ["Guardando la foglia controluce", "Bagnando la foglia", "Con una luce rossa"]
+        giusta: 0
+        perche: "Controluce la mina è trasparente e si vedono larva ed escrementi."
+      - domanda: "Quali foglie preferisce la minatrice degli agrumi?"
+        opzioni: ["Quelle tenere dei germogli", "Solo quelle vecchie e dure", "Solo quelle cadute a terra"]
+        giusta: 0
+        perche: "Colpisce vivai, impianti giovani e foglie tenere, soprattutto nelle fioriture di primavera ed estate."
+    fonti:
+      - {titolo: "Environmental variables influence the developmental stages of the citrus leafminer, infestation level and mined leaves of Kinnow mandarin (Scientific Reports, 2021)", url: "https://doi.org/10.1038/s41598-021-87160-8"}
+      - {titolo: "Endophytic fungi protect tomato and nightshade plants against Tuta absoluta (Scientific Reports, 2020)", url: "https://doi.org/10.1038/s41598-020-78898-8"}
+      - {titolo: "Nitrogen and water availability to tomato plants triggers bottom-up effects on the leafminer Tuta absoluta (Scientific Reports, 2014)", url: "https://doi.org/10.1038/srep04455"}
+      - {titolo: "Tuta absoluta on the offensive in Africa: prospects for integrated management (Insects, 2020)", url: "https://doi.org/10.3390/insects11110764"}
+      - {titolo: "Corso dell'app: Insetti che rodono e scavano - Minatrici delle foglie", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- mosche della frutta
+  - id: mosche_frutta
+    gruppo: insetti
+    scena: mosche_frutta
+    titolo: "Mosche della frutta: la larva è dentro il frutto"
+    breve: "Mosca delle olive e mosca mediterranea: come si riconoscono i danni, il ciclo e il momento giusto per controllarle."
+    chiavi: [mosche della frutta, mosca delle olive, Bactrocera oleae, mosca mediterranea, Ceratitis capitata, olive, pesche, agrumi, fichi, cachi, puntura, foro di uscita, trappole, larvicida]
+    capitoli: [[masticatori, "Mosche della frutta"]]
+    passi:
+      - {titolo: "La femmina punge il frutto", testo: "La femmina punge il frutto e depone l'uovo sotto la buccia. La mosca delle olive lascia punture triangolari sulle drupe; la mosca mediterranea ha le ali con bande gialle e attacca pesche, agrumi, fichi e cachi."}
+      - {titolo: "La larva scava la polpa", testo: "La larva scava la polpa e il frutto si rovina, marcisce o cade. Nelle olive ancora verdi la larva ha bisogno dei batteri simbionti che la accompagnano: senza di loro non si sviluppa."}
+      - {titolo: "Uovo e larva dentro, pupa fuori", testo: "L'uovo e la larva stanno dentro il frutto. Quando la larva è matura esce dal frutto e si trasforma in pupa; poi esce l'adulto, che vola e depone nuove uova. Ci sono più generazioni all'anno."}
+      - {titolo: "Come si riconoscono i danni", testo: "Sulle olive si vedono prima le punture triangolari, poi i fori di uscita tondi. La mosca mediterranea attacca centinaia di frutti e ortaggi diversi: i frutti cadono o non sono più vendibili."}
+      - {titolo: "Come si controllano", testo: "Si usano trappole (alimentari o cromotropiche) e si campionano i frutti per contare punture e larve: la soglia è nel Disciplinare. Il momento giusto per intervenire è alla schiusa, prima che la larva entri nel frutto; contro gli adulti si usano trappole, esche e confusione sessuale."}
+    semplice:
+      - "La mosca non rode da fuori: la sua larva mangia il frutto da dentro."
+      - "Da fuori vedi solo la puntura, poi il foro di uscita."
+    ricorda:
+      - "Puntura triangolare, poi foro tondo: mosca delle olive."
+      - "Ali con bande gialle: mosca mediterranea."
+      - "Si interviene prima che la larva entri nel frutto: dentro è protetta."
+    attenzione:
+      - "Una puntura non vuol dire una larva viva: si apre il frutto per contare uova e larve."
+      - "Soglie, trappole e prodotti sono nel Disciplinare e nelle etichette."
+    verifica:
+      - domanda: "Dove sta la larva della mosca delle olive?"
+        opzioni: ["Dentro il frutto, nella polpa", "Sulle foglie", "Sui rami"]
+        giusta: 0
+        perche: "La femmina depone l'uovo sotto la buccia e la larva si nutre della polpa."
+      - domanda: "Che forma ha il foro da cui esce la larva dall'oliva?"
+        opzioni: ["Tondo", "Triangolare", "A fessura"]
+        giusta: 0
+        perche: "La puntura è triangolare, il foro di uscita è tondo."
+      - domanda: "Quando conviene intervenire con un larvicida?"
+        opzioni: ["Alla schiusa, prima che la larva entri nel frutto", "Quando il frutto è già marcio", "Dopo la raccolta"]
+        giusta: 0
+        perche: "Dentro il frutto la larva è protetta: il momento giusto è prima che entri."
+    fonti:
+      - {titolo: "Symbiotic bacteria enable olive fly larvae to overcome host defences (Royal Society Open Science, 2015)", url: "https://doi.org/10.1098/rsos.150170"}
+      - {titolo: "The whole genome sequence of the Mediterranean fruit fly, Ceratitis capitata (Genome Biology, 2016)", url: "https://doi.org/10.1186/s13059-016-1049-2"}
+      - {titolo: "Corso dell'app: Insetti che rodono e scavano - Mosche della frutta", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}

@@ -277,4 +277,135 @@
     }
   };
 
+
+  // ================================================================ cicaline e sputacchine
+  S.cicaline = {
+    passi: 5, etichetta: 'Le cicaline saltano e volano di lato; pungono e succhiano e fanno accartocciare i bordi delle foglie; le sputacchine vivono da giovani in una schiuma sulle erbe; alcune portano batteri e fitoplasmi nei vasi della pianta (Xylella con lo xilema, flavescenza dorata con il floema); la lotta alla flavescenza dorata è obbligatoria nelle zone indicate',
+    svg: function () {
+      var o = '';
+      o += g('1', txt(180, 20, 'saltano e volano via di lato', 'tb tm') + txt(180, 36, 'quando tocchi la foglia', 'ts tm') +
+        fogliaTop(40, 130, 200, 'fL3', -8) + I.cicalina(120, 108, 2.4, 'fL') + path('M146,96 C170,56 210,52 244,82', 'nf sN w2 tratti') + arrow(238, 76, 252, 90, 'N') +
+        '<g class="mv" style="--dx:-30px;--dy:-14px">' + I.cicalina(282, 80, 1.6, 'fL') + '</g>' + I.cicalina(294, 152, 1.9, 'fL4') + path('M270,170 l-8,-6 M278,174 l-8,-2', 'nf sN w1') +
+        txt(110, 176, 'adulta: salta e vola', 'tb tm') + txt(292, 188, 'forme giovani:', 'tb tm') + txt(292, 201, 'camminano di sbieco', 'ts tm'));
+      o += g('2', txt(180, 20, 'pungono e succhiano la foglia', 'tb tm') + txt(180, 36, 'il bordo ingiallisce o arrossa e si accartoccia', 'ts tm') +
+        fogliaTop(60, 112, 240, 'fL3', 0) + at(60, 112, path('M0,0 C67,-48 180,-48 240,0', 'nf sK w4 o8') + path('M0,0 C67,48 180,48 240,0', 'nf sY w4 o8')) + I.cicalina(170, 100, 2, 'fL') +
+        rect(30, 176, 300, 26, 'fK', 13) + txt(180, 187, 'a settori su tutta la pianta: forse giallumi', 'tw tb tm') + txt(180, 198, 'da segnalare al Servizio fitosanitario', 'tw ts tm'));
+      var schiuma = function (px, py, r) { return circ(px, py, r, 'fW sN w1') + circ(px + r * 0.9, py + r * 0.4, r * 0.8, 'fW sN w1') + circ(px - r * 0.8, py + r * 0.5, r * 0.7, 'fW sN w1') + circ(px + r * 0.2, py - r * 0.8, r * 0.7, 'fW sN w1'); };
+      var erba = function (px) { return line(px, 160, px - 2, 96, 'sL2 w2') + line(px + 6, 160, px + 10, 104, 'sL2 w2') + line(px - 6, 160, px - 12, 110, 'sL2 w2'); };
+      o += g('3', txt(180, 20, 'sputacchine: le forme giovani', 'tb tm') + txt(180, 36, 'in primavera dentro una schiuma bianca sulle erbe', 'ts tm') +
+        erba(50) + erba(110) + erba(170) + erba(230) + erba(290) + rect(0, 160, 360, 26, 'fA o3') +
+        schiuma(74, 120, 11) + schiuma(196, 128, 12) + schiuma(262, 116, 9) + I.crawler(196, 130, 2) + I.crawler(74, 122, 1.6) +
+        I.cicalina(320, 120, 1.8, 'fA') + txt(320, 168, 'adulti marroni', 'ts tm') + txt(320, 180, 'che saltano', 'ts tm') +
+        txt(180, 206, 'la neanide succhia la linfa dentro la schiuma', 'ts tm'));
+      o += g('4', txt(180, 20, 'alcune portano malattie dei vasi', 'tb tm') +
+        rect(8, 40, 166, 140, 'fW sN w1', 10) + txt(91, 56, 'Xylella (olivo)', 'tb tm') + rect(60, 66, 62, 56, 'fL4 sL2 w2', 8) + rect(70, 70, 10, 48, 'fT o6 sT w1', 5) + rect(88, 70, 10, 48, 'fT o6 sT w1', 5) + rect(106, 70, 10, 48, 'fT o6 sT w1', 5) + circ(75, 82, 2.2, 'fO') + circ(93, 98, 2.2, 'fO') + circ(111, 86, 2.2, 'fO') +
+        I.cicalina(148, 90, 1.6, 'fA') + txt(91, 138, 'batterio nello xilema', 'ts tm') + txt(91, 152, 'vettore: sputacchina', 'ts tm') + txt(91, 168, 'e altre cicaline', 'ts tm') +
+        rect(186, 40, 166, 140, 'fW sN w1', 10) + txt(269, 56, 'flavescenza dorata (vite)', 'tb tm') + rect(238, 66, 62, 56, 'fL4 sL2 w2', 8) + rect(248, 70, 10, 48, 'fY o6 sA w1', 5) + rect(266, 70, 10, 48, 'fY o6 sA w1', 5) + rect(284, 70, 10, 48, 'fY o6 sA w1', 5) + circ(253, 84, 2.2, 'fS') + circ(271, 100, 2.2, 'fS') + circ(289, 88, 2.2, 'fS') +
+        I.cicalina(326, 90, 1.6, 'fL4') + txt(269, 138, 'fitoplasma nel floema', 'ts tm') + txt(269, 152, 'vettore: Scaphoideus titanus', 'ts tm') + txt(269, 168, 'ninfa prende, adulta porta', 'ts tm') +
+        txt(180, 202, 'i sintomi compaiono mesi o anni dopo l\'infezione', 'ts tm'));
+      o += g('5', txt(180, 20, 'metcalfa e controlli', 'tb tm') +
+        rect(6, 38, 142, 128, 'fW sN w1', 10) + txt(77, 54, 'metcalfa', 'tb tm') + I.cicalina(44, 96, 2, 'fG') + ell(104, 96, 12, 7, 'fW sN w1 o8') + circ(98, 94, 3, 'fW sN w1') + circ(108, 90, 3, 'fW sN w1') + circ(112, 98, 3, 'fW sN w1') + goccia(104, 118, 'fY') +
+        txt(77, 140, 'adulti grigi a cuneo,', 'ts tm') + txt(77, 153, 'giovani con cera e melata', 'ts tm') +
+        I.cartoncino(190, 90, 46, 64, 'fY', [[0.2, 0.2], [0.6, 0.3], [0.4, 0.5], [0.7, 0.7], [0.3, 0.8]]) + txt(190, 136, 'trappole gialle', 'tb tm') + txt(190, 149, 'per contare', 'ts tm') + txt(190, 160, 'gli adulti', 'ts tm') +
+        rect(238, 46, 116, 116, 'fK o8', 10) + txt(296, 66, 'flavescenza dorata', 'tw tb tm') + txt(296, 86, 'Scaphoideus:', 'tw ts tm') + txt(296, 99, 'lotta obbligatoria', 'tw tb tm') + txt(296, 114, 'dove indica il', 'tw ts tm') + txt(296, 127, 'Servizio fitosanitario', 'tw ts tm') +
+        txt(180, 192, 'segui sempre le indicazioni regionali', 'tb tm') + txt(180, 208, 'zone e interventi li decide il Servizio fitosanitario', 'ts tm'));
+      return svg(o, S.cicaline.etichetta);
+    }
+  };
+
+  // ================================================================ cimici
+  S.cimici = {
+    passi: 5, etichetta: 'Le cimici hanno il corpo a scudo e pungono frutti e semi: macchie infossate e frutti deformati; le uova stanno a gruppi sotto le foglie, le neanidi nascono vicine; la cimicetta del mandorlo punteggia le foglie di bianco; molte specie sono polifaghe e in autunno cercano riparo',
+    svg: function () {
+      var o = '';
+      o += g('1', txt(180, 20, 'corpo a scudo, antenne e zampe lunghe', 'tb tm') + I.cimice(180, 108, 4.4, 'fA') +
+        txt(70, 78, 'molte emettono', 'ts tm') + txt(70, 91, 'un odore sgradevole', 'ts tm') + txt(290, 48, 'antenne lunghe', 'ts tm') + line(236, 44, 206, 38, 'sN w1') +
+        txt(180, 196, 'apparato a stiletto: pungono e succhiano', 'ts tm') + txt(180, 210, 'metamorfosi incompleta: uova, neanidi, adulti', 'ts tm'));
+      o += g('2', txt(180, 20, 'pungono frutti e semi', 'tb tm') + txt(180, 36, 'macchie infossate e frutti deformati', 'ts tm') +
+        H.frutto(90, 100, 36, 'fO') + [[74, 90], [104, 112], [82, 118], [98, 84]].map(function (p) { return circ(p[0], p[1], 3.4, 'fA') + circ(p[0], p[1], 1.6, 'fK o6'); }).join('') + I.cimice(132, 70, 1.5, 'fA') +
+        txt(90, 160, 'pesche e pere', 'tb tm') + txt(90, 173, 'cimice asiatica', 'ts tm') +
+        ell(240, 100, 22, 26, 'fA') + path('M226,84 q10,-8 22,0', 'nf sN w1 o6') + circ(244, 96, 4, 'fK o6') + circ(232, 112, 3.2, 'fK o6') + I.cimice(284, 80, 1.5, 'fA') + txt(250, 160, 'nocciole', 'tb tm') + txt(250, 173, 'cimice del nocciolo', 'ts tm') +
+        txt(180, 206, 'tante specie: attaccano molte colture', 'ts tm'));
+      var uova = function (px, py) { var s = ''; [[0, 0], [7, 0], [14, 0], [3.5, 6], [10.5, 6], [0, 12], [7, 12], [14, 12]].forEach(function (p) { s += circ(px + p[0], py + p[1], 3, 'fW sN w1'); }); return s; };
+      o += g('3', txt(180, 20, 'uova a gruppi sotto le foglie', 'tb tm') + txt(180, 36, 'le neanidi nascono vicine e crescono per mute', 'ts tm') +
+        fogliaTop(24, 96, 190, 'fL2', 0) + uova(96, 92) + uova(140, 98) + [[72, 128], [88, 132], [104, 126]].map(function (p, i) { return I.cimice(p[0], p[1], 0.7, 'fL4'); }).join('') +
+        I.cimice(246, 104, 0.9, 'fL4') + I.cimice(284, 104, 1.2, 'fL3') + I.cimice(326, 104, 1.6, 'fA') + arrow(256, 104, 268, 104, 'N') + arrow(298, 104, 308, 104, 'N') +
+        txt(240, 138, 'piccola', 'ts tm') + txt(288, 138, 'più grande', 'ts tm') + txt(332, 138, 'adulto', 'ts tm') + txt(96, 176, 'uova a gruppi', 'ts tm') + txt(96, 189, 'e neanidi appena nate', 'ts tm') + txt(286, 164, 'crescono per mute', 'tb tm'));
+      o += g('4', txt(180, 20, 'cimicetta del mandorlo', 'tb tm') + txt(180, 36, 'foglie punteggiate di bianco, escrementi neri sotto', 'ts tm') +
+        rect(10, 48, 166, 120, 'fW sN w1', 10) + txt(93, 64, 'sopra', 'tb tm') + fogliaTop(24, 120, 140, 'fL3', 0) + [[50, 112], [70, 124], [90, 108], [104, 122], [124, 112], [60, 134], [112, 132]].map(function (p) { return circ(p[0], p[1], 2.2, 'fW sN w1'); }).join('') +
+        rect(186, 48, 166, 120, 'fW sN w1', 10) + txt(269, 64, 'sotto', 'tb tm') + fogliaTop(200, 120, 140, 'fL2', 0) + [[226, 112], [246, 124], [266, 108], [280, 122], [300, 112]].map(function (p) { return circ(p[0], p[1], 2, 'fN'); }).join('') + I.cimice(256, 140, 0.9, 'fL4') +
+        txt(180, 192, 'quando la foto mostra solo la punteggiatura,', 'ts tm') + txt(180, 206, 'guarda sotto la foglia con la lente', 'tb tm'));
+      o += g('5', txt(180, 20, 'dove guardare', 'tb tm') +
+        rect(8, 40, 108, 122, 'fW sN w1', 10) + txt(62, 56, 'estate', 'tb tm') + fogliaTop(18, 112, 80, 'fL2', 0) + uova(40, 104) + txt(62, 142, 'uova e neanidi', 'ts tm') + txt(62, 154, 'sotto le foglie', 'ts tm') +
+        rect(126, 40, 108, 122, 'fW sN w1', 10) + txt(180, 56, 'sui frutti', 'tb tm') + H.frutto(180, 100, 24, 'fO') + circ(170, 96, 3, 'fA') + circ(188, 108, 3, 'fA') + I.cimice(204, 80, 1, 'fA') + txt(180, 142, 'macchie infossate', 'ts tm') + txt(180, 154, 'adulti sui frutti', 'ts tm') +
+        rect(244, 40, 108, 122, 'fW sN w1', 10) + txt(298, 56, 'autunno', 'tb tm') + rect(262, 78, 72, 52, 'fT o6 sN w1', 4) + rect(272, 96, 18, 34, 'fA sN w1', 2) + circ(300, 100, 6, 'fW sN w1') + I.cimice(318, 76, 0.9, 'fA') + txt(298, 142, 'cercano riparo,', 'ts tm') + txt(298, 154, 'anche nelle case', 'ts tm') +
+        txt(180, 190, 'sono polifaghe: passano da una coltura all\'altra', 'tb tm') + txt(180, 206, 'controlla frutti e foglie con regolarità', 'ts tm'));
+      return svg(o, S.cimici.etichetta);
+    }
+  };
+
+  // ================================================================ minatrici
+  S.minatrici = {
+    passi: 5, etichetta: 'Le minatrici sono larve che vivono dentro la foglia, tra le due pagine, e scavano gallerie serpentine (minatrice degli agrumi, Liriomyza) o mine larghe a chiazza (Tuta absoluta); controluce la mina è trasparente e si vede la larva con gli escrementi neri; colpiscono soprattutto le foglie tenere e hanno molte generazioni',
+    svg: function () {
+      var o = '';
+      o += g('1', txt(180, 20, 'la larva vive dentro la foglia', 'tb tm') + txt(180, 36, 'tra la pagina superiore e quella inferiore', 'ts tm') +
+        rect(30, 76, 300, 74, 'fL2 sL2 w2', 12) + rect(32, 80, 296, 12, 'fL4', 6) + rect(32, 132, 296, 14, 'fL3', 6) + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function (i) { return circ(52 + i * 24, 116, 6, 'fL3 o7'); }).join('') +
+        path('M44,106 C80,98 100,122 140,108 C180,94 200,122 250,108', 'nf sA w2') + ell(268, 108, 14, 6, 'fY sA w1') + circ(256, 108, 4, 'fY sA w1') +
+        txt(58, 66, 'pagina superiore', 'ts') + txt(58, 168, 'pagina inferiore', 'ts') + line(268, 72, 268, 100, 'sN w1') + txt(268, 66, 'larva', 'tb tm') + txt(150, 192, 'si nutre del tessuto verde: lascia una galleria', 'tb tm') + txt(180, 208, 'protetta da ogni lato', 'ts tm'));
+      o += g('2', txt(180, 20, 'due tipi di mine', 'tb tm') +
+        rect(8, 38, 166, 142, 'fW sN w1', 10) + txt(91, 54, 'galleria serpentina', 'tb tm') + fogliaTop(22, 118, 140, 'fL3', 0) + path('M50,118 C60,100 78,98 82,114 C86,130 104,132 108,116 C112,100 130,98 138,112', 'nf sA w2') + circ(139, 112, 2.6, 'fY sA w1') + txt(91, 160, 'minatrice degli agrumi,', 'ts tm') + txt(91, 172, 'Liriomyza', 'ts tm') +
+        rect(186, 38, 166, 142, 'fW sN w1', 10) + txt(269, 54, 'mina a chiazza', 'tb tm') + fogliaTop(200, 118, 140, 'fL3', 0) + path('M232,108 C244,88 272,92 282,104 C292,118 280,134 258,134 C238,132 226,124 232,108Z', 'fA o8') + [[248, 112], [262, 118], [270, 108]].map(function (p) { return circ(p[0], p[1], 1.4, 'fN'); }).join('') + txt(269, 160, 'Tuta absoluta', 'ts tm') + txt(269, 172, 'pomodoro', 'ts tm') +
+        txt(180, 202, 'cambia la forma, non il metodo: la larva sta dentro', 'ts tm'));
+      o += g('3', txt(180, 20, 'dall\'uovo alla mina', 'tb tm') + txt(180, 36, 'esempio: la Tuta absoluta sul pomodoro', 'ts tm') +
+        rect(10, 48, 108, 118, 'fW sN w1', 10) + txt(64, 64, '1 uova', 'tb tm') + fogliaTop(22, 118, 84, 'fL3', 0) + I.uovo(48, 108, 'fW sN w1', 1.1) + I.uovo(60, 120, 'fW sN w1', 1.1) + I.uovo(72, 110, 'fW sN w1', 1.1) + txt(64, 148, 'sulla pagina', 'ts tm') + txt(64, 160, 'superiore delle foglie', 'ts tm') +
+        rect(126, 48, 108, 118, 'fW sN w1', 10) + txt(180, 64, '2 la larva entra', 'tb tm') + fogliaTop(138, 118, 84, 'fL3', 0) + ell(172, 112, 10, 3.4, 'fY sA w1') + path('M176,112 C184,104 196,106 204,112', 'nf sA w2') + txt(180, 148, 'dopo 4-5 giorni', 'ts tm') + txt(180, 160, 'penetra nella foglia', 'ts tm') +
+        rect(244, 48, 108, 118, 'fW sN w1', 10) + txt(298, 64, '3 mine', 'tb tm') + fogliaTop(256, 118, 84, 'fL3', 0) + path('M284,110 C292,92 312,96 318,108 C322,120 308,130 292,128 C280,126 276,118 284,110Z', 'fA o8') + txt(298, 148, 'mine sottili', 'ts tm') + txt(298, 160, 'e irregolari', 'ts tm') +
+        arrow(118, 106, 126, 106, 'N') + arrow(234, 106, 242, 106, 'N') + txt(180, 190, 'quando la larva è matura esce dalla mina e si trasforma in pupa', 'ts tm') + txt(180, 206, 'la minatrice degli agrumi ripiega la foglia', 'ts tm'));
+      o += g('4', txt(180, 20, 'guarda la foglia controluce', 'tb tm') + txt(180, 36, 'la mina è trasparente: si vede la larva e gli escrementi', 'ts tm') +
+        H.sole(300, 70, 14) + path('M278,86 L240,100', 'nf sY w3 tratti') + fogliaTop(36, 130, 230, 'fL4', -4) + path('M70,124 C100,100 130,146 160,118 C190,92 206,140 236,112', 'nf sY w5 o8') + circ(236, 112, 5, 'fY sA w1') + [[100, 116], [130, 134], [160, 120], [190, 112]].map(function (p) { return circ(p[0], p[1], 1.4, 'fN'); }).join('') +
+        txt(250, 154, 'larva', 'tb tm') + txt(124, 160, 'escrementi neri', 'ts tm') + txt(180, 200, 'senza luce dietro la mina si vede solo una scia chiara', 'ts tm'));
+      o += g('5', txt(180, 20, 'quando e come controllare', 'tb tm') +
+        rect(8, 38, 166, 124, 'fW sN w1', 10) + txt(91, 54, 'foglie tenere', 'tb tm') + path('M34,150 C34,110 34,100 36,80', 'sL2 w3 nf') + fogliaTop(36, 100, 36, 'fL4', -40) + fogliaTop(36, 118, 36, 'fL4', 220) + fogliaTop(36, 136, 36, 'fL3', -30) + path('M52,104 C56,94 64,98 64,106', 'nf sA w1') + txt(120, 92, 'vivai e impianti', 'ts tm') + txt(120, 105, 'giovani; germogli', 'ts tm') + txt(120, 118, 'di primavera', 'ts tm') + txt(120, 131, 'e di estate', 'ts tm') +
+        rect(186, 38, 166, 124, 'fW sN w1', 10) + txt(269, 54, 'molte generazioni', 'tb tm') + I.cartoncino(224, 106, 40, 60, 'fY', [[0.3, 0.2], [0.6, 0.4], [0.4, 0.7]]) + txt(300, 94, 'trappole gialle', 'ts tm') + txt(300, 107, 'per gli adulti', 'ts tm') + txt(300, 126, 'gradi giorno:', 'ts tm') + txt(300, 138, 'prevedono la schiusa', 'ts tm') +
+        txt(180, 188, 'la Tuta resta attiva anche nell\'inverno mediterraneo', 'tb tm') + txt(180, 204, 'conta le foglie con mine su un campione', 'ts tm'));
+      return svg(o, S.minatrici.etichetta);
+    }
+  };
+
+  // ================================================================ mosche della frutta
+  S.mosche_frutta = {
+    passi: 5, etichetta: 'Nelle mosche della frutta la femmina punge il frutto e depone l\'uovo; la larva scava la polpa e il frutto marcisce o cade; la larva matura esce per diventare pupa; mosca delle olive e mosca mediterranea della frutta; si controllano con trappole e campioni di frutti e si interviene prima che la larva entri nel frutto',
+    svg: function () {
+      var oliva = function (px, py, s) { return at(px, py, H.scala(s || 1, ell(0, 0, 16, 22, 'fL2') + ell(-5, -6, 4, 8, 'fL4 o6', 20))); };
+      var o = '';
+      o += g('1', txt(180, 20, 'la femmina punge il frutto', 'tb tm') + txt(180, 36, 'e depone l\'uovo sotto la buccia', 'ts tm') +
+        oliva(100, 112, 2.2) + I.mosca(158, 82, 2.4, -120, false) + circ(128, 100, 3, 'fW sN w1') + txt(100, 190, 'mosca delle olive', 'tb tm') + txt(100, 203, 'punture triangolari', 'ts tm') +
+        H.frutto(270, 114, 34, 'fO') + I.mosca(316, 78, 2.4, -50, true) + circ(246, 104, 3, 'fW sN w1') + txt(270, 190, 'mosca mediterranea', 'tb tm') + txt(270, 203, 'ali con bande gialle', 'ts tm'));
+      o += g('2', txt(180, 20, 'la larva scava la polpa', 'tb tm') + txt(180, 36, 'il frutto si rovina, marcisce o cade', 'ts tm') +
+        ell(110, 112, 40, 56, 'fL2 sL2 w2') + ell(110, 112, 14, 32, 'fA o6') + path('M96,84 C116,96 90,116 112,130', 'nf sA w3') + ell(112, 132, 12, 4.2, 'fY sA w1') + circ(100, 132, 4, 'fY sA w1') +
+        txt(210, 80, 'larva', 'tb tm') + line(190, 86, 124, 128, 'sN w1') + txt(210, 112, 'polpa rosa:', 'ts tm') + txt(210, 125, 'galleria scura', 'ts tm') +
+        H.frutto(280, 128, 30, 'fO') + path('M262,126 q10,-8 20,2 q8,8 -4,18', 'nf sA w3') + txt(280, 178, 'frutto che marcisce', 'ts tm') +
+        txt(180, 206, 'la larva è dentro: da fuori si vede solo la puntura', 'tb tm'));
+      o += g('3', txt(180, 20, 'il ciclo', 'tb tm') + txt(180, 36, 'uovo e larva dentro il frutto, pupa fuori', 'ts tm') +
+        rect(8, 48, 82, 118, 'fW sN w1', 10) + txt(49, 64, 'uovo', 'tb tm') + ell(49, 110, 22, 28, 'fL2 sL2 w1') + circ(49, 100, 3, 'fW sN w1') + txt(49, 150, 'nel frutto', 'ts tm') +
+        rect(96, 48, 82, 118, 'fW sN w1', 10) + txt(137, 64, 'larva', 'tb tm') + ell(137, 110, 22, 28, 'fL2 sL2 w1') + path('M128,98 C142,104 128,116 142,124', 'nf sA w3') + txt(137, 150, 'si nutre di polpa', 'ts tm') +
+        rect(184, 48, 82, 118, 'fW sN w1', 10) + txt(225, 64, 'pupa', 'tb tm') + rect(196, 126, 58, 16, 'fA o6', 4) + I.pupa(225, 108, 1.5, 'fA') + txt(225, 154, 'fuori dal frutto', 'ts tm') +
+        rect(272, 48, 82, 118, 'fW sN w1', 10) + txt(313, 64, 'adulto', 'tb tm') + I.mosca(313, 108, 2.4, 0, true) + txt(313, 150, 'vola e depone', 'ts tm') +
+        arrow(90, 106, 96, 106, 'N') + arrow(178, 106, 184, 106, 'N') + arrow(266, 106, 272, 106, 'N') +
+        txt(180, 192, 'più generazioni all\'anno: i frutti si riattaccano di continuo', 'ts tm'));
+      o += g('4', txt(180, 20, 'come si riconoscono i danni', 'tb tm') +
+        rect(8, 38, 166, 128, 'fW sN w1', 10) + txt(91, 54, 'mosca delle olive', 'tb tm') + oliva(56, 108, 1.5) + path('M50,94 l6,-6 l6,6 z', 'fN o6') + oliva(126, 108, 1.5) + circ(130, 112, 5, 'fN') +
+        txt(56, 150, 'puntura', 'ts tm') + txt(56, 161, 'triangolare', 'ts tm') + txt(126, 150, 'foro di uscita', 'ts tm') + txt(126, 161, 'tondo', 'ts tm') +
+        rect(186, 38, 166, 128, 'fW sN w1', 10) + txt(269, 54, 'mosca mediterranea', 'tb tm') + H.frutto(224, 104, 22, 'fO') + H.frutto(272, 106, 20, 'fY') + H.frutto(318, 104, 18, 'fK') + txt(224, 144, 'pesche', 'ts tm') + txt(270, 144, 'agrumi', 'ts tm') + txt(318, 144, 'fichi', 'ts tm') + txt(269, 161, 'e cachi', 'ts tm') +
+        txt(180, 192, 'attacca centinaia di frutti e ortaggi diversi', 'tb tm') + txt(180, 208, 'i frutti cadono o non si vendono', 'ts tm'));
+      o += g('5', txt(180, 20, 'come si controllano', 'tb tm') +
+        rect(8, 38, 108, 124, 'fW sN w1', 10) + txt(62, 54, 'trappole', 'tb tm') + rect(34, 70, 56, 46, 'fY sN w2', 8) + I.mosca(62, 96, 1.5, 0, false) + txt(62, 134, 'alimentari o gialle', 'ts tm') + txt(62, 147, 'catturano gli adulti', 'ts tm') +
+        rect(126, 38, 108, 124, 'fW sN w1', 10) + txt(180, 54, 'campione di frutti', 'tb tm') + oliva(150, 100, 0.9) + oliva(180, 100, 0.9) + oliva(210, 100, 0.9) + path('M144,98 l6,-6 l6,6 z', 'fN o6') + txt(180, 134, 'si contano punture', 'ts tm') + txt(180, 147, 'e larve vive', 'ts tm') +
+        rect(244, 38, 108, 124, 'fK o8', 10) + txt(298, 60, 'il momento', 'tw tb tm') + txt(298, 82, 'alla schiusa delle uova,', 'tw ts tm') + txt(298, 95, 'prima che la larva', 'tw ts tm') + txt(298, 108, 'entri nel frutto', 'tw ts tm') + txt(298, 138, 'poi la larva è protetta', 'tw ts tm') +
+        txt(180, 190, 'la soglia è nel Disciplinare', 'tb tm') + txt(180, 206, 'contro gli adulti: trappole, esche, confusione sessuale', 'ts tm'));
+      return svg(o, S.mosche_frutta.etichetta);
+    }
+  };
+
 })(typeof window !== 'undefined' ? window : this);
