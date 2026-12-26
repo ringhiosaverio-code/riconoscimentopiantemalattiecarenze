@@ -113,6 +113,10 @@ Le foto mancanti sono state cercate su iNaturalist (`scripts/corsi_foto.py`): li
 
 I corsi si scrivono in `configs/corsi.yaml` (titoli, testi delle lezioni, regole per scegliere le specie: lettore, causa, ordine o famiglia, nome, coltura) e `scripts/corsi.py` li costruisce in `app/data/corsi.json` dalle foto del quiz (chiamato anche da `scripts/build_web.py`). La scelta dei corsi da consigliare è in `app/corsi.js` (`tests/test_corsi.py`).
 
+### Schemi animati: come agiscono i prodotti e come si capiscono malattie, insetti e carenze
+
+Dentro **Corsi** c'è la sezione **Schemi animati**: 17 «video-lezioni» a passi (disegni vettoriali che si animano, leggeri e senza rete; la voce italiana si accende solo se il telefono ne ha una). Spiegano in parole semplici come agiscono sulla pianta, sul fungo o sull'insetto i prodotti Gowan, Mormino e AIFAR (scudo di contatto, prodotti che entrano nella foglia, momento d'azione, triazoli, peronospora, elicitori e fosfonati, microrganismi alleati, insetticidi sul sistema nervoso, Bt, acaricidi, chelati del ferro, coadiuvanti, resistenza) e come funzionano ciclo delle malattie, stadi degli insetti, virus e carenze di elementi mobili o poco mobili. Ogni lezione ha testo breve, «da ricordare», domande di verifica con la spiegazione e le fonti aperte. Si trovano nell'elenco degli schemi, dentro ogni corso e con «Come agisce ▶» accanto ai prodotti della Difesa; si cerca anche per prodotto, sostanza o codice (`frac 3`, `irac 3a`). Testi in `configs/lezioni_*.yaml`, disegni in `app/lezioni_scene.js`, costruzione con `scripts/lezioni.py` (si aggiorna da sola con il controllo delle norme): vedi `docs/lezioni.md`.
+
 ## Consigli di difesa
 
 La scheda **Consigli** prepara una ricetta come farebbe un tecnico della difesa integrata. Si scelgono:

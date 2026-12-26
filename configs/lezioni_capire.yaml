@@ -1,0 +1,139 @@
+# Lezioni «Capire malattie, insetti e carenze»: schemi animati per i corsi di riconoscimento (ciclo di una malattia,
+# stadi degli insetti, virus, carenze). Stesso formato di configs/lezioni_prodotti.yaml; scripts/lezioni.py le unisce.
+# Le frasi che servono a distinguere ciò che si vede (dove compare il sintomo, quale stadio) sono quelle che il corso
+# di riconoscimento usa nelle sue schede.
+
+lezioni:
+  - id: ciclo_malattia
+    gruppo: capire
+    scena: ciclo_malattia
+    titolo: "Il ciclo di una malattia: perché la macchia è solo l'ultimo passo"
+    breve: "Pianta, patogeno, ambiente: come nasce una malattia e dove si può interrompere il ciclo."
+    passi:
+      - {titolo: "Servono tre cose insieme", testo: "Una malattia compare solo se ci sono insieme una pianta sensibile, un patogeno capace di infettarla e un ambiente adatto (umidità, temperatura). Se ne manca una, la malattia non parte."}
+      - {titolo: "L'inverno", testo: "Molti patogeni passano l'inverno nei residui: foglie cadute, rami infetti, frutti mummificati, oppure nel terreno. Aspettano la primavera."}
+      - {titolo: "Le prime infezioni", testo: "Con pioggia e rugiada le spore partono e infettano le foglie giovani: sono le infezioni primarie. Per entrare servono bagnatura e temperatura adatte."}
+      - {titolo: "L'incubazione", testo: "Dopo l'ingresso passa un po' di tempo senza segni: è l'incubazione, e la pianta sembra sana. Poi compaiono le macchie. Quando le vedi, l'infezione è partita da giorni."}
+      - {titolo: "Le nuove spore", testo: "Dalle macchie nascono nuove spore, che infettano altre foglie e altre piante: sono le infezioni secondarie. Nella stessa stagione il ciclo può ripetersi più volte."}
+      - {titolo: "Dove si interrompe", testo: "Si può intervenire in più punti: togliere i residui d'inverno, scegliere varietà meno sensibili, potare e irrigare in modo da evitare l'umido, trattare nel momento giusto, prima dell'infezione."}
+    semplice:
+      - "Pensa a un fuoco: servono combustibile (la pianta), un innesco (il patogeno) e aria (l'ambiente). Togli uno dei tre e il fuoco non parte."
+      - "Per questo le stesse foglie sane in un'annata asciutta restano sane e in un'annata piovosa si ammalano."
+    ricorda:
+      - "Il «triangolo della malattia»: pianta sensibile, patogeno, ambiente favorevole."
+      - "Quando vedi la macchia, l'infezione è già avvenuta da giorni: i trattamenti preventivi si pianificano guardando il meteo, non i sintomi."
+      - "Nell'app, la scheda di ogni malattia indica le fasi della coltura più a rischio e i mesi in cui si vede al Sud."
+    attenzione:
+      - "Il ciclo è diverso per ogni malattia: qui c'è lo schema generale, i dettagli sono nelle schede delle singole malattie."
+    fonti:
+      - {titolo: "The Epidemiology of Plant Virus Disease: Towards a New Synthesis (il «triangolo della malattia»: ospite sensibile, patogeno virulento, ambiente favorevole)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7764944/"}
+      - {titolo: "Corsi dell'app: schede delle malattie (ciclo, fasi a rischio)", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi_schede.yaml"}
+    verifica:
+      - domanda: "Vedi le prime macchie su una foglia. Quando è avvenuta l'infezione?"
+        opzioni: ["Qualche giorno prima, durante l'incubazione la pianta sembrava sana", "Proprio adesso", "Non c'è stata: le macchie nascono da sole"]
+        giusta: 0
+        perche: "Dopo l'ingresso del patogeno c'è un periodo di incubazione senza sintomi visibili."
+      - domanda: "Quale di queste NON è una delle tre condizioni per la malattia?"
+        opzioni: ["Una pianta sensibile", "Un patogeno", "Un trattore"]
+        giusta: 2
+        perche: "Servono pianta sensibile, patogeno e ambiente favorevole."
+
+  - id: metamorfosi
+    gruppo: capire
+    scena: metamorfosi
+    titolo: "Gli stadi degli insetti: dove fanno danno e come si riconoscono"
+    breve: "Metamorfosi incompleta e completa: uova, ninfe, larve, pupe, adulti."
+    passi:
+      - {titolo: "Prima strada: metamorfosi incompleta", testo: "Dall'uovo nasce una ninfa, che assomiglia già a un piccolo adulto e cresce per mute fino all'adulto. Succede ad afidi, cocciniglie, cicaline, cimici."}
+      - {titolo: "Seconda strada: metamorfosi completa", testo: "Dall'uovo nasce una larva molto diversa dall'adulto (bruco, verme, falsa lumaca). La larva si trasforma in pupa (o crisalide) e dalla pupa esce l'adulto. Succede a farfalle e falene, coleotteri, mosche, vespe."}
+      - {titolo: "Chi fa il danno", testo: "Negli insetti a metamorfosi incompleta pungono e succhiano la linfa sia le ninfe sia gli adulti. In quelli a metamorfosi completa il danno lo fa spesso la larva che rode (foglie, frutti, legno), e l'adulto si nutre in altro modo."}
+      - {titolo: "Il prodotto giusto allo stadio giusto", testo: "Alcuni prodotti agiscono solo su certi stadi: il Bt solo sulle larve dei lepidotteri che mangiano; alcuni acaricidi su uova e forme giovani. L'adulto che vola si cattura con le trappole."}
+      - {titolo: "Nei corsi, stadio per stadio", testo: "Nei corsi di riconoscimento di ogni insetto trovi la galleria per stadio: uova, larva, ninfa, pupa, adulto. Per riconoscere l'insetto guarda lo stadio che hai davanti."}
+    semplice:
+      - "Un bruco e una farfalla sono lo stesso animale in due momenti: il bruco mangia la foglia, la farfalla vola e depone le uova. Un afide giovane e un afide adulto, invece, fanno lo stesso mestiere: pungono e succhiano."
+      - "La limacina del pero è un esempio di larva di vespa (un imenottero) che sembra una piccola lumaca e rode la pagina superiore delle foglie."
+    ricorda:
+      - "Incompleta: uovo, ninfa, adulto. Completa: uovo, larva, pupa, adulto."
+      - "Il danno spesso lo fa uno stadio solo: capire quale aiuta a scegliere quando intervenire."
+      - "Gli acari non sono insetti: hanno uovo, larva e ninfe, poi adulto (lezione sugli acaricidi)."
+    attenzione:
+      - "Gli schemi sono generali: ogni specie ha i suoi tempi e le sue piante ospiti, che trovi nei corsi."
+    fonti:
+      - {titolo: "The evolution of insect metamorphosis: a developmental and endocrine view (stadi degli insetti emimetaboli e olometaboli)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6711285/"}
+      - {titolo: "Corsi dell'app: stadi di insetti e acari", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+    verifica:
+      - domanda: "Quale di questi insetti ha una pupa nel suo sviluppo?"
+        opzioni: ["Un afide", "Una tignola (farfalla)", "Una cocciniglia"]
+        giusta: 1
+        perche: "Le farfalle e le falene hanno metamorfosi completa: uovo, larva, pupa, adulto."
+      - domanda: "In un afide, quali stadi pungono e succhiano la linfa?"
+        opzioni: ["Solo gli adulti", "Sia le ninfe sia gli adulti", "Solo la pupa"]
+        giusta: 1
+        perche: "Metamorfosi incompleta: ninfe e adulti hanno lo stesso modo di nutrirsi."
+
+  - id: virus
+    gruppo: capire
+    scena: virus
+    titolo: "I virus delle piante: come arrivano e perché non si curano"
+    breve: "Vettori, materiale infetto, attrezzi: come si trasmettono e cosa si può fare davvero."
+    passi:
+      - {titolo: "Un virus non è un fungo", testo: "I virus sono particelle piccolissime che usano le cellule della pianta per riprodursi. Non fanno muffe né spore visibili: i segni sono mosaici, accartocciamenti, deformazioni, nanismo."}
+      - {titolo: "Il vettore", testo: "Molti virus viaggiano con insetti che pungono e succhiano la linfa (afidi, mosche bianche, tripidi, cicaline). L'insetto punge una pianta malata e si porta dietro il virus."}
+      - {titolo: "La puntura", testo: "Quando punge una pianta sana per nutrirsi, la infetta. A volte basta una puntura breve (trasmissione non persistente); altre volte il virus passa prima dentro l'insetto e vi resta (trasmissione circolativa)."}
+      - {titolo: "Altre strade", testo: "Il virus passa anche con il materiale di moltiplicazione (talee, marze, portainnesti), con alcuni semi, con gli attrezzi da taglio e con le piante infestanti che lo ospitano."}
+      - {titolo: "Cosa si può fare", testo: "Non esistono prodotti che curano un virus: i fungicidi non servono. Si previene: materiale certificato, eliminare le piante infette, controllare i vettori, pulire gli attrezzi. La conferma sicura si fa in laboratorio."}
+    semplice:
+      - "Il virus è come un file difettoso che la pianta copia di continuo: si può solo evitare che arrivi e che passi da una pianta all'altra."
+      - "Per questo l'app, quando sospetta un virus, ti consiglia il laboratorio e di non perdere tempo con i fungicidi."
+    ricorda:
+      - "Nessun prodotto cura un virus."
+      - "Il vettore va controllato prima che arrivi: spesso l'insetto è presente anche con pochi individui."
+      - "Mosaici e accartocciamenti possono avere altre cause (carenze, erbicidi, acari): il laboratorio dà la risposta sicura."
+    attenzione:
+      - "Per la segnalazione di organismi nocivi da quarantena segui le indicazioni del Servizio fitosanitario regionale."
+    fonti:
+      - {titolo: "Plant Virus-Insect Vector Interactions: Current and Potential Future Research Directions (trasmissione non persistente e circolativa)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5127017/"}
+      - {titolo: "The Epidemiology of Plant Virus Disease: Towards a New Synthesis", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7764944/"}
+    verifica:
+      - domanda: "Una pianta ha un mosaico da virus. Cosa serve?"
+        opzioni: ["Un fungicida sistemico", "Eliminare la pianta infetta, controllare il vettore e confermare in laboratorio", "Più acqua"]
+        giusta: 1
+        perche: "Non esistono prodotti che curano un virus: si previene la diffusione."
+      - domanda: "Quale di questi può trasmettere un virus?"
+        opzioni: ["Un afide che punge", "Una goccia di rugiada", "Il vento da solo"]
+        giusta: 0
+        perche: "Gli insetti che succhiano la linfa sono i vettori più comuni."
+
+  - id: carenze_mobili
+    gruppo: capire
+    scena: carenze_mobili
+    titolo: "Carenze: foglie vecchie o foglie giovani?"
+    breve: "Dove compare il sintomo dice quale elemento manca: elementi mobili e poco mobili."
+    passi:
+      - {titolo: "Una pianta in piedi", testo: "Le foglie più vecchie stanno in basso, le più giovani in alto. I nutrienti arrivano dalle radici con l'acqua, nello xilema, verso tutte le foglie."}
+      - {titolo: "Elementi mobili", testo: "Azoto, fosforo, potassio e magnesio si spostano nella pianta. Quando ne mancano, la pianta li toglie dalle foglie vecchie e li manda alle giovani: il sintomo compare prima sulle foglie vecchie, in basso."}
+      - {titolo: "Elementi poco mobili", testo: "Calcio, ferro, boro (e di solito anche zinco e manganese) si spostano poco: una volta nella foglia ci restano. Se mancano, il sintomo compare sulle foglie giovani, sugli apici e sui frutti."}
+      - {titolo: "Il caso del calcio", testo: "Il calcio sale solo con la traspirazione e non si sposta nel floema: i frutti, che traspirano poco, ne ricevono poco. Disturbi come il marciume apicale e il butteratura amara sono legati anche al calcio, ma le cause sono varie e non del tutto chiarite."}
+      - {titolo: "Cosa guardare e cosa fare", testo: "Guarda dove compare il sintomo, vecchie o giovani, per restringere le ipotesi. Poi conferma con l'analisi del terreno o delle foglie, come chiede il Disciplinare, e solo dopo scegli il concime."}
+    semplice:
+      - "Se la dispensa (la foglia) è vuota, la pianta può portare via il cibo dalle foglie vecchie e darlo alle nuove, ma solo per gli elementi che sa spostare."
+      - "L'ingiallimento di una foglia giovane con le nervature verdi fa pensare al ferro; quello di una foglia vecchia, all'azoto o al magnesio. Ma sintomi simili hanno anche altre cause: acqua, radici, erbicidi, virus."
+    ricorda:
+      - "Vecchie: azoto, fosforo, potassio, magnesio. Giovani e frutti: calcio, ferro, boro, spesso zinco e manganese."
+      - "Il sintomo da solo non basta: conta l'analisi (terreno o foglie) prima del concime."
+      - "I concimi Mormino e AIFAR dell'app sono collegati a ogni carenza, con dosi e avvertenze del produttore."
+    attenzione:
+      - "Le concimazioni seguono il piano basato sulle analisi, come chiede il Disciplinare."
+    fonti:
+      - {titolo: "Current Understandings on Magnesium Deficiency and Future Outlooks for Sustainable Agriculture (il magnesio si rimobilizza: sintomi prima sulle foglie vecchie)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7917752/"}
+      - {titolo: "Is calcium deficiency the real cause of bitter pit? A review (calcio: xylem e traspirazione; non è mobile nel floema)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11228315/"}
+      - {titolo: "The multidimensional regulation roles and mechanisms of calcium in fruit quality", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13446630/"}
+    verifica:
+      - domanda: "Foglie giovani gialle con le nervature verdi. Quale elemento sospetti prima?"
+        opzioni: ["Ferro", "Azoto", "Potassio"]
+        giusta: 0
+        perche: "Il ferro si sposta poco: il sintomo è sulle foglie giovani, con le nervature che restano verdi."
+      - domanda: "Il magnesio manca. Dove compare prima il sintomo?"
+        opzioni: ["Sulle foglie vecchie", "Sulle foglie giovani", "Sui frutti"]
+        giusta: 0
+        perche: "Il magnesio si rimobilizza: la pianta lo toglie dalle foglie vecchie."

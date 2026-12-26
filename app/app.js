@@ -222,8 +222,10 @@
   }
 
   // ------------------------------------------------------------------ schede
-  var TABS = ['reader', 'consigli', 'calendario', 'quiz', 'corsi', 'tank', 'info'];
+  var TABS = ['reader', 'consigli', 'calendario', 'quiz', 'corsi', 'tank', 'info'], tabAttiva = 'reader';
   function showTab(name) {
+    tabAttiva = name;
+    if (name !== 'corsi' && window.Lezioni) Lezioni.ferma();
     TABS.forEach(function (t) {
       $('tab-' + t).hidden = t !== name;
       $('t-' + t).setAttribute('aria-selected', String(t === name));
@@ -1279,7 +1281,7 @@
         var prodHtml = function (name) {
           var g = byP[name], u = g.p, dose = [u.dose_ha, u.dose_hl].filter(Boolean).join(' · ') || 'vedi etichetta';
           var x = '<div class="prod"><p><strong><a href="' + esc(u.pagina) + '" target="_blank" rel="noopener">' + esc(name) + '</a></strong> — ' + esc(u.composizione || '') +
-            '<br>Dose: ' + esc(dose) + '; intervallo di sicurezza: ' + esc(u.intervallo_sicurezza || '-') + '</p>';
+            '<br>Dose: ' + esc(dose) + '; intervallo di sicurezza: ' + esc(u.intervallo_sicurezza || '-') + (lezOk() ? Lezioni.linkProdotto(DATA.lezioni, name) : '') + '</p>';
           var pi = (D.prodotti_info || {})[name] || {};
           x += '<details><summary>Usi registrati, epoche, note e miscele (' + g.rows.length + ')</summary>';
           if (pi.compatibilita) x += '<p><strong>Miscele, dall\'etichetta:</strong> ' + esc(pi.compatibilita) + '</p>';
@@ -2866,6 +2868,65 @@
     return d;
   });
   corsiReady.catch(function () { DATA.corsi = null; });
+
+  // ------------------------------------------------------------------ schemi animati (lezioni)
+  // Come agiscono i prodotti e come si capiscono malattie, insetti e carenze: app/data/lezioni.json (da configs/lezioni_*.yaml
+  // con scripts/lezioni.py), disegni e comandi in app/lezioni.js. Quali lezioni hai già visto resta solo su questo telefono.
+  var LEZ_KEY = 'plantcare-lezioni-viste', lzAperta = null;
+  var lezReady = getJSON('lezioni.json').then(function (d) { DATA.lezioni = d; return d; });
+  lezReady.catch(function () { DATA.lezioni = null; });
+  function lezOk() { return !!(window.Lezioni && DATA.lezioni); }  // anche se un file non si carica, il resto dell'app va avanti
+  function lezViste() { try { return JSON.parse(localStorage.getItem(LEZ_KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function lezSegna(l) { var v = lezViste(); v[l.id] = 1; try { localStorage.setItem(LEZ_KEY, JSON.stringify(v)); } catch (e) { /* senza memoria si va avanti */ } }
+  function apriLezione(id, da) {
+    lzAperta = { id: id, da: da || null, tab: tabAttiva === 'corsi' ? null : tabAttiva };
+    if ($('tab-corsi').hidden) showTab('corsi'); else initCorsi();
+  }
+  function collegaLezioni(box, da) {
+    Array.prototype.forEach.call(box.querySelectorAll('[data-lz]'), function (b) {
+      b.addEventListener('click', function () { apriLezione(b.getAttribute('data-lz'), da); });
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.go-lez');
+    if (a) { e.preventDefault(); apriLezione(a.getAttribute('data-lz'), null); }
+  });
+  // le tre viste della scheda Corsi: elenco (con gli schemi), un corso, una lezione animata
+  function vistaCorsi(v) {
+    $('co-cons').hidden = $('co-lista').hidden = $('co-schemi').hidden = v !== 'lista';
+    $('co-corso').hidden = v !== 'corso'; $('co-lezione').hidden = v !== 'lezione';
+    if (v !== 'lezione' && window.Lezioni) Lezioni.ferma();
+  }
+  function renderSchemi() {
+    var box = $('co-schemi'), forn = null;
+    if (!lezOk()) { box.hidden = true; return; }
+    box.innerHTML = Lezioni.htmlHub(DATA.lezioni, lezViste());
+    collegaLezioni(box, null);
+    var cerca = function () {
+      $('lz-risultati').innerHTML = Lezioni.htmlRisultati(DATA.lezioni, $('lz-cerca').value, forn);
+      collegaLezioni($('lz-risultati'), null);
+    };
+    $('lz-cerca').addEventListener('input', cerca);
+    Array.prototype.forEach.call(box.querySelectorAll('.lz-forn'), function (b) {
+      b.addEventListener('click', function () {
+        var f = b.getAttribute('data-f'); forn = forn === f ? null : f;
+        Array.prototype.forEach.call(box.querySelectorAll('.lz-forn'), function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-f') === forn)); });
+        cerca();
+      });
+    });
+  }
+  function renderLezione() {
+    var l = Lezioni.lezioneDa(DATA.lezioni, lzAperta.id), da = lzAperta.da && corsoDa(lzAperta.da), tab = !da && lzAperta.tab;
+    vistaCorsi('lezione');
+    Lezioni.apriPagina($('co-lezione'), l, DATA.lezioni, { indietro: da ? 'Torna al corso «' + da.titolo + '»' : (tab ? 'Indietro' : 'Tutti i corsi'), alFinale: lezSegna });
+    $('lz-back').addEventListener('click', function () {
+      lzAperta = null; Lezioni.ferma();
+      if (da) coAperto = { id: da.id, lezione: null };
+      if (tab) showTab(tab); else initCorsi();
+      window.scrollTo(0, 0);
+    });
+    window.scrollTo(0, 0);
+  }
   function corsoDa(id) { return DATA.corsi ? DATA.corsi.corsi.filter(function (c) { return c.id === id; })[0] || null : null; }
   var nomeK = function (k) { var i = k.indexOf('|'); return nameOf(k.slice(0, i), k.slice(i + 1)); };
   var creditoDi = null;
@@ -2874,7 +2935,11 @@
     return creditoDi[img] || '';
   }
   function initCorsi() {
-    corsiReady.then(function () { return ready; }).then(function () {
+    Promise.all([corsiReady, lezReady.catch(function () { return null; })]).then(function () { return ready; }).then(function () {
+      if (lzAperta) {
+        if (lezOk() && Lezioni.lezioneDa(DATA.lezioni, lzAperta.id)) { renderLezione(); return; }
+        lzAperta = null;
+      }
       if (coAperto && corsoDa(coAperto.id)) renderCorso(coAperto.id, coAperto.lezione); else { coAperto = null; renderCorsi(); }
     }, function () { $('co-top').textContent = 'Corsi non disponibili: ricarica la pagina.'; });
   }
@@ -2906,7 +2971,7 @@
   }
   function renderCorsi() {
     var C = DATA.corsi.corsi, st = storicoCorsi(), n = Corsi.risposte(st), cons = Corsi.consigliati(C, st, 3), h;
-    $('co-cons').hidden = $('co-lista').hidden = false; $('co-corso').hidden = true;
+    vistaCorsi('lista'); renderSchemi();
     if (!n) h = '<p>Non hai ancora risposto al quiz. Fai qualche domanda: qui compariranno i corsi da seguire in base alle risposte sbagliate.</p>' +
       '<div class="row"><button type="button" id="co-vai">Vai al quiz</button></div>';
     else if (!cons.length) h = '<p class="ok"><strong>Niente da ripassare.</strong> Su ' + n + ' risposte al quiz hai già rimediato a tutti gli errori. Prova un\'altra categoria del quiz o segui un corso qui sotto.</p>';
@@ -2956,9 +3021,11 @@
         return '<div class="coppia"><p><strong>' + esc(nomeK(lab[p.a])) + '</strong> o <strong>' + esc(nomeK(lab[p.b])) + '</strong>?</p><p class="muted">' + esc(p.tip) + '</p></div>';
       }).join('');
     }
+    if (lezOk()) h += Lezioni.htmlCollegate(DATA.lezioni, c.id, lezViste());
     h += '<div class="row"><button type="button" id="co-quiz">Esercitati: quiz solo su questo corso</button></div>';
     $('co-corso').innerHTML = h;
-    $('co-cons').hidden = $('co-lista').hidden = true; $('co-corso').hidden = false;
+    vistaCorsi('corso');
+    if (lezOk()) collegaLezioni($('co-corso'), c.id);
     $('co-back').addEventListener('click', function () { coAperto = null; renderCorsi(); window.scrollTo(0, 0); });
     $('co-quiz').addEventListener('click', function () { $('q-cat').value = 'corso:' + c.id; showTab('quiz'); nextQuestion(); });
     Array.prototype.forEach.call($('co-corso').querySelectorAll('[data-cls]'), function (f) {

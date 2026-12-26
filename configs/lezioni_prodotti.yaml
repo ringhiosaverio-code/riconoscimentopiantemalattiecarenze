@@ -1,0 +1,478 @@
+# Lezioni su come agiscono i prodotti e i principi attivi (Gowan, Mormino, AIFAR): scripts/lezioni.py le unisce a
+# configs/lezioni_capire.yaml e ai dati dei prodotti (app/data/catalogo.json) e scrive app/data/lezioni.json.
+# Gli schemi animati (app/lezioni.js) hanno un numero fisso di passi: "passi" qui sotto deve averne lo stesso numero
+# (lo controlla tests/test_lezioni.py).
+#
+# Come sono scritte: parole semplici, frasi corte. I codici (FRAC per i fungicidi, IRAC per insetticidi e acaricidi)
+# e le frasi sulle etichette vengono dai dati dei prodotti (catalogo.json); i meccanismi dalle classificazioni FRAC e
+# IRAC e da articoli ad accesso aperto, indicati in "fonti" di ogni lezione. Quello che le fonti non dicono, qui non c'è:
+# dove il meccanismo non è chiarito lo si scrive.
+#
+# Regole per collegare i prodotti alle lezioni (vedi scripts/lezioni.py): per codice FRAC/IRAC, per parole
+# dell'azione (contatto, sistemica...) e per tipo di prodotto.
+
+versione: "2026-12-26"
+
+avvertenza: >-
+  Schemi semplificati per capire come funzionano i prodotti. Dosi, epoche, intervalli di sicurezza, colture e
+  limiti di impiego sono solo quelli dell'etichetta autorizzata e del Disciplinare: prevalgono sempre.
+
+gruppi:
+  - id: prodotti
+    titolo: "Come agiscono i prodotti"
+    breve: "Schemi animati su fungicidi, insetticidi, acaricidi, concimi e coadiuvanti: cosa fanno alla pianta, al fungo o all'insetto."
+  - id: capire
+    titolo: "Capire malattie, insetti e carenze"
+    breve: "Schemi animati sul ciclo delle malattie, sugli stadi degli insetti, sui virus e sulle carenze: servono a scegliere cosa guardare e quando intervenire."
+
+# Parole dell'azione dei prodotti (campo "azione" del catalogo), in parole semplici.
+parole:
+  contatto: "resta sulla superficie e agisce dove tocca: conta la copertura"
+  preventiva: "va messo prima dell'infezione: protegge, non guarisce"
+  curativa: "può fermare un'infezione già partita, entro il tempo scritto in etichetta"
+  eradicante: "secondo l'etichetta agisce anche su infezioni già avanzate"
+  bloccante: "secondo l'etichetta ferma lo sviluppo della malattia dopo l'infezione"
+  sistemica: "entra nella pianta e si muove nei vasi"
+  locosistemica: "entra nei tessuti ma resta vicino al punto di arrivo"
+  citotropica: "penetra negli strati superficiali della foglia e vi resta: resiste meglio alla pioggia"
+  translaminare: "attraversa la foglia da una pagina all'altra"
+  penetrante: "entra negli strati superficiali della foglia"
+  multisito: "colpisce tanti punti della cellula insieme: la resistenza è rara"
+  copertura: "forma un velo protettivo sulla foglia"
+  elicitore: "non uccide il patogeno: avvisa la pianta, che rinforza le sue difese"
+  antagonista: "è un microrganismo utile che compete con il patogeno o lo parassita"
+  ingestione: "agisce solo se l'insetto mangia la parte trattata"
+  larvicida: "colpisce le larve"
+  ovicida: "colpisce le uova"
+  adulticida: "colpisce gli adulti"
+  abbattente: "effetto rapido: l'insetto cade presto"
+  persistente: "resta attivo più a lungo sulla foglia"
+  selettivo: "colpisce solo certi gruppi di organismi, come scrive l'etichetta"
+  coadiuvante: "non difende la pianta: aiuta gli altri prodotti a bagnare, attaccarsi e non fare schiuma"
+
+lezioni:
+  - id: scudo
+    gruppo: prodotti
+    scena: scudo
+    titolo: "Rame, zolfo e folpet: lo scudo sulla foglia"
+    breve: "Prodotti di contatto e multisito: coprono la foglia e fermano la spora prima che entri."
+    passi:
+      - {titolo: "Le spore arrivano", testo: "Nell'aria e nella pioggia ci sono le spore dei funghi e le cellule dei batteri. Una foglia non trattata è scoperta: la spora si posa e può germinare."}
+      - {titolo: "Il trattamento fa lo scudo", testo: "Le gocce bagnano la foglia e, asciugando, lasciano un velo sottilissimo che contiene rame (oppure zolfo, oppure folpet). Più la copertura è uniforme, meglio funziona."}
+      - {titolo: "La spora si ferma", testo: "Una spora che si posa sul velo tocca il prodotto. Il rame libera ioni che colpiscono tanti punti della cellula insieme: la spora non germina e non riesce a entrare. Si chiama azione multisito."}
+      - {titolo: "Pioggia e foglie nuove", testo: "La pioggia porta via una parte del velo e le foglie nate dopo il trattamento sono scoperte. Per questo i prodotti di contatto si ripetono, con il calendario e le dosi dell'etichetta."}
+      - {titolo: "Perché la resistenza è rara", testo: "Per resistere il fungo dovrebbe cambiare molti bersagli insieme, ed è molto difficile. Per questo i multisito (codici FRAC che iniziano con M) sono il compagno ideale dei prodotti che colpiscono un solo bersaglio."}
+    semplice:
+      - "Pensa a un impermeabile: protegge solo dove lo indossi e non asciuga chi è già bagnato. Rame, zolfo e folpet lavorano così: proteggono la foglia prima che la spora entri."
+      - "Il rame agisce su funghi, peronospora (che non è un fungo vero) e batteri. Lo zolfo è il prodotto classico contro l'oidio: oltre che per contatto agisce anche per i suoi vapori, ed è un multisito come il rame. Il folpet è un multisito di sintesi (gruppo M04)."
+    ricorda:
+      - "Contatto vuol dire copertura: dove la goccia non arriva il prodotto non lavora."
+      - "È un prodotto preventivo: si mette prima dell'infezione, non dopo i sintomi."
+      - "Il rame non si degrada e si accumula nel terreno: per i prodotti rameici il Disciplinare fissa 28 kg/ha in 7 anni (media di 4 kg/ha all'anno). L'app tiene il conto nella sezione Botte."
+      - "Con il caldo forte lo zolfo può bruciare le foglie: rispetta le avvertenze dell'etichetta."
+    attenzione:
+      - "Il rame ha un limite annuale di impiego e i prodotti si ripetono secondo il calendario: non aumentare le dosi."
+    fonti:
+      - {titolo: "Grapevine Powdery Mildew: Fungicides for Its Management (tabella dei gruppi FRAC: zolfo M02, multisito)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8307186/"}
+      - {titolo: "Etichette dei prodotti (frasi riportate nelle schede dei prodotti)", url: "https://gowanitalia.it/"}
+    verifica:
+      - domanda: "Una spora si posa su una foglia trattata ieri con rame. Cosa succede?"
+        opzioni: ["Il rame la raggiunge dentro la foglia e la uccide", "Tocca il velo di rame e non riesce a germinare", "Non succede nulla: il rame agisce solo dopo i sintomi"]
+        giusta: 1
+        perche: "Il rame è un prodotto di contatto e preventivo: lavora sulla superficie, prima che la spora entri."
+      - domanda: "Dopo una pioggia forte e prolungata, cosa è cambiato per un trattamento di contatto?"
+        opzioni: ["Una parte del velo è stata dilavata: la copertura è ridotta", "Il prodotto è entrato nella pianta ed è più forte", "Non cambia nulla"]
+        giusta: 0
+        perche: "Il prodotto di contatto resta fuori: la pioggia lo può portare via, e le foglie nuove non sono coperte."
+
+  - id: movimento
+    gruppo: prodotti
+    scena: movimento
+    titolo: "Dove va il prodotto: contatto, translaminare, sistemico"
+    breve: "Dentro una foglia: chi resta fuori, chi la attraversa, chi sale o scende nei vasi."
+    passi:
+      - {titolo: "La foglia in sezione", testo: "Sopra c'è la pagina superiore, sotto quella inferiore. Dentro corrono i vasi: lo xilema porta acqua e sali verso l'alto, il floema porta gli zuccheri verso il basso e verso i frutti."}
+      - {titolo: "Contatto", testo: "Il prodotto di contatto resta sulla superficie. Protegge solo dove arriva la goccia: la pagina inferiore e le foglie nuove restano scoperte."}
+      - {titolo: "Translaminare e citotropico", testo: "Il translaminare attraversa la foglia e protegge anche la pagina che non è stata bagnata. Il citotropico penetra negli strati superficiali e vi resta: resiste meglio alla pioggia."}
+      - {titolo: "Sistemico", testo: "Il sistemico entra nei vasi e sale con l'acqua: può arrivare anche alle foglie nuove. Il locosistemico entra ma resta vicino al punto di arrivo."}
+      - {titolo: "Su e giù: ambimobile", testo: "Alcuni prodotti, come i fosfonati, si muovono sia verso l'alto (xilema) sia verso il basso (floema): dalla foglia possono arrivare al colletto e alle radici."}
+    semplice:
+      - "Come si muove un prodotto spiega perché alcuni vanno bagnati bene e altri no. Un prodotto di contatto vuole una bagnatura perfetta. Un sistemico si distribuisce da solo, ma entra nella pianta solo nei limiti e nei tempi indicati in etichetta."
+      - "Nelle schede dei prodotti l'app usa le parole dell'etichetta: contatto, citotropico, translaminare, sistemico, locosistemico."
+    ricorda:
+      - "Contatto: copertura perfetta. Translaminare: passa da una pagina all'altra. Sistemico: sale nella pianta."
+      - "Sistemico non vuol dire «cura tutto»: guarda se l'etichetta lo dice preventivo, curativo o anche eradicante."
+      - "Come si muove un prodotto non dice se è preventivo o curativo: lo dice l'etichetta."
+    attenzione:
+      - "Le parole «sistemico», «citotropico», «translaminare» descrivono dove va il prodotto, non quanto è efficace. L'efficacia dipende dal bersaglio, dalla dose e dal momento."
+    fonti:
+      - {titolo: "Fosfonati: movimento in xilema e floema (articolo ad accesso aperto sul fosfito)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8281016/"}
+      - {titolo: "Etichette dei prodotti Gowan (frasi sull'azione)", url: "https://gowanitalia.it/"}
+    verifica:
+      - domanda: "Vuoi proteggere anche la pagina inferiore della foglia senza bagnarla. Quale azione cerchi?"
+        opzioni: ["Solo contatto", "Translaminare", "Eradicante"]
+        giusta: 1
+        perche: "Il translaminare attraversa la foglia e raggiunge anche la pagina che la goccia non ha toccato."
+      - domanda: "Che cosa vuol dire che un prodotto è ambimobile?"
+        opzioni: ["Si muove nella pianta sia verso l'alto sia verso il basso", "Funziona sia con il caldo sia con il freddo", "Agisce sia sui funghi sia sugli insetti"]
+        giusta: 0
+        perche: "Ambimobile: xilema (su) e floema (giù). È il caso dei fosfonati."
+
+  - id: quando
+    gruppo: prodotti
+    scena: quando
+    titolo: "Prima, durante o dopo l'infezione: quando agisce un prodotto"
+    breve: "Preventivo, curativo, eradicante: in quale momento della malattia ognuno può funzionare."
+    passi:
+      - {titolo: "La storia di un'infezione", testo: "La spora arriva sulla foglia, germina, entra nei tessuti, resta nascosta per un po' (incubazione, la pianta sembra sana), poi compaiono le macchie e infine nascono nuove spore."}
+      - {titolo: "Prima: preventivi e di contatto", testo: "I prodotti preventivi e di contatto agiscono sulla spora o sul germe, prima che entrino. Vanno messi prima dell'infezione, di solito prima di una pioggia o di una bagnatura lunga."}
+      - {titolo: "Dopo l'ingresso: curativi e bloccanti", testo: "Alcuni prodotti, soprattutto sistemici, raggiungono il fungo già entrato. Funzionano solo per un tempo limitato dopo l'infezione: quanto, lo dice l'etichetta. Dopo, la finestra si chiude."}
+      - {titolo: "Con le macchie: eradicanti", testo: "Quando le macchie ci sono già, pochi prodotti agiscono, e solo se l'etichetta li indica anche eradicanti. Le macchie già formate non spariscono: si evita che la malattia si estenda."}
+      - {titolo: "Il tempo conta quanto il prodotto", testo: "Più si aspetta, meno prodotti funzionano e più foglie sono perse. Il «quando» è importante quanto il «cosa»: per questo l'app guarda il calendario e le condizioni."}
+    semplice:
+      - "Un impermeabile (preventivo) si indossa prima della pioggia. Una medicina (curativo) si prende nei primi giorni. Dopo che la malattia è avanzata si può solo evitare che peggiori."
+      - "Il tempo utile per un prodotto curativo non è uguale per tutti: sta nell'etichetta di quel prodotto."
+    ricorda:
+      - "Preventivo: prima. Curativo o bloccante: poco dopo l'infezione, nei tempi di etichetta. Eradicante: anche su infezione avanzata, se l'etichetta lo scrive."
+      - "Nessun prodotto fa tornare verdi le macchie già formate."
+      - "Se non sai quando è avvenuta l'infezione, tratta come se fosse un trattamento preventivo e guarda i consigli dell'app."
+    attenzione:
+      - "I tempi di azione curativa e gli intervalli sono solo quelli dell'etichetta: non vanno estesi."
+    fonti:
+      - {titolo: "Etichette dei prodotti Gowan (preventiva, curativa, eradicante, bloccante)", url: "https://gowanitalia.it/"}
+      - {titolo: "Fosfonati: ottimi se preventivi, scarsi dopo l'infezione (Penn State Extension)", url: "https://extension.psu.edu/understanding-the-phosphonate-products"}
+    verifica:
+      - domanda: "Le macchie sono già comparse. Cosa puoi aspettarti da un prodotto curativo?"
+        opzioni: ["Che le macchie spariscano", "Che fermi la malattia solo se l'etichetta lo permette a questo stadio", "Niente: i prodotti non agiscono mai dopo l'infezione"]
+        giusta: 1
+        perche: "Le macchie già formate restano. Solo alcuni prodotti, se l'etichetta lo scrive, frenano la malattia a questo punto."
+      - domanda: "Quando si mette di solito un prodotto preventivo?"
+        opzioni: ["Prima dell'infezione, ad esempio prima della pioggia", "Appena si vedono le macchie", "Solo a fine stagione"]
+        giusta: 0
+        perche: "Il preventivo protegge: deve essere già sulla foglia quando arriva la spora."
+
+  - id: funghi_veri
+    gruppo: prodotti
+    scena: funghi_veri
+    titolo: "Contro i funghi veri: la membrana e la punta della ifa"
+    breve: "Triazoli, spiroxamina e metrafenone: due punti deboli di oidio, ticchiolatura e ruggini."
+    passi:
+      - {titolo: "Le membrane dei funghi", testo: "Ogni cellula è avvolta da una membrana. Nei funghi veri (oidio, ticchiolatura, ruggini) un mattone importante della membrana è l'ergosterolo, che la cellula fabbrica da sola."}
+      - {titolo: "La fabbrica", testo: "L'ergosterolo si costruisce in più passaggi, ognuno fatto da un enzima. Uno di questi enzimi, la C14-demetilasi, è il bersaglio dei triazoli (gruppo FRAC 3: tetraconazolo, penconazolo, tebuconazolo)."}
+      - {titolo: "Il blocco", testo: "Il triazolo si attacca all'enzima e la fabbrica si ferma. La spiroxamina (gruppo FRAC 5) fa lo stesso lavoro ma colpisce altri due enzimi della stessa catena."}
+      - {titolo: "Membrana difettosa", testo: "Senza i mattoni giusti la membrana non regge: la cellula non cresce più e il fungo si ferma. Questi prodotti sono sistemici: arrivano dentro i tessuti dove il fungo si sta sviluppando."}
+      - {titolo: "Un altro punto debole: la punta", testo: "Il metrafenone (gruppo FRAC 50, antioidico) agisce in un altro modo: interferisce con l'organizzazione della punta della ifa, che si deforma e smette di allungarsi. Il bersaglio esatto non è del tutto chiarito."}
+    semplice:
+      - "Pensa ai mattoni di un muro: se manca un tipo di mattone il muro non si regge. I triazoli e la spiroxamina tolgono all'oidio, alla ticchiolatura e alle ruggini i mattoni della loro membrana."
+      - "Questi prodotti non sono la scelta per la peronospora: la peronospora è un oomicete e non ha l'ergosterolo come i funghi veri. Per lei servono altri prodotti (lezione sulla peronospora)."
+    ricorda:
+      - "Triazoli (FRAC 3) e spiroxamina (FRAC 5): bloccano la fabbrica dell'ergosterolo, in punti diversi."
+      - "Il metrafenone (FRAC 50) è un'altra famiglia: l'etichetta di Nabucco lo descrive come fungicida antioidico."
+      - "Usati sempre gli stessi, il fungo si abitua: si alterna fra famiglie diverse (lezione «Alternare i gruppi»)."
+    attenzione:
+      - "Il gruppo FRAC 3 ha numerosi prodotti: alternare tra famiglie diverse conta più del nome del prodotto. Leggi sempre il codice in etichetta."
+    fonti:
+      - {titolo: "Grapevine Powdery Mildew: Fungicides for Its Management (FRAC 3 e 5; amine; FRAC 50)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8307186/"}
+      - {titolo: "Fungicide Resistance in Powdery Mildew Fungi (metrafenone e actina)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7564317/"}
+      - {titolo: "Azole Use in Agriculture, Horticulture, and Wood Preservation (CYP51, ergosterolo non negli oomiceti)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8453013/"}
+    verifica:
+      - domanda: "Quale pezzo della cellula del fungo colpisce un triazolo?"
+        opzioni: ["La produzione dell'ergosterolo, mattone della membrana", "Il DNA dentro il nucleo", "La parete esterna di cellulosa"]
+        giusta: 0
+        perche: "I triazoli bloccano un enzima (C14-demetilasi) della fabbrica dell'ergosterolo."
+      - domanda: "Perché un triazolo non è la scelta giusta contro la peronospora?"
+        opzioni: ["Perché è troppo costoso", "Perché la peronospora non è un fungo vero e non ha l'ergosterolo come bersaglio", "Perché agisce solo di notte"]
+        giusta: 1
+        perche: "La peronospora è un oomicete: l'ergosterolo non è il suo sterolo principale, quindi i triazoli non sono la scelta."
+
+  - id: peronospora
+    gruppo: prodotti
+    scena: peronospora
+    titolo: "Contro la peronospora: tre bersagli e un partner multisito"
+    breve: "Fenilammidi, zoxamide, amisulbrom, cimoxanil: dove colpiscono la peronospora."
+    passi:
+      - {titolo: "Non è un fungo vero", testo: "La peronospora è un oomicete: assomiglia a un fungo ma è parente delle alghe brune. Ha dei punti deboli su cui lavorano famiglie di prodotti diverse: il nucleo, lo scheletro della cellula e le «centrali» dell'energia, i mitocondri."}
+      - {titolo: "Il nucleo: fenilammidi", testo: "Le fenilammidi (gruppo FRAC 4: metalaxil, benalaxil-M) bloccano una polimerasi che fabbrica l'RNA dei ribosomi. Senza RNA nuovo la cellula non cresce. Sono sistemici, ma a rischio di resistenza alto."}
+      - {titolo: "Lo scheletro: zoxamide", testo: "Lo zoxamide (gruppo FRAC 22) si lega alla tubulina e impedisce ai microtubuli di formarsi: la cellula non riesce a dividersi. È un prodotto preventivo."}
+      - {titolo: "L'energia: amisulbrom", testo: "L'amisulbrom (gruppo FRAC 21) blocca la respirazione al complesso III dei mitocondri, in un sito chiamato Qi: senza energia le spore e le ife si fermano. Agisce soprattutto in prevenzione."}
+      - {titolo: "Cimoxanil e il partner multisito", testo: "Il cimoxanil (gruppo FRAC 27) ha un meccanismo non del tutto chiarito; è citotropico e translaminare, con azione curativa. Per proteggere i prodotti a bersaglio singolo li si usa con un multisito: Fantic F (benalaxil-M + folpet), Electis R (zoxamide + rame)."}
+    semplice:
+      - "Contro la peronospora si lavora su tre fronti: far crescere meno l'oomicete (RNA), non farlo dividere (tubulina), togliergli l'energia (mitocondri). Ogni famiglia ha un solo bersaglio: per questo il fungo può abituarsi e per questo li si alterna o li si mescola con rame o folpet."
+      - "Il fosfonato di potassio e gli elicitori (altra lezione) lavorano in modo diverso: attivano le difese della pianta."
+    ricorda:
+      - "Bersaglio singolo = rischio di resistenza: non ripetere sempre lo stesso codice FRAC."
+      - "Per il cimoxanil l'etichetta di Sarmox consiglia di usarlo in miscela con un prodotto di contatto."
+      - "Prodotti diversi della stessa famiglia hanno lo stesso codice FRAC: conta il codice, non il nome."
+    attenzione:
+      - "Per la peronospora i triazoli non sono la scelta: l'oomicete non fabbrica l'ergosterolo come i funghi veri."
+    fonti:
+      - {titolo: "Modes of action and emerging strategies in next-generation fungicide development (fenilammidi: RNA polimerasi I; cimoxanil FRAC 27)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13679547/"}
+      - {titolo: "Resistance Characterization of Plasmopara viticola to Metalaxyl, Cymoxanil, and Cyazofamid (cimoxanil: meccanismo non noto; ciazofamid: complesso III)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13027896/"}
+    verifica:
+      - domanda: "Quale di questi prodotti colpisce i mitocondri (la respirazione) della peronospora?"
+        opzioni: ["Amisulbrom (FRAC 21)", "Metalaxil (FRAC 4)", "Rame (FRAC M01)"]
+        giusta: 0
+        perche: "L'amisulbrom blocca il complesso III della catena respiratoria. Il metalaxil agisce sull'RNA, il rame su molti punti insieme."
+      - domanda: "Perché Electis R unisce zoxamide e rame?"
+        opzioni: ["Perché il rame è un bersaglio unico", "Per affiancare a un prodotto a bersaglio singolo un multisito che aiuta a evitare la resistenza", "Perché lo zoxamide da solo non si scioglie"]
+        giusta: 1
+        perche: "Lo zoxamide colpisce un solo bersaglio (tubulina); il rame colpisce molti punti e protegge dalla resistenza."
+
+  - id: difese
+    gruppo: prodotti
+    scena: difese
+    titolo: "Svegliare le difese: elicitori e fosfonati"
+    breve: "Prodotti che non colpiscono il patogeno ma allenano la pianta a difendersi."
+    passi:
+      - {titolo: "Le difese a riposo", testo: "Le piante hanno un sistema di difesa, ma lo accendono quando riconoscono un pericolo. Quando va tutto bene sono «a riposo»."}
+      - {titolo: "Il campanello", testo: "Un elicitore è un campanello d'allarme. COS-OGA (Ibisco) è un complesso di oligochitosani (pezzetti di chitosano, derivato dalla chitina) e di oligopectati (pezzetti di pectina, che sta nelle pareti delle piante): la pianta li legge come segnali."}
+      - {titolo: "Il segnale parte", testo: "Riconosciuto il segnale, la pianta accende le difese anche lontano dal punto trattato: è la «resistenza sistemica acquisita» (SAR). Non è un veleno per il fungo."}
+      - {titolo: "Le barriere si alzano", testo: "La pianta rinforza la parete delle cellule e produce sostanze contro i patogeni: il lavoro lo fa lei, il prodotto dà solo il segnale."}
+      - {titolo: "Arriva il patogeno", testo: "Se il patogeno arriva a difese già attive, la risposta è più rapida. Per questo i prodotti si usano in modo preventivo, secondo il calendario scritto in etichetta. Il fosfonato di potassio (Cuneb) fa due cose: agisce sull'oomicete e attiva le difese; si muove su e giù nella pianta."}
+    semplice:
+      - "Immagina di vaccinare: il prodotto non cura, allena. Se la malattia è già in corso, un elicitore da solo non basta."
+      - "Il fosfonato è un caso particolare: ha un'azione diretta sull'oomicete e una indiretta sulle difese della pianta. Il meccanismo preciso non è del tutto chiarito."
+    ricorda:
+      - "Elicitori e fosfonati vanno usati prima dell'infezione: l'etichetta di Ibisco lo indica come preventivo."
+      - "Non sostituiscono da soli un prodotto curativo quando la malattia è avanzata."
+      - "I fosfonati hanno un codice FRAC (P07); Ibisco è un elicitore senza codice di resistenza."
+    attenzione:
+      - "I fosfonati sono ammessi solo come indicato in etichetta e nel Disciplinare (colture, dosi, numero di trattamenti)."
+    fonti:
+      - {titolo: "COS-OGA: a novel oligosaccharidic elicitor that protects grapes and cucumbers against powdery mildew (Crop Protection 2014, riassunto su Europe PMC)", url: "https://doi.org/10.1016/j.cropro.2014.07.015"}
+      - {titolo: "EFSA 2014: COS-OGA usato come elicitore contro l'oidio delle cucurbitacee in serra (conclusione della valutazione del rischio)", url: "https://doi.org/10.2903/j.efsa.2014.3868"}
+      - {titolo: "Fosfito: segnali SAR contro Phytophthora, Pythium, Pseudoperonospora; azione diretta e indiretta", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8281016/"}
+    verifica:
+      - domanda: "Che cosa fa un elicitore come Ibisco?"
+        opzioni: ["Uccide il fungo a contatto", "Segnala alla pianta un pericolo, che rinforza le sue difese", "Aiuta le gocce ad attaccarsi alla foglia"]
+        giusta: 1
+        perche: "L'elicitore non è un veleno: attiva le difese della pianta."
+      - domanda: "Quando si usa di solito un elicitore?"
+        opzioni: ["Prima della malattia, in modo preventivo", "Solo dopo la comparsa delle macchie", "In fioritura piena"]
+        giusta: 0
+        perche: "Le difese vanno accese prima che il patogeno arrivi: l'etichetta di Ibisco dice di usarlo in modo preventivo."
+
+  - id: antagonisti
+    gruppo: prodotti
+    scena: antagonisti
+    titolo: "Alleati viventi: Pythium oligandrum e Trichoderma"
+    breve: "Microrganismi utili che occupano lo spazio, parassitano il patogeno e aiutano la pianta."
+    passi:
+      - {titolo: "Un posto da occupare", testo: "Sulla foglia e sulle radici vivono tanti microrganismi. Il patogeno ha bisogno di spazio e di cibo per svilupparsi."}
+      - {titolo: "Arrivano gli alleati", testo: "Con il prodotto si portano sulla pianta tanti microrganismi utili (Trichoderma in Remedier, Pythium oligandrum in Polyversum). Occupano i posti liberi e consumano il cibo disponibile."}
+      - {titolo: "Micoparassitismo", testo: "Alcuni avvolgono le ife del patogeno e se ne nutrono. Polyversum contiene Pythium oligandrum, che l'etichetta definisce «micoparassita»: un oomicete che parassita altri funghi e oomiceti."}
+      - {titolo: "Anche la pianta si prepara", testo: "Secondo la scheda dei produttori, Polyversum attiva anche le difese della pianta (azione da elicitore). Gli alleati funzionano se sono già presenti prima del patogeno."}
+    semplice:
+      - "Come i lieviti buoni dello yogurt, questi microrganismi vivi tolgono spazio ai cattivi. Sono prodotti biologici: servono tempo e un po' di attenzione nel conservarli e nel miscelarli."
+    ricorda:
+      - "Funzionano in modo preventivo: vanno messi prima o durante i periodi di maggior rischio, come dice l'etichetta."
+      - "Essendo organismi vivi, con alcuni fungicidi si miscelano male: guarda la compatibilità in etichetta."
+      - "Trichoderma ha il codice FRAC BM02 (biologici con più modi d'azione)."
+    attenzione:
+      - "Compatibilità, conservazione e intervalli sono quelli dell'etichetta."
+    fonti:
+      - {titolo: "Etichetta Polyversum: micoparassita oomicete, impiego preventivo", url: "https://gowanitalia.it/"}
+      - {titolo: "Etichetta Remedier: azione antagonistica (FRAC BM02)", url: "https://gowanitalia.it/"}
+    verifica:
+      - domanda: "Perché un antagonista come Trichoderma si usa in prevenzione?"
+        opzioni: ["Perché deve essere già presente sulla pianta prima del patogeno", "Perché è molto velenoso", "Perché agisce solo di notte"]
+        giusta: 0
+        perche: "Gli alleati vivi occupano lo spazio e il cibo: funzionano se arrivano per primi."
+      - domanda: "Cosa vuol dire che Pythium oligandrum è un «micoparassita»?"
+        opzioni: ["Che avvolge le ife di altri funghi e oomiceti e se ne nutre", "Che attacca le foglie della pianta", "Che blocca il sistema nervoso degli insetti"]
+        giusta: 0
+        perche: "Micoparassita significa che parassita altri funghi (e oomiceti): è l'alleato che si nutre del patogeno, non della pianta."
+
+  - id: nervi
+    gruppo: prodotti
+    scena: nervi
+    titolo: "Insetticidi che colpiscono i nervi: piretroidi e carbammati"
+    breve: "Deltametrina, lambda-cialotrina, cipermetrina e formetanato: come bloccano il sistema nervoso."
+    passi:
+      - {titolo: "I nervi dell'insetto", testo: "I nervi mandano segnali elettrici aprendo e chiudendo canali del sodio. Da un nervo all'altro il messaggio passa con una sostanza, l'acetilcolina, che poi un enzima ripulisce."}
+      - {titolo: "Come funziona normalmente", testo: "Il canale si apre, il segnale passa, il canale si richiude: poi tutto torna calmo."}
+      - {titolo: "Piretroidi (IRAC 3A)", testo: "Deltametrina, lambda-cialotrina e cipermetrina tengono aperto il canale del sodio. I nervi sparano segnali a raffica: l'insetto ha tremori, perde il controllo e cade. È l'effetto abbattente."}
+      - {titolo: "Carbammati (IRAC 1A)", testo: "Il formetanato (Dicarzol) blocca l'enzima che ripulisce l'acetilcolina: il segnale resta acceso e il nervo è sovrastimolato."}
+      - {titolo: "Attenzione agli utili", testo: "Questi prodotti agiscono per contatto e ingestione su molti tipi di insetti: anche api e insetti utili. Leggi le frasi dell'etichetta sulle api e sulla fioritura e alterna i gruppi IRAC."}
+    semplice:
+      - "Pensa a un interruttore bloccato: la luce resta accesa finché si brucia. Il piretroide blocca l'interruttore del nervo in posizione «acceso»; il carbammato impedisce di spegnere il segnale tra un nervo e l'altro."
+      - "Sono prodotti ad ampio spettro: non guardano se l'insetto è dannoso o utile."
+    ricorda:
+      - "IRAC 3A (piretroidi): canale del sodio. IRAC 1A (carbammati): acetilcolinesterasi."
+      - "Effetto rapido (abbattente), ma impatto su api e utili: etichetta e Disciplinare dicono quando e come."
+      - "Ripetere lo stesso gruppo favorisce la resistenza: alterna i gruppi."
+    attenzione:
+      - "Divieti in fioritura, intervalli di sicurezza e tutela delle api sono quelli dell'etichetta e del Disciplinare."
+    fonti:
+      - {titolo: "IRAC: classificazione dei meccanismi d'azione (3A sodium channel modulators, 1A acetylcholinesterase inhibitors)", url: "https://irac-online.org/mode-of-action/"}
+      - {titolo: "Etichette Botto, Dorotrin/Glorial, Forza, Dicarzol (azione per contatto e ingestione)", url: "https://gowanitalia.it/"}
+    verifica:
+      - domanda: "Che cosa fa un piretroide al canale del sodio?"
+        opzioni: ["Lo tiene aperto: i nervi sparano a raffica", "Lo chiude per sempre", "Lo distrugge"]
+        giusta: 0
+        perche: "Il canale non si richiude: i segnali partono di continuo, e l'insetto va in tremore e paralisi."
+      - domanda: "Perché alternare i gruppi IRAC?"
+        opzioni: ["Perché ripetere lo stesso gruppo favorisce gli insetti resistenti", "Perché i prodotti si consumano", "Perché è obbligatorio cambiare marchio"]
+        giusta: 0
+        perche: "Ogni trattamento con lo stesso bersaglio lascia vivi gli insetti meno sensibili, che si moltiplicano."
+
+  - id: bt
+    gruppo: prodotti
+    scena: bt
+    titolo: "Bt: l'insetticida che va mangiato"
+    breve: "Bacillus thuringiensis kurstaki agisce nell'intestino delle larve di lepidotteri."
+    passi:
+      - {titolo: "Un batterio del suolo", testo: "Il Bacillus thuringiensis è un batterio del terreno. Produce cristalli di proteine che sono la sua arma. Il gruppo IRAC è 11A."}
+      - {titolo: "La larva mangia", testo: "Il trattamento lascia i cristalli sulla foglia. La larva li ingerisce mangiando: il prodotto agisce solo per ingestione."}
+      - {titolo: "Nell'intestino", testo: "Nell'intestino alcalino della larva i cristalli si sciolgono e la proteina viene attivata dagli enzimi digestivi."}
+      - {titolo: "I buchi", testo: "La tossina si lega a recettori della parete dell'intestino e forma pori. La parete si rompe: la larva smette di mangiare e muore in alcuni giorni."}
+      - {titolo: "Perché è selettivo", testo: "Questa tossina si lega a recettori presenti nelle larve dei lepidotteri: non agisce su adulti né sulla maggior parte degli altri insetti. Si interviene alla comparsa delle prime larve, come scrive l'etichetta."}
+    semplice:
+      - "È come un cibo avvelenato che fa male solo a chi lo mangia e solo a certe larve. Se la larva non mangia la foglia trattata, il prodotto non agisce."
+    ricorda:
+      - "L'etichetta di Astrel dice: agisce per ingestione sulle larve dei lepidotteri."
+      - "Si interviene alla comparsa delle prime larve, come dice l'etichetta."
+      - "È selettivo sui lepidotteri, ma le frasi dell'etichetta sulle api e sugli utili vanno lette comunque."
+    attenzione:
+      - "Non agisce su afidi, cocciniglie, acari o altri gruppi: è solo per le larve dei lepidotteri."
+    fonti:
+      - {titolo: "The Future of Bt Proteins: From Pore Formation and Insect Resistance (recettori nell'intestino, formazione di pori)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12656072/"}
+      - {titolo: "Etichetta Astrel WDG (azione per ingestione sulle larve dei lepidotteri)", url: "https://gowanitalia.it/"}
+    verifica:
+      - domanda: "Come arriva il Bt dentro la larva?"
+        opzioni: ["Per contatto con la pelle", "Quando la larva mangia la foglia trattata", "Dall'aria"]
+        giusta: 1
+        perche: "Il Bt agisce per ingestione: la tossina lavora nell'intestino."
+      - domanda: "Il Bt kurstaki funziona contro gli afidi?"
+        opzioni: ["Sì, perché è un insetticida", "No: è per le larve dei lepidotteri", "Solo d'inverno"]
+        giusta: 1
+        perche: "L'etichetta indica le larve dei lepidotteri: gli altri insetti non sono il bersaglio."
+
+  - id: acari
+    gruppo: prodotti
+    scena: acari
+    titolo: "Acaricidi: togliere l'energia e fermare la crescita"
+    breve: "Fenazaquin e pyridaben (METI) e exitiazox: stadi diversi dell'acaro."
+    passi:
+      - {titolo: "Il ciclo dell'acaro", testo: "Un acaro passa da uovo a larva, poi a ninfa, poi adulto. Un ciclo può essere molto breve: le generazioni si sovrappongono e le popolazioni crescono in fretta."}
+      - {titolo: "METI: spegnere le centrali", testo: "Fenazaquin (Magister Ultra) e pyridaben (Sanmite) sono METI (IRAC 21A): bloccano il complesso I dei mitocondri. Senza energia le forme mobili si fermano: effetto di contatto, rapido."}
+      - {titolo: "Exitiazox: uova e giovani", testo: "L'exitiazox (Tenor, IRAC 10A) agisce sulle uova e sulle forme giovani, per contatto, bloccando lo sviluppo. Non è fatto per gli adulti già formati."}
+      - {titolo: "Insieme coprono tutto il ciclo", testo: "Un METI colpisce soprattutto le forme mobili, l'exitiazox uova e larve. Alternandoli o usandoli al momento giusto si copre tutto il ciclo."}
+      - {titolo: "La resistenza arriva in fretta", testo: "Gli acari fanno molte generazioni: due trattamenti con lo stesso gruppo possono selezionare individui resistenti. Cambia gruppo IRAC e leggi l'etichetta."}
+    semplice:
+      - "Per gli acari conta il momento: l'exitiazox ha senso quando ci sono le uova e le prime forme giovani, i METI quando ci sono le forme mobili."
+    ricorda:
+      - "Magister Ultra e Sanmite hanno lo stesso codice (IRAC 21A): non vanno ripetuti di fila."
+      - "Tenor è ovo-larvicida: non è per gli adulti già formati."
+      - "Gli acari stanno spesso sul rovescio delle foglie: guarda lì, con una lente."
+    attenzione:
+      - "Colture ammesse, dosi e numero massimo di trattamenti per gruppo sono quelli dell'etichetta."
+    fonti:
+      - {titolo: "Mutations of the complex I PSST target gene confers acaricide resistance (METI: complesso I; pyridaben, fenpyroximate, tebufenpyrad)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12220261/"}
+      - {titolo: "Etichette Tenor SC e Magister Ultra (azione su uova, larve, adulti)", url: "https://gowanitalia.it/"}
+    verifica:
+      - domanda: "Un campo ha soprattutto uova e larve di acaro. Quale azione cerchi?"
+        opzioni: ["Ovo-larvicida (come exitiazox)", "Solo adulticida", "Un erbicida"]
+        giusta: 0
+        perche: "L'exitiazox agisce sulle uova e sulle forme giovani."
+      - domanda: "Che cosa colpiscono i METI (IRAC 21A)?"
+        opzioni: ["I mitocondri, cioè la produzione di energia", "Il DNA", "La cuticola dell'uovo"]
+        giusta: 0
+        perche: "I METI bloccano il complesso I della respirazione: l'acaro resta senza energia."
+
+  - id: chelati
+    gruppo: prodotti
+    scena: chelati
+    titolo: "Il ferro e i chelati: perché la clorosi ferrica vuole il chelato giusto"
+    breve: "Nei terreni calcarei il ferro c'è ma è bloccato: il chelato lo tiene sciolto e lo porta alla radice."
+    passi:
+      - {titolo: "Il ferro c'è, ma è bloccato", testo: "Nei terreni calcarei, con pH alto e molto bicarbonato, il ferro diventa insolubile e la radice non riesce a prenderlo."}
+      - {titolo: "Foglie giovani gialle", testo: "Il ferro si muove poco nella pianta: la mancanza si vede sulle foglie giovani, che ingialliscono tra le nervature mentre le nervature restano verdi (clorosi ferrica)."}
+      - {titolo: "La pinza: il chelato", testo: "Un chelato è una molecola a «pinza» che stringe lo ione ferro e lo tiene in soluzione anche dove il ferro normale precipita."}
+      - {titolo: "Dalla pinza alla radice", testo: "La pinza porta il ferro vicino alla radice, che lo assorbe. Il ferro entra, la clorofilla si rifà: le foglie nuove tornano verdi. Il chelato si può dare anche per via fogliare."}
+      - {titolo: "Non tutte le pinze stringono uguale", testo: "EDTA tiene il ferro fino a pH 6,5 circa, DTPA fino a circa 7,5, EDDHA fino a circa 9. Per i terreni calcarei si usa EDDHA (come in Ferquel)."}
+    semplice:
+      - "Il ferro non manca nel terreno: manca nella pianta. Il chelato è l'«autista» che porta il ferro fin dentro la radice anche quando il terreno lo blocca."
+      - "Ferrochelato (AIFAR) è ferro chelato EDTA da dare per via fogliare; Ferquel (AIFAR) è ferro chelato EDDHA da dare al terreno, per i terreni calcarei."
+    ricorda:
+      - "Terreno calcareo (pH alto): serve EDDHA al terreno. EDTA e DTPA lì non reggono."
+      - "La clorosi ferrica si vede sulle foglie giovani: una carenza di azoto, invece, sulle vecchie (lezione sulle carenze)."
+      - "Il Disciplinare chiede un piano di concimazione basato sulle analisi: usa il prodotto dove l'analisi lo conferma."
+    attenzione:
+      - "Dosi e modalità sono quelle del produttore e del piano di concimazione dell'azienda."
+    fonti:
+      - {titolo: "Understanding and Applying Chelated Fertilizers Effectively Based on Soil pH (UF/IFAS HS1208)", url: "https://ask.ifas.ufl.edu/publication/hs1208"}
+      - {titolo: "Schede Mormino e AIFAR dei concimi con ferro", url: "https://www.aifar.it/shop/"}
+    verifica:
+      - domanda: "In un terreno molto calcareo quale chelato del ferro è più adatto?"
+        opzioni: ["EDDHA", "EDTA", "Nessuno: il ferro basta"]
+        giusta: 0
+        perche: "L'EDDHA tiene il ferro legato fino a pH 9 circa, l'EDTA solo fino a circa 6,5."
+      - domanda: "Dove si vede per prima la clorosi ferrica?"
+        opzioni: ["Sulle foglie giovani", "Sulle foglie vecchie", "Solo sulle radici"]
+        giusta: 0
+        perche: "Il ferro si sposta poco nella pianta: il sintomo è sulle foglie giovani."
+
+  - id: bagnante
+    gruppo: prodotti
+    scena: bagnante
+    titolo: "Coadiuvanti: bagnare, attaccare, niente schiuma"
+    breve: "Cosa fa un prodotto come Mago: non difende la pianta, aiuta gli altri."
+    passi:
+      - {titolo: "La goccia sulla foglia", testo: "Molte foglie hanno una cera che respinge l'acqua. La goccia resta a perla, tocca poca superficie e scivola via."}
+      - {titolo: "Bagnare", testo: "Il bagnante abbassa la tensione superficiale dell'acqua: la goccia si appiattisce e copre una superficie più grande."}
+      - {titolo: "Attaccare", testo: "L'adesivante aiuta il prodotto a restare sulla foglia anche dopo l'asciugatura, e a resistere meglio al dilavamento."}
+      - {titolo: "Schiuma e deriva", testo: "L'antischiuma evita le bolle nella botte. L'antideriva riduce la parte di prodotto che il vento porta fuori bersaglio."}
+    semplice:
+      - "Pensa al detersivo nell'acqua: l'acqua si stende meglio. Mago, secondo l'etichetta, è bagnante, adesivante, antischiuma e antideriva (sorbitan mono oleato etossilato 12%)."
+    ricorda:
+      - "Dose di Mago in etichetta: 50-150 ml/hl, massimo 1,5 l/ha."
+      - "Un coadiuvante non è un fungicida o un insetticida: da solo non protegge la pianta."
+      - "Anche per i coadiuvanti vale la compatibilità: leggi le miscele consentite."
+    attenzione:
+      - "Rispetta la dose di etichetta: per Mago il massimo è 1,5 l/ha."
+    fonti:
+      - {titolo: "Scheda e etichetta di Mago (Gowan Italia): bagnante, adesivante, antischiuma, antideriva", url: "https://gowanitalia.it/agrofarmaco/mago/"}
+    verifica:
+      - domanda: "A cosa serve soprattutto un bagnante?"
+        opzioni: ["A far allargare la goccia sulla foglia", "A uccidere i funghi", "A concimare"]
+        giusta: 0
+        perche: "Abbassando la tensione superficiale la goccia si stende e copre meglio la foglia."
+      - domanda: "Che cosa fa un antideriva?"
+        opzioni: ["Riduce la parte di prodotto che il vento porta fuori bersaglio", "Fa restare il prodotto sulla foglia dopo la pioggia", "Evita la schiuma nella botte"]
+        giusta: 0
+        perche: "L'antideriva lavora sulle gocce trasportate dal vento; far restare il prodotto sulla foglia è il compito dell'adesivante e la schiuma è affare dell'antischiuma."
+
+  - id: resistenza
+    gruppo: prodotti
+    scena: resistenza
+    titolo: "Alternare i gruppi: come si evita la resistenza"
+    breve: "Codici FRAC e IRAC: perché cambiare famiglia di prodotto e usare i multisito."
+    passi:
+      - {titolo: "Non tutti sono uguali", testo: "In una popolazione di funghi o di insetti c'è sempre qualche individuo naturalmente meno sensibile a un prodotto. All'inizio sono pochissimi."}
+      - {titolo: "Primo trattamento", testo: "Il prodotto uccide gli individui sensibili. Quelli meno sensibili sopravvivono e restano soli con il cibo e lo spazio."}
+      - {titolo: "Si ripete lo stesso gruppo", testo: "Se si ripete sempre lo stesso codice, i sopravvissuti si moltiplicano. Dopo qualche generazione sono quasi tutti resistenti: il prodotto «non funziona più»."}
+      - {titolo: "Si cambia famiglia", testo: "Un prodotto con un altro codice FRAC o IRAC ha, di solito, un altro bersaglio: uccide anche quelli resistenti al primo. Un multisito (M) colpisce così tanti punti che la resistenza è rara."}
+      - {titolo: "Le regole pratiche", testo: "Leggi il codice in etichetta; alterna le famiglie; usa i multisito come partner dei prodotti a bersaglio singolo; rispetta il numero massimo di trattamenti per gruppo e le dosi di etichetta."}
+    semplice:
+      - "È come l'evoluzione in piccolo: il trattamento sceglie chi sopravvive. Ripetere lo stesso gruppo vuol dire scegliere sempre gli stessi sopravvissuti."
+      - "L'app mostra il codice FRAC o IRAC di ogni prodotto e, nelle ricette, alterna i gruppi."
+    ricorda:
+      - "Conta il codice (FRAC o IRAC), non il nome commerciale: prodotti diversi possono avere lo stesso codice."
+      - "I multisito (M01 rame, M02 zolfo, M04 folpet) hanno un rischio di resistenza basso (Disciplinare)."
+      - "Le dosi sono quelle dell'etichetta: né di più né di meno."
+    attenzione:
+      - "Il numero massimo di trattamenti per gruppo è quello dell'etichetta e del Disciplinare."
+    fonti:
+      - {titolo: "FRAC: classificazione dei fungicidi per meccanismo d'azione (frac.info)", url: "https://www.frac.info/"}
+      - {titolo: "IRAC: classificazione dei meccanismi d'azione degli insetticidi (irac-online.org)", url: "https://irac-online.org/mode-of-action/"}
+      - {titolo: "Fungicide Resistance in Powdery Mildew Fungi (gruppi FRAC e resistenza)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7564317/"}
+    verifica:
+      - domanda: "Due trattamenti di fila con lo stesso codice FRAC: cosa rischi?"
+        opzioni: ["Di selezionare gli individui meno sensibili", "Niente, è anzi più sicuro", "Di sporcare la botte"]
+        giusta: 0
+        perche: "Ogni trattamento con lo stesso bersaglio lascia vivi i meno sensibili, che si moltiplicano."
+      - domanda: "Perché un multisito è un buon partner?"
+        opzioni: ["Perché colpisce tanti punti e la resistenza è rara", "Perché costa poco", "Perché è sistemico"]
+        giusta: 0
+        perche: "Il fungo dovrebbe cambiare molti bersagli insieme: è molto difficile."

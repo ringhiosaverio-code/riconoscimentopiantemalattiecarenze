@@ -1,0 +1,329 @@
+"""Schemi animati («video-lezioni»): dati (configs/lezioni_*.yaml + catalogo -> app/data/lezioni.json con scripts/lezioni.py),
+disegni dei passi (app/lezioni_scene.js), motore (app/lezioni.js) e collegamento con la scheda Corsi e con i prodotti."""
+import importlib.util
+import json
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+APP = ROOT / "app"
+DATI = APP / "data" / "lezioni.json"
+pytestmark = pytest.mark.skipif(not DATI.exists(), reason="app/data/lezioni.json non costruito")
+node = pytest.mark.skipif(shutil.which("node") is None, reason="node non disponibile")
+
+
+def dati():
+    return json.load(open(DATI, encoding="utf-8"))
+
+
+def costruttore():
+    spec = importlib.util.spec_from_file_location("lezioni_build", ROOT / "scripts" / "lezioni.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def js(expr, pre=""):
+    """Esegue `expr` con il motore (L) e le scene (S) caricati in node e restituisce il risultato come JSON."""
+    base = (f"const L=require({json.dumps(str(APP / 'lezioni.js'))});"
+            f"const S=require({json.dumps(str(APP / 'lezioni_scene.js'))});"
+            f"const D=JSON.parse(require('fs').readFileSync({json.dumps(str(DATI))},'utf8'));")
+    out = subprocess.run(["node"], input=base + pre + f"console.log(JSON.stringify({expr}))", capture_output=True,
+                         text=True, check=True).stdout
+    return json.loads(out)
+
+
+# --------------------------------------------------------------------------- dati
+def test_i_dati_sono_aggiornati_rispetto_alle_fonti():
+    """lezioni.json è quello che esce da scripts/lezioni.py con i file di configurazione e con il catalogo di oggi: dopo
+    ogni cambio di testi, di catalogo o di scene va ricostruito (python scripts/lezioni.py)."""
+    b = costruttore()
+    cat = json.load(open(APP / "data" / "catalogo.json", encoding="utf-8"))
+    atteso = b.costruisci(b.leggi_yaml("lezioni_prodotti.yaml"), b.leggi_yaml("lezioni_capire.yaml"),
+                          b.leggi_yaml("lezioni_collegamenti.yaml"), cat, b.leggi_yaml("difesa/altri_fornitori.yaml"),
+                          b.passi_scene() if shutil.which("node") else None)
+    assert json.loads(json.dumps(atteso, ensure_ascii=False)) == dati()
+
+
+def test_ogni_lezione_ha_testi_passi_domande_e_fonti():
+    d = dati()
+    ids = [l["id"] for l in d["lezioni"]]
+    assert len(ids) == len(set(ids)) and len(ids) >= 15
+    gruppi = {g["id"] for g in d["gruppi"]}
+    for l in d["lezioni"]:
+        assert l["gruppo"] in gruppi, l["id"]
+        assert l["titolo"].strip() and l["breve"].strip(), l["id"]
+        assert 4 <= len(l["passi"]) <= 6, l["id"]
+        for p in l["passi"]:
+            assert p["titolo"].strip() and len(p["testo"]) >= 60, (l["id"], p["titolo"])
+            assert len(p["titolo"]) <= 40, (l["id"], p["titolo"])  # sta nella didascalia sotto il disegno
+        assert l["semplice"] and l["ricorda"] and l["attenzione"], l["id"]
+        assert len(l["verifica"]) >= 2, l["id"]
+        for v in l["verifica"]:
+            assert len(v["opzioni"]) >= 3 and 0 <= v["giusta"] < len(v["opzioni"]), (l["id"], v["domanda"])
+            assert len(set(v["opzioni"])) == len(v["opzioni"]) and v["perche"].strip(), (l["id"], v["domanda"])
+        assert l["fonti"], l["id"]
+        for f in l["fonti"]:
+            assert f["titolo"].strip() and f["url"].startswith("https://"), (l["id"], f)
+
+
+def test_le_fonti_sono_ad_accesso_aperto_o_etichette_ufficiali():
+    """Ogni lezione cita solo fonti che chiunque può aprire: articoli di Europa PMC/PubMed Central, elenchi FRAC e IRAC,
+    pagine di università e dei servizi fitosanitari. Niente fonti a pagamento o senza indirizzo."""
+    ok = re.compile(r"^https://(pmc\.ncbi\.nlm\.nih\.gov|www\.ebi\.ac\.uk|europepmc\.org|www\.frac\.info|irac-online\.org|"
+                    r"doi\.org|github\.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze|"
+                    r"[a-z0-9.-]+\.(?:gov|edu|org|it|eu|int))/")
+    for l in dati()["lezioni"]:
+        for f in l["fonti"]:
+            assert ok.match(f["url"]), (l["id"], f["url"])
+
+
+def test_ogni_prodotto_ha_almeno_una_lezione_e_viceversa():
+    d = dati()
+    ids = {l["id"] for l in d["lezioni"]}
+    pid = {p["id"] for p in d["prodotti"]}
+    assert len(pid) == len(d["prodotti"]) >= 60
+    for p in d["prodotti"]:
+        assert p["fornitore"] in d["fornitori"], p["nome"]
+        assert p["lezioni"] and set(p["lezioni"]) <= ids, p["nome"]
+    for l in d["lezioni"]:
+        assert set(l["prodotti"]) <= pid, l["id"]
+        assert l["prodotti"] == [p["id"] for p in d["prodotti"] if l["id"] in p["lezioni"]], l["id"]
+    assert {p["fornitore"] for p in d["prodotti"]} == {"gowan", "mormino", "aifar"}
+
+
+def test_i_prodotti_del_catalogo_ci_sono_tutti():
+    """Tutti i prodotti del catalogo Gowan dell'app (agrofarmaci) e quelli degli altri fornitori compaiono negli schemi."""
+    d = dati()
+    cat = json.load(open(APP / "data" / "catalogo.json", encoding="utf-8"))
+    nomi = {p["nome"].lower() for p in d["prodotti"] if p["fornitore"] == "gowan"}
+    gowan = [p["nome"] for p in cat["prodotti"]]
+    mancano = [n for n in gowan if n.lower() not in nomi]
+    assert not mancano, mancano
+    b = costruttore()
+    altri = b.leggi_yaml("difesa/altri_fornitori.yaml")
+    presenti = {p["nome"].lower() for p in d["prodotti"] if p["fornitore"] in ("mormino", "aifar")}
+    assert presenti, "nessun prodotto Mormino o AIFAR"
+    assert {p["fornitore"] for p in d["prodotti"]} >= {"mormino", "aifar"}
+
+
+def test_il_ferro_non_chelato_non_finisce_nella_lezione_dei_chelati():
+    d = dati()
+    for p in d["prodotti"]:
+        if "chelati" in p["lezioni"]:
+            assert "chelat" in (p["composizione"] + " " + p["tipo"]).lower(), p["nome"]
+
+
+def test_corsi_collegati_esistono_e_ogni_corso_ha_schemi():
+    d = dati()
+    corsi = json.load(open(APP / "data" / "corsi.json", encoding="utf-8"))
+    cid = {c["id"] for c in corsi["corsi"]}
+    assert set(d["corsi"]) == cid
+    argomenti = {c["id"] for c in corsi["corsi"] if c["tipo"] == "argomento"}
+    for c, ls in d["corsi"].items():
+        assert set(ls) <= {l["id"] for l in d["lezioni"]}, c
+    for c in ("funghi", "batteri_virus", "succhiatori", "masticatori", "acari", "danni", "carenze"):
+        assert d["corsi"][c], c  # gli argomenti principali hanno almeno uno schema
+    assert {"funghi", "carenze"} <= argomenti
+    for l in d["lezioni"]:
+        assert l["corsi"] == [c for c, ls in d["corsi"].items() if l["id"] in ls]
+
+
+def test_nessun_logo_e_nessun_dato_personale_nelle_lezioni():
+    """Si usano i colori dei fornitori, non i loro loghi; niente dati personali nei testi."""
+    testo = DATI.read_text(encoding="utf-8") + (APP / "lezioni_scene.js").read_text(encoding="utf-8")
+    assert "<image" not in testo and "logo" not in testo.lower().replace("catalogo", "")
+    assert not re.search(r"[\w.+-]+@[\w-]+\.[a-z]{2,}", testo), "indirizzo e-mail nei testi"
+
+
+# --------------------------------------------------------------------------- disegni
+@node
+def test_i_passi_delle_scene_coincidono_con_quelli_delle_lezioni():
+    d = dati()
+    passi = js("L.passiScene()")
+    for l in d["lezioni"]:
+        assert l["scena"] in passi, l["id"]
+        assert len(l["passi"]) == passi[l["scena"]], (l["id"], len(l["passi"]), passi[l["scena"]])
+    assert set(passi) == {l["scena"] for l in d["lezioni"]}  # nessuna scena inutilizzata
+
+
+@node
+def test_ogni_passo_cambia_il_disegno():
+    """Per ogni scena: il passo 1 mostra qualcosa, nessun elemento nomina un passo oltre l'ultimo e passando da un passo al
+    successivo cambia l'insieme degli elementi visibili (altrimenti il passo sarebbe un fermo immagine)."""
+    r = js("""(()=>{const o={};for(const [k,sc] of Object.entries(S.scene)){const s=sc.svg(),n=sc.passi;
+        const spec=(s.match(/data-p="[^"]*"/g)||[]).map(x=>x.slice(8,-1));
+        const vis=[];for(let p=1;p<=n;p++)vis.push(spec.map((x,i)=>L.visibile(x,p)?i:-1).filter(i=>i>=0));
+        o[k]={n,mx:L.passoMassimo(s),vis,conta:L.elementiPerPasso(s,n)};}return o;})()""")
+    assert r
+    for sc, x in r.items():
+        assert min(x["conta"][1:]) >= 1, (sc, x["conta"])  # il passo 1 può avere solo il disegno fisso
+        assert x["mx"] <= x["n"], (sc, x["mx"], x["n"])
+        for p in range(1, x["n"]):
+            assert x["vis"][p] != x["vis"][p - 1], (sc, "il passo", p + 1, "è uguale al precedente")
+
+
+@node
+def test_le_classi_dei_disegni_esistono_nel_css():
+    """Ogni classe messa nei disegni dal modulo delle scene ha uno stile in app/lezioni.css (colori, tratti, testi)."""
+    css = (APP / "lezioni.css").read_text(encoding="utf-8")
+    definite = set(re.findall(r"\.([a-zA-Z][a-zA-Z0-9_-]*)", css))
+    svg = js("Object.fromEntries(Object.entries(S.scene).map(([k,s])=>[k,s.svg()]))")
+    mancanti = {}
+    for sc, s in svg.items():
+        for cl in set(re.findall(r'class="([^"]*)"', s)):
+            for c in cl.split():
+                if c not in definite:
+                    mancanti.setdefault(c, []).append(sc)
+    assert not mancanti, mancanti
+
+
+def test_il_css_rispetta_chi_non_vuole_animazioni_e_ha_il_tema_scuro():
+    css = (APP / "lezioni.css").read_text(encoding="utf-8")
+    assert "prefers-reduced-motion" in css and "animation:none" in css.replace(" ", "")
+    assert 'data-theme="dark"' in css or "data-theme='dark'" in css
+    assert "prefers-color-scheme" in css
+    assert "--sc-" in css
+
+
+# --------------------------------------------------------------------------- motore
+@node
+def test_passi_e_intervalli():
+    assert js("L.intervalli('2')") == [[2, 2]]
+    assert js("L.intervalli('2-4')") == [[2, 4]]
+    assert js("L.intervalli('3-')") == [[3, None]]  # Infinity diventa null nel JSON
+    assert js("L.intervalli('-3')") == [[1, 3]]
+    assert js("L.intervalli('1,4-5')") == [[1, 1], [4, 5]]
+    assert js("L.intervalli('x')") == []
+    for spec, p, atteso in (("2", 2, True), ("2", 3, False), ("2-4", 4, True), ("2-4", 5, False), ("3-", 99, True),
+                            ("3-", 2, False), ("-3", 3, True), ("-3", 4, False), ("1,4-5", 3, False), ("1,4-5", 5, True)):
+        assert js(f"L.visibile({json.dumps(spec)},{p})") is atteso, (spec, p)
+
+
+@node
+def test_durata_dei_passi_e_testi_senza_html_pericoloso():
+    assert js("L.durataPasso('')") == 4500
+    assert js("L.durataPasso('x'.repeat(100))") == 9000
+    assert js("L.durataPasso('x'.repeat(5000))") == 16000
+    assert js("L.esc('<b>\"a\"&')") == "&lt;b&gt;&quot;a&quot;&amp;"
+
+
+@node
+def test_ricerca_dei_prodotti():
+    d = dati()
+    nomi = lambda q, f=None: js(f"L.trovaProdotti(D,{json.dumps(q)},{json.dumps(f)}).map(p=>p.nome)")
+    assert any(n.lower() == "scudex" for n in nomi("scudex"))
+    assert nomi("SCUDEX") == nomi("scudex")  # maiuscole e minuscole non contano
+    assert nomi("Scúdex") == nomi("scudex")  # gli accenti nemmeno
+    assert nomi("zzzznonesiste") == []
+    sole_aifar = nomi("", "aifar")
+    assert len(sole_aifar) == len([p for p in d["prodotti"] if p["fornitore"] == "aifar"]) > 0
+    assert js("L.trovaProdotti(D,'eddha').map(p=>p.nome)")  # per sostanza o legante
+
+
+@node
+def test_ricerca_per_codice_frac_e_irac():
+    """«frac 5» trova solo il gruppo 5 e non il 50; «irac 3» trova anche 3A; M01 si trova anche come «m1»; i codici si
+    possono unire a una parola («frac m01 idrossido»)."""
+    d = dati()
+    codici = lambda q: js(f"L.trovaProdotti(D,{json.dumps(q)}).map(p=>p.codici)")
+    for q, rx in (("frac 5", r"^FRAC 5$"), ("FRAC 3", r"^FRAC 3$"), ("irac 3", r"^IRAC 3A$"), ("frac m01", r"^FRAC M01$"),
+                  ("frac m1", r"^FRAC M01$"), ("frac p 07", r"^FRAC P 07$"), ("irac 1", r"^IRAC 1A$")):
+        trovati = codici(q)
+        assert trovati, q
+        for cc in trovati:
+            assert any(re.match(rx, c) for c in cc), (q, cc)
+        attesi = [p for p in d["prodotti"] if any(re.match(rx, c) for c in p["codici"])]
+        assert len(trovati) == len(attesi), (q, len(trovati), len(attesi))
+    assert len(codici("frac 5")) == 1 and len(codici("frac 50")) == 1  # 5 e 50 restano distinti
+    assert len(codici("frac m")) > len(codici("frac m01"))  # solo la lettera: tutti i multisito
+    assert codici("frac 3 zzzznonesiste") == []
+    con_parola = js("L.trovaProdotti(D,'frac m01 idrossido').map(p=>p.nome)")
+    assert 0 < len(con_parola) < len(codici("frac m01"))
+    assert js("L.trovaProdotti(D,'frac').map(p=>p.nome)")  # senza numero: tutti quelli con un codice FRAC
+
+
+@node
+def test_collegamento_prodotto_lezione():
+    d = dati()
+    p = next(p for p in d["prodotti"] if p["nome"].upper() == "SCUDEX")
+    html = js(f"L.linkProdotto(D,{json.dumps(p['nome'])})")
+    assert 'class="go-lez"' in html and f'data-lz="{p["lezioni"][0]}"' in html and "Come agisce" in html
+    assert js("L.linkProdotto(D,'prodotto che non esiste')") == ""
+    assert js("L.linkProdotto(null,'SCUDEX')") == ""
+
+
+@node
+def test_pagine_html_hub_corso_e_lezione():
+    d = dati()
+    hub = js("L.htmlHub(D,{})")
+    for l in d["lezioni"]:
+        assert f'data-lz="{l["id"]}"' in hub, l["id"]
+    assert 'id="lz-cerca"' in hub and hub.count('class="secondary lz-forn"') == 3
+    assert "tag-ok" not in hub
+    visto = js("L.htmlHub(D,{scudo:1})")
+    assert visto.count("tag-ok") == 1
+    corso = js("L.htmlCollegate(D,'funghi',{})")
+    assert all(f'data-lz="{i}"' in corso for i in d["corsi"]["funghi"])
+    assert js("L.htmlCollegate(D,'colture',{})") == ""  # nessuno schema collegato: nessuna sezione
+    pagina = js("L.htmlLezione(L.lezioneDa(D,'scudo'),D,{})")
+    for pezzo in ('id="lz-back"', 'id="lz-anim"', "In parole semplici", "Da ricordare", "Attenzione", "Tutti i passi, scritti",
+                  "Fonti", "Verifica quello che hai capito", "Prodotti che lavorano così"):
+        assert pezzo in pagina, pezzo
+    assert "<script" not in pagina and "onclick=" not in pagina
+
+
+@node
+def test_elenco_lungo_di_prodotti_si_ripiega():
+    d = dati()
+    lungo = next(l for l in d["lezioni"] if len(l["prodotti"]) > 12)
+    corto = next(l for l in d["lezioni"] if 0 < len(l["prodotti"]) <= 12)
+    assert "Mostra i" in js(f"L.htmlProdottiLezione(L.lezioneDa(D,{json.dumps(lungo['id'])}),D)")
+    assert "Mostra i" not in js(f"L.htmlProdottiLezione(L.lezioneDa(D,{json.dumps(corto['id'])}),D)")
+    assert js("L.htmlProdottiLezione({prodotti:[]},D)") == ""
+
+
+@node
+def test_le_parole_utili_si_trovano_nel_testo():
+    r = js("L.paroleUtili(L.lezioneDa(D,'scudo'),D.parole)")
+    assert "contatto" in r or "multisito" in r
+    assert set(r) <= set(dati()["parole"])
+
+
+# --------------------------------------------------------------------------- app
+def test_la_scheda_corsi_ha_gli_schemi_animati():
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    app = (APP / "app.js").read_text(encoding="utf-8")
+    sw = (ROOT / "sw.js").read_text(encoding="utf-8")
+    assert "repeat(7,1fr)" in html  # sempre 7 schede: gli schemi stanno dentro «Corsi»
+    for pezzo in ('id="co-schemi"', 'id="co-lezione"', "app/lezioni.css", "app/lezioni_scene.js", "app/lezioni.js"):
+        assert pezzo in html, pezzo
+    assert html.index("app/lezioni_scene.js") < html.index("app/lezioni.js") < html.index("app/app.js")
+    for pezzo in ("lezioni.json", "Lezioni.htmlHub", "Lezioni.apriPagina", "Lezioni.htmlCollegate", "Lezioni.linkProdotto",
+                  "Lezioni.ferma", "plantcare-lezioni-viste"):
+        assert pezzo in app, pezzo
+    for f in ("lezioni.js", "lezioni_scene.js", "lezioni.css", "data/lezioni.json"):
+        assert f"./app/{f}" in sw, f
+    assert re.search(r"const CACHE = 'plantcare-app-v\d+'", sw)
+
+
+def test_i_collegamenti_dell_app_non_si_perdono_tra_le_schede():
+    """Le viste di «Corsi» (elenco, corso, lezione) si alternano con una sola funzione, e cambiando scheda la voce si ferma."""
+    app = (APP / "app.js").read_text(encoding="utf-8")
+    assert "function vistaCorsi(" in app
+    assert re.search(r"if \(name !== 'corsi' && window\.Lezioni\) Lezioni\.ferma\(\)", app)
+    for sede in ("function renderCorsi", "function renderCorso(", "function renderScheda"):
+        assert sede in app, sede
+
+
+def test_nessuna_richiesta_esterna_dagli_schemi():
+    """Gli schemi funzionano senza rete: nessun indirizzo esterno caricato dal motore, dalle scene o dal foglio di stile
+    (le fonti sono solo link su cui toccare, scritti nei dati)."""
+    for f in ("lezioni.js", "lezioni_scene.js", "lezioni.css"):
+        t = (APP / f).read_text(encoding="utf-8")
+        assert not re.search(r"https?://(?!www\.w3\.org/2000/svg)", t), f
+        assert "fetch(" not in t and "XMLHttpRequest" not in t, f

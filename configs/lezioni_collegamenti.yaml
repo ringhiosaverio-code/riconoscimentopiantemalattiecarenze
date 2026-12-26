@@ -1,0 +1,68 @@
+# Collegamenti delle lezioni (configs/lezioni_prodotti.yaml, configs/lezioni_capire.yaml):
+# - con quali corsi di riconoscimento (app/data/corsi.json) compaiono come «schemi animati collegati»;
+# - quali prodotti lavorano come descrive ogni lezione (scripts/lezioni.py applica queste regole ai prodotti Gowan
+#   del catalogo e ai prodotti Mormino e AIFAR di configs/difesa/altri_fornitori.yaml).
+
+corsi_collegati:
+  colture: []
+  funghi: [ciclo_malattia, scudo, funghi_veri, quando, resistenza]
+  batteri_virus: [virus, scudo, ciclo_malattia]
+  succhiatori: [metamorfosi, nervi, movimento]
+  masticatori: [metamorfosi, bt, nervi]
+  acari: [acari, metamorfosi]
+  danni: [metamorfosi, ciclo_malattia]
+  carenze: [carenze_mobili, chelati]
+  sano: []
+  agrumi: [scudo, acari, chelati]
+  olivo: [scudo, nervi, bagnante]
+  vite: [peronospora, funghi_veri, difese]
+  orticole: [peronospora, antagonisti, carenze_mobili]
+  fruttiferi: [funghi_veri, bt, metamorfosi]
+
+regole_prodotti:
+  # codice di resistenza (esatto, normalizzato come «FRAC 3», «FRAC M01», «FRAC P 07», «IRAC 3A»)
+  codici:
+    "FRAC M01": [scudo]
+    "FRAC M02": [scudo]
+    "FRAC M04": [scudo]
+    "FRAC 3": [funghi_veri]
+    "FRAC 5": [funghi_veri]
+    "FRAC 50": [funghi_veri]
+    "FRAC 4": [peronospora]
+    "FRAC 21": [peronospora]
+    "FRAC 22": [peronospora]
+    "FRAC 27": [peronospora]
+    "FRAC P 07": [difese]
+    "FRAC BM02": [antagonisti]
+    "IRAC 3A": [nervi]
+    "IRAC 1A": [nervi]
+    "IRAC 11A": [bt]
+    "IRAC 21A": [acari]
+    "IRAC 10A": [acari]
+  # parola dell'azione (campo «azione» del catalogo)
+  azione:
+    elicitore: [difese]
+    antagonista: [antagonisti]
+    coadiuvante: [bagnante]
+    contatto: [movimento]
+    translaminare: [movimento]
+    citotropica: [movimento]
+    sistemica: [movimento]
+    locosistemica: [movimento]
+    penetrante: [movimento]
+    preventiva: [quando]
+    curativa: [quando]
+    eradicante: [quando]
+    bloccante: [quando]
+  # chi ha un codice FRAC o IRAC va anche nella lezione sulla resistenza
+  con_codice: [resistenza]
+  # concimi: per la carenza a cui sono collegati (chiavi di altri_fornitori.concimi)
+  concimi:
+    carenza_di_ferro: [chelati, carenze_mobili]
+    carenza_di_magnesio: [carenze_mobili]
+    carenza_di_zinco: [carenze_mobili]
+    carenza_di_manganese: [carenze_mobili]
+    carenza_di_calcio: [carenze_mobili]
+    carenza_di_azoto: [carenze_mobili]
+    carenza_di_potassio: [carenze_mobili]
+    sintomi_di_carenza: [carenze_mobili]

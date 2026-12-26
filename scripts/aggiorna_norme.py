@@ -224,6 +224,9 @@ def aggiorna_app():
     json.dump(consigli.build(readers), open(app / "catalogo.json", "w", encoding="utf-8"), ensure_ascii=False,
               separators=(",", ":"))
     print("app/data/difesa.json e app/data/catalogo.json ricostruiti")
+    # le lezioni (come agiscono i prodotti) si appoggiano al catalogo: si ricostruiscono insieme
+    import lezioni
+    lezioni.main()
 
 
 def main():
