@@ -2,10 +2,10 @@
 // Rete prima: con la rete si prende sempre la versione nuova (e si aggiorna la copia); senza rete si usa la copia.
 // I modelli (app/model, app/secondo) li gestisce l'app nelle sue cache e non passano di qui. Le foto del quiz si salvano
 // man mano che si vedono.
-const CACHE = 'plantcare-app-v60';
+const CACHE = 'plantcare-app-v61';
 const BASE = [
   './', './index.html', './manifest.webmanifest', './app/icona-192.png', './app/icona-512.png',
-  './app/app.js', './app/consigli.js', './app/calendario.js', './app/sprayer.js', './app/domande.js', './app/secondo.js', './app/corsi.js', './app/lezioni.js', './app/lezioni_scene.js', './app/lezioni.css',
+  './app/app.js', './app/consigli.js', './app/calendario.js', './app/sprayer.js', './app/domande.js', './app/secondo.js', './app/corsi.js', './app/lezioni.js', './app/lezioni_scene.js', './app/lezioni_scene_pezzi.js', './app/lezioni_scene_piante.js', './app/lezioni_scene_malattie.js', './app/lezioni_scene_insetti.js', './app/lezioni.css',
   './app/ort/ort.wasm.min.js', './app/ort/ort-wasm-simd-threaded.mjs', './app/ort/ort-wasm-simd-threaded.wasm',
   './app/data/readers.json', './app/data/organs.json', './app/data/mixing_rules.json', './app/data/sources.json',
   './app/data/quiz.json', './app/data/causes.json', './app/data/quiz_tips.json', './app/data/difesa.json',

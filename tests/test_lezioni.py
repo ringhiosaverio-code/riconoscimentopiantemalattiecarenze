@@ -42,10 +42,7 @@ def test_i_dati_sono_aggiornati_rispetto_alle_fonti():
     """lezioni.json è quello che esce da scripts/lezioni.py con i file di configurazione e con il catalogo di oggi: dopo
     ogni cambio di testi, di catalogo o di scene va ricostruito (python scripts/lezioni.py)."""
     b = costruttore()
-    cat = json.load(open(APP / "data" / "catalogo.json", encoding="utf-8"))
-    atteso = b.costruisci(b.leggi_yaml("lezioni_prodotti.yaml"), b.leggi_yaml("lezioni_capire.yaml"),
-                          b.leggi_yaml("lezioni_collegamenti.yaml"), cat, b.leggi_yaml("difesa/altri_fornitori.yaml"),
-                          b.passi_scene() if shutil.which("node") else None)
+    atteso = b.costruisci(*b.carica(), b.passi_scene() if shutil.which("node") else None)
     assert json.loads(json.dumps(atteso, ensure_ascii=False)) == dati()
 
 
@@ -53,6 +50,7 @@ def test_ogni_lezione_ha_testi_passi_domande_e_fonti():
     d = dati()
     ids = [l["id"] for l in d["lezioni"]]
     assert len(ids) == len(set(ids)) and len(ids) >= 15
+    assert {l["gruppo"] for l in d["lezioni"]} == {"piante", "malattie", "insetti", "prodotti"}
     gruppi = {g["id"] for g in d["gruppi"]}
     for l in d["lezioni"]:
         assert l["gruppo"] in gruppi, l["id"]
@@ -135,7 +133,7 @@ def test_corsi_collegati_esistono_e_ogni_corso_ha_schemi():
 
 def test_nessun_logo_e_nessun_dato_personale_nelle_lezioni():
     """Si usano i colori dei fornitori, non i loro loghi; niente dati personali nei testi."""
-    testo = DATI.read_text(encoding="utf-8") + (APP / "lezioni_scene.js").read_text(encoding="utf-8")
+    testo = DATI.read_text(encoding="utf-8") + "".join(f.read_text(encoding="utf-8") for f in sorted(APP.glob("lezioni_scene*.js")))
     assert "<image" not in testo and "logo" not in testo.lower().replace("catalogo", "")
     assert not re.search(r"[\w.+-]+@[\w-]+\.[a-z]{2,}", testo), "indirizzo e-mail nei testi"
 
@@ -264,17 +262,57 @@ def test_pagine_html_hub_corso_e_lezione():
     for l in d["lezioni"]:
         assert f'data-lz="{l["id"]}"' in hub, l["id"]
     assert 'id="lz-cerca"' in hub and hub.count('class="secondary lz-forn"') == 3
+    assert hub.count('<details class="lz-gruppo"') == len(d["gruppi"])  # un gruppo ripiegabile per argomento
     assert "tag-ok" not in hub
     visto = js("L.htmlHub(D,{scudo:1})")
     assert visto.count("tag-ok") == 1
     corso = js("L.htmlCollegate(D,'funghi',{})")
-    assert all(f'data-lz="{i}"' in corso for i in d["corsi"]["funghi"])
-    assert js("L.htmlCollegate(D,'colture',{})") == ""  # nessuno schema collegato: nessuna sezione
+    per_id = {l["id"]: l for l in d["lezioni"]}
+    fuori = [i for i in d["corsi"]["funghi"] if not any(c[0] == "funghi" for c in per_id[i]["capitoli"])]
+    assert fuori and all(f'data-lz="{i}"' in corso for i in fuori)
+    dentro = [i for i in d["corsi"]["funghi"] if i not in fuori]
+    assert dentro and not any(f'data-lz="{i}"' in corso for i in dentro)  # quelle del capitolo stanno nel capitolo
+    assert js("L.htmlCollegate(D,'sano',{})") == "" or d["corsi"]["sano"]  # nessuno schema collegato: nessuna sezione
     pagina = js("L.htmlLezione(L.lezioneDa(D,'scudo'),D,{})")
     for pezzo in ('id="lz-back"', 'id="lz-anim"', "In parole semplici", "Da ricordare", "Attenzione", "Tutti i passi, scritti",
                   "Fonti", "Verifica quello che hai capito", "Prodotti che lavorano così"):
         assert pezzo in pagina, pezzo
     assert "<script" not in pagina and "onclick=" not in pagina
+
+
+@node
+def test_collegamenti_con_capitoli_schede_e_diagnosi():
+    """Ogni lezione legata a un capitolo compare dentro quel capitolo; ogni scheda di specie e ogni diagnosi trova le
+    video-lezioni della propria malattia, insetto o carenza; la ricerca trova le lezioni per titolo e per parola chiave."""
+    d = dati()
+    corsi = json.load(open(APP / "data" / "corsi.json", encoding="utf-8"))
+    per_corso = {c["id"]: c for c in corsi["corsi"]}
+    con_capitolo = [l for l in d["lezioni"] if l["capitoli"]]
+    assert con_capitolo
+    for l in con_capitolo:
+        for corso, titolo, i in l["capitoli"]:
+            assert per_corso[corso]["lezioni"][i]["titolo"] == titolo, (l["id"], titolo)
+            html = js(f"L.htmlPerCapitolo(D,{json.dumps(corso)},{json.dumps(titolo)},{{}})")
+            assert f'data-lz="{l["id"]}"' in html and "Video-lezione" in html, (l["id"], corso, titolo)
+    assert js("L.htmlPerCapitolo(D,'funghi','Capitolo che non esiste',{})") == ""
+    # classi: le chiavi esistono nei corsi, gli id nelle lezioni, la lezione elenca la classe
+    ids = {l["id"] for l in d["lezioni"]}
+    for k, ls in d["per_classe"].items():
+        assert k in corsi["classi"], k
+        for i in ls:
+            assert i in ids and k in next(l for l in d["lezioni"] if l["id"] == i)["classi"], (k, i)
+    k = next(iter(d["per_classe"]))
+    html = js(f"L.htmlPerClasse(D,{json.dumps(k)},{{}})")
+    assert f'data-lz="{d["per_classe"][k][0]}"' in html and "Video-lezioni" in html
+    assert 'class="go-lez"' in js(f"L.linkClasse(D,{json.dumps(k.split('|')[0])},{json.dumps(k.split('|')[1])})")
+    assert js("L.linkClasse(D,'disease','classe_che_non_esiste')") == ""
+    assert js("L.htmlPerClasse(D,'disease|classe_che_non_esiste',{})") == ""
+    # ricerca
+    l0 = d["lezioni"][0]
+    assert any(l["id"] == l0["id"] for l in js(f"L.trovaLezioni(D,{json.dumps(l0['titolo'].split(':')[0])})"))
+    assert js("L.trovaLezioni(D,'')") == [] and js("L.trovaLezioni(D,'zzzzzz qqqqq')") == []
+    ris = js("L.htmlRisultati(D,'rame',null,{})")
+    assert "prodott" in ris
 
 
 @node
@@ -300,13 +338,16 @@ def test_la_scheda_corsi_ha_gli_schemi_animati():
     app = (APP / "app.js").read_text(encoding="utf-8")
     sw = (ROOT / "sw.js").read_text(encoding="utf-8")
     assert "repeat(7,1fr)" in html  # sempre 7 schede: gli schemi stanno dentro «Corsi»
-    for pezzo in ('id="co-schemi"', 'id="co-lezione"', "app/lezioni.css", "app/lezioni_scene.js", "app/lezioni.js"):
+    extra = ("lezioni_scene_pezzi.js", "lezioni_scene_piante.js", "lezioni_scene_malattie.js", "lezioni_scene_insetti.js")
+    for pezzo in ('id="co-schemi"', 'id="co-lezione"', "app/lezioni.css", "app/lezioni_scene.js", "app/lezioni.js") + tuple("app/" + e for e in extra):
         assert pezzo in html, pezzo
-    assert html.index("app/lezioni_scene.js") < html.index("app/lezioni.js") < html.index("app/app.js")
+    # prima le scene di base, poi quelle dei gruppi, poi il motore, poi l'app
+    assert html.index("app/lezioni_scene.js") < min(html.index("app/" + e) for e in extra)
+    assert max(html.index("app/" + e) for e in extra) < html.index("app/lezioni.js") < html.index("app/app.js")
     for pezzo in ("lezioni.json", "Lezioni.htmlHub", "Lezioni.apriPagina", "Lezioni.htmlCollegate", "Lezioni.linkProdotto",
-                  "Lezioni.ferma", "plantcare-lezioni-viste"):
+                  "Lezioni.ferma", "plantcare-lezioni-viste", "Lezioni.htmlPerCapitolo", "Lezioni.htmlPerClasse", "Lezioni.linkClasse"):
         assert pezzo in app, pezzo
-    for f in ("lezioni.js", "lezioni_scene.js", "lezioni.css", "data/lezioni.json"):
+    for f in ("lezioni.js", "lezioni_scene.js", "lezioni.css", "data/lezioni.json") + extra:
         assert f"./app/{f}" in sw, f
     assert re.search(r"const CACHE = 'plantcare-app-v\d+'", sw)
 
@@ -323,7 +364,7 @@ def test_i_collegamenti_dell_app_non_si_perdono_tra_le_schede():
 def test_nessuna_richiesta_esterna_dagli_schemi():
     """Gli schemi funzionano senza rete: nessun indirizzo esterno caricato dal motore, dalle scene o dal foglio di stile
     (le fonti sono solo link su cui toccare, scritti nei dati)."""
-    for f in ("lezioni.js", "lezioni_scene.js", "lezioni.css"):
+    for f in ("lezioni.js", "lezioni_scene.js", "lezioni_scene_pezzi.js", "lezioni_scene_piante.js", "lezioni_scene_malattie.js", "lezioni_scene_insetti.js", "lezioni.css"):
         t = (APP / f).read_text(encoding="utf-8")
         assert not re.search(r"https?://(?!www\.w3\.org/2000/svg)", t), f
         assert "fetch(" not in t and "XMLHttpRequest" not in t, f

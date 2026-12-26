@@ -1,7 +1,7 @@
-# Lezioni su come agiscono i prodotti e i principi attivi (Gowan, Mormino, AIFAR): scripts/lezioni.py le unisce a
-# configs/lezioni_capire.yaml e ai dati dei prodotti (app/data/catalogo.json) e scrive app/data/lezioni.json.
-# Gli schemi animati (app/lezioni.js) hanno un numero fisso di passi: "passi" qui sotto deve averne lo stesso numero
-# (lo controlla tests/test_lezioni.py).
+# Lezioni su come agiscono i prodotti e i principi attivi (Gowan, Mormino, AIFAR): scripts/lezioni.py le unisce alle
+# altre lezioni (configs/lezioni_*.yaml) e ai dati dei prodotti (app/data/catalogo.json) e scrive app/data/lezioni.json.
+# Gli schemi animati (app/lezioni_scene*.js) hanno un numero fisso di passi: "passi" qui sotto deve averne lo stesso
+# numero (lo controlla tests/test_lezioni.py).
 #
 # Come sono scritte: parole semplici, frasi corte. I codici (FRAC per i fungicidi, IRAC per insetticidi e acaricidi)
 # e le frasi sulle etichette vengono dai dati dei prodotti (catalogo.json); i meccanismi dalle classificazioni FRAC e
@@ -10,45 +10,6 @@
 #
 # Regole per collegare i prodotti alle lezioni (vedi scripts/lezioni.py): per codice FRAC/IRAC, per parole
 # dell'azione (contatto, sistemica...) e per tipo di prodotto.
-
-versione: "2026-12-26"
-
-avvertenza: >-
-  Schemi semplificati per capire come funzionano i prodotti. Dosi, epoche, intervalli di sicurezza, colture e
-  limiti di impiego sono solo quelli dell'etichetta autorizzata e del Disciplinare: prevalgono sempre.
-
-gruppi:
-  - id: prodotti
-    titolo: "Come agiscono i prodotti"
-    breve: "Schemi animati su fungicidi, insetticidi, acaricidi, concimi e coadiuvanti: cosa fanno alla pianta, al fungo o all'insetto."
-  - id: capire
-    titolo: "Capire malattie, insetti e carenze"
-    breve: "Schemi animati sul ciclo delle malattie, sugli stadi degli insetti, sui virus e sulle carenze: servono a scegliere cosa guardare e quando intervenire."
-
-# Parole dell'azione dei prodotti (campo "azione" del catalogo), in parole semplici.
-parole:
-  contatto: "resta sulla superficie e agisce dove tocca: conta la copertura"
-  preventiva: "va messo prima dell'infezione: protegge, non guarisce"
-  curativa: "può fermare un'infezione già partita, entro il tempo scritto in etichetta"
-  eradicante: "secondo l'etichetta agisce anche su infezioni già avanzate"
-  bloccante: "secondo l'etichetta ferma lo sviluppo della malattia dopo l'infezione"
-  sistemica: "entra nella pianta e si muove nei vasi"
-  locosistemica: "entra nei tessuti ma resta vicino al punto di arrivo"
-  citotropica: "penetra negli strati superficiali della foglia e vi resta: resiste meglio alla pioggia"
-  translaminare: "attraversa la foglia da una pagina all'altra"
-  penetrante: "entra negli strati superficiali della foglia"
-  multisito: "colpisce tanti punti della cellula insieme: la resistenza è rara"
-  copertura: "forma un velo protettivo sulla foglia"
-  elicitore: "non uccide il patogeno: avvisa la pianta, che rinforza le sue difese"
-  antagonista: "è un microrganismo utile che compete con il patogeno o lo parassita"
-  ingestione: "agisce solo se l'insetto mangia la parte trattata"
-  larvicida: "colpisce le larve"
-  ovicida: "colpisce le uova"
-  adulticida: "colpisce gli adulti"
-  abbattente: "effetto rapido: l'insetto cade presto"
-  persistente: "resta attivo più a lungo sulla foglia"
-  selettivo: "colpisce solo certi gruppi di organismi, come scrive l'etichetta"
-  coadiuvante: "non difende la pianta: aiuta gli altri prodotti a bagnare, attaccarsi e non fare schiuma"
 
 lezioni:
   - id: scudo

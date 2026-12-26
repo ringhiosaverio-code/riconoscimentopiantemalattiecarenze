@@ -497,5 +497,9 @@
     }
   };
 
-  if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.LezioniScene = API;
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = API;
+    // le scene degli altri gruppi si aggiungono a quelle di questo file (nel browser lo fanno i loro <script>)
+    require('./lezioni_scene_pezzi.js'); require('./lezioni_scene_piante.js'); require('./lezioni_scene_malattie.js'); require('./lezioni_scene_insetti.js');
+  } else root.LezioniScene = API;
 })(typeof window !== 'undefined' ? window : this);

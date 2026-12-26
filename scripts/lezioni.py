@@ -1,15 +1,18 @@
-"""Lezioni sui prodotti e sugli schemi dei corsi: configs/lezioni_*.yaml + catalogo -> app/data/lezioni.json.
+"""Video-lezioni (schemi animati) sulle piante, le malattie, gli insetti e sui prodotti: configs/lezioni_*.yaml + catalogo
++ corsi -> app/data/lezioni.json.
 
-Le lezioni (testi, passi, domande, fonti) sono scritte a mano in configs/lezioni_prodotti.yaml e
-configs/lezioni_capire.yaml; gli schemi animati sono in app/lezioni.js (ogni scena ha un numero fisso di passi, che qui
-si controlla). I prodotti vengono dai dati dell'app, senza riscriverli:
+Le lezioni (testi, passi, domande, fonti) sono scritte a mano nei file per gruppo (configs/lezioni_piante.yaml,
+lezioni_malattie.yaml, lezioni_insetti.yaml, lezioni_prodotti.yaml); le parti comuni (gruppi dell'elenco, glossario,
+avvertenza) sono in configs/lezioni_comuni.yaml. I disegni animati sono in app/lezioni_scene*.js: ogni scena ha un numero
+fisso di passi, che qui si controlla. I prodotti vengono dai dati dell'app, senza riscriverli:
 - prodotti Gowan: app/data/catalogo.json (composizione, codici FRAC/IRAC, parole dell'azione, frasi dell'etichetta,
   rischio di resistenza del Disciplinare);
 - prodotti Mormino e AIFAR: configs/difesa/altri_fornitori.yaml (agrofarmaci e concimi per le carenze).
-Le regole che collegano un prodotto alle lezioni (per codice, per parola dell'azione, per carenza) sono in
-configs/lezioni_collegamenti.yaml.
+Le regole che collegano un prodotto alle lezioni (per codice, per parola dell'azione, per carenza) e le lezioni ai corsi
+sono in configs/lezioni_collegamenti.yaml. Una lezione può essere legata a un capitolo di un corso («capitoli»: corso e
+titolo della lezione del corso) e a schede di specie («schede»): da lì vengono le foto e le classi collegate.
 
-Uso: python scripts/lezioni.py   (dopo build_web.py e scripts/aggiorna_norme.py, che scrivono il catalogo)
+Uso: python scripts/lezioni.py   (dopo build_web.py, scripts/corsi.py e scripts/aggiorna_norme.py)
 """
 import json
 import re
@@ -22,6 +25,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "app"
 CFG = ROOT / "configs"
+FILE_LEZIONI = ("lezioni_piante.yaml", "lezioni_malattie.yaml", "lezioni_insetti.yaml", "lezioni_prodotti.yaml")
 FORNITORI = ("gowan", "mormino", "aifar")
 NOME_FORNITORE = {"gowan": "Gowan", "mormino": "Mormino", "aifar": "AIFAR"}
 CARENZE = {"carenza_di_ferro": "ferro", "carenza_di_magnesio": "magnesio", "carenza_di_zinco": "zinco",
@@ -107,6 +111,34 @@ def prodotti_altri(altri, reg):
     return out
 
 
+def leggi_lezioni():
+    """Le lezioni di tutti i file per gruppo, nell'ordine dei file e, dentro ogni file, in quello in cui sono scritte."""
+    out = []
+    for f in FILE_LEZIONI:
+        out += leggi_yaml(f)["lezioni"]
+    return out
+
+
+def collega_corsi(lz, corsi):
+    """Capitoli e schede di una lezione -> (capitoli [corso, titolo, indice], schede, classi): i titoli devono esistere in
+    app/data/corsi.json e le classi (head|label) si ricavano dal capitolo e dalle schede indicate."""
+    per_id = {c["id"]: c for c in corsi["corsi"]}
+    capitoli, classi = [], []
+    for corso, titolo in lz.get("capitoli", []):
+        assert corso in per_id, (lz["id"], corso)
+        idx = [le["titolo"] for le in per_id[corso]["lezioni"]]
+        assert titolo in idx, (lz["id"], "capitolo che non c'è nel corso", corso, titolo)
+        capitoli.append([corso, titolo, idx.index(titolo)])
+        classi += [c[0] for c in per_id[corso]["lezioni"][idx.index(titolo)]["classi"]]
+    schede = list(lz.get("schede", []))
+    extra = list(lz.get("classi", []))
+    for k in schede + extra:
+        assert k in corsi["classi"], (lz["id"], "classe che non c'è nei corsi", k)
+    # con «schede» o «classi» valgono solo quelle (un capitolo può contenere malattie con cicli diversi);
+    # altrimenti la lezione riguarda tutte le classi dei suoi capitoli
+    return capitoli, schede, list(dict.fromkeys(schede + extra)) if (schede or extra) else list(dict.fromkeys(classi))
+
+
 def bilancia_risposte(lezioni):
     """Chi scrive le domande mette la risposta giusta dove vuole; qui si ruotano le opzioni (senza cambiarne l'ordine
     circolare) in modo che la risposta giusta cada a turno al 1º, 2º e 3º posto: scegliere sempre la prima non conviene.
@@ -123,10 +155,10 @@ def bilancia_risposte(lezioni):
     return n
 
 
-def costruisci(prodotti_cfg, capire_cfg, coll, cat, altri, scene=None):
-    lezioni = prodotti_cfg["lezioni"] + capire_cfg["lezioni"]
+def costruisci(comuni, lezioni, coll, cat, altri, corsi, scene=None):
     ids = [lz["id"] for lz in lezioni]
     assert len(ids) == len(set(ids)), "id di lezione ripetuti"
+    gruppi = [g["id"] for g in comuni["gruppi"]]
     reg = coll["regole_prodotti"]
     prodotti = prodotti_gowan(cat, reg) + prodotti_altri(altri, reg)
     for p in prodotti:
@@ -138,32 +170,53 @@ def costruisci(prodotti_cfg, capire_cfg, coll, cat, altri, scene=None):
         if "carenze" in p:
             p["carenze"] = [CARENZE.get("carenza_di_" + c, c) for c in dict.fromkeys(p["carenze"])]
     prodotti.sort(key=lambda p: (FORNITORI.index(p["fornitore"]), p["nome"].lower()))
-    per_corso = coll["corsi_collegati"]
+    per_corso = {c: list(ls) for c, ls in coll["corsi_collegati"].items()}
     out = []
     bilancia_risposte(lezioni)
     for lz in lezioni:
+        assert lz["gruppo"] in gruppi, (lz["id"], lz["gruppo"])
         if scene is not None:
-            assert lz["scena"] in scene, f"scena «{lz['scena']}» non c'è in app/lezioni.js"
+            assert lz["scena"] in scene, f"scena «{lz['scena']}» non c'è in app/lezioni_scene*.js"
             assert len(lz["passi"]) == scene[lz["scena"]], (lz["id"], len(lz["passi"]), scene[lz["scena"]])
-        out.append({**lz, "prodotti": [p["id"] for p in prodotti if lz["id"] in p["lezioni"]],
-                    "corsi": [c for c, ls in per_corso.items() if lz["id"] in ls]})
+        capitoli, schede, classi = collega_corsi(lz, corsi)
+        for c, _, _ in capitoli:
+            per_corso.setdefault(c, [])
+            if lz["id"] not in per_corso[c]:
+                per_corso[c].append(lz["id"])
+        out.append({**lz, "chiavi": list(lz.get("chiavi", [])), "capitoli": capitoli, "schede": schede, "classi": classi,
+                    "prodotti": [p["id"] for p in prodotti if lz["id"] in p["lezioni"]]})
     for c, ls in per_corso.items():
         assert set(ls) <= set(ids), (c, set(ls) - set(ids))
-    return {"versione": prodotti_cfg["versione"], "avvertenza": " ".join(prodotti_cfg["avvertenza"].split()),
-            "gruppi": prodotti_cfg["gruppi"], "parole": prodotti_cfg["parole"], "lezioni": out,
+    for lz in out:
+        lz["corsi"] = [c for c, ls in per_corso.items() if lz["id"] in ls]
+    # per ogni classe (malattia, insetto, carenza, coltura) le lezioni che la riguardano: prima quelle che la nominano
+    # esplicitamente («schede»), poi quelle che la contengono per capitolo del corso, dalla più specifica alla più larga
+    per_classe = {}
+    for lz in out:
+        for k in lz["classi"]:
+            per_classe.setdefault(k, []).append(lz)
+    per_classe = {k: [lz["id"] for lz in sorted(ls, key=lambda z: (k not in z["schede"], len(z["classi"])))]
+                  for k, ls in sorted(per_classe.items())}
+    return {"versione": comuni["versione"], "avvertenza": " ".join(comuni["avvertenza"].split()),
+            "gruppi": comuni["gruppi"], "parole": comuni["parole"], "lezioni": out, "per_classe": per_classe,
             "prodotti": prodotti, "corsi": per_corso,
             "fornitori": {k: NOME_FORNITORE[k] for k in FORNITORI}}
 
 
-def main():
+def carica(cartella=None):
+    """Tutto quello che serve a costruire i dati, letto dai file del repository."""
     cat = json.load(open(APP / "data" / "catalogo.json", encoding="utf-8"))
-    altri = leggi_yaml("difesa/altri_fornitori.yaml")
-    d = costruisci(leggi_yaml("lezioni_prodotti.yaml"), leggi_yaml("lezioni_capire.yaml"),
-                   leggi_yaml("lezioni_collegamenti.yaml"), cat, altri, passi_scene())
+    corsi = json.load(open(APP / "data" / "corsi.json", encoding="utf-8"))
+    return (leggi_yaml("lezioni_comuni.yaml"), leggi_lezioni(), leggi_yaml("lezioni_collegamenti.yaml"), cat,
+            leggi_yaml("difesa/altri_fornitori.yaml"), corsi)
+
+
+def main():
+    d = costruisci(*carica(), passi_scene())
     json.dump(d, open(APP / "data" / "lezioni.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"{len(d['lezioni'])} lezioni, {len(d['prodotti'])} prodotti")
     for lz in d["lezioni"]:
-        print(f"  {lz['id']:16s} {lz['gruppo']:9s} {len(lz['passi'])} passi, {len(lz['prodotti']):2d} prodotti, corsi: {', '.join(lz['corsi'])}")
+        print(f"  {lz['id']:18s} {lz['gruppo']:9s} {len(lz['passi'])} passi, {len(lz['prodotti']):2d} prodotti, {len(lz['classi']):2d} classi, corsi: {', '.join(lz['corsi'])}")
     sen = [p["nome"] for p in d["prodotti"] if not p["lezioni"]]
     print("prodotti senza lezione:", sen or "nessuno")
 

@@ -1,19 +1,23 @@
-# Schemi animati (video-lezioni)
+# Video-lezioni (schemi animati)
 
-Dentro la scheda **Corsi** dell'app c'è la sezione **Schemi animati**: lezioni a passi, disegnate e animate, che spiegano
-in parole semplici come agiscono i prodotti (Gowan, Mormino, AIFAR) sulla pianta, sul fungo o sull'insetto e come si
-capiscono malattie, insetti e carenze. Funzionano anche senza rete, non pesano (sono disegni vettoriali, non video) e,
-se il telefono ha una voce italiana, possono essere lette ad alta voce.
+Dentro la scheda **Corsi** dell'app c'è la sezione **Video-lezioni**: lezioni a passi, disegnate e animate, che spiegano
+in parole semplici le **piante e le colture**, le **malattie**, gli **insetti e gli acari** e come agiscono i **prodotti**
+(Gowan, Mormino, AIFAR) sulla pianta, sul fungo o sull'insetto. Funzionano anche senza rete, non pesano (sono disegni
+vettoriali, non video) e, se il telefono ha una voce italiana, possono essere lette ad alta voce.
 
 ## Dove si trovano nell'app
 
-- **Corsi → Schemi animati**: l'elenco delle 17 lezioni, divise in «Come agiscono i prodotti» e «Capire malattie, insetti e
-  carenze», più la ricerca di un prodotto, di una sostanza o di un codice (per esempio `Scudex`, `eddha`, `frac 3`, `irac 3a`)
-  con i pulsanti Gowan / Mormino / AIFAR.
-- **Dentro ogni corso** (funghi, insetti succhiatori, carenze, agrumi, vite…): «Schemi animati collegati» con le lezioni che
-  servono a quel corso.
-- **Nella Difesa** (accanto a ogni prodotto): il collegamento «Come agisce ▶» apre la lezione più specifica per quel
-  prodotto; il pulsante «Indietro» riporta dove si era.
+- **Corsi → Video-lezioni**: quattro gruppi che si aprono con un tocco («Le piante e le colture», «Le malattie delle piante»,
+  «Gli insetti e gli acari», «Come agiscono i prodotti»; ogni gruppo dice quante lezioni ha e quante ne hai già viste), più la
+  **ricerca**: una malattia, un insetto, una coltura, un prodotto, una sostanza o un codice (`peronospora vite`, `afidi`,
+  `scudex`, `eddha`, `frac 3`, `irac 3a`), con i pulsanti Gowan / Mormino / AIFAR. Prima compaiono le lezioni, poi i prodotti.
+- **Dentro ogni capitolo di un corso** (per esempio «Oidi (mal bianco)» nel corso Funghi): il pulsante «▶ Video-lezione» di
+  quel capitolo. Le altre lezioni di quel corso stanno in fondo, sotto «Schemi animati collegati». Dalla lezione, «Indietro»
+  riporta allo stesso capitolo.
+- **Nella scheda di una specie** (per esempio la peronospora della vite): il blocco «Video-lezioni» con le lezioni che la
+  riguardano (fino a quattro, la più specifica per prima).
+- **Nella Diagnosi** (dopo il risultato di una malattia, di un insetto o di una carenza): «Video-lezione: … ▶». **Nella
+  Difesa**, accanto a ogni prodotto: «Come agisce ▶». Il pulsante «Indietro» riporta dove si era.
 - Le lezioni viste si ricordano solo sul telefono (localStorage, chiave `plantcare-lezioni-viste`).
 
 ## Com'è fatta una lezione
@@ -27,16 +31,27 @@ I comandi sono ‹ ▶ › (indietro, avvia/pausa, avanti), i puntini dei passi 
 ## Da dove vengono i dati
 
 ```
-configs/lezioni_prodotti.yaml     13 lezioni sui prodotti (testi, passi, domande, fonti, glossario, avvertenza)
-configs/lezioni_capire.yaml        4 lezioni su malattie, insetti, virus e carenze
+configs/lezioni_comuni.yaml        i quattro gruppi, il glossario (le parole utili) e l'avvertenza
+configs/lezioni_piante.yaml        lezioni su piante, colture e carenze (gruppo «piante»)
+configs/lezioni_malattie.yaml      lezioni sulle malattie (gruppo «malattie»)
+configs/lezioni_insetti.yaml       lezioni su insetti e acari (gruppo «insetti»)
+configs/lezioni_prodotti.yaml      13 lezioni sui prodotti (gruppo «prodotti»)
 configs/lezioni_collegamenti.yaml  quali lezioni vanno in quale corso e quali regole legano un prodotto a una lezione
+configs/corsi.yaml / app/data/corsi.json   i capitoli e le schede dei corsi a cui si collegano le lezioni
 app/data/catalogo.json             prodotti Gowan (composizione, codici FRAC/IRAC, azione, frasi di etichetta)
 configs/difesa/altri_fornitori.yaml  prodotti Mormino e AIFAR
         └── scripts/lezioni.py  ──►  app/data/lezioni.json      (si legge con app/lezioni.js)
-app/lezioni_scene.js               i disegni (una scena per lezione, un elemento ha il suo passo in data-p)
-app/lezioni.js                     il motore (comandi, voce, ricerca, pagine)
+app/lezioni_scene.js               i disegni di base e le scene dei prodotti (un elemento ha il suo passo in data-p)
+app/lezioni_scene_pezzi.js         la libreria dei pezzi di disegno (sole, pioggia, mesi, frutti, foglie con i segni…)
+app/lezioni_scene_piante.js, _malattie.js, _insetti.js   le scene dei tre gruppi
+app/lezioni.js                     il motore (comandi, voce, ricerca, pagine, collegamenti ai corsi)
 app/lezioni.css                    colori (variabili --sc-*, tema chiaro e scuro), animazioni, comandi
 ```
+
+Ogni lezione può dire in che **capitolo** di un corso sta (`capitoli: [[funghi, "Oidi (mal bianco)"]]`, controllato contro
+`corsi.json`), a quali **schede** di specie si lega (`schede: ["disease|grapevine_downy_mildew", …]`; senza questo campo
+valgono le specie dei suoi capitoli), con quali **parole** si cerca (`chiavi`). Il costruttore ne ricava l'indice
+«specie → lezioni» (`per_classe`) usato dalle schede e dalla Diagnosi.
 
 I prodotti non si riscrivono: si leggono dal catalogo dell'app. Un prodotto va alle lezioni per **codice** FRAC/IRAC
 (per esempio FRAC M01/M02/M04 → «lo scudo sulla foglia»), per **parola dell'azione** scritta in etichetta (contatto,
@@ -59,20 +74,23 @@ La ricostruzione di `lezioni.json` avviene da sola insieme al catalogo quando gi
 
 ## Come aggiungere una lezione
 
-1. Scrivere i passi, i testi, le domande e le fonti in uno dei due file `configs/lezioni_*.yaml`.
-2. Disegnare la scena in `app/lezioni_scene.js` (`S.nome = { passi: N, etichetta, svg() }`). Ogni elemento ha `data-p`:
-   `"2"` solo il passo 2, `"2-4"` dal 2 al 4, `"3-"` dal 3 in poi, `"-3"` fino al 3, `"1,4-5"` più intervalli. Gli
-   elementi che si muovono usano `gm(passo, mossa, dx, dy, disegno)`. Le classi dei colori e dei tratti sono in `app/lezioni.css`.
-3. Collegarla ai corsi e ai prodotti in `configs/lezioni_collegamenti.yaml`.
-4. `python scripts/lezioni.py` (controlla che i passi siano quelli della scena) e `python -m pytest tests/test_lezioni.py`.
-5. Se si aggiunge un file all'app, metterlo nell'elenco di `sw.js` e cambiare il numero di versione della cache.
+1. Scrivere i passi, i testi, le domande e le fonti nel file `configs/lezioni_<gruppo>.yaml` giusto (`id`, `gruppo`, `scena`,
+   `titolo`, `breve`, `chiavi`, `capitoli`, `schede`, `passi`, `semplice`, `ricorda`, `attenzione`, `fonti`, `verifica`).
+2. Disegnare la scena nel file del gruppo (`app/lezioni_scene_<gruppo>.js`: `S.nome = { passi: N, etichetta, svg() }`). Ogni
+   elemento ha `data-p`: `"2"` solo il passo 2, `"2-4"` dal 2 al 4, `"3-"` dal 3 in poi, `"-3"` fino al 3, `"1,4-5"` più
+   intervalli. Gli elementi che si muovono usano `gm(passo, mossa, dx, dy, disegno)`. I pezzi pronti sono in
+   `app/lezioni_scene_pezzi.js`; le classi dei colori e dei tratti sono in `app/lezioni.css`.
+3. Per i prodotti: collegarla in `configs/lezioni_collegamenti.yaml`.
+4. `python scripts/lezioni.py` (controlla che i passi siano quelli della scena e che capitoli e schede esistano) e
+   `python -m pytest tests/test_lezioni.py`.
+5. Se si aggiunge un file all'app, metterlo nell'elenco di `sw.js`, in `index.html` e cambiare il numero di versione della cache.
 
 ## Prove
 
 `tests/test_lezioni.py` controlla: dati aggiornati rispetto alle fonti, testi e domande, fonti aperte, ogni prodotto del
 catalogo con almeno una lezione, passi delle scene uguali a quelli dei testi, ogni passo che cambia il disegno, classi dei
 disegni definite nel CSS, tema scuro e animazioni ridotte, ricerca (anche per codice), pagine HTML e collegamenti con
-Corsi, Difesa e `sw.js`. In più, a mano, si può guardare ogni passo di ogni scena in Chromium (chiaro e scuro) e controllare
+Corsi (capitoli e schede), Diagnosi, Difesa e `sw.js`. In più, a mano, si può guardare ogni passo di ogni scena in Chromium (chiaro e scuro) e controllare
 che nessun testo esca dal disegno o si sovrapponga a un altro.
 
 ## Limiti

@@ -1,0 +1,39 @@
+# Video-lezioni «Le piante e le colture»: com'è fatta una pianta, le fasi della coltura, l'anno di ogni coltura,
+# come si legge una foglia, nutrizione e carenze. Stesso formato di configs/lezioni_prodotti.yaml.
+
+lezioni:
+  - id: carenze_mobili
+    gruppo: piante
+    scena: carenze_mobili
+    titolo: "Carenze: foglie vecchie o foglie giovani?"
+    breve: "Dove compare il sintomo dice quale elemento manca: elementi mobili e poco mobili."
+    chiavi: [carenza, azoto, magnesio, ferro, zinco, manganese, calcio, clorosi, foglie vecchie, foglie giovani]
+    capitoli: [[carenze, "Foglie vecchie o foglie giovani?"]]
+    passi:
+      - {titolo: "Una pianta in piedi", testo: "Le foglie più vecchie stanno in basso, le più giovani in alto. I nutrienti arrivano dalle radici con l'acqua, nello xilema, verso tutte le foglie."}
+      - {titolo: "Elementi mobili", testo: "Azoto, fosforo, potassio e magnesio si spostano nella pianta. Quando ne mancano, la pianta li toglie dalle foglie vecchie e li manda alle giovani: il sintomo compare prima sulle foglie vecchie, in basso."}
+      - {titolo: "Elementi poco mobili", testo: "Calcio, ferro, boro (e di solito anche zinco e manganese) si spostano poco: una volta nella foglia ci restano. Se mancano, il sintomo compare sulle foglie giovani, sugli apici e sui frutti."}
+      - {titolo: "Il caso del calcio", testo: "Il calcio sale solo con la traspirazione e non si sposta nel floema: i frutti, che traspirano poco, ne ricevono poco. Disturbi come il marciume apicale e il butteratura amara sono legati anche al calcio, ma le cause sono varie e non del tutto chiarite."}
+      - {titolo: "Cosa guardare e cosa fare", testo: "Guarda dove compare il sintomo, vecchie o giovani, per restringere le ipotesi. Poi conferma con l'analisi del terreno o delle foglie, come chiede il Disciplinare, e solo dopo scegli il concime."}
+    semplice:
+      - "Se la dispensa (la foglia) è vuota, la pianta può portare via il cibo dalle foglie vecchie e darlo alle nuove, ma solo per gli elementi che sa spostare."
+      - "L'ingiallimento di una foglia giovane con le nervature verdi fa pensare al ferro; quello di una foglia vecchia, all'azoto o al magnesio. Ma sintomi simili hanno anche altre cause: acqua, radici, erbicidi, virus."
+    ricorda:
+      - "Vecchie: azoto, fosforo, potassio, magnesio. Giovani e frutti: calcio, ferro, boro, spesso zinco e manganese."
+      - "Il sintomo da solo non basta: conta l'analisi (terreno o foglie) prima del concime."
+      - "I concimi Mormino e AIFAR dell'app sono collegati a ogni carenza, con dosi e avvertenze del produttore."
+    attenzione:
+      - "Le concimazioni seguono il piano basato sulle analisi, come chiede il Disciplinare."
+    fonti:
+      - {titolo: "Current Understandings on Magnesium Deficiency and Future Outlooks for Sustainable Agriculture (il magnesio si rimobilizza: sintomi prima sulle foglie vecchie)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7917752/"}
+      - {titolo: "Is calcium deficiency the real cause of bitter pit? A review (calcio: xylem e traspirazione; non è mobile nel floema)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11228315/"}
+      - {titolo: "The multidimensional regulation roles and mechanisms of calcium in fruit quality", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13446630/"}
+    verifica:
+      - domanda: "Foglie giovani gialle con le nervature verdi. Quale elemento sospetti prima?"
+        opzioni: ["Ferro", "Azoto", "Potassio"]
+        giusta: 0
+        perche: "Il ferro si sposta poco: il sintomo è sulle foglie giovani, con le nervature che restano verdi."
+      - domanda: "Il magnesio manca. Dove compare prima il sintomo?"
+        opzioni: ["Sulle foglie vecchie", "Sulle foglie giovani", "Sui frutti"]
+        giusta: 0
+        perche: "Il magnesio si rimobilizza: la pianta lo toglie dalle foglie vecchie."

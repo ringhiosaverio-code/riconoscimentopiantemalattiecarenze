@@ -1,0 +1,38 @@
+# Video-lezioni «Gli insetti e gli acari»: stadi, dove si trovano, che danno fanno, quando si controllano.
+# Stesso formato di configs/lezioni_prodotti.yaml.
+
+lezioni:
+  - id: metamorfosi
+    gruppo: insetti
+    scena: metamorfosi
+    titolo: "Gli stadi degli insetti: dove fanno danno e come si riconoscono"
+    breve: "Metamorfosi incompleta e completa: uova, ninfe, larve, pupe, adulti."
+    chiavi: [metamorfosi, uovo, larva, ninfa, pupa, adulto, stadi, neanide, crisalide]
+    capitoli: [[succhiatori, "Stadi e ciclo: metamorfosi incompleta"], [masticatori, "Stadi e ciclo: metamorfosi completa"]]
+    passi:
+      - {titolo: "Prima strada: metamorfosi incompleta", testo: "Dall'uovo nasce una ninfa, che assomiglia già a un piccolo adulto e cresce per mute fino all'adulto. Succede ad afidi, cocciniglie, cicaline, cimici."}
+      - {titolo: "Seconda strada: metamorfosi completa", testo: "Dall'uovo nasce una larva molto diversa dall'adulto (bruco, verme, falsa lumaca). La larva si trasforma in pupa (o crisalide) e dalla pupa esce l'adulto. Succede a farfalle e falene, coleotteri, mosche, vespe."}
+      - {titolo: "Chi fa il danno", testo: "Negli insetti a metamorfosi incompleta pungono e succhiano la linfa sia le ninfe sia gli adulti. In quelli a metamorfosi completa il danno lo fa spesso la larva che rode (foglie, frutti, legno), e l'adulto si nutre in altro modo."}
+      - {titolo: "Il prodotto giusto allo stadio giusto", testo: "Alcuni prodotti agiscono solo su certi stadi: il Bt solo sulle larve dei lepidotteri che mangiano; alcuni acaricidi su uova e forme giovani. L'adulto che vola si cattura con le trappole."}
+      - {titolo: "Nei corsi, stadio per stadio", testo: "Nei corsi di riconoscimento di ogni insetto trovi la galleria per stadio: uova, larva, ninfa, pupa, adulto. Per riconoscere l'insetto guarda lo stadio che hai davanti."}
+    semplice:
+      - "Un bruco e una farfalla sono lo stesso animale in due momenti: il bruco mangia la foglia, la farfalla vola e depone le uova. Un afide giovane e un afide adulto, invece, fanno lo stesso mestiere: pungono e succhiano."
+      - "La limacina del pero è un esempio di larva di vespa (un imenottero) che sembra una piccola lumaca e rode la pagina superiore delle foglie."
+    ricorda:
+      - "Incompleta: uovo, ninfa, adulto. Completa: uovo, larva, pupa, adulto."
+      - "Il danno spesso lo fa uno stadio solo: capire quale aiuta a scegliere quando intervenire."
+      - "Gli acari non sono insetti: hanno uovo, larva e ninfe, poi adulto (lezione sugli acaricidi)."
+    attenzione:
+      - "Gli schemi sono generali: ogni specie ha i suoi tempi e le sue piante ospiti, che trovi nei corsi."
+    fonti:
+      - {titolo: "The evolution of insect metamorphosis: a developmental and endocrine view (stadi degli insetti emimetaboli e olometaboli)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6711285/"}
+      - {titolo: "Corsi dell'app: stadi di insetti e acari", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+    verifica:
+      - domanda: "Quale di questi insetti ha una pupa nel suo sviluppo?"
+        opzioni: ["Un afide", "Una tignola (farfalla)", "Una cocciniglia"]
+        giusta: 1
+        perche: "Le farfalle e le falene hanno metamorfosi completa: uovo, larva, pupa, adulto."
+      - domanda: "In un afide, quali stadi pungono e succhiano la linfa?"
+        opzioni: ["Solo gli adulti", "Sia le ninfe sia gli adulti", "Solo la pupa"]
+        giusta: 1
+        perche: "Metamorfosi incompleta: ninfe e adulti hanno lo stesso modo di nutrirsi."

@@ -818,7 +818,7 @@
         ids.forEach(function (i) {
           var c = R.classes[+i];
           hh += '<details><summary><strong>' + esc(c.name) + '</strong> — fino a ' + pct(trovati[i].p) + ' <span class="muted">(' + esc(trovati[i].zone.join('; ')) + ')</span></summary>' +
-            pestLinks(c.label) + difesaBlock('pest', c.label, crop || null, null) + '</details>';
+            pestLinks(c.label) + lezLink('pest', c.label) + difesaBlock('pest', c.label, crop || null, null) + '</details>';
         });
         hh += '<p class="muted">Su foto con parassiti molto simili tra loro o molto piccoli il risultato è meno sicuro: conferma con una foto ravvicinata per ciascuno.</p>';
         box.innerHTML = hh;
@@ -1232,6 +1232,11 @@
       'Prima di concimare conferma la carenza con l\'analisi fogliare o del terreno: sintomi simili vengono da freddo, ristagni, radici danneggiate o pH del terreno.</p></div>';
     return h + '</details>';
   }
+  // «Video-lezione ▶» accanto a una diagnosi: le lezioni che riguardano quella malattia, insetto o carenza
+  function lezLink(head, label) {
+    var v = lezOk() ? Lezioni.linkClasse(DATA.lezioni, head, label) : '';
+    return v ? '<p class="lz-vai-p">' + v + '</p>' : '';
+  }
   function difesaBlock(head, label, crop, plantGuess) {
     var D = DATA.difesa, e = D && D.classi[head + '|' + label];
     if (!e) return '';
@@ -1443,7 +1448,7 @@
     var c0 = R.classes[t[0][1]];
     if (ok && c0.reg != null && DATA.lab) h += regNote(DATA.lab.organismi_regolamentati[c0.reg], t[0][0], 'Se la foto mostra davvero questo insetto: ');
     if (ok && c0.utile) h += '<p class="ok"><strong>Insetto utile (entomofago):</strong> si nutre di parassiti o li parassitizza. Non trattare: proteggilo, evitando insetticidi ad ampio spettro.</p>';
-    else if (ok) h += pestLinks(c0.label) + difesaBlock('pest', c0.label, $('crop').value || cropUsata || null, null);
+    else if (ok) h += pestLinks(c0.label) + lezLink('pest', c0.label) + difesaBlock('pest', c0.label, $('crop').value || cropUsata || null, null);
     t.forEach(function (x) {
       h += '<div class="cand"><div class="bar"><span style="width:' + (x[0] * 100).toFixed(1) + '%"></span><em>' + esc(R.classes[x[1]].name) + '</em></div><div class="p">' + pct(x[0]) + '</div></div>';
     });
@@ -2215,8 +2220,8 @@
     var cropNow = crop || (answers.plant && answers.plant.label);
     if (cropNow && organ) h += woodNote(cropNow, organ);
     var td = top(res.disease, 1)[0], dc = DATA.readers.disease.classes[td[1]];
-    if (!dannoInsetto && td[0] >= THRESHOLD && dc.cause !== 'sano') h += difesaBlock('disease', dc.label, crop, answers.plant && answers.plant.label);
-    if (answers.deficiency && !/nessun/i.test(answers.deficiency.label)) h += carenzaBlock(answers.deficiency.label, answers.deficiency.name);
+    if (!dannoInsetto && td[0] >= THRESHOLD && dc.cause !== 'sano') h += lezLink('disease', dc.label) + difesaBlock('disease', dc.label, crop, answers.plant && answers.plant.label);
+    if (answers.deficiency && !/nessun/i.test(answers.deficiency.label)) h += lezLink('deficiency', answers.deficiency.label) + carenzaBlock(answers.deficiency.label, answers.deficiency.name);
     h += referto(answers, organ);
     h += '<p><button type="button" class="secondary" id="go-tank">Prepara la botte</button> <button type="button" class="secondary" id="condividi">Condividi la diagnosi</button></p><p class="muted" id="condividi-esito"></p>';
     var unsure = HEADS.some(function (hd) { return !answers[hd]; });
@@ -2878,13 +2883,19 @@
   function lezOk() { return !!(window.Lezioni && DATA.lezioni); }  // anche se un file non si carica, il resto dell'app va avanti
   function lezViste() { try { return JSON.parse(localStorage.getItem(LEZ_KEY) || '{}') || {}; } catch (e) { return {}; } }
   function lezSegna(l) { var v = lezViste(); v[l.id] = 1; try { localStorage.setItem(LEZ_KEY, JSON.stringify(v)); } catch (e) { /* senza memoria si va avanti */ } }
-  function apriLezione(id, da) {
-    lzAperta = { id: id, da: da || null, tab: tabAttiva === 'corsi' ? null : tabAttiva };
+  function apriLezione(id, da, dove) {
+    lzAperta = { id: id, da: da || null, dove: dove || null, tab: tabAttiva === 'corsi' ? null : tabAttiva };
     if ($('tab-corsi').hidden) showTab('corsi'); else initCorsi();
   }
   function collegaLezioni(box, da) {
     Array.prototype.forEach.call(box.querySelectorAll('[data-lz]'), function (b) {
-      b.addEventListener('click', function () { apriLezione(b.getAttribute('data-lz'), da); });
+      b.addEventListener('click', function () {
+        // da un corso: ci si torna al capitolo (o alla scheda della classe) da cui si è partiti
+        var d = da && b.closest && b.closest('details.lez'), dove = null;
+        if (da && coAperto && coAperto.id === da && coAperto.scheda) dove = { lez: coAperto.lezione, k: coAperto.scheda };
+        else if (d) dove = { lez: +d.id.replace('co-lez-', '') };
+        apriLezione(b.getAttribute('data-lz'), da, dove);
+      });
     });
   }
   document.addEventListener('click', function (e) {
@@ -2903,7 +2914,7 @@
     box.innerHTML = Lezioni.htmlHub(DATA.lezioni, lezViste());
     collegaLezioni(box, null);
     var cerca = function () {
-      $('lz-risultati').innerHTML = Lezioni.htmlRisultati(DATA.lezioni, $('lz-cerca').value, forn);
+      $('lz-risultati').innerHTML = Lezioni.htmlRisultati(DATA.lezioni, $('lz-cerca').value, forn, lezViste());
       collegaLezioni($('lz-risultati'), null);
     };
     $('lz-cerca').addEventListener('input', cerca);
@@ -2918,10 +2929,11 @@
   function renderLezione() {
     var l = Lezioni.lezioneDa(DATA.lezioni, lzAperta.id), da = lzAperta.da && corsoDa(lzAperta.da), tab = !da && lzAperta.tab;
     vistaCorsi('lezione');
-    Lezioni.apriPagina($('co-lezione'), l, DATA.lezioni, { indietro: da ? 'Torna al corso «' + da.titolo + '»' : (tab ? 'Indietro' : 'Tutti i corsi'), alFinale: lezSegna });
+    Lezioni.apriPagina($('co-lezione'), l, DATA.lezioni, { indietro: da ? (lzAperta.dove && lzAperta.dove.k ? 'Torna alla scheda «' + nomeK(lzAperta.dove.k) + '»' : 'Torna al corso «' + da.titolo + '»') : (tab ? 'Indietro' : 'Tutti i corsi'), alFinale: lezSegna });
     $('lz-back').addEventListener('click', function () {
+      var dove = lzAperta && lzAperta.dove;
       lzAperta = null; Lezioni.ferma();
-      if (da) coAperto = { id: da.id, lezione: null };
+      if (da) coAperto = { id: da.id, lezione: dove ? dove.lez : null, scheda: dove && dove.k ? dove.k : null };
       if (tab) showTab(tab); else initCorsi();
       window.scrollTo(0, 0);
     });
@@ -2940,7 +2952,10 @@
         if (lezOk() && Lezioni.lezioneDa(DATA.lezioni, lzAperta.id)) { renderLezione(); return; }
         lzAperta = null;
       }
-      if (coAperto && corsoDa(coAperto.id)) renderCorso(coAperto.id, coAperto.lezione); else { coAperto = null; renderCorsi(); }
+      if (coAperto && corsoDa(coAperto.id)) {
+        if (coAperto.scheda && (DATA.corsi.classi[coAperto.scheda] || null)) renderScheda(coAperto.id, coAperto.lezione, coAperto.scheda);
+        else renderCorso(coAperto.id, coAperto.lezione);
+      } else { coAperto = null; renderCorsi(); }
     }, function () { $('co-top').textContent = 'Corsi non disponibili: ricarica la pagina.'; });
   }
   function apriCorso(id, lezione) { coAperto = { id: id, lezione: lezione }; if ($('tab-corsi').hidden) showTab('corsi'); else initCorsi(); }
@@ -2989,6 +3004,7 @@
     if ($('co-reset')) $('co-reset').addEventListener('click', function () { storicoCorsiSave({}); renderCorsi(); });
   }
   function renderCorso(id, lezione) {
+    if (coAperto) coAperto.scheda = null;
     var c = corsoDa(id), st = storicoCorsi(), s = Corsi.stato(c, st), info = DATA.corsi.classi, ko = {};
     s.daRipassare.forEach(function (k) { ko[k] = true; });
     var apri = lezione != null ? lezione : (s.lezione != null ? s.lezione : 0);
@@ -3000,6 +3016,7 @@
       var nKo = le.classi.filter(function (x) { return ko[x[0]]; }).length;
       h += '<details class="lez"' + (i === apri ? ' open' : '') + ' id="co-lez-' + i + '"><summary>' + (i + 1) + '. ' + esc(le.titolo) +
         (le.classi.length ? ' <span class="muted small">(' + le.classi.length + ')</span>' : '') + (nKo ? '<span class="tag-ko">' + nKo + ' da ripassare</span>' : '') + '</summary>';
+      if (lezOk()) h += Lezioni.htmlPerCapitolo(DATA.lezioni, c.id, le.titolo, lezViste());
       if (le.testo && le.testo.length) h += '<ul class="testo">' + le.testo.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
       if (le.classi.length) h += '<div class="co-classi">' + le.classi.map(function (x) {
         var k = x[0], nome = nomeK(k), ik = info[k] || {}, g = ik.guarda, cr = credito(x[1]);
@@ -3044,6 +3061,7 @@
     adulto: 'Adulto', colonia: 'Colonia', danno: 'Danno' };
   var MESI = ['G', 'F', 'M', 'A', 'M', 'G', 'L', 'A', 'S', 'O', 'N', 'D'];
   function renderScheda(id, lez, k) {
+    coAperto = { id: id, lezione: lez, scheda: k };
     var c = corsoDa(id), ik = DATA.corsi.classi[k] || {}, st = storicoCorsi(), nome = nomeK(k);
     var ko = Corsi.stato(c, st).daRipassare.indexOf(k) >= 0, piante = c.piante;
     var foto = (ik.foto || []).slice();
@@ -3068,8 +3086,11 @@
       }).join('') + '</ul>';
     }).join('') + '</div>';
     else if (ik.guarda) h += '<p>' + esc(ik.guarda) + '</p>';
+    if (lezOk()) h += Lezioni.htmlPerClasse(DATA.lezioni, k, lezViste());
     h += '<div class="row"><button type="button" id="co-quiz2">Esercitati: quiz su questo corso</button></div>';
     $('co-corso').innerHTML = h;
+    vistaCorsi('corso');
+    if (lezOk()) collegaLezioni($('co-corso'), c.id);
     $('co-back2').addEventListener('click', function () { renderCorso(id, lez); });
     $('co-quiz2').addEventListener('click', function () { $('q-cat').value = 'corso:' + c.id; showTab('quiz'); nextQuestion(); });
     window.scrollTo(0, 0);

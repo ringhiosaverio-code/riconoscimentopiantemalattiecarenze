@@ -1,0 +1,396 @@
+# Video-lezioni «Le malattie delle piante»: ciclo di una malattia, funghi, peronospore, oidi, ruggini, batteri, virus...
+# Stesso formato di configs/lezioni_prodotti.yaml. Le frasi che servono a distinguere ciò che si vede sono quelle che
+# il corso di riconoscimento usa nelle sue schede (configs/corsi_schede.yaml).
+
+lezioni:
+  - id: ciclo_malattia
+    gruppo: malattie
+    scena: ciclo_malattia
+    titolo: "Il ciclo di una malattia: perché la macchia è solo l'ultimo passo"
+    breve: "Pianta, patogeno, ambiente: come nasce una malattia e dove si può interrompere il ciclo."
+    chiavi: [ciclo, infezione, incubazione, patogeno, triangolo della malattia, svernamento, spore, macchia]
+    capitoli: [[funghi, "Il ciclo di una malattia fungina"]]
+    passi:
+      - {titolo: "Servono tre cose insieme", testo: "Una malattia compare solo se ci sono insieme una pianta sensibile, un patogeno capace di infettarla e un ambiente adatto (umidità, temperatura). Se ne manca una, la malattia non parte."}
+      - {titolo: "L'inverno", testo: "Molti patogeni passano l'inverno nei residui: foglie cadute, rami infetti, frutti mummificati, oppure nel terreno. Aspettano la primavera."}
+      - {titolo: "Le prime infezioni", testo: "Con pioggia e rugiada le spore partono e infettano le foglie giovani: sono le infezioni primarie. Per entrare servono bagnatura e temperatura adatte."}
+      - {titolo: "L'incubazione", testo: "Dopo l'ingresso passa un po' di tempo senza segni: è l'incubazione, e la pianta sembra sana. Poi compaiono le macchie. Quando le vedi, l'infezione è partita da giorni."}
+      - {titolo: "Le nuove spore", testo: "Dalle macchie nascono nuove spore, che infettano altre foglie e altre piante: sono le infezioni secondarie. Nella stessa stagione il ciclo può ripetersi più volte."}
+      - {titolo: "Dove si interrompe", testo: "Si può intervenire in più punti: togliere i residui d'inverno, scegliere varietà meno sensibili, potare e irrigare in modo da evitare l'umido, trattare nel momento giusto, prima dell'infezione."}
+    semplice:
+      - "Pensa a un fuoco: servono combustibile (la pianta), un innesco (il patogeno) e aria (l'ambiente). Togli uno dei tre e il fuoco non parte."
+      - "Per questo le stesse foglie sane in un'annata asciutta restano sane e in un'annata piovosa si ammalano."
+    ricorda:
+      - "Il «triangolo della malattia»: pianta sensibile, patogeno, ambiente favorevole."
+      - "Quando vedi la macchia, l'infezione è già avvenuta da giorni: i trattamenti preventivi si pianificano guardando il meteo, non i sintomi."
+      - "Nell'app, la scheda di ogni malattia indica le fasi della coltura più a rischio e i mesi in cui si vede al Sud."
+    attenzione:
+      - "Il ciclo è diverso per ogni malattia: qui c'è lo schema generale, i dettagli sono nelle schede delle singole malattie."
+    fonti:
+      - {titolo: "The Epidemiology of Plant Virus Disease: Towards a New Synthesis (il «triangolo della malattia»: ospite sensibile, patogeno virulento, ambiente favorevole)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7764944/"}
+      - {titolo: "Corsi dell'app: schede delle malattie (ciclo, fasi a rischio)", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi_schede.yaml"}
+    verifica:
+      - domanda: "Vedi le prime macchie su una foglia. Quando è avvenuta l'infezione?"
+        opzioni: ["Qualche giorno prima, durante l'incubazione la pianta sembrava sana", "Proprio adesso", "Non c'è stata: le macchie nascono da sole"]
+        giusta: 0
+        perche: "Dopo l'ingresso del patogeno c'è un periodo di incubazione senza sintomi visibili."
+      - domanda: "Quale di queste NON è una delle tre condizioni per la malattia?"
+        opzioni: ["Una pianta sensibile", "Un patogeno", "Un trattore"]
+        giusta: 2
+        perche: "Servono pianta sensibile, patogeno e ambiente favorevole."
+
+  - id: virus
+    gruppo: malattie
+    scena: virus
+    titolo: "I virus delle piante: come arrivano e perché non si curano"
+    breve: "Vettori, materiale infetto, attrezzi: come si trasmettono e cosa si può fare davvero."
+    chiavi: [virus, mosaico, vettore, afidi, aleurodidi, accartocciamento, virosi, tripidi]
+    capitoli: [[batteri_virus, "Virus"]]
+    passi:
+      - {titolo: "Un virus non è un fungo", testo: "I virus sono particelle piccolissime che usano le cellule della pianta per riprodursi. Non fanno muffe né spore visibili: i segni sono mosaici, accartocciamenti, deformazioni, nanismo."}
+      - {titolo: "Il vettore", testo: "Molti virus viaggiano con insetti che pungono e succhiano la linfa (afidi, mosche bianche, tripidi, cicaline). L'insetto punge una pianta malata e si porta dietro il virus."}
+      - {titolo: "La puntura", testo: "Quando punge una pianta sana per nutrirsi, la infetta. A volte basta una puntura breve (trasmissione non persistente); altre volte il virus passa prima dentro l'insetto e vi resta (trasmissione circolativa)."}
+      - {titolo: "Altre strade", testo: "Il virus passa anche con il materiale di moltiplicazione (talee, marze, portainnesti), con alcuni semi, con gli attrezzi da taglio e con le piante infestanti che lo ospitano."}
+      - {titolo: "Cosa si può fare", testo: "Non esistono prodotti che curano un virus: i fungicidi non servono. Si previene: materiale certificato, eliminare le piante infette, controllare i vettori, pulire gli attrezzi. La conferma sicura si fa in laboratorio."}
+    semplice:
+      - "Il virus è come un file difettoso che la pianta copia di continuo: si può solo evitare che arrivi e che passi da una pianta all'altra."
+      - "Per questo l'app, quando sospetta un virus, ti consiglia il laboratorio e di non perdere tempo con i fungicidi."
+    ricorda:
+      - "Nessun prodotto cura un virus."
+      - "Il vettore va controllato prima che arrivi: spesso l'insetto è presente anche con pochi individui."
+      - "Mosaici e accartocciamenti possono avere altre cause (carenze, erbicidi, acari): il laboratorio dà la risposta sicura."
+    attenzione:
+      - "Per la segnalazione di organismi nocivi da quarantena segui le indicazioni del Servizio fitosanitario regionale."
+    fonti:
+      - {titolo: "Plant Virus-Insect Vector Interactions: Current and Potential Future Research Directions (trasmissione non persistente e circolativa)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5127017/"}
+      - {titolo: "The Epidemiology of Plant Virus Disease: Towards a New Synthesis", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7764944/"}
+    verifica:
+      - domanda: "Una pianta ha un mosaico da virus. Cosa serve?"
+        opzioni: ["Un fungicida sistemico", "Eliminare la pianta infetta, controllare il vettore e confermare in laboratorio", "Più acqua"]
+        giusta: 1
+        perche: "Non esistono prodotti che curano un virus: si previene la diffusione."
+      - domanda: "Quale di questi può trasmettere un virus?"
+        opzioni: ["Un afide che punge", "Una goccia di rugiada", "Il vento da solo"]
+        giusta: 0
+        perche: "Gli insetti che succhiano la linfa sono i vettori più comuni."
+
+  # ---------------------------------------------------------------------------------------------- fungo, batterio o virus
+  - id: agente
+    gruppo: malattie
+    scena: agente
+    titolo: "Fungo, batterio o virus? Come si riconosce chi fa ammalare la pianta"
+    breve: "Tre tipi di agenti, tre modi di vedersi sulla pianta: da cosa si capisce e cosa cambia nella difesa."
+    chiavi: [fungo, batterio, virus, patogeno, muffa, macchia, essudato, mosaico, rogna, cancro, diagnosi, lente, agente della malattia]
+    capitoli: [[funghi, "Come si riconosce un fungo"], [batteri_virus, "Batteri: come si riconoscono"]]
+    passi:
+      - {titolo: "Tre agenti diversi", testo: "Funghi, batteri e virus sono molto diversi. Il fungo è fatto di filamenti (ife) e produce spore. Il batterio è una cellula sola, molto più piccola. Il virus è una particella ancora più piccola, che si copia solo dentro le cellule della pianta."}
+      - {titolo: "Il fungo si vede", testo: "Molti funghi lasciano segni visibili, soprattutto con una lente 10x: polvere bianca (oidio), muffa grigia o bianca, pustole colorate (ruggini), puntini neri nelle macchie. Le macchie hanno spesso un bordo netto, con anelli o alone."}
+      - {titolo: "Il batterio si vede dai danni", testo: "I batteri non fanno muffa. Lasciano macchie angolose, ferme alle nervature, d'aspetto oleoso o bagnato e con alone giallo; sul legno cancri e rogne; a volte gocce di essudato gommoso. Se la lente non mostra spore, pensa a un batterio."}
+      - {titolo: "Il virus lascia segni strani", testo: "I virus fanno mosaico (chiazze chiare e scure), foglie arricciate o deformate, piante stentate. Non c'è muffa né essudato. I sintomi sono irregolari e a chiazze, mentre le carenze sono più simmetriche. Spesso li portano insetti vettori come afidi e aleurodidi."}
+      - {titolo: "Cosa cambia per la difesa", testo: "Per i funghi ci sono prodotti specifici, scelti per specie. Per i batteri contano il rame, la pulizia degli attrezzi e il non ferire le piante. I virus non si curano: si previene. Se il quadro non è chiaro, una foto da vicino e il laboratorio tolgono il dubbio."}
+    semplice:
+      - "Un fungo si vede: muffa, polvere, pustole o puntini neri."
+      - "Un batterio non fa muffa: macchie angolose e oleose, cancri, rogne."
+      - "Un virus fa mosaico e deformazioni e non si cura."
+    ricorda:
+      - "Con la lente 10x: se sulla macchia non c'è muffa né spore, pensa a batteri o virus."
+      - "Le macchie angolose, ferme alle nervature, sono tipiche dei batteri."
+      - "I virus arrivano con i vettori, con piantine e innesti infetti e con gli attrezzi."
+    attenzione:
+      - "Carenze, erbicidi e freddo imitano batteri e virus: sintomi simmetrici su tante piante insieme non sono una malattia."
+      - "Per le malattie da quarantena (Xylella, greening, cancro batterico degli agrumi) serve la segnalazione al Servizio fitosanitario regionale."
+    verifica:
+      - domanda: "Una macchia angolosa, oleosa, ferma alle nervature, senza muffa alla lente. Cosa fa pensare?"
+        opzioni: ["A un batterio", "A un oidio", "A una carenza di azoto"]
+        giusta: 0
+        perche: "Macchie angolose e oleose, ferme alle nervature e senza muffa, sono tipiche dei batteri. L'oidio ha una polvere bianca."
+      - domanda: "Foglie con chiazze chiare e scure, piante stentate e nessuna muffa. Cosa si fa?"
+        opzioni: ["Si previene: i virus non si curano", "Si tratta con un fungicida sistemico", "Si bagna di più"]
+        giusta: 0
+        perche: "Nessun fungicida cura un virus: si usa materiale sano, si controllano i vettori e si tolgono le piante infette."
+    fonti:
+      - {titolo: "Corsi dell'app: Come si riconosce un fungo; Batteri: come si riconoscono", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+      - {titolo: "Knots Untie: Pseudomonas savastanoi in Woody Hosts (Frontiers in Plant Science, 2017)", url: "https://doi.org/10.3389/fpls.2017.01089"}
+      - {titolo: "Plant Virus-Insect Vector Interactions (Viruses, 2016)", url: "https://doi.org/10.3390/v8110303"}
+
+  # ---------------------------------------------------------------------------------------------- peronospore
+  - id: peronospore
+    gruppo: malattie
+    scena: peronospore
+    titolo: "Peronospore: la muffa che vuole acqua (esempio: la vite)"
+    breve: "Dalle spore dell'inverno alla muffa bianca sotto la foglia: perché la peronospora ha bisogno di acqua e come si ripete."
+    chiavi: [peronospora, vite, Plasmopara, oomicete, oospore, zoospore, sporangi, macchia d'olio, muffa bianca, incubazione, pomodoro, patata, lattuga, bagnatura]
+    capitoli: [[funghi, "Peronospore"]]
+    schede: ["disease|grapevine_downy_mildew", "disease|inat:plasmopara_viticola", "disease|tomato_late_blight", "disease|inat:phytophthora_infestans", "disease|inat:bremia_lactucae", "disease|inat:peronospora_viciae", "disease|inat:hyaloperonospora_parasitica", "disease|eppo:PERODE"]
+    passi:
+      - {titolo: "L'inverno", testo: "Nelle foglie malate cadute a terra si formano le oospore, spore da riposo molto resistenti. Maturano durante l'inverno e restano pronte, senza fare danni, fino alla primavera."}
+      - {titolo: "L'acqua e il caldo", testo: "In primavera, con acqua e almeno 10 °C, le oospore germinano e liberano le zoospore: cellule che nuotano nell'acqua e che la pioggia porta sulle foglie giovani. Serve acqua libera: senza non parte."}
+      - {titolo: "L'ingresso", testo: "La zoospora si ferma sulla foglia, forma un filamento ed entra dagli stomi, le aperture da cui la foglia respira. Il fungo cresce fra le cellule per 7-10 giorni senza che si veda nulla: è l'incubazione."}
+      - {titolo: "I sintomi", testo: "Dopo l'incubazione, sopra la foglia compaiono le «macchie d'olio»: aree gialle che poi imbruniscono. Con aria molto umida e al buio, cioè di notte, sotto la macchia escono dagli stomi gli sporangi: la muffa bianca. Si ammalano anche germogli e grappoli."}
+      - {titolo: "Le nuove infezioni", testo: "Vento e schizzi di pioggia portano gli sporangi sulle altre parti verdi, dove liberano nuove zoospore: sono le infezioni secondarie, molto più numerose. Per questo si protegge la vegetazione prima delle piogge, seguendo Disciplinare e bollettino."}
+    semplice:
+      - "Le spore dell'inverno aspettano nelle foglie cadute."
+      - "Con pioggia e almeno 10 °C si svegliano, nuotano e entrano dagli stomi."
+      - "Dopo una settimana: macchia gialla sopra, muffa bianca sotto."
+    ricorda:
+      - "Macchia d'olio sopra e muffa bianca sotto: i due segni insieme dicono peronospora."
+      - "È un oomicete, non un fungo vero: servono prodotti specifici (vedi la lezione sui prodotti antiperonosporici)."
+      - "L'incubazione dell'infezione primaria dura 7-10 giorni: quando si vede, l'infezione è già partita."
+    attenzione:
+      - "Le peronospore di altre colture (patata e pomodoro, lattuga, cucurbitacee) seguono uno schema simile ma con temperature e tempi diversi: per i numeri fa fede il bollettino."
+      - "La ruggine bianca delle crucifere (Albugo) è parente delle peronospore: pustole bianche e rilevate sotto la foglia."
+    verifica:
+      - domanda: "Cosa serve alle oospore per svegliarsi in primavera?"
+        opzioni: ["Acqua e almeno 10 °C", "Solo il sole", "Un attacco di insetti"]
+        giusta: 0
+        perche: "Le oospore germinano quando sono bagnate e la temperatura arriva ad almeno 10 °C."
+      - domanda: "Dove si vede la muffa bianca della peronospora della vite?"
+        opzioni: ["Sotto la foglia, sotto la macchia", "Sopra la foglia, come una polvere", "Solo sulle radici"]
+        giusta: 0
+        perche: "Sopra c'è la macchia d'olio; la muffa bianca esce dagli stomi, sulla pagina inferiore."
+      - domanda: "Quanto dura più o meno l'incubazione dell'infezione primaria?"
+        opzioni: ["7-10 giorni", "Poche ore", "Due mesi"]
+        giusta: 0
+        perche: "Dopo l'ingresso della zoospora passano circa 7-10 giorni prima delle macchie d'olio."
+    fonti:
+      - {titolo: "Plasmopara viticola the causal agent of downy mildew of grapevine (Frontiers in Microbiology, 2022)", url: "https://doi.org/10.3389/fmicb.2022.889472"}
+      - {titolo: "Forecasting severe grape downy mildew attacks using machine learning (PLoS ONE, 2020)", url: "https://doi.org/10.1371/journal.pone.0230254"}
+      - {titolo: "Corso dell'app: Peronospore", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- oidi
+  - id: oidi
+    gruppo: malattie
+    scena: oidi
+    titolo: "Oidi (mal bianco): la polvere che sta sopra la foglia (esempio: la vite)"
+    breve: "Dove passa l'inverno l'oidio, come riparte in primavera e perché non ha bisogno della pioggia per infettare."
+    chiavi: [oidio, mal bianco, vite, polvere bianca, chasmoteci, germogli a bandiera, conidi, ascospore, Erysiphe, zucchino, melone, micelio]
+    capitoli: [[funghi, "Oidi (mal bianco)"]]
+    passi:
+      - {titolo: "Due modi di passare l'inverno", testo: "Dove gli inverni sono miti l'oidio della vite sverna come micelio dentro le gemme. Altrimenti sverna come corpicini neri (chasmoteci) su corteccia, tralci, acini rimasti e foglie a terra, formati dalla metà dell'estate in autunno sulle parti molto malate."}
+      - {titolo: "Germogli a bandiera", testo: "In primavera il micelio delle gemme riparte e dà germogli deformati e coperti di polvere bianca, detti «a bandiera». Producono moltissimi conidi, le spore, che il vento porta sulle piante sane."}
+      - {titolo: "Le ascospore della pioggia", testo: "I chasmoteci si aprono con la pioggia di primavera e liberano le ascospore, portate da vento e gocce sulle foglie basse vicine. L'acqua libera serve per liberarle; per germinare e infettare dopo, una bagnatura continua non serve."}
+      - {titolo: "Il fungo sta sopra", testo: "Il micelio cresce sulla superficie della foglia. Dalla spora si forma un'appendice che fora la cuticola ed entra in una cellula della pelle per prendere nutrimento. In pochi giorni si formano nuovi conidi e il ciclo ricomincia."}
+      - {titolo: "Come riconoscerlo", testo: "Una patina bianca o grigia, come cipria, sulla pagina superiore e sui grappoli, che si toglie con un dito. Ama il caldo asciutto con umidità notturna, non la pioggia. Sulla vite colpisce anche gli acini; su zucchine e melone copre la foglia."}
+    semplice:
+      - "L'oidio dorme nelle gemme o come puntini neri sulla corteccia."
+      - "In primavera il vento porta le sue spore bianche sulle foglie."
+      - "Cresce sopra la foglia: per questo la patina si toglie con un dito."
+    ricorda:
+      - "Patina bianca sopra che si toglie con un dito: oidio."
+      - "Per infettare non gli serve la pioggia: c'è anche nelle annate asciutte."
+      - "Il germoglio a bandiera è il segno dell'inverno passato nelle gemme."
+    attenzione:
+      - "Oidio e peronospora sono malattie diverse, con prodotti diversi: l'oidio sta sopra e si toglie, la peronospora ha la muffa sotto la foglia."
+      - "Tempi e temperature cambiano da coltura a coltura: valgono Disciplinare e bollettino."
+    verifica:
+      - domanda: "Dove cresce il micelio dell'oidio?"
+        opzioni: ["Sulla superficie della foglia", "Dentro i vasi del legno", "Nelle radici"]
+        giusta: 0
+        perche: "È un fungo superficiale: il micelio sta sulla pelle della foglia e prende nutrimento dalle cellule della pelle."
+      - domanda: "Cos'è un germoglio a bandiera?"
+        opzioni: ["Un germoglio deformato coperto di polvere bianca, nato da una gemma infetta", "Un germoglio bruciato dal gelo", "Un germoglio con foglie rosse"]
+        giusta: 0
+        perche: "È il primo segno dell'oidio che ha passato l'inverno come micelio nelle gemme."
+      - domanda: "Cosa serve per liberare le ascospore dai chasmoteci?"
+        opzioni: ["Pioggia, cioè acqua libera", "Vento secco", "Buio e caldo"]
+        giusta: 0
+        perche: "L'acqua libera serve a liberare le ascospore; dopo, per germinare non occorre una bagnatura continua."
+    fonti:
+      - {titolo: "Emergent Ascomycetes in Viticulture (Frontiers in Plant Science, 2019)", url: "https://doi.org/10.3389/fpls.2019.01394"}
+      - {titolo: "Corso dell'app: Oidi (mal bianco)", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- ticchiolatura
+  - id: ticchiolatura
+    gruppo: malattie
+    scena: ticchiolatura
+    titolo: "Ticchiolatura di melo e pero: le spore salgono dalle foglie cadute"
+    breve: "Perché la ticchiolatura dipende da foglie cadute, pioggia e ore di bagnatura, e si previene prima delle piogge."
+    chiavi: [ticchiolatura, melo, pero, Venturia, ascospore, conidi, pseudoteci, Mills, bagnatura, macchie scure, scab, foglie cadute]
+    capitoli: [[funghi, "Ticchiolature, maculature e macchie delle foglie"]]
+    schede: ["disease|apple_scab", "disease|inat:venturia_inaequalis", "disease|inat:venturia_pyrina"]
+    passi:
+      - {titolo: "Foglie cadute", testo: "In autunno le foglie malate cadono. Sulle foglie a terra il fungo (Venturia inaequalis sul melo) forma gli pseudoteci, piccoli corpi neri con dentro le ascospore, e passa così l'inverno."}
+      - {titolo: "La pioggia di primavera", testo: "In primavera gli pseudoteci lanciano le ascospore soprattutto durante o dopo le piogge. Le spore salgono nell'aria e si posano su foglie e fiori giovani: è l'inoculo primario, cioè la prima ondata."}
+      - {titolo: "Contano le ore di bagnato", testo: "Per infettare, la spora ha bisogno che la foglia resti bagnata per un certo numero di ore, che dipende dalla temperatura. Le tabelle e i modelli (come la curva di Mills) servono a dire se una pioggia ha fatto infezione."}
+      - {titolo: "Le macchie", testo: "Dopo un periodo di latenza compaiono macchie scure su foglie e frutti. Quando si vedono, l'infezione è partita giorni prima: la difesa va fatta in anticipo, non a macchie comparse."}
+      - {titolo: "Infezioni secondarie", testo: "Le macchie producono conidi, che gli schizzi di pioggia portano su foglie e frutti vicini. Le infezioni secondarie si ripetono per tutta la stagione, finché il tempo resta piovoso e favorevole."}
+    semplice:
+      - "Le foglie cadute dell'anno scorso sono la fonte della malattia."
+      - "La pioggia di primavera lancia le spore sulle foglie nuove."
+      - "Se la foglia resta bagnata abbastanza ore, la spora infetta."
+    ricorda:
+      - "Infezioni primarie con le ascospore delle foglie cadute, secondarie con i conidi delle macchie."
+      - "Quante ore di bagnatura servono dipende dalla temperatura."
+      - "La macchia compare dopo: per questo si previene, con bollettino e Disciplinare."
+    attenzione:
+      - "Altre maculature delle foglie (alternaria, septoria, corineo) hanno cicli diversi: questa lezione vale per la ticchiolatura di melo e pero."
+      - "I tempi esatti e i prodotti consentiti sono quelli del Disciplinare e dei bollettini della zona."
+    verifica:
+      - domanda: "Dove passa l'inverno la ticchiolatura del melo?"
+        opzioni: ["Sulle foglie cadute a terra", "Nell'acqua di irrigazione", "Sulle api"]
+        giusta: 0
+        perche: "Sulle foglie cadute si formano gli pseudoteci con le ascospore che in primavera infettano le foglie nuove."
+      - domanda: "Cosa decide se una pioggia ha fatto infezione?"
+        opzioni: ["Le ore di bagnatura e la temperatura", "Solo la quantità di vento", "Il colore del frutto"]
+        giusta: 0
+        perche: "L'infezione riesce se la foglia resta bagnata un numero di ore che dipende dalla temperatura."
+    fonti:
+      - {titolo: "Biology and Epidemiology of Venturia species affecting fruit crops (Frontiers in Plant Science, 2017)", url: "https://doi.org/10.3389/fpls.2017.01496"}
+      - {titolo: "Corso dell'app: Ticchiolature, maculature e macchie delle foglie", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- occhio di pavone
+  - id: occhio_pavone
+    gruppo: malattie
+    scena: occhio_pavone
+    titolo: "Occhio di pavone dell'olivo: la malattia che aspetta nelle foglie"
+    breve: "Infezioni nascoste che durano mesi, infezioni in primavera e autunno, e il segno che si vede alla fine."
+    chiavi: [occhio di pavone, olivo, Spilocaea, Venturia oleaginea, cicloconio, macchie, caduta foglie, rame, latenza, cuticola]
+    capitoli: [[funghi, "Ticchiolature, maculature e macchie delle foglie"]]
+    schede: ["disease|inat:venturia_oleaginea"]
+    passi:
+      - {titolo: "La foglia che resta", testo: "Il fungo passa l'inverno e anche l'estate soprattutto nelle foglie ancora attaccate all'albero, come infezioni nascoste (latenti). Le foglie cadute a terra si decompongono presto e contano poco."}
+      - {titolo: "Primavera e autunno", testo: "Le nuove infezioni e le spore si producono in primavera e in autunno. Dopo l'infezione la macchia non compare subito: passano circa 16 giorni a 16 °C, 60 giorni a 6 °C e più di 120 giorni a 25 °C."}
+      - {titolo: "Entra dalla cuticola", testo: "La spora germina sulla foglia bagnata e i suoi filamenti forano direttamente la cuticola, lo strato esterno della foglia. Il micelio cresce nello strato esterno, sotto la cuticola. Le spore si spostano soprattutto con la pioggia."}
+      - {titolo: "La macchia", testo: "Sulla pagina superiore compaiono macchie tonde scure, come l'occhio sulla penna del pavone, a volte con un alone. Le foglie ingialliscono e cadono, con più danni nella parte bassa della chioma."}
+      - {titolo: "Quando guardare", testo: "Controlla le foglie dopo le piogge di primavera e di autunno, partendo dai rami bassi. Attacchi gravi e ripetuti fanno cadere molte foglie e indeboliscono i rami: la difesa si programma in prevenzione, con prodotti e tempi del Disciplinare."}
+    semplice:
+      - "La malattia dorme nelle foglie rimaste sull'albero."
+      - "Si risveglia in primavera e in autunno, quando piove."
+      - "Passano settimane prima della macchia: quando la vedi, l'infezione è vecchia."
+    ricorda:
+      - "Macchie tonde scure, a volte con alone, foglie che cadono, soprattutto in basso."
+      - "La riserva del fungo è nelle foglie ancora sull'albero, non in quelle cadute."
+      - "La macchia compare dopo giorni o mesi: dopo 16 giorni a 16 °C, molto più tardi se fa freddo o molto caldo."
+    attenzione:
+      - "Il nome scientifico è Venturia oleaginea (la forma con le spore si chiama Spilocaea oleagina): nei manuali si trovano entrambi."
+      - "Le macchie di altre malattie dell'olivo (antracnosi, cercosporiosi) sono diverse: guarda anche frutti e rametti."
+    verifica:
+      - domanda: "Dove sverna soprattutto l'occhio di pavone?"
+        opzioni: ["Nelle foglie ancora sull'albero, come infezione nascosta", "Nelle olive cadute a terra", "Nel legno dei tronchi"]
+        giusta: 0
+        perche: "Le foglie cadute si decompongono presto: il fungo resta soprattutto nelle foglie attaccate all'albero."
+      - domanda: "Quando avvengono le nuove infezioni?"
+        opzioni: ["In primavera e in autunno", "Solo in estate", "Solo in pieno inverno"]
+        giusta: 0
+        perche: "Infezioni e produzione di spore avvengono in primavera e autunno; d'estate e d'inverno il fungo aspetta."
+    fonti:
+      - {titolo: "Olive leaf spot caused by Venturia oleaginea: an updated review (Frontiers in Plant Science, 2023)", url: "https://doi.org/10.3389/fpls.2022.1061136"}
+      - {titolo: "Corso dell'app: Ticchiolature, maculature e macchie delle foglie", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- muffa grigia e monilia
+  - id: muffe
+    gruppo: malattie
+    scena: muffe
+    titolo: "Muffa grigia e monilia: i marciumi di fiori e frutti"
+    breve: "Come entrano, con quale clima prosperano, come si distinguono e quando guardare."
+    chiavi: [botrite, muffa grigia, Botrytis, monilia, Monilinia, marciume, frutti mummificati, acini, grappolo, fiori, ferite, grandine, marciume bruno]
+    capitoli: [[funghi, "Marciumi, muffe e antracnosi"]]
+    schede: ["disease|inat:botrytis_cinerea", "disease|inat:monilinia_fructigena"]
+    passi:
+      - {titolo: "Tre porte aperte", testo: "Questi funghi entrano dove la pianta è debole: fiori, ferite e crepe dei frutti, danni da grandine, punture di insetti. Da lì il marciume parte e, se il tempo lo aiuta, si allarga."}
+      - {titolo: "Umido e fresco", testo: "L'aria molto umida e le temperature fresche abbassano le difese della pianta. Con questo clima la muffa si diffonde in fretta: in un grappolo passa rapidamente da un acino a tutti gli altri."}
+      - {titolo: "Muffa grigia", testo: "La Botrytis, o muffa grigia, forma un feltro grigio e polveroso su frutti e fiori, soprattutto quando l'umidità è alta. Le spore grigie passano ai frutti vicini e il marciume si estende."}
+      - {titolo: "Monilia", testo: "La monilia fa un marciume bruno che si allarga a cerchi, con piccoli cuscinetti di spore in anelli concentrici. I frutti colpiti possono seccare e restare appesi all'albero, mummificati."}
+      - {titolo: "Quando guardare", testo: "Il rischio cresce a maturazione e raccolta, dopo piogge, grandine o punture di insetti. Controlla i frutti feriti e quelli che si toccano; sui fiori guarda in primavera dopo giornate umide. La prevenzione si fa prima delle piogge."}
+    semplice:
+      - "Entrano da fiori, ferite e crepe."
+      - "Con aria umida e fresca crescono in fretta."
+      - "Muffa grigia: feltro. Monilia: cerchi di muffa e frutti mummificati."
+    ricorda:
+      - "Dopo grandine o punture di insetti i marciumi aumentano."
+      - "Un acino marcio può infettare tutto il grappolo."
+      - "I frutti mummificati appesi all'albero sono un segno della monilia."
+    attenzione:
+      - "Altri marciumi (antracnosi, Sclerotinia, Penicillium dopo il raccolto) hanno aspetto simile: confronta con le foto delle schede."
+      - "Prodotti, dosi e intervalli di sicurezza vicino al raccolto sono quelli dell'etichetta e del Disciplinare."
+    verifica:
+      - domanda: "Cosa favorisce la muffa grigia?"
+        opzioni: ["Aria molto umida e fresca", "Caldo secco e vento", "Poca luce nel terreno"]
+        giusta: 0
+        perche: "L'umidità alta e le temperature fresche abbassano le difese della pianta e favoriscono il fungo."
+      - domanda: "Come si riconosce la monilia su una pesca?"
+        opzioni: ["Marciume bruno con cerchi di muffa", "Polvere bianca che si toglie con un dito", "Foglie accartocciate e appiccicose"]
+        giusta: 0
+        perche: "La monilia fa un marciume bruno con cuscinetti di spore in cerchi concentrici; i frutti possono restare mummificati."
+    fonti:
+      - {titolo: "Botrytis cinerea and table grapes: a review (Foods, 2020)", url: "https://doi.org/10.3390/foods9091138"}
+      - {titolo: "Corso dell'app: Marciumi, muffe e antracnosi", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- batteri
+  - id: batteriosi
+    gruppo: malattie
+    scena: batteriosi
+    titolo: "Batteri delle piante: ferite, cancri e rogne"
+    breve: "Da dove entrano i batteri, come si moltiplicano e perché pioggia e attrezzi li portano ovunque."
+    chiavi: [batteri, batteriosi, rogna, cancro batterico, colpo di fuoco, Pseudomonas, Erwinia, ferite, grandine, rame, essudato, macchie angolose, potatura, kiwi, olivo]
+    capitoli: [[batteri_virus, "Macchie, cancri e rogna"], [batteri_virus, "Come si diffondono e quando"]]
+    schede: ["disease|inat:pseudomonas_savastanoi", "disease|inat:erwinia_amylovora", "disease|agml_lemon:Citrus Canker", "disease|pepper_bacterial_spot", "disease|eppo:PSDMAK", "disease|eppo:PSDMSA", "disease|agml_lemon:Bacterial Blight", "disease|agml_grape:Bacterial Leaf Spot", "disease|agml_tom2024:bacterial-floundering-d", "disease|agml_banana:xamthomonas", "disease|agml_potato:Bacteria"]
+    passi:
+      - {titolo: "Prima stanno fuori", testo: "Molti batteri vivono sulla superficie di foglie e rametti senza fare danni. Nei mesi caldi e piovosi le popolazioni crescono (come quelle della rogna dell'olivo) e restano in attesa di una porta d'ingresso."}
+      - {titolo: "Le porte d'ingresso", testo: "Entrano da ferite (grandine, gelo, potatura, raccolta) o da aperture naturali come gli stomi. Nel colpo di fuoco di melo e pero entrano anche dal fiore: umidità o pioggia spingono i batteri verso i nettari."}
+      - {titolo: "Dentro la pianta", testo: "Dentro i tessuti si moltiplicano fra le cellule. Alcuni fanno crescere in modo anomalo i tessuti e formano galle e rogne (rogna dell'olivo); altri viaggiano nei vasi e fanno seccare germogli e rami (colpo di fuoco)."}
+      - {titolo: "Cosa si vede", testo: "Macchie angolose, ferme alle nervature, d'aspetto oleoso o bagnato e con alone giallo; cancri e rogne sul legno; gocce gommose o mucillaginose (essudati). Alla lente non ci sono muffe né spore: è il segno che fa pensare a un batterio."}
+      - {titolo: "Come si passano", testo: "I batteri si spostano con pioggia, vento, insetti e attrezzi. Si riduce il rischio disinfettando le forbici tra una pianta e l'altra, non potando col bagnato e, nei giorni dopo grandine o gelo, trattando con i prodotti consentiti dal Disciplinare."}
+    semplice:
+      - "I batteri aspettano fuori e entrano da ferite e aperture."
+      - "Dentro si moltiplicano e fanno macchie angolose, cancri o rogne."
+      - "Si spostano con pioggia, vento e attrezzi."
+    ricorda:
+      - "Macchia angolosa, oleosa, senza muffa: pensa a un batterio."
+      - "Dopo grandine e gelo il rischio sale: le ferite sono porte aperte."
+      - "Disinfetta le forbici tra una pianta e l'altra."
+    attenzione:
+      - "Alcune batteriosi sono da quarantena (cancro batterico degli agrumi, Xylella): vanno segnalate al Servizio fitosanitario regionale."
+      - "Quali prodotti sono consentiti su ogni coltura lo dice il Disciplinare: le lezioni spiegano come agiscono, non li prescrivono."
+    verifica:
+      - domanda: "Da dove entrano di solito i batteri?"
+        opzioni: ["Da ferite e aperture naturali", "Solo dalle radici", "Solo dalle foglie secche"]
+        giusta: 0
+        perche: "Entrano da ferite (grandine, gelo, potatura) e da aperture naturali come gli stomi; il colpo di fuoco anche dai fiori."
+      - domanda: "Cosa si fa con le forbici tra una pianta e quella dopo?"
+        opzioni: ["Si disinfettano", "Si lasciano bagnate", "Si affilano soltanto"]
+        giusta: 0
+        perche: "Gli attrezzi portano i batteri da una ferita all'altra: disinfettarli riduce il rischio."
+    fonti:
+      - {titolo: "Knots Untie: Pseudomonas savastanoi in woody hosts (Frontiers in Plant Science, 2017)", url: "https://doi.org/10.3389/fpls.2017.01089"}
+      - {titolo: "Erwinia amylovora, Pantoea agglomerans and bacteriophages (Microorganisms, 2020)", url: "https://doi.org/10.3390/microorganisms8091449"}
+      - {titolo: "Corso dell'app: Batteriosi, virosi e nematodi", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- fumaggine
+  - id: fumaggine
+    gruppo: malattie
+    scena: fumaggine
+    titolo: "Fumaggine: il fungo nero che vive sulla melata"
+    breve: "Dalla puntura dell'insetto alla patina nera: perché si controlla l'insetto e non il fungo."
+    chiavi: [fumaggine, melata, afidi, cocciniglie, aleurodidi, psille, patina nera, Capnodium, agrumi, limone, insetti, saprofita]
+    capitoli: [[funghi, "Fumaggine"], [danni, "Cocciniglie sulle foglie e melata"]]
+    passi:
+      - {titolo: "Insetti che succhiano", testo: "Afidi, cocciniglie, aleurodidi e psille si nutrono pungendo la pianta e succhiando la linfa dai vasi. Così tolgono nutrimento alla pianta, ogni giorno."}
+      - {titolo: "La melata", testo: "Parte di quello che assumono esce come una goccia dolce e appiccicosa, la melata: una miscela di zuccheri, aminoacidi e proteine. Cade sulle foglie e sui frutti che stanno sotto."}
+      - {titolo: "Il fungo mangia la melata", testo: "Sulla melata crescono i funghi della fumaggine. Vivono di melata e non attaccano la pianta (sono saprofiti): le spore arrivano dall'aria, si posano sulle gocce e formano colonie nere."}
+      - {titolo: "Cosa si vede", testo: "Su foglie e frutti compare una patina nera e fuligginosa, che si stacca strofinando. Copre la foglia: meno luce vuol dire meno fotosintesi, e i frutti restano sporchi e meno belli da vendere."}
+      - {titolo: "Dove si interviene", testo: "La fumaggine è l'ultimo anello della catena insetto, melata, fungo. Si interviene sull'insetto, nel momento in cui è più sensibile (vedi le lezioni sugli insetti): senza melata il fungo non ha più di che nutrirsi. Trattare solo il fungo non serve."}
+    semplice:
+      - "Gli insetti che pungono lasciano una goccia dolce: la melata."
+      - "Il fungo nero cresce sulla melata."
+      - "Si combatte l'insetto, non il fungo."
+    ricorda:
+      - "Patina nera che si stacca strofinando: fumaggine."
+      - "Cerca l'insetto anche sui rami o sulle foglie più in alto: la melata cade verso il basso."
+      - "La fumaggine toglie luce e sporca i frutti, ma non attacca la pianta."
+    attenzione:
+      - "La fumaggine non è la vera malattia: il problema è l'insetto che produce melata."
+      - "Su agrumi e olivo la catena insetto, melata e fumaggine è molto frequente nel Sud: il Disciplinare indica soglie e momenti per gli insetti."
+    verifica:
+      - domanda: "Di che cosa si nutre la fumaggine?"
+        opzioni: ["Della melata lasciata dagli insetti", "Dei tessuti vivi della foglia", "Dell'acqua piovana"]
+        giusta: 0
+        perche: "I funghi della fumaggine sono saprofiti: crescono sulla melata e non attaccano la pianta."
+      - domanda: "Per far sparire la fumaggine cosa si controlla?"
+        opzioni: ["L'insetto che produce la melata", "Il fungo, con più fungicida", "La concimazione"]
+        giusta: 0
+        perche: "Senza melata il fungo non ha più nutrimento: si interviene sull'insetto nel momento giusto."
+    fonti:
+      - {titolo: "Diverse honeydew-consuming fungal communities associated with scale insects (PLoS ONE, 2013)", url: "https://doi.org/10.1371/journal.pone.0070316"}
+      - {titolo: "General biology and current management approaches of soft scale pests (Journal of Integrated Pest Management, 2015)", url: "https://doi.org/10.1093/jipm/pmv016"}
+      - {titolo: "Corso dell'app: Fumaggine", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}

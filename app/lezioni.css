@@ -86,3 +86,11 @@
 .lz-par dd{margin:2px 0 0}
 .lz-forn[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
 .lz-chip{cursor:pointer;min-height:0;font-weight:500}
+/* elenco: gruppi ripiegabili, pulsanti dentro i capitoli dei corsi, link accanto alle diagnosi */
+.lz-gruppo{border:1px solid var(--line);border-radius:14px;padding:4px 12px;margin:10px 0;background:var(--card)}
+.lz-gruppo>summary{cursor:pointer;padding:8px 0;list-style-position:inside}
+.lz-gruppo[open]>summary{border-bottom:1px solid var(--line);margin-bottom:6px}
+.lz-cap{margin:6px 0 10px}
+.lz-vai{border-color:var(--green);color:var(--head);font-weight:600}
+.lz-vai-p{margin:6px 0;font-size:.9rem}
+.lz-vai-p a{display:inline-block;margin:2px 0}

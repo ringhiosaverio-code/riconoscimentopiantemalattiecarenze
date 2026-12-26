@@ -1,0 +1,70 @@
+# Parti comuni delle video-lezioni (scripts/lezioni.py): versione, avvertenza, gruppi dell'elenco e glossario.
+# Le lezioni stanno nei file per gruppo: configs/lezioni_piante.yaml, lezioni_malattie.yaml, lezioni_insetti.yaml,
+# lezioni_prodotti.yaml. I collegamenti con i corsi e con i prodotti sono in configs/lezioni_collegamenti.yaml.
+
+versione: "2026-12-27"
+
+avvertenza: >-
+  Schemi semplificati per capire. Dosi, epoche, intervalli di sicurezza, colture e limiti di impiego dei prodotti sono
+  solo quelli dell'etichetta autorizzata e del Disciplinare: prevalgono sempre. Per un caso dubbio chiedi a un tecnico.
+
+# L'ordine è quello dell'elenco nell'app.
+gruppi:
+  - id: piante
+    titolo: "Le piante e le colture"
+    breve: "Com'è fatta una pianta, come passa l'anno ogni coltura e come si legge una foglia: cosa guardare e quando."
+  - id: malattie
+    titolo: "Le malattie delle piante"
+    breve: "Funghi, peronospore, batteri e virus: come nascono, come si diffondono e come si riconoscono, una alla volta."
+  - id: insetti
+    titolo: "Gli insetti e gli acari"
+    breve: "Gli stadi di ogni insetto, dove si trovano, che danno fanno e quando si possono controllare."
+  - id: prodotti
+    titolo: "Come agiscono i prodotti"
+    breve: "Fungicidi, insetticidi, acaricidi, concimi e coadiuvanti: cosa fanno alla pianta, al fungo o all'insetto."
+
+# Parole dell'azione dei prodotti (campo "azione" del catalogo), in parole semplici.
+parole:
+  contatto: "resta sulla superficie e agisce dove tocca: conta la copertura"
+  preventiva: "va messo prima dell'infezione: protegge, non guarisce"
+  curativa: "può fermare un'infezione già partita, entro il tempo scritto in etichetta"
+  eradicante: "secondo l'etichetta agisce anche su infezioni già avanzate"
+  bloccante: "secondo l'etichetta ferma lo sviluppo della malattia dopo l'infezione"
+  sistemica: "entra nella pianta e si muove nei vasi"
+  locosistemica: "entra nei tessuti ma resta vicino al punto di arrivo"
+  citotropica: "penetra negli strati superficiali della foglia e vi resta: resiste meglio alla pioggia"
+  translaminare: "attraversa la foglia da una pagina all'altra"
+  penetrante: "entra negli strati superficiali della foglia"
+  multisito: "colpisce tanti punti della cellula insieme: la resistenza è rara"
+  copertura: "forma un velo protettivo sulla foglia"
+  elicitore: "non uccide il patogeno: avvisa la pianta, che rinforza le sue difese"
+  antagonista: "è un microrganismo utile che compete con il patogeno o lo parassita"
+  ingestione: "agisce solo se l'insetto mangia la parte trattata"
+  larvicida: "colpisce le larve"
+  ovicida: "colpisce le uova"
+  adulticida: "colpisce gli adulti"
+  abbattente: "effetto rapido: l'insetto cade presto"
+  persistente: "resta attivo più a lungo sulla foglia"
+  selettivo: "colpisce solo certi gruppi di organismi, come scrive l'etichetta"
+  coadiuvante: "non difende la pianta: aiuta gli altri prodotti a bagnare, attaccarsi e non fare schiuma"
+
+  # parole delle malattie, degli insetti e delle piante
+  oospora: "spora da riposo, molto resistente: con questa certe malattie passano l'inverno"
+  zoospora: "spora che nuota nell'acqua: la pioggia la porta sulle foglie"
+  sporangio: "sacchetto che contiene le spore (o le zoospore) di una peronospora"
+  conidio: "spora che il fungo produce durante la stagione: serve alle infezioni secondarie"
+  ascospora: "spora di un fungo che passa l'inverno in un corpicino nero: parte con la primavera"
+  chasmotecio: "corpicino nero in cui l'oidio passa l'inverno"
+  pseudotecio: "corpicino nero in cui la ticchiolatura passa l'inverno sulle foglie cadute"
+  micelio: "l'insieme dei filamenti (ife) di un fungo"
+  incubazione: "tempo fra l'infezione e la comparsa dei sintomi"
+  latente: "presente nella pianta ma ancora senza sintomi"
+  cuticola: "lo strato esterno e impermeabile della foglia"
+  stomi: "aperture della foglia da cui passano aria e vapore"
+  melata: "goccia dolce e appiccicosa lasciata da afidi, cocciniglie e aleurodidi"
+  essudato: "liquido (gomma, mucillagine) che esce da una lesione"
+  inoculo: "le spore (o i batteri) che possono far partire un'infezione"
+  bagnatura: "tempo in cui la foglia resta bagnata"
+  saprofita: "vive di materia morta o di sostanze lasciate da altri, senza attaccare la pianta"
+  vettore: "insetto che porta un virus o un batterio da una pianta all'altra"
+  oomicete: "organismo simile a un fungo ma diverso (peronospore): ha bisogno di acqua e di prodotti specifici"

@@ -71,6 +71,15 @@
       return parole.every(function (t) { return h.indexOf(t) >= 0; }) && codici.every(function (k) { return haCodice(p, k); });
     });
   }
+  // cerca tra le lezioni: ogni parola della ricerca deve comparire nel titolo, nel riassunto, nei titoli dei passi o nelle parole chiave
+  function trovaLezioni(dati, q) {
+    var toks = norm(q).split(' ').filter(function (w) { return w.length > 1; });
+    if (!toks.length) return [];
+    return dati.lezioni.filter(function (l) {
+      var h = norm([l.titolo, l.breve, (l.chiavi || []).join(' '), l.passi.map(function (s) { return s.titolo; }).join(' ')].join(' '));
+      return toks.every(function (t) { return h.indexOf(t) >= 0; });
+    }).slice(0, 12);
+  }
   // il testo di una lezione, in minuscolo: per trovare le parole del glossario
   function paroleUtili(l, parole) {
     var t = ' ' + norm([l.titolo, l.breve].concat(l.passi.map(function (s) { return s.titolo + ' ' + s.testo; }), l.semplice || [], l.ricorda || []).join(' ')) + ' ';
@@ -89,23 +98,53 @@
       '<p class="muted">' + esc(l.breve) + '</p><p class="small muted">' + nPassi(l) + (np ? ' · ' + np + (np === 1 ? ' prodotto' : ' prodotti') : '') + '</p></button>';
   }
   function htmlHub(dati, viste) {
-    var h = '<h2>Schemi animati</h2><p class="muted intro">Come agiscono sulla pianta, sulla malattia e sugli insetti i prodotti Gowan, Mormino e AIFAR e le loro sostanze attive; come nascono le malattie, come cambiano gli insetti, perché compaiono le carenze. Si guardano a passi (con voce, se il telefono ha una voce italiana) e funzionano anche senza rete.</p>';
-    dati.gruppi.forEach(function (g) {
-      h += '<h3>' + esc(g.titolo) + '</h3><p class="muted small">' + esc(g.breve) + '</p>' +
-        dati.lezioni.filter(function (l) { return l.gruppo === g.id; }).map(function (l) { return voceLezione(l, viste); }).join('');
-    });
-    h += '<h3>Cerca un prodotto o una sostanza</h3><label for="lz-cerca"><span class="muted">Per esempio: Scudex, rame, FRAC 3, EDDHA, ferro</span>' +
-      '<input type="search" id="lz-cerca" autocomplete="off" placeholder="Nome, sostanza o codice"></label>' +
+    var h = '<h2>Video-lezioni</h2><p class="muted intro">Schemi animati, passo per passo, su piante e colture, malattie, insetti e acari, e su come agiscono i prodotti Gowan, Mormino e AIFAR. Si guardano a passi (con voce, se il telefono ha una voce italiana) e finiscono con due domande.</p>' +
+      '<label for="lz-cerca"><span class="muted">Cerca uno schema o un prodotto: peronospora, afidi, olivo, rame, FRAC 3, ferro…</span>' +
+      '<input type="search" id="lz-cerca" autocomplete="off" placeholder="Malattia, insetto, coltura, prodotto o codice"></label>' +
       '<div class="row" style="margin-top:6px">' + Object.keys(FORN).map(function (f) { return '<button type="button" class="secondary lz-forn" data-f="' + f + '" aria-pressed="false">' + FORN[f] + '</button>'; }).join('') + '</div>' +
-      '<div id="lz-risultati" aria-live="polite"></div>';
-    return h;
+      '<div id="lz-risultati" aria-live="polite"></div><div id="lz-gruppi">';
+    dati.gruppi.forEach(function (g) {
+      var ls = dati.lezioni.filter(function (l) { return l.gruppo === g.id; }), nv = ls.filter(function (l) { return viste && viste[l.id]; }).length;
+      h += '<details class="lz-gruppo" data-g="' + esc(g.id) + '"><summary><strong>' + esc(g.titolo) + '</strong> <span class="muted small">' + ls.length + (ls.length === 1 ? ' schema' : ' schemi') +
+        (nv ? ' · ' + nv + (nv === 1 ? ' visto' : ' visti') : '') + '</span></summary><p class="muted small">' + esc(g.breve) + '</p>' +
+        ls.map(function (l) { return voceLezione(l, viste); }).join('') + '</details>';
+    });
+    return h + '</div>';
+  }
+  // le lezioni legate a un capitolo del corso si vedono dentro il capitolo, le altre in fondo al corso
+  function perCapitolo(dati, corsoId, titolo) {
+    return dati.lezioni.filter(function (l) { return (l.capitoli || []).some(function (c) { return c[0] === corsoId && c[1] === titolo; }); });
   }
   function htmlCollegate(dati, corsoId, viste) {
     var ids = (dati.corsi && dati.corsi[corsoId]) || [];
-    var ls = ids.map(function (i) { return lezioneDa(dati, i); }).filter(Boolean);
+    var ls = ids.map(function (i) { return lezioneDa(dati, i); }).filter(function (l) {
+      return l && !(l.capitoli || []).some(function (c) { return c[0] === corsoId; });
+    });
     if (!ls.length) return '';
     return '<h3 style="margin-top:14px">Schemi animati collegati</h3><p class="muted small">Per capire il perché di quello che si vede in questo corso.</p>' +
       ls.map(function (l) { return voceLezione(l, viste); }).join('');
+  }
+  // dentro un capitolo del corso: i pulsanti delle video-lezioni di quel capitolo
+  function htmlPerCapitolo(dati, corsoId, titolo, viste) {
+    var ls = perCapitolo(dati, corsoId, titolo);
+    if (!ls.length) return '';
+    return '<div class="lz-cap">' + ls.map(function (l) {
+      return '<button type="button" class="lz-chip lz-vai" data-lz="' + esc(l.id) + '">&#9654; Video-lezione: ' + esc(l.titolo.split(':')[0]) + (viste && viste[l.id] ? ' (vista)' : '') + '</button>';
+    }).join(' ') + '</div>';
+  }
+  // le lezioni che riguardano una malattia, un insetto, una carenza o una coltura (chiave «head|label»)
+  function lezioniClasse(dati, k) {
+    return ((dati.per_classe || {})[k] || []).map(function (i) { return lezioneDa(dati, i); }).filter(Boolean);
+  }
+  function htmlPerClasse(dati, k, viste) {
+    var ls = lezioniClasse(dati, k).slice(0, 4);
+    if (!ls.length) return '';
+    return '<h3>Video-lezioni</h3><p class="muted small">Per capire come nasce, come si sviluppa e dove si guarda.</p>' + ls.map(function (l) { return voceLezione(l, viste); }).join('');
+  }
+  // il collegamento da mettere accanto al nome di una diagnosi dell'app («Video-lezione ▶»)
+  function linkClasse(dati, head, label) {
+    var ls = lezioniClasse(dati, head + '|' + label).slice(0, 2);
+    return ls.map(function (l) { return '<a href="#" class="go-lez" data-lz="' + esc(l.id) + '">Video-lezione: ' + esc(l.titolo.split(':')[0]) + ' ▶</a>'; }).join(' · ');
   }
   function linkLezioni(dati, p) {
     return (p.lezioni || []).map(function (i) { var l = lezioneDa(dati, i); return l ? '<button type="button" class="secondary lz-chip" data-lz="' + esc(l.id) + '">' + esc(l.titolo.split(':')[0]) + '</button>' : ''; }).join(' ');
@@ -117,14 +156,16 @@
     if (p.carenze && p.carenze.length) s.push('Per: ' + esc(p.carenze.join(', ')));
     return s.join(' · ');
   }
-  function htmlRisultati(dati, q, forn) {
-    var rs = trovaProdotti(dati, q, forn);
+  function htmlRisultati(dati, q, forn, viste) {
+    var rs = trovaProdotti(dati, q, forn), ls = forn ? [] : trovaLezioni(dati, q), h = '';
     if (!norm(q) && !forn) return '';
-    if (!rs.length) return '<p class="muted">Nessun prodotto trovato: prova con un pezzo del nome, con la sostanza o con il codice (per esempio FRAC 3).</p>';
-    return '<p class="muted small">' + rs.length + (rs.length === 1 ? ' prodotto' : ' prodotti') + (rs.length > 30 ? ' (i primi 30)' : '') + '</p>' + rs.slice(0, 30).map(function (p) {
+    if (!rs.length && !ls.length) return '<p class="muted">Niente trovato: prova con un pezzo del nome, con la malattia o l\'insetto, con la sostanza o con il codice (per esempio FRAC 3).</p>';
+    if (ls.length) h += '<p class="muted small">' + ls.length + (ls.length === 1 ? ' video-lezione' : ' video-lezioni') + '</p>' + ls.map(function (l) { return voceLezione(l, viste); }).join('');
+    if (rs.length) h += '<p class="muted small">' + rs.length + (rs.length === 1 ? ' prodotto' : ' prodotti') + (rs.length > 30 ? ' (i primi 30)' : '') + '</p>' + rs.slice(0, 30).map(function (p) {
       return '<div class="lz-r"><p><strong>' + esc(p.nome) + '</strong> <span class="muted small">' + esc(FORN[p.fornitore] || p.fornitore) + (p.tipo ? ' · ' + esc(p.tipo) : '') + '</span></p>' +
         '<p class="small">' + infoProdotto(p) + '</p>' + (p.lezioni.length ? '<p class="small muted">Come agisce:</p><div class="lz-prod">' + linkLezioni(dati, p) + '</div>' : '') + '</div>';
     }).join('');
+    return h;
   }
   // «Come agisce»: il collegamento da mettere accanto a un prodotto dell'app (la prima lezione è quella più specifica)
   function linkProdotto(dati, nome) {
@@ -296,7 +337,8 @@
   var API = {
     FORN: FORN, esc: esc, norm: norm, intervalli: intervalli, visibile: visibile, elementiPerPasso: elementiPerPasso, passoMassimo: passoMassimo,
     passiScene: passiScene, durataPasso: durataPasso, lezioneDa: lezioneDa, prodottoDa: prodottoDa, prodottoPerNome: prodottoPerNome,
-    trovaProdotti: trovaProdotti, paroleUtili: paroleUtili, htmlHub: htmlHub, htmlCollegate: htmlCollegate, htmlRisultati: htmlRisultati,
+    trovaProdotti: trovaProdotti, trovaLezioni: trovaLezioni, paroleUtili: paroleUtili, perCapitolo: perCapitolo,
+    htmlPerCapitolo: htmlPerCapitolo, lezioniClasse: lezioniClasse, htmlPerClasse: htmlPerClasse, linkClasse: linkClasse, htmlHub: htmlHub, htmlCollegate: htmlCollegate, htmlRisultati: htmlRisultati,
     linkProdotto: linkProdotto, htmlProdottiLezione: htmlProdottiLezione, htmlVerifica: htmlVerifica, htmlLezione: htmlLezione,
     monta: monta, apriPagina: apriPagina, ferma: ferma, Scene: Scene
   };
