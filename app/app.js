@@ -707,8 +707,8 @@
   }
   function secondoInfo() {
     var S = DATA.secondo;
-    return S && S.attivo ? '<p><strong>Secondo parere.</strong> Sulle foto incerte l\'app può chiedere a ' + esc(S.modello) + ' di Pl@ntNet, un modello costruito con DINOv3 (Built with DINOv3; ' +
-      '<a href="app/secondo/LICENSE" target="_blank" rel="noopener">licenza</a>). Dice solo quale malattia vede: se la pianta è sana lo decide sempre l\'app.</p>' : '';
+    return S && S.attivo ? '<p><strong>Secondo parere.</strong> Quando la risposta dell\'app sulla malattia sta sotto il ' + Math.round(S.soglia * 100) + '% l\'app può chiedere a ' + esc(S.modello) + ' di Pl@ntNet, un modello costruito con DINOv3 (Built with DINOv3; ' +
+      '<a href="app/secondo/LICENSE" target="_blank" rel="noopener">licenza</a>). Dice solo quale malattia vede: se la pianta è sana lo decide sempre l\'app. Nelle nostre prove in media cambia poco: aiuta soprattutto sui sintomi piccoli (cocciniglie, mine delle foglie, fumaggine) e ogni risposta mostra cosa avrebbe detto l\'app da sola.</p>' : '';
   }
   // lotto: più foto scelte insieme ({i, n, ultimo}); il risultato si mostra dopo l'ultima
   var giroAnalisi = 0;

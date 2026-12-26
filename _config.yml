@@ -1,0 +1,4 @@
+# Sito di GitHub Pages: si pubblica solo l'app (index.html, sw.js, manifest, app/). Il resto del repository (dati, script,
+# documenti) si vede su GitHub ma non finisce nel sito, che non può superare 1 GB (tests/test_sito.py controlla il peso).
+# Senza il file .nojekyll Pages legge questa configurazione; l'app non usa altro di Jekyll.
+exclude: [configs, data, docs, metadata, scripts, src, tests, Dockerfile, pyproject.toml, "*.part-*"]

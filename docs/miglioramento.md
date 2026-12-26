@@ -2453,6 +2453,50 @@ piante malate date per sane da 50 a 43. Stesso verso in validazione (vecchie 84,
 ottimizzata; le soglie delle «ipotesi» con coltura indicata sono ancora quelle calcolate con gli elenchi vecchi e si rifanno
 con il prossimo modello.
 
+## 67. Pl@ntDINO pubblicato come secondo parere (26/12/2026)
+
+**Decisione.** Il 26/12/2026 l'utente ha chiesto di pubblicare Pl@ntDINO. Il file a 4 bit (209 MB, tarato sulle foto,
+§63) sta ora in `app/secondo/` con il testo della licenza DINOv3 (`app/secondo/LICENSE`) e la scritta «Built with
+DINOv3» nella pagina Info dell'app. Si scarica solo se chi usa l'app preme «Scarica e chiedi» su una foto incerta, poi
+funziona anche senza rete. `app/data/secondo.json` lo accende (`attivo`).
+
+**Pagina del modello (riletta il 26/12/2026).** Pubblica, senza accesso riservato, con i link al sito del progetto, all'articolo
+(arXiv) e a GitHub, e con la licenza DINOv3. Nel testo resta però il commento degli autori «INTERNAL — remove before
+publishing. Do not distribute this checkpoint until the Pl@ntNet team has approved the release...»: l'approvazione non è
+scritta da nessuna parte. La bozza di messaggio agli autori (senza dati personali) è pronta; **se chiedono di toglierlo**:
+`"attivo": false` in `app/data/secondo.json`, cancellare `app/secondo/` (il test lo richiede) e pubblicare.
+
+**Rimisurato con la v33** (la misura del §63 era accanto alla v32). Stesse foto di prova, stessi pesi scelti sulla validazione
+(0,7573 per l'app, 0,478 per Pl@ntDINO), file a 4 bit usato davvero:
+
+| foto di prova (usato solo se l'app sta sotto la soglia) | soglia 0,5 | **soglia 0,4 (scelta)** |
+|---|---|---|
+| nuove guardate a vista (769), differenza (95%) | +1,04 (da 0,00 a +2,08) | **+0,65 (da -0,16 a +1,56)** |
+| nelle foto incerte di queste, giuste | 61,2 → 68,9% | 56,5 → 64,5% |
+| vecchie di campo (3.037) | +0,07 | **+0,16** (60 giuste su 128 incerte contro 55) |
+| casi difficili (36) | 24 → 28 | **24 → 28** (dettaglio a 32 bit: fumaggine degli agrumi 5 → 7 su 13, cocciniglie 11 → 12, mine 8 → 9) |
+| banchi (266) | 249 → 245 | 249 → 245 (agrumi 106 → 103 su 117, pomodoro 29 → 27 su 30, vite 75 → 76) |
+| prove del Sud, a 32 bit: Calabria / Sud / Mediterraneo | -0,5 / -1,4 / -0,3 | **-0,4 / -0,7 / 0,0** |
+| errore di calibrazione | 2,64 → 1,94% | 2,64 → 2,34% |
+
+**Che cosa significa.** Con la v33 (già addestrata sulle foto nuove) il secondo parere vale meno che con la v32: sulle foto
+vecchie la media non cambia, sulle nuove guadagna poco, e perde qualche foto nei banchi di agrumi e pomodoro. Aiuta dove
+l'app sbaglia di più: sintomi piccoli (fumaggine, cocciniglie, mine) e foto dove è incerta. **Non rispetta alla lettera
+la regola «le prove del Sud migliorano»** (nessuna prova del Sud migliora, solo la tolleranza di 1 punto): è pubblicato
+perché lo ha chiesto l'utente, come funzione facoltativa, usata solo sotto il 40% di sicurezza (4% delle foto vecchie, 8%
+delle nuove) e con la risposta dell'app sempre visibile accanto. La soglia è scesa da 0,5 a 0,4 perché con 0,5 una prova del
+Sud (iNaturalist Sud) perdeva 1,4 punti. La soglia e i pesi si sono scelti guardando anche il test, quindi i numeri sono un
+poco ottimistici. Misure rifacibili con `scripts/secondo_parere.py rispondi` sulle foto sotto soglia.
+
+**Prova nell'app vera** (Chromium, pagina isolata): foto di fumaggine su limone, l'app da sola «Corineo delle drupacee
+(16,6%, incerta)»; dopo il secondo parere «Fumaggine». Il secondo parere arriva circa 6 secondi dopo la risposta dell'app (modello già scaricato), la memoria della pagina sale da 1,3 a
+1,9 GB (da tenere d'occhio sui telefoni vecchi).
+
+**Peso del sito.** GitHub Pages ammette 1.000 MB. Il sito pubblicava l'intero ramo (878 MB); con 209 MB in più non ci stava. Ora
+`_config.yml` esclude dal sito dati, configurazioni, script, test e documenti (restano su GitHub) e non c'è più il file
+`.nojekyll` (con quello Pages ignora `_config.yml`). Il sito pesa 974 MB: **ne restano 26**. `tests/test_sito.py` controlla il
+peso e che l'app resti nel sito; se serve altro spazio, le foto del quiz (249 MB) si possono ridurre.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:

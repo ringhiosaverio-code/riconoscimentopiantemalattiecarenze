@@ -22,3 +22,8 @@ DATASET USATI PER I LETTORI OTTICI (vedi configs/external_datasets.yaml)
 - iNatAg (Project-AgML): Apache-2.0 per il dataset; le foto iNaturalist hanno licenze Creative Commons
   dei singoli autori.
 - PlantVillage (Hughes e Salathé): licenza da verificare alla fonte.
+
+SECONDO PARERE (app/secondo/)
+Pl@ntDINO (PlantNet/plantdino-vitl-290m, Pl@ntNet) è un modello derivato da DINOv3 (Meta Platforms, Inc.), distribuito
+con la licenza DINOv3 (testo in app/secondo/LICENSE). Nell'app è ridotto a 4 bit e unito a lettori addestrati sulle
+nostre foto. "Built with DINOv3". Pagina del modello: https://huggingface.co/PlantNet/plantdino-vitl-290m
