@@ -2385,6 +2385,41 @@ sito pubblica l'intero ramo, 875 MB con pesi, elenchi e script: prima di aggiung
 DINOv3"), ma la pagina del modello porta ancora una nota degli autori che chiede di non distribuirlo finché Pl@ntNet
 non ha approvato l'uscita (ricontrollata il 23/12/2026). Le misure qui sopra non lo distribuiscono; metterlo nell'app sì.
 
+## 65. Giro BH: lettore delle malattie aggiornato con le foto nuove (v33, 26/12/2026)
+
+**Foto.** Raccolta BH da iNaturalist (§ elenco in git): foto di campo per malattie che il modello non aveva mai visto bene
+(ticchiolatura del pero sul fogliame, oidio del melo, afide lanigero, Cytospora...). Per le 85 classi rimaste senza foto
+dopo il cambio di macchina si sono riprese 7.984 foto, con le stesse divisioni dei giri pubblicati. Addestramento: 23.831
+foto (6.489 nuove, 5.155 ritrovate).
+
+**Metodo.** Non si riaddestra da zero: si parte dai lettori pubblicati, pochi giri a passo basso (imitando le risposte
+pubblicate sulle foto già note), poi si fa la media dei pesi tra lettori vecchi e aggiornati (WiSE-FT). Stesso peso e
+stessa velocità nell'app. Strumenti: `scripts/aggiorna_pubblicati.py`, `scripts/pubblica_lettori.py`.
+
+**Scelta.** Sulla validazione: 20 epoche (provate anche 6, 12 con tre semi, Pl@ntDINO come maestro: differenze entro il
+rumore, quindi niente maestro) e peso 0,5. Sul test però il peso 0,5 non rispettava la regola del Sud (inat_sud -1,8,
+inat_med -1,0 punti; 8 falsi allarmi in più, tutti su foto sane che anche la v32 giudicava in bilico): si è pubblicato
+il peso 0,3, che la rispetta. La scelta tra i due è stata fatta guardando il test: i numeri di 0,3 sono quindi un poco
+ottimistici.
+
+| foto di prova (v32 → v33, file a 8 bit) | giuste |
+|---|---|
+| di campo vecchie (3.037) | 88,94 → 89,17% |
+| malattie nuove guardate a vista (769) | 77,37 → 90,12% |
+| classi ritrovate (1.708) | 90,05 → 90,40% |
+| PlantDoc (451) | 79,6 → 79,8% |
+| foto del Sud e del Mediterraneo: Calabria / Mediterraneo / Sud | 91,8 → 92,8 / 91,1 → 90,4 / 93,4 → 93,0% |
+| banchi agrumi / olivo / vite / pomodoro | 103/39/71/29 → 106/39/75/29 (su 117/39/80/30) |
+| banco dei casi (§62) | 23 → 24 di 36 |
+| falsi allarmi / malate date per sane (foto vecchie) | 51/42 → 54/36 |
+| errore di calibrazione | 2,22 → 2,64% |
+
+Con le foto nuove: ticchiolatura del pero 0 → 51 di 59, oidio del melo 9 → 20 di 31, afide lanigero 10 → 18 di 23.
+
+**Misure che non si possono rifare qui.** La "prova mista con foto di laboratorio" (89,9%) non ha più le foto di
+laboratorio su questa macchina: nell'app resta, con la nota che è del modello precedente. Il valore PlantDoc registrato
+per la v32 (81,15%) in questa preparazione risulta 79,6%: nell'app c'è il valore misurato ora per la v33 (79,8%).
+
 ## 66. Coltura e malattia che si contraddicono; colture ospiti complete (25/12/2026)
 
 **Il difetto.** Con la coltura vista dalla foto almeno al 90% l'app toglieva le malattie mai viste su quella coltura. Se la
