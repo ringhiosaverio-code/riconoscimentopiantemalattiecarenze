@@ -37,3 +37,176 @@ lezioni:
         opzioni: ["Sulle foglie vecchie", "Sulle foglie giovani", "Sui frutti"]
         giusta: 0
         perche: "Il magnesio si rimobilizza: la pianta lo toglie dalle foglie vecchie."
+
+  # ---------------------------------------------------------------------------------------------- organi della pianta
+  - id: organi_pianta
+    gruppo: piante
+    scena: organi_pianta
+    titolo: "Gli organi della pianta: acqua, zuccheri e dove guardare"
+    breve: "Radici, tronco, foglie, fiori e frutti: cosa fa ciascuno, come viaggiano acqua e zuccheri e quali problemi cercare in ogni organo."
+    chiavi: [organi, radici, tronco, rami, foglia, stomi, xilema, floema, linfa, fiore, frutto, allegagione, fotosintesi, zuccheri, acqua, minerali, impollinazione, dove guardare]
+    capitoli: [[colture, "Gli organi: cosa guardare"]]
+    passi:
+      - {titolo: "Una pianta, cinque organi", testo: "Radici, tronco e rami, foglie, fiori e frutti sono gli organi che si guardano in campo. Ognuno ha un compito e i suoi problemi tipici: sapere dove guardare aiuta a capire che cosa cercare."}
+      - {titolo: "Dalle radici alle foglie: lo xilema", testo: "Le radici assorbono acqua e minerali dal terreno. I vasi del legno, lo xilema, li portano verso l'alto fino alle foglie: è il trasporto a lunga distanza di acqua e nutrienti dalle radici alla chioma."}
+      - {titolo: "La foglia: aria, luce e zuccheri", testo: "Nelle foglie, con la luce, si fabbricano gli zuccheri a partire dall'anidride carbonica dell'aria e dall'acqua. Aria e vapore passano dagli stomi, piccoli pori che di solito sono più numerosi sulla pagina inferiore."}
+      - {titolo: "Dalle foglie al resto: il floema", testo: "Gli zuccheri fatti dalle foglie viaggiano nel floema verso le parti che ne hanno bisogno: germogli, radici e frutti. Gli afidi pungono proprio il floema e ne bevono la linfa dolce: per questo lasciano la melata."}
+      - {titolo: "Dal fiore al frutto", testo: "Il frutto nasce dall'ovario del fiore dopo la fecondazione degli ovuli: è l'allegagione. Poi il frutto protegge i semi mentre si sviluppano. In fioritura arrivano gli insetti impollinatori, come le api."}
+      - {titolo: "Dove guardare, organo per organo", testo: "Radici e colletto: marciumi e nematodi. Tronco e rami: cancri, gommosi, rodilegno. Foglie: macchie, muffe, afidi e acari sotto la pagina inferiore. Fiori: monilia, colpo di fuoco, tripidi. Frutti: mosche, carpocapsa, marciumi."}
+    semplice:
+      - "Le radici bevono, lo xilema porta l'acqua in alto, le foglie cucinano gli zuccheri e il floema li distribuisce a tutta la pianta."
+      - "Per questo un problema in un organo si vede spesso altrove: radici malate fanno ingiallire le foglie, foglie sporche di melata soffocano la pagina."
+    ricorda:
+      - "Xilema: acqua e minerali dalle radici alle foglie. Floema: zuccheri dalle foglie al resto della pianta."
+      - "Gli stomi sono di solito più numerosi sul rovescio della foglia: è lì che si cercano acari, aleurodidi e muffe."
+      - "Il frutto nasce dall'ovario del fiore, dopo la fecondazione."
+    attenzione:
+      - "Lo schema è semplificato: una pianta vera ha moltissime radici e foglie. Serve a capire il percorso di acqua e zuccheri."
+      - "La posizione degli stomi cambia da specie a specie: «di solito» sul rovescio, ma non sempre (nel frumento, per esempio, sulla foglia a bandiera ce ne sono di più sopra)."
+    verifica:
+      - domanda: "Che cosa porta il floema?"
+        opzioni: ["Gli zuccheri fatti dalle foglie", "Solo acqua dalle radici", "L'aria che entra dagli stomi"]
+        giusta: 0
+        perche: "Il floema distribuisce gli zuccheri dalle foglie agli altri organi; l'acqua con i minerali sale nello xilema."
+      - domanda: "Dove sono di solito più numerosi gli stomi?"
+        opzioni: ["Sul rovescio della foglia", "Sul tronco", "Sulle radici"]
+        giusta: 0
+        perche: "Di solito gli stomi sono più numerosi sulla pagina inferiore, con qualche eccezione come la foglia a bandiera del frumento."
+      - domanda: "Da quale parte del fiore nasce il frutto?"
+        opzioni: ["Dall'ovario", "Dai petali", "Dalle radici"]
+        giusta: 0
+        perche: "Dopo la fecondazione degli ovuli l'ovario ingrossa: è l'allegagione."
+    fonti:
+      - {titolo: "Bifacial cambium stem cells generate xylem and phloem during radial plant growth (Development, 2019)", url: "https://doi.org/10.1242/dev.171355"}
+      - {titolo: "Source-to-sink transport of sugar and regulation by environmental factors (Frontiers in Plant Science, 2013)", url: "https://doi.org/10.3389/fpls.2013.00272"}
+      - {titolo: "Stomata on the abaxial and adaxial leaf surfaces contribute differently to leaf gas exchange and photosynthesis in wheat (New Phytologist, 2022)", url: "https://doi.org/10.1111/nph.18257"}
+      - {titolo: "Seedless Fruit Production by Hormonal Regulation of Fruit Set (Nutrients, 2009)", url: "https://doi.org/10.3390/nu1020168"}
+      - {titolo: "Corso dell'app: Riconoscere le colture - Gli organi: cosa guardare", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- scala BBCH
+  - id: fasi_bbch
+    gruppo: piante
+    scena: fasi_bbch
+    titolo: "La scala BBCH: il numero che dice a che punto è la pianta"
+    breve: "Perché esiste, come si legge il codice a due cifre e perché etichette e Disciplinare lo usano."
+    chiavi: [BBCH, scala BBCH, fasi, fase fenologica, fenologia, codice, EPPO, fioritura, allegagione, germogliamento, gemme, maturazione, bottoni fiorali, epoca di impiego]
+    capitoli: [[colture, "Le fasi della coltura (scala BBCH)"]]
+    passi:
+      - {titolo: "Una lingua sola per le fasi", testo: "Prima della scala BBCH c'erano tanti sistemi diversi per descrivere lo sviluppo delle piante, come la scala Baggiolini e quella francese di Fleckinger. La BBCH, nata in Germania nel 1990, dà a tutte le colture lo stesso codice."}
+      - {titolo: "Le fasi principali, da 0 a 9", testo: "La prima cifra è la fase principale: 0 gemme, 1 sviluppo delle foglie, 3 allungamento dei germogli, 5 comparsa dei fiori, 6 fioritura, 7 sviluppo dei frutti, 8 maturazione, 9 caduta delle foglie e riposo. Il 2 e il 4 non servono agli alberi da frutto."}
+      - {titolo: "Il codice a due cifre", testo: "La prima cifra è la fase principale, la seconda dice a che punto si è dentro quella fase. Per esempio «da BBCH 53 a 69» vuol dire dai bottoni fiorali alla fine della fioritura."}
+      - {titolo: "Ogni fase ha le sue avversità", testo: "I germogli teneri attirano afidi e minatrici, la fioritura è il momento di monilia, colpo di fuoco e tignole antofaghe, la maturazione di mosche della frutta e marciumi. Sapere la fase dice che cosa cercare."}
+      - {titolo: "Dalla fase al calendario", testo: "Il Disciplinare e le etichette dei prodotti indicano spesso la fase, per esempio «da BBCH 53 a 69». La scala è un codice accettato dall'EPPO per molte colture: controlla la fase della pianta prima di decidere il momento."}
+    semplice:
+      - "È come l'età di una persona: il numero dice a che punto è la pianta, e ogni età ha i suoi rischi."
+      - "Vale per tante colture: è un codice accettato dall'EPPO per un'ampia gamma di colture e di infestanti, così etichette e tecnici parlano la stessa lingua."
+    ricorda:
+      - "Prima cifra: la fase (0-9). Seconda cifra: il punto dentro la fase."
+      - "Alberi da frutto: 0, 1, 3, 5, 6, 7, 8, 9."
+      - "Etichette e Disciplinare scrivono «da BBCH x a y»: è un intervallo di fasi."
+    attenzione:
+      - "Per alcune specie esiste una versione estesa, con un codice a tre cifre, che descrive le fasi in modo più dettagliato: qui si usa la forma a due cifre."
+      - "Nei testi più vecchi si trovano ancora le scale precedenti, come la Baggiolini per la vite: sono altri sistemi."
+    verifica:
+      - domanda: "Che cosa vuol dire «da BBCH 53 a 69»?"
+        opzioni: ["Dai bottoni fiorali alla fine della fioritura", "Dalla semina alla raccolta", "Dalla maturazione alla caduta delle foglie"]
+        giusta: 0
+        perche: "Il 5 è la comparsa dei fiori e il 6 la fioritura: 53-69 va dai bottoni fiorali alla fine della fioritura."
+      - domanda: "Qual è la fase principale 6?"
+        opzioni: ["La fioritura", "La maturazione dei frutti", "Lo sviluppo delle foglie"]
+        giusta: 0
+        perche: "6 è la fioritura; 7 lo sviluppo dei frutti e 8 la maturazione."
+      - domanda: "Perché esiste la scala BBCH?"
+        opzioni: ["Per usare lo stesso codice di fasi per tante colture", "Per misurare l'altezza della pianta", "Per contare i frutti"]
+        giusta: 0
+        perche: "Nasce per sostituire i tanti sistemi diversi con un codice comune."
+    fonti:
+      - {titolo: "Phenological growth phases of dwarf apple trees: coding and description based on the BBCH scale (BMC Plant Biology, 2026)", url: "https://doi.org/10.1186/s12870-026-09010-x"}
+      - {titolo: "Phenological growth stages of Korean ginseng (Panax ginseng) according to the extended BBCH scale (Journal of Ginseng Research, 2020)", url: "https://doi.org/10.1016/j.jgr.2020.12.006"}
+      - {titolo: "Corso dell'app: Riconoscere le colture - Le fasi della coltura (scala BBCH)", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- riconoscere la coltura
+  - id: riconoscere_coltura
+    gruppo: piante
+    scena: riconoscere_coltura
+    titolo: "Riconoscere la coltura: dalla forma alla foglia, al fiore"
+    breve: "Prima l'insieme, poi foglia, disposizione, fiore, frutto e tronco: i caratteri che distinguono le colture del Sud."
+    chiavi: [riconoscere la coltura, coltura, albero, arbusto, rampicante, sempreverde, caduca, foglia, semplice, composta, margine, picciolo alato, rosetta, viticci, spine, lattice, fiore, frutto, corteccia, piantina, cotiledoni, rovescio, controluce]
+    capitoli: [[colture, "Come si guarda una pianta"], [colture, "Gli organi: cosa guardare"]]
+    passi:
+      - {titolo: "Prima l'insieme della pianta", testo: "Si guarda prima la forma: albero, arbusto, rampicante o pianta erbacea, e poi se è sempreverde o caduca. Olivo e agrumi tengono le foglie tutto l'anno, vite, pesco e fico le perdono in inverno."}
+      - {titolo: "La foglia: forma e margine", testo: "Una foglia è semplice, con una sola lamina, o composta, divisa in foglioline come nel pomodoro e nella patata. Il margine può essere intero (olivo), dentato (pesco, pero) o lobato (vite, fico)."}
+      - {titolo: "Picciolo e consistenza", testo: "Gli agrumi hanno il picciolo alato, con una piccola ala prima della lamina. La foglia può essere coriacea e lucida (agrumi, olivo) oppure sottile e pelosa (pomodoro): strofinandola si sente anche l'odore."}
+      - {titolo: "Come sono disposte le foglie", testo: "Le foglie sono alterne (una per nodo), opposte (due per nodo) o a rosetta, tutte alla base. Si guardano anche viticci, spine e lattice: la vite ha i viticci, il fico il lattice."}
+      - {titolo: "Fiore, frutto e tronco", testo: "Fiori e frutti tolgono quasi ogni dubbio: il pesco ha il fiore rosa attaccato al ramo, il pero bianco con antere viola, il limone boccioli violacei. Il tronco aiuta: corteccia ad anelli nel ciliegio, a strisce nella vite."}
+      - {titolo: "Attenzione alle trappole", testo: "Viste dal rovescio o in controluce le foglie cambiano colore e le nervature sembrano diverse. Nelle piantine le prime foglie, i cotiledoni, non somigliano a quelle vere. Sapere la coltura cambia tutto: malattie possibili, prodotti e soglie."}
+    semplice:
+      - "Riconoscere una pianta è come riconoscere una persona: prima la figura intera, poi il viso, poi i dettagli."
+      - "Radici, tuberi e bulbi aiutano anche da sotto terra: patata, cipolla e finocchio si riconoscono così."
+    ricorda:
+      - "Prima l'insieme, poi la foglia, poi fiore, frutto e tronco."
+      - "Fiore e frutto sono i caratteri più sicuri; i frutticini appena allegati si somigliano tutti."
+      - "Rovescio e controluce ingannano: confronta più foglie e guarda anche il fiore o il frutto."
+    attenzione:
+      - "Anche l'app, come una persona, sbaglia la coltura con foglie viste dal rovescio o in controluce: se puoi, aggiungi foto di organi diversi."
+      - "In una prova su 101 specie in fiore, l'accuratezza di un programma passava dal 77% con la sola pianta intera al 97% unendo cinque foto della stessa pianta (intera, fiore da davanti e di lato, foglia sopra e sotto)."
+    verifica:
+      - domanda: "Quali piante hanno il picciolo alato?"
+        opzioni: ["Gli agrumi", "L'olivo", "La vite"]
+        giusta: 0
+        perche: "Il picciolo alato, con una piccola ala prima della lamina, è un carattere degli agrumi."
+      - domanda: "Come si chiama una foglia divisa in foglioline?"
+        opzioni: ["Composta", "Lobata", "Dentata"]
+        giusta: 0
+        perche: "Nella foglia composta la lamina è divisa in foglioline, come nel pomodoro e nella patata."
+      - domanda: "Perché le foglie viste dal rovescio ingannano?"
+        opzioni: ["Il colore cambia e la nervatura sembra diversa", "Perdono il margine", "Cambiano coltura"]
+        giusta: 0
+        perche: "Dal rovescio o in controluce il colore è diverso e le nervature sembrano altre: confronta più foglie."
+    fonti:
+      - {titolo: "Flowers, leaves or both? How to obtain suitable images for automated plant identification (Plant Methods, 2019)", url: "https://doi.org/10.1186/s13007-019-0462-4"}
+      - {titolo: "Corso dell'app: Riconoscere le colture - Come si guarda una pianta; Gli organi: cosa guardare", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- carenze: come si distinguono
+  - id: carenze_confronto
+    gruppo: piante
+    scena: carenze_confronto
+    titolo: "Carenze a confronto: come si distinguono dalla foglia"
+    breve: "Azoto, magnesio, ferro, manganese, zinco, calcio ed eccesso di azoto: dove compaiono e che disegno fanno."
+    chiavi: [carenze, azoto, magnesio, ferro, manganese, zinco, calcio, marciume apicale, clorosi ferrica, eccesso di azoto, foglie gialle, nervature, rosetta, greening, HLB, analisi fogliare]
+    capitoli: [[carenze, "Azoto e magnesio: foglie vecchie"], [carenze, "Ferro, manganese e zinco: foglie giovani"], [carenze, "Calcio ed eccesso di azoto"], [carenze, "Carente o in salute?"]]
+    passi:
+      - {titolo: "Tre domande davanti alla foglia", testo: "Davanti a una foglia gialla chiediti: dove compare (foglie vecchie o giovani), che disegno fa e se è regolare. Le carenze fanno lo stesso disegno su tante foglie; malattie e insetti fanno macchie irregolari."}
+      - {titolo: "Foglie vecchie: azoto e magnesio", testo: "Con poco azoto le foglie vecchie ingialliscono in modo uniforme e la pianta è stentata e chiara. Con poco magnesio sulle foglie vecchie resta una V verde rovesciata alla base, mentre punta e lati ingialliscono: è tipico degli agrumi."}
+      - {titolo: "Foglie giovani: ferro e manganese", testo: "Il ferro dà foglie giovani gialle con nervature verdi fini e nette (clorosi ferrica, nei terreni calcarei). Il manganese dà nervature verdi su fondo verde chiaro, con un disegno meno netto di quello del ferro."}
+      - {titolo: "Zinco e calcio", testo: "Lo zinco dà foglie piccole, strette e appuntite, a rosetta, con chiazze gialle tra le nervature. Il calcio dà il marciume apicale di pomodoro e peperone: una macchia scura e secca all'apice del frutto, legata più all'irrigazione irregolare."}
+      - {titolo: "Eccessi, foglie sane e dubbi", testo: "Troppo azoto dà foglie verde scuro, grandi e tenere, e più afidi. Una foglia uniforme e verde, senza disegni, è in buono stato: piccole differenze di tono con la luce non sono sintomi. Zinco e greening a volte si somigliano."}
+    semplice:
+      - "Una carenza è come la fame: la pianta mostra dove manca il cibo, sempre con lo stesso disegno. Una malattia lascia macchie sparse, diverse da foglia a foglia."
+      - "Gli elementi mobili partono dalle foglie vecchie, quelli poco mobili restano dove sono e si vedono sulle giovani."
+    ricorda:
+      - "Vecchie: azoto (uniforme) e magnesio (V verde alla base). Giovani: ferro (nervature fini e nette) e manganese (meno netto)."
+      - "Zinco: foglie piccole a rosetta. Calcio: marciume apicale, soprattutto con irrigazione irregolare."
+      - "Il sintomo da solo non basta: la conferma è l'analisi delle foglie (e del terreno)."
+    attenzione:
+      - "Sintomi simili hanno anche altre cause: acqua, radici malate, erbicidi, virus. Spesso la causa è il terreno (calcare, ristagni, siccità, pH alto)."
+      - "Sugli agrumi la carenza di zinco e il greening (huanglongbing) possono somigliarsi, e anche la regola «simmetrico = carenza» non sempre regge in campo: serve la conferma con l'analisi."
+    verifica:
+      - domanda: "Foglie giovani gialle con nervature verdi fini e nette in un terreno calcareo. Quale elemento sospetti?"
+        opzioni: ["Ferro", "Azoto", "Magnesio"]
+        giusta: 0
+        perche: "Il ferro si muove poco: il sintomo è sulle foglie giovani, con le nervature che restano verdi (clorosi ferrica)."
+      - domanda: "Che cosa fa pensare a una carenza e non a una malattia?"
+        opzioni: ["Lo stesso disegno su tante foglie", "Macchie irregolari con muffa", "Un solo buco su una foglia"]
+        giusta: 0
+        perche: "Le carenze sono simmetriche e regolari; malattie e insetti fanno macchie irregolari."
+      - domanda: "Da che cosa dipende soprattutto il marciume apicale del pomodoro?"
+        opzioni: ["Da irrigazione irregolare e calcio che non arriva al frutto", "Da un insetto che punge il frutto", "Da troppo azoto nel terreno"]
+        giusta: 0
+        perche: "Il calcio arriva al frutto con l'acqua: con irrigazione irregolare ne arriva poco, anche se nel terreno non manca."
+    fonti:
+      - {titolo: "Magnesium-Deficiency Effects on Pigments, Photosynthesis and Photosynthetic Electron Transport of Leaves, and Nutrients of Leaf Blades and Veins in Citrus sinensis Seedlings (Plants, 2019)", url: "https://doi.org/10.3390/plants8100389"}
+      - {titolo: "Blossom-end rot: a century-old problem in tomato and other vegetables (Molecular Horticulture, 2022)", url: "https://doi.org/10.1186/s43897-021-00022-9"}
+      - {titolo: "Deep learning-based visual diagnosis of Huanglongbing and zinc deficiency in citrus leaves (Frontiers in Plant Science, 2026)", url: "https://doi.org/10.3389/fpls.2026.1853541"}
+      - {titolo: "The role of plant labile carbohydrates and nitrogen on wheat-aphid relations (Scientific Reports, 2021)", url: "https://doi.org/10.1038/s41598-021-91424-8"}
+      - {titolo: "Corso dell'app: Carenze e disturbi nutrizionali", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}

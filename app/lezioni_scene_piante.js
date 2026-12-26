@@ -3,7 +3,383 @@
 (function (root) {
   'use strict';
   var B = (typeof module !== 'undefined' && module.exports) ? require('./lezioni_scene.js') : root.LezioniScene;
+  if (typeof module !== 'undefined' && module.exports) require('./lezioni_scene_pezzi.js');
   var H = B.helpers, S = B.scene;
   var rect = H.rect, circ = H.circ, ell = H.ell, path = H.path, line = H.line, txt = H.txt, at = H.at, g = H.g, gm = H.gm, arrow = H.arrow, svg = H.svg;
+  var goccia = H.goccia, croce = H.croce, spunta = H.spunta, fogliaTop = H.fogliaTop, fogliaSezione = H.fogliaSezione;
+  var N = function (v) { return Math.round(v * 10) / 10; };
+
+  // ---------------------------------------------------------------- pezzi di disegno per le piante (s = scala)
+  var F = {};
+  // righe di testo centrate (una sotto l'altra)
+  var ln = function (x, y, righe, c, dy) { return righe.map(function (r, i) { return txt(x, y + i * (dy || 12), r, c || 'ts tm'); }).join(''); };
+  // disegno scalato: se è ingrandito i contorni sottili diventano ancora più sottili (classi wf e wg)
+  var gs = function (rot, s, inner) {
+    if ((s || 1) > 1.7) inner = inner.replace(/\bw1\b/g, 'wf').replace(/\bw2\b/g, 'wg');
+    return '<g transform="rotate(' + (rot || 0) + ') scale(' + (s || 1) + ')">' + inner + '</g>';
+  };
+  // foglia stretta e lunga (olivo), la punta a destra; base in (x, y)
+  F.lanceolata = function (x, y, L, c, rot) {
+    var h = L * 0.1;
+    return at(x, y, gs(rot, 1, path('M0,0 C' + N(L * 0.3) + ',' + N(-h * 1.6) + ' ' + N(L * 0.7) + ',' + N(-h * 1.3) + ' ' + L + ',0 C' + N(L * 0.7) + ',' + N(h * 1.3) + ' ' + N(L * 0.3) + ',' + N(h * 1.6) + ' 0,0Z', (c || 'fL2') + ' sL2 w1') + line(0, 0, N(L * 0.94), 0, 'sW w1')));
+  };
+  // foglia con il margine dentato: n denti per lato
+  F.dentata = function (x, y, L, hh, c, rot, n) {
+    n = n || 9;
+    var top = [], bot = [], i, t, w, d;
+    for (i = 0; i <= n; i++) {
+      t = i / n; w = hh * Math.sin(Math.PI * Math.pow(t, 0.8));
+      d = (i % 2 && i < n) ? 2.1 * Math.sin(Math.PI * t) : 0;
+      top.push(N(L * t) + ',' + N(-(w + d))); bot.push(N(L * t) + ',' + N(w + d));
+    }
+    return at(x, y, gs(rot, 1, path('M' + top.join(' L') + ' L' + bot.reverse().join(' L') + 'Z', (c || 'fL3') + ' sL2 w1') + line(0, 0, N(L * 0.94), 0, 'sW w1')));
+  };
+  // foglia di vite: cinque lobi, il picciolo in (x, y) e la lamina verso l'alto
+  F.lobata = function (x, y, s, c, rot) {
+    return at(x, y, gs(rot, s, path('M0,0 L-13,-4 L-16,-13 L-8,-12 L-12,-25 L-3,-19 L0,-31 L3,-19 L12,-25 L8,-12 L16,-13 L13,-4Z', (c || 'fL3') + ' sL2 w1') + line(0, 0, 0, -25, 'sW w1') + line(0, -4, -11, -14, 'sW w1') + line(0, -4, 11, -14, 'sW w1')));
+  };
+  // foglia di fico: tre lobi tondi
+  F.fico = function (x, y, s, c, rot) {
+    return at(x, y, gs(rot, s, ell(-9, -10, 6, 10, (c || 'fL3') + ' sL2 w1', -38) + ell(9, -10, 6, 10, (c || 'fL3') + ' sL2 w1', 38) + ell(0, -15, 7, 13, (c || 'fL3') + ' sL2 w1') + circ(0, -6, 7, c || 'fL3') + line(0, 0, 0, -22, 'sW w1')));
+  };
+  // foglia composta (pomodoro): asse con foglioline a coppie e una in cima, verso l'alto
+  F.composta = function (x, y, s, c, rot) {
+    var d = line(0, 0, 0, -44, 'sL2 w2'), k;
+    [[-11, 9], [-22, 8.2], [-32, 7]].forEach(function (p) {
+      d += ell(-p[1] * 0.9, p[0], p[1] * 0.95, 4.3, (c || 'fL3') + ' sL2 w1', -28) + ell(p[1] * 0.9, p[0], p[1] * 0.95, 4.3, (c || 'fL3') + ' sL2 w1', 28);
+    });
+    d += ell(0, -47, 4.8, 8.4, (c || 'fL3') + ' sL2 w1');
+    return at(x, y, gs(rot, s, d));
+  };
+  // foglia di agrume: lamina ovale e picciolo alato (la piccola ala prima della lamina), verso destra
+  F.agrume = function (x, y, s, c, rot, ala) {
+    return at(x, y, gs(rot, s, line(-12, 0, 0, 0, 'sL2 w2') + ell(5, 0, 5, 3.6, ala || 'fO sL2 w1') + ell(27, 0, 17, 9.5, (c || 'fL2') + ' sL2 w1') + line(10, 0, 40, 0, 'sW w1')));
+  };
+  // peli sul bordo di una foglia ovale (centro cx, cy; raggi rx, ry)
+  F.peli = function (cx, cy, rx, ry, n) {
+    var s = '', i, a;
+    for (i = 0; i < (n || 16); i++) { a = i * 2 * Math.PI / (n || 16); s += line(N(cx + rx * Math.cos(a)), N(cy + ry * Math.sin(a)), N(cx + (rx + 3.2) * Math.cos(a)), N(cy + (ry + 3.2) * Math.sin(a)), 'sN w1'); }
+    return s;
+  };
+  // fiori
+  F.fioreSessile = function (x, y, r, c) { return H.fiore(x, y, r, c || 'fK o6 sN w1'); };
+  F.fioreAntere = function (x, y, r) {
+    var s = H.fiore(x, y, r, 'fW sN w1'), i;
+    for (i = 0; i < 6; i++) s += circ(N(x + Math.cos(i * 1.047) * r * 0.42), N(y + Math.sin(i * 1.047) * r * 0.42), N(r * 0.13), 'fS');
+    return s;
+  };
+  F.bocciolo = function (x, y, s, c, rot) { return at(x, y, gs(rot, s, ell(0, 0, 3.4, 6.2, c || 'fS o8') + ell(0, 2.6, 3.1, 3.6, 'fW o8'))); };
+  // un ramo di una pianta con foglie alterne, opposte o a rosetta (tipo), lungo L, verso destra; base in (x, y)
+  F.ramoFoglie = function (x, y, L, tipo) {
+    var d = line(0, 0, L, 0, 'sA w3'), i, n = 4;
+    if (tipo === 'alterne') for (i = 0; i < n; i++) { d += fogliaTop(10 + i * (L - 14) / n, 0, 18, 'fL3', i % 2 ? 62 : -62); }
+    if (tipo === 'opposte') for (i = 0; i < n - 1; i++) { d += fogliaTop(14 + i * (L - 20) / (n - 1), 0, 18, 'fL3', 62) + fogliaTop(14 + i * (L - 20) / (n - 1), 0, 18, 'fL3', -62); }
+    return at(x, y, d);
+  };
+  F.rosetta = function (x, y, r) {
+    var d = '', i;
+    for (i = 0; i < 8; i++) d += '<g transform="rotate(' + (i * 45) + ')">' + fogliaTop(2, 0, r, i % 2 ? 'fL3' : 'fL', 0) + '</g>';
+    return at(x, y, d + circ(0, 0, 2.5, 'fL2'));
+  };
+  // albero nei vari momenti dell'anno: tipo olivo|agrume|frutteto, stato riposo|germogli|fiori|verdi|maturi; la base del tronco in (x, y)
+  F.albero = function (x, y, s, tipo, stato) {
+    var cc = { olivo: 'fL4', agrume: 'fL2', frutteto: 'fL3' }[tipo] || 'fL3';
+    var pts = [[-12, -40], [9, -44], [0, -31], [16, -29], [-18, -28], [-4, -50], [20, -38], [-21, -37], [6, -37]];
+    var d = rect(-3, -26, 6, 26, 'fA', 2), i;
+    if (stato === 'riposo' && tipo === 'frutteto') {
+      d += path('M0,-26 C-6,-34 -14,-40 -22,-46 M0,-26 C4,-36 6,-44 4,-54 M0,-26 C8,-32 16,-38 24,-44 M-8,-36 C-14,-38 -20,-36 -24,-32 M6,-38 C14,-42 20,-40 26,-36', 'sA w2 nf');
+    } else if (stato === 'germogli') {
+      d += path('M0,-26 C-6,-34 -14,-40 -22,-46 M0,-26 C4,-36 6,-44 4,-54 M0,-26 C8,-32 16,-38 24,-44', 'sA w2 nf');
+      [[-22, -46], [4, -54], [24, -44], [-14, -40], [14, -39], [-4, -42]].forEach(function (p) { d += ell(p[0], p[1], 4.6, 3, 'fL', -30); });
+    } else {
+      d += ell(0, -40, 25, 19, cc) + ell(-15, -30, 13, 10, cc) + ell(15, -30, 13, 10, cc);
+      if (stato === 'fiori') for (i = 0; i < 8; i++) d += H.fiore(pts[i][0], pts[i][1], 3.4, tipo === 'frutteto' ? 'fK o6 sN w1' : 'fW sN w1');
+      if (stato === 'verdi') for (i = 0; i < 7; i++) d += circ(pts[i][0], pts[i][1], tipo === 'olivo' ? 2.3 : 3.4, 'fL sL2 w1');
+      if (stato === 'maturi') for (i = 0; i < 7; i++) d += circ(pts[i][0], pts[i][1], tipo === 'olivo' ? 2.6 : 3.8, { olivo: 'fS', agrume: 'fO', frutteto: 'fK' }[tipo] || 'fK');
+    }
+    return at(x, y, gs(0, s, d));
+  };
+  // la vite con il palo: stato pianto|germogli|fiori|acini|invaiatura|riposo
+  F.vite = function (x, y, s, stato) {
+    var d = rect(-2, -44, 4, 44, 'fA', 1) + line(-34, -34, 34, -34, 'sA w2') + path('M-30,-34 C-20,-48 -10,-30 0,-38 C10,-46 20,-30 30,-36', 'sA w2 nf');
+    if (stato === 'riposo') return at(x, y, gs(0, s, d + path('M-30,-34 C-34,-26 -32,-18 -30,-12 M30,-36 C34,-28 32,-20 30,-14', 'sA w2 nf')));
+    if (stato === 'pianto') d += goccia(-16, -26, 'fP') + goccia(12, -27, 'fP') + [[-26, -38], [-8, -40], [8, -40], [24, -38]].map(function (p) { return ell(p[0], p[1], 2.4, 3.4, 'fA'); }).join('');
+    else if (stato === 'germogli') d += [[-24, -40], [-6, -42], [10, -42], [26, -40]].map(function (p) { return fogliaTop(p[0], p[1], 10, 'fL', -80); }).join('');
+    else {
+      d += fogliaTop(-22, -40, 16, 'fL3', -50) + fogliaTop(-4, -40, 16, 'fL3', -130) + fogliaTop(14, -38, 16, 'fL3', -40) + fogliaTop(26, -38, 14, 'fL3', -110);
+      if (stato === 'fiori') d += [[-14, -33], [8, -33]].map(function (p) { return circ(p[0], p[1], 2.2, 'fY') + circ(p[0] - 3, p[1] + 3.5, 2.2, 'fY') + circ(p[0] + 3, p[1] + 3.5, 2.2, 'fY') + circ(p[0], p[1] + 7, 2.2, 'fY'); }).join('');
+      if (stato === 'acini') d += H.grappolo(-14, -33, 0.9, 'fL') + H.grappolo(8, -33, 0.8, 'fL');
+      if (stato === 'invaiatura' || stato === 'maturi') d += H.grappolo(-14, -33, 0.9, 'fS') + H.grappolo(8, -33, 0.8, 'fS');
+    }
+    return at(x, y, gs(0, s, d));
+  };
+  // ortaggio nei vari momenti: stato semenzaio|piantina|crescita|fiori|frutti|maturi|fine
+  F.orto = function (x, y, s, stato) {
+    var d = '';
+    if (stato === 'semenzaio') {
+      d += rect(-26, -8, 52, 10, 'fA', 2);
+      [-18, -6, 6, 18].forEach(function (px) { d += line(px, -8, px, -18, 'sL2 w2') + fogliaTop(px, -16, 8, 'fL3', -40) + fogliaTop(px, -16, 8, 'fL3', -140); });
+    } else if (stato === 'piantina') {
+      d += line(0, 0, 0, -22, 'sL2 w3') + fogliaTop(0, -12, 16, 'fL3', -30) + fogliaTop(0, -16, 16, 'fL3', -150) + fogliaTop(0, -22, 12, 'fL3', -80);
+    } else if (stato === 'fine') {
+      d += line(0, 0, 0, -36, 'sA w3') + fogliaTop(0, -12, 18, 'fA o8', -40) + fogliaTop(0, -20, 18, 'fA o8', -140) + fogliaTop(0, -30, 14, 'fY o8', -70) + circ(-14, -4, 4, 'fK o6') + circ(15, -3, 4, 'fK o6');
+    } else {
+      d += line(0, 0, 0, -40, 'sL2 w3') + fogliaTop(0, -10, 20, 'fL3', -35) + fogliaTop(0, -18, 20, 'fL3', -145) + fogliaTop(0, -28, 18, 'fL3', -60) + fogliaTop(0, -36, 14, 'fL3', -125);
+      if (stato === 'fiori') d += H.fiore(8, -34, 3.4, 'fY sN w1') + H.fiore(-9, -26, 3.4, 'fY sN w1');
+      if (stato === 'frutti') d += circ(9, -12, 5, 'fL sL2 w1') + circ(-10, -20, 4.6, 'fL sL2 w1');
+      if (stato === 'maturi') d += circ(9, -12, 5.4, 'fK') + circ(-10, -20, 5, 'fK') + circ(11, -26, 4.2, 'fO');
+    }
+    return at(x, y, gs(0, s, d));
+  };
+  // barra del tempo dell'anno con una fascia evidenziata (e le altre in chiaro): fasce = [[dal mese, al mese]] di un colore c
+  F.barraAnno = function (x, y, w, fasce, c) {
+    var cw = w / 12, s = '', i;
+    for (i = 0; i < 12; i++) s += rect(N(x + i * cw), y, N(cw), 14, 'fW sN w1') + txt(N(x + i * cw + cw / 2), y + 10.5, H.MESI.charAt(i), 'ts tm');
+    fasce.forEach(function (f) { s += rect(N(x + (f[0] - 1) * cw), y + 16, N((f[1] - f[0] + 1) * cw), 7, c || 'fO', 3); });
+    return s;
+  };
+
+
+  // ================================================================ gli organi della pianta
+  S.organi_pianta = {
+    passi: 6, etichetta: 'Gli organi della pianta e il loro compito: le radici assorbono acqua e minerali che salgono nello xilema fino alle foglie; le foglie con gli stomi, più numerosi sul rovescio, fanno entrare l\'aria e fanno gli zuccheri, che il floema porta a frutti, germogli e radici; il fiore dopo l\'impollinazione diventa frutto con i semi; ogni organo ha i suoi problemi tipici',
+    svg: function () {
+      var x0 = 108, yS = 154;
+      var pianta = rect(8, yS, 200, 56, 'fA o3', 6) + H.radici(x0, yS, 1.4) + rect(x0 - 4, yS - 66, 8, 66, 'fA', 2) +
+        path('M' + x0 + ',' + (yS - 50) + ' C' + (x0 - 14) + ',' + (yS - 56) + ' ' + (x0 - 28) + ',' + (yS - 66) + ' ' + (x0 - 38) + ',' + (yS - 76) + ' M' + x0 + ',' + (yS - 52) + ' C' + (x0 + 14) + ',' + (yS - 58) + ' ' + (x0 + 28) + ',' + (yS - 68) + ' ' + (x0 + 38) + ',' + (yS - 78), 'sA w3 nf') +
+        ell(x0, yS - 84, 44, 25, 'fL3') + ell(x0 - 30, yS - 72, 24, 16, 'fL3') + ell(x0 + 30, yS - 72, 24, 16, 'fL3') +
+        fogliaTop(x0 - 44, yS - 88, 16, 'fL2', -160) + fogliaTop(x0 + 4, yS - 104, 16, 'fL2', -70) + fogliaTop(x0 + 16, yS - 96, 16, 'fL2', -20) + fogliaTop(x0 - 14, yS - 98, 14, 'fL2', -120) +
+        H.fiore(x0 - 34, yS - 92, 4.4, 'fW sN w1') + H.fiore(x0 - 22, yS - 76, 4, 'fW sN w1') + H.frutto(x0 + 30, yS - 76, 6.5, 'fO') + H.frutto(x0 + 40, yS - 64, 5.5, 'fO');
+      var chipL = function (y, t, tx, ty) { return H.chip(262, y, 112, t) + line(206, y, tx, ty, 'sN w1 tratti'); };
+      var o = g('1-2,4', pianta);
+      o += g('1', txt(180, 20, 'una pianta, cinque organi', 'tb tm') + txt(180, 36, 'ognuno ha il suo compito e i suoi problemi', 'ts tm') +
+        chipL(62, 'foglie', x0 + 16, yS - 100) + chipL(88, 'fiori', x0 - 30, yS - 90) + chipL(114, 'frutti', x0 + 36, yS - 72) + chipL(140, 'tronco e rami', x0 + 4, yS - 34) + chipL(176, 'radici', x0 + 22, yS + 22) +
+        txt(180, 206, 'tutto è collegato da vasi che portano acqua e zuccheri', 'ts tm'));
+      o += g('2', txt(180, 20, 'dalle radici alle foglie: lo xilema', 'tb tm') + txt(180, 36, 'acqua e minerali salgono', 'ts tm') +
+        arrow(x0 - 14, yS - 6, x0 - 14, yS - 76, 'P') + arrow(x0 + 14, yS - 6, x0 + 14, yS - 76, 'P') +
+        arrow(x0 - 56, yS + 34, x0 - 38, yS + 24, 'P') + arrow(x0 + 56, yS + 34, x0 + 38, yS + 24, 'P') + goccia(x0 - 62, yS + 38, 'fP') + goccia(x0 + 62, yS + 38, 'fP') +
+        H.chip(272, 66, 100, 'xilema', 'fW') + ln(272, 92, ['acqua e minerali', 'salgono dalle radici', 'fino alle foglie']) +
+        H.chip(272, 142, 100, 'radici', 'fW') + ln(272, 168, ['assorbono acqua', 'e minerali dal terreno']));
+      var sez = fogliaSezione(80, 50);
+      var stomi = '';
+      [90, 150, 210, 270].forEach(function (px) { stomi += rect(px - 5, 126, 10, 9, 'fW', 3); });
+      o += g('3', txt(180, 20, 'la foglia: aria, luce e zuccheri', 'tb tm') + txt(180, 36, 'gli stomi sono i pori sul rovescio', 'ts tm') +
+        H.sole(44, 62, 9) + arrow(86, 54, 86, 78, 'Y') + arrow(120, 54, 120, 78, 'Y') + sez + stomi +
+        arrow(90, 160, 90, 138, 'N') + arrow(210, 160, 210, 138, 'N') + arrow(150, 138, 150, 160, 'P') + arrow(270, 138, 270, 160, 'P') +
+        txt(150, 108, 'zuccheri', 'tb tm') + txt(150, 120, 'fatti con la luce', 'ts tm') +
+        txt(150, 176, 'entra aria (CO2)', 'ts tm') + txt(240, 176, 'esce vapore acqueo', 'ts tm') +
+        txt(180, 196, 'di solito gli stomi sono più numerosi sul rovescio', 'tb tm') + txt(180, 210, 'e sotto la foglia si cercano acari, aleurodidi e muffe', 'ts tm'));
+      o += g('4', txt(180, 20, 'dalle foglie al resto: il floema', 'tb tm') + txt(180, 36, 'gli zuccheri vanno dove servono', 'ts tm') +
+        arrow(x0 + 14, yS - 66, x0 + 14, yS - 12, 'O') + arrow(x0 + 10, yS - 98, x0 + 28, yS - 86, 'O') + arrow(x0 - 12, yS - 96, x0 - 30, yS - 104, 'O') + arrow(x0 + 20, yS - 8, x0 + 34, yS + 12, 'O') +
+        H.chip(272, 66, 100, 'floema', 'fW') + ln(272, 92, ['zuccheri fatti dalle foglie', 'verso frutti, germogli', 'e radici']) +
+        at(236, 150, '<g transform="scale(2.2)">' + H.afide(0, 0, 'fO') + '</g>') + ln(290, 148, ['gli afidi bevono', 'questa linfa']) + ln(272, 182, ['(per questo lasciano la melata)'], 'ts tm'));
+      var cc = function (x0c, titolo, sotto, inner) { return rect(x0c, 48, 78, 112, 'fW sN w1', 10) + txt(x0c + 39, 64, titolo, 'tb tm') + inner + ln(x0c + 39, 130, sotto); };
+      o += g('5', txt(180, 20, 'dal fiore al frutto', 'tb tm') + txt(180, 36, 'il frutto nasce dall\'ovario del fiore', 'ts tm') +
+        cc(12, 'fiore', ['con l\'ovario', 'alla base'], H.fiore(51, 96, 14, 'fW sN w1') + ell(51, 120, 5, 6.5, 'fL sL2 w1')) +
+        cc(98, 'polline', ['il polline', 'arriva sul fiore'], H.fiore(137, 104, 11, 'fW sN w1') + at(150, 86, '<g transform="scale(1.9)">' + H.ape(0, 0) + '</g>')) +
+        cc(184, 'allegagione', ['dopo la', 'fecondazione', 'l\'ovario ingrossa'], circ(223, 104, 12, 'fL sL2 w1') + ell(216, 94, 4, 2.2, 'fW sN w1', -30) + ell(231, 94, 4, 2.2, 'fW sN w1', 30) + line(223, 92, 224, 84, 'sL2 w2')) +
+        cc(270, 'frutto', ['protegge i semi', 'mentre crescono'], circ(309, 104, 17, 'fO') + circ(309, 104, 12, 'fY o8') + [[303, 100], [313, 99], [308, 108], [316, 108]].map(function (p) { return ell(p[0], p[1], 1.5, 2.4, 'fA'); }).join('')) +
+        arrow(90, 104, 98, 104, 'N') + arrow(176, 104, 184, 104, 'N') + arrow(262, 104, 270, 104, 'N') +
+        txt(180, 186, 'dopo l\'allegagione il frutto cresce e matura', 'tb tm') + txt(180, 202, 'in fioritura arrivano le api: niente insetticidi dannosi per loro', 'ts tm'));
+      var riga = function (y, icona, organo, prob) { return rect(8, y, 344, 25, 'fW sN w1', 8) + icona + txt(46, y + 16.5, organo, 'tb') + txt(160, y + 16.5, prob, 'ts'); };
+      o += g('6', txt(180, 20, 'dove guardare, organo per organo', 'tb tm') + txt(180, 36, 'ogni parte della pianta ha i suoi problemi tipici', 'ts tm') +
+        riga(44, H.radici(26, 52, 0.42), 'radici e colletto', 'marciumi, nematodi (galle)') +
+        riga(72, rect(22, 77, 8, 16, 'fA', 2) + path('M26,80 C20,78 18,74 16,72 M26,82 C32,80 34,76 36,74', 'sA w2 nf'), 'tronco e rami', 'cancri, gommosi, rodilegno') +
+        riga(100, fogliaTop(15, 118, 22, 'fL3', -22), 'foglie', 'macchie, muffe, afidi, acari') +
+        riga(128, H.fiore(26, 141, 6, 'fW sN w1'), 'fiori', 'monilia, colpo di fuoco, tripidi') +
+        riga(156, H.frutto(26, 170, 6, 'fK'), 'frutti', 'mosche, carpocapsa, marciumi') +
+        txt(180, 204, 'guarda sempre più di un organo prima di decidere', 'tb tm'));
+      return svg(o, S.organi_pianta.etichetta);
+    }
+  };
+
+
+  // ================================================================ la scala BBCH
+  // icone delle fasi principali per gli alberi da frutto (centrate in x, y)
+  var faseIcona = function (n, x, y) {
+    switch (n) {
+      case 0: return line(x - 17, y + 12, x + 15, y - 9, 'sA w3') + ell(x + 5, y - 3, 5, 8.5, 'fA', 42) + ell(x + 9, y - 11, 2.6, 4.2, 'fL', 42);
+      case 1: return line(x - 16, y + 12, x + 14, y - 8, 'sA w3') + fogliaTop(x - 8, y + 6, 18, 'fL3', -75) + fogliaTop(x, y + 1, 18, 'fL3', -20) + fogliaTop(x + 6, y - 4, 16, 'fL3', 30);
+      case 3: return line(x, y + 18, x, y - 18, 'sL2 w2') + fogliaTop(x, y + 10, 14, 'fL3', -30) + fogliaTop(x, y + 4, 14, 'fL3', -150) + fogliaTop(x, y - 3, 14, 'fL3', -30) + fogliaTop(x, y - 9, 13, 'fL3', -150) + fogliaTop(x, y - 15, 12, 'fL3', -60);
+      case 5: return line(x - 16, y + 12, x + 15, y - 8, 'sA w3') + circ(x - 4, y - 2, 4.6, 'fK o6') + circ(x + 5, y - 6, 4.6, 'fK o6') + circ(x + 1, y + 6, 4.2, 'fK o6') + ell(x - 4, y + 1, 2.4, 1.6, 'fL3');
+      case 6: return H.fiore(x, y, 13, 'fW sN w1');
+      case 7: return H.frutto(x, y + 4, 9, 'fL');
+      case 8: return H.frutto(x, y + 4, 11.5, 'fK');
+      default: return line(x - 12, y + 16, x + 10, y - 14, 'sA w2') + fogliaTop(x - 14, y - 8, 22, 'fO', 24) + path('M' + (x + 4) + ',' + (y - 4) + ' l6,-4', 'sA w2 nf');
+    }
+  };
+  S.fasi_bbch = {
+    passi: 5, etichetta: 'La scala BBCH dà a tutte le colture lo stesso codice per le fasi di sviluppo: la prima cifra è la fase principale da 0 a 9, la seconda il punto dentro la fase; per gli alberi da frutto 0 gemme, 1 foglie, 3 germogli, 5 fiori, 6 fioritura, 7 frutti, 8 maturazione, 9 riposo; ogni fase ha le sue avversità e le etichette indicano spesso l\'intervallo di fasi',
+    svg: function () {
+      var o = '';
+      var scala = function (x0, tit, forma) {
+        var f = forma === 0 ? circ(x0 + 54, 92, 9, 'fP') : forma === 1 ? rect(x0 + 45, 83, 18, 18, 'fO', 3) : path('M' + (x0 + 54) + ',82 l10,18 l-20,0 Z', 'fS');
+        return rect(x0, 46, 108, 62, 'fW sN w1', 10) + txt(x0 + 54, 62, tit, 'tb tm') + f + circ(x0 + 24, 92, 4, 'fK o8') + circ(x0 + 84, 92, 4, 'fL') ;
+      };
+      o += g('1', txt(180, 20, 'una lingua sola per le fasi', 'tb tm') + txt(180, 36, 'prima ogni sistema aveva il suo codice', 'ts tm') +
+        scala(10, 'scala Baggiolini', 0) + scala(126, 'scala Fleckinger', 1) + scala(242, 'altre scale', 2) +
+        arrow(64, 112, 150, 128, 'N') + arrow(180, 112, 180, 128, 'N') + arrow(296, 112, 210, 128, 'N') +
+        rect(40, 130, 280, 52, 'fP', 12) + txt(180, 150, 'BBCH', 'tw tb tm') + txt(180, 164, 'Biologische Bundesanstalt, Bundessortenamt', 'tw ts tm') + txt(180, 175, 'und Chemische Industrie', 'tw ts tm') +
+        txt(180, 198, 'nata in Germania nel 1990', 'tb tm') + txt(180, 212, 'un codice comune al posto di tanti sistemi diversi', 'ts tm'));
+      var nomi = { 0: 'gemme', 1: 'foglie', 3: 'germogli', 5: 'bottoni fiorali', 6: 'fioritura', 7: 'frutti', 8: 'maturazione', 9: 'caduta e riposo' };
+      var griglia = '';
+      [0, 1, 3, 5, 6, 7, 8, 9].forEach(function (n, i) {
+        var cx = 10 + (i % 4) * 86, cy = 44 + Math.floor(i / 4) * 68;
+        griglia += rect(cx, cy, 82, 62, 'fW sN w1', 10) + txt(cx + 10, cy + 15, String(n), 'tb') + faseIcona(n, cx + 46, cy + 30) + txt(cx + 41, cy + 56, nomi[n], 'ts tm');
+      });
+      o += g('2', txt(180, 20, 'le fasi principali, da 0 a 9', 'tb tm') + txt(180, 36, 'qui per gli alberi da frutto', 'ts tm') + griglia +
+        txt(180, 192, 'mancano il 2 (accestimento) e il 4 (parti da raccogliere):', 'ts tm') + txt(180, 206, 'non servono agli alberi da frutto', 'ts tm'));
+      var N2 = function (x, y, n) { return circ(x, y, 15, 'fN') + txt(x, y + 4, String(n), 'tb tm').replace('class="t tb tm"', 'class="t tb tm" style="fill:var(--bg,#fff)"'); };
+      var righello = rect(84, 142, 236, 12, 'fO o6', 3) + line(40, 148, 320, 148, 'sN w2');
+      [[50, 40], [53, 84], [55, 114], [60, 187], [65, 261], [69, 320]].forEach(function (p) { righello += line(p[1], 142, p[1], 154, 'sN w2') + txt(p[1], 168, String(p[0]), 'ts tm'); });
+      o += g('3', txt(180, 20, 'il codice a due cifre', 'tb tm') + txt(180, 36, 'prima la fase, poi il punto dentro la fase', 'ts tm') +
+        circ(34, 66, 15, 'fP') + txt(34, 70.5, '5', 'tw tb tm') + txt(58, 62, 'prima cifra: la fase principale', 'tb') + txt(58, 75, '5 = comparsa dei fiori, 6 = fioritura', 'ts') +
+        circ(34, 102, 15, 'fO') + txt(34, 106.5, '3', 'tw tb tm') + txt(58, 98, 'seconda cifra: il punto nella fase', 'tb') + txt(58, 111, 'da 0 (inizio) a 9 (fine) della fase', 'ts') +
+        txt(180, 134, 'da BBCH 53 a 69', 'tb tm') + righello + circ(84, 148, 5, 'fK') + circ(320, 148, 5, 'fK') +
+        txt(84, 182, 'bottoni fiorali', 'ts tm') + txt(318, 182, 'fine fioritura', 'ts te') +
+        txt(180, 206, 'cioè dai bottoni fiorali alla fine della fioritura', 'tb tm'));
+      var pann = function (x0, titolo, icona, righe) { return rect(x0, 48, 108, 110, 'fW sN w1', 10) + txt(x0 + 54, 64, titolo, 'tb tm') + icona + ln(x0 + 54, 126, righe); };
+      o += g('4', txt(180, 20, 'ogni fase ha le sue avversità', 'tb tm') + txt(180, 36, 'sapere la fase dice cosa cercare', 'ts tm') +
+        pann(10, 'germogli teneri', faseIcona(3, 64, 92) + at(88, 82, '<g transform="scale(1.7)">' + H.afide(0, 0, 'fO') + '</g>'), ['afidi', 'minatrici']) +
+        pann(126, 'fioritura', H.fiore(180, 96, 15, 'fW sN w1'), ['monilia,', 'colpo di fuoco,', 'tignole antofaghe']) +
+        pann(242, 'maturazione', H.frutto(296, 100, 14, 'fK') + at(322, 84, '<g transform="scale(1.8)">' + ell(0, 0, 4.5, 3, 'fA') + circ(-5, 0, 2.2, 'fA') + ell(0, -3.2, 4.6, 1.9, 'fW sN w1', -18) + ell(1, -3, 4.6, 1.9, 'fW sN w1', 14) + '</g>'), ['mosche della', 'frutta, marciumi']) +
+        txt(180, 184, 'germogli, fiori e frutti hanno nemici diversi', 'tb tm') + txt(180, 200, 'per questo il calendario dei controlli segue le fasi', 'ts tm'));
+      var etich = rect(12, 46, 150, 114, 'fW sN w1', 10) + rect(12, 46, 150, 22, 'fP', 10) + rect(12, 58, 150, 10, 'fP') + txt(87, 61, 'ETICHETTA DEL PRODOTTO', 'tw ts tm') +
+        txt(24, 86, 'Epoca di impiego', 'ts') + rect(24, 92, 126, 20, 'fO', 10) + txt(87, 106, 'BBCH 53-69', 'tw tb tm') + rect(24, 124, 100, 5, 'fG o6', 2) + rect(24, 136, 126, 5, 'fG o6', 2) + rect(24, 148, 80, 5, 'fG o6', 2);
+      var mini = '';
+      [[3, 0], [5, 1], [6, 1], [7, 0], [8, 0]].forEach(function (f, i) {
+        var cx = 218 + (i % 2) * 70, cy = 66 + Math.floor(i / 2) * 44;
+        mini += rect(cx - 30, cy - 22, 60, 40, f[1] ? 'fO o3 sO w2' : 'fW sN w1', 8) + faseIcona(f[0], cx, cy - 2) + (f[1] ? spunta(cx + 18, cy - 14) : '');
+      });
+      o += g('5', txt(180, 20, 'dalla fase al calendario', 'tb tm') + txt(180, 36, 'etichetta e Disciplinare indicano la fase', 'ts tm') + etich + mini +
+        arrow(164, 104, 184, 96, 'O') +
+        txt(180, 186, 'controlla la fase della pianta prima di decidere', 'tb tm') + txt(180, 202, 'stessa scala per tante colture: è un codice accettato dall\'EPPO', 'ts tm'));
+      return svg(o, S.fasi_bbch.etichetta);
+    }
+  };
+
+
+  // ================================================================ riconoscere la coltura
+  S.riconoscere_coltura = {
+    passi: 6, etichetta: 'Come si riconosce una coltura: prima l\'insieme (albero, arbusto, rampicante o erba, sempreverde o caduca), poi la foglia (semplice o composta, margine intero, dentato o lobato, picciolo alato degli agrumi, consistenza), la disposizione delle foglie, viticci, spine e lattice, poi fiori, frutti e tronco; attenzione al rovescio, al controluce e alle piantine',
+    svg: function () {
+      var o = '';
+      var arbusto = '';
+      [-18, -9, 0, 9, 18].forEach(function (dx) { arbusto += path('M0,0 C' + N(dx * 0.2) + ',-12 ' + N(dx * 0.7) + ',-22 ' + N(dx * 1.4) + ',-32', 'sA w2 nf') + ell(N(dx * 1.4), -35, 6, 4.2, 'fL3', dx * 2); });
+      var rampi = F.vite(0, 0, 0.8, 'acini') + path('M30,-26 c6,-6 12,0 8,6 c-4,4 -9,-1 -5,-4', 'sL2 w2 nf');
+      var cardI = function (i, titolo, icona, righe) { var x0 = 8 + i * 88; return rect(x0, 44, 80, 104, 'fW sN w1', 10) + icona.replace(/__X__/g, x0 + 40) + txt(x0 + 40, 118, titolo, 'tb tm') + ln(x0 + 40, 131, righe, 'ts tm', 11); };
+      o += g('1', txt(180, 20, 'prima l\'insieme della pianta', 'tb tm') + txt(180, 36, 'poi si guardano le sue parti', 'ts tm') +
+        cardI(0, 'albero', F.albero(48, 102, 0.85, 'frutteto', 'maturi'), ['un fusto', 'olivo, agrumi']) +
+        cardI(1, 'arbusto', at(136, 102, arbusto), ['più fusti', 'dalla base']) +
+        cardI(2, 'rampicante', at(220, 102, rampi), ['si appoggia', 'vite, kiwi']) +
+        cardI(3, 'erba', F.orto(308, 102, 1, 'maturi'), ['fusto tenero', 'es. pomodoro']) +
+        rect(8, 156, 170, 32, 'fW sN w1', 10) + F.albero(32, 180, 0.38, 'olivo', 'riposo') + txt(52, 168, 'sempreverde', 'tb') + txt(52, 180, 'olivo, agrumi', 'ts') +
+        rect(182, 156, 170, 32, 'fW sN w1', 10) + F.albero(206, 180, 0.38, 'frutteto', 'riposo') + txt(226, 168, 'caduca', 'tb') + txt(226, 180, 'vite, pesco, fico', 'ts') +
+        txt(180, 208, 'sempreverde: ha foglie tutto l\'anno; caduca: le perde in inverno', 'ts tm'));
+      var cardL = function (i, titolo, icona, righe) { var x0 = 8 + i * 88; return rect(x0, 44, 80, 120, 'fW sN w1', 10) + icona + txt(x0 + 40, 126, titolo, 'tb tm') + ln(x0 + 40, 139, righe, 'ts tm', 11); };
+      o += g('2', txt(180, 20, 'la foglia: forma e margine', 'tb tm') + txt(180, 36, 'una lamina sola o tante foglioline', 'ts tm') +
+        cardL(0, 'intero', F.lanceolata(18, 98, 58, 'fL2', -32), ['margine liscio', 'olivo']) +
+        cardL(1, 'dentato', F.dentata(106, 100, 56, 10, 'fL3', -32), ['bordo a denti', 'pesco, pero']) +
+        cardL(2, 'lobato', F.lobata(220, 104, 1.8, 'fL3', 0), ['bordo a lobi', 'vite, fico']) +
+        cardL(3, 'composta', F.composta(308, 108, 1.25, 'fL3', 0), ['tante foglioline', 'pomodoro, patata']) +
+        txt(180, 188, 'semplice: una sola lamina; composta: divisa in foglioline', 'tb tm') + txt(180, 204, 'il margine di una foglia semplice può essere intero, dentato o lobato', 'ts tm'));
+      o += g('3', txt(180, 20, 'picciolo e consistenza', 'tb tm') + txt(180, 36, 'i dettagli che distinguono colture simili', 'ts tm') +
+        rect(8, 44, 170, 122, 'fW sN w1', 10) + F.agrume(44, 100, 2.2, 'fL2', 0, 'fO sL2 w1') + txt(93, 64, 'picciolo alato', 'tb tm') + line(68, 68, 56, 91, 'sN w1') +
+        ln(93, 138, ['agrumi: una piccola ala', 'prima della lamina']) +
+        rect(186, 44, 166, 122, 'fW sN w1', 10) + line(186, 105, 352, 105, 'sN w1 o3') +
+        at(222, 78, '<g transform="scale(1.15)">' + ell(0, 0, 17, 9.5, 'fL2 sL2 w1') + line(-16, 0, 16, 0, 'sW w1') + '</g>') + line(236, 62, 244, 56, 'sY w2') + line(242, 68, 252, 62, 'sY w2') +
+        txt(296, 76, 'coriacea e lucida', 'tb tm') + txt(296, 89, 'agrumi, olivo', 'ts tm') +
+        at(222, 134, '<g transform="scale(1.15)">' + ell(0, 0, 17, 9.5, 'fL3 sL2 w1') + line(-16, 0, 16, 0, 'sW w1') + F.peli(0, 0, 17, 9.5, 18) + '</g>') +
+        txt(296, 130, 'sottile e pelosa', 'tb tm') + txt(296, 143, 'pomodoro', 'ts tm') +
+        txt(180, 190, 'anche l\'odore, strofinando la foglia, aiuta', 'tb tm') + txt(180, 205, 'guarda picciolo e consistenza prima di decidere', 'ts tm'));
+      var spir = path('M0,0 c6,-8 14,0 9,7 c-5,5 -12,-1 -6,-5', 'sL2 w2 nf');
+      var chipI = function (cx, icona, t) { return rect(cx - 56, 160, 112, 26, 'fW sN w1', 13) + icona + txt(cx + 8, 177, t, 'ts tm'); };
+      o += g('4', txt(180, 20, 'come sono disposte le foglie', 'tb tm') + txt(180, 36, 'una per nodo, due per nodo o tutte alla base', 'ts tm') +
+        rect(8, 44, 108, 106, 'fW sN w1', 10) + F.ramoFoglie(20, 92, 88, 'alterne') + txt(62, 128, 'alterne', 'tb tm') + txt(62, 141, 'una foglia per nodo', 'ts tm') +
+        rect(126, 44, 108, 106, 'fW sN w1', 10) + F.ramoFoglie(138, 92, 88, 'opposte') + txt(180, 128, 'opposte', 'tb tm') + txt(180, 141, 'due foglie per nodo', 'ts tm') +
+        rect(244, 44, 108, 106, 'fW sN w1', 10) + F.rosetta(298, 88, 30) + txt(298, 128, 'a rosetta', 'tb tm') + txt(298, 141, 'tutte alla base', 'ts tm') +
+        chipI(64, at(28, 180, spir), 'viticci (vite)') + chipI(180, path('M118,184 l6,-12 l6,12 Z', 'fA'), 'spine') + chipI(296, goccia(256, 178, 'fW sN w1'), 'lattice (fico)') +
+        txt(180, 204, 'e poi si guardano viticci, spine e lattice', 'tb tm'));
+      var cardF = function (i, riga, icona, righe) { var x0 = 8 + i * 118, y0 = riga ? 114 : 44; return rect(x0, y0, 108, 66, 'fW sN w1', 10) + icona.replace(/__X__/g, x0 + 54).replace(/__Y__/g, y0) + ln(x0 + 54, y0 + 47, righe, 'ts tm', 11); };
+      var fiorePesco = F.fioreSessile(0, 0, 11), fioreLim = F.bocciolo(-16, 4, 1.7, 'fS o8', -20) + F.bocciolo(-2, 2, 1.7, 'fS o8', 8) + F.bocciolo(12, 5, 1.7, 'fS o8', 25) + H.fiore(26, -2, 7, 'fW sN w1');
+      var tronco = function (px, py, c) { return rect(px - 9, py, 18, 30, c || 'fA', 3); };
+      o += g('5', txt(180, 20, 'fiore, frutto e tronco', 'tb tm') + txt(180, 36, 'i caratteri più sicuri quando ci sono', 'ts tm') +
+        cardF(0, 0, at(62, 64, fiorePesco), ['pesco: rosa,', 'attaccato al ramo']) + cardF(1, 0, at(180, 64, F.fioreAntere(0, 0, 11)), ['pero: bianco con', 'antere viola']) + cardF(2, 0, at(296, 66, fioreLim), ['limone: boccioli', 'violacei']) +
+        cardF(0, 1, tronco(62, 118, 'fA') + [124, 131, 138, 145].map(function (yy) { return line(54, yy, 70, yy, 'sN w1'); }).join(''), ['ciliegio:', 'corteccia ad anelli']) +
+        cardF(1, 1, tronco(180, 118, 'fA') + path('M172,120 c-4,8 2,14 -2,24 M188,120 c4,8 -2,14 2,24 M180,120 c-2,10 3,14 0,24', 'sN w1 nf o6'), ['vite: corteccia', 'sfogliata a strisce']) +
+        cardF(2, 1, tronco(296, 118, 'fG o8').replace('height="30"', 'height="24"') + goccia(296, 148, 'fW sN w1'), ['fico: lattice', 'bianco dai tagli']) +
+        txt(180, 200, 'fiori e frutti tolgono quasi ogni dubbio', 'tb tm') + txt(180, 214, 'sotto terra si riconoscono patata, cipolla e finocchio', 'ts tm'));
+      var fl = function (cx, c, vena) { return ell(cx, 96, 21, 30, c + ' sL2 w1') + line(cx, 126, cx, 68, vena || 'sW w1') + line(cx, 112, cx - 12, 98, vena || 'sW w1') + line(cx, 112, cx + 12, 98, vena || 'sW w1') + line(cx, 98, cx - 10, 84, vena || 'sW w1') + line(cx, 98, cx + 10, 84, vena || 'sW w1'); };
+      o += g('6', txt(180, 20, 'attenzione alle trappole', 'tb tm') + txt(180, 36, 'la stessa foglia può sembrare diversa', 'ts tm') +
+        rect(8, 44, 200, 124, 'fW sN w1', 10) + fl(48, 'fL3') + fl(108, 'fL4', 'sL2 w2') + fl(168, 'fY o8', 'sL2 w1') +
+        txt(48, 140, 'sopra', 'tb tm') + txt(108, 140, 'sotto', 'tb tm') + txt(168, 140, 'controluce', 'tb tm') +
+        txt(108, 153, 'il colore cambia e le nervature', 'ts tm') + txt(108, 164, 'sembrano diverse', 'ts tm') +
+        rect(216, 44, 136, 124, 'fW sN w1', 10) + line(284, 140, 284, 98, 'sL2 w2') + ell(272, 108, 10, 5.6, 'fL sL2 w1', -12) + ell(296, 108, 10, 5.6, 'fL sL2 w1', 12) +
+        F.dentata(284, 98, 24, 5.2, 'fL3', -68) + F.dentata(284, 98, 24, 5.2, 'fL3', -112) +
+        txt(284, 62, 'piantina', 'tb tm') + txt(246, 126, 'cotiledoni', 'ts tm') + txt(284, 150, 'le prime foglie non', 'ts tm') + txt(284, 162, 'sono quelle vere', 'ts tm') +
+        txt(180, 186, 'sapere la coltura cambia tutto', 'tb tm') + txt(180, 202, 'malattie possibili, prodotti registrati e soglie dipendono da lei', 'ts tm'));
+      return svg(o, S.riconoscere_coltura.etichetta);
+    }
+  };
+
+
+  // ================================================================ carenze: come si distinguono
+  // foglie col disegno delle carenze: lamina ovale verso l'alto con la base in (x, y), larga w e alta h
+  var C = {};
+  C.base = function (x, y, w, h, fill) { return ell(x, N(y - h / 2), N(w / 2), N(h / 2), 'fL sL2 w1') + (fill ? ell(x, N(y - h / 2), N(w / 2), N(h / 2), fill) : ''); };
+  C.nerv = function (x, y, w, h, cls, coppie) {
+    var s = line(x, y, x, N(y - h * 0.95), cls.replace('w1', 'w2')), i, t;
+    for (i = 0; i < (coppie || 3); i++) {
+      t = 0.16 + i * (0.56 / (coppie || 3));
+      s += line(x, N(y - h * t), N(x + w * 0.34 * (1 - t * 0.6)), N(y - h * (t + 0.16)), cls) + line(x, N(y - h * t), N(x - w * 0.34 * (1 - t * 0.6)), N(y - h * (t + 0.16)), cls);
+    }
+    return s;
+  };
+  C.azoto = function (x, y, w, h) { return C.base(x, y, w, h, 'fY o8') + C.nerv(x, y, w, h, 'sY w1'); };
+  C.magnesio = function (x, y, w, h) { return C.base(x, y, w, h, 'fY o8') + path('M' + x + ',' + N(y - 1) + ' L' + N(x - w * 0.3) + ',' + N(y - h * 0.18) + ' L' + x + ',' + N(y - h * 0.68) + ' L' + N(x + w * 0.3) + ',' + N(y - h * 0.18) + 'Z', 'fL sL2 w1') + line(x, y, x, N(y - h * 0.9), 'sL2 w1'); };
+  C.ferro = function (x, y, w, h) { return C.base(x, y, w, h, 'fY o8') + C.nerv(x, y, w, h, 'sL2 w1', 5); };
+  C.manganese = function (x, y, w, h) { return ell(x, N(y - h / 2), N(w / 2), N(h / 2), 'fL4 sL2 w1') + C.nerv(x, y, w, h, 'sL2 w3 o6', 3); };
+  C.sana = function (x, y, w, h) { return C.base(x, y, w, h, 'fL3') + line(x, y, x, N(y - h * 0.9), 'sW w1'); };
+  C.zinco = function (x, y, s) {
+    var d = '', i;
+    for (i = 0; i < 7; i++) d += '<g transform="rotate(' + (i * 51 - 150) + ')">' + ell(15, 0, 14, 3.6, 'fL3 sL2 w1') + ell(17, 0, 5, 1.5, 'fY o8') + ell(11, 0, 3, 1.1, 'fY o8') + '</g>';
+    return at(x, y, '<g transform="scale(' + (s || 1) + ')">' + d + circ(0, 0, 2.6, 'fL2') + '</g>');
+  };
+  C.greening = function (x, y, w, h) { return C.base(x, y, w, h, '') + ell(N(x - w * 0.18), N(y - h * 0.32), N(w * 0.17), N(h * 0.11), 'fY o8') + ell(N(x + w * 0.2), N(y - h * 0.58), N(w * 0.15), N(h * 0.13), 'fY o8') + ell(N(x - w * 0.06), N(y - h * 0.8), N(w * 0.14), N(h * 0.09), 'fY o8') + line(x, y, x, N(y - h * 0.9), 'sW w1'); };
+  C.pomodoroBER = function (x, y, r) { return at(x, y, circ(0, 0, r, 'fK') + ell(0, N(-r * 0.92), N(r * 0.4), N(r * 0.16), 'fL2') + ell(0, N(r * 0.8), N(r * 0.46), N(r * 0.24), 'fA sN w1') + ell(0, N(r * 0.8), N(r * 0.28), N(r * 0.12), 'fN o6')); };
+  S.carenze_confronto = {
+    passi: 5, etichetta: 'Come si riconoscono le carenze: tre domande (dove, che disegno, quanto è regolare); foglie vecchie con azoto (giallo uniforme) e magnesio (V verde rovesciata alla base); foglie giovani con ferro (nervature verdi fini e nette) e manganese (disegno meno netto); zinco (foglie piccole, strette, a rosetta) e calcio (marciume apicale); eccesso di azoto (verde scuro, più afidi), foglia sana e il dubbio tra zinco e greening',
+    svg: function () {
+      var o = '';
+      var q = function (i, titolo, icona, righe) { var x0 = 8 + i * 118; return rect(x0, 44, 108, 124, 'fW sN w1', 10) + txt(x0 + 54, 61, titolo, 'tb tm') + icona + ln(x0 + 54, 128, righe, 'ts tm', 11); };
+      var pianta = line(0, 8, 0, -34, 'sL2 w3') + fogliaTop(0, 2, 16, 'fY o8 sL2 w1', -28) + fogliaTop(0, 0, 16, 'fY o8', -152) + fogliaTop(0, -14, 15, 'fL3', -30) + fogliaTop(0, -14, 15, 'fL3', -150) + fogliaTop(0, -28, 13, 'fL3', -60);
+      o += g('1', txt(180, 20, 'tre domande davanti alla foglia', 'tb tm') + txt(180, 36, 'prima si guarda, poi si conferma', 'ts tm') +
+        q(0, '1. dove?', at(80, 100, pianta) + txt(60, 74, 'giovani', 'ts te') + txt(60, 104, 'vecchie', 'ts te'), ['vecchie in basso', 'o giovani in cima']) +
+        q(1, '2. che disegno?', C.azoto(146, 104, 22, 34) + C.ferro(180, 104, 22, 34) + C.manganese(214, 104, 22, 34), ['giallo uniforme,', 'tra le nervature,', 'o nervature verdi']) +
+        q(2, '3. regolare?', C.ferro(274, 98, 24, 32) + C.base(328, 98, 24, 32, '') + [[322, 76, 3], [334, 84, 2.4], [326, 92, 2], [335, 70, 2]].map(function (m) { return circ(m[0], m[1], m[2], 'fA'); }).join('') + spunta(274, 106) + croce(328, 109, 4), ['stesso disegno su', 'tante foglie: carenza;', 'macchie irregolari:', 'malattia o insetti']) +
+        txt(180, 186, 'poi la conferma è l\'analisi delle foglie', 'tb tm') + txt(180, 202, 'spesso la causa è il terreno: calcare, ristagni, siccità, pH alto', 'ts tm'));
+      var big = function (i, titolo, foglia, righe) { var x0 = 8 + i * 176; return rect(x0, 44, 168, 124, 'fW sN w1', 10) + txt(x0 + 84, 61, titolo, 'tb tm') + foglia.replace(/__X__/g, x0 + 38) + ln(x0 + 126, 96, righe, 'ts tm', 11.5); };
+      o += g('2', txt(180, 20, 'foglie vecchie: azoto e magnesio', 'tb tm') + txt(180, 36, 'sono elementi mobili: partono dalle vecchie', 'ts tm') +
+        rect(8, 44, 168, 124, 'fW sN w1', 10) + txt(92, 61, 'azoto', 'tb tm') + C.azoto(52, 150, 56, 80) + ln(132, 92, ['giallo uniforme,', 'anche le', 'nervature;', 'pianta stentata', 'e chiara'], 'ts tm', 11.5) +
+        rect(184, 44, 168, 124, 'fW sN w1', 10) + txt(268, 61, 'magnesio', 'tb tm') + C.magnesio(228, 150, 56, 80) + ln(308, 92, ['una V verde', 'rovesciata alla', 'base; punta e', 'lati gialli', '(tipico agrumi)'], 'ts tm', 11.5) +
+        txt(180, 192, 'la pianta li sposta verso le foglie nuove', 'tb tm') + txt(180, 207, 'quindi il sintomo compare prima in basso', 'ts tm'));
+      o += g('3', txt(180, 20, 'foglie giovani: ferro e manganese', 'tb tm') + txt(180, 36, 'sono poco mobili: restano dove sono', 'ts tm') +
+        rect(8, 44, 168, 124, 'fW sN w1', 10) + txt(92, 61, 'ferro', 'tb tm') + C.ferro(52, 150, 56, 80) + ln(132, 92, ['giovani gialle', 'con nervature', 'verdi fini e nette', '(clorosi ferrica,', 'terreni calcarei)'], 'ts tm', 11.5) +
+        rect(184, 44, 168, 124, 'fW sN w1', 10) + txt(268, 61, 'manganese', 'tb tm') + C.manganese(228, 150, 56, 80) + ln(308, 92, ['giovani: nervature', 'verdi su fondo', 'verde chiaro,', 'disegno meno', 'netto del ferro'], 'ts tm', 11.5) +
+        txt(180, 192, 'se il disegno è fine e netto pensa al ferro', 'tb tm') + txt(180, 207, 'ma conferma sempre con l\'analisi', 'ts tm'));
+      o += g('4', txt(180, 20, 'zinco e calcio', 'tb tm') + txt(180, 36, 'due carenze che si leggono in modo diverso', 'ts tm') +
+        rect(8, 44, 168, 124, 'fW sN w1', 10) + txt(92, 61, 'zinco', 'tb tm') + C.zinco(50, 116, 1.1) + ln(133, 92, ['foglie piccole,', 'strette, a', 'rosetta, con', 'chiazze gialle', 'tra le nervature'], 'ts tm', 11.5) +
+        rect(184, 44, 168, 124, 'fW sN w1', 10) + txt(268, 61, 'calcio', 'tb tm') + C.pomodoroBER(228, 112, 26) + ln(308, 92, ['marciume apicale:', 'macchia scura e', 'secca all\'apice', 'di pomodoro e', 'peperone'], 'ts tm', 11.5) +
+        txt(180, 190, 'il calcio arriva al frutto con l\'acqua', 'tb tm') + txt(180, 205, 'conta l\'irrigazione irregolare più della mancanza nel terreno', 'ts tm'));
+      var af = at(0, 0, H.afide(0, 0, 'fO'));
+      var tre = function (i, titolo, icona, righe) { var x0 = 8 + i * 118; return rect(x0, 44, 108, 124, 'fW sN w1', 10) + txt(x0 + 54, 61, titolo, 'tb tm') + icona + ln(x0 + 54, 126, righe, 'ts tm', 11.5); };
+      o += g('5', txt(180, 20, 'eccessi, foglie sane e dubbi', 'tb tm') + txt(180, 36, 'non ogni foglia diversa è una carenza', 'ts tm') +
+        tre(0, 'troppo azoto', ell(62, 88, 26, 15, 'fL2 sL2 w1', -20) + at(54, 84, '<g transform="scale(1.3)">' + H.afide(0, 0, 'fO') + '</g>') + at(76, 94, '<g transform="scale(1.3)">' + H.afide(0, 0, 'fO') + '</g>'), ['verde scuro, grandi', 'e tenere; più afidi']) +
+        tre(1, 'foglia sana', C.sana(180, 108, 36, 50), ['uniforme e verde,', 'senza disegni']) +
+        tre(2, 'zinco o greening', C.zinco(268, 100, 0.8) + txt(298, 104, '?', 'tb tm') + C.greening(322, 118, 22, 32), ['a volte si somigliano:', 'serve l\'analisi']) +
+        txt(180, 190, 'una foglia con piccole differenze di tono', 'tb tm') + txt(180, 205, 'con la luce non è un sintomo', 'ts tm'));
+      return svg(o, S.carenze_confronto.etichetta);
+    }
+  };
 
 })(typeof window !== 'undefined' ? window : this);
