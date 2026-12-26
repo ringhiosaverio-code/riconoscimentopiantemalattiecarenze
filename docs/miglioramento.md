@@ -2399,8 +2399,10 @@ stessa velocità nell'app. Strumenti: `scripts/aggiorna_pubblicati.py`, `scripts
 **Scelta.** Sulla validazione: 20 epoche (provate anche 6, 12 con tre semi, Pl@ntDINO come maestro: differenze entro il
 rumore, quindi niente maestro) e peso 0,5. Sul test però il peso 0,5 non rispettava la regola del Sud (inat_sud -1,8,
 inat_med -1,0 punti; 8 falsi allarmi in più, tutti su foto sane che anche la v32 giudicava in bilico): si è pubblicato
-il peso 0,3, che la rispetta. La scelta tra i due è stata fatta guardando il test: i numeri di 0,3 sono quindi un poco
-ottimistici.
+il peso 0,3, che non perde più di 1 punto in nessun test ma non fa migliorare tutte le prove del Sud: Calabria +1,0,
+Mediterraneo -0,7, Sud -0,4 (file a 8 bit, tabella sotto). La regola «le prove del Sud migliorano» non è quindi rispettata alla
+lettera, solo quella della tolleranza di 1 punto. La scelta tra i due pesi è stata fatta guardando il test: i numeri di 0,3 sono
+quindi un poco ottimistici.
 
 | foto di prova (v32 → v33, file a 8 bit) | giuste |
 |---|---|
