@@ -687,7 +687,7 @@ lezioni:
     titolo: "Leggere il danno quando l'insetto non si vede"
     breve: "Fori, mine, accartocciamenti, melata, fumaggine, punteggiature e punture: che cosa dice ogni segno e dove cercare l'insetto."
     chiavi: [danno, leggere il danno, fori, margini rosi, rosura, escrementi, mine, gallerie, minatrici, accartocciamento, appiccicoso, melata, fumaggine, punteggiatura, bronzatura, punture, marciume interno, larve, afidi, psille, aleurodidi, acari, tripidi, mosche della frutta, cocciniglia rossa, Tuta absoluta]
-    capitoli: [[danni, "Leggere il danno"], [danni, "Mine e gallerie"], [danni, "Fori, rosure e bruchi"], [danni, "Cocciniglie sulle foglie e melata"]]
+    capitoli: [[danni, "Leggere il danno"], [danni, "Mine e gallerie"], [danni, "Fori, rosure e bruchi"], [danni, "Cocciniglie sulle foglie e melata"], [succhiatori, "Come si riconoscono"], [masticatori, "Come si riconoscono"]]
     passi:
       - {titolo: "Fori, margini rosi e gallerie", testo: "Fori e margini rosi vengono da larve o coleotteri; gallerie sotto la pagina della foglia dalle minatrici. Se vicino ai fori ci sono escrementi, cerca le larve, anche di notte con una torcia. La Tuta absoluta lascia mine larghe e trasparenti sul pomodoro."}
       - {titolo: "Foglie accartocciate e appiccicose", testo: "Foglie accartocciate e appiccicose sono tipiche di afidi, psille e aleurodidi: insetti che pungono la pianta e bevono la sua linfa. La parte appiccicosa è la melata che producono."}

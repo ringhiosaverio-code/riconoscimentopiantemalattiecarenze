@@ -286,13 +286,13 @@
       var cardL = function (i, titolo, icona, righe) { var x0 = 8 + i * 88; return rect(x0, 44, 80, 120, 'fW sN w1', 10) + icona + txt(x0 + 40, 126, titolo, 'tb tm') + ln(x0 + 40, 139, righe, 'ts tm', 11); };
       o += g('2', txt(180, 20, 'la foglia: forma e margine', 'tb tm') + txt(180, 36, 'una lamina sola o tante foglioline', 'ts tm') +
         cardL(0, 'intero', F.lanceolata(18, 98, 58, 'fL2', -32), ['margine liscio', 'olivo']) +
-        cardL(1, 'dentato', F.dentata(106, 100, 56, 10, 'fL3', -32), ['bordo a denti', 'pesco, pero']) +
+        cardL(1, 'dentato', F.dentata(106, 100, 56, 10, 'fL3', -32), ['bordo a denti', 'pesco, susino']) +
         cardL(2, 'lobato', F.lobata(220, 104, 1.8, 'fL3', 0), ['bordo a lobi', 'vite, fico']) +
         cardL(3, 'composta', F.composta(308, 108, 1.25, 'fL3', 0), ['tante foglioline', 'pomodoro, patata']) +
         txt(180, 188, 'semplice: una sola lamina; composta: divisa in foglioline', 'tb tm') + txt(180, 204, 'il margine di una foglia semplice può essere intero, dentato o lobato', 'ts tm'));
       o += g('3', txt(180, 20, 'picciolo e consistenza', 'tb tm') + txt(180, 36, 'i dettagli che distinguono colture simili', 'ts tm') +
         rect(8, 44, 170, 122, 'fW sN w1', 10) + F.agrume(44, 100, 2.2, 'fL2', 0, 'fO sL2 w1') + txt(93, 64, 'picciolo alato', 'tb tm') + line(68, 68, 56, 91, 'sN w1') +
-        ln(93, 138, ['agrumi: una piccola ala', 'prima della lamina']) +
+        ln(93, 138, ['agrumi: ala più o meno larga', 'secondo la specie']) +
         rect(186, 44, 166, 122, 'fW sN w1', 10) + line(186, 105, 352, 105, 'sN w1 o3') +
         at(222, 78, '<g transform="scale(1.15)">' + ell(0, 0, 17, 9.5, 'fL2 sL2 w1') + line(-16, 0, 16, 0, 'sW w1') + '</g>') + line(236, 62, 244, 56, 'sY w2') + line(242, 68, 252, 62, 'sY w2') +
         txt(296, 76, 'coriacea e lucida', 'tb tm') + txt(296, 89, 'agrumi, olivo', 'ts tm') +

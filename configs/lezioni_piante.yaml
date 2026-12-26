@@ -90,7 +90,7 @@ lezioni:
     titolo: "La scala BBCH: il numero che dice a che punto è la pianta"
     breve: "Perché esiste, come si legge il codice a due cifre e perché etichette e Disciplinare lo usano."
     chiavi: [BBCH, scala BBCH, fasi, fase fenologica, fenologia, codice, EPPO, fioritura, allegagione, germogliamento, gemme, maturazione, bottoni fiorali, epoca di impiego]
-    capitoli: [[colture, "Le fasi della coltura (scala BBCH)"]]
+    capitoli: [[colture, "Le fasi della coltura (scala BBCH)"], [funghi, "Le fasi della coltura più a rischio"]]
     passi:
       - {titolo: "Una lingua sola per le fasi", testo: "Prima della scala BBCH c'erano tanti sistemi diversi per descrivere lo sviluppo delle piante, come la scala Baggiolini e quella francese di Fleckinger. La BBCH, nata in Germania nel 1990, dà a tutte le colture lo stesso codice."}
       - {titolo: "Le fasi principali, da 0 a 9", testo: "La prima cifra è la fase principale: 0 gemme, 1 sviluppo delle foglie, 3 allungamento dei germogli, 5 comparsa dei fiori, 6 fioritura, 7 sviluppo dei frutti, 8 maturazione, 9 caduta delle foglie e riposo. Il 2 e il 4 non servono agli alberi da frutto."}
@@ -132,11 +132,11 @@ lezioni:
     titolo: "Riconoscere la coltura: dalla forma alla foglia, al fiore"
     breve: "Prima l'insieme, poi foglia, disposizione, fiore, frutto e tronco: i caratteri che distinguono le colture del Sud."
     chiavi: [riconoscere la coltura, coltura, albero, arbusto, rampicante, sempreverde, caduca, foglia, semplice, composta, margine, picciolo alato, rosetta, viticci, spine, lattice, fiore, frutto, corteccia, piantina, cotiledoni, rovescio, controluce]
-    capitoli: [[colture, "Come si guarda una pianta"], [colture, "Gli organi: cosa guardare"]]
+    capitoli: [[colture, "Come si guarda una pianta"], [colture, "Gli organi: cosa guardare"], [colture, "Agrumi"], [colture, "Olivo e vite"], [colture, "Fruttiferi"], [colture, "Orticole"], [agrumi, "Riconoscere la specie"], [olivo, "Riconoscere l'olivo"], [vite, "Riconoscere la vite"], [orticole, "Riconoscere le orticole"], [fruttiferi, "Riconoscere i fruttiferi"]]
     passi:
       - {titolo: "Prima l'insieme della pianta", testo: "Si guarda prima la forma: albero, arbusto, rampicante o pianta erbacea, e poi se è sempreverde o caduca. Olivo e agrumi tengono le foglie tutto l'anno, vite, pesco e fico le perdono in inverno."}
-      - {titolo: "La foglia: forma e margine", testo: "Una foglia è semplice, con una sola lamina, o composta, divisa in foglioline come nel pomodoro e nella patata. Il margine può essere intero (olivo), dentato (pesco, pero) o lobato (vite, fico)."}
-      - {titolo: "Picciolo e consistenza", testo: "Gli agrumi hanno il picciolo alato, con una piccola ala prima della lamina. La foglia può essere coriacea e lucida (agrumi, olivo) oppure sottile e pelosa (pomodoro): strofinandola si sente anche l'odore."}
+      - {titolo: "La foglia: forma e margine", testo: "Una foglia è semplice, con una sola lamina, o composta, divisa in foglioline come nel pomodoro e nella patata. Il margine può essere intero (olivo), dentato (pesco, susino) o lobato (vite, fico)."}
+      - {titolo: "Picciolo e consistenza", testo: "Negli agrumi il picciolo è il carattere chiave: molto alato nell'arancio amaro e nel pompelmo, poco nell'arancio dolce, quasi senza ala nel limone e nel mandarino. La foglia può essere coriacea e lucida (agrumi, olivo) oppure sottile e pelosa (pomodoro): strofinandola si sente anche l'odore."}
       - {titolo: "Come sono disposte le foglie", testo: "Le foglie sono alterne (una per nodo), opposte (due per nodo) o a rosetta, tutte alla base. Si guardano anche viticci, spine e lattice: la vite ha i viticci, il fico il lattice."}
       - {titolo: "Fiore, frutto e tronco", testo: "Fiori e frutti tolgono quasi ogni dubbio: il pesco ha il fiore rosa attaccato al ramo, il pero bianco con antere viola, il limone boccioli violacei. Il tronco aiuta: corteccia ad anelli nel ciliegio, a strisce nella vite."}
       - {titolo: "Attenzione alle trappole", testo: "Viste dal rovescio o in controluce le foglie cambiano colore e le nervature sembrano diverse. Nelle piantine le prime foglie, i cotiledoni, non somigliano a quelle vere. Sapere la coltura cambia tutto: malattie possibili, prodotti e soglie."}
@@ -174,7 +174,7 @@ lezioni:
     titolo: "Carenze a confronto: come si distinguono dalla foglia"
     breve: "Azoto, magnesio, ferro, manganese, zinco, calcio ed eccesso di azoto: dove compaiono e che disegno fanno."
     chiavi: [carenze, azoto, magnesio, ferro, manganese, zinco, calcio, marciume apicale, clorosi ferrica, eccesso di azoto, foglie gialle, nervature, rosetta, greening, HLB, analisi fogliare]
-    capitoli: [[carenze, "Azoto e magnesio: foglie vecchie"], [carenze, "Ferro, manganese e zinco: foglie giovani"], [carenze, "Calcio ed eccesso di azoto"], [carenze, "Carente o in salute?"]]
+    capitoli: [[carenze, "Azoto e magnesio: foglie vecchie"], [carenze, "Ferro, manganese e zinco: foglie giovani"], [carenze, "Calcio ed eccesso di azoto"], [carenze, "Carente o in salute?"], [agrumi, "Carenze"], [orticole, "Carenze"]]
     passi:
       - {titolo: "Tre domande davanti alla foglia", testo: "Davanti a una foglia gialla chiediti: dove compare (foglie vecchie o giovani), che disegno fa e se è regolare. Le carenze fanno lo stesso disegno su tante foglie; malattie e insetti fanno macchie irregolari."}
       - {titolo: "Foglie vecchie: azoto e magnesio", testo: "Con poco azoto le foglie vecchie ingialliscono in modo uniforme e la pianta è stentata e chiara. Con poco magnesio sulle foglie vecchie resta una V verde rovesciata alla base, mentre punta e lati ingialliscono: è tipico degli agrumi."}
@@ -218,7 +218,7 @@ lezioni:
     titolo: "L'anno nell'oliveto: cosa guardare fase per fase"
     breve: "Dall'inverno alla raccolta: rogna, occhio di pavone, tignola, mosca delle olive, Xylella e lebbra nel momento giusto."
     chiavi: [oliveto, olivo, anno, calendario, fasi, inverno, ripresa, mignolatura, fioritura, allegagione, indurimento del nocciolo, invaiatura, raccolta, rogna, occhio di pavone, tignola, mosca delle olive, lebbra, sputacchina, Xylella, cocciniglia, cecidomia, margaronia, BBCH]
-    capitoli: [[olivo, "L'anno nell'oliveto: cosa guardare fase per fase"], [olivo, "Cosa controllare nell'oliveto"]]
+    capitoli: [[olivo, "L'anno nell'oliveto: cosa guardare fase per fase"], [olivo, "Cosa controllare nell'oliveto"], [olivo, "Insetti"], [olivo, "Malattie e danni"]]
     passi:
       - {titolo: "Inverno: guarda i rami e le foglie", testo: "Dopo potatura e gelate si controllano i rami: la rogna, con i suoi tumori legnosi, entra dalle ferite causate dal clima o dai lavori agricoli. In inverno restano l'occhio di pavone sulle foglie, la cocciniglia mezzo grano di pepe sui rametti e le mine della tignola fillofaga."}
       - {titolo: "Ripresa e mignolatura, marzo-aprile", testo: "Con la ripresa vegetativa le piogge favoriscono l'occhio di pavone: le sue spore si formano con bagnatura continua e viaggiano soprattutto con la pioggia. Sulle mignole, i fiori ancora in boccio, può esserci la tignola antofaga; sui germogli giovani la margaronia."}
@@ -263,7 +263,7 @@ lezioni:
     titolo: "L'anno nell'agrumeto: cosa guardare fase per fase"
     breve: "Dall'inverno alla maturazione: mal secco, afidi, minatrice, tripidi, cocciniglie, acari, mosca e marciumi nel momento giusto."
     chiavi: [agrumeto, agrumi, limone, arancio, anno, calendario, fasi, inverno, germogliamento, fioritura, allegagione, invaiatura, maturazione, mal secco, gommosi, afidi, minatrice, tripidi, tignola della zagara, api, cocciniglie, aleurodidi, ragnetto rosso, acaro texano, melanosi, mosca della frutta, cotonello, antracnosi, BBCH]
-    capitoli: [[agrumi, "L'anno nell'agrumeto: cosa guardare fase per fase"], [agrumi, "Cosa controllare nell'agrumeto"]]
+    capitoli: [[agrumi, "L'anno nell'agrumeto: cosa guardare fase per fase"], [agrumi, "Cosa controllare nell'agrumeto"], [agrumi, "Insetti e acari"], [agrumi, "Malattie e danni"]]
     passi:
       - {titolo: "Inverno: riposo relativo e raccolta", testo: "In inverno si raccolgono i frutti e si controllano il mal secco del limone dopo freddo e vento (gelo e vento feriscono la pianta e il fungo entra dalle ferite), la gommosi al colletto con i ristagni d'acqua, le cocciniglie svernanti sui rami e le carenze di ferro dopo le piogge."}
       - {titolo: "Germogliamento di primavera", testo: "A marzo-aprile (BBCH 0-1) spuntano i germogli: attirano l'afide verde e nero, le prime minatrici e i tripidi. La minatrice serpentina mangia le foglie e i rametti appena nati. Il consiglio è controllare 100 germogli e segnare quanti hanno afidi o mine."}
@@ -306,7 +306,7 @@ lezioni:
     titolo: "L'anno nel vigneto: cosa guardare fase per fase"
     breve: "Dal pianto alla vendemmia, fino al riposo: peronospora, oidio, tignoletta, marciumi e malattie del legno al momento giusto."
     chiavi: [vigneto, vite, uva, anno, calendario, fasi, pianto, germogliamento, fioritura, allegagione, chiusura del grappolo, invaiatura, vendemmia, riposo, peronospora, oidio, germogli bandiera, tignoletta, erinosi, nottue, cicaline, muffa grigia, marciume acido, mal dell'esca, cancri, potatura, BBCH]
-    capitoli: [[vite, "L'anno nel vigneto: cosa guardare fase per fase"], [vite, "Cosa controllare nel vigneto"]]
+    capitoli: [[vite, "L'anno nel vigneto: cosa guardare fase per fase"], [vite, "Cosa controllare nel vigneto"], [vite, "Malattie e danni"], [vite, "Insetti e acari"]]
     passi:
       - {titolo: "Pianto e germogliamento", testo: "A marzo-aprile (BBCH 0-9) la vite «piange» e spuntano i germogli. Sulle prime foglie compaiono erinosi e acariosi, le nottue rodono le gemme e si vedono i germogli bandiera: sono germogli deformati dall'oidio, che ha passato l'inverno come micelio dentro le gemme."}
       - {titolo: "Germogli di 10-30 cm", testo: "Tra aprile e maggio (BBCH 12-57) i germogli crescono e i grappoli diventano visibili. Dopo le piogge possono comparire le prime infezioni di peronospora: le macchie d'olio si vedono 7-10 giorni dopo l'infezione. Si controllano anche l'oidio e la prima generazione di tignoletta, sui fiori."}
@@ -351,7 +351,7 @@ lezioni:
     titolo: "L'anno nell'orto e in serra: cosa guardare fase per fase"
     breve: "Dal semenzaio a fine ciclo: marciumi, virus, Tuta, oidio, peronospora, marciume apicale e muffa grigia nel momento giusto."
     chiavi: [orto, orticole, serra, pomodoro, peperone, melanzana, zucchina, cavolo, semenzaio, piantina, trapianto, fioritura, allegagione, maturazione, fine ciclo, marciume del colletto, virus, afidi, tripidi, aleurodidi, Tuta absoluta, altiche, dorifora, cavolaia, oidio, Leveillula, peronospora, cascola, nottua, piralide, marciume apicale, alternaria, ragnetto rosso, muffa grigia, residui colturali]
-    capitoli: [[orticole, "L'anno nell'orto: cosa guardare fase per fase"], [orticole, "Cosa controllare nell'orto e in serra"]]
+    capitoli: [[orticole, "L'anno nell'orto: cosa guardare fase per fase"], [orticole, "Cosa controllare nell'orto e in serra"], [orticole, "Malattie e danni"], [orticole, "Insetti e acari"]]
     passi:
       - {titolo: "Semenzaio e piantina", testo: "Nel semenzaio e appena nata, la piantina è esposta ai marciumi del colletto (la moria delle piantine), a lumache e nottue terricole che la tagliano, e agli insetti che portano virus: afidi, tripidi e aleurodidi."}
       - {titolo: "Trapianto e accrescimento", testo: "Dopo il trapianto arrivano gli insetti propri di ogni ortaggio: altiche e dorifora su melanzana e patata, cavolaia e nottue sui cavoli, Tuta absoluta sul pomodoro, e le minatrici fogliari in generale."}
@@ -394,7 +394,7 @@ lezioni:
     titolo: "L'anno nel frutteto: cosa guardare fase per fase"
     breve: "Da inverno a dopo la raccolta: bolla, monilia, colpo di fuoco, ticchiolatura, carpocapsa, mosche e cocciniglie al momento giusto."
     chiavi: [frutteto, fruttiferi, pesco, melo, pero, ciliegio, susino, albicocco, anno, calendario, fasi, riposo, dormienza, gemme, fioritura, allegagione, maturazione, raccolta, bolla, monilia, colpo di fuoco, ticchiolatura, carpocapsa, cidia, oidio, tentredini, mosca della frutta, Drosophila suzukii, cimici, cocciniglia di San José, rame, BBCH]
-    capitoli: [[fruttiferi, "L'anno nel frutteto: cosa guardare fase per fase"], [fruttiferi, "Cosa controllare nel frutteto"]]
+    capitoli: [[fruttiferi, "L'anno nel frutteto: cosa guardare fase per fase"], [fruttiferi, "Cosa controllare nel frutteto"], [fruttiferi, "Malattie e danni"], [fruttiferi, "Insetti e acari"]]
     passi:
       - {titolo: "Caduta delle foglie e riposo", testo: "Da novembre a febbraio la pianta è in riposo, un modo per superare la stagione sfavorevole e il gelo. Senza foglie i rami si vedono bene: cancri e gommosi, cocciniglie svernanti (San José, bianca del pesco), uova di afidi e ragnetto rosso. Il corso cita i trattamenti al bruno con rame contro bolla e corineo."}
       - {titolo: "Gemme e fioritura, febbraio-aprile", testo: "Tra febbraio e aprile (BBCH 51-69) le gemme si gonfiano e fioriscono: si controllano la bolla del pesco, la monilia sui fiori, il colpo di fuoco su pero e melo, la ticchiolatura dalle orecchiette di topo e gli afidi sui germogli."}
