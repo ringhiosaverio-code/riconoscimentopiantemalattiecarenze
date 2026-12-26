@@ -408,4 +408,128 @@
     }
   };
 
+
+  var rot = function (a, inner) { return '<g transform="rotate(' + a + ')">' + inner + '</g>'; };
+
+  // ================================================================ tignole e tortrici
+  S.tignole = {
+    passi: 6, etichetta: 'Le tignole sono piccole farfalle: dall\'uovo nasce una larva che entra nei frutti o nei germogli e lascia un foro con la rosura (carpocapsa nelle mele, tignola orientale nel pesco, tignoletta e tignola nei grappoli); la tignola dell\'olivo ha tre generazioni (foglie, fiori, frutti); la carpocapsa passa l\'inverno come larva in un bozzolo; trappole a feromoni e gradi giorno dicono quando intervenire, alla schiusa, prima che la larva entri nel frutto',
+    svg: function () {
+      var o = '';
+      var cella = function (x0, titolo, inner) { return rect(x0, 48, 78, 112, 'fW sN w1', 10) + txt(x0 + 39, 64, titolo, 'tb tm') + inner; };
+      o += g('1', txt(180, 20, 'piccole farfalle, larve che scavano', 'tb tm') + txt(180, 36, 'metamorfosi completa: uovo, larva, pupa, adulto', 'ts tm') +
+        cella(12, 'uovo', I.uovo(51, 100, 'fW sN w1', 3.6) + txt(51, 142, 'sulla pianta', 'ts tm')) +
+        cella(98, 'larva', H.bruco(119, 102, 5, 'fO') + txt(137, 142, 'scava e rode', 'ts tm')) +
+        cella(184, 'pupa', I.pupa(223, 102, 2.2, 'fA') + txt(223, 142, 'si trasforma', 'ts tm')) +
+        cella(270, 'adulto', I.tignola(309, 106, 2.2, 0) + txt(309, 142, 'vola e depone', 'ts tm')) +
+        arrow(90, 104, 98, 104, 'N') + arrow(176, 104, 184, 104, 'N') + arrow(262, 104, 270, 104, 'N') +
+        txt(180, 186, 'il danno lo fa la larva, dentro frutti e germogli', 'tb tm') + txt(180, 202, 'l\'adulto vola e depone nuove uova', 'ts tm'));
+      o += g('2', txt(180, 20, 'la larva entra nel frutto', 'tb tm') + txt(180, 36, 'e lascia un foro con la rosura', 'ts tm') +
+        H.frutto(100, 120, 56, 'fL3') + ell(104, 132, 13, 18, 'fW sN w1 o6') + path('M68,86 C82,92 94,104 104,114', 'nf sA w6 o8') +
+        at(80, 98, rot(38, H.bruco(0, 0, 4, 'fO', 1))) + circ(68, 86, 5, 'fA') + [[75, 78], [80, 83], [72, 74], [82, 75], [63, 78]].map(function (p) { return circ(p[0], p[1], 1.7, 'fA'); }).join('') +
+        line(190, 82, 80, 84, 'sN w1 tratti') + txt(262, 74, 'foro d\'ingresso', 'tb tm') + txt(262, 87, 'con la rosura', 'ts tm') +
+        line(190, 130, 112, 114, 'sN w1 tratti') + txt(262, 124, 'la larva scava', 'tb tm') + txt(262, 137, 'dentro il frutto', 'ts tm') +
+        txt(180, 200, 'dentro il frutto la larva è protetta', 'tb tm') + txt(180, 214, 'va colpita prima che entri', 'ts tm'));
+      var pan = function (x0, inner) { return rect(x0, 46, 108, 116, 'fW sN w1', 10) + inner; };
+      o += g('3', txt(180, 20, 'dove si vedono i danni', 'tb tm') + txt(180, 36, 'foro, germoglio che appassisce, fili di seta', 'ts tm') +
+        pan(8, txt(62, 62, 'mela', 'tb tm') + H.frutto(62, 100, 26, 'fL3') + circ(52, 92, 4, 'fA') + [[57, 87], [60, 92], [54, 85]].map(function (p) { return circ(p[0], p[1], 1.3, 'fA'); }).join('') + txt(62, 142, 'carpocapsa:', 'ts tm') + txt(62, 154, 'foro con rosura', 'ts tm')) +
+        pan(126, txt(180, 62, 'pesco', 'tb tm') + path('M140,136 C156,124 168,112 184,98', 'nf sA w3') + ell(152, 122, 11, 4, 'fL3', -50) + ell(166, 112, 11, 4, 'fL3', -40) + path('M184,98 C196,92 204,98 206,112', 'nf sA w3') + ell(194, 106, 9, 3.4, 'fA o8', 70) + ell(204, 116, 9, 3.4, 'fA o8', 85) + txt(180, 142, 'tignola orientale:', 'ts tm') + txt(180, 154, 'germoglio appassito', 'ts tm')) +
+        pan(244, txt(298, 62, 'vite', 'tb tm') + H.grappolo(298, 90, 2.4, 'fS') + path('M276,84 C290,96 304,104 320,108 M280,96 C294,102 308,112 316,120 M284,76 C296,80 310,86 322,94', 'nf sN w1 o6') + circ(290, 98, 2, 'fA') + circ(306, 108, 2, 'fA') + txt(298, 142, 'tignoletta e tignola:', 'ts tm') + txt(298, 154, 'fili sericei, acini rosi', 'ts tm')) +
+        txt(180, 190, 'cerca un foro, una rosura o un filo di seta', 'tb tm') + txt(180, 206, 'la larva è dentro o vicina', 'ts tm'));
+      var foglia = function (x, y, rotaz) { return ell(x, y, 30, 5.4, 'fL2 sL2 w1', rotaz); };
+      o += g('4', txt(180, 20, 'tignola dell\'olivo: tre generazioni', 'tb tm') + txt(180, 36, 'una sulle foglie, una sui fiori, una sui frutti', 'ts tm') +
+        pan(8, txt(62, 62, '1ª: foglie', 'tb tm') + foglia(62, 100, -14) + foglia(62, 118, 10) + path('M46,104 C52,98 58,100 60,106', 'nf sA w1') + txt(62, 148, 'larve nelle foglie', 'ts tm')) +
+        pan(126, txt(180, 62, '2ª: fiori', 'tb tm') + path('M180,138 L180,96', 'nf sL2 w2') + [[168, 92], [176, 84], [186, 86], [192, 94], [172, 100], [184, 98], [178, 92], [188, 104], [170, 108]].map(function (p) { return circ(p[0], p[1], 3, 'fW sN w1'); }).join('') + ell(160, 118, 14, 3.6, 'fL2 sL2 w1', -20) + txt(180, 148, 'larve nei fiori', 'ts tm')) +
+        pan(244, txt(298, 62, '3ª: frutti', 'tb tm') + ell(280, 98, 9, 13, 'fL2 sL2 w1', 20) + circ(278, 92, 2.4, 'fN') + ell(318, 124, 9, 13, 'fL2 sL2 w1', 70) + ell(296, 128, 9, 13, 'fL2 sL2 w1', 100) + line(262, 134, 334, 134, 'sA w2') + path('M296,110 L300,118', 'nf sN w1 tratti') + txt(298, 80, 'olive forate', 'ts tm') + txt(298, 152, 'olive cadute', 'ts tm')) +
+        txt(180, 186, 'le olive colpite cadono a inizio estate', 'tb tm') + txt(180, 202, 'con le trappole segui i voli di ogni generazione', 'ts tm'));
+      o += g('5', txt(180, 20, 'l\'inverno della carpocapsa', 'tb tm') + txt(180, 36, 'esempio: la carpocapsa del melo', 'ts tm') +
+        pan(8, txt(62, 62, 'inverno', 'tb tm') + rect(18, 78, 88, 54, 'fA', 4) + [[26, 78, 26, 132], [44, 78, 44, 132], [62, 78, 62, 132], [80, 78, 80, 132], [96, 78, 96, 132]].map(function (l) { return line(l[0], l[1], l[2], l[3], 'sA w1 o6'); }).join('') + ell(62, 104, 20, 9, 'fW sN w1') + at(50, 105, H.scala(0.62, H.bruco(0, 0, 4, 'fO', 1))) + txt(62, 146, 'larva in un bozzolo', 'ts tm') + txt(62, 158, 'sotto la corteccia', 'ts tm')) +
+        pan(126, txt(180, 62, 'primavera', 'tb tm') + H.termometro(152, 118, 0.7) + I.pupa(198, 96, 2, 'fA') + txt(152, 142, '> 10 °C', 'ts tm') + txt(198, 128, 'pupa', 'ts tm') + txt(180, 154, 'per 7-30 giorni', 'ts tm')) +
+        pan(244, txt(298, 62, 'poi gli adulti', 'tb tm') + I.tignola(298, 100, 2.2, 0) + txt(298, 138, '100 gradi giorno', 'ts tm') + txt(298, 150, 'dal 1° gennaio', 'ts tm')) +
+        arrow(116, 100, 126, 100, 'N') + arrow(234, 100, 244, 100, 'N') +
+        txt(180, 186, 'di solito a fine aprile, ma i tempi cambiano', 'tb tm') + txt(180, 202, 'con la temperatura e con l\'annata', 'ts tm'));
+      o += g('6', txt(180, 20, 'come si controllano', 'tb tm') +
+        pan(8, txt(62, 62, 'trappole', 'tb tm') + I.trappolaFer(62, 92, 1.1) + txt(62, 120, 'a feromoni:', 'ts tm') + txt(62, 132, 'prendono i maschi;', 'ts tm') + txt(62, 144, 'il picco dei voli', 'ts tm') + txt(62, 156, 'dice quando guardare', 'ts tm')) +
+        pan(126, txt(180, 62, 'gradi giorno', 'tb tm') + H.termometro(180, 108, 0.6) + txt(180, 130, 'la somma del caldo', 'ts tm') + txt(180, 142, 'prevede la schiusa', 'ts tm') + txt(180, 154, 'delle uova', 'ts tm')) +
+        rect(244, 46, 108, 116, 'fK o8', 10) + txt(298, 62, 'il momento', 'tw tb tm') + txt(298, 90, 'alla schiusa,', 'tw ts tm') + txt(298, 104, 'prima che la larva', 'tw ts tm') + txt(298, 118, 'entri nel frutto', 'tw ts tm') + txt(298, 146, 'poi è protetta', 'tw ts tm') +
+        txt(180, 188, 'contro gli adulti: trappole, esche, confusione sessuale', 'tb tm') + txt(180, 204, 'soglie e prodotti sono nel Disciplinare', 'ts tm'));
+      return svg(o, S.tignole.etichetta);
+    }
+  };
+
+  // ================================================================ nottue e altri bruchi
+  S.bruchi = {
+    passi: 5, etichetta: 'I bruchi che rodono foglie e frutti sono spesso notturni: di giorno si nascondono nel terreno o tra le foglie; la nottua del pomodoro fa fori tondi nelle bacche verdi, le nottue terricole tagliano le piantine al colletto, la cavolaia e la tignola delle crucifere bucano le foglie dei cavoli fino alle sole nervature; si controllano con trappole a feromoni e controllo visivo, e il Bt agisce solo se il bruco lo mangia',
+    svg: function () {
+      var o = '';
+      var pan = function (x0, w, inner) { return rect(x0, 44, w, 122, 'fW sN w1', 10) + inner; };
+      o += g('1', txt(180, 20, 'bruchi che rodono, spesso di notte', 'tb tm') +
+        pan(8, 168, txt(92, 60, 'di giorno', 'tb tm') + H.sole(144, 82, 9) + path('M62,120 C62,104 62,94 62,86', 'nf sL2 w2') + fogliaTop(62, 96, 34, 'fL3', -25) + fogliaTop(62, 106, 30, 'fL2', 205) + rect(20, 120, 144, 26, 'fA o6', 6) + at(40, 134, H.scala(0.8, H.bruco(0, 0, 5, 'fO', 1))) + txt(92, 160, 'nascosti nel terreno', 'ts tm')) +
+        pan(184, 168, txt(268, 60, 'di notte', 'tb tm') + H.luna(322, 82, 9) + fogliaTop(198, 118, 124, 'fL3', 0) + [[238, 93], [254, 90], [272, 92], [290, 97]].map(function (p) { return circ(p[0], p[1], 6, 'fW'); }).join('') + H.bruco(220, 114, 5, 'fO') + txt(268, 160, 'rodono foglie e frutti', 'ts tm')) +
+        txt(180, 192, 'si vedono i danni, raramente il bruco', 'tb tm') + txt(180, 208, 'cerca rosure, fori ed escrementi', 'ts tm'));
+      o += g('2', txt(180, 20, 'nottua del pomodoro (Helicoverpa)', 'tb tm') + txt(180, 36, 'fori tondi nelle bacche verdi', 'ts tm') +
+        H.frutto(100, 118, 46, 'fL3') + circ(84, 104, 9, 'fA') + circ(84, 104, 6, 'fN') + [[72, 94], [76, 112], [96, 112], [70, 102], [94, 94]].map(function (p) { return circ(p[0], p[1], 1.6, 'fA'); }).join('') + at(86, 102, rot(-50, H.bruco(0, 0, 3, 'fO', 1))) +
+        circ(272, 152, 20, 'fL3 sL2 w1') + ell(272, 152, 12, 11, 'fW o8') + [[266, 146], [278, 150], [268, 158]].map(function (p) { return circ(p[0], p[1], 1.2, 'fL2'); }).join('') + at(262, 156, H.scala(0.7, H.bruco(0, 0, 4, 'fO', 1))) +
+        txt(270, 70, 'fori tondi', 'tb tm') + txt(270, 83, 'nelle bacche verdi', 'ts tm') + txt(270, 102, 'rosura e escrementi', 'ts tm') + txt(270, 124, 'aperta: la larva è dentro', 'ts tm') +
+        txt(180, 200, 'il foro è l\'ingresso della larva', 'tb tm') + txt(180, 214, 'dentro il frutto è protetta', 'ts tm'));
+      o += g('3', txt(180, 20, 'nottue terricole', 'tb tm') + txt(180, 36, 'tagliano le piantine al colletto', 'ts tm') +
+        rect(12, 120, 336, 56, 'fA o6', 0) + line(12, 120, 348, 120, 'sA w2') +
+        line(120, 120, 120, 104, 'sL2 w3') + path('M126,114 C150,108 176,110 204,116', 'nf sL2 w3') + ell(168, 108, 14, 5, 'fL3', 8) + ell(196, 112, 12, 5, 'fL3', 20) +
+        at(86, 148, H.scala(1.2, H.bruco(0, 0, 5, 'fO', 1))) + path('M110,60 L120,100', 'nf sN w1 tratti') + txt(110, 54, 'colletto', 'tb tm') + txt(180, 84, 'piantina tagliata', 'ts tm') + line(160, 90, 170, 104, 'sN w1') +
+        txt(250, 146, 'di giorno il bruco', 'ts tm') + txt(250, 158, 'sta nel terreno', 'ts tm') +
+        txt(180, 198, 'di notte esce e taglia lo stelo', 'tb tm') + txt(180, 212, 'la piantina cade a terra', 'ts tm'));
+      var cav = function (cx, inner) { return ell(cx, 100, 44, 36, 'fL3 sL2 w1') + inner; };
+      var nerv = function (cx) { var s = line(cx, 134, cx, 70, 'sL2 w2'), i; for (i = 0; i < 4; i++) s += line(cx, 126 - i * 14, cx - 24 + i * 3, 114 - i * 16, 'sL2 w1') + line(cx, 126 - i * 14, cx + 24 - i * 3, 114 - i * 16, 'sL2 w1'); return s; };
+      o += g('4', txt(180, 20, 'cavolaia e tignola delle crucifere', 'tb tm') + txt(180, 36, 'fori nelle foglie dei cavoli fino alle sole nervature', 'ts tm') +
+        cav(66, nerv(66)) +
+        cav(180, [[160, 90], [188, 82], [196, 106], [168, 116], [150, 104], [182, 126]].map(function (p, i) { return circ(p[0], p[1], 4 + (i % 3) * 1.6, 'fW'); }).join('') + nerv(180) + H.bruco(166, 104, 3, 'fL4') + at(190, 120, H.scala(0.8, H.bruco(0, 0, 3, 'fY', 1)))) +
+        ell(294, 100, 44, 36, 'fW o3') + nerv(294) + [[272, 100], [316, 92], [300, 118]].map(function (p) { return circ(p[0], p[1], 3, 'fL3'); }).join('') +
+        arrow(116, 100, 134, 100, 'N') + arrow(228, 100, 246, 100, 'N') +
+        txt(66, 160, 'foglia intera', 'ts tm') + txt(180, 160, 'fori e bruchi', 'ts tm') + txt(294, 160, 'restano le nervature', 'ts tm') +
+        txt(180, 200, 'cerca i bruchi sulle foglie bucate', 'tb tm'));
+      o += g('5', txt(180, 20, 'come si controllano', 'tb tm') +
+        pan(8, 108, txt(62, 60, 'trappole', 'tb tm') + I.trappolaFer(62, 94, 1.1) + txt(62, 124, 'a feromoni: prendono', 'ts tm') + txt(62, 136, 'i maschi di tortrici,', 'ts tm') + txt(62, 148, 'tignole e nottue', 'ts tm')) +
+        pan(126, 108, txt(180, 60, 'controllo visivo', 'tb tm') + H.lente(168, 92, 14) + fogliaTop(160, 112, 40, 'fL3', 0) + txt(180, 130, 'rosure, fori con rosura,', 'ts tm') + txt(180, 142, 'foglie legate dalla seta,', 'ts tm') + txt(180, 154, 'escrementi', 'ts tm')) +
+        rect(244, 44, 108, 122, 'fK o8', 10) + txt(298, 60, 'Bt', 'tw tb tm') + txt(298, 86, 'agisce solo se il', 'tw ts tm') + txt(298, 99, 'bruco lo mangia:', 'tw ts tm') + txt(298, 112, 'deve stare sulla', 'tw ts tm') + txt(298, 125, 'foglia che rode', 'tw ts tm') + txt(298, 152, 'lezione sui prodotti', 'tw ts tm') +
+        txt(180, 192, 'trattare sullo stadio giusto', 'tb tm') + txt(180, 208, 'ovicida o larvicida alla schiusa delle uova', 'ts tm'));
+      return svg(o, S.bruchi.etichetta);
+    }
+  };
+
+  // ================================================================ coleotteri
+  S.coleotteri = {
+    passi: 5, etichetta: 'I coleotteri hanno le ali anteriori dure (elitre) che coprono il corpo; adulti e larve possono essere dannosi; i punteruoli e i curculionidi hanno il capo allungato a rostro (punteruolo rosso delle palme, oziorrinco che rode a semicerchio i margini delle foglie); gli scolitidi fanno piccoli fori sui rami con rosura e le altiche forellini rotondi sulle foglie; le larve nel terreno (ferretti, vermi bianchi) rodono radici e tuberi',
+    svg: function () {
+      var o = '';
+      var pan = function (x0, w, inner) { return rect(x0, 44, w, 122, 'fW sN w1', 10) + inner; };
+      o += g('1', txt(180, 20, 'coleotteri: ali anteriori dure', 'tb tm') + txt(180, 36, 'le elitre coprono il corpo come uno scudo', 'ts tm') +
+        I.coleottero(96, 112, 4.6, 'fA', 0) + line(112, 112, 180, 100, 'sN w1 tratti') + txt(256, 96, 'elitre', 'tb tm') + txt(256, 109, 'ali anteriori dure', 'ts tm') + txt(256, 121, 'che coprono il corpo', 'ts tm') +
+        txt(180, 190, 'adulti e larve possono essere entrambi dannosi', 'tb tm') + txt(180, 206, 'metamorfosi completa: la larva è molto diversa', 'ts tm'));
+      o += g('2', txt(180, 20, 'punteruoli e curculionidi', 'tb tm') + txt(180, 36, 'il capo è allungato a rostro', 'ts tm') +
+        pan(8, 168, I.punteruolo(74, 108, 2.4, 'fK', 0) + line(86, 52, 130, 62, 'sN w1 tratti') + txt(152, 66, 'rostro', 'tb tm') + txt(92, 148, 'punteruolo rosso', 'tb tm') + txt(92, 160, 'delle palme', 'ts tm')) +
+        pan(184, 168, path('M200,108 C220,68 300,68 330,108 C300,142 220,142 200,108Z', 'fL3 sL2 w1') + line(204, 108, 326, 108, 'sL2 w1') + [[244, 80], [260, 77], [276, 79]].map(function (p) { return circ(p[0], p[1], 6, 'fW'); }).join('') + I.coleottero(300, 74, 1.5, 'fN', 220) + txt(268, 148, 'oziorrinco: rode a semicerchio', 'ts tm') + txt(268, 160, 'i margini delle foglie', 'ts tm')) +
+        txt(180, 192, 'dal rostro si riconoscono i punteruoli', 'tb tm') + txt(180, 208, 'il danno è sulle foglie o dentro il fusto', 'ts tm'));
+      var riga = function (y, icona, nome, nota) { return icona + txt(206, y - 2, nome, 'tb') + (nota ? txt(206, y + 10, nota, 'ts') : ''); };
+      o += g('3', txt(180, 20, 'punteruolo rosso: dentro la palma', 'tb tm') + txt(180, 36, 'la larva scava gallerie lungo il fusto', 'ts tm') +
+        rect(36, 48, 80, 124, 'fA sA w2', 8) + [[50, 48, 50, 172], [66, 48, 66, 172], [82, 48, 82, 172], [98, 48, 98, 172]].map(function (l) { return line(l[0], l[1], l[2], l[3], 'sA w1 o6'); }).join('') +
+        path('M60,64 C80,74 52,94 78,108 C96,120 70,134 84,146', 'nf sN w5 o8') + at(66, 100, H.scala(0.9, H.bruco(0, 0, 4, 'fY', 1))) + ell(80, 152, 14, 8, 'fW sN w1') + line(70, 150, 90, 154, 'sA w1') + line(72, 156, 88, 148, 'sA w1') +
+        riga(66, I.uovo(176, 62, 'fW sN w1', 3.4), 'uovo') + riga(100, at(172, 98, H.scala(0.8, H.bruco(0, 0, 4, 'fY', 1))), 'larva', 'scava gallerie nel fusto') +
+        riga(134, I.pupa(180, 132, 1.7, 'fA'), 'pupa', 'in un bozzolo di fibre') + riga(166, I.punteruolo(178, 168, 1.2, 'fK', 90), 'adulto') +
+        txt(180, 200, 'all\'inizio non ci sono segni visibili', 'tb tm') + txt(180, 214, 'e questo favorisce la diffusione', 'ts tm'));
+      o += g('4', txt(180, 20, 'scolitidi e altiche', 'tb tm') + txt(180, 36, 'piccoli coleotteri, danni piccoli ma riconoscibili', 'ts tm') +
+        pan(8, 168, line(26, 148, 150, 86, 'sA w8') + [[56, 133], [76, 123], [96, 113], [116, 103], [136, 93]].map(function (p) { return circ(p[0], p[1] - 3, 1.7, 'fN') + circ(p[0] + 2, p[1] + 5, 1.1, 'fA o8') + circ(p[0] - 2, p[1] + 8, 1, 'fA o8'); }).join('') + txt(92, 146, 'scolitidi', 'tb tm') + txt(92, 158, 'piccoli fori con rosura', 'ts tm')) +
+        pan(184, 168, fogliaTop(204, 106, 124, 'fL3', 0) + [[236, 98], [252, 112], [270, 96], [288, 106], [262, 104], [306, 100]].map(function (p) { return circ(p[0], p[1], 2.2, 'fW'); }).join('') + I.coleottero(318, 70, 1.3, 'fT', 30) + txt(268, 146, 'altiche', 'tb tm') + txt(268, 158, 'forellini rotondi', 'ts tm')) +
+        txt(180, 192, 'fleotribo e ilesino sull\'olivo', 'tb tm') + txt(180, 208, 'la lente aiuta a vedere l\'insetto', 'ts tm'));
+      o += g('5', txt(180, 20, 'larve nel terreno', 'tb tm') + txt(180, 36, 'ferretti e vermi bianchi rodono radici e tuberi', 'ts tm') +
+        rect(12, 96, 336, 78, 'fA o6', 0) + line(12, 96, 348, 96, 'sA w2') + line(60, 96, 60, 66, 'sL2 w3') + ell(48, 76, 12, 5, 'fL3', 30) + ell(74, 70, 12, 5, 'fL3', -30) +
+        line(60, 96, 40, 120, 'sA w1') + line(60, 96, 60, 124, 'sA w1') + line(60, 96, 82, 122, 'sA w1') +
+        ell(150, 130, 36, 24, 'fY sA w1') + [[134, 122], [150, 138], [164, 124], [142, 134]].map(function (p) { return ell(p[0], p[1], 3.4, 2.4, 'fA'); }).join('') +
+        rect(216, 122, 50, 7, 'fY sA w1', 3.5) + [226, 236, 246, 256].map(function (x) { return line(x, 122, x, 129, 'sA w1'); }).join('') + line(216, 125, 208, 122, 'sA w1') +
+        path('M312,116 C290,116 290,148 312,148', 'nf sN w8') + path('M312,116 C290,116 290,148 312,148', 'nf sW w6') + circ(314, 116, 5, 'fA sN w1') +
+        txt(150, 168, 'tubero rosicchiato', 'ts tm') + txt(242, 150, 'ferretto', 'tb tm') + txt(296, 168, 'verme bianco', 'tb tm') +
+        txt(180, 192, 'per vederli bisogna guardare nel terreno', 'tb tm') + txt(180, 208, 'sopra la pianta mostra solo il danno', 'ts tm'));
+      return svg(o, S.coleotteri.etichetta);
+    }
+  };
+
 })(typeof window !== 'undefined' ? window : this);

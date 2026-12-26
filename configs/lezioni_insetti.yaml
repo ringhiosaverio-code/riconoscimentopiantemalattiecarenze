@@ -376,3 +376,135 @@ lezioni:
       - {titolo: "Symbiotic bacteria enable olive fly larvae to overcome host defences (Royal Society Open Science, 2015)", url: "https://doi.org/10.1098/rsos.150170"}
       - {titolo: "The whole genome sequence of the Mediterranean fruit fly, Ceratitis capitata (Genome Biology, 2016)", url: "https://doi.org/10.1186/s13059-016-1049-2"}
       - {titolo: "Corso dell'app: Insetti che rodono e scavano - Mosche della frutta", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- tignole e tortrici
+  - id: tignole
+    gruppo: insetti
+    scena: tignole
+    titolo: "Tignole e tortrici: la larva che entra nel frutto"
+    breve: "Dall'uovo alla larva che scava nei frutti e nei germogli: i segni da cercare, le tre generazioni della tignola dell'olivo, l'inverno della carpocapsa e il momento giusto per controllare."
+    chiavi: [tignole, tortrici, carpocapsa, Cydia pomonella, tignola orientale, Grapholita molesta, tignoletta, Lobesia botrana, tignola dell'olivo, Prays oleae, rosura, foro d'ingresso, bozzolo, feromoni, gradi giorno, confusione sessuale, lepidotteri, mele, pesche, uva, olive]
+    capitoli: [[masticatori, "Tignole, tortrici e altre larve dei frutti"]]
+    passi:
+      - {titolo: "Piccole farfalle, larve che scavano", testo: "Le tignole e le tortrici sono piccole farfalle con metamorfosi completa: uovo, larva, pupa e adulto. Il danno lo fa la larva, che entra nei frutti o nei germogli; l'adulto vola e depone le uova."}
+      - {titolo: "La larva entra nel frutto", testo: "La larva scava dentro il frutto e lascia all'ingresso un foro con la rosura, il residuo sbriciolato dello scavo. Dentro il frutto è protetta: per questo bisogna intervenire prima che entri."}
+      - {titolo: "Dove si vedono i danni", testo: "Carpocapsa nelle mele, tignola orientale nei germogli e nei frutti del pesco, tignoletta e tignola nei grappoli della vite. Cerca un foro con rosura, un germoglio che appassisce in cima, fili di seta sui grappoli con acini rosi."}
+      - {titolo: "Tignola dell'olivo: tre generazioni", testo: "La tignola dell'olivo ha tre generazioni all'anno, legate alla crescita della pianta: la prima sulle foglie, la seconda sui fiori, la terza sulle olive, che cadono a inizio estate. Una seconda caduta può esserci in autunno."}
+      - {titolo: "L'inverno della carpocapsa", testo: "La carpocapsa passa l'inverno come larva dentro un bozzolo, sotto la corteccia del melo o nella lettiera alla base degli alberi. In primavera, sopra i 10 °C, diventa pupa (7-30 giorni); gli adulti escono dopo 100 gradi giorno contati dal 1° gennaio, di solito verso fine aprile."}
+      - {titolo: "Come si controllano", testo: "Le trappole a feromoni catturano i maschi e il picco dei voli dice quando cercare uova e larve. I gradi giorno prevedono la schiusa delle uova: si interviene sullo stadio giusto, alla schiusa e prima che la larva entri nel frutto. Contro gli adulti: trappole, esche, confusione sessuale."}
+    semplice:
+      - "Una tignola è una piccola farfalla: il guaio non è lei, ma il suo bruco, che mangia il frutto da dentro."
+      - "Per questo il momento giusto è breve: dopo la schiusa e prima che il bruco entri nel frutto."
+    ricorda:
+      - "Foro con rosura, germoglio che appassisce in cima, fili di seta sui grappoli: la larva è dentro o vicina."
+      - "Tignola dell'olivo: tre generazioni, una su foglie, una su fiori e una su frutti."
+      - "Trappole e gradi giorno dicono quando cercare uova e larve."
+    attenzione:
+      - "Date e gradi giorno sono quelli della carpocapsa del melo: ogni specie e ogni zona hanno i loro tempi."
+      - "Soglie e prodotti sono quelli del Disciplinare e dell'etichetta: la lezione spiega il perché, non dà ricette."
+    verifica:
+      - domanda: "Dove passa l'inverno la carpocapsa?"
+        opzioni: ["Come larva in un bozzolo, sotto la corteccia o nella lettiera", "Come adulto che vola sui rami", "Come uovo dentro i frutti rimasti"]
+        giusta: 0
+        perche: "Sverna come larva matura in un bozzolo lasco, sotto la corteccia del melo o nella lettiera alla base dell'albero."
+      - domanda: "Quando conviene intervenire contro le larve dei frutti?"
+        opzioni: ["Alla schiusa, prima che la larva entri nel frutto", "Quando il frutto è già bucato", "Dopo la raccolta"]
+        giusta: 0
+        perche: "Dentro il frutto la larva è protetta: il momento giusto è alla schiusa delle uova."
+      - domanda: "Che cosa indica il picco dei voli in una trappola a feromoni?"
+        opzioni: ["Quando cercare uova e larve", "Quanti frutti sono sani", "Quale prodotto usare"]
+        giusta: 0
+        perche: "La trappola cattura i maschi: il picco dei voli dice quando cercare uova e larve."
+      - domanda: "Su quali parti dell'olivo vivono le tre generazioni della tignola?"
+        opzioni: ["Foglie, fiori e frutti", "Radici, tronco e rami", "Solo sui frutti"]
+        giusta: 0
+        perche: "Ogni generazione è legata a una fase di crescita: foglie, fiori e poi frutti."
+    fonti:
+      - {titolo: "Overwintering Strategy and Mechanisms of Cold Tolerance in the Codling Moth (PLoS ONE, 2013)", url: "https://doi.org/10.1371/journal.pone.0061745"}
+      - {titolo: "Pest Management Challenges and Control Practices in Codling Moth: A Review (Insects, 2020)", url: "https://doi.org/10.3390/insects11010038"}
+      - {titolo: "Mating Disruption of the Olive Moth Prays oleae in Olive Groves Using Aerosol Dispensers (Insects, 2021)", url: "https://doi.org/10.3390/insects12121113"}
+      - {titolo: "Corso dell'app: Insetti che rodono e scavano - Tignole, tortrici e altre larve dei frutti", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- bruchi e nottue
+  - id: bruchi
+    gruppo: insetti
+    scena: bruchi
+    titolo: "Nottue e altri bruchi: rodono di notte"
+    breve: "Dove si nascondono i bruchi di giorno, che segni lasciano su pomodoro, piantine e cavoli e come si controllano."
+    chiavi: [bruchi, nottue, nottua, Helicoverpa, Spodoptera, Mamestra, cavolaia, Pieris, tignola delle crucifere, Plutella, nottue terricole, Agrotis, colletto, piantine tagliate, fori tondi, bacche verdi, cavoli, Bt, feromoni, rosure, escrementi, lepidotteri]
+    capitoli: [[masticatori, "Nottue e altri bruchi delle foglie"]]
+    passi:
+      - {titolo: "Rodono di notte", testo: "I bruchi delle nottue e di altre farfalle rodono foglie e frutti, spesso di notte. Di giorno si nascondono nel terreno o tra le foglie: per questo si vedono i danni ma raramente il bruco."}
+      - {titolo: "Nottua del pomodoro (Helicoverpa)", testo: "La nottua del pomodoro, Helicoverpa, lascia fori tondi nelle bacche verdi, con rosura ed escrementi. Il foro è l'ingresso della larva: dentro il frutto è protetta."}
+      - {titolo: "Nottue terricole: piantine tagliate", testo: "Le nottue terricole tagliano le piantine al colletto, cioè alla base del fusto, a livello del terreno. Di giorno il bruco sta nel terreno; di notte esce e taglia lo stelo."}
+      - {titolo: "Cavolaia e tignola delle crucifere", testo: "Sui cavoli la cavolaia e la tignola delle crucifere fanno fori nelle foglie fino a lasciare solo le nervature. Se vedi foglie bucate, cerca i bruchi sulle foglie."}
+      - {titolo: "Come si controllano", testo: "Le trappole a feromoni catturano i maschi di tortrici, tignole e nottue: il picco dei voli dice quando cercare uova e larve. Il controllo visivo cerca rosure, fori con rosura, foglie legate dalla seta ed escrementi. Si tratta sullo stadio giusto: il Bt, per esempio, agisce solo se il bruco lo mangia."}
+    semplice:
+      - "Un bruco è la «fase affamata» di una farfalla: mangia molto e poi si trasforma."
+      - "Spesso mangia di notte e di giorno si nasconde: vedi il danno, non il colpevole."
+    ricorda:
+      - "Fori tondi nelle bacche verdi: Helicoverpa. Piantine tagliate al colletto: nottue terricole. Foglie ridotte alle nervature: cavolaia o tignola delle crucifere."
+      - "Il momento giusto è alla schiusa delle uova, sullo stadio giusto."
+      - "Il Bt agisce solo se il bruco lo mangia: vedi la lezione «Bt: l'insetticida che va mangiato»."
+    attenzione:
+      - "Un foro nel frutto può avere altre cause: cerca rosura, escrementi e il bruco."
+      - "Soglie e prodotti sono quelli del Disciplinare e dell'etichetta."
+    verifica:
+      - domanda: "Perché di giorno è difficile vedere i bruchi delle nottue?"
+        opzioni: ["Si nascondono nel terreno o tra le foglie", "Sono troppo piccoli per essere visti", "Vivono solo dentro il tronco"]
+        giusta: 0
+        perche: "Rodono spesso di notte e di giorno si nascondono nel terreno o tra le foglie."
+      - domanda: "Che cosa lascia Helicoverpa sulle bacche del pomodoro?"
+        opzioni: ["Fori tondi nelle bacche verdi", "Una polvere bianca", "Gallerie serpentine"]
+        giusta: 0
+        perche: "I fori tondi nelle bacche verdi, con rosura ed escrementi, sono il segno tipico."
+      - domanda: "Che cosa fa una nottua terricola a una piantina?"
+        opzioni: ["La taglia al colletto", "Ne succhia la linfa dal fusto", "Fa le galle sulle radici"]
+        giusta: 0
+        perche: "Le nottue terricole tagliano le piantine al colletto, alla base del fusto."
+    fonti:
+      - {titolo: "Bacillus thuringiensis Toxins: An Overview of Their Biocidal Activity (Toxins, 2014)", url: "https://doi.org/10.3390/toxins6123296"}
+      - {titolo: "Corso dell'app: Insetti che rodono e scavano - Nottue e altri bruchi delle foglie", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- coleotteri
+  - id: coleotteri
+    gruppo: insetti
+    scena: coleotteri
+    titolo: "Coleotteri: elitre, rostri e larve nel terreno"
+    breve: "Come si riconoscono i coleotteri, chi rode le foglie, chi scava nel legno e chi vive nel terreno."
+    chiavi: [coleotteri, elitre, punteruolo rosso, Rhynchophorus ferrugineus, oziorrinco, Otiorhynchus, curculionidi, rostro, scolitidi, fleotribo, ilesino, altiche, ferretti, vermi bianchi, larve nel terreno, radici, tuberi, palma]
+    capitoli: [[masticatori, "Coleotteri"]]
+    passi:
+      - {titolo: "Ali anteriori dure: le elitre", testo: "I coleotteri hanno le ali anteriori dure, le elitre, che coprono il corpo come uno scudo. Adulti e larve possono essere entrambi dannosi, e la larva è molto diversa dall'adulto."}
+      - {titolo: "Punteruoli e oziorrinco", testo: "Punteruoli e curculionidi hanno il capo allungato a rostro. L'oziorrinco rode a semicerchio i margini delle foglie dell'olivo; il punteruolo rosso attacca le palme."}
+      - {titolo: "Punteruolo rosso: dentro la palma", testo: "Le larve del punteruolo rosso si nutrono dei tessuti molli e scavano gallerie lungo il fusto, poi si trasformano in pupa dentro un bozzolo ovale di fibre di palma. All'inizio non ci sono segni visibili, e questo favorisce la diffusione dell'attacco."}
+      - {titolo: "Scolitidi e altiche", testo: "Gli scolitidi (fleotribo e ilesino dell'olivo) fanno piccoli fori sui rami con rosura; le altiche bucano le foglie con forellini rotondi. La lente aiuta a vedere l'insetto."}
+      - {titolo: "Larve nel terreno", testo: "Ferretti e vermi bianchi sono larve di coleotteri che vivono nel terreno e rodono radici e tuberi. Per vederli bisogna guardare nel terreno: sopra la pianta si vede solo il danno."}
+    semplice:
+      - "Il coleottero ha un «guscio» sulla schiena: sono le ali anteriori trasformate in scudo."
+      - "Un buco rotondo, un semicerchio mancante o un foro con segatura raccontano chi è passato."
+    ricorda:
+      - "Rostro: punteruoli e curculionidi. Semicerchi sul bordo della foglia: oziorrinco."
+      - "Foro con rosura sul ramo: scolitidi. Forellini sulle foglie: altiche."
+      - "Radici e tuberi rosi: guarda nel terreno, ci sono ferretti e vermi bianchi."
+    attenzione:
+      - "Non tutti i fori sul legno sono di scolitidi: guarda se c'è rosura fresca e l'insetto."
+      - "Soglie e prodotti sono quelli del Disciplinare e dell'etichetta."
+    verifica:
+      - domanda: "Che cosa sono le elitre?"
+        opzioni: ["Le ali anteriori dure che coprono il corpo", "Le zampe posteriori", "Le antenne"]
+        giusta: 0
+        perche: "Le elitre sono le ali anteriori trasformate in uno scudo che copre il corpo."
+      - domanda: "Che insetto rode a semicerchio i margini delle foglie dell'olivo?"
+        opzioni: ["L'oziorrinco", "La mosca delle olive", "Il ragnetto rosso"]
+        giusta: 0
+        perche: "L'oziorrinco è un curculionide: lascia semicerchi mancanti sul bordo della foglia."
+      - domanda: "Dove vivono i ferretti e i vermi bianchi?"
+        opzioni: ["Nel terreno, dove rodono radici e tuberi", "Sulle foglie alte", "Dentro i fiori"]
+        giusta: 0
+        perche: "Sono larve di coleotteri che vivono nel terreno."
+    fonti:
+      - {titolo: "A Review of Entomopathogenic Nematodes as a Biological Control Agent for Red Palm Weevil, Rhynchophorus ferrugineus (Insects, 2022)", url: "https://doi.org/10.3390/insects13030245"}
+      - {titolo: "Wireworms' Management: An Overview of the Existing Methods, with Particular Regards to Agriotes spp. (Insects, 2013)", url: "https://doi.org/10.3390/insects4010117"}
+      - {titolo: "Integrated pest management strategies for cabbage stem flea beetle (Psylliodes chrysocephala) in oilseed rape (GCB Bioenergy, 2022)", url: "https://doi.org/10.1111/gcbb.12918"}
+      - {titolo: "Corso dell'app: Insetti che rodono e scavano - Coleotteri", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
