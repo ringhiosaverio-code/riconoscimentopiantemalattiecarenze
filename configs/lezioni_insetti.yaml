@@ -679,3 +679,46 @@ lezioni:
       - {titolo: "Integrated pest management in western flower thrips: past, present and future (Pest Management Science, 2017)", url: "https://doi.org/10.1002/ps.4531"}
       - {titolo: "Pest Management Challenges and Control Practices in Codling Moth: A Review (Insects, 2020)", url: "https://doi.org/10.3390/insects11010038"}
       - {titolo: "Corso dell'app: Come e quando controllarli (succhiatori e masticatori)", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- leggere il danno
+  - id: leggere_danno
+    gruppo: insetti
+    scena: leggere_danno
+    titolo: "Leggere il danno quando l'insetto non si vede"
+    breve: "Fori, mine, accartocciamenti, melata, fumaggine, punteggiature e punture: che cosa dice ogni segno e dove cercare l'insetto."
+    chiavi: [danno, leggere il danno, fori, margini rosi, rosura, escrementi, mine, gallerie, minatrici, accartocciamento, appiccicoso, melata, fumaggine, punteggiatura, bronzatura, punture, marciume interno, larve, afidi, psille, aleurodidi, acari, tripidi, mosche della frutta, cocciniglia rossa, Tuta absoluta]
+    capitoli: [[danni, "Leggere il danno"], [danni, "Mine e gallerie"], [danni, "Fori, rosure e bruchi"], [danni, "Cocciniglie sulle foglie e melata"]]
+    passi:
+      - {titolo: "Fori, margini rosi e gallerie", testo: "Fori e margini rosi vengono da larve o coleotteri; gallerie sotto la pagina della foglia dalle minatrici. Se vicino ai fori ci sono escrementi, cerca le larve, anche di notte con una torcia. La Tuta absoluta lascia mine larghe e trasparenti sul pomodoro."}
+      - {titolo: "Foglie accartocciate e appiccicose", testo: "Foglie accartocciate e appiccicose sono tipiche di afidi, psille e aleurodidi: insetti che pungono la pianta e bevono la sua linfa. La parte appiccicosa è la melata che producono."}
+      - {titolo: "Melata e fumaggine", testo: "La fumaggine nera cresce sulla melata lasciata dagli insetti: dove la vedi, cerca l'insetto sopra, sui rami o sulle foglie più in alto. Sulle foglie degli agrumi la cocciniglia rossa lascia macchie gialle tonde sotto ogni scudetto."}
+      - {titolo: "Punteggiature, bronzature e punture", testo: "Una punteggiatura chiara e la bronzatura della foglia sono segni di acari o tripidi. Frutti con punture e marciume interno fanno pensare alle mosche della frutta."}
+      - {titolo: "Dove cercare l'insetto", testo: "Cerca sempre l'insetto dove il danno è fresco: sui germogli giovani, sulla pagina inferiore delle foglie, all'interno dei frutti. Una lente aiuta a vedere i particolari."}
+    semplice:
+      - "Il danno è come un'impronta: dice chi è passato anche se l'insetto è già andato via."
+      - "Più il danno è fresco, più è facile trovare l'insetto vicino."
+    ricorda:
+      - "Fori e margini rosi: larve o coleotteri. Gallerie: minatrici."
+      - "Foglie accartocciate e appiccicose: afidi, psille o aleurodidi."
+      - "Punteggiatura chiara e bronzatura: acari o tripidi."
+    attenzione:
+      - "Gli stessi segni possono avere altre cause: carenze, siccità o malattie. Quando serve, guarda anche la lezione sulle malattie e sulle carenze."
+      - "La fumaggine si cura combattendo l'insetto che fa la melata, non il fungo."
+    verifica:
+      - domanda: "Che cosa fa pensare a larve o coleotteri?"
+        opzioni: ["Fori e margini rosi", "Punteggiatura chiara", "Foglie appiccicose"]
+        giusta: 0
+        perche: "Fori e margini rosi vengono da larve o coleotteri; la punteggiatura da acari o tripidi."
+      - domanda: "Dove si cerca l'insetto che produce melata quando c'è fumaggine?"
+        opzioni: ["Sopra, sui rami o sulle foglie più in alto", "Nel terreno", "Nelle radici"]
+        giusta: 0
+        perche: "La melata cola dall'alto: l'insetto può stare sui rami o sulle foglie sopra la fumaggine."
+      - domanda: "Dove si cerca l'insetto?"
+        opzioni: ["Dove il danno è fresco", "Dove il danno è più vecchio", "Lontano dalla pianta"]
+        giusta: 0
+        perche: "Sul danno fresco l'insetto è ancora vicino: germogli giovani, pagina inferiore, interno dei frutti."
+    fonti:
+      - {titolo: "Diverse honeydew-consuming fungal communities associated with scale insects (PLoS ONE, 2013)", url: "https://doi.org/10.1371/journal.pone.0070316"}
+      - {titolo: "Environmental variables influence the developmental stages of the citrus leafminer, infestation level and mined leaves physiological response of Kinnow mandarin (Scientific Reports, 2021)", url: "https://doi.org/10.1038/s41598-021-87160-8"}
+      - {titolo: "Nitrogen and water availability to tomato plants triggers bottom-up effects on the leafminer Tuta absoluta (Scientific Reports, 2014)", url: "https://doi.org/10.1038/srep04455"}
+      - {titolo: "Corso dell'app: Riconoscere il danno senza vedere l'insetto", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}

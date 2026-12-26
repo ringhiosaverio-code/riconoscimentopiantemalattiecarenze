@@ -210,3 +210,264 @@ lezioni:
       - {titolo: "Deep learning-based visual diagnosis of Huanglongbing and zinc deficiency in citrus leaves (Frontiers in Plant Science, 2026)", url: "https://doi.org/10.3389/fpls.2026.1853541"}
       - {titolo: "The role of plant labile carbohydrates and nitrogen on wheat-aphid relations (Scientific Reports, 2021)", url: "https://doi.org/10.1038/s41598-021-91424-8"}
       - {titolo: "Corso dell'app: Carenze e disturbi nutrizionali", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- l'anno nell'oliveto
+  - id: anno_olivo
+    gruppo: piante
+    scena: anno_olivo
+    titolo: "L'anno nell'oliveto: cosa guardare fase per fase"
+    breve: "Dall'inverno alla raccolta: rogna, occhio di pavone, tignola, mosca delle olive, Xylella e lebbra nel momento giusto."
+    chiavi: [oliveto, olivo, anno, calendario, fasi, inverno, ripresa, mignolatura, fioritura, allegagione, indurimento del nocciolo, invaiatura, raccolta, rogna, occhio di pavone, tignola, mosca delle olive, lebbra, sputacchina, Xylella, cocciniglia, cecidomia, margaronia, BBCH]
+    capitoli: [[olivo, "L'anno nell'oliveto: cosa guardare fase per fase"], [olivo, "Cosa controllare nell'oliveto"]]
+    passi:
+      - {titolo: "Inverno: guarda i rami e le foglie", testo: "Dopo potatura e gelate si controllano i rami: la rogna, con i suoi tumori legnosi, entra dalle ferite causate dal clima o dai lavori agricoli. In inverno restano l'occhio di pavone sulle foglie, la cocciniglia mezzo grano di pepe sui rametti e le mine della tignola fillofaga."}
+      - {titolo: "Ripresa e mignolatura, marzo-aprile", testo: "Con la ripresa vegetativa le piogge favoriscono l'occhio di pavone: le sue spore si formano con bagnatura continua e viaggiano soprattutto con la pioggia. Sulle mignole, i fiori ancora in boccio, può esserci la tignola antofaga; sui germogli giovani la margaronia."}
+      - {titolo: "Fioritura e allegagione, maggio-giugno", testo: "La tignola dell'olivo ha tre generazioni l'anno, legate a foglie, fiori e frutti: quella carpofaga, in maggio-giugno, scava nei frutticini e ne provoca la cascola. In questa fase compaiono i primi adulti di sputacchina, vettore di Xylella, e le neanidi della cocciniglia."}
+      - {titolo: "Estate: indurimento del nocciolo", testo: "Da luglio a settembre, appena le drupe sono recettive, arriva la mosca delle olive; si controllano anche cecidomia e tripide. Il caldo estremo la frena: i processi fisiologici degli adulti si fermano intorno ai 35 °C e le alte temperature estive ne fanno morire una parte."}
+      - {titolo: "Invaiatura e raccolta in autunno", testo: "Da ottobre a dicembre arrivano le generazioni autunnali della mosca e, con le piogge, la lebbra, il marciume delle drupe; sulle foglie c'è ancora l'occhio di pavone. Nelle annate di forte attacco conviene raccogliere presto."}
+    semplice:
+      - "L'olivo ha un calendario: ogni stagione porta i suoi ospiti. Sapere cosa guardare in ogni fase evita le sorprese e i controlli inutili."
+      - "Le tre generazioni della tignola seguono la pianta: foglie in inverno, fiori in primavera, frutticini a maggio-giugno."
+    ricorda:
+      - "Inverno: rami (rogna), foglie, cocciniglia e mine della tignola."
+      - "Primavera: piogge e occhio di pavone, mignole con la tignola, primi adulti di sputacchina a maggio-giugno."
+      - "Estate-autunno: mosca delle olive appena le drupe sono recettive; lebbra con le piogge."
+    attenzione:
+      - "I mesi sono indicativi: guarda la fase della pianta, non solo il calendario."
+      - "Rami che seccano a settori della chioma vanno segnalati: possono essere Xylella."
+    verifica:
+      - domanda: "Dove si guarda in inverno per cercare la rogna?"
+        opzioni: ["Sui rami, dopo potatura e gelate", "Sulle drupe", "Sulle radici"]
+        giusta: 0
+        perche: "La rogna dà tumori legnosi sui rami e entra dalle ferite causate dal clima o dai lavori agricoli."
+      - domanda: "Che cosa fa la tignola carpofaga a maggio-giugno?"
+        opzioni: ["Scava nei frutticini e ne provoca la cascola", "Mangia le foglie vecchie", "Succhia la linfa dei rami"]
+        giusta: 0
+        perche: "La generazione carpofaga è legata ai frutti: li scava mentre si sviluppano e li fa cadere."
+      - domanda: "Perché il caldo estremo frena la mosca delle olive?"
+        opzioni: ["Intorno ai 35 °C gli adulti smettono le loro attività", "Perché il caldo fa cadere le foglie dell'olivo", "Perché con il caldo piove di più"]
+        giusta: 0
+        perche: "Le alte temperature estive causano mortalità e rallentano gli adulti, che intorno ai 35 °C fermano i processi fisiologici."
+    fonti:
+      - {titolo: "Climate Change and Major Pests of Mediterranean Olive Orchards: Are We Ready to Face the Global Heating? (Insects, 2021)", url: "https://doi.org/10.3390/insects12090802"}
+      - {titolo: "Mating Disruption of the Olive Moth Prays oleae in Olive Groves Using Aerosol Dispensers (Insects, 2021)", url: "https://doi.org/10.3390/insects12121113"}
+      - {titolo: "Olive leaf spot caused by Venturia oleaginea: an updated review (Frontiers in Plant Science, 2023)", url: "https://doi.org/10.3389/fpls.2022.1061136"}
+      - {titolo: "Knots Untie: Pseudomonas savastanoi in Woody Hosts (Frontiers in Plant Science, 2017)", url: "https://doi.org/10.3389/fpls.2017.01089"}
+      - {titolo: "Dispersal of Philaenus spumarius, a vector of Xylella fastidiosa, in olive grove and meadow agroecosystems (Environmental Entomology, 2020)", url: "https://doi.org/10.1093/ee/nvaa140"}
+      - {titolo: "Corso dell'app: L'anno nell'oliveto; Cosa controllare nell'oliveto", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- l'anno nell'agrumeto
+  - id: anno_agrumi
+    gruppo: piante
+    scena: anno_agrumi
+    titolo: "L'anno nell'agrumeto: cosa guardare fase per fase"
+    breve: "Dall'inverno alla maturazione: mal secco, afidi, minatrice, tripidi, cocciniglie, acari, mosca e marciumi nel momento giusto."
+    chiavi: [agrumeto, agrumi, limone, arancio, anno, calendario, fasi, inverno, germogliamento, fioritura, allegagione, invaiatura, maturazione, mal secco, gommosi, afidi, minatrice, tripidi, tignola della zagara, api, cocciniglie, aleurodidi, ragnetto rosso, acaro texano, melanosi, mosca della frutta, cotonello, antracnosi, BBCH]
+    capitoli: [[agrumi, "L'anno nell'agrumeto: cosa guardare fase per fase"], [agrumi, "Cosa controllare nell'agrumeto"]]
+    passi:
+      - {titolo: "Inverno: riposo relativo e raccolta", testo: "In inverno si raccolgono i frutti e si controllano il mal secco del limone dopo freddo e vento (gelo e vento feriscono la pianta e il fungo entra dalle ferite), la gommosi al colletto con i ristagni d'acqua, le cocciniglie svernanti sui rami e le carenze di ferro dopo le piogge."}
+      - {titolo: "Germogliamento di primavera", testo: "A marzo-aprile (BBCH 0-1) spuntano i germogli: attirano l'afide verde e nero, le prime minatrici e i tripidi. La minatrice serpentina mangia le foglie e i rametti appena nati. Il consiglio è controllare 100 germogli e segnare quanti hanno afidi o mine."}
+      - {titolo: "Fioritura: attenzione alle api", testo: "Ad aprile-maggio (BBCH 6) sui fiori si cercano tripidi e, sul limone, la tignola della zagara (Prays citri). In fioritura arrivano le api: non si deve trattare con insetticidi dannosi per loro."}
+      - {titolo: "Allegagione e accrescimento", testo: "Da maggio ad agosto (BBCH 7) il caldo fa partire ragnetto rosso e acaro texano; in giugno-luglio escono le neanidi mobili delle cocciniglie; sotto le foglie si cercano gli aleurodidi, sui flussi estivi la minatrice e, con le piogge, la melanosi sui frutticini."}
+      - {titolo: "Invaiatura e maturazione", testo: "Da settembre a dicembre (BBCH 8) i frutti cambiano colore. Si controllano la mosca della frutta sulle varietà precoci, la cocciniglia rossa sui frutti, il cotonello al calice, e dopo le piogge antracnosi e marciumi."}
+    semplice:
+      - "Nell'agrumeto la primavera è dei germogli (afidi, minatrice), l'estate del caldo (acari, cocciniglie), l'autunno dei frutti (mosca, marciumi)."
+      - "Il limone ha un punto debole in più: il mal secco, che entra dalle ferite di freddo e vento."
+    ricorda:
+      - "Marzo-aprile: 100 germogli controllati, prima di decidere."
+      - "Aprile-maggio: fiori e api, niente insetticidi dannosi per loro."
+      - "Giugno-luglio: neanidi mobili delle cocciniglie, le giovani che camminano."
+    attenzione:
+      - "I mesi sono indicativi: guarda la fase della pianta, non solo il calendario."
+      - "Le psille del greening (huanglongbing) sono da quarantena: se le sospetti vanno segnalate al Servizio fitosanitario."
+    verifica:
+      - domanda: "Che cosa può entrare dalle ferite da gelo e vento sul limone?"
+        opzioni: ["Il mal secco", "La mosca della frutta", "Il cotonello"]
+        giusta: 0
+        perche: "Il fungo del mal secco entra attraverso le ferite, anche quelle causate da gelo, grandine e vento."
+      - domanda: "In quale fase si controllano 100 germogli per afidi e mine?"
+        opzioni: ["Germogliamento, marzo-aprile", "Maturazione, settembre-dicembre", "Riposo invernale"]
+        giusta: 0
+        perche: "I germogli giovani, a marzo-aprile (BBCH 0-1), sono il bersaglio di afide, minatrice e tripidi."
+      - domanda: "Che cosa non si fa in fioritura?"
+        opzioni: ["Trattare con insetticidi dannosi per le api", "Guardare i fiori", "Controllare i tripidi"]
+        giusta: 0
+        perche: "In fioritura arrivano le api: si evitano gli insetticidi dannosi per loro."
+    fonti:
+      - {titolo: "A New Strategy to Improve Management of Citrus Mal Secco Disease Using Bioformulates Based on Bacillus amyloliquefaciens Strains (Plants, 2022)", url: "https://doi.org/10.3390/plants11030446"}
+      - {titolo: "Environmental variables influence the developmental stages of the citrus leafminer, infestation level and mined leaves physiological response of Kinnow mandarin (Scientific Reports, 2021)", url: "https://doi.org/10.1038/s41598-021-87160-8"}
+      - {titolo: "Phytophthora inundata: A New Root Pathogen of Citrus in Europe and the Mediterranean Region (Plants, 2025)", url: "https://doi.org/10.3390/plants14091333"}
+      - {titolo: "Corso dell'app: L'anno nell'agrumeto; Cosa controllare nell'agrumeto", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- l'anno nel vigneto
+  - id: anno_vite
+    gruppo: piante
+    scena: anno_vite
+    titolo: "L'anno nel vigneto: cosa guardare fase per fase"
+    breve: "Dal pianto alla vendemmia, fino al riposo: peronospora, oidio, tignoletta, marciumi e malattie del legno al momento giusto."
+    chiavi: [vigneto, vite, uva, anno, calendario, fasi, pianto, germogliamento, fioritura, allegagione, chiusura del grappolo, invaiatura, vendemmia, riposo, peronospora, oidio, germogli bandiera, tignoletta, erinosi, nottue, cicaline, muffa grigia, marciume acido, mal dell'esca, cancri, potatura, BBCH]
+    capitoli: [[vite, "L'anno nel vigneto: cosa guardare fase per fase"], [vite, "Cosa controllare nel vigneto"]]
+    passi:
+      - {titolo: "Pianto e germogliamento", testo: "A marzo-aprile (BBCH 0-9) la vite «piange» e spuntano i germogli. Sulle prime foglie compaiono erinosi e acariosi, le nottue rodono le gemme e si vedono i germogli bandiera: sono germogli deformati dall'oidio, che ha passato l'inverno come micelio dentro le gemme."}
+      - {titolo: "Germogli di 10-30 cm", testo: "Tra aprile e maggio (BBCH 12-57) i germogli crescono e i grappoli diventano visibili. Dopo le piogge possono comparire le prime infezioni di peronospora: le macchie d'olio si vedono 7-10 giorni dopo l'infezione. Si controllano anche l'oidio e la prima generazione di tignoletta, sui fiori."}
+      - {titolo: "Fioritura e allegagione", testo: "A maggio-giugno (BBCH 61-71) è la fase più delicata per la peronospora, sui grappoli, e per l'oidio. In questo periodo si vedono anche i nidi della tignoletta."}
+      - {titolo: "Chiusura del grappolo e invaiatura", testo: "A luglio (BBCH 77-83) si guardano l'oidio sugli acini, la seconda generazione di tignoletta, le cicaline e le scottature. Foglie con bordi gialli o rossi accartocciati: cicaline o, se a settori su tutta la pianta, giallumi da segnalare."}
+      - {titolo: "Maturazione e vendemmia", testo: "Da agosto a ottobre (BBCH 85-89) c'è la terza generazione di tignoletta. Con le piogge arrivano muffa grigia e marciume acido sui grappoli; sulle foglie la peronospora si vede a mosaico."}
+      - {titolo: "Riposo e potatura", testo: "Da novembre a febbraio la vite riposa e si pota. I tagli di potatura sono le principali porte d'ingresso dei funghi del legno, come quelli del mal dell'esca e dei cancri."}
+    semplice:
+      - "La vite ha tre appuntamenti: primavera (peronospora e oidio), estate (tignoletta e cicaline) e vendemmia (marciumi)."
+      - "Nei mesi di riposo la vite sembra tranquilla, ma i tagli di potatura sono le ferite da cui entrano i funghi del legno."
+    ricorda:
+      - "Fioritura e allegagione (BBCH 61-71): la fase più delicata per peronospora e oidio."
+      - "In viticoltura mediterranea la tignoletta può avere 3-4 generazioni l'anno: il corso ne segue tre, sui fiori, a luglio e alla maturazione."
+      - "I germogli bandiera sono la prima traccia dell'oidio in primavera."
+    attenzione:
+      - "I mesi sono indicativi: guarda la fase della pianta, non solo il calendario."
+      - "Bordi gialli o rossi a settori su tutta la pianta possono essere giallumi: vanno segnalati al Servizio fitosanitario."
+    verifica:
+      - domanda: "Che cosa sono i germogli bandiera?"
+        opzioni: ["Germogli deformati e coperti di oidio, nati da infezioni passate nelle gemme", "Germogli nuovi sani e molto vigorosi", "Germogli danneggiati dalla grandine"]
+        giusta: 0
+        perche: "L'oidio passa l'inverno come micelio nelle gemme dormienti e in primavera forma germogli deformati e infetti."
+      - domanda: "In quale fase peronospora e oidio sono più pericolosi?"
+        opzioni: ["Fioritura e allegagione", "Riposo invernale", "Dopo la vendemmia"]
+        giusta: 0
+        perche: "A maggio-giugno (BBCH 61-71) i grappoli sono nella fase più delicata."
+      - domanda: "Da dove entrano i funghi del mal dell'esca?"
+        opzioni: ["Dai tagli di potatura", "Dalle radici sane", "Dai fiori"]
+        giusta: 0
+        perche: "Le ferite di potatura sono le principali porte d'ingresso dei funghi del legno."
+    fonti:
+      - {titolo: "Plasmopara viticola the causal agent of downy mildew of grapevine: from its taxonomy to disease management (Frontiers in Microbiology, 2022)", url: "https://doi.org/10.3389/fmicb.2022.889472"}
+      - {titolo: "Emergent Ascomycetes in Viticulture: An Interdisciplinary Overview (Frontiers in Plant Science, 2019)", url: "https://doi.org/10.3389/fpls.2019.01394"}
+      - {titolo: "Development of Sterile Insect Technique for Control of the European Grapevine Moth, Lobesia botrana, in Urban Areas of Chile (Insects, 2021)", url: "https://doi.org/10.3390/insects12050378"}
+      - {titolo: "Susceptibility of pruning wounds to grapevine trunk diseases: A quantitative analysis of literature data (Frontiers in Plant Science, 2023)", url: "https://doi.org/10.3389/fpls.2023.1063932"}
+      - {titolo: "Corso dell'app: L'anno nel vigneto; Cosa controllare nel vigneto", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- l'anno nell'orto
+  - id: anno_orticole
+    gruppo: piante
+    scena: anno_orticole
+    titolo: "L'anno nell'orto e in serra: cosa guardare fase per fase"
+    breve: "Dal semenzaio a fine ciclo: marciumi, virus, Tuta, oidio, peronospora, marciume apicale e muffa grigia nel momento giusto."
+    chiavi: [orto, orticole, serra, pomodoro, peperone, melanzana, zucchina, cavolo, semenzaio, piantina, trapianto, fioritura, allegagione, maturazione, fine ciclo, marciume del colletto, virus, afidi, tripidi, aleurodidi, Tuta absoluta, altiche, dorifora, cavolaia, oidio, Leveillula, peronospora, cascola, nottua, piralide, marciume apicale, alternaria, ragnetto rosso, muffa grigia, residui colturali]
+    capitoli: [[orticole, "L'anno nell'orto: cosa guardare fase per fase"], [orticole, "Cosa controllare nell'orto e in serra"]]
+    passi:
+      - {titolo: "Semenzaio e piantina", testo: "Nel semenzaio e appena nata, la piantina è esposta ai marciumi del colletto (la moria delle piantine), a lumache e nottue terricole che la tagliano, e agli insetti che portano virus: afidi, tripidi e aleurodidi."}
+      - {titolo: "Trapianto e accrescimento", testo: "Dopo il trapianto arrivano gli insetti propri di ogni ortaggio: altiche e dorifora su melanzana e patata, cavolaia e nottue sui cavoli, Tuta absoluta sul pomodoro, e le minatrici fogliari in generale."}
+      - {titolo: "Fioritura e allegagione", testo: "Con i fiori compaiono l'oidio, anche quello che sta sotto le foglie di pomodoro e peperone (Leveillula), e la peronospora con piogge e notti umide. Il caldo può far cadere i fiori: è la cascola."}
+      - {titolo: "Ingrossamento e maturazione dei frutti", testo: "Quando i frutti ingrossano e maturano si cercano nottua del pomodoro (Helicoverpa) e piralide dentro i frutti, alternaria e ragnetto rosso con il caldo secco. Il marciume apicale non è un'infezione: è un disordine fisiologico legato al calcio e all'irrigazione irregolare."}
+      - {titolo: "Fine ciclo e serre d'inverno", testo: "A fine ciclo e nelle serre d'inverno si vedono muffa grigia, peronospora, aleurodidi e virus. I residui colturali vanno tolti perché ospitano patogeni e insetti."}
+    semplice:
+      - "Nell'orto ogni fase ha i suoi ospiti: da piantina i virus e i marciumi, da grande gli insetti del frutto, a fine ciclo la muffa grigia."
+      - "Prima si riconosce la coltura, poi si cerca: pomodoro, cavolo e melanzana hanno ospiti diversi."
+    ricorda:
+      - "I virus entrano presto: afidi, tripidi e aleurodidi li portano alle piantine."
+      - "Pomodoro e peperone: l'oidio può stare anche sotto le foglie (Leveillula)."
+      - "Il marciume apicale dipende da calcio e irrigazione irregolare, non da un parassita."
+    attenzione:
+      - "Le fasi dell'orto dipendono dalla coltura e dal periodo di semina: non c'è un calendario unico come per i frutteti."
+      - "Le trappole cromotropiche gialle (aleurodidi, minatrici) e blu (tripidi) aiutano ad accorgersi presto dei voli."
+    verifica:
+      - domanda: "Che cos'è il marciume apicale del pomodoro?"
+        opzioni: ["Un disordine legato a calcio e irrigazione irregolare", "Un insetto che punge il frutto", "Un virus trasmesso dagli afidi"]
+        giusta: 0
+        perche: "È un disordine fisiologico del frutto, collegato a un'alterata disponibilità di calcio e ad acqua data in modo irregolare."
+      - domanda: "Chi porta i virus alle piantine?"
+        opzioni: ["Afidi, tripidi e aleurodidi", "Lumache e limacce", "Le nottue terricole"]
+        giusta: 0
+        perche: "Sono insetti che pungono la pianta e possono trasmettere virus."
+      - domanda: "Perché a fine ciclo si tolgono i residui colturali?"
+        opzioni: ["Ospitano patogeni e insetti", "Fanno ombra alla serra", "Sono pesanti da portare via"]
+        giusta: 0
+        perche: "I residui possono conservare patogeni e insetti da un ciclo all'altro."
+    fonti:
+      - {titolo: "Blossom-end rot: a century-old problem in tomato (Solanum lycopersicum L.) and other vegetables (Molecular Horticulture, 2022)", url: "https://doi.org/10.1186/s43897-021-00022-9"}
+      - {titolo: "Plant Virus-Insect Vector Interactions: Current and Potential Future Research Directions (Viruses, 2016)", url: "https://doi.org/10.3390/v8110303"}
+      - {titolo: "Nitrogen and water availability to tomato plants triggers bottom-up effects on the leafminer Tuta absoluta (Scientific Reports, 2014)", url: "https://doi.org/10.1038/srep04455"}
+      - {titolo: "Corso dell'app: L'anno nell'orto; Cosa controllare nell'orto e in serra", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- l'anno nel frutteto
+  - id: anno_frutteto
+    gruppo: piante
+    scena: anno_frutteto
+    titolo: "L'anno nel frutteto: cosa guardare fase per fase"
+    breve: "Da inverno a dopo la raccolta: bolla, monilia, colpo di fuoco, ticchiolatura, carpocapsa, mosche e cocciniglie al momento giusto."
+    chiavi: [frutteto, fruttiferi, pesco, melo, pero, ciliegio, susino, albicocco, anno, calendario, fasi, riposo, dormienza, gemme, fioritura, allegagione, maturazione, raccolta, bolla, monilia, colpo di fuoco, ticchiolatura, carpocapsa, cidia, oidio, tentredini, mosca della frutta, Drosophila suzukii, cimici, cocciniglia di San José, rame, BBCH]
+    capitoli: [[fruttiferi, "L'anno nel frutteto: cosa guardare fase per fase"], [fruttiferi, "Cosa controllare nel frutteto"]]
+    passi:
+      - {titolo: "Caduta delle foglie e riposo", testo: "Da novembre a febbraio la pianta è in riposo, un modo per superare la stagione sfavorevole e il gelo. Senza foglie i rami si vedono bene: cancri e gommosi, cocciniglie svernanti (San José, bianca del pesco), uova di afidi e ragnetto rosso. Il corso cita i trattamenti al bruno con rame contro bolla e corineo."}
+      - {titolo: "Gemme e fioritura, febbraio-aprile", testo: "Tra febbraio e aprile (BBCH 51-69) le gemme si gonfiano e fioriscono: si controllano la bolla del pesco, la monilia sui fiori, il colpo di fuoco su pero e melo, la ticchiolatura dalle orecchiette di topo e gli afidi sui germogli."}
+      - {titolo: "Allegagione e accrescimento", testo: "Da aprile a giugno (BBCH 71-79) i frutticini crescono: si guardano carpocapsa e cidie (i primi voli si vedono in trappola), l'oidio, le tentredini e la ticchiolatura secondaria. Per la carpocapsa servono circa 100 gradi giorno dal 1° gennaio: di solito si raggiungono a fine aprile."}
+      - {titolo: "Maturazione e raccolta", testo: "Da giugno a settembre (BBCH 81-89) si controllano la mosca della frutta, la Drosophila suzukii su ciliegie e piccoli frutti, la monilia sui frutti feriti e le cimici."}
+      - {titolo: "Dopo la raccolta", testo: "Dopo la raccolta le foglie servono ancora alla pianta: si controllano acari, cocciniglie e minatrici prima della caduta delle foglie."}
+    semplice:
+      - "Il frutteto ha tre momenti caldi: i fiori (monilia, colpo di fuoco), i frutticini (carpocapsa) e la raccolta (mosche, monilia)."
+      - "In inverno, senza foglie, si vedono meglio i rami: è il momento di cercare cancri e cocciniglie."
+    ricorda:
+      - "Fioritura: colpo di fuoco su pero e melo, monilia sui fiori delle drupacee."
+      - "Le trappole dicono quando volano carpocapsa e cidie."
+      - "I frutti feriti sono la porta d'ingresso della monilia."
+    attenzione:
+      - "Le specie di frutteto sono tante: pesco, melo, pero, susino, ciliegio hanno calendari simili ma non uguali. I mesi sono indicativi."
+      - "Il colpo di fuoco è un batterio, non un fungo: si riconosce in fioritura su pero e melo."
+    verifica:
+      - domanda: "Quando volano gli adulti della carpocapsa?"
+        opzioni: ["Lo dicono le trappole: di solito dopo circa 100 gradi giorno dal 1° gennaio", "Solo in inverno", "Solo dopo la raccolta"]
+        giusta: 0
+        perche: "Lo sviluppo degli adulti richiede circa 100 gradi giorno dal 1° gennaio, di solito raggiunti a fine aprile, e le trappole mostrano i voli."
+      - domanda: "Su quali piante si cerca il colpo di fuoco in fioritura?"
+        opzioni: ["Pero e melo", "Pesco e albicocco", "Vite e olivo"]
+        giusta: 0
+        perche: "Il colpo di fuoco, un batterio, colpisce soprattutto pero e melo."
+      - domanda: "Perché si controllano gli alberi anche dopo la raccolta?"
+        opzioni: ["Le foglie servono ancora alla pianta: acari, cocciniglie e minatrici si vedono prima della caduta", "Perché in autunno ci sono più frutti", "Perché le trappole non funzionano prima"]
+        giusta: 0
+        perche: "Dopo la raccolta le foglie lavorano ancora: se sono danneggiate, la pianta ne risente."
+    fonti:
+      - {titolo: "Pest Management Challenges and Control Practices in Codling Moth: A Review (Insects, 2020)", url: "https://doi.org/10.3390/insects11010038"}
+      - {titolo: "Biology and Epidemiology of Venturia species affecting fruit crops (Frontiers in Plant Science, 2017)", url: "https://doi.org/10.3389/fpls.2017.01496"}
+      - {titolo: "Erwinia amylovora, Pantoea agglomerans and bacteriophages (Microorganisms, 2020)", url: "https://doi.org/10.3390/microorganisms8091449"}
+      - {titolo: "Thermal-responsive genetic and epigenetic regulation of DAM cluster controlling dormancy and chilling requirement in peach floral buds (Horticulture Research, 2020)", url: "https://doi.org/10.1038/s41438-020-0336-y"}
+      - {titolo: "Corso dell'app: L'anno nel frutteto; Cosa controllare nel frutteto", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- quando non è una malattia
+  - id: stress_non_malattia
+    gruppo: piante
+    scena: stress_non_malattia
+    titolo: "Quando non è una malattia: sole, vento e pianta sana"
+    breve: "Scottature, siccità, vento, riflessi e gocce: come riconoscere i danni non parassitari e non confonderli con una malattia."
+    chiavi: [stress, danni non parassitari, scottatura, siccità, vento, margini secchi, esposizione, pianta sana, falso allarme, riflessi, gocce, polvere, varietà, alone, muffa, malattia, sintomi, lato al sole]
+    capitoli: [[sano, "Quando non è una malattia"], [sano, "Pianta sana"]]
+    passi:
+      - {titolo: "Danni da clima: tutti insieme", testo: "I danni non parassitari colpiscono tutte le piante con la stessa esposizione, per esempio il lato al sole o i filari al vento, compaiono tutti insieme e non si allargano. Una malattia invece parte da pochi punti."}
+      - {titolo: "Scottature: il lato del sole", testo: "Le scottature lasciano zone sbiancate o bronzate solo sul lato esposto al sole di frutti e foglie. Nelle mele scottate il lato esposto e quello in ombra risultano molto diversi, per esempio per durezza e acqua nei tessuti."}
+      - {titolo: "Siccità e vento: margini secchi", testo: "Con siccità e vento i margini seccano su tante foglie insieme, senza muffe né alone. Se invece la macchia ha un alone o c'è muffa, si guarda meglio: può essere una malattia."}
+      - {titolo: "La malattia cresce nel tempo", testo: "Le malattie partono da pochi punti e si allargano nel tempo, spesso dopo piogge. Per questo un solo sguardo non basta: se puoi, rifotografa la stessa pianta dopo qualche giorno e confronta."}
+      - {titolo: "Pianta sana: riflessi, gocce, polvere", testo: "Una foglia sana ha colore uniforme, senza macchie, muffe, fori o deformazioni. Riflessi di luce, gocce d'acqua e polvere non sono sintomi. Ogni varietà ha il suo colore e la sua forma: confronta con le piante vicine della stessa varietà."}
+    semplice:
+      - "Prima di cercare una malattia chiediti: il problema è su tutto un lato? È comparso insieme? Allora pensa a clima, sole o vento."
+      - "Una malattia è come un focolaio: parte da pochi punti e cresce. Un danno da clima è come il maltempo: arriva tutto insieme."
+    ricorda:
+      - "Danno da clima: stessa esposizione, tutto insieme, non si allarga."
+      - "Malattia: pochi punti all'inizio, poi si allarga, spesso dopo le piogge."
+      - "Riflessi, gocce d'acqua e polvere non sono sintomi."
+    attenzione:
+      - "Sono regole pratiche per leggere il campo, non una prova: nel dubbio confronta con le piante vicine e, se serve, fai analizzare un campione."
+      - "Il tempo aiuta: un danno da clima non cresce, una malattia sì."
+    verifica:
+      - domanda: "Una macchia bronzata solo sul lato al sole di un frutto: che cosa è più probabile?"
+        opzioni: ["Una scottatura", "Un virus", "Una carenza di ferro"]
+        giusta: 0
+        perche: "Le scottature lasciano zone sbiancate o bronzate solo sul lato esposto al sole."
+      - domanda: "Come si comporta di solito una malattia?"
+        opzioni: ["Parte da pochi punti e si allarga nel tempo", "Compare su tutte le piante insieme e non cambia", "Resta sempre uguale"]
+        giusta: 0
+        perche: "Le malattie partono da pochi punti e si allargano, spesso dopo piogge; i danni da clima compaiono insieme e restano fermi."
+      - domanda: "Una goccia d'acqua su una foglia è un sintomo?"
+        opzioni: ["No, come i riflessi e la polvere", "Sì, di peronospora", "Sì, di carenza"]
+        giusta: 0
+        perche: "Riflessi di luce, gocce d'acqua e polvere non sono sintomi di malattia."
+    fonti:
+      - {titolo: "Characteristics of Sunburn Browning Fruit and Rootstock-Dependent Damage-Free Yield of Ambrosia Apple after Sustained Summer Heat Events (Plants, 2022)", url: "https://doi.org/10.3390/plants11091201"}
+      - {titolo: "Corso dell'app: Pianta sana, stress o malattia?", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}

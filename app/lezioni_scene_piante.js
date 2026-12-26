@@ -83,7 +83,7 @@
   };
   // albero nei vari momenti dell'anno: tipo olivo|agrume|frutteto, stato riposo|germogli|fiori|verdi|maturi; la base del tronco in (x, y)
   F.albero = function (x, y, s, tipo, stato) {
-    var cc = { olivo: 'fL4', agrume: 'fL2', frutteto: 'fL3' }[tipo] || 'fL3';
+    var cc = { olivo: 'fL3', agrume: 'fL2', frutteto: 'fL3' }[tipo] || 'fL3';
     var pts = [[-12, -40], [9, -44], [0, -31], [16, -29], [-18, -28], [-4, -50], [20, -38], [-21, -37], [6, -37]];
     var d = rect(-3, -26, 6, 26, 'fA', 2), i;
     if (stato === 'riposo' && tipo === 'frutteto') {
@@ -93,6 +93,7 @@
       [[-22, -46], [4, -54], [24, -44], [-14, -40], [14, -39], [-4, -42]].forEach(function (p) { d += ell(p[0], p[1], 4.6, 3, 'fL', -30); });
     } else {
       d += ell(0, -40, 25, 19, cc) + ell(-15, -30, 13, 10, cc) + ell(15, -30, 13, 10, cc);
+      if (stato === 'nuovi') for (i = 0; i < 9; i++) d += ell(N(pts[i][0] * 1.08), pts[i][1] - 3, 4.8, 2.6, 'fL4 sL2 w1', -35);
       if (stato === 'fiori') for (i = 0; i < 8; i++) d += H.fiore(pts[i][0], pts[i][1], 3.4, tipo === 'frutteto' ? 'fK o6 sN w1' : 'fW sN w1');
       if (stato === 'verdi') for (i = 0; i < 7; i++) d += circ(pts[i][0], pts[i][1], tipo === 'olivo' ? 2.3 : 3.4, 'fL sL2 w1');
       if (stato === 'maturi') for (i = 0; i < 7; i++) d += circ(pts[i][0], pts[i][1], tipo === 'olivo' ? 2.6 : 3.8, { olivo: 'fS', agrume: 'fO', frutteto: 'fK' }[tipo] || 'fK');
@@ -130,6 +131,12 @@
       if (stato === 'maturi') d += circ(9, -12, 5.4, 'fK') + circ(-10, -20, 5, 'fK') + circ(11, -26, 4.2, 'fO');
     }
     return at(x, y, gs(0, s, d));
+  };
+  // fasi di un ciclo (orto): nomi in fila, quella attuale evidenziata
+  F.barraCiclo = function (x, y, w, nomi, i) {
+    var n = nomi.length, cw = w / n, s = '', k;
+    for (k = 0; k < n; k++) s += rect(N(x + k * cw + 1), y, N(cw - 2), 22, (k === i ? 'fO' : 'fW') + ' sN w1', 7) + txt(N(x + k * cw + cw / 2), y + 14.5, nomi[k], (k === i ? 'tw ' : '') + 'ts tm');
+    return s;
   };
   // barra del tempo dell'anno con una fascia evidenziata (e le altre in chiaro): fasce = [[dal mese, al mese]] di un colore c
   F.barraAnno = function (x, y, w, fasce, c) {
@@ -379,6 +386,213 @@
         tre(2, 'zinco o greening', C.zinco(268, 100, 0.8) + txt(298, 104, '?', 'tb tm') + C.greening(322, 118, 22, 32), ['a volte si somigliano:', 'serve l\'analisi']) +
         txt(180, 190, 'una foglia con piccole differenze di tono', 'tb tm') + txt(180, 205, 'con la luce non è un sintomo', 'ts tm'));
       return svg(o, S.carenze_confronto.etichetta);
+    }
+  };
+
+
+  // ================================================================ l'anno di ogni coltura
+  var AN = {};
+  AN.fase = function (tipo, f, barra) {
+    var glifo = tipo === 'vite' ? F.vite(67, 182, 1.6, f.stato) : tipo === 'orto' ? F.orto(67, 182, 1.9, f.stato) : F.albero(67, 182, 1.4, tipo, f.stato);
+    var o = txt(180, 20, f.titolo, 'tb tm') + txt(180, 36, f.sub, 'ts tm') + barra + rect(8, 70, 118, 122, 'fW sN w1', 10) + glifo + rect(134, 70, 218, 122, 'fW sN w1', 10);
+    var n = f.voci.length, passo = n >= 5 ? 23.5 : n === 4 ? 28 : n === 3 ? 35 : 42, y0 = n >= 5 ? 83 : n === 4 ? 88 : n === 3 ? 92 : 100;
+    f.voci.forEach(function (v, i) {
+      var y = y0 + i * passo + (v[1] ? 0 : 5);
+      o += circ(145, y - 4, 2.8, 'fO') + txt(153, y, v[0], 'tb') + (v[1] ? txt(153, N(y + 10.5), v[1], 'ts') : '');
+    });
+    return o + txt(180, 205, f.chiave[0], 'tb tm') + txt(180, 217, f.chiave[1], 'ts tm');
+  };
+  AN.scena = function (tipo, fasi, etichetta, ciclo) {
+    var o = '';
+    fasi.forEach(function (f, i) { o += g(String(i + 1), AN.fase(tipo, f, ciclo ? F.barraCiclo(8, 44, 344, ciclo, i) : F.barraAnno(8, 44, 344, f.mesi, 'fO'))); });
+    return svg(o, etichetta);
+  };
+
+  var anno_olivo = [
+    { titolo: "Inverno: dopo potatura e gelate", sub: "dicembre-febbraio · cosa guardare", mesi: [[12, 12], [1, 2]], stato: "riposo",
+      voci: [["rogna", "sui rami, dopo potatura e gelate"], ["occhio di pavone", "sulle foglie"], ["tignola", "fillofaga: mina le foglie"], ["cocciniglia", "mezzo grano di pepe, sui rametti"]],
+      chiave: ["controlla i rami dopo potatura e gelate", "le ferite sono la porta d'ingresso della rogna"] },
+    { titolo: "Ripresa vegetativa e mignolatura", sub: "marzo-aprile · cosa guardare", mesi: [[3, 4]], stato: "nuovi",
+      voci: [["occhio di pavone", "con le piogge"], ["tignola antofaga", "sulle mignole, i fiori in boccio"], ["margaronia", "sui germogli giovani"]],
+      chiave: ["l'occhio di pavone ama l'umidità", "le sue spore viaggiano con la pioggia"] },
+    { titolo: "Fioritura e allegagione", sub: "maggio-giugno · cosa guardare", mesi: [[5, 6]], stato: "fiori",
+      voci: [["tignola carpofaga", "cascola di frutticini"], ["sputacchina", "primi adulti: vettore di Xylella"], ["cocciniglia", "le neanidi, le giovani mobili"]],
+      chiave: ["rami che seccano a settori sulla chioma", "vanno segnalati per la Xylella"] },
+    { titolo: "Indurimento del nocciolo e accrescimento", sub: "luglio-settembre · cosa guardare", mesi: [[7, 9]], stato: "verdi",
+      voci: [["mosca delle olive", "appena le drupe sono recettive"], ["cecidomia e tripide", "da controllare in estate"], ["il caldo estremo", "oltre 35 °C gli adulti si fermano"]],
+      chiave: ["la mosca arriva appena", "le drupe sono recettive"] },
+    { titolo: "Invaiatura e raccolta", sub: "ottobre-dicembre · cosa guardare", mesi: [[10, 12]], stato: "maturi",
+      voci: [["mosca delle olive", "generazioni autunnali"], ["lebbra", "marciume delle drupe, con le piogge"], ["occhio di pavone", "ancora sulle foglie"]],
+      chiave: ["nelle annate di forte attacco", "raccogliere presto"] }
+  ];
+  S.anno_olivo = { passi: 5, etichetta: "L'anno nell'oliveto in cinque fasi: inverno (rogna, occhio di pavone, tignola fillofaga, cocciniglia), ripresa e mignolatura (occhio di pavone, tignola antofaga, margaronia), fioritura e allegagione (tignola carpofaga, sputacchina, cocciniglia), indurimento del nocciolo e accrescimento (mosca delle olive, cecidomia, tripide) e invaiatura e raccolta (mosca, lebbra, occhio di pavone)",
+    svg: function () { return AN.scena("olivo", anno_olivo, S.anno_olivo.etichetta); } };
+
+  var anno_agrumi = [
+    { titolo: "Inverno: riposo relativo e raccolta", sub: "dicembre-febbraio · cosa guardare", mesi: [[12, 12], [1, 2]], stato: "maturi",
+      voci: [["mal secco del limone", "dopo freddo e vento"], ["gommosi al colletto", "con i ristagni d'acqua"], ["cocciniglie svernanti", "sui rami"], ["carenze di ferro", "dopo le piogge"]],
+      chiave: ["freddo e vento feriscono la pianta", "e da lì entra il mal secco"] },
+    { titolo: "Germogliamento primaverile", sub: "marzo-aprile · BBCH 0-1 · cosa guardare", mesi: [[3, 4]], stato: "nuovi",
+      voci: [["afide verde e nero", "sui germogli"], ["minatrice serpentina", "le prime mine"], ["tripidi", "sui germogli giovani"]],
+      chiave: ["controlla 100 germogli", "e segna quanti hanno afidi o mine"] },
+    { titolo: "Fioritura", sub: "aprile-maggio · BBCH 6 · cosa guardare", mesi: [[4, 5]], stato: "fiori",
+      voci: [["tripidi", "sui fiori"], ["tignola della zagara", "Prays citri, sul limone"], ["le api", "arrivano sui fiori per impollinare"]],
+      chiave: ["in fioritura arrivano le api:", "niente insetticidi dannosi per loro"] },
+    { titolo: "Allegagione e accrescimento", sub: "maggio-agosto · BBCH 7 · cosa guardare", mesi: [[5, 8]], stato: "verdi",
+      voci: [["cocciniglie", "neanidi mobili, giugno-luglio"], ["aleurodidi", "sotto le foglie"], ["ragnetto rosso e acaro texano", "con il caldo"], ["minatrice", "sui flussi estivi"], ["melanosi", "sui frutticini, con le piogge"]],
+      chiave: ["il caldo fa partire gli acari", "le piogge, la melanosi"] },
+    { titolo: "Invaiatura e maturazione", sub: "settembre-dicembre · BBCH 8 · cosa guardare", mesi: [[9, 12]], stato: "maturi",
+      voci: [["mosca della frutta", "sulle varietà precoci"], ["cocciniglia rossa", "sui frutti"], ["cotonello", "al calice del frutto"], ["antracnosi e marciumi", "dopo le piogge"]],
+      chiave: ["sui frutti guarda il calice", "e dopo le piogge i marciumi"] }
+  ];
+  S.anno_agrumi = { passi: 5, etichetta: "L'anno nell'agrumeto in cinque fasi: inverno (mal secco, gommosi, cocciniglie svernanti, carenze di ferro), germogliamento (afidi, minatrice, tripidi), fioritura (tripidi, tignola della zagara, attenzione alle api), allegagione e accrescimento (cocciniglie, aleurodidi, acari, minatrice, melanosi) e invaiatura e maturazione (mosca della frutta, cocciniglia rossa, cotonello, antracnosi e marciumi)",
+    svg: function () { return AN.scena("agrume", anno_agrumi, S.anno_agrumi.etichetta); } };
+
+  var anno_vite = [
+    { titolo: "Pianto e germogliamento", sub: "marzo-aprile · BBCH 0-9 · cosa guardare", mesi: [[3, 4]], stato: "pianto",
+      voci: [["erinosi e acariosi", "sulle prime foglie"], ["nottue", "rodono le gemme"], ["oidio", "germogli bandiera"]],
+      chiave: ["i germogli bandiera sono l'oidio", "che ha passato l'inverno nelle gemme"] },
+    { titolo: "Germogli di 10-30 cm e grappoli visibili", sub: "aprile-maggio · BBCH 12-57 · cosa guardare", mesi: [[4, 5]], stato: "germogli",
+      voci: [["peronospora e oidio", "prime infezioni, dopo le piogge"], ["tignoletta", "prima generazione, sui fiori"]],
+      chiave: ["le macchie d'olio compaiono", "7-10 giorni dopo l'infezione"] },
+    { titolo: "Fioritura e allegagione", sub: "maggio-giugno · BBCH 61-71 · cosa guardare", mesi: [[5, 6]], stato: "fiori",
+      voci: [["peronospora e oidio", "è la fase più delicata"], ["tignoletta", "nidi sui grappoli"]],
+      chiave: ["in fioritura i grappoli", "sono i più delicati"] },
+    { titolo: "Chiusura del grappolo e invaiatura", sub: "luglio · BBCH 77-83 · cosa guardare", mesi: [[7, 7]], stato: "invaiatura",
+      voci: [["oidio", "sugli acini"], ["tignoletta", "seconda generazione"], ["cicaline", "bordi gialli o rossi accartocciati"], ["scottature", "da sole e caldo"]],
+      chiave: ["bordi gialli o rossi: cicaline", "se a settori su tutta la pianta, giallumi da segnalare"] },
+    { titolo: "Maturazione e vendemmia", sub: "agosto-ottobre · BBCH 85-89 · cosa guardare", mesi: [[8, 10]], stato: "maturi",
+      voci: [["tignoletta", "terza generazione"], ["muffa grigia", "con le piogge"], ["marciume acido", "con le piogge"], ["peronospora", "a mosaico sulle foglie"]],
+      chiave: ["con le piogge vicino alla vendemmia", "controlla i grappoli"] },
+    { titolo: "Riposo", sub: "novembre-febbraio · cosa guardare", mesi: [[11, 12], [1, 2]], stato: "riposo",
+      voci: [["potatura", "è il momento dei tagli"], ["mal dell'esca e cancri del legno", "entrano dai tagli"]],
+      chiave: ["i tagli di potatura sono", "la porta d'ingresso dei funghi del legno"] }
+  ];
+  S.anno_vite = { passi: 6, etichetta: "L'anno nel vigneto in sei fasi: pianto e germogliamento (erinosi, nottue, germogli bandiera di oidio), germogli di 10-30 cm (peronospora, oidio, prima generazione di tignoletta), fioritura e allegagione (la fase più delicata), chiusura del grappolo e invaiatura (oidio, tignoletta, cicaline, scottature), maturazione e vendemmia (tignoletta, muffa grigia, marciume acido, peronospora a mosaico) e riposo (potatura, mal dell'esca)",
+    svg: function () { return AN.scena("vite", anno_vite, S.anno_vite.etichetta); } };
+
+  var anno_orto = [
+    { titolo: "Semenzaio e piantina", sub: "prima del trapianto · cosa guardare", stato: "semenzaio",
+      voci: [["marciumi del colletto", "moria delle piantine"], ["afidi, tripidi, aleurodidi", "portano virus"], ["lumache e nottue terricole", "tagliano le piantine"]],
+      chiave: ["i virus entrano presto:", "afidi, tripidi e aleurodidi li portano"] },
+    { titolo: "Trapianto e accrescimento", sub: "dopo il trapianto · cosa guardare", stato: "crescita",
+      voci: [["altiche e dorifora", "su melanzana e patata"], ["cavolaia e nottue", "sui cavoli"], ["Tuta absoluta", "sul pomodoro"], ["minatrici fogliari", "mine nelle foglie"]],
+      chiave: ["ogni ortaggio ha i suoi insetti:", "prima si riconosce la coltura"] },
+    { titolo: "Fioritura e allegagione", sub: "fiori e primi frutti · cosa guardare", stato: "fiori",
+      voci: [["oidio", "anche Leveillula, sotto le foglie"], ["peronospora", "con piogge e notti umide"], ["cascola dei fiori", "con il caldo"]],
+      chiave: ["su pomodoro e peperone", "guarda anche sotto le foglie"] },
+    { titolo: "Ingrossamento e maturazione dei frutti", sub: "frutti in crescita · cosa guardare", stato: "maturi",
+      voci: [["nottua e piralide", "larve dentro i frutti (Helicoverpa)"], ["marciume apicale", "calcio e irrigazione irregolare"], ["alternaria e ragnetto rosso", "il ragnetto con il caldo secco"]],
+      chiave: ["il marciume apicale non è una malattia:", "dipende da calcio e irrigazione irregolare"] },
+    { titolo: "Fine ciclo e serre d'inverno", sub: "dopo la raccolta · cosa guardare", stato: "fine",
+      voci: [["muffa grigia e peronospora", "in serra"], ["aleurodidi e virus", "in serra"], ["residui da togliere", "ospitano patogeni e insetti"]],
+      chiave: ["a fine ciclo togli i residui", "e controlla la serra anche d'inverno"] }
+  ];
+  S.anno_orticole = { passi: 5, etichetta: "L'anno nell'orto in cinque fasi: semenzaio e piantina (marciumi del colletto, afidi, tripidi, aleurodidi, lumache), trapianto e accrescimento (altiche, dorifora, cavolaia, Tuta absoluta, minatrici), fioritura e allegagione (oidio, peronospora, cascola), ingrossamento e maturazione dei frutti (nottua, piralide, marciume apicale, alternaria, ragnetto rosso) e fine ciclo e serre d'inverno (muffa grigia, peronospora, aleurodidi, virus, residui)",
+    svg: function () { return AN.scena("orto", anno_orto, S.anno_orticole.etichetta, ["semenzaio", "trapianto", "fioritura", "frutti", "fine ciclo"]); } };
+
+  var anno_frutteto = [
+    { titolo: "Caduta delle foglie e riposo", sub: "novembre-febbraio · cosa guardare", mesi: [[11, 12], [1, 2]], stato: "riposo",
+      voci: [["cancri e gommosi", "sui rami"], ["cocciniglie svernanti", "San José e bianca del pesco"], ["afidi e ragnetto rosso", "passano l'inverno come uova"], ["trattamenti al bruno", "rame contro bolla e corineo"]],
+      chiave: ["senza foglie i rami si vedono bene:", "cancri e cocciniglie"] },
+    { titolo: "Rigonfiamento delle gemme e fioritura", sub: "febbraio-aprile · BBCH 51-69 · cosa guardare", mesi: [[2, 4]], stato: "fiori",
+      voci: [["bolla del pesco", ""], ["monilia", "sui fiori"], ["colpo di fuoco", "su pero e melo"], ["ticchiolatura", "dalle orecchiette di topo"], ["afidi", "sui germogli"]],
+      chiave: ["il colpo di fuoco è un batterio:", "guarda pero e melo in fioritura"] },
+    { titolo: "Allegagione e accrescimento", sub: "aprile-giugno · BBCH 71-79 · cosa guardare", mesi: [[4, 6]], stato: "verdi",
+      voci: [["carpocapsa e cidie", "i primi voli si vedono in trappola"], ["oidio", ""], ["tentredini", "sui frutticini"], ["ticchiolatura", "secondaria"]],
+      chiave: ["le trappole dicono", "quando volano gli adulti"] },
+    { titolo: "Maturazione e raccolta", sub: "giugno-settembre · BBCH 81-89 · cosa guardare", mesi: [[6, 9]], stato: "maturi",
+      voci: [["mosca della frutta", ""], ["Drosophila suzukii", "su ciliegie e piccoli frutti"], ["monilia", "sui frutti feriti"], ["cimici", ""]],
+      chiave: ["i frutti feriti", "sono il punto d'ingresso della monilia"] },
+    { titolo: "Dopo la raccolta", sub: "subito dopo la raccolta · cosa guardare", mesi: [], stato: "chioma",
+      voci: [["acari", ""], ["cocciniglie", ""], ["minatrici", ""]],
+      chiave: ["le foglie servono ancora alla pianta", "controllale prima che cadano"] }
+  ];
+  S.anno_frutteto = { passi: 5, etichetta: "L'anno nel frutteto in cinque fasi: caduta delle foglie e riposo (cancri, gommosi, cocciniglie svernanti, uova di afidi), rigonfiamento delle gemme e fioritura (bolla, monilia, colpo di fuoco, ticchiolatura, afidi), allegagione e accrescimento (carpocapsa, cidie, oidio, tentredini), maturazione e raccolta (mosche della frutta, Drosophila suzukii, monilia, cimici) e dopo la raccolta (acari, cocciniglie, minatrici)",
+    svg: function () { return AN.scena("frutteto", anno_frutteto, S.anno_frutteto.etichetta); } };
+
+
+  // ================================================================ non è sempre una malattia (stress, clima, pianta sana)
+  var PL = {};
+  PL.pianta = function (x, y, c, s) { return at(x, y, '<g transform="scale(' + (s || 1) + ')">' + line(0, 0, 0, -20, 'sL2 w2') + fogliaTop(0, -7, 12, c, -35) + fogliaTop(0, -7, 12, c, -145) + fogliaTop(0, -15, 11, c, -80) + '</g>'); };
+  PL.foglia = function (x, y, rx, ry, rot, c, bordo) { return at(x, y, '<g transform="rotate(' + (rot || 0) + ')">' + (bordo ? ell(0, 0, rx, ry, bordo + ' sL2 w1') : '') + ell(0, 0, bordo ? N(rx * 0.78) : rx, bordo ? N(ry * 0.66) : ry, c + ' sL2 w1') + line(N(-rx * 0.9), 0, N(rx * 0.9), 0, 'sW w1') + '</g>'); };
+  S.stress_non_malattia = {
+    passi: 5, etichetta: 'Quando non è una malattia: un danno da clima colpisce tutte le piante della stessa esposizione, compare insieme e non si allarga; le scottature sono sul lato esposto al sole; siccità e vento seccano i margini di tante foglie senza muffe né alone; una malattia parte da pochi punti e si allarga nel tempo, spesso dopo le piogge; riflessi, gocce e polvere non sono sintomi e conviene confrontare con le piante vicine',
+    svg: function () {
+      var o = '', campo = '', c, r;
+      for (c = 0; c < 5; c++) for (r = 0; r < 2; r++) campo += PL.pianta(86 + c * 52, 100 + r * 34, c < 2 ? 'fA' : 'fL3', 1.15);
+      o += g('1', txt(180, 20, 'un danno da clima colpisce un lato intero', 'tb tm') + txt(180, 36, 'tutte le piante con la stessa esposizione, insieme', 'ts tm') +
+        rect(8, 44, 344, 112, 'fW sN w1', 10) + campo + H.sole(32, 66, 9) + path('M14,92 q8,-6 16,0 t16,0 t16,0', 'sP w1 nf') + path('M14,108 q8,-6 16,0 t16,0 t16,0', 'sP w1 nf') + path('M14,124 q8,-6 16,0 t16,0 t16,0', 'sP w1 nf') +
+        path('M74,142 v4 h80 v-4', 'sN w1 nf') + txt(114, 154, 'lato al sole e al vento', 'ts tm') + path('M178,142 v4 h142 v-4', 'sN w1 nf') + txt(249, 154, 'lato riparato', 'ts tm') +
+        txt(180, 180, 'compaiono tutte insieme e non si allargano', 'tb tm') + txt(180, 196, 'è un danno non parassitario: lato al sole o filari al vento', 'ts tm'));
+      var frutto = at(120, 104, circ(0, 0, 34, 'fK') + ell(-15, 0, 11, 17, 'fY o6') + ell(-15, 1, 6, 10, 'fA o6') + line(0, -34, 2, -42, 'sL2 w2') + ell(6, -40, 5, 2.4, 'fL3', -20));
+      o += g('2', txt(180, 20, 'scottature: solo dal lato del sole', 'tb tm') + txt(180, 36, 'zone sbiancate o bronzate sul lato esposto', 'ts tm') +
+        rect(8, 44, 344, 118, 'fW sN w1', 10) + H.sole(40, 72, 10) + arrow(58, 82, 84, 98, 'Y') + frutto +
+        txt(78, 152, 'lato al sole', 'ts tm') + txt(162, 152, 'lato in ombra', 'ts tm') +
+        PL.foglia(250, 96, 36, 17, -12, 'fL3') + ell(236, 100, 14, 9, 'fA o8', -12) + txt(250, 134, 'macchia bronzata solo', 'ts tm') + txt(250, 146, 'dal lato del sole', 'ts tm') +
+        txt(180, 182, 'sul frutto confronta il lato al sole con quello in ombra', 'tb tm') + txt(180, 198, 'se i due lati sono diversi, di solito è una scottatura', 'ts tm'));
+      var sec = function (x, y, rot) { return PL.foglia(x, y, 24, 12, rot, 'fL3', 'fA o8'); };
+      o += g('3', txt(180, 20, 'siccità e vento: margini secchi', 'tb tm') + txt(180, 36, 'su tante foglie insieme', 'ts tm') +
+        rect(8, 44, 214, 118, 'fW sN w1', 10) + sec(46, 84, -14) + sec(110, 78, 10) + sec(176, 86, -6) + sec(70, 118, 8) + sec(140, 120, -16) + spunta(190, 124) +
+        txt(115, 150, 'margini secchi, senza muffe né alone', 'ts tm') +
+        rect(230, 44, 122, 118, 'fW sN w1', 10) + PL.foglia(291, 90, 34, 17, 0, 'fL3') + circ(280, 90, 7, 'fA') + circ(280, 90, 11, 'nf sY w2') + [[300, 84], [305, 94], [296, 99]].map(function (p) { return circ(p[0], p[1], 1.6, 'fG'); }).join('') + croce(291, 124, 5) +
+        txt(291, 142, 'macchie con alone', 'ts tm') + txt(291, 153, 'o muffa: altro', 'ts tm') +
+        txt(180, 184, 'senza muffe né alone: pensa prima a siccità e vento', 'tb tm') + txt(180, 200, 'con alone o muffa guarda meglio: può essere una malattia', 'ts tm'));
+      var pt = function (x, n, quanti) { var s = PL.pianta(x, 112, 'fL3', 1.9), i, P = [[x - 10, 98], [x + 11, 96], [x - 4, 86], [x + 4, 106], [x - 18, 90], [x + 17, 108], [x + 1, 94]]; for (i = 0; i < quanti; i++) s += circ(P[i][0], P[i][1], 2.6, 'fA sN w1'); return s; };
+      o += g('4', txt(180, 20, 'una malattia parte da pochi punti', 'tb tm') + txt(180, 36, 'e si allarga nel tempo', 'ts tm') +
+        rect(8, 44, 344, 112, 'fW sN w1', 10) + pt(64, 0, 1) + arrow(100, 100, 128, 100, 'N') + pt(180, 0, 3) + arrow(216, 100, 244, 100, 'N') + pt(296, 0, 7) +
+        H.nuvola(296, 58, 0.8, 'fG') + H.pioggia(296, 66, 3) +
+        txt(64, 146, 'all\'inizio', 'ts tm') + txt(180, 146, 'col tempo', 'ts tm') + txt(296, 146, 'spesso dopo le piogge', 'ts tm') +
+        txt(180, 180, 'il danno da clima compare tutto insieme', 'tb tm') + txt(180, 196, 'la malattia cresce giorno dopo giorno', 'ts tm'));
+      o += g('5', txt(180, 20, 'pianta sana: non tutto è un sintomo', 'tb tm') + txt(180, 36, 'riflessi, gocce e polvere sono normali', 'ts tm') +
+        rect(8, 44, 188, 112, 'fW sN w1', 10) + PL.foglia(100, 100, 64, 30, -8, 'fL3') + ell(78, 88, 20, 4, 'fL4 o8', -14) + goccia(116, 96, 'fP') + goccia(126, 112, 'fP') + [[64, 112], [72, 118], [88, 124], [104, 120], [140, 100], [146, 108]].map(function (p) { return circ(p[0], p[1], 1.2, 'fS o6'); }).join('') +
+        rect(204, 44, 148, 112, 'fW sN w1', 10) + spunta(214, 70) + txt(226, 74, 'riflessi di luce', 'ts') + spunta(214, 96) + txt(226, 100, 'gocce d\'acqua', 'ts') + spunta(214, 122) + txt(226, 126, 'polvere sulla foglia', 'ts') + txt(278, 146, 'non sono sintomi', 'tb tm') +
+        txt(180, 180, 'confronta con le piante vicine della stessa varietà', 'tb tm') + txt(180, 196, 'ogni varietà ha il suo colore e la sua forma', 'ts tm'));
+      return svg(o, S.stress_non_malattia.etichetta);
+    }
+  };
+
+
+  // ================================================================ leggere il danno (insetti)
+  var DN = {};
+  DN.scheda = function (x0, w, y0, h) { return rect(x0, y0, w, h, 'fW sN w1', 10); };
+  S.leggere_danno = {
+    passi: 5, etichetta: 'Leggere il danno senza vedere l\'insetto: fori e margini rosi sono di larve o coleotteri, le gallerie sotto la pagina di minatrici; foglie accartocciate e appiccicose di afidi, psille o aleurodidi; la fumaggine nera sta sulla melata e l\'insetto va cercato sopra; punteggiatura chiara e bronzatura sono di acari o tripidi, punture e marciume interno dei frutti di mosche della frutta; l\'insetto si cerca dove il danno è fresco',
+    svg: function () {
+      var o = '';
+      var foro = function (x, y, r) { return circ(x, y, r, 'fW sL2 w1'); };
+      o += g('1', txt(180, 20, 'fori, margini rosi e gallerie', 'tb tm') + txt(180, 36, 'due danni che si somigliano ma non sono uguali', 'ts tm') +
+        DN.scheda(8, 168, 44, 118) + PL.foglia(92, 88, 50, 26, -6, 'fL3') + foro(76, 80, 4) + foro(98, 92, 5) + foro(112, 78, 3.5) + circ(48, 88, 7, 'fW') + circ(60, 110, 6, 'fW') + circ(128, 108, 6, 'fW') + H.bruco(64, 124, 5, 'fO') +
+        txt(92, 146, 'fori e margini rosi', 'tb tm') + txt(92, 158, 'larve o coleotteri', 'ts tm') +
+        DN.scheda(184, 168, 44, 118) + PL.foglia(268, 88, 50, 26, 6, 'fL3') + path('M232,98 C244,76 256,108 268,88 C280,68 290,100 304,80', 'sW w2 nf') + circ(304, 80, 2, 'fO') +
+        txt(268, 146, 'gallerie sotto la pagina', 'tb tm') + txt(268, 158, 'minatrici', 'ts tm') +
+        txt(180, 186, 'fori con escrementi vicino: cerca le larve', 'tb tm') + txt(180, 202, 'anche di notte, con una torcia', 'ts tm'));
+      var curva = path('M24,118 C34,64 106,56 126,100 C104,86 56,92 24,118Z', 'fL3 sL2 w1') + path('M30,112 C54,92 92,84 116,96', 'sL2 w1 nf');
+      var psilla = function (x, y) { return at(x, y, ell(0, 0, 4.6, 3, 'fL') + ell(-2, -3.4, 4.6, 2.2, 'fW sN w1', -30) + circ(-5, -1, 1.5, 'fL')); };
+      var aleur = function (x, y) { return at(x, y, ell(0, 0, 3.8, 2.6, 'fY') + ell(-2.6, -3.4, 4.6, 2.4, 'fW sN w1', -25) + ell(2.6, -3.4, 4.6, 2.4, 'fW sN w1', 25)); };
+      o += g('2', txt(180, 20, 'foglie accartocciate e appiccicose', 'tb tm') + txt(180, 36, 'il danno di chi succhia la linfa', 'ts tm') +
+        DN.scheda(8, 160, 44, 118) + curva + goccia(52, 122, 'fY o8') + goccia(74, 128, 'fY o8') + goccia(96, 118, 'fY o8') + goccia(112, 130, 'fY o8') + txt(88, 146, 'la parte appiccicosa', 'ts tm') + txt(88, 157, 'è la melata', 'ts tm') +
+        DN.scheda(176, 176, 44, 118) + H.afide(206, 72, 'fO') + txt(264, 76, 'afidi', 'tb') + psilla(206, 106) + txt(264, 110, 'psille', 'tb') + aleur(206, 140) + txt(264, 144, 'aleurodidi', 'tb') +
+        txt(180, 186, 'afidi, psille o aleurodidi', 'tb tm') + txt(180, 202, 'cercali sulle foglie giovani e sotto la pagina', 'ts tm'));
+      var scud = function (x, y) { return at(x, y, ell(0, 0, 6, 4, 'fA sN w1') + circ(0, 0, 1.6, 'fK')); };
+      o += g('3', txt(180, 20, 'melata e fumaggine', 'tb tm') + txt(180, 36, 'l\'insetto sta di solito più in alto del danno', 'ts tm') +
+        DN.scheda(8, 214, 44, 118) + path('M24,66 C70,52 130,60 200,52', 'sA w3 nf') + scud(80, 59) + scud(128, 58) + goccia(80, 82, 'fY o8') + goccia(130, 90, 'fY o8') + PL.foglia(116, 124, 78, 14, 0, 'fL2') + [[70, 120], [86, 126], [104, 120], [120, 126], [140, 120], [158, 126]].map(function (p) { return H.segno('fumaggine', p[0], p[1], 5); }).join('') +
+        txt(56, 148, 'insetto sul ramo', 'ts tm') + txt(170, 148, 'fumaggine nera sotto', 'ts tm') +
+        DN.scheda(230, 122, 44, 118) + PL.foglia(291, 92, 40, 20, -8, 'fO o8') + circ(276, 90, 6, 'fY') + scud(276, 90) + circ(294, 86, 6, 'fY') + scud(294, 86) + circ(284, 104, 6, 'fY') + scud(284, 104) + txt(291, 134, 'macchie gialle tonde', 'ts tm') + txt(291, 146, 'sotto ogni scudetto', 'ts tm') +
+        txt(180, 186, 'dove c\'è fumaggine, cerca sopra', 'tb tm') + txt(180, 202, 'l\'insetto che fa la melata può stare sui rami o sulle foglie più in alto', 'ts tm'));
+      var puntini = function () { var s = '', i, q = 7, rnd = function () { q = (q * 1103515245 + 12345) % 2147483648; return q / 2147483648; }; for (i = 0; i < 30; i++) s += circ(N(50 + rnd() * 84), N(74 + rnd() * 46), 1.5, 'fY'); return s; };
+      o += g('4', txt(180, 20, 'punteggiature, bronzature e punture', 'tb tm') + txt(180, 36, 'piccoli segni, sulla foglia e dentro il frutto', 'ts tm') +
+        DN.scheda(8, 168, 44, 118) + PL.foglia(92, 96, 56, 30, -4, 'fL3') + ell(92, 96, 38, 18, 'fA o3') + puntini() + txt(92, 146, 'punteggiatura chiara', 'tb tm') + txt(92, 158, 'e bronzatura: acari o tripidi', 'ts tm') +
+        DN.scheda(184, 168, 44, 118) + at(268, 94, circ(0, 0, 34, 'fO') + ell(0, 4, 16, 14, 'fA') + circ(-4, 2, 2, 'fK') + circ(6, 6, 2, 'fK') + circ(-22, -14, 1.8, 'fA') + circ(18, -20, 1.8, 'fA') + circ(24, 8, 1.8, 'fA')) +
+        txt(268, 146, 'punture e marciume interno', 'tb tm') + txt(268, 158, 'mosche della frutta', 'ts tm') +
+        txt(180, 186, 'segni piccoli, ma ben leggibili', 'tb tm') + txt(180, 202, 'una lente aiuta a vedere la punteggiatura', 'ts tm'));
+      var carta = function (i, titolo, riga, ico) { var x0 = 8 + i * 118; return DN.scheda(x0, 108, 44, 118) + ico.replace(/__X__/g, x0 + 54) + txt(x0 + 54, 140, titolo, 'tb tm') + txt(x0 + 54, 152, riga, 'ts tm'); };
+      o += g('5', txt(180, 20, 'dove cercare l\'insetto', 'tb tm') + txt(180, 36, 'dove il danno è fresco', 'ts tm') +
+        carta(0, 'germogli giovani', 'danno appena fatto', at(62, 108, line(0, 0, 0, -44, 'sL2 w3') + fogliaTop(0, -14, 20, 'fL', -40) + fogliaTop(0, -22, 20, 'fL', -140) + fogliaTop(0, -34, 16, 'fL', -75) + H.afide(10, -24, 'fO'))) +
+        carta(1, 'pagina inferiore', 'sotto la foglia', at(180, 80, PL.foglia(0, 6, 34, 17, 0, 'fL4') + [[-18, 8], [-4, 14], [10, 4], [20, 14], [-10, 0]].map(function (p) { return circ(p[0], p[1] + 4, 2, 'fO'); }).join('')) + H.lente(196, 100, 11)) +
+        carta(2, 'interno dei frutti', 'frutto tagliato', at(298, 92, circ(0, 0, 28, 'fO') + circ(0, 0, 22, 'fY o8') + H.bruco(-10, 2, 3, 'fL4'))) +
+        txt(180, 186, 'cerca l\'insetto dove il danno è fresco', 'tb tm') + txt(180, 202, 'è lì che si trova ancora', 'ts tm'));
+      return svg(o, S.leggere_danno.etichetta);
     }
   };
 
