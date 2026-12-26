@@ -508,3 +508,174 @@ lezioni:
       - {titolo: "Wireworms' Management: An Overview of the Existing Methods, with Particular Regards to Agriotes spp. (Insects, 2013)", url: "https://doi.org/10.3390/insects4010117"}
       - {titolo: "Integrated pest management strategies for cabbage stem flea beetle (Psylliodes chrysocephala) in oilseed rape (GCB Bioenergy, 2022)", url: "https://doi.org/10.1111/gcbb.12918"}
       - {titolo: "Corso dell'app: Insetti che rodono e scavano - Coleotteri", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- ragnetti rossi
+  - id: ragnetti
+    gruppo: insetti
+    scena: ragnetti
+    titolo: "Ragnetti rossi: gli acari che svuotano le foglie"
+    breve: "Come sono fatti, come si sviluppano, che danno fanno alle foglie e quando esplodono."
+    chiavi: [ragnetti, ragnetto rosso, acari, Tetranychus urticae, Panonychus, acaro texano, ragnatele, bronzatura, punteggiatura, fitoseidi, tetranichidi, lente, otto zampe, fili di seta]
+    capitoli: [[acari, "Come si riconoscono"], [acari, "Stadi e ciclo degli acari"], [acari, "Ragnetti rossi"]]
+    passi:
+      - {titolo: "Acari: otto zampe, mezzo millimetro", testo: "I ragnetti rossi non sono insetti: hanno otto zampe invece di sei e misurano circa mezzo millimetro. Si vedono con una lente di ingrandimento; sotto le foglie lasciano fili di seta."}
+      - {titolo: "Uovo, larva, ninfe, adulto", testo: "Dall'uovo nasce una larva con sei zampe; seguono due stadi di ninfa e poi l'adulto, tutti con otto zampe. Con 30 °C una generazione dura 7-10 giorni: in estate le generazioni si susseguono in fretta."}
+      - {titolo: "Pungono e svuotano le cellule", testo: "Il ragnetto buca le cellule della foglia con lo stiletto, ne digerisce il contenuto e lo succhia. Le cellule perdono la clorofilla e la foglia fotosintetizza meno: sulla pagina superiore compaiono puntini chiari."}
+      - {titolo: "Dal puntino al bronzo", testo: "Le foglie sono punteggiate di giallo e poi diventano bronzate. Con attacchi molto forti le foglie possono cadere e il raccolto diminuisce."}
+      - {titolo: "Seta e agrumi", testo: "Con forti attacchi compaiono sottili ragnatele sui germogli. Sugli agrumi il ragnetto rosso e l'acaro texano fanno foglie argentee o grigie e frutti scoloriti."}
+      - {titolo: "Quando esplodono", testo: "I ragnetti aumentano in fretta con il caldo secco e la polvere, e dopo i trattamenti che uccidono gli acari predatori (fitoseidi). Proteggere i predatori è la prima difesa."}
+    semplice:
+      - "Il ragnetto punge le cellule della foglia una a una e ne beve il contenuto: ogni cellula svuotata diventa un puntino chiaro."
+      - "I fitoseidi sono acari che mangiano i ragnetti: se li uccidi, i ragnetti esplodono."
+    ricorda:
+      - "Otto zampe, mezzo millimetro, fili di seta sotto le foglie."
+      - "Punteggiatura chiara, poi bronzatura."
+      - "Caldo secco, polvere e predatori uccisi: i ragnetti aumentano."
+    attenzione:
+      - "Quando la foto mostra solo il danno (punteggiatura, bronzatura), guarda sotto la foglia con la lente per capire se sono acari o tripidi."
+      - "I prodotti contro gli acari sono nella lezione «Acaricidi»; soglie e dosi sono nel Disciplinare e in etichetta."
+    verifica:
+      - domanda: "Quante zampe hanno gli acari adulti?"
+        opzioni: ["Otto", "Sei", "Quattro"]
+        giusta: 0
+        perche: "Gli acari adulti hanno otto zampe; solo la larva ne ha sei."
+      - domanda: "Che cosa succede alle cellule punte da un ragnetto?"
+        opzioni: ["Si svuotano e perdono la clorofilla", "Si riempiono d'acqua", "Diventano più verdi"]
+        giusta: 0
+        perche: "Il ragnetto ne succhia il contenuto: restano puntini chiari."
+      - domanda: "Che cosa favorisce l'esplosione dei ragnetti?"
+        opzioni: ["Caldo secco, polvere e trattamenti che uccidono i predatori", "Pioggia frequente", "Freddo prolungato"]
+        giusta: 0
+        perche: "Con il caldo secco i cicli sono più brevi; senza fitoseidi nessuno li ferma."
+    fonti:
+      - {titolo: "Plant Defenses Against Tetranychus urticae: Mind the Gaps (Plants, 2020)", url: "https://doi.org/10.3390/plants9040464"}
+      - {titolo: "Predatory Mite Attraction to Herbivore-induced Plant Odors (Journal of Chemical Ecology, 2008)", url: "https://doi.org/10.1007/s10886-008-9492-5"}
+      - {titolo: "Corso dell'app: Acari - Ragnetti rossi e Stadi e ciclo degli acari", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- eriofidi
+  - id: eriofidi
+    gruppo: insetti
+    scena: eriofidi
+    titolo: "Eriofidi: gli acari invisibili e i loro danni"
+    breve: "Come sono fatti, tre modi di vivere, erinosi della vite e eriofide rugginoso del pomodoro, e come si riconoscono dal danno."
+    chiavi: [eriofidi, erinosi, Colomerus vitis, Aculops lycopersici, eriofide rugginoso, bollosità, feltro, galle, rugginosità, vagranti, galligeni, acari invisibili, peronospora]
+    capitoli: [[acari, "Eriofidi"]]
+    passi:
+      - {titolo: "Ancora più piccoli", testo: "Gli eriofidi sono acari allungati di circa 0,2 mm, invisibili anche con una lente comune. Per questo si riconoscono dal danno: erinosi, galle, rugginosità dei frutti, foglie deformate."}
+      - {titolo: "Tre modi di vivere", testo: "Gli eriofidi si dividono in vagranti, che vivono liberi sulle superfici, galligeni, che fanno galle, e specie che si rifugiano, per esempio nelle gemme. Molti sono parassiti importanti e alcuni trasmettono virus alle piante."}
+      - {titolo: "Erinosi della vite", testo: "L'erinosi della vite ha bollosità sopra la foglia e un feltro bianco-rosato sotto. Non va confusa con la peronospora: il feltro non si toglie e non ci sono macchie d'olio."}
+      - {titolo: "Eriofide rugginoso del pomodoro", testo: "Sul pomodoro l'eriofide rugginoso fa diventare bronzati e lucidi i fusti e le foglie basse, dal basso verso l'alto."}
+      - {titolo: "Si riconosce dal danno", testo: "Quattro segni tipici: erinosi della vite, galle, rugginosità dei frutti e foglie deformate. L'acaro non si vede: si guardano il danno e la parte della pianta colpita."}
+    semplice:
+      - "L'eriofide è così piccolo che non lo vedi mai: vedi solo ciò che lascia, come un feltro, una galla o una buccia ruvida."
+      - "La peronospora ha macchie d'olio sopra la foglia; l'erinosi no."
+    ricorda:
+      - "0,2 mm: neppure la lente basta, si riconosce dal danno."
+      - "Vagranti, galligeni, in rifugio: tre modi di vivere."
+      - "Erinosi: bollosità sopra, feltro bianco-rosato sotto che non si toglie."
+    attenzione:
+      - "Il feltro dell'erinosi e la muffa della peronospora sono diversi: guarda se ci sono macchie d'olio sopra e se il feltro si toglie."
+      - "Soglie e prodotti sono quelli del Disciplinare e dell'etichetta."
+    verifica:
+      - domanda: "Come si riconoscono gli eriofidi?"
+        opzioni: ["Dal danno, perché sono troppo piccoli da vedere", "Dalla ragnatela sotto le foglie", "Dalle uova rosse sui rami"]
+        giusta: 0
+        perche: "Sono lunghi circa 0,2 mm, invisibili anche con una lente comune."
+      - domanda: "In che cosa l'erinosi si distingue dalla peronospora?"
+        opzioni: ["Il feltro non si toglie e non ci sono macchie d'olio", "Ci sono macchie d'olio sopra la foglia", "Compare solo sui frutti"]
+        giusta: 0
+        perche: "Sopra l'erinosi fa bollosità, non macchie d'olio; il feltro sotto non si toglie."
+      - domanda: "Come avanza il bronzo dell'eriofide rugginoso del pomodoro?"
+        opzioni: ["Dal basso verso l'alto", "Dai frutti maturi alle foglie", "Dalle foglie più giovani in cima"]
+        giusta: 0
+        perche: "Si vedono prima bronzati e lucidi i fusti e le foglie basse."
+    fonti:
+      - {titolo: "An Intimate Relationship Between Eriophyoid Mites and Their Host Plants - A Review (Frontiers in Plant Science, 2018)", url: "https://doi.org/10.3389/fpls.2018.01786"}
+      - {titolo: "Corso dell'app: Acari - Eriofidi", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- insetti utili
+  - id: utili
+    gruppo: insetti
+    scena: utili
+    titolo: "Insetti e acari utili: i nemici naturali"
+    breve: "Coccinelle, sirfidi, crisope, parassitoidi e fitoseidi: chi sono, cosa mangiano e perché proteggerli."
+    chiavi: [utili, nemici naturali, entomofagi, coccinelle, coccinella, sirfidi, crisope, crisopa, parassitoidi, mummie, fitoseidi, acari predatori, lotta biologica, predatori, vespine]
+    capitoli: [[succhiatori, "Come e quando controllarli"], [acari, "Stadi e ciclo degli acari"]]
+    passi:
+      - {titolo: "Chi sono gli alleati", testo: "I nemici naturali dei parassiti sono coccinelle, sirfidi, crisope, parassitoidi e gli acari predatori (fitoseidi). Le formiche fanno il contrario: allevano afidi e cocciniglie e disturbano i nemici naturali."}
+      - {titolo: "Coccinelle: da uovo ad adulta", testo: "La coccinella passa per uovo, quattro età di larva, pupa e adulta. Larve e adulte sono predatrici di afidi: trovarle tra gli afidi è un buon segno."}
+      - {titolo: "Sirfidi e crisope", testo: "Nei sirfidi e nelle crisope sono le larve a fare da predatori. La larva del sirfide mangia afidi e la femmina depone le uova vicino alle colonie; la larva della crisopa divora uova, mentre l'adulto si nutre di nettare, polline e melata."}
+      - {titolo: "Parassitoidi: piccole vespe", testo: "I parassitoidi sono piccole vespe: la femmina depone un uovo dentro l'ospite, per esempio un afide, e la larva si sviluppa lì dentro. L'afide diventa una mummia dorata con un bozzolo che contiene la vespina; quando è pronta esce da un foro d'uscita."}
+      - {titolo: "Proteggi gli alleati", testo: "I trattamenti possono colpire anche i nemici naturali, e dopo i parassiti possono tornare più numerosi di prima. Per i ragnetti è la regola: dopo i trattamenti che uccidono i fitoseidi esplodono. Controlla prima chi c'è già: spesso bastano loro."}
+    semplice:
+      - "Gli alleati sono i guardiani della pianta: mangiano o parassitizzano i parassiti, e lo fanno gratis."
+      - "Se tratti, puoi colpire anche i guardiani."
+    ricorda:
+      - "Larve di coccinella, di sirfide e di crisopa tra gli afidi, e mummie dorate: buon segno."
+      - "Nei sirfidi e nelle crisope sono le larve a mangiare i parassiti."
+      - "I trattamenti possono far tornare i parassiti più numerosi."
+    attenzione:
+      - "L'app segnala gli insetti utili con l'avviso «utile, non trattare»."
+      - "Se i parassiti superano la soglia del Disciplinare e gli alleati non bastano, la decisione resta tua: la lezione spiega il perché, non dà ricette."
+    verifica:
+      - domanda: "Quale stadio della crisopa è un predatore?"
+        opzioni: ["La larva", "L'adulto, che mangia solo afidi", "Nessuno dei due"]
+        giusta: 0
+        perche: "La larva è predatrice; l'adulto si nutre di nettare, polline e melata."
+      - domanda: "Che cos'è una mummia dorata tra gli afidi?"
+        opzioni: ["Un afide parassitato con dentro una vespina", "Un afide morto di freddo", "Un uovo di coccinella"]
+        giusta: 0
+        perche: "L'afide parassitato diventa una mummia che contiene un bozzolo con la vespina."
+      - domanda: "Che cosa può succedere dopo un trattamento che colpisce anche i nemici naturali?"
+        opzioni: ["I parassiti possono tornare più numerosi", "I parassiti spariscono per sempre", "Non cambia niente"]
+        giusta: 0
+        perche: "Senza nemici naturali i parassiti possono riprendersi in fretta e arrivare a densità più alte."
+    fonti:
+      - {titolo: "The multicolored Asian lady beetle, Harmonia axyridis: a review of its biology, uses in biological control, and non-target impacts (Journal of Insect Science, 2003)", url: "https://doi.org/10.1093/jis/3.1.32"}
+      - {titolo: "Aphid and Plant Volatiles Induce Oviposition in an Aphidophagous Hoverfly (Journal of Chemical Ecology, 2008)", url: "https://doi.org/10.1007/s10886-008-9434-2"}
+      - {titolo: "Land-Use Effect on Olive Groves Pest Prays oleae and on Its Potential Biocontrol Agent Chrysoperla carnea (Insects, 2021)", url: "https://doi.org/10.3390/insects12010046"}
+      - {titolo: "Are aphid parasitoids locally adapted to the prevalence of defensive symbionts in their hosts? (BMC Evolutionary Biology, 2016)", url: "https://doi.org/10.1186/s12862-016-0811-0"}
+      - {titolo: "Pesticides do not significantly reduce arthropod pest densities in the presence of natural enemies (Ecology Letters, 2021)", url: "https://doi.org/10.1111/ele.13819"}
+      - {titolo: "Corso dell'app: Insetti che pungono e succhiano - Come e quando controllarli", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- monitoraggio
+  - id: monitoraggio
+    gruppo: insetti
+    scena: monitoraggio
+    titolo: "Monitoraggio: contare per decidere"
+    breve: "Campioni, trappole, gradi giorno e segni da cercare per sapere quando intervenire."
+    chiavi: [monitoraggio, soglia, campione, trappole, trappole cromotropiche, trappole a feromoni, gradi giorno, somma termica, lente, controllo visivo, Disciplinare, germogli occupati, nastri biadesivi, melata, formiche]
+    capitoli: [[succhiatori, "Come e quando controllarli"], [masticatori, "Come e quando controllarli"]]
+    passi:
+      - {titolo: "Si conta su un campione", testo: "Si guardano germogli e rovescio delle foglie con una lente 10x e si contano le foglie o i germogli occupati su un campione, per esempio 100 germogli. Il risultato si confronta con la soglia del Disciplinare."}
+      - {titolo: "Trappole di colore", testo: "Le trappole cromotropiche gialle catturano aleurodidi, cicaline, psille e afidi alati; quelle blu i tripidi, che ne prendono più delle gialle. I nastri biadesivi sui rami fermano le neanidi mobili delle cocciniglie."}
+      - {titolo: "Trappole a feromoni e voli", testo: "Le trappole a feromoni catturano i maschi di tortrici, tignole e nottue: il picco dei voli dice quando cercare uova e larve. Per le mosche della frutta si usano trappole alimentari o cromotropiche e campioni di frutti per contare punture e larve."}
+      - {titolo: "I gradi giorno", testo: "La somma termica, in gradi giorno, somma il caldo giorno dopo giorno: per carpocapsa, tignoletta e Tuta i modelli prevedono la schiusa delle uova. Per esempio, per i primi adulti della carpocapsa servono 100 gradi giorno dal 1° gennaio."}
+      - {titolo: "Controllo visivo e segnali", testo: "Si cercano rosure, fori con rosura, mine, foglie legate dalla seta ed escrementi; la larva è spesso dentro o sotto. Sono segnali indiretti la melata, le formiche sul tronco e la fumaggine. Si controllano anche i nemici naturali: spesso bastano loro."}
+    semplice:
+      - "Guardare senza contare dice solo che l'insetto c'è, non se sono tanti."
+      - "Le trappole e i gradi giorno dicono quando guardare; il campione dice quanti sono."
+    ricorda:
+      - "Campione, lente e soglia: le tre parole del monitoraggio."
+      - "Gialle: aleurodidi, cicaline, psille, afidi alati. Blu: tripidi."
+      - "Il picco dei voli e i gradi giorno dicono quando cercare uova e larve."
+    attenzione:
+      - "Soglie e intervalli di controllo sono quelli del Disciplinare della tua coltura."
+      - "I 100 gradi giorno sono un esempio per la carpocapsa: ogni specie ha i suoi valori."
+    verifica:
+      - domanda: "Quali trappole catturano più tripidi?"
+        opzioni: ["Le blu", "Le gialle", "Le rosse"]
+        giusta: 0
+        perche: "Le trappole blu catturano più tripidi di quelle gialle; le gialle seguono afidi, aleurodidi e minatrici."
+      - domanda: "A cosa serve il picco dei voli di una trappola a feromoni?"
+        opzioni: ["A capire quando cercare uova e larve", "A contare i frutti sani", "A scegliere il prodotto"]
+        giusta: 0
+        perche: "Le trappole prendono i maschi: il picco dei voli dice quando guardare la pianta."
+      - domanda: "Che cosa sono i gradi giorno?"
+        opzioni: ["La somma del caldo accumulato giorno dopo giorno", "I giorni di pioggia", "I giorni dall'ultimo trattamento"]
+        giusta: 0
+        perche: "Servono a prevedere quando le uova si schiudono e l'insetto cambia stadio."
+    fonti:
+      - {titolo: "Integrated pest management in western flower thrips: past, present and future (Pest Management Science, 2017)", url: "https://doi.org/10.1002/ps.4531"}
+      - {titolo: "Pest Management Challenges and Control Practices in Codling Moth: A Review (Insects, 2020)", url: "https://doi.org/10.3390/insects11010038"}
+      - {titolo: "Corso dell'app: Come e quando controllarli (succhiatori e masticatori)", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
