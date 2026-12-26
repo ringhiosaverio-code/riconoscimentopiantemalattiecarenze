@@ -36,3 +36,173 @@ lezioni:
         opzioni: ["Solo gli adulti", "Sia le ninfe sia gli adulti", "Solo la pupa"]
         giusta: 1
         perche: "Metamorfosi incompleta: ninfe e adulti hanno lo stesso modo di nutrirsi."
+
+  # ---------------------------------------------------------------------------------------------- afidi
+  - id: afidi
+    gruppo: insetti
+    scena: afidi
+    titolo: "Afidi: colonie che succhiano la linfa, lasciano melata e portano virus"
+    breve: "Come sono fatti, come si nutrono, perché le colonie crescono in fretta, cosa lasciano sulla pianta e chi li mangia."
+    chiavi: [afidi, afide, pidocchi, colonie, germogli accartocciati, melata, formiche, sifoni, cornetti, virus, mummie, afide lanigero, coccinelle, crisope, sirfidi]
+    capitoli: [[succhiatori, "Afidi"]]
+    passi:
+      - {titolo: "Piccoli, a forma di pera", testo: "Gli afidi misurano 1-3 mm, hanno il corpo a pera e vivono in colonie sui germogli. Molti hanno due cornetti (sifoni) sul dorso dell'addome. Possono essere verdi, neri o grigi cerosi."}
+      - {titolo: "Pungono e succhiano", testo: "Con lo stiletto arrivano ai vasi del floema e succhiano la linfa, che è ricca di zuccheri. Togliendo linfa indeboliscono la pianta: i germogli restano stentati e le foglie si accartocciano."}
+      - {titolo: "Melata, formiche e fumaggine", testo: "Lo zucchero in eccesso esce come melata e cade sulle foglie sotto. Le formiche salgono per prenderla, allevano gli afidi e disturbano i loro nemici naturali. Sulla melata cresce la fumaggine."}
+      - {titolo: "Perché crescono in fretta", testo: "In primavera e in estate le femmine non hanno bisogno del maschio: partoriscono piccoli già vivi, uguali a loro. Se la colonia è affollata nascono forme alate che volano su altre piante. In autunno compaiono maschi e femmine e le uova nere passano l'inverno sui rami."}
+      - {titolo: "Virus e nemici naturali", testo: "Gli afidi trasmettono circa il 28% dei virus delle piante conosciuti. Tra loro vivono anche coccinelle, crisope, sirfidi e vespine parassite: le mummie dorate sono un buon segno. Prima di trattare guarda se ci sono gli utili."}
+    semplice:
+      - "L'afide è come una piccola cannuccia con le zampe: beve la linfa dolce e lascia gocce di zucchero."
+      - "Una colonia cresce in fretta perché le femmine fanno figli da sole, già vivi."
+    ricorda:
+      - "Colonie sui germogli: foglie accartocciate, melata, formiche."
+      - "Le uova nere e lucide sui rami sono il modo di passare l'inverno."
+      - "Larve di coccinella, di sirfide e di crisopa tra gli afidi, e mummie dorate, sono un buon segno."
+    attenzione:
+      - "Il ciclo spiegato è quello descritto per l'afide del pisello: ogni specie ha le sue piante e i suoi tempi."
+      - "Dove l'inverno è mite, alcune popolazioni restano femmine senza maschi per tutto l'anno."
+      - "Soglie e prodotti sono quelli del Disciplinare e dell'etichetta: la lezione spiega il meccanismo."
+    verifica:
+      - domanda: "Come si moltiplicano gli afidi in primavera e in estate?"
+        opzioni: ["Le femmine partoriscono piccoli già vivi, senza maschio", "Servono sempre maschi e femmine", "Solo con uova deposte nel terreno"]
+        giusta: 0
+        perche: "In primavera e in estate le femmine producono piccoli identici a loro (riproduzione asessuata); i maschi compaiono in autunno."
+      - domanda: "Cosa cresce sulla melata lasciata dagli afidi?"
+        opzioni: ["La fumaggine", "La ruggine", "L'oidio"]
+        giusta: 0
+        perche: "La fumaggine è un fungo saprofita che vive della melata: si combatte l'insetto."
+      - domanda: "Quale segno tra gli afidi è un buon segno?"
+        opzioni: ["Afidi gonfi e dorati (mummie)", "Foglie ingiallite dall'apice", "Tante formiche sul tronco"]
+        giusta: 0
+        perche: "Le mummie sono afidi parassitizzati: i nemici naturali stanno già lavorando."
+    fonti:
+      - {titolo: "Genome sequence of the pea aphid Acyrthosiphon pisum (PLoS Biology, 2010)", url: "https://doi.org/10.1371/journal.pbio.1000313"}
+      - {titolo: "Diverse honeydew-consuming fungal communities associated with scale insects (PLoS ONE, 2013)", url: "https://doi.org/10.1371/journal.pone.0070316"}
+      - {titolo: "Corso dell'app: Insetti che pungono e succhiano - Afidi", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- cocciniglie
+  - id: cocciniglie
+    gruppo: insetti
+    scena: cocciniglie
+    titolo: "Cocciniglie: scudetti, cera e il «crawler» che cammina"
+    breve: "I tre tipi di cocciniglia, come si sviluppano, quando sono più vulnerabili, quali lasciano melata e dove controllarle."
+    chiavi: [cocciniglie, cocciniglia, diaspidi, lecanidi, cotonelli, cotonello, scudetto, crawler, neanide, mezzo grano di pepe, cocciniglia rossa forte, ovisacco, cera, melata, parassitoidi, nastro biadesivo]
+    capitoli: [[succhiatori, "Cocciniglie e cotonelli"]]
+    passi:
+      - {titolo: "Tre tipi, tre aspetti", testo: "Da adulte le cocciniglie restano ferme su rami, foglie e frutti. I diaspidi hanno uno scudetto piatto e staccabile, i lecanidi un corpo a cupola, i cotonelli sono coperti di cera bianca farinosa."}
+      - {titolo: "Come si sviluppano", testo: "Le uova stanno sotto lo scudetto o nel batuffolo di cera. Ne esce una neanide mobile, il «crawler», che cammina. Poi si fissa e si copre di scudetto o di cera: da adulta resta ferma."}
+      - {titolo: "Il momento in cui si colpiscono meglio", testo: "Il crawler è scoperto: non ha ancora lo scudetto né la cera ed è lo stadio più facile da colpire. L'adulta è protetta. Un nastro biadesivo sui rami aiuta a contare i crawler: esistono anche modelli che prevedono quando escono."}
+      - {titolo: "Con melata o senza", testo: "I diaspidi non producono melata. I lecanidi (a cupola, cerosi) e i cotonelli sì: foglie lucide e appiccicose, formiche, fumaggine. La presenza di melata aiuta a capire con quale tipo hai a che fare."}
+      - {titolo: "Dove e come controllare", testo: "Con una lente 10x si guardano rami, foglie e frutti; per i cotonelli anche l'ombelico dei frutti e i grappoli. Un forellino tondo su una cocciniglia è l'uscita di un parassitoide, un utile: spesso bastano i nemici naturali."}
+    semplice:
+      - "Sono insetti che pungono e succhiano: da adulti restano fermi sotto uno scudetto o dentro la cera."
+      - "Quando sono piccoli camminano e non hanno ancora la protezione."
+    ricorda:
+      - "Crawler: lo stadio che cammina, ancora senza protezione."
+      - "Niente melata: diaspidi. Tanta melata: lecanidi e cotonelli."
+      - "Un forellino tondo: è uscito un parassitoide (utile)."
+    attenzione:
+      - "I tempi di comparsa dei crawler cambiano con la specie e con il clima: si seguono con nastri e osservazioni."
+      - "Prodotti, dosi e soglie sono quelli del Disciplinare e dell'etichetta."
+    verifica:
+      - domanda: "Quale stadio di una cocciniglia cammina?"
+        opzioni: ["La neanide mobile (crawler)", "L'adulta", "Tutti gli stadi"]
+        giusta: 0
+        perche: "Solo la prima età cammina: poi si fissa e si copre di scudetto o di cera."
+      - domanda: "Quale tipo di cocciniglia non produce melata?"
+        opzioni: ["I diaspidi, con lo scudetto piatto", "I lecanidi, a cupola", "I cotonelli, con cera bianca"]
+        giusta: 0
+        perche: "I diaspidi non lasciano melata; lecanidi e cotonelli sì, con fumaggine e formiche."
+      - domanda: "Cosa indica un forellino tondo su una cocciniglia?"
+        opzioni: ["È uscito un parassitoide, un insetto utile", "È entrato un fungo", "Si è appena fissato un crawler"]
+        giusta: 0
+        perche: "I fori d'uscita dei parassitoidi mostrano che i nemici naturali stanno lavorando."
+    fonti:
+      - {titolo: "General biology and current management approaches of soft scale pests (Journal of Integrated Pest Management, 2015)", url: "https://doi.org/10.1093/jipm/pmv016"}
+      - {titolo: "Diverse honeydew-consuming fungal communities associated with scale insects (PLoS ONE, 2013)", url: "https://doi.org/10.1371/journal.pone.0070316"}
+      - {titolo: "Corso dell'app: Insetti che pungono e succhiano - Cocciniglie e cotonelli", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- aleurodidi
+  - id: aleurodidi
+    gruppo: insetti
+    scena: aleurodidi
+    titolo: "Aleurodidi (mosche bianche): sotto la foglia, melata e virus"
+    breve: "Adulti che volano a nuvola, giovani piatti e fermi, melata e cera, virus e come si controllano."
+    chiavi: [aleurodidi, aleurodide, mosche bianche, mosca bianca, Bemisia tabaci, Trialeurodes, aleurodide fioccoso, aleurodide spinoso, melata, virus, TYLCV, accartocciamento giallo, trappole gialle, puparia]
+    capitoli: [[succhiatori, "Aleurodidi (mosche bianche)"]]
+    passi:
+      - {titolo: "Adulti bianchi che volano a nuvola", testo: "Gli adulti degli aleurodidi sono bianchi e lunghi 1-2 mm. Se scuoti la pianta si alzano a nuvola e poi si posano di nuovo, di solito sotto le foglie."}
+      - {titolo: "I giovani sono piatti e fermi", testo: "Sotto le foglie si trovano le uova, i giovani piatti e immobili e le pupe. Solo la prima età (il crawler) cammina, poi si fissa. In una colonia gli stadi sono mescolati."}
+      - {titolo: "Melata, fumaggine e cera", testo: "Pungono e succhiano la linfa e producono melata, su cui cresce la fumaggine. L'aleurodide fioccoso degli agrumi ha giovani coperti di filamenti cerosi bianchi e tanta melata; quello spinoso ha pupari neri con spine e una frangia bianca."}
+      - {titolo: "Alcuni trasmettono virus", testo: "Bemisia tabaci trasmette molti virus delle piante, per esempio quello dell'accartocciamento giallo del pomodoro (TYLCV): lo prende pungendo una pianta malata e lo porta a una sana."}
+      - {titolo: "Come si controllano", testo: "Gli adulti si contano con trappole cromotropiche gialle; le forme giovani si cercano sotto le foglie con una lente. Guarda anche melata, fumaggine e nemici naturali prima di decidere."}
+    semplice:
+      - "Una nuvola di moscerini bianchi quando scuoti la pianta: sono adulti. I giovani stanno immobili sotto le foglie."
+      - "Come gli afidi, lasciano melata: sopra cresce la fumaggine."
+    ricorda:
+      - "Adulti bianchi di 1-2 mm: volano a nuvola se scuoti la pianta."
+      - "I giovani sono piatti e fermi sotto la foglia: solo il crawler cammina."
+      - "Trappole gialle per gli adulti; lente sotto le foglie per i giovani."
+    attenzione:
+      - "Le trappole gialle sono utili anche per afidi e minatrici: contano quello che vola, non quello che sta fermo sotto la foglia."
+      - "Soglie e prodotti sono quelli del Disciplinare e dell'etichetta."
+    verifica:
+      - domanda: "Quale stadio degli aleurodidi cammina?"
+        opzioni: ["La prima età (crawler)", "Le pupe", "I giovani piatti"]
+        giusta: 0
+        perche: "Dopo il crawler i giovani si fissano e restano immobili sotto la foglia."
+      - domanda: "Come si contano gli adulti degli aleurodidi?"
+        opzioni: ["Con trappole cromotropiche gialle", "Con trappole al feromone", "Non si possono contare"]
+        giusta: 0
+        perche: "Le trappole gialle catturano gli adulti; i giovani si cercano sotto le foglie con la lente."
+      - domanda: "Cosa trasmette Bemisia tabaci al pomodoro?"
+        opzioni: ["Un virus (accartocciamento giallo)", "Una ruggine", "Un nematode"]
+        giusta: 0
+        perche: "Bemisia tabaci è un vettore di virus come il TYLCV."
+    fonti:
+      - {titolo: "Vector-virus mutualism accelerates population increase of an invasive whitefly (PLoS ONE, 2007)", url: "https://doi.org/10.1371/journal.pone.0000182"}
+      - {titolo: "The draft genome of whitefly Bemisia tabaci MEAM1, a global crop pest (BMC Biology, 2016)", url: "https://doi.org/10.1186/s12915-016-0321-y"}
+      - {titolo: "Integrated pest management in western flower thrips: past, present and future (Pest Management Science, 2017)", url: "https://doi.org/10.1002/ps.4531"}
+      - {titolo: "Corso dell'app: Insetti che pungono e succhiano - Aleurodidi", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- tripidi
+  - id: tripidi
+    gruppo: insetti
+    scena: tripidi
+    titolo: "Tripidi: minuscoli insetti che raschiano fiori, foglie e frutti"
+    breve: "Come sono fatti, che danno fanno, come cresce un'infestazione, quali trasmettono virus e come si controllano."
+    chiavi: [tripidi, tripide, tripide occidentale dei fiori, Frankliniella occidentalis, argentatura, puntini neri, cicatrici, rugginosità, virus, avvizzimento maculato, TSWV, trappole azzurre]
+    capitoli: [[succhiatori, "Tripidi"]]
+    passi:
+      - {titolo: "Sottilissimi, con ali frangiate", testo: "I tripidi misurano 1-2 mm. Hanno ali con una frangia di peli e una bocca a cono con tre stiletti. Stanno nei fiori e sotto le foglie."}
+      - {titolo: "Raschiano e succhiano", testo: "Con gli stiletti svuotano le cellule: restano zone argentate con puntini neri, che sono gli escrementi. Sui frutti si vedono rugginosità e cicatrici."}
+      - {titolo: "Il ciclo e chi si nutre", testo: "Dall'uovo esce una larva che si nutre; prepupa e pupa non si nutrono; l'adulto si nutre. Il ciclo si chiude in circa due settimane e le generazioni si sovrappongono: per questo gli attacchi crescono in fretta."}
+      - {titolo: "Alcuni trasmettono virus", testo: "Il tripide occidentale dei fiori (Frankliniella occidentalis) trasmette virus del gruppo dei tospovirus, come quello dell'avvizzimento maculato del pomodoro, oltre a danneggiare direttamente la pianta."}
+      - {titolo: "Come si controllano", testo: "Si guardano fiori e frutti e si usano trappole colorate: quelle azzurre catturano più tripidi di quelle gialle, che servono per afidi, aleurodidi e minatrici. Se vedi solo la punteggiatura, guarda sotto la foglia con la lente: potrebbero essere acari."}
+    semplice:
+      - "Sono sottilissimi: si vedono meglio battendo un fiore su un foglio chiaro e con la lente."
+      - "Non rodono: raschiano e succhiano, lasciando argentature e puntini neri."
+    ricorda:
+      - "Zone argentate con puntini neri: pensa ai tripidi."
+      - "Prepupa e pupa non si nutrono; larva e adulto sì."
+      - "Trappole azzurre per i tripidi, gialle per afidi, aleurodidi e minatrici."
+    attenzione:
+      - "La punteggiatura chiara può essere anche di acari: serve la lente sotto la foglia."
+      - "Soglie e prodotti sono quelli del Disciplinare e dell'etichetta."
+    verifica:
+      - domanda: "Quale trappola cattura più tripidi?"
+        opzioni: ["Azzurra", "Gialla", "Rossa"]
+        giusta: 0
+        perche: "Le trappole azzurre hanno catturato più tripidi occidentali dei fiori di quelle gialle."
+      - domanda: "Quali stadi del tripide non si nutrono?"
+        opzioni: ["Prepupa e pupa", "Larva e adulto", "Nessuno: tutti si nutrono"]
+        giusta: 0
+        perche: "Larve e adulti si nutrono; prepupa e pupa sono stadi di trasformazione che non si nutrono."
+      - domanda: "Cosa lasciano i tripidi sulle foglie?"
+        opzioni: ["Zone argentate con puntini neri", "Muffa bianca", "Gallerie sotto l'epidermide"]
+        giusta: 0
+        perche: "Svuotano le cellule: restano zone argentate e puntini neri di escrementi."
+    fonti:
+      - {titolo: "Genome-enabled insights into the biology of thrips as crop pests (BMC Biology, 2020)", url: "https://doi.org/10.1186/s12915-020-00862-9"}
+      - {titolo: "Integrated pest management in western flower thrips: past, present and future (Pest Management Science, 2017)", url: "https://doi.org/10.1002/ps.4531"}
+      - {titolo: "Corso dell'app: Insetti che pungono e succhiano - Tripidi", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
