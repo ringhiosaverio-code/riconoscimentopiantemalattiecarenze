@@ -233,6 +233,194 @@
       return svg(o, S.fumaggine.etichetta);
     }
   };
+  // ================================================================ ruggini
+  S.ruggini = {
+    passi: 5, etichetta: 'Le ruggini vivono solo su piante vive: i fili del fungo crescono tra le cellule e le nutrono con gli austori; sotto la foglia si formano pustole arancio piene di spore, sopra macchie gialle; il vento porta le spore e il ciclo si ripete più volte; molte ruggini hanno bisogno di due piante diverse per chiudere il ciclo',
+    svg: function () {
+      var o = '';
+      o += g('1', fogliaSezione(66, 84) + path('M38,106 C86,100 130,112 190,105 C240,99 290,108 322,104', 'sS w2 nf') +
+        [70, 118, 166, 226, 276].map(function (x) { return line(x, 106, x, 96, 'sS w1') + circ(x, 92, 3.6, 'fS'); }).join('') +
+        txt(180, 24, 'la ruggine vive solo su piante vive', 'tb tm') + txt(180, 42, 'è un parassita obbligato: senza foglia viva non cresce', 'ts tm') +
+        txt(306, 62, 'austori', 'ts tm') + line(300, 66, 280, 88, 'sN w1') +
+        txt(180, 176, 'i fili del fungo crescono tra le cellule', 'tb tm') + txt(180, 192, 'e mandano «succhiotti» dentro le cellule', 'ts tm') + txt(180, 206, 'per prenderne il nutrimento', 'ts tm'));
+      var pann = function (px) { return rect(px, 50, 160, 122, 'fW sN w1', 12); };
+      o += g('2', txt(180, 24, 'dopo qualche tempo si vede', 'tb tm') + pann(12) + pann(188) + txt(92, 68, 'sopra', 'tb tm') + txt(268, 68, 'sotto', 'tb tm') +
+        H.fogliaSegni(24, 120, 136, -4, [['olio', 0.28, -0.25, 5], ['olio', 0.5, 0.3, 5.5], ['olio', 0.7, -0.2, 4.5], ['olio', 0.85, 0.2, 3.5]], 'fL3') +
+        rect(204, 84, 130, 70, 'fL2', 24) + [[228, 108], [250, 100], [272, 114], [294, 102], [316, 110], [240, 126], [284, 128]].map(function (c) { return H.segno('pustola', c[0], c[1], 7); }).join('') +
+        txt(92, 190, 'macchie gialle', 'tb tm') + txt(268, 190, 'pustole arancio', 'tb tm') + txt(180, 208, 'la polvere arancio sporca le dita', 'ts tm'));
+      o += g('3', txt(180, 24, 'il vento porta le spore', 'tb tm') + txt(180, 42, 'sulle foglie vicine, e anche più lontano', 'ts tm') +
+        H.fogliaSegni(12, 128, 84, -8, [['pustola', 0.35, -0.1, 5], ['pustola', 0.6, 0.3, 4.5], ['pustola', 0.8, -0.2, 3.5]], 'fL3') +
+        H.fogliaSegni(138, 134, 84, 6, [['pustola', 0.4, 0, 4], ['pustola', 0.7, 0.2, 3.5]], 'fL3') +
+        H.fogliaSegni(262, 124, 84, -4, [['pustola', 0.5, 0, 3.5]], 'fL3') +
+        arrow(100, 112, 134, 118, 'P') + arrow(226, 118, 258, 112, 'P') + txt(117, 108, 'vento', 'ts tm') + txt(242, 108, 'vento', 'ts tm') +
+        [[108, 80], [122, 76], [114, 90]].map(function (c, i) { return '<g class="deriva' + (i ? ' d' + (i + 1) : '') + '">' + ell(c[0], c[1], 3, 2.2, 'fO') + '</g>'; }).join('') +
+        H.numero(54, 166, 1) + H.numero(180, 172, 2) + H.numero(304, 162, 3) + txt(180, 200, 'nella stessa stagione il ciclo si ripete più volte', 'tb tm'));
+      o += g('4', txt(180, 24, 'molte ruggini cambiano pianta', 'tb tm') + txt(180, 42, 'per chiudere il ciclo servono due specie diverse', 'ts tm') +
+        H.albero(70, 150, 1.25, 'frutteto') + rect(287, 132, 6, 20, 'fA', 2) + path('M290,64 L264,114 L316,114Z', 'fL2') + path('M290,88 L258,140 L322,140Z', 'fL2') +
+        arrow(120, 94, 240, 94, 'N') + arrow(240, 120, 120, 120, 'N') + txt(180, 111, 'spore', 'ts tm') +
+        txt(70, 172, 'melo', 'tb tm') + txt(290, 172, 'ginepro', 'tb tm') +
+        txt(180, 192, 'ruggine del melo: melo e ginepro', 'ts tm') + txt(180, 207, 'ruggine del susino: susino (Prunus) e anemone', 'ts tm'));
+      o += g('5', txt(180, 22, 'come si riconoscono', 'tb tm') + rect(8, 34, 120, 150, 'fW sN w1', 12) +
+        H.fogliaSegni(16, 112, 104, -8, [['pustola', 0.3, -0.25, 5], ['pustola', 0.5, 0.3, 5], ['pustola', 0.7, -0.2, 4.5], ['pustola', 0.85, 0.15, 3.5]], 'fL2') + H.lente(100, 62, 9) +
+        H.elenco(144, 54, [['pustola', 'pustole arancio o brune', 'di solito sotto la foglia'], ['olio', 'macchie gialle sopra', 'dove sotto c\'è la pustola']], 34) +
+        txt(144, 140, 'ogni ruggine ha le sue piante:', 'tb') + txt(144, 155, 'fava, fagiolo, aglio e cipolla,', 'ts') + txt(144, 168, 'susino, fico, mais, melo', 'ts') +
+        txt(180, 206, 'se la pianta è un\'altra, è un\'altra ruggine', 'tb tm'));
+      return svg(o, S.ruggini.etichetta);
+    }
+  };
+
+  // ================================================================ Xylella
+  S.xylella = {
+    passi: 5, etichetta: 'Xylella fastidiosa vive nello xilema, i vasi che portano l\'acqua; la porta da pianta a pianta la sputacchina (Philaenus spumarius), che si nutre di linfa dello xilema su più di 500 specie; le forme giovani stanno sulle erbe, gli adulti da tarda primavera passano il batterio da olivo a olivo in estate e autunno; le foglie seccano e i rami muoiono; è una malattia da quarantena',
+    svg: function () {
+      var sput = function (px, py, s) {
+        return at(px, py, '<g transform="scale(' + s + ')">' + ell(0, 0, 11, 6.5, 'fA') + ell(-2, -1, 7, 3.6, 'fO o6') + circ(-11, 1, 4.6, 'fA') + circ(-12.5, 0, 1, 'fW') +
+          line(-4, 5, -7, 11, 'sA w1') + line(1, 6, 0, 12, 'sA w1') + line(6, 5, 9, 11, 'sA w1') + '</g>');
+      };
+      var o = '';
+      var tubo = function (x) { return rect(x, 60, 18, 104, 'fP o3 sP w1', 9) + path('M' + (x + 9) + ',160 L' + (x + 9) + ',70', 'sP w2 nf tratti fluisce'); };
+      var asta = function (x, y) { return ell(x, y, 5.5, 2.6, 'fO sI w1'); };
+      o += g('1', rect(108, 52, 144, 120, 'fA o3 sA w1', 10) + [126, 158, 190, 222].map(tubo).join('') +
+        [[135, 96], [135, 128], [167, 84], [167, 120], [199, 92], [199, 140], [231, 108], [231, 150]].map(function (c) { return asta(c[0], c[1]); }).join('') +
+        txt(180, 22, 'un batterio nei vasi del legno', 'tb tm') + txt(180, 38, 'lo xilema porta l\'acqua dalle radici alle foglie', 'ts tm') +
+        txt(54, 104, 'xilema', 'tb tm') + txt(54, 117, 'vasi dell\'acqua', 'ts tm') + line(86, 110, 126, 110, 'sN w1') +
+        txt(306, 104, 'Xylella', 'tb tm') + txt(306, 117, 'fastidiosa', 'ts tm') + line(274, 110, 238, 106, 'sN w1') +
+        txt(180, 192, 'vive solo lì dentro, nello xilema', 'tb tm') + txt(180, 207, 'dall\'esterno non si vede: serve il laboratorio', 'ts tm'));
+      o += g('2', rect(110, 54, 12, 120, 'fL3', 4) + line(116, 60, 116, 168, 'sP w2') + [[116, 88], [116, 120], [116, 148]].map(function (c) { return asta(c[0], c[1]); }).join('') +
+        fogliaTop(122, 100, 38, 'fL3', -30) + fogliaTop(110, 130, 38, 'fL3', -150) + sput(160, 110, 1.7) + line(140, 112, 122, 112, 'sN w1') + asta(134, 108) +
+        txt(180, 22, 'l\'insetto che porta il batterio', 'tb tm') + txt(180, 38, 'la sputacchina (Philaenus spumarius)', 'ts tm') +
+        txt(256, 78, 'si nutre di linfa', 'tb tm') + txt(256, 92, 'dello xilema', 'tb tm') + txt(256, 110, 'su più di 500 specie', 'ts tm') + txt(256, 123, 'coltivate e selvatiche', 'ts tm') +
+        txt(256, 148, 'dalla pianta infetta', 'ts tm') + txt(256, 161, 'prende il batterio', 'ts tm') + txt(256, 174, 'e lo tiene nella bocca', 'ts tm') +
+        txt(180, 206, 'se la pianta è infetta, l\'insetto si infetta', 'tb tm'));
+      var erba = function (x, h) { return line(x, 168, x + 3, 168 - h, 'sL2 w2') + fogliaTop(x + 1, 168 - h * 0.6, 12, 'fL3', -50) + fogliaTop(x + 1, 168 - h * 0.35, 12, 'fL3', -130); };
+      o += g('3', txt(180, 22, 'i giovani vivono sulle erbe', 'tb tm') + txt(180, 38, 'in primavera, dentro una schiuma bianca', 'ts tm') + rect(0, 168, 360, 52, 'fA o3') +
+        [30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map(function (x, i) { return erba(x, 56 + (i % 3) * 12); }).join('') +
+        [[62, 104], [118, 96], [184, 106], [244, 100], [302, 98]].map(function (c) { return circ(c[0] - 4, c[1] - 3, 5.5, 'fW sN w1') + circ(c[0] + 5, c[1] - 4, 5, 'fW sN w1') + circ(c[0] + 1, c[1] + 3, 5, 'fW sN w1') + ell(c[0], c[1], 4.4, 3, 'fL3 sL2 w1'); }).join('') +
+        line(10, 132, 350, 132, 'sK w2 tratti') + rect(84, 138, 192, 20, 'fW sN w1', 10) + txt(180, 152, 'sfalcio o lavorazione del terreno', 'tb tm') +
+        txt(180, 188, 'riducono molto i giovani', 'tb tm') + txt(180, 204, 'per gli adulti non ci sono ancora misure soddisfacenti', 'ts tm'));
+      o += g('4', txt(180, 22, 'gli adulti passano il batterio all\'olivo', 'tb tm') + H.mesi(20, 36, 320, [[5, 6, 'fY', 0], [6, 11, 'fO', 1]]) +
+        rect(20, 78, 10, 8, 'fY', 2) + txt(36, 86, 'tarda primavera: gli adulti escono e prendono il batterio', 'ts') +
+        rect(20, 94, 10, 8, 'fO', 2) + txt(36, 102, 'estate e autunno: lo passano da olivo a olivo', 'ts') +
+        H.albero(80, 192, 1, 'olivo', false) + H.albero(280, 192, 1, 'olivo', false) + sput(180, 150, 1.5) + arrow(120, 160, 160, 152, 'N') + arrow(200, 152, 240, 160, 'N') +
+        txt(180, 126, 'da un olivo all\'altro', 'tb tm') + txt(180, 212, 'così il batterio si diffonde nell\'oliveto', 'ts tm'));
+      o += g('5', H.albero(100, 176, 1.9, 'olivo', false) + ell(86, 110, 20, 12, 'fA o6') + ell(120, 118, 16, 10, 'fA o6') + ell(100, 92, 14, 8, 'fA o6') +
+        line(78, 130, 66, 108, 'sA w2') + line(122, 132, 138, 108, 'sA w2') +
+        txt(180, 22, 'cosa si vede sull\'olivo', 'tb tm') +
+        txt(262, 66, 'foglie bruciate', 'tb tm') + txt(262, 80, 'dall\'apice, restano attaccate', 'ts tm') +
+        txt(262, 106, 'rami e branche secchi', 'tb tm') + txt(262, 120, 'la chioma secca a settori', 'ts tm') +
+        txt(262, 148, 'alcune varietà resistono', 'ts tm') + txt(262, 161, 'meglio di altre', 'ts tm') +
+        rect(20, 186, 320, 28, 'fK', 12) + txt(180, 197, 'malattia da quarantena: se la sospetti, segnala', 'tw tb tm') + txt(180, 209, 'al Servizio fitosanitario regionale', 'tw ts tm'));
+      return svg(o, S.xylella.etichetta);
+    }
+  };
+
+  // ================================================================ mal secco degli agrumi
+  S.mal_secco = {
+    passi: 5, etichetta: 'Il mal secco del limone entra da ferite provocate da grandine, gelo, vento, potatura e raccolta; il fungo raggiunge lo xilema e si diffonde in tutta la pianta; in primavera le nervature ingialliscono, le foglie cadono e i rami seccano; al taglio il legno è arancio-rosato e sui rami secchi compaiono puntini neri; si previene con piante sane, ferite disinfettate e potature in tempo asciutto',
+    svg: function () {
+      var o = '';
+      o += g('1', H.albero(96, 176, 1.9, 'agrume') + H.ferita(66, 132) + H.ferita(104, 120) + H.ferita(130, 138) +
+        txt(180, 22, 'entra dalle ferite', 'tb tm') + txt(180, 38, 'qualunque taglio o rottura è una porta aperta', 'ts tm') +
+        txt(268, 70, 'grandine, gelo, vento', 'tb tm') + txt(268, 84, 'potatura e raccolta', 'tb tm') + txt(268, 100, 'lavorazioni del terreno', 'ts tm') +
+        H.nuvola(268, 126, 1.1) + [[256, 142], [268, 146], [280, 142]].map(function (c) { return circ(c[0], c[1], 2.4, 'fW sN w1'); }).join('') +
+        txt(180, 206, 'e con tempo umido e coperto le spore arrivano alla ferita', 'ts tm'));
+      var tubo = function (x) { return rect(x, 58, 16, 106, 'fP o3 sP w1', 8); };
+      o += g('2', rect(100, 52, 160, 120, 'fA o3 sA w1', 10) + [118, 146, 174, 202, 230].map(tubo).join('') +
+        path('M126,150 C124,128 130,110 126,84', 'sS w2 nf') + path('M154,150 C158,126 150,104 156,82', 'sS w2 nf') + path('M182,150 C180,130 186,108 182,86', 'sS w2 nf') +
+        [[126, 144], [126, 112], [154, 140], [154, 104], [182, 138], [182, 96]].map(function (c) { return spora(c[0], c[1]); }).join('') +
+        H.ferita(110, 176) + arrow(108, 188, 120, 170, 'K') +
+        txt(180, 22, 'raggiunge lo xilema e si diffonde', 'tb tm') + txt(180, 38, 'i vasi portano il fungo in tutta la pianta', 'ts tm') +
+        txt(310, 100, 'tracheomicosi', 'tb tm') + txt(310, 113, '(fungo nei vasi)', 'ts tm') + line(268, 104, 240, 104, 'sN w1') +
+        txt(180, 196, 'Plenodomus tracheiphilus', 'tb tm') + txt(180, 210, 'i sintomi cambiano con il punto dell\'infezione', 'ts tm'));
+      var pan = function (px) { return rect(px, 52, 106, 112, 'fW sN w1', 12); };
+      o += g('3', txt(180, 22, 'i sintomi: soprattutto in primavera', 'tb tm') + pan(8) + pan(127) + pan(246) +
+        fogliaTop(20, 112, 82, 'fL3', -8) + line(24, 110, 98, 104, 'sY w4') + line(46, 108, 60, 90, 'sY w3') + line(66, 106, 84, 128, 'sY w3') + line(36, 109, 52, 130, 'sY w3') +
+        txt(61, 150, 'nervature gialle', 'tb tm') +
+        fogliaTop(150, 84, 36, 'fL3', 70) + fogliaTop(170, 70, 36, 'fL3', 110) + gm('3', 2, 0, 40, fogliaTop(190, 70, 30, 'fA', 60)) + txt(180, 150, 'foglie che cadono', 'tb tm') +
+        path('M262,150 C280,126 300,110 318,84', 'sA w3 nf') + path('M290,118 C300,112 306,100 312,92', 'sA w2 nf') + path('M274,138 C284,134 292,126 296,120', 'sA w2 nf') +
+        fogliaTop(296, 112, 18, 'fA', -50) + fogliaTop(306, 100, 16, 'fA', -80) + txt(299, 150, 'rami secchi', 'tb tm') +
+        txt(180, 190, 'poi tutta la pianta si dissecca', 'tb tm') + txt(180, 206, 'mal secco vuol dire «malattia secca»', 'ts tm'));
+      o += g('4', txt(180, 22, 'come si riconosce un ramo malato', 'tb tm') + rect(14, 50, 154, 116, 'fW sN w1', 12) + rect(184, 50, 162, 116, 'fW sN w1', 12) +
+        rect(26, 92, 130, 34, 'fY sA w2', 6) + rect(30, 102, 122, 14, 'fO o8', 5) + path('M34,109 L150,109', 'sK w2 nf') +
+        txt(91, 72, 'ramo tagliato', 'tb tm') + txt(91, 148, 'legno arancio-rosato', 'ts tm') + txt(91, 160, 'dentro, al taglio', 'ts tm') +
+        path('M198,138 C230,118 268,104 332,76', 'sA w4 nf') + [[222, 122], [240, 114], [262, 104], [284, 94], [304, 86], [320, 80], [254, 116], [276, 106]].map(function (c) { return circ(c[0], c[1] - 3, 2.2, 'fI sW w1'); }).join('') +
+        txt(265, 72, 'ramo secco', 'tb tm') + txt(265, 148, 'puntini neri (picnidi)', 'ts tm') + txt(265, 160, 'sul ramo seccato', 'ts tm') +
+        txt(180, 190, 'se sospetti il mal secco, taglia il ramo e guarda dentro', 'tb tm') + txt(180, 206, 'così si distingue anche da un danno da siccità', 'ts tm'));
+      var riga = function (y, t, t2) { return circ(26, y, 8, 'fL2') + spunta(26, y) + txt(44, y - 1, t, 'tb') + txt(44, y + 12, t2, 'ts'); };
+      o += g('5', txt(180, 22, 'come ci si difende', 'tb tm') +
+        riga(50, 'piante sane da vivaio certificato', 'e varietà più tolleranti') + riga(88, 'ferite disinfettate con rame', 'quando il clima favorisce l\'infezione') +
+        riga(126, 'frangivento e reti antigrandine', 'meno grandine e vento, meno ferite') + riga(164, 'non potare con pioggia o cielo coperto', 'le spore si diffondono con questo tempo') +
+        rect(20, 184, 320, 28, 'fK', 12) + txt(180, 195, 'rami malati: si tagliano e si bruciano', 'tw tb tm') + txt(180, 207, 'pianta molto malata: si toglie', 'tw ts tm'));
+      return svg(o, S.mal_secco.etichetta);
+    }
+  };
+
+  // ================================================================ gommosi e marciume del colletto (Phytophthora)
+  S.gommosi = {
+    passi: 5, etichetta: 'La gommosi e il marciume del colletto degli agrumi sono causati da Phytophthora, un organismo che vive nel terreno; attacca radici e colletto con un marciume, fa uscire gomma dal tronco e dai rami, secca la chioma e fa marcire i frutti; le piante giovani muoiono in fretta, quelle adulte vanno in declino lento; un portinnesto tollerante è la prevenzione più usata',
+    svg: function () {
+      var o = '';
+      var zoo = function (x, y) { return ell(x, y, 5, 2.8, 'fP') + line(x - 5, y, x - 11, y + 2, 'sP w1'); };
+      o += g('1', H.terra(120) + H.radici(180, 124, 1.9) + [[96, 142], [130, 168], [226, 150], [262, 176], [300, 140]].map(function (c, i) { return '<g class="deriva' + (i % 3 ? ' d' + (i % 3 + 1) : '') + '">' + zoo(c[0], c[1]) + '</g>'; }).join('') +
+        rect(176, 78, 8, 46, 'fA', 2) + ell(180, 62, 32, 18, 'fL2') +
+        txt(180, 22, 'un organismo che vive nel terreno', 'tb tm') + txt(180, 38, 'è un oomicete, come le peronospore', 'ts tm') +
+        txt(66, 133, 'zoospore: nuotano', 'ts tm') + txt(66, 144, 'nell\'acqua del terreno', 'ts tm') + line(100, 146, 106, 150, 'sN w1') + txt(180, 204, 'Phytophthora: attacca le radici più fini', 'tb tm'));
+      o += g('2', H.terra(114) + rect(166, 80, 28, 38, 'fA', 3) + rect(166, 98, 28, 20, 'fI o6', 3) + ell(180, 68, 36, 18, 'fL2') +
+        path('M180,122 C170,140 150,152 128,168 M180,122 C180,142 182,156 180,176 M180,122 C190,140 210,152 232,168', 'sA w3 nf') +
+        path('M128,168 l-10,6 M180,176 l-6,8 M232,168 l10,6', 'sI w3 nf') + H.ferita(172, 108) + H.ferita(190, 110) +
+        txt(180, 22, 'radici e colletto: il marciume', 'tb tm') + txt(180, 38, 'il colletto è la base del tronco, a livello del suolo', 'ts tm') +
+        txt(84, 104, 'colletto', 'tb tm') + line(112, 104, 164, 108, 'sN w1') + txt(278, 160, 'radici fini', 'tb tm') + txt(278, 173, 'marce e brune', 'ts tm') +
+        txt(180, 206, 'marciume radicale e del colletto (foot rot)', 'tb tm'));
+      var goc = function (x, y) { return goccia(x, y, 'fO'); };
+      o += g('3', rect(152, 34, 56, 150, 'fA', 6) + path('M152,70 C170,76 190,64 208,70', 'sI w1 nf') + rect(176, 90, 8, 40, 'fO o8', 3) + rect(168, 120, 6, 36, 'fO o8', 3) + rect(190, 108, 6, 30, 'fO o8', 3) +
+        goc(180, 134) + goc(171, 160) + goc(193, 142) +
+        txt(180, 22, 'sul tronco: la gommosi', 'tb tm') + txt(86, 98, 'gomma che esce', 'tb tm') + txt(86, 112, 'dalla corteccia', 'tb tm') + line(130, 100, 174, 104, 'sN w1') +
+        txt(280, 98, 'tronco e rami', 'tb tm') + txt(280, 112, 'colpiti dalla gomma', 'ts tm') + txt(180, 206, 'la corteccia si crepa e imbrunisce', 'tb tm'));
+      o += g('4', H.albero(100, 178, 1.7, 'agrume') + ell(82, 108, 22, 12, 'fY o8') + ell(120, 118, 18, 9, 'fY o8') +
+        circ(268, 120, 26, 'fO') + circ(268, 120, 26, 'nf sA w1') + ell(274, 124, 14, 12, 'fA') + path('M258,102 C262,96 270,96 274,100', 'sL2 w2 nf') +
+        txt(180, 22, 'chioma e frutti', 'tb tm') + txt(100, 52, 'foglie gialle,', 'tb tm') + txt(100, 66, 'chioma che dirada', 'ts tm') +
+        txt(268, 170, 'frutti con marciume bruno', 'tb tm') + txt(180, 206, 'a volte colpisce anche la chioma e i frutti', 'ts tm'));
+      o += g('5', txt(180, 22, 'giovani e adulte, e la prevenzione', 'tb tm') + rect(10, 34, 164, 128, 'fW sN w1', 12) + rect(186, 34, 164, 128, 'fW sN w1', 12) +
+        H.albero(60, 130, 0.9, 'agrume', false) + croce(108, 70, 8) + txt(92, 148, 'pianta giovane', 'tb tm') + txt(120, 124, 'muore in fretta', 'ts tm') +
+        H.albero(238, 134, 1.2, 'agrume') + txt(266, 148, 'pianta adulta', 'tb tm') + txt(300, 60, 'declino lento', 'ts tm') + txt(300, 72, 'e cronico', 'ts tm') +
+        rect(20, 172, 320, 42, 'fL2', 12) + txt(180, 190, 'portinnesto tollerante: la scelta più usata ed efficace', 'tw tb tm') + txt(180, 204, 'in quasi tutti i principali paesi produttori di agrumi', 'tw ts tm'));
+      return svg(o, S.gommosi.etichetta);
+    }
+  };
+
+  // ================================================================ nematodi
+  S.nematodi = {
+    passi: 5, etichetta: 'I nematodi galligeni (Meloidogyne) sono vermi microscopici del terreno: i giovani entrano nella radice vicino alla punta, camminano tra le cellule fino al cilindro dei vasi e trasformano le cellule in cellule giganti da cui si nutrono con lo stiletto; dopo 4-6 settimane la femmina depone le uova in una massa gelatinosa; sulle radici restano le galle e la pianta cresce meno e appassisce',
+    svg: function () {
+      var o = '';
+      var verme = function (x, y, rot, s) { var d = 'M-9,0 C-5,-4 -1,4 3,0 C6,-3 8,2 10,0'; return at(x, y, '<g transform="rotate(' + (rot || 0) + ') scale(' + (s || 1) + ')">' + path(d, 'sN w4 nf') + path(d, 'sW w2 nf') + '</g>'); };
+      var radice = rect(120, 40, 120, 124, 'fA o6 sA w2', 8) + path('M120,164 C120,196 150,206 180,206 C210,206 240,196 240,164Z', 'fA o6 sA w2') + path('M156,40 L204,40 L204,176 C204,190 192,196 180,196 C168,196 156,190 156,176Z', 'fL4 sL2 w1');
+      o += g('1', H.terra(70) + [[66, 150, 20], [120, 184, 80], [262, 156, 150], [300, 190, 40], [60, 196, 120]].map(function (c, i) { return '<g class="deriva' + (i % 3 ? ' d' + (i % 3 + 1) : '') + '">' + verme(c[0], c[1], c[2], 1.7) + '</g>'; }).join('') +
+        path('M180,70 C176,104 166,128 150,160 M180,70 C182,108 186,138 184,176 M180,70 C190,104 206,128 222,156', 'sA w3 nf') +
+        txt(180, 22, 'vermi microscopici del terreno', 'tb tm') + txt(180, 40, 'si muovono nell\'acqua tra i granelli di terra', 'ts tm') + txt(180, 60, 'nematodi galligeni (Meloidogyne)', 'ts tm') +
+        txt(180, 212, 'cercano le radici delle piante', 'tb tm'));
+      o += g('2', radice + verme(112, 168, -20, 1.8) + path('M122,164 C132,160 142,158 152,150', 'sT w2 nf tratti') + txt(180, 22, 'entrano vicino alla punta', 'tb tm') + txt(180, 36, 'poi camminano tra le cellule', 'ts tm') +
+        txt(52, 196, 'punta della radice', 'ts tm') + line(86, 194, 128, 198, 'sN w1') + txt(300, 100, 'cilindro dei vasi', 'tb tm') + txt(300, 114, 'è la loro meta', 'ts tm') + line(268, 104, 206, 104, 'sN w1'));
+      o += g('3', radice + path('M122,164 C132,160 142,158 152,150 C162,146 170,130 178,112', 'sT w2 nf tratti') +
+        ell(180, 112, 22, 16, 'fL3 sL2 w2') + ell(180, 112, 10, 7, 'fL2') + [[170, 108], [188, 104], [184, 118], [172, 118], [194, 114]].map(function (c) { return circ(c[0], c[1], 2, 'fS'); }).join('') +
+        verme(214, 130, 40, 1.8) + line(205, 123, 194, 116, 'sN w2') +
+        txt(180, 22, 'si fermano e si nutrono', 'tb tm') + txt(180, 36, 'trasformano le cellule in cellule giganti', 'ts tm') +
+        txt(66, 112, 'cellula gigante', 'tb tm') + line(106, 112, 156, 112, 'sN w1') + txt(298, 150, 'stiletto', 'tb tm') + txt(298, 163, '(la «cannuccia»)', 'ts tm') + line(262, 150, 214, 128, 'sN w1') +
+        txt(180, 212, 'la pianta nutre il nematode', 'tb tm'));
+      var galla = function (x, y) { return circ(x, y, 14, 'fA sA w2') + ell(x, y + 17, 11, 8, 'fY sY w1') + [[x - 6, y + 16], [x, y + 20], [x + 6, y + 16], [x + 2, y + 14]].map(function (c) { return circ(c[0], c[1], 2.4, 'fW'); }).join(''); };
+      o += g('4', path('M20,70 C60,76 90,80 120,84 C170,90 210,86 260,96 C290,102 320,108 346,120', 'sA w8 nf') + galla(100, 84) + galla(186, 90) + galla(268, 98) +
+        txt(180, 22, 'dopo 4-6 settimane', 'tb tm') + txt(180, 38, 'la femmina adulta depone le uova', 'ts tm') +
+        txt(100, 150, 'galle', 'tb tm') + txt(100, 163, 'sulla radice', 'ts tm') + txt(268, 150, 'massa di uova', 'tb tm') + txt(268, 163, 'gelatinosa', 'ts tm') + line(268, 138, 268, 126, 'sN w1') +
+        txt(180, 192, 'ogni ciclo moltiplica i nematodi', 'tb tm') + txt(180, 208, 'e le radici si riempiono di galle', 'ts tm'));
+      o += g('5', txt(180, 22, 'cosa si vede', 'tb tm') + rect(10, 34, 164, 150, 'fW sN w1', 12) + rect(186, 34, 164, 150, 'fW sN w1', 12) +
+        H.pianta(92, 112, 1.6) + path('M78,76 C70,84 68,92 70,100', 'sA w2 nf') + txt(92, 136, 'sopra', 'tb tm') + txt(92, 150, 'cresce meno, appassisce', 'ts tm') + txt(92, 164, 'e produce meno', 'ts tm') +
+        path('M268,56 C266,76 262,92 252,108 M268,56 C270,80 272,96 270,122 M268,56 C276,76 288,92 298,110', 'sA w3 nf') + [[255, 98], [270, 104], [292, 98]].map(function (c) { return circ(c[0], c[1], 5.5, 'fA sA w1'); }).join('') +
+        txt(268, 136, 'sotto', 'tb tm') + txt(268, 150, 'radici con galle', 'ts tm') + txt(268, 164, 'si scavano e si guardano', 'ts tm') +
+        txt(180, 206, 'senza guardare le radici la causa resta nascosta', 'ts tm'));
+      return svg(o, S.nematodi.etichetta);
+    }
+  };
+
   function P_albero(x, y, s) { return H.albero(x, y, s, 'frutteto'); }
   function P_frutto(x, y, r) { return H.frutto(x, y, r, 'fL3'); }
 })(typeof window !== 'undefined' ? window : this);

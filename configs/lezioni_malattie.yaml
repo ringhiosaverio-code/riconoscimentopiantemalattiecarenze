@@ -394,3 +394,222 @@ lezioni:
       - {titolo: "Diverse honeydew-consuming fungal communities associated with scale insects (PLoS ONE, 2013)", url: "https://doi.org/10.1371/journal.pone.0070316"}
       - {titolo: "General biology and current management approaches of soft scale pests (Journal of Integrated Pest Management, 2015)", url: "https://doi.org/10.1093/jipm/pmv016"}
       - {titolo: "Corso dell'app: Fumaggine", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- ruggini
+  - id: ruggini
+    gruppo: malattie
+    scena: ruggini
+    titolo: "Ruggini: pustole arancio che vivono solo su piante vive"
+    breve: "Come cresce una ruggine, perché il vento la diffonde, perché spesso servono due piante e come si riconosce."
+    chiavi: [ruggine, ruggini, pustole, polvere arancio, uredospore, urediniospore, melo, ginepro, fava, fagiolo, aglio, cipolla, porro, susino, fico, mais, Puccinia, Uromyces, Gymnosporangium, Tranzschelia, austori, parassita obbligato]
+    capitoli: [[funghi, "Ruggini"]]
+    passi:
+      - {titolo: "Vive solo su piante vive", testo: "Le ruggini sono parassiti obbligati: completano il ciclo soltanto su piante vive. I loro fili (ife) si fanno strada tra le cellule della foglia e mandano dentro le cellule piccoli organi, gli austori, da cui prendono il nutrimento."}
+      - {titolo: "Pustole sotto, macchie sopra", testo: "Dopo un po' si vedono le pustole: puntini o cuscinetti rilevati arancio, color ruggine o bruni, di solito sulla pagina inferiore della foglia. Sopra, in corrispondenza, compaiono macchie giallastre. Toccandole, la polvere di spore sporca le dita."}
+      - {titolo: "Il vento porta le spore", testo: "Le spore delle pustole (urediniospore) si staccano e il vento le porta sulle foglie vicine, e anche più lontano. Su ogni foglia infettata nascono nuove pustole: nella stessa stagione il ciclo di spore si ripete più volte."}
+      - {titolo: "Molte ruggini cambiano pianta", testo: "La maggior parte delle ruggini ha bisogno di due piante diverse per chiudere il ciclo. La ruggine del melo (Gymnosporangium) passa tra melo e ginepro; quella del susino e di altri Prunus (Tranzschelia) tra Prunus e anemone. A fine stagione si formano spore da riposo, le teliospore."}
+      - {titolo: "Come riconoscerle", testo: "Si guarda sotto la foglia: pustole arancio o brune e, sopra, macchie gialle. Ogni ruggine colpisce poche specie, quindi conta prima di tutto la pianta: fava, fagiolo, aglio e cipolla, susino, fico, mais e melo hanno ciascuno la loro. Se la pianta è un'altra, è un'altra ruggine."}
+    semplice:
+      - "La ruggine vive solo su piante vive, tra le cellule."
+      - "Pustole arancio sotto, macchie gialle sopra, polvere che sporca le dita."
+      - "Il vento porta le spore; spesso serve una seconda pianta per chiudere il ciclo."
+    ricorda:
+      - "Pustole arancio o brune, di solito sotto la foglia."
+      - "Ogni ruggine ha le sue piante: guarda prima di tutto la specie."
+      - "Molte ruggini passano da una specie all'altra (melo e ginepro; Prunus e anemone)."
+    attenzione:
+      - "La «ruggine bianca» delle crucifere (Albugo) non è una vera ruggine: è un oomicete, parente delle peronospore."
+      - "Il trasporto a grande distanza con il vento è documentato soprattutto per le ruggini dei cereali."
+    verifica:
+      - domanda: "Dove si formano di solito le pustole della ruggine?"
+        opzioni: ["Sotto la foglia, con macchie gialle sopra", "Solo sulle radici", "Sul tronco, come una muffa grigia"]
+        giusta: 0
+        perche: "Le pustole stanno di solito sulla pagina inferiore; sopra, in corrispondenza, compaiono macchie gialle."
+      - domanda: "Cosa serve a una ruggine per completare il suo ciclo?"
+        opzioni: ["Una pianta viva", "Terreno umido senza piante", "Residui di potatura"]
+        giusta: 0
+        perche: "Sono parassiti obbligati: crescono solo su piante vive."
+      - domanda: "Quali due piante servono alla ruggine del melo?"
+        opzioni: ["Melo e ginepro", "Melo e olivo", "Melo e pomodoro"]
+        giusta: 0
+        perche: "Il genere Gymnosporangium alterna il melo (stadio con gli aeci) e il ginepro (stadio con i teli)."
+    fonti:
+      - {titolo: "Amino acid uptake in rust fungi (Frontiers in Plant Science, 2015)", url: "https://doi.org/10.3389/fpls.2015.00040"}
+      - {titolo: "Deconstructing the evolutionary complexity between rust fungi and their plant hosts (Studies in Mycology, 2018)", url: "https://doi.org/10.1016/j.simyco.2018.02.002"}
+      - {titolo: "Gymnosporangium species on Malus: species delineation, diversity and host alternation (Persoonia, 2020)", url: "https://doi.org/10.3767/persoonia.2020.45.03"}
+      - {titolo: "Anemone coronaria infected by the rust Tranzschelia discolor (PLoS ONE, 2015)", url: "https://doi.org/10.1371/journal.pone.0118565"}
+      - {titolo: "Gene gain and loss in the white rust pathogen Albugo laibachii (PLoS Biology, 2011)", url: "https://doi.org/10.1371/journal.pbio.1001094"}
+      - {titolo: "Corso dell'app: Ruggini", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- Xylella
+  - id: xylella
+    gruppo: malattie
+    scena: xylella
+    titolo: "Xylella: un batterio nei vasi dell'olivo e l'insetto che lo porta"
+    breve: "Dove vive Xylella, come la porta la sputacchina, quando si diffonde e cosa si vede sull'olivo."
+    chiavi: [Xylella, Xylella fastidiosa, olivo, disseccamento rapido, sputacchina, Philaenus spumarius, vettore, xilema, quarantena, Salento, Puglia, batterio dei vasi]
+    capitoli: [[batteri_virus, "Batteri dei vasi: Xylella e greening"]]
+    schede: ["disease|inat:xylella_fastidiosa", "pest|inat:philaenus_spumarius"]
+    passi:
+      - {titolo: "Un batterio nei vasi del legno", testo: "Xylella fastidiosa è un batterio che vive solo nello xilema, i vasi che portano l'acqua dalle radici alle foglie. Dall'esterno non si vede: per esserne sicuri servono le analisi del laboratorio. In Italia fu trovata nell'autunno 2013 sugli olivi del Salento (Puglia)."}
+      - {titolo: "Lo porta la sputacchina", testo: "Da una pianta all'altra il batterio passa solo con insetti che si nutrono di linfa dello xilema. In Europa il principale è la sputacchina Philaenus spumarius, che si nutre su più di 500 specie di piante coltivate e selvatiche. Se punge una pianta infetta, il batterio resta nella sua bocca."}
+      - {titolo: "I giovani stanno sulle erbe", testo: "In primavera le forme giovani vivono sulle erbe, dentro una schiuma bianca. In Puglia sfalci e lavorazioni del terreno hanno ridotto molto i giovani; per gli adulti, invece, non ci sono ancora misure soddisfacenti."}
+      - {titolo: "Gli adulti portano il batterio", testo: "Gli adulti escono in tarda primavera e, nutrendosi su piante infette, prendono il batterio. In estate e autunno lo diffondono nell'oliveto, soprattutto passandolo da un olivo all'altro."}
+      - {titolo: "Cosa si vede e cosa fare", testo: "Le foglie si bruciano dall'apice e restano attaccate, rami e branche seccano e la chioma si secca a settori. Gravità e tempi cambiano con la varietà. Xylella è sotto quarantena: se la sospetti, segnalala al Servizio fitosanitario regionale, che decide gli interventi."}
+    semplice:
+      - "Un batterio vive nei vasi che portano l'acqua."
+      - "Lo porta da pianta a pianta la sputacchina, che succhia la linfa."
+      - "Foglie bruciate, rami secchi e chioma che secca a settori: è una malattia da quarantena."
+    ricorda:
+      - "Xylella vive solo nello xilema: dall'esterno non si vede."
+      - "Il vettore principale in Europa è la sputacchina (Philaenus spumarius)."
+      - "Sfalci e lavorazioni del terreno riducono i giovani; per gli adulti non c'è ancora una misura soddisfacente."
+    attenzione:
+      - "Foglie bruciate e rami secchi possono avere altre cause: solo il laboratorio conferma la Xylella."
+      - "Zone delimitate, trattamenti ed estirpazioni li decide il Servizio fitosanitario: la lezione spiega il perché, non dà ricette."
+    verifica:
+      - domanda: "Dove vive Xylella fastidiosa nella pianta?"
+        opzioni: ["Nei vasi che portano l'acqua (xilema)", "Sulla pagina inferiore delle foglie", "Solo nei frutti"]
+        giusta: 0
+        perche: "È un batterio dello xilema: vive solo nei vasi del legno."
+      - domanda: "Chi porta il batterio da una pianta all'altra?"
+        opzioni: ["Insetti che si nutrono di linfa dello xilema, come la sputacchina", "Il vento e la pioggia", "Solo gli attrezzi di potatura"]
+        giusta: 0
+        perche: "Il passaggio da pianta a pianta avviene solo con insetti che si nutrono di linfa dello xilema."
+      - domanda: "Quale misura riduce molto le forme giovani della sputacchina?"
+        opzioni: ["Sfalcio o lavorazione del terreno", "Una potatura più severa", "Più concime azotato"]
+        giusta: 0
+        perche: "In Puglia sfalci e lavorazioni del terreno hanno ridotto molto le forme giovani, che vivono sulle erbe."
+    fonti:
+      - {titolo: "Isolation and pathogenicity of Xylella fastidiosa associated to the olive quick decline syndrome in southern Italy (Scientific Reports, 2017)", url: "https://doi.org/10.1038/s41598-017-17957-z"}
+      - {titolo: "Dispersal of Philaenus spumarius, a vector of Xylella fastidiosa, in olive grove and meadow agroecosystems (Environmental Entomology, 2021)", url: "https://doi.org/10.1093/ee/nvaa140"}
+      - {titolo: "Scheda dell'app: Xylella fastidiosa e sputacchina", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- mal secco
+  - id: mal_secco
+    gruppo: malattie
+    scena: mal_secco
+    titolo: "Mal secco degli agrumi: il fungo che sale nei vasi del limone"
+    breve: "Come entra, cosa fa nei vasi, quali segni si vedono sul ramo e come si previene."
+    chiavi: [mal secco, limone, agrumi, Plenodomus tracheiphilus, Phoma tracheiphila, tracheomicosi, rami secchi, legno arancio, picnidi, rame, potatura, grandine, gelo, bergamotto, cedro, chinotto, Calabria, Sicilia]
+    capitoli: [[funghi, "Funghi del legno e dei vasi"], [agrumi, "Cosa controllare nell'agrumeto"]]
+    schede: ["disease|eppo:DEUTTR"]
+    passi:
+      - {titolo: "Entra dalle ferite", testo: "Il mal secco, causato dal fungo Plenodomus tracheiphilus, entra dalle ferite: grandine, gelo e vento, potatura, raccolta e lavorazioni del terreno. Colpisce soprattutto il limone, ma anche cedro, bergamotto, chinotto, lime e altri agrumi."}
+      - {titolo: "Sale nei vasi", testo: "Dalla ferita il fungo raggiunge lo xilema e si diffonde in tutta la pianta: è una malattia dei vasi (tracheomicosi). I sintomi cambiano con il punto dell'infezione. Può anche restare per mesi nel terreno, con residui di foglie e legno, e infettare radici ferite."}
+      - {titolo: "I sintomi della primavera", testo: "La forma più comune compare in primavera: le nervature ingialliscono e i germogli seccano, poi le foglie cadono e seccano rami e branche; alla fine muore tutta la pianta. «Mal secco» vuol dire «malattia secca»."}
+      - {titolo: "Come si riconosce un ramo malato", testo: "Tagliando un ramo malato, il legno dentro ha una colorazione arancio-rossastra. Sui rami secchi compaiono puntini neri: sono i picnidi, corpi del fungo con le spore. Da lì spore e micelio possono infettare altre piante, soprattutto con tempo umido."}
+      - {titolo: "Come ci si difende", testo: "Si previene: piante sane da vivaio certificato e varietà tolleranti; ferite disinfettate con rame quando il clima favorisce l'infezione; frangivento e reti antigrandine; niente potatura con pioggia o cielo coperto. I rami malati si tagliano e si bruciano; se la pianta è molto malata si toglie."}
+    semplice:
+      - "Entra da una ferita e sale nei vasi."
+      - "In primavera: nervature gialle, foglie che cadono, rami secchi."
+      - "Al taglio, legno arancio-rosato dentro."
+    ricorda:
+      - "Soprattutto limone, ma anche cedro, bergamotto, chinotto e lime."
+      - "Le ferite sono porte aperte: dopo grandine e gelo si disinfettano."
+      - "Non si pota con pioggia o cielo coperto."
+    attenzione:
+      - "Finora nessuna varietà di limone ha una tolleranza sufficiente con una buona produzione: la difesa resta preventiva."
+      - "Il rame è il prodotto più usato e di solito servono più interventi; dosi e limiti sono quelli dell'etichetta e del Disciplinare."
+    verifica:
+      - domanda: "Da dove entra il fungo del mal secco?"
+        opzioni: ["Da ferite (grandine, gelo, potatura, raccolta)", "Dai frutti maturi", "Dai fiori"]
+        giusta: 0
+        perche: "Entra dalle ferite causate dal clima e dai lavori in campagna, poi sale nei vasi."
+      - domanda: "Cosa si vede tagliando un ramo malato?"
+        opzioni: ["Legno arancio-rossastro dentro", "Legno bianco e asciutto", "Un marciume molle e puzzolente"]
+        giusta: 0
+        perche: "La colorazione arancio-rossastra del legno è tipica del mal secco."
+      - domanda: "Quando è meglio non potare il limone?"
+        opzioni: ["Con pioggia o cielo coperto", "Con sole e tempo asciutto", "In pieno inverno senza vento"]
+        giusta: 0
+        perche: "Con pioggia o cielo coperto le spore si producono e si diffondono di più e le ferite si infettano."
+    fonti:
+      - {titolo: "A new strategy to improve management of citrus mal secco disease using Bacillus amyloliquefaciens (Plants, 2022)", url: "https://doi.org/10.3390/plants11030446"}
+      - {titolo: "A super absorbent polymer containing copper to control Plenodomus tracheiphilus (Frontiers in Microbiology, 2022)", url: "https://doi.org/10.3389/fmicb.2022.987056"}
+      - {titolo: "Biotechnological approaches for genetic improvement of lemon against mal secco disease (Plants, 2021)", url: "https://doi.org/10.3390/plants10051002"}
+      - {titolo: "Corso dell'app: Funghi del legno e dei vasi; Cosa controllare nell'agrumeto", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- gommosi e marciume del colletto
+  - id: gommosi
+    gruppo: malattie
+    scena: gommosi
+    titolo: "Gommosi e marciume del colletto degli agrumi (Phytophthora)"
+    breve: "Un organismo del terreno che attacca radici, colletto, tronco e frutti: cosa si vede e come ci si difende."
+    chiavi: [gommosi, marciume del colletto, Phytophthora, agrumi, limone, arancio, colletto, radici, gomma, portinnesto, ristagno, marciume bruno, oomicete]
+    capitoli: [[agrumi, "Cosa controllare nell'agrumeto"], [agrumi, "L'anno nell'agrumeto: cosa guardare fase per fase"]]
+    schede: []
+    passi:
+      - {titolo: "Vive nel terreno", testo: "La gommosi e il marciume del colletto degli agrumi sono causati da Phytophthora, un oomicete (parente delle peronospore) che vive nel terreno. Attacca soprattutto le radici fini, quelle che assorbono l'acqua."}
+      - {titolo: "Radici e colletto", testo: "Il colletto è la base del tronco, a livello del suolo. Lì e sulle radici si forma un marciume: le radici fini diventano brune e marce. Secondo il corso dell'agrumeto, i ristagni d'acqua al colletto peggiorano il problema."}
+      - {titolo: "Sul tronco: la gommosi", testo: "Sul tronco e sui rami la corteccia lascia uscire gomma: è la gommosi. La gomma è il segno più evidente, ma il marciume sta anche sotto, al colletto e sulle radici."}
+      - {titolo: "Chioma e frutti", testo: "Con le radici malate la chioma si ammala: le foglie ingialliscono a partire dalle nervature, cadono e la chioma dirada. Sui frutti può comparire un marciume bruno."}
+      - {titolo: "Giovani, adulte, prevenzione", testo: "Nelle piante giovani gommosi e marciume radicale portano spesso a una morte rapida; in quelle adulte il declino è lento e cronico. In quasi tutti i principali paesi produttori la scelta più usata ed efficace è il portinnesto tollerante."}
+    semplice:
+      - "Un organismo del terreno attacca radici e colletto."
+      - "Dal tronco esce gomma; le foglie ingialliscono e cadono."
+      - "Nelle piante giovani muore in fretta; il portinnesto tollerante è la prevenzione."
+    ricorda:
+      - "Marciume al colletto e gomma sul tronco: pensa a Phytophthora."
+      - "I ristagni d'acqua aggravano il marciume del colletto."
+      - "Il portinnesto tollerante è la difesa più usata ed efficace."
+    attenzione:
+      - "Mal secco e gommosi si vedono entrambi nella stagione fredda: il mal secco secca i rami dall'apice, la gommosi parte dal colletto."
+      - "La lezione spiega il meccanismo: prodotti e dosi sono quelli del Disciplinare e dell'etichetta."
+    verifica:
+      - domanda: "Qual è la prevenzione più usata contro la gommosi e il marciume del colletto?"
+        opzioni: ["Il portinnesto tollerante", "Irrigare di più", "Potare più severamente"]
+        giusta: 0
+        perche: "In quasi tutti i principali paesi produttori di agrumi il portinnesto tollerante è la scelta più usata ed efficace."
+      - domanda: "Cosa succede di solito alle piante giovani colpite?"
+        opzioni: ["Muoiono in fretta", "Guariscono da sole", "Fanno più frutti"]
+        giusta: 0
+        perche: "Nelle piante giovani gommosi e marciume radicale portano spesso a una morte rapida; nelle adulte il declino è lento."
+    fonti:
+      - {titolo: "Phytophthora inundata: a new root pathogen of citrus in Europe and the Mediterranean region (Plants, 2025)", url: "https://doi.org/10.3390/plants14091333"}
+      - {titolo: "Corso dell'app: Cosa controllare nell'agrumeto; L'anno nell'agrumeto", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- nematodi
+  - id: nematodi
+    gruppo: malattie
+    scena: nematodi
+    titolo: "Nematodi galligeni: i vermi che fanno le galle sulle radici"
+    breve: "Come entrano nella radice, come si nutrono, come si moltiplicano e cosa si vede sopra e sotto."
+    chiavi: [nematodi, nematodi galligeni, Meloidogyne, galle, radici, cellule giganti, stiletto, pomodoro, orticole, terreno, appassimento, nodosità]
+    capitoli: [[batteri_virus, "Nematodi"]]
+    schede: ["disease|agml_potato:Nematode"]
+    passi:
+      - {titolo: "Vermi microscopici del terreno", testo: "I nematodi galligeni (Meloidogyne) sono vermi microscopici che vivono nel terreno, nell'acqua tra i granelli. Per completare il ciclo devono nutrirsi di una pianta ospite: cercano le radici."}
+      - {titolo: "Entrano dalla punta", testo: "I giovani, detti di seconda età, entrano nella radice vicino alla punta e camminano tra le cellule fino al cilindro dei vasi, al centro della radice."}
+      - {titolo: "Cellule giganti", testo: "Lì trasformano alcune cellule in «cellule giganti» con molti nuclei. Il nematode si ferma e si nutre con lo stiletto, una specie di cannuccia: sono le cellule della pianta a fornirgli acqua e nutrienti."}
+      - {titolo: "Galle e uova", testo: "Dopo circa 4-6 settimane dall'infezione la femmina adulta, a forma di pera, depone le uova in una massa gelatinosa sulla superficie o sotto la superficie della radice. Intorno si formano le galle, cioè le nodosità sulla radice."}
+      - {titolo: "Cosa si vede", testo: "Con le radici danneggiate la pianta usa male l'acqua, assorbe meno nutrienti e fa meno fotosintesi: cresce meno, appassisce e produce meno. Sopra si vede solo lo stento; la causa si trova scavando e guardando le radici."}
+    semplice:
+      - "Vermi microscopici entrano nelle radici."
+      - "Le cellule diventano giganti e li nutrono."
+      - "Sulle radici restano le galle; sopra la pianta cresce meno e appassisce."
+    ricorda:
+      - "Galle sulle radici: pensa ai nematodi galligeni."
+      - "Lo stento sopra si confonde con carenze o siccità: guarda le radici."
+      - "La femmina depone le uova in una massa gelatinosa sulla radice."
+    attenzione:
+      - "Esistono altri nematodi (a cisti, delle lesioni radicali) che attaccano la radice in modo diverso: la lezione descrive i galligeni."
+      - "Rotazioni, piante resistenti e prodotti consentiti dipendono da coltura e Disciplinare: qui si spiega il meccanismo."
+    verifica:
+      - domanda: "Dove entrano nella radice i giovani nematodi galligeni?"
+        opzioni: ["Vicino alla punta", "Dal colletto", "Dalle foglie"]
+        giusta: 0
+        perche: "I giovani di seconda età entrano vicino alla punta della radice e vanno al cilindro dei vasi."
+      - domanda: "Cosa si vede sulle radici attaccate?"
+        opzioni: ["Galle (nodosità)", "Polvere arancio", "Muffa grigia"]
+        giusta: 0
+        perche: "Attorno ai nematodi la radice forma galle."
+      - domanda: "Quanto passa circa dall'infezione alla deposizione delle uova?"
+        opzioni: ["4-6 settimane", "Poche ore", "Più di un anno"]
+        giusta: 0
+        perche: "Circa 4-6 settimane dopo l'infezione la femmina depone le uova in una massa gelatinosa."
+    fonti:
+      - {titolo: "Plant immune responses to parasitic nematodes (Frontiers in Plant Science, 2019)", url: "https://doi.org/10.3389/fpls.2019.01165"}
+      - {titolo: "Nematicidal volatiles from Bacillus atrophaeus promote growth in tomato against Meloidogyne incognita (International Journal of Molecular Sciences, 2021)", url: "https://doi.org/10.3390/ijms22095049"}
+      - {titolo: "Metagenomic insights into endophytes and infection by the root-knot nematode in tomato roots (Scientific Reports, 2015)", url: "https://doi.org/10.1038/srep17087"}
+      - {titolo: "Corso dell'app: Nematodi", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}

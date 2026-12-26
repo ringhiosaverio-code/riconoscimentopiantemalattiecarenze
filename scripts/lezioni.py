@@ -134,9 +134,9 @@ def collega_corsi(lz, corsi):
     extra = list(lz.get("classi", []))
     for k in schede + extra:
         assert k in corsi["classi"], (lz["id"], "classe che non c'è nei corsi", k)
-    # con «schede» o «classi» valgono solo quelle (un capitolo può contenere malattie con cicli diversi);
-    # altrimenti la lezione riguarda tutte le classi dei suoi capitoli
-    return capitoli, schede, list(dict.fromkeys(schede + extra)) if (schede or extra) else list(dict.fromkeys(classi))
+    # se la lezione ha «schede» o «classi» (anche vuote) valgono solo quelle (un capitolo può contenere malattie con cicli
+    # diversi); altrimenti la lezione riguarda tutte le classi dei suoi capitoli
+    return capitoli, schede, list(dict.fromkeys(schede + extra)) if ("schede" in lz or "classi" in lz) else list(dict.fromkeys(classi))
 
 
 def bilancia_risposte(lezioni):
