@@ -1,7 +1,7 @@
 {
 "fonte": "EU Pesticides Database, sostanze attive (Commissione europea, DG SANTE)",
 "url": "https://ec.europa.eu/food/plant/pesticides/eu-pesticides-database/start/screen/active-substances",
-"scaricato": "2026-11-26",
+"scaricato": "2026-12-26",
 "sostanze": {
 "(3E)-dec-3-en-2-one": {
 "stato": "Pending",
@@ -1555,12 +1555,12 @@
 },
 "Amidosulfuron": {
 "stato": "Approved",
-"approvazione": "01/01/2009",
-"scadenza": "31/08/2027",
+"approvazione": "01/02/2027",
+"scadenza": "31/01/2042",
 "candidata_sostituzione": false,
 "basso_rischio": false,
 "base": false,
-"regolamenti": "Reg. (EU) 2023/2592; Reg. (EU) 2025/787; Reg. (EU) 2026/2348; Reg. (EU) No 540/2011",
+"regolamenti": "Reg (EU) 2026/2795; Reg. (EU) 2023/2592; Reg. (EU) 2025/787; Reg. (EU) 2026/2348; Reg. (EU) No 540/2011",
 "id": 330
 },
 "Amino acids: gamma aminobutyric acid": {
@@ -1880,7 +1880,7 @@
 "candidata_sostituzione": false,
 "basso_rischio": false,
 "base": false,
-"regolamenti": "",
+"regolamenti": "Reg. (EU) 2024/425",
 "id": 415
 },
 "Atrazine": {
@@ -1926,11 +1926,11 @@
 "Azadirachtin (Margosa extract)": {
 "stato": "Approved",
 "approvazione": "01/06/2011",
-"scadenza": "31/01/2027",
+"scadenza": "31/05/2029",
 "candidata_sostituzione": false,
 "basso_rischio": false,
 "base": false,
-"regolamenti": "2011/44/EU; Reg. (EU) 2020/1293; Reg. (EU) 2024/1206; Reg. (EU) No 540/2011",
+"regolamenti": "2011/44/EU; Reg. (EU) 2020/1293; Reg. (EU) 2024/1206; Reg. (EU) 2026/2781; Reg. (EU) No 540/2011",
 "id": 420
 },
 "Azafenidin": {
@@ -3196,17 +3196,17 @@
 "Bupirimate": {
 "stato": "Approved",
 "approvazione": "01/06/2011",
-"scadenza": "31/01/2027",
+"scadenza": "31/05/2030",
 "candidata_sostituzione": false,
 "basso_rischio": false,
 "base": false,
-"regolamenti": "2011/25/EU; Reg. (EU) 2018/155; Reg. (EU) 2024/1206; Reg. (EU) No 540/2011",
+"regolamenti": "2011/25/EU; Reg. (EU) 2018/155; Reg. (EU) 2024/1206; Reg. (EU) 2026/2781; Reg. (EU) No 540/2011",
 "id": 485
 },
 "Buprofezin": {
-"stato": "Approved",
+"stato": "Not approved",
 "approvazione": "01/02/2011",
-"scadenza": "15/03/2027",
+"scadenza": "02/12/2026",
 "candidata_sostituzione": false,
 "basso_rischio": false,
 "base": false,
@@ -3280,7 +3280,7 @@
 "candidata_sostituzione": false,
 "basso_rischio": true,
 "base": false,
-"regolamenti": "Reg. (EU) 2015/543",
+"regolamenti": "Decision (EU) 2026/2639; Reg. (EU) 2015/543",
 "id": 1185
 },
 "Cadusafos (aka ebufos)": {
@@ -5676,11 +5676,11 @@
 "Dithianon": {
 "stato": "Approved",
 "approvazione": "01/06/2011",
-"scadenza": "31/01/2027",
+"scadenza": "30/11/2030",
 "candidata_sostituzione": false,
 "basso_rischio": false,
 "base": false,
-"regolamenti": "2011/41/EU; Reg. (EU) 2024/1206; Reg. (EU) No 540/2011",
+"regolamenti": "2011/41/EU; Reg. (EU) 2024/1206; Reg. (EU) 2026/2781; Reg. (EU) No 540/2011",
 "id": 691
 },
 "Dithiopyr": {
@@ -6720,7 +6720,7 @@
 "candidata_sostituzione": false,
 "basso_rischio": true,
 "base": false,
-"regolamenti": "Reg. (EU) 2015/1166; Reg. (EU) No 540/2011",
+"regolamenti": "Decision (EU) 2026/2639; Reg. (EU) 2015/1166; Reg. (EU) No 540/2011",
 "id": 23
 },
 "Ferric pyrophosphate": {
@@ -7096,11 +7096,11 @@
 "Fluoxastrobin": {
 "stato": "Approved",
 "approvazione": "01/08/2008",
-"scadenza": "31/01/2027",
+"scadenza": "15/04/2028",
 "candidata_sostituzione": false,
 "basso_rischio": false,
 "base": false,
-"regolamenti": "08/44/EC; Reg. (EU) 2020/869; Reg. (EU) 2021/745; Reg. (EU) 2022/708; Reg. (EU) 2023/918; Reg. (EU) 2025/787; Reg. (EU) 540/2011",
+"regolamenti": "08/44/EC; Reg. (EU) 2020/869; Reg. (EU) 2021/745; Reg. (EU) 2022/708; Reg. (EU) 2023/918; Reg. (EU) 2025/787; Reg. (EU) 2026/2781; Reg. (EU) 540/2011",
 "id": 726
 },
 "Flupoxam": {
@@ -7363,6 +7363,16 @@
 "regolamenti": "2002/2076",
 "id": 749
 },
+"Fortibiom": {
+"stato": "Pending",
+"approvazione": null,
+"scadenza": null,
+"candidata_sostituzione": false,
+"basso_rischio": false,
+"base": false,
+"regolamenti": "",
+"id": 1580
+},
 "Fosamine": {
 "stato": "Not approved",
 "approvazione": null,
@@ -7386,11 +7396,11 @@
 "Fosthiazate": {
 "stato": "Approved",
 "approvazione": "01/01/2004",
-"scadenza": "31/01/2027",
+"scadenza": "15/04/2029",
 "candidata_sostituzione": false,
 "basso_rischio": false,
 "base": false,
-"regolamenti": "Reg. (EU) 2020/1511; Reg. (EU) 2021/1449; Reg. (EU) 2022/1480; Reg. (EU) 2023/1757; Reg. (EU) No 540/2011; Reg. (EU) No 823/2012",
+"regolamenti": "Reg. (EU) 2026/2781; Reg. (EU) 2020/1511; Reg. (EU) 2021/1449; Reg. (EU) 2022/1480; Reg. (EU) 2023/1757; Reg. (EU) No 540/2011; Reg. (EU) No 823/2012",
 "id": 752
 },
 "Fosthietan": {
@@ -7826,11 +7836,11 @@
 "Hexythiazox": {
 "stato": "Approved",
 "approvazione": "01/06/2011",
-"scadenza": "31/01/2027",
+"scadenza": "15/01/2029",
 "candidata_sostituzione": false,
 "basso_rischio": false,
 "base": false,
-"regolamenti": "2011/46/EU; Reg. (EU) 2024/1206; Reg. (EU) No 540/2011",
+"regolamenti": "2011/46/EU; Reg. (EU) 2024/1206; Reg. (EU) 2026/2781; Reg. (EU) No 540/2011",
 "id": 130
 },
 "Hydramethylnon": {
@@ -8210,7 +8220,7 @@
 "candidata_sostituzione": false,
 "basso_rischio": true,
 "base": false,
-"regolamenti": "Reg. (EU) 2015/306; Reg. (EU) No 540/2011",
+"regolamenti": "Decision (EU) 2026/2639; Reg. (EU) 2015/306; Reg. (EU) No 540/2011",
 "id": 938
 },
 "Isazofos": {
@@ -8376,11 +8386,11 @@
 "Isoxaben": {
 "stato": "Approved",
 "approvazione": "01/06/2011",
-"scadenza": "31/01/2027",
+"scadenza": "30/11/2030",
 "candidata_sostituzione": false,
 "basso_rischio": false,
 "base": false,
-"regolamenti": "2011/32/EU; Reg. (EU) 2024/1206; Reg. (EU) No 540/2011",
+"regolamenti": "2011/32/EU; Reg. (EU) 2024/1206; Reg. (EU) 2026/2781; Reg. (EU) No 540/2011",
 "id": 248
 },
 "Isoxaflutole": {
@@ -8676,11 +8686,11 @@
 "Lime sulphur (calcium polysulphid)": {
 "stato": "Approved",
 "approvazione": "01/06/2011",
-"scadenza": "31/01/2027",
+"scadenza": "31/05/2030",
 "candidata_sostituzione": false,
 "basso_rischio": false,
 "base": false,
-"regolamenti": "2011/43/EU; Reg. (EU) 2024/1206; Reg. (EU) No 540/2011",
+"regolamenti": "2011/43/EU; Reg. (EU) 2024/1206; Reg. (EU) 2026/2781; Reg. (EU) No 540/2011",
 "id": 269
 },
 "Limestone": {
@@ -10546,11 +10556,11 @@
 "Pendimethalin": {
 "stato": "Approved",
 "approvazione": "01/09/2017",
-"scadenza": "15/01/2027",
+"scadenza": "30/11/2030",
 "candidata_sostituzione": true,
 "basso_rischio": false,
 "base": false,
-"regolamenti": "Reg. (EU) 2017/1114; Reg. (EU) 2019/724; Reg. (EU) 2020/2007; Reg. (EU) 2024/2221; Reg. (EU) No 540/2011",
+"regolamenti": "Reg. (EU) 2017/1114; Reg. (EU) 2019/724; Reg. (EU) 2020/2007; Reg. (EU) 2024/2221; Reg. (EU) 2026/2781; Reg. (EU) No 540/2011",
 "id": 961
 },
 "Penflufen": {
@@ -10650,7 +10660,7 @@
 "candidata_sostituzione": false,
 "basso_rischio": true,
 "base": false,
-"regolamenti": "Reg. (EU) 2015/1176; Reg. (EU) No 540/2011",
+"regolamenti": "Decision (EU) 2026/2639; Reg. (EU) 2015/1176; Reg. (EU) No 540/2011",
 "id": 1187
 },
 "Pepper dust extraction residue (PDER)": {
@@ -11026,11 +11036,11 @@
 "Pirimiphos-methyl": {
 "stato": "Approved",
 "approvazione": "01/10/2007",
-"scadenza": "31/01/2027",
+"scadenza": "15/07/2028",
 "candidata_sostituzione": false,
 "basso_rischio": false,
 "base": false,
-"regolamenti": "Reg. (EU) 2020/869; Reg. (EU) 2021/745; Reg. (EU) 2022/708; Reg. (EU) 2023/918; Reg. (EU) 2025/787; Reg. (EU) No 540/2011",
+"regolamenti": "Reg. (EU) 2026/2781; Reg. (EU) 2020/869; Reg. (EU) 2021/745; Reg. (EU) 2022/708; Reg. (EU) 2023/918; Reg. (EU) 2025/787; Reg. (EU) No 540/2011",
 "id": 294
 },
 "Plant oils / Blackcurrant bud oil": {
@@ -11476,11 +11486,11 @@
 "Propamocarb": {
 "stato": "Approved",
 "approvazione": "01/10/2007",
-"scadenza": "31/01/2027",
+"scadenza": "15/07/2028",
 "candidata_sostituzione": false,
 "basso_rischio": false,
 "base": false,
-"regolamenti": "Reg. (EU) 2020/869; Reg. (EU) 2021/745; Reg. (EU) 2022/708; Reg. (EU) 2023/918; Reg. (EU) 2025/787; Reg. (EU) No 540/2011",
+"regolamenti": "Reg. (EU) 2020/869; Reg. (EU) 2021/745; Reg. (EU) 2022/708; Reg. (EU) 2023/918; Reg. (EU) 2025/787; Reg. (EU) 2026/2781; Reg. (EU) No 540/2011",
 "id": 67
 },
 "Propanil": {
@@ -11666,11 +11676,11 @@
 "Prosulfocarb": {
 "stato": "Approved",
 "approvazione": "01/11/2009",
-"scadenza": "31/01/2027",
+"scadenza": "15/03/2029",
 "candidata_sostituzione": false,
 "basso_rischio": false,
 "base": false,
-"regolamenti": "Reg. (EU) 2020/1511; Reg. (EU) 2021/1449; Reg. (EU) 2022/1480; Reg. (EU) 2023/1757; Reg. (EU) No 540/2011",
+"regolamenti": "Reg. (EU) 2020/1511; Reg. (EU) 2021/1449; Reg. (EU) 2022/1480; Reg. (EU) 2023/1757; Reg. (EU) 2026/2781; Reg. (EU) No 540/2011",
 "id": 711
 },
 "Prosulfuron": {
@@ -12626,11 +12636,11 @@
 "Sodium 5-nitroguaiacolate": {
 "stato": "Approved",
 "approvazione": "01/11/2009",
-"scadenza": "31/01/2027",
+"scadenza": "31/05/2029",
 "candidata_sostituzione": false,
 "basso_rischio": false,
 "base": false,
-"regolamenti": "2009/11; Reg. (EU) 2022/1480; Reg. (EU) 2023/1757; Reg. (EU) No 540/2011",
+"regolamenti": "2009/11; Reg. (EU) 2022/1480; Reg. (EU) 2023/1757; Reg. (EU) 2026/2781; Reg. (EU) No 540/2011",
 "id": 860
 },
 "Sodium aluminium silicate": {
@@ -12826,21 +12836,21 @@
 "Sodium o-nitrophenolate": {
 "stato": "Approved",
 "approvazione": "01/11/2009",
-"scadenza": "31/01/2027",
+"scadenza": "31/05/2029",
 "candidata_sostituzione": false,
 "basso_rischio": false,
 "base": false,
-"regolamenti": "2009/11; Reg. (EU) 2022/1480; Reg. (EU) 2023/1757; Reg. (EU) No 540/2011",
+"regolamenti": "2009/11; Reg. (EU) 2022/1480; Reg. (EU) 2023/1757; Reg. (EU) 2026/2781; Reg. (EU) No 540/2011",
 "id": 1155
 },
 "Sodium p-nitrophenolate": {
 "stato": "Approved",
 "approvazione": "01/11/2009",
-"scadenza": "31/01/2027",
+"scadenza": "31/05/2029",
 "candidata_sostituzione": false,
 "basso_rischio": false,
 "base": false,
-"regolamenti": "2009/11; Reg. (EU) 2022/1480; Reg. (EU) 2023/1757; Reg. (EU) No 540/2011",
+"regolamenti": "2009/11; Reg. (EU) 2022/1480; Reg. (EU) 2023/1757; Reg. (EU) 2026/2781; Reg. (EU) No 540/2011",
 "id": 1157
 },
 "Sodium p-t-amylphenate": {
@@ -13186,11 +13196,11 @@
 "Sulfuryl fluoride": {
 "stato": "Approved",
 "approvazione": "01/11/2010",
-"scadenza": "31/01/2027",
+"scadenza": "15/01/2029",
 "candidata_sostituzione": false,
 "basso_rischio": false,
 "base": false,
-"regolamenti": "2010/38/EU; Reg. (EU) 2017/270; Reg. (EU) 2018/184; Reg. (EU) 2023/1757; Reg. (EU) 540/2011",
+"regolamenti": "2010/38/EU; Reg. (EU) 2017/270; Reg. (EU) 2018/184; Reg. (EU) 2023/1757; Reg. (EU) 2026/2781; Reg. (EU) 540/2011",
 "id": 1180
 },
 "Sulphur": {
@@ -13336,21 +13346,21 @@
 "Tebufenozide": {
 "stato": "Approved",
 "approvazione": "01/06/2011",
-"scadenza": "31/01/2027",
+"scadenza": "15/03/2029",
 "candidata_sostituzione": false,
 "basso_rischio": false,
 "base": false,
-"regolamenti": "2011/60/EU; Reg. (EU) 2024/1206; Reg. (EU) No 540/2011",
+"regolamenti": "2011/60/EU; Reg. (EU) 2024/1206; Reg. (EU) 2026/2781; Reg. (EU) No 540/2011",
 "id": 780
 },
 "Tebufenpyrad": {
 "stato": "Approved",
 "approvazione": "01/11/2009",
-"scadenza": "31/01/2027",
+"scadenza": "31/05/2027",
 "candidata_sostituzione": true,
 "basso_rischio": false,
 "base": false,
-"regolamenti": "2009/11; Reg. (EU) 2022/1480; Reg. (EU) 2023/1757; Reg. (EU) No 540/2011",
+"regolamenti": "2009/11; Reg. (EU) 2022/1480; Reg. (EU) 2023/1757; Reg. (EU) 2026/2781; Reg. (EU) No 540/2011",
 "id": 1374
 },
 "Tebutam (aka butam)": {
@@ -14220,7 +14230,7 @@
 "candidata_sostituzione": false,
 "basso_rischio": true,
 "base": false,
-"regolamenti": "Reg. (EU) 2016/951; Reg. (EU) No 540/2011",
+"regolamenti": "Decision (EUà 2026/2639; Reg. (EU) 2016/951; Reg. (EU) No 540/2011",
 "id": 1205
 },
 "Trichoderma gamsii (formerly T. viride) strain ICC080": {
@@ -14234,13 +14244,13 @@
 "id": 168
 },
 "Trichoderma harzianum T78": {
-"stato": "Pending",
-"approvazione": null,
-"scadenza": null,
+"stato": "Approved",
+"approvazione": "03/01/2027",
+"scadenza": "03/01/2042",
 "candidata_sostituzione": false,
-"basso_rischio": false,
+"basso_rischio": true,
 "base": false,
-"regolamenti": "",
+"regolamenti": "Reg (EU) 2026/2709",
 "id": 1455
 },
 "Trichoderma paraviridescens #13": {
@@ -14446,11 +14456,11 @@
 "Triticonazole": {
 "stato": "Approved",
 "approvazione": "01/02/2007",
-"scadenza": "31/01/2027",
+"scadenza": "15/04/2028",
 "candidata_sostituzione": false,
 "basso_rischio": false,
 "base": false,
-"regolamenti": "2006/39/EC; Reg. (EU) 2023/689; Reg. (EU) 2025/99; Reg. (EU) No 540/2011",
+"regolamenti": "2006/39/EC; Reg. (EU) 2023/689; Reg. (EU) 2025/99; Reg. (EU) 2026/2781; Reg. (EU) No 540/2011",
 "id": 185
 },
 "Tritosulfuron": {
@@ -14686,11 +14696,11 @@
 "Ziram": {
 "stato": "Approved",
 "approvazione": "01/08/2004",
-"scadenza": "31/01/2027",
+"scadenza": "31/10/2027",
 "candidata_sostituzione": true,
 "basso_rischio": false,
 "base": false,
-"regolamenti": "03/81/EC; Reg. (EU) 2021/566; Reg. (EU) 2022/378; Reg. (EU) 2023/689; Reg. (EU) 2025/99; Reg. (EU) No 540/2011",
+"regolamenti": "03/81/EC; Reg. (EU) 2021/566; Reg. (EU) 2022/378; Reg. (EU) 2023/689; Reg. (EU) 2025/99; Reg. (EU) 2026/2781; Reg. (EU) No 540/2011",
 "id": 1008
 },
 "Zoxamide": {
@@ -14836,11 +14846,11 @@
 "tau-Fluvalinate": {
 "stato": "Approved",
 "approvazione": "01/06/2011",
-"scadenza": "31/01/2027",
+"scadenza": "15/06/2029",
 "candidata_sostituzione": false,
 "basso_rischio": false,
 "base": false,
-"regolamenti": "2011/19/EU; Reg. (EU) 2024/1206; Reg.(EU) No 540/2011",
+"regolamenti": "2011/19/EU; Reg. (EU) 2024/1206; Reg. (EU) 2026/2781; Reg.(EU) No 540/2011",
 "id": 1373
 },
 "trans-6-Nonen-1-ol": {
