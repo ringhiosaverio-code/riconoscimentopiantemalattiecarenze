@@ -132,7 +132,7 @@ lezioni:
     titolo: "Riconoscere la coltura: dalla forma alla foglia, al fiore"
     breve: "Prima l'insieme, poi foglia, disposizione, fiore, frutto e tronco: i caratteri che distinguono le colture del Sud."
     chiavi: [riconoscere la coltura, coltura, albero, arbusto, rampicante, sempreverde, caduca, foglia, semplice, composta, margine, picciolo alato, rosetta, viticci, spine, lattice, fiore, frutto, corteccia, piantina, cotiledoni, rovescio, controluce]
-    capitoli: [[colture, "Come si guarda una pianta"], [colture, "Gli organi: cosa guardare"], [colture, "Agrumi"], [colture, "Olivo e vite"], [colture, "Fruttiferi"], [colture, "Orticole"], [agrumi, "Riconoscere la specie"], [olivo, "Riconoscere l'olivo"], [vite, "Riconoscere la vite"], [orticole, "Riconoscere le orticole"], [fruttiferi, "Riconoscere i fruttiferi"]]
+    capitoli: [[colture, "Come si guarda una pianta"], [colture, "Gli organi: cosa guardare"], [colture, "Olivo e vite"], [olivo, "Riconoscere l'olivo"], [vite, "Riconoscere la vite"]]
     passi:
       - {titolo: "Prima l'insieme della pianta", testo: "Si guarda prima la forma: albero, arbusto, rampicante o pianta erbacea, e poi se è sempreverde o caduca. Olivo e agrumi tengono le foglie tutto l'anno, vite, pesco e fico le perdono in inverno."}
       - {titolo: "La foglia: forma e margine", testo: "Una foglia è semplice, con una sola lamina, o composta, divisa in foglioline come nel pomodoro e nella patata. Il margine può essere intero (olivo), dentato (pesco, susino) o lobato (vite, fico)."}
@@ -166,6 +166,134 @@ lezioni:
     fonti:
       - {titolo: "Flowers, leaves or both? How to obtain suitable images for automated plant identification (Plant Methods, 2019)", url: "https://doi.org/10.1186/s13007-019-0462-4"}
       - {titolo: "Corso dell'app: Riconoscere le colture - Come si guarda una pianta; Gli organi: cosa guardare", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- riconoscere gli agrumi, le orticole, i fruttiferi
+  - id: riconoscere_agrumi
+    gruppo: piante
+    scena: riconoscere_agrumi
+    titolo: "Riconoscere gli agrumi: il picciolo, la foglia e il profumo"
+    breve: "Arancio amaro e dolce, pompelmo, limone, mandarino e cedro si distinguono dall'ala del picciolo, dalla foglia, dai rametti e dalle spine."
+    chiavi: [agrumi, arancio, arancio amaro, arancio dolce, limone, mandarino, cedro, pompelmo, picciolo alato, ala del picciolo, ghiandole oleifere, profumo, spine, nuova vegetazione, riconoscere gli agrumi, foglia degli agrumi]
+    capitoli: [[colture, "Agrumi"], [agrumi, "Riconoscere la specie"]]
+    passi:
+      - {titolo: "La foglia: coriacea, lucida, profumata", testo: "Le foglie degli agrumi sono coriacee, cioè dure come cuoio, lucide e sempreverdi. Hanno ghiandole oleifere: se le strofini tra le dita la foglia profuma. È il primo indizio per capire che hai davanti un agrume."}
+      - {titolo: "Il picciolo: il carattere chiave", testo: "Il picciolo è il carattere chiave: alato e largo nell'arancio amaro e nel pompelmo, poco alato nell'arancio dolce, quasi senza ala nel limone e nel mandarino. L'ala è l'allargamento del picciolo, appena sotto la lamina."}
+      - {titolo: "Mandarino: piccolo e fitto", testo: "Il mandarino ha foglie più piccole e strette, rametti sottili e fitti e il picciolo quasi senza ala. Accanto a un limone le sue foglie sembrano minute e la chioma è più fitta."}
+      - {titolo: "Limone: foglie grandi e appuntite", testo: "Il limone ha foglie più grandi e appuntite, il picciolo quasi senza ala e una nuova vegetazione rossastra. Quando ci sono, anche i boccioli violacei aiutano a riconoscerlo."}
+      - {titolo: "Cedro: foglie grandi, rami spinosi", testo: "Il cedro ha foglie grandi e ovali e rami con spine robuste. Con il cedro conta guardare anche il ramo, non solo la foglia."}
+      - {titolo: "Mettere insieme gli indizi", testo: "Nessun carattere basta da solo: si guardano insieme l'ala del picciolo, la forma e la misura della foglia, i rametti, le spine, il colore dei germogli e il profumo. Fiori e frutti, quando ci sono, tolgono quasi ogni dubbio."}
+    semplice:
+      - "Per riconoscere un agrume si parte dal picciolo: ha un'ala larga, piccola o quasi nulla? Poi si guardano la foglia, i rametti e il profumo."
+      - "Un solo carattere può ingannare: i segni si guardano sempre insieme."
+    ricorda:
+      - "Ala larga: arancio amaro e pompelmo. Ala piccola: arancio dolce. Quasi senza ala: limone e mandarino."
+      - "Mandarino: foglie piccole e strette, rametti sottili e fitti. Limone: foglie grandi e appuntite, nuova vegetazione rossastra."
+      - "Cedro: foglie grandi e ovali, rami con spine robuste."
+    attenzione:
+      - "I caratteri sono quelli del corso dell'app. Molte varietà di agrumi hanno origine ibrida, quindi i loro caratteri possono essere intermedi o diversi da quelli descritti: per una conferma serve anche il frutto, o l'agronomo."
+      - "L'ala del picciolo si vede bene sulla foglia ben formata: nei germogli appena nati e nelle foglie rovinate è più difficile da leggere."
+    verifica:
+      - domanda: "Quale carattere è la chiave per distinguere le specie di agrumi?"
+        opzioni: ["L'ala del picciolo", "Il numero di nervature", "Il colore del tronco"]
+        giusta: 0
+        perche: "Il picciolo è il carattere chiave: largo e alato nell'arancio amaro e nel pompelmo, quasi senza ala nel limone e nel mandarino."
+      - domanda: "Quale agrume ha foglie piccole e strette e rametti sottili e fitti?"
+        opzioni: ["Il mandarino", "Il cedro", "Il limone"]
+        giusta: 0
+        perche: "Il mandarino ha foglie più piccole e strette e rametti sottili e fitti; il cedro ha foglie grandi e ovali, il limone grandi e appuntite."
+      - domanda: "Foglie grandi e ovali e rami con spine robuste: di quale agrume si parla?"
+        opzioni: ["Del cedro", "Del mandarino", "Dell'arancio dolce"]
+        giusta: 0
+        perche: "Il cedro ha foglie grandi e ovali e rami con spine robuste."
+    fonti:
+      - {titolo: "Morphological Characterization and SSR Profiling of Local Citrus Germplasm from Southern Croatia (Plants, 2026)", url: "https://doi.org/10.3390/plants15193008"}
+      - {titolo: "Dissecting genetic diversity and population structure in intergeneric citrus population using morphological and SSR markers (Scientific Reports, 2026)", url: "https://doi.org/10.1038/s41598-026-50588-x"}
+      - {titolo: "Hybrid Origins of Citrus Varieties Inferred from DNA Marker Analysis of Nuclear and Organelle Genomes (PLoS ONE, 2016)", url: "https://doi.org/10.1371/journal.pone.0166969"}
+      - {titolo: "Corso dell'app: Riconoscere le colture - Agrumi; Agrumi - Riconoscere la specie", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  - id: riconoscere_orticole
+    gruppo: piante
+    scena: riconoscere_orticole
+    titolo: "Riconoscere le orticole: la famiglia dalla foglia"
+    breve: "Solanacee, cucurbitacee, crucifere, cipolla e fava si riconoscono dalla foglia: composta o intera, pelosa o liscia, spessa e cerosa, cava e tubolare."
+    chiavi: [orticole, orto, solanacee, pomodoro, patata, melanzana, peperone, cucurbitacee, zucchina, anguria, melone, cetriolo, crucifere, cavolo, broccolo, cipolla, fava, foglia composta, foglia intera, lobata, cotiledoni, riconoscere le orticole]
+    capitoli: [[colture, "Orticole"], [orticole, "Riconoscere le orticole"]]
+    passi:
+      - {titolo: "Prima la famiglia, poi la specie", testo: "Nell'orto si riconosce prima la famiglia e poi la specie. Le solanacee sono pomodoro, patata, melanzana e peperone; le cucurbitacee zucchina, anguria, melone e cetriolo; le crucifere cavoli e broccolo. Poi ci sono la cipolla e la fava, che si riconoscono dai loro caratteri."}
+      - {titolo: "Solanacee: quattro foglie diverse", testo: "Il pomodoro ha foglie composte, pelose e odorose; la patata ha foglie composte ma più lisce. La melanzana ha foglie grandi, intere e lanuginose; il peperone ha foglie intere, lisce e lucide. Si guarda prima se la foglia è composta o intera, poi se è pelosa o liscia."}
+      - {titolo: "Cucurbitacee: grandi e ruvide", testo: "Zucchina, anguria, melone e cetriolo hanno foglie grandi e ruvide e un portamento strisciante o con viticci. L'anguria si distingue perché le sue foglie sono profondamente lobate."}
+      - {titolo: "Cavoli, cipolla e fava", testo: "Cavoli e broccolo hanno foglie spesse e cerose, grigio-azzurre. La cipolla ha foglie cave e tubolari. La fava ha foglie composte grigio-verdi e il fusto quadrangolare."}
+      - {titolo: "Sotto terra e da piantina", testo: "Radici, tuberi e bulbi aiutano: patata, cipolla e finocchio si riconoscono anche da sotto terra. Nelle piantine le prime foglie, i cotiledoni, sono diverse da quelle vere: nei vivai guarda il cartellino o aspetta le prime foglie vere."}
+    semplice:
+      - "Per riconoscere un ortaggio chiediti prima a che famiglia appartiene, poi guarda la foglia: composta o intera, pelosa o liscia, ruvida o cerosa, di che colore."
+      - "Se la pianta è piccola aspetta le prime foglie vere: i cotiledoni ingannano."
+    ricorda:
+      - "Composta, pelosa e odorosa: pomodoro. Composta ma più liscia: patata. Intera e lanuginosa: melanzana. Intera, liscia e lucida: peperone."
+      - "Cucurbitacee: foglie grandi e ruvide, striscianti o con viticci; l'anguria ha foglie profondamente lobate."
+      - "Cavoli e broccolo: foglie spesse, cerose, grigio-azzurre. Cipolla: foglie cave e tubolari. Fava: fusto quadrangolare."
+    attenzione:
+      - "I caratteri sono quelli del corso dell'app. Se hai ancora un dubbio confronta più foglie e guarda anche fiore e frutto, che tolgono quasi ogni dubbio."
+    verifica:
+      - domanda: "Quale ortaggio ha foglie composte, pelose e odorose?"
+        opzioni: ["Il pomodoro", "Il peperone", "La melanzana"]
+        giusta: 0
+        perche: "Il pomodoro ha foglie composte, pelose e odorose; peperone e melanzana hanno foglie intere."
+      - domanda: "Come sono le foglie del peperone?"
+        opzioni: ["Intere, lisce e lucide", "Composte e pelose", "Cave e tubolari"]
+        giusta: 0
+        perche: "Il peperone ha foglie intere, lisce e lucide; la melanzana le ha grandi, intere e lanuginose."
+      - domanda: "Che cosa hanno di particolare le foglie di cavoli e broccolo?"
+        opzioni: ["Sono spesse e cerose, grigio-azzurre", "Sono cave e tubolari", "Sono ruvide e striscianti"]
+        giusta: 0
+        perche: "Cavoli e broccolo hanno foglie spesse e cerose, grigio-azzurre; le foglie cave e tubolari sono quelle della cipolla."
+    fonti:
+      - {titolo: "The WOX family transcriptional regulator SlLAM1 controls compound leaf and floral organ development in Solanum lycopersicum (Journal of Experimental Botany, 2021)", url: "https://doi.org/10.1093/jxb/eraa574"}
+      - {titolo: "Genetic mapping of the LOBED LEAF 1 (ClLL1) gene to a 127.6-kb region in watermelon (PLoS ONE, 2017)", url: "https://doi.org/10.1371/journal.pone.0180741"}
+      - {titolo: "Cgl2 plays an essential role in cuticular wax biosynthesis in cabbage (BMC Plant Biology, 2017)", url: "https://doi.org/10.1186/s12870-017-1162-8"}
+      - {titolo: "Corso dell'app: Riconoscere le colture - Orticole; Orticole - Riconoscere le orticole", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  - id: riconoscere_fruttiferi
+    gruppo: piante
+    scena: riconoscere_fruttiferi
+    titolo: "Riconoscere i fruttiferi: drupacee, pomacee e gli altri"
+    breve: "Pesco, albicocco, susino, ciliegio e mandorlo (drupacee), melo e pero (pomacee), fico, melograno e kiwi si riconoscono dalla foglia, dal picciolo, dal fiore e dalla corteccia."
+    chiavi: [fruttiferi, drupacee, pomacee, frutti a nocciolo, pesco, albicocco, susino, ciliegio, mandorlo, melo, pero, fico, melograno, kiwi, lattice, liana, foglia dentellata, glabra, riconoscere i fruttiferi]
+    capitoli: [[colture, "Fruttiferi"], [fruttiferi, "Riconoscere i fruttiferi"]]
+    passi:
+      - {titolo: "Due gruppi: drupacee e pomacee", testo: "Pesco, albicocco, susino, ciliegio e mandorlo sono drupacee: sono i frutti a nocciolo, con un nocciolo duro che racchiude uno o più semi. Melo e pero sono pomacee. Fico, melograno e kiwi hanno ognuno una foglia tutta loro."}
+      - {titolo: "Drupacee: foglie dentellate", testo: "Le drupacee hanno foglie semplici e dentellate, spesso con piccole ghiandole sul picciolo. Pesco e mandorlo hanno foglie lunghe e strette. Il pesco ha il fiore rosa attaccato al ramo e il ciliegio la corteccia ad anelli."}
+      - {titolo: "Pomacee: melo e pero", testo: "Melo e pero hanno foglie ovali. Il melo ha la pagina inferiore pelosa; il pero ha foglie lucide e glabre, cioè senza peli, con il picciolo lungo. Anche il fiore aiuta: quello del pero è bianco con le antere viola."}
+      - {titolo: "Fico, melograno e kiwi", testo: "Il fico ha foglie grandi, ruvide e lobate, e un lattice bianco. Il melograno ha foglie piccole, lucide e opposte. Il kiwi è una liana con foglie tonde e pelose sotto."}
+      - {titolo: "Mettere insieme gli indizi", testo: "Si parte dalla foglia: dentellata e con ghiandole sul picciolo fa pensare a una drupacea; ovale e pelosa sotto al melo; ovale, lucida e con il picciolo lungo al pero; grande, lobata e con lattice al fico; piccola, lucida e opposta al melograno; tonda e pelosa sotto su una liana al kiwi. Poi si controllano fiore, frutto e corteccia."}
+    semplice:
+      - "Per riconoscere un albero da frutto parti dalla foglia: dentellata (drupacea), ovale (melo o pero), lobata con lattice (fico)."
+      - "Se hai ancora un dubbio guarda il fiore, il frutto e la corteccia: tolgono quasi ogni dubbio."
+    ricorda:
+      - "Drupacee: foglie semplici e dentellate, con ghiandole sul picciolo; pesco e mandorlo le hanno lunghe e strette."
+      - "Melo: sotto pelosa. Pero: lucida, glabra, picciolo lungo."
+      - "Fico: grande, ruvida, lobata, lattice bianco. Melograno: piccola, lucida, opposta. Kiwi: tonda, pelosa sotto, liana."
+    attenzione:
+      - "Il lattice del fico può irritare la pelle: contiene sostanze che, dopo il contatto con la pelle, reagiscono alla luce del sole e possono dare irritazioni e arrossamenti. Toccando foglie e rametti con la pelle scoperta, poi evita di stare al sole."
+      - "I caratteri sono quelli del corso dell'app: i frutticini appena allegati si somigliano tutti, meglio guardare foglia, fiore e corteccia."
+    verifica:
+      - domanda: "Quale frutto ha foglie grandi, ruvide e lobate e un lattice bianco?"
+        opzioni: ["Il fico", "Il kiwi", "Il melograno"]
+        giusta: 0
+        perche: "Il fico ha foglie grandi, ruvide e lobate e un lattice bianco; il kiwi è una liana con foglie tonde e pelose sotto, il melograno ha foglie piccole, lucide e opposte."
+      - domanda: "Com'è la pagina inferiore della foglia del melo?"
+        opzioni: ["Pelosa", "Lucida e senza peli", "Cerosa e grigio-azzurra"]
+        giusta: 0
+        perche: "Il melo ha la pagina inferiore pelosa; il pero ha foglie lucide e glabre, cioè senza peli, con il picciolo lungo."
+      - domanda: "Quali drupacee hanno le foglie lunghe e strette?"
+        opzioni: ["Pesco e mandorlo", "Melo e pero", "Fico e kiwi"]
+        giusta: 0
+        perche: "Pesco e mandorlo hanno foglie lunghe e strette; melo e pero sono pomacee, con foglie ovali."
+    fonti:
+      - {titolo: "Spatially resolved analysis of growth dynamics in pome and drupe fruits of Rosaceae using 3D Gaussian Splatting (Plant Phenomics, 2026)", url: "https://doi.org/10.1016/j.plaphe.2026.100166"}
+      - {titolo: "Description of Ficus carica L. Italian Cultivars-I: Machine Learning Based Analysis of Leaf Morphological Traits (Plants, 2025)", url: "https://doi.org/10.3390/plants14030333"}
+      - {titolo: "Mutagenesis of kiwifruit CENTRORADIALIS-like genes transforms a climbing woody perennial with long juvenility and axillary flowering into a compact plant with rapid terminal flowering (Plant Biotechnology Journal, 2019)", url: "https://doi.org/10.1111/pbi.13021"}
+      - {titolo: "Fig Tree-Induced Phytophotodermatitis: A Case Report on the Perils of a Hobby (Cureus, 2023)", url: "https://doi.org/10.7759/cureus.41888"}
+      - {titolo: "Corso dell'app: Riconoscere le colture - Fruttiferi; Fruttiferi - Riconoscere i fruttiferi", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
 
   # ---------------------------------------------------------------------------------------------- carenze: come si distinguono
   - id: carenze_confronto

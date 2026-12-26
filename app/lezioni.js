@@ -71,14 +71,25 @@
       return parole.every(function (t) { return h.indexOf(t) >= 0; }) && codici.every(function (k) { return haCodice(p, k); });
     });
   }
-  // cerca tra le lezioni: ogni parola della ricerca deve comparire nel titolo, nel riassunto, nei titoli dei passi o nelle parole chiave
+  // cerca tra le lezioni: ogni parola della ricerca deve comparire nel titolo, nel riassunto, nei titoli dei passi o nelle parole chiave;
+  // vengono prima le lezioni dove le parole stanno nei posti che contano di più (titolo 3, riassunto 2, titoli dei passi 1,5, parole chiave 1)
   function trovaLezioni(dati, q) {
     var toks = norm(q).split(' ').filter(function (w) { return w.length > 1; });
     if (!toks.length) return [];
-    return dati.lezioni.filter(function (l) {
-      var h = norm([l.titolo, l.breve, (l.chiavi || []).join(' '), l.passi.map(function (s) { return s.titolo; }).join(' ')].join(' '));
-      return toks.every(function (t) { return h.indexOf(t) >= 0; });
-    }).slice(0, 12);
+    var trovate = [];
+    dati.lezioni.forEach(function (l, i) {
+      var campi = [[3, norm(l.titolo)], [2, norm(l.breve)], [1.5, norm(l.passi.map(function (s) { return s.titolo; }).join(' '))], [1, norm((l.chiavi || []).join(' '))]];
+      var tot = 0, k, best;
+      for (k = 0; k < toks.length; k++) {
+        best = 0;
+        campi.forEach(function (c) { if (c[0] > best && c[1].indexOf(toks[k]) >= 0) best = c[0]; });
+        if (!best) return;
+        tot += best;
+      }
+      trovate.push({ l: l, s: tot, i: i });
+    });
+    trovate.sort(function (a, b) { return b.s - a.s || a.i - b.i; });
+    return trovate.slice(0, 12).map(function (r) { return r.l; });
   }
   // il testo di una lezione, in minuscolo: per trovare le parole del glossario
   function paroleUtili(l, parole) {
