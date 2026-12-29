@@ -1,11 +1,13 @@
 /* Lezioni animate (app/lezioni.js, app/lezioni_scene.js): schemi a passi nella scheda Corsi.
    I colori degli schemi seguono il tema chiaro e scuro; con «riduci movimento» attivo del telefono le animazioni si spengono
    e ogni passo si vede già nella posizione finale. */
-.lz-svg{--sc-w:#fff;--sc-n:#003468;--sc-i:#14233a;--sc-p:#2a7fd4;--sc-o:#f28c1b;--sc-y:#f6c928;--sc-k:#d63a2f;--sc-l:#9ccc65;--sc-l2:#3f7a1f;--sc-l3:#7bb342;--sc-l4:#c5e69a;--sc-t:#9fc9d8;--sc-a:#b98443;--sc-g:#8fa3b5;--sc-s:#8e5fb0}
-:root[data-theme="dark"] .lz-svg{--sc-w:#1b2d4d;--sc-n:#d5e4f8;--sc-p:#4a9be6;--sc-o:#ffa244;--sc-y:#ffd54a;--sc-k:#ef5a4f;--sc-l:#6aa83a;--sc-l2:#a8d672;--sc-l3:#4f8f2e;--sc-l4:#86bb55;--sc-t:#3f7f95;--sc-a:#c99a5a;--sc-g:#7a8da1;--sc-s:#b784d6}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .lz-svg{--sc-w:#1b2d4d;--sc-n:#d5e4f8;--sc-p:#4a9be6;--sc-o:#ffa244;--sc-y:#ffd54a;--sc-k:#ef5a4f;--sc-l:#6aa83a;--sc-l2:#a8d672;--sc-l3:#4f8f2e;--sc-l4:#86bb55;--sc-t:#3f7f95;--sc-a:#c99a5a;--sc-g:#7a8da1;--sc-s:#b784d6}}
+.lz-svg{--sc-w:#fff;--sc-n:#003468;--sc-i:#14233a;--sc-p:#2a7fd4;--sc-o:#f28c1b;--sc-y:#f6c928;--sc-k:#d63a2f;--sc-l:#9ccc65;--sc-l2:#3f7a1f;--sc-l3:#7bb342;--sc-l4:#c5e69a;--sc-t:#9fc9d8;--sc-a:#b98443;--sc-g:#8fa3b5;--sc-s:#8e5fb0;--sc-c1:#5bbfe8;--sc-c2:#4fae6a;--sc-c3:#2a9d9a;--sc-c4:#4f84e6;--sc-cu:#e0782c}
+:root[data-theme="dark"] .lz-svg{--sc-w:#1b2d4d;--sc-n:#d5e4f8;--sc-p:#4a9be6;--sc-o:#ffa244;--sc-y:#ffd54a;--sc-k:#ef5a4f;--sc-l:#6aa83a;--sc-l2:#a8d672;--sc-l3:#4f8f2e;--sc-l4:#86bb55;--sc-t:#3f7f95;--sc-a:#c99a5a;--sc-g:#7a8da1;--sc-s:#b784d6;--sc-c1:#74cbf0;--sc-c2:#68c585;--sc-c3:#45b8b2;--sc-c4:#7aa6f4;--sc-cu:#ff9a50}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .lz-svg{--sc-w:#1b2d4d;--sc-n:#d5e4f8;--sc-p:#4a9be6;--sc-o:#ffa244;--sc-y:#ffd54a;--sc-k:#ef5a4f;--sc-l:#6aa83a;--sc-l2:#a8d672;--sc-l3:#4f8f2e;--sc-l4:#86bb55;--sc-t:#3f7f95;--sc-a:#c99a5a;--sc-g:#7a8da1;--sc-s:#b784d6;--sc-c1:#74cbf0;--sc-c2:#68c585;--sc-c3:#45b8b2;--sc-c4:#7aa6f4;--sc-cu:#ff9a50}}
 .lz-svg path,.lz-svg circle,.lz-svg rect,.lz-svg ellipse,.lz-svg polygon{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .lz-svg .fW{fill:var(--sc-w)}.lz-svg .fN{fill:var(--sc-n)}.lz-svg .fI{fill:var(--sc-i)}.lz-svg .fP{fill:var(--sc-p)}.lz-svg .fO{fill:var(--sc-o)}.lz-svg .fY{fill:var(--sc-y)}.lz-svg .fK{fill:var(--sc-k)}
+.lz-svg .fC1{fill:var(--sc-c1)}.lz-svg .fC2{fill:var(--sc-c2)}.lz-svg .fC3{fill:var(--sc-c3)}.lz-svg .fC4{fill:var(--sc-c4)}.lz-svg .fCu{fill:var(--sc-cu)}
+.lz-svg .sC1{stroke:var(--sc-c1)}.lz-svg .sC2{stroke:var(--sc-c2)}.lz-svg .sC3{stroke:var(--sc-c3)}.lz-svg .sC4{stroke:var(--sc-c4)}.lz-svg .sCu{stroke:var(--sc-cu)}
 .lz-svg .fL{fill:var(--sc-l)}.lz-svg .fL2{fill:var(--sc-l2)}.lz-svg .fL3{fill:var(--sc-l3)}.lz-svg .fL4{fill:var(--sc-l4)}.lz-svg .fT{fill:var(--sc-t)}.lz-svg .fA{fill:var(--sc-a)}.lz-svg .fG{fill:var(--sc-g)}.lz-svg .fS{fill:var(--sc-s)}
 .lz-svg .sW{stroke:var(--sc-w)}.lz-svg .sN{stroke:var(--sc-n)}.lz-svg .sI{stroke:var(--sc-i)}.lz-svg .sP{stroke:var(--sc-p)}.lz-svg .sO{stroke:var(--sc-o)}.lz-svg .sY{stroke:var(--sc-y)}.lz-svg .sK{stroke:var(--sc-k)}
 .lz-svg .sL2{stroke:var(--sc-l2)}.lz-svg .sT{stroke:var(--sc-t)}.lz-svg .sA{stroke:var(--sc-a)}.lz-svg .sS{stroke:var(--sc-s)}

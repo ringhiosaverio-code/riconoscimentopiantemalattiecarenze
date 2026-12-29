@@ -5,21 +5,30 @@
 
 corsi_collegati:
   colture: []
-  funghi: [ciclo_malattia, scudo, funghi_veri, quando, resistenza]
-  batteri_virus: [virus, scudo, ciclo_malattia]
+  funghi: [ciclo_malattia, scudo, funghi_veri, quando, resistenza, rame_sali, rame_cellula]
+  batteri_virus: [virus, scudo, ciclo_malattia, rame_cellula]
   succhiatori: [metamorfosi, nervi, movimento]
   masticatori: [metamorfosi, bt, nervi]
   acari: [acari, metamorfosi]
   danni: [metamorfosi, ciclo_malattia]
   carenze: [carenze_mobili, chelati]
   sano: []
-  agrumi: [scudo, acari, chelati]
-  olivo: [scudo, nervi, bagnante]
-  vite: [peronospora, funghi_veri, difese]
-  orticole: [peronospora, antagonisti, carenze_mobili]
+  agrumi: [scudo, acari, chelati, rame_sali]
+  olivo: [scudo, nervi, bagnante, rame_sali, rame_ossicloruro]
+  vite: [peronospora, funghi_veri, difese, rame_sali, rame_airone]
+  orticole: [peronospora, antagonisti, carenze_mobili, rame_sali]
   fruttiferi: [funghi_veri, bt, metamorfosi]
 
 regole_prodotti:
+  # per nome o composizione del prodotto (espressioni regolari, maiuscole e minuscole uguali): le lezioni sul singolo
+  # prodotto o sale vanno per prime, così il collegamento «Come agisce» dalla scheda del prodotto apre la più specifica
+  per_prodotto:
+    - {nome: "^(AIRONE|GRIFON)", lezioni: [rame_airone]}
+    - {composizione: "ossicloruro", lezioni: [rame_ossicloruro]}
+    - {composizione: "idrossido di rame", lezioni: [rame_idrossido]}
+    - {composizione: "solfato tribasico", lezioni: [rame_tribasico]}
+    - {composizione: "solfato di rame neutralizzato", lezioni: [rame_bordolese]}
+    - {composizione: "ossicloruro|idrossido di rame|solfato tribasico|solfato di rame neutralizzato", lezioni: [rame_sali, rame_cellula]}
   # codice di resistenza (esatto, normalizzato come «FRAC 3», «FRAC M01», «FRAC P 07», «IRAC 3A»)
   codici:
     "FRAC M01": [scudo]

@@ -50,7 +50,7 @@ def test_ogni_lezione_ha_testi_passi_domande_e_fonti():
     d = dati()
     ids = [l["id"] for l in d["lezioni"]]
     assert len(ids) == len(set(ids)) and len(ids) >= 15
-    assert {l["gruppo"] for l in d["lezioni"]} == {"piante", "malattie", "insetti", "prodotti"}
+    assert {l["gruppo"] for l in d["lezioni"]} == {"piante", "malattie", "insetti", "prodotti", "rame"}
     gruppi = {g["id"] for g in d["gruppi"]}
     for l in d["lezioni"]:
         assert l["gruppo"] in gruppi, l["id"]
@@ -107,6 +107,80 @@ def test_i_prodotti_del_catalogo_ci_sono_tutti():
     presenti = {p["nome"].lower() for p in d["prodotti"] if p["fornitore"] in ("mormino", "aifar")}
     assert presenti, "nessun prodotto Mormino o AIFAR"
     assert {p["fornitore"] for p in d["prodotti"]} >= {"mormino", "aifar"}
+
+
+UNITA = r"%|g/L|g/kg|g/hl|kg/ha|L/ha|l/ha|kg/hl|giorni|gg|volte|trattamenti|applicazioni|µm|μm|nM|anni"
+NUMERO_UNITA = re.compile(r"(\d+(?:[.,]\d+)?)(?:\s*[-–]\s*(\d+(?:[.,]\d+)?))?\s*(?:" + UNITA + r")(?![A-Za-zÀ-ÿ])")
+SOLO_NUMERI = re.compile(r"\d+(?:[.,]\d+)?")
+
+
+def _val(s):
+    return float(s.replace(",", "."))
+
+
+def _testo_lezione(l):
+    parti = [l["titolo"], l["breve"]] + [p["titolo"] + " " + p["testo"] for p in l["passi"]] + list(l["semplice"]) + list(l["ricorda"]) + list(l["attenzione"])
+    for v in l["verifica"]:
+        parti += [v["domanda"], v["perche"]] + list(v["opzioni"])
+    return " ".join(parti)
+
+
+def _dati_prodotto(nome, cat, altri):
+    """Tutto quello che i dati dell'app dicono di un prodotto (composizione, frasi dell'etichetta, dosi, intervalli)."""
+    for i, p in enumerate(cat["prodotti"]):
+        if p["nome"].lower() == nome.lower():
+            usi = [u for u in cat["usi"] if u["p"] == i]
+            note = " ".join(cat["note"][u["n"]] for u in usi if u.get("n") is not None)
+            return json.dumps(p, ensure_ascii=False) + " " + note + " " + json.dumps([[u.get("ha"), u.get("hl"), u.get("phi"), u.get("n_max")] for u in usi])
+    for p in altri["agrofarmaci"]:
+        if p["nome"].lower() == nome.lower():
+            return json.dumps(p, ensure_ascii=False)
+    return ""
+
+
+def test_i_numeri_delle_lezioni_sul_rame_vengono_dai_dati_dei_prodotti_o_dalle_fonti():
+    """Ogni numero con la sua unità (%, g/L, kg/ha, giorni, volte...) scritto in una lezione del gruppo «rame» deve comparire nei
+    dati dei prodotti collegati alla lezione (composizione, frasi dell'etichetta, dosi, intervalli di sicurezza) oppure nei
+    «numeri_fonti» della lezione (numeri presi da una fonte o ricavati con un calcolo): così una dose o un intervallo sbagliati
+    non passano."""
+    d = dati()
+    b = costruttore()
+    cat = json.load(open(APP / "data" / "catalogo.json", encoding="utf-8"))
+    altri = b.leggi_yaml("difesa/altri_fornitori.yaml")
+    nome = {p["id"]: p["nome"] for p in d["prodotti"]}
+    yaml_l = {l["id"]: l for l in b.leggi_lezioni()}
+    n = 0
+    for l in d["lezioni"]:
+        if l["gruppo"] != "rame":
+            continue
+        n += 1
+        pool = set()
+        for pid in l["prodotti"]:
+            pool |= {_val(x) for x in SOLO_NUMERI.findall(_dati_prodotto(nome[pid], cat, altri))}
+        fonti = yaml_l[l["id"]].get("numeri_fonti", [])
+        for f in fonti:
+            pool |= {_val(x) for x in SOLO_NUMERI.findall(str(f))}
+        for m in NUMERO_UNITA.finditer(_testo_lezione(l)):
+            for x in (m.group(1), m.group(2)):
+                if x:
+                    assert _val(x) in pool, (l["id"], m.group(0), "non è nei dati dei prodotti collegati né nei numeri_fonti")
+    assert n >= 7
+
+
+def test_le_lezioni_sul_rame_sono_le_prime_dei_loro_prodotti():
+    """Dalla scheda di un prodotto rameico il collegamento «Come agisce» apre la lezione più specifica (sale o prodotto)."""
+    d = dati()
+    prima = {p["nome"].upper(): p["lezioni"][0] for p in d["prodotti"]}
+    atteso = {"AIRONE LIQUIDO": "rame_airone", "AIRONE PIÙ": "rame_airone", "GRIFON 280 LIQUIDO": "rame_airone", "GRIFON PIÙ": "rame_airone",
+              "CUPRORAM 35 WG NC": "rame_ossicloruro", "IPERION": "rame_ossicloruro", "CUPRIN": "rame_ossicloruro",
+              "ASSORAM ELITE 20 WDG": "rame_idrossido", "BASIRAM ELITE": "rame_tribasico", "HATTRICK 30 WG": "rame_tribasico",
+              "ELECTIS R FLOW": "rame_tribasico", "BUSSOLA WG BLU": "rame_bordolese", "BUSSOLA WG NC": "rame_bordolese"}
+    for nome, lez in atteso.items():
+        assert prima.get(nome) == lez, (nome, prima.get(nome))
+    # ogni prodotto rameico ha anche le lezioni generali sul rame e sullo scudo
+    per_nome = {p["nome"].upper(): p["lezioni"] for p in d["prodotti"]}
+    for nome in atteso:
+        assert {"rame_sali", "rame_cellula", "scudo"} <= set(per_nome[nome]), nome
 
 
 def test_il_ferro_non_chelato_non_finisce_nella_lezione_dei_chelati():
@@ -338,7 +412,7 @@ def test_la_scheda_corsi_ha_gli_schemi_animati():
     app = (APP / "app.js").read_text(encoding="utf-8")
     sw = (ROOT / "sw.js").read_text(encoding="utf-8")
     assert "repeat(7,1fr)" in html  # sempre 7 schede: gli schemi stanno dentro «Corsi»
-    extra = ("lezioni_scene_pezzi.js", "lezioni_scene_piante.js", "lezioni_scene_malattie.js", "lezioni_scene_insetti.js")
+    extra = ("lezioni_scene_pezzi.js", "lezioni_scene_piante.js", "lezioni_scene_malattie.js", "lezioni_scene_insetti.js", "lezioni_scene_rame.js")
     for pezzo in ('id="co-schemi"', 'id="co-lezione"', "app/lezioni.css", "app/lezioni_scene.js", "app/lezioni.js") + tuple("app/" + e for e in extra):
         assert pezzo in html, pezzo
     # prima le scene di base, poi quelle dei gruppi, poi il motore, poi l'app
@@ -364,7 +438,7 @@ def test_i_collegamenti_dell_app_non_si_perdono_tra_le_schede():
 def test_nessuna_richiesta_esterna_dagli_schemi():
     """Gli schemi funzionano senza rete: nessun indirizzo esterno caricato dal motore, dalle scene o dal foglio di stile
     (le fonti sono solo link su cui toccare, scritti nei dati)."""
-    for f in ("lezioni.js", "lezioni_scene.js", "lezioni_scene_pezzi.js", "lezioni_scene_piante.js", "lezioni_scene_malattie.js", "lezioni_scene_insetti.js", "lezioni.css"):
+    for f in ("lezioni.js", "lezioni_scene.js", "lezioni_scene_pezzi.js", "lezioni_scene_piante.js", "lezioni_scene_malattie.js", "lezioni_scene_insetti.js", "lezioni_scene_rame.js", "lezioni.css"):
         t = (APP / f).read_text(encoding="utf-8")
         assert not re.search(r"https?://(?!www\.w3\.org/2000/svg)", t), f
         assert "fetch(" not in t and "XMLHttpRequest" not in t, f

@@ -1,0 +1,349 @@
+# Lezioni sul rame, sale per sale e prodotto per prodotto (gruppo «rame»): scripts/lezioni.py le unisce alle altre lezioni
+# (configs/lezioni_*.yaml) e ai dati dei prodotti (app/data/catalogo.json) e scrive app/data/lezioni.json.
+# Gli schemi animati sono in app/lezioni_scene_rame.js; ogni scena ha 6 passi e «passi» qui sotto deve averne 6.
+#
+# Regola delle fonti (come nelle altre lezioni): quello che le fonti non dicono, qui non c'è.
+# - Il meccanismo (velo, rilascio degli ioni, particelle, ingresso nella cellula, difese della pianta) viene da rassegne e
+#   articoli ad accesso aperto, indicati in «fonti».
+# - Quello che dice il produttore (perché due sali, particelle da 1,8 µm, «pronta e persistente», selettività) è scritto come
+#   dichiarazione del produttore, con il documento Gowan in «fonti»; dove le fonti indipendenti dicono altro, lo si scrive.
+# - Dosi, intervalli, numero di trattamenti e compatibilità sono quelli dell'etichetta nel catalogo dell'app.
+# - Ogni numero con la sua unità (%, g/L, kg/ha, giorni...) deve comparire nei dati dei prodotti collegati alla lezione
+#   oppure in «numeri_fonti» (numeri presi da una fonte o ricavati con un calcolo scritto accanto): lo controlla
+#   tests/test_lezioni.py, così un numero sbagliato non passa.
+
+lezioni:
+  - id: rame_sali
+    gruppo: rame
+    scena: rame_sali
+    titolo: "Rame: idrossido, ossicloruro, tribasico e poltiglia a confronto"
+    breve: "Sono tutti «rame», ma il sale è diverso: cambia quanto rame si libera, quanto in fretta e per quanto tempo."
+    chiavi: [rame, rameico, rameici, idrossido, ossicloruro, tribasico, solfato, poltiglia bordolese, sali di rame, ioni rame, particelle, formulazione, wg, sc, wp, rame metallo, cuproram, iperion, assoram, basiram, hattrick, bussola, airone]
+    numeri_fonti:
+      - "28 kg/ha"          # limite del Disciplinare e delle etichette (Reg. UE 2018/1981)
+      - "7 anni"
+      - "4 kg/ha"
+      - "544 g"             # calcolo: Airone Liquido 2 L/ha x 272 g/L di rame = 544 g di rame per ettaro
+      - "420 g"             # calcolo: Hattrick 30 WG 1,4 kg/ha x 300 g/kg di rame = 420 g di rame per ettaro
+      - "1885"              # anno della poltiglia bordolese (Millardet)
+    passi:
+      - {titolo: "Il rame che agisce è un ione", testo: "Quello che colpisce il fungo e il batterio è l'ione rame (Cu²⁺), non la polvere del flacone. Nel prodotto c'è un sale di rame in particelle finissime: sulla foglia libera gli ioni a poco a poco, quando c'è acqua."}
+      - {titolo: "Quattro sali nei prodotti", testo: "Nell'app ci sono idrossido di rame (Assoram), ossicloruro di rame (Cuproram, Iperion), solfato tribasico di rame (Basiram, Hattrick, Electis) e poltiglia bordolese, cioè solfato di rame con calce (Bussola). Airone ne unisce due: idrossido e ossicloruro. Il sale è scritto nella composizione."}
+      - {titolo: "Sciolto subito o poco a poco", testo: "Il solfato di rame semplice si scioglie in acqua: dà molto rame subito, dura poco e può danneggiare la foglia. Ossicloruro e idrossido sono insolubili: restano come un velo di particelle e liberano ioni nel tempo. I prodotti Gowan dell'app sono sospensioni di particelle: liquidi SC o granuli WG."}
+      - {titolo: "Pronto o duraturo: dipende", testo: "Rilascio rapido: effetto subito ma breve e meno sicuro per la foglia. Rilascio lento e continuo: protezione più lunga, ma una pioggia lunga può rompere il velo. Le fonti non sono d'accordo su quale sale duri di più: la formulazione conta quanto il sale."}
+      - {titolo: "La poltiglia bordolese", testo: "È la più antica: solfato di rame e calce, inventata da Millardet nel 1885. La calce abbassa il rame libero subito disponibile e rende il velo più stabile sui tessuti; si ritiene che il solfato di calcio che si forma lo aiuti ad attaccarsi. Bussola WG ne è la forma moderna in granuli."}
+      - {titolo: "Leggere l'etichetta", testo: "Guarda il sale e la percentuale di rame metallo, che è il rame vero. Per confrontare due prodotti conta il rame per ettaro: Airone Liquido a 2 L/ha porta 544 g di rame, Hattrick a 1,4 kg/ha ne porta 420 g. Il limite vale per il rame di tutti i prodotti insieme: 28 kg/ha in 7 anni."}
+    semplice:
+      - "Pensa a una pastiglia che si scioglie subito e a una a rilascio lento: la sostanza è la stessa, cambia quanto in fretta esce. Con il rame è uguale: cambia il sale, cambia il ritmo con cui escono gli ioni."
+      - "Un prodotto rameico non è rame puro: è un sale che contiene rame. «Rame metallo 20%» sull'etichetta vuol dire che il 20% del prodotto è rame vero."
+    ricorda:
+      - "Agisce l'ione Cu²⁺ che esce dal sale, non il sale in sé."
+      - "Rilascio rapido: pronto ma breve e più rischioso per la foglia. Rilascio lento: lungo, ma si può dilavare."
+      - "Per confrontare due prodotti usa il rame metallo per ettaro, non i chili di prodotto."
+    attenzione:
+      - "Le fonti non sono d'accordo su quale sale duri di più o danneggi di più la foglia: valgono dosi, epoche e avvertenze dell'etichetta del tuo prodotto."
+      - "Insetti e acari utili (artropodi non bersaglio): l'EFSA ha concluso rischio basso per la poltiglia bordolese e l'ossido rameoso, mentre per idrossido, ossicloruro e solfato tribasico ha chiesto altri dati; una rassegna del 2026 parla di rischio considerevole."
+    fonti:
+      - {titolo: "Double- or Triple-Tiered Protection: Prospects for the Sustainable Application of Copper-Based Antimicrobial Compounds for Another Fourteen Decades (Int J Mol Sci 2023: velo, rilascio degli ioni, sali, poltiglia, particelle)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10342166/"}
+      - {titolo: "Copper Compounds: A Narrative and Regulatory Review of Agricultural Uses, Risks, and Environmental Assessment (Toxics 2026: forme autorizzate, solubili e insolubili, rischio per gli artropodi)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13416924/"}
+      - {titolo: "EFSA 2018, Peer review of the pesticide risk assessment of the active substance copper compounds (le varianti del rame)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7009614/"}
+      - {titolo: "Schede dei prodotti Gowan (composizione e percentuale di rame)", url: "https://gowanitalia.it/"}
+    verifica:
+      - domanda: "Cosa colpisce davvero il fungo?"
+        opzioni: ["La polvere di rame così com'è nel flacone", "L'ione rame (Cu²⁺) liberato dal sale sulla foglia", "Il solfato di calcio della poltiglia"]
+        giusta: 1
+        perche: "Il sale poco solubile resta sulla foglia e libera gli ioni rame: sono loro la parte attiva."
+      - domanda: "Un sale libera il rame molto in fretta. Cosa ti aspetti, in generale?"
+        opzioni: ["Effetto pronto ma breve, con più rischio per la foglia", "Protezione lunghissima senza alcun rischio", "Nessun effetto, perché il rame non esce"]
+        giusta: 0
+        perche: "Rilascio rapido vuol dire azione subito, ma breve e meno sicura; il rilascio lento dura di più ma il velo si può rompere con una pioggia lunga."
+      - domanda: "Perché la poltiglia bordolese contiene calce?"
+        opzioni: ["La calce abbassa il rame libero subito disponibile e rende il velo più stabile", "La calce uccide il fungo al posto del rame", "La calce serve solo a dare il colore"]
+        giusta: 0
+        perche: "Lo dice la rassegna sul rame: la calce limita il rame libero e il solfato di calcio che si forma aiuta il velo ad attaccarsi."
+      - domanda: "Due prodotti rameici: come li confronti meglio?"
+        opzioni: ["Dai chili di prodotto per ettaro", "Dal rame metallo per ettaro (dose per percentuale di rame)", "Dal colore del flacone"]
+        giusta: 1
+        perche: "Prodotti diversi hanno percentuali di rame diverse: conta quanto rame vero arriva sull'ettaro, ed è anche quello che il limite di 28 kg in 7 anni conta."
+
+  - id: rame_cellula
+    gruppo: rame
+    scena: rame_cellula
+    titolo: "Cosa fa il rame al fungo e al batterio"
+    breve: "Dal velo sulla foglia all'ione che entra nella cellula: perché colpisce tanti punti insieme e perché va usato prima."
+    chiavi: [rame, ioni rame, multisito, membrana, ros, radicali, ergosterolo, tolleranza, ceppi tolleranti, difese della pianta, preventivo, frac m01, occhio di pavone, batteri, funghi]
+    numeri_fonti:
+      - "10 nM"             # concentrazione sotto la quale l'ione rame segnala alla pianta (articolo su patata e Arabidopsis)
+    passi:
+      - {titolo: "Il velo separa", testo: "Dopo il trattamento le particelle poco solubili restano sulla foglia come un velo. Prima ancora di liberare rame, il velo è una barriera fisica tra la foglia e le spore o i batteri che arrivano."}
+      - {titolo: "Gli ioni escono con l'acqua", testo: "Con rugiada o pioggia le particelle liberano ioni rame (Cu²⁺) nella goccia. Anche gli acidi deboli emessi da piante e microbi accelerano il rilascio: se ne esce troppo si possono danneggiare i tessuti, per esempio con lesioni sugherose sui frutti giovani."}
+      - {titolo: "L'ione entra nella cellula", testo: "Il rame non attraversa da solo la membrana del fungo: proteine della cellula lo riducono a Cu⁺ e dei trasportatori lo fanno entrare. Una volta dentro, il rame in eccesso è tossico."}
+      - {titolo: "Tanti bersagli insieme", testo: "Nel batterio il rame prende il posto del ferro in molti enzimi e produce radicali dell'ossigeno: si danneggiano membrana, proteine e DNA. Nel fungo produce gli stessi radicali e riduce l'ergosterolo, il grasso della membrana. Sono molti bersagli insieme: azione multisito, codice FRAC M01."}
+      - {titolo: "Anche la pianta si mette in allerta", testo: "A concentrazioni bassissime (sotto 10 nM) l'ione rame è anche un segnale: negli studi su Arabidopsis e patata la pianta attiva le sue difese contro Phytophthora infestans. Per gli autori questo spiega perché il rame frena ancora i ceppi tolleranti al rame."}
+      - {titolo: "Preventivo, da ripetere", testo: "Il rame lavora fuori dalla foglia, prima che il fungo entri: sulle etichette si applica in modo preventivo. Sull'olivo, contro l'occhio di pavone, una prova con ossicloruro indica che i trattamenti vanno iniziati presto e ripetuti per tenere bassa l'infezione."}
+    semplice:
+      - "Pensa a un fossato con le frecce: il velo ferma la spora e gli ioni rame la colpiscono in tanti punti insieme. Per resistere il fungo dovrebbe cambiare tutti quei punti, non uno."
+    ricorda:
+      - "Il velo protegge in due modi: barriera fisica e ioni rame."
+      - "Il rame colpisce molti punti insieme (multisito, FRAC M01), ma esistono ceppi tolleranti al rame."
+      - "Il rame lavora prima dell'infezione: la sua forza è essere sulla foglia prima della spora."
+    attenzione:
+      - "Le difese della pianta attivate dal rame sono descritte in laboratorio su Arabidopsis e patata: non vale per forza per ogni coltura."
+      - "Se esce troppo rame i tessuti si possono danneggiare, e sulle foglie già infette il rame entra dalle aperture della cuticola e può farle cadere: rispetta dosi e intervalli dell'etichetta."
+    fonti:
+      - {titolo: "Double- or Triple-Tiered Protection: Prospects for the Sustainable Application of Copper-Based Antimicrobial Compounds for Another Fourteen Decades (Int J Mol Sci 2023: film, rilascio, ROS, ferro-zolfo)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10342166/"}
+      - {titolo: "Fungal-Metal Interactions: A Review of Toxicity and Homeostasis (J Fungi 2021: ingresso del rame nel fungo, ROS, ergosterolo)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8003315/"}
+      - {titolo: "Copper ions suppress abscisic acid biosynthesis to enhance defence against Phytophthora infestans in potato (Mol Plant Pathol 2020: terzo livello di protezione)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7170774/"}
+      - {titolo: "Dodine an effective alternative to copper for controlling Venturia oleaginea in highly infected olive trees (Front Plant Sci 2024: prova con ossicloruro sull'occhio di pavone)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10954882/"}
+    verifica:
+      - domanda: "Come entra il rame nella cellula del fungo?"
+        opzioni: ["Passa da solo attraverso la membrana", "Viene ridotto a Cu⁺ e fatto entrare da trasportatori", "Entra solo se la foglia è già rotta"]
+        giusta: 1
+        perche: "La rassegna sul rame nei funghi dice che il rame non permea la membrana da solo: è ridotto a Cu⁺ e passa dai trasportatori."
+      - domanda: "Perché si parla di azione multisito?"
+        opzioni: ["Perché il rame colpisce molti punti della cellula insieme", "Perché il prodotto va messo in molti siti dell'azienda", "Perché il rame entra nei vasi della pianta"]
+        giusta: 0
+        perche: "Radicali dell'ossigeno, enzimi, membrana, DNA: i bersagli sono tanti, per questo il codice FRAC è M01 (multisito)."
+      - domanda: "Sull'olivo, contro l'occhio di pavone, come vanno usati i trattamenti di rame?"
+        opzioni: ["Una volta sola, a malattia avanzata", "Iniziati presto dopo l'inizio dell'attacco e ripetuti", "Solo dopo la caduta delle foglie"]
+        giusta: 1
+        perche: "La prova sull'occhio di pavone indica che con i rameici i trattamenti devono partire presto e ripetersi per tenere bassa l'infezione."
+
+  - id: rame_airone
+    gruppo: rame
+    scena: rame_airone
+    titolo: "Airone e Grifon: come difendono la pianta e perché"
+    breve: "Due sali di rame nello stesso prodotto, uno pronto e uno duraturo secondo il produttore, in particelle finissime: cosa fa ciascuno sulla foglia."
+    chiavi: [airone, airone liquido, airone più, grifon, grifon 280, grifon più, idrossido e ossicloruro, due sali, particelle 1,8, micronizzato, mago, peronospora vite, rame metallo, gowan]
+    numeri_fonti:
+      - "20%"               # rame metallo di Airone Liquido: scheda catalogo Gowan (10% da idrossido + 10% da ossicloruro)
+      - "28%"               # rame metallo di Airone Più: scheda catalogo Gowan (14% + 14%)
+      - "1,8 µm"            # dimensione delle particelle dichiarata dal produttore (depliant Airone)
+      - "28 kg/ha"
+      - "7 anni"
+      - "4 kg/ha"
+    passi:
+      - {titolo: "Cosa c'è nel flacone", testo: "Airone Liquido è una sospensione: rame metallo 20% (272 g/L), metà da idrossido e metà da ossicloruro. Airone Più è in granuli (WG): 14% di rame da idrossido e 14% da ossicloruro, in tutto 28%. Grifon 280 Liquido e Grifon Più sono per Gowan «cloni» esattamente uguali."}
+      - {titolo: "Perché due sali insieme", testo: "Secondo il produttore l'idrossido libera subito gli ioni rame e agisce subito contro il patogeno, mentre l'ossicloruro assicura un'attività lunga nel tempo. Insieme darebbero un'azione pronta e persistente. È una dichiarazione del produttore."}
+      - {titolo: "Particelle finissime", testo: "Il produttore dichiara particelle micronizzate di 1,8 µm: più superficie di contatto, più adesività (effetto film) e rilascio costante degli ioni. Le rassegne indipendenti dicono lo stesso in generale: particelle più piccole danno una copertura più uniforme e reggono meglio la pioggia."}
+      - {titolo: "Sulla foglia, con la rugiada", testo: "Il getto asciuga e lascia il velo di particelle. Con la rugiada l'idrossido libera ioni subito, l'ossicloruro più piano e più a lungo. La spora che arriva trova ioni rame subito e nei giorni dopo e viene colpita in molti punti insieme (multisito, FRAC M01)."}
+      - {titolo: "Sull'etichetta (vite)", testo: "Airone Liquido: 2-3 L/ha in modo preventivo, ripetendo di preferenza ogni 7-8 giorni; con forte pressione o molta pioggia si può salire a 4 L/ha; intervallo di sicurezza 20 giorni. Airone Più: 1,7-2,7 kg/ha, trattamenti ripetuti ogni 7-10 giorni, intervallo di sicurezza 20 giorni."}
+      - {titolo: "Limiti e compatibilità", testo: "Non è compatibile con i formulati alcalini (polisolfuri) né con quelli con Thiram; in miscela vale l'intervallo di sicurezza più lungo. Il rame ha un limite di 28 kg/ha in 7 anni, in media 4 kg/ha all'anno, per tutti i prodotti rameici insieme."}
+    semplice:
+      - "Pensa a due ombrelli: uno si apre subito (idrossido), l'altro regge a lungo (ossicloruro). Airone li mette nello stesso flacone: è l'idea del produttore, non una regola valida per tutti i rameici."
+    ricorda:
+      - "Airone = idrossido + ossicloruro: 10% + 10% di rame nel liquido, 14% + 14% nel granulo."
+      - "Il velo, gli ioni e le particelle fini sono meccanismi confermati dalle rassegne; «pronta e persistente» è la tesi del produttore."
+      - "Grifon è lo stesso prodotto con un altro nome, secondo Gowan."
+    attenzione:
+      - "Che i due sali insieme funzionino meglio dei sali separati lo dichiara il produttore: nelle fonti indipendenti consultate non c'è un confronto diretto."
+      - "Il depliant cita prove con meno rame più il coadiuvante Mago: non sono dosi di etichetta. La dose da usare è quella dell'etichetta del tuo prodotto."
+    fonti:
+      - {titolo: "Depliant Airone, Gowan Italia (rilascio degli ioni, idrossido e ossicloruro, particelle da 1,8 µm: affermazioni del produttore)", url: "https://gowanitalia.it/agrofarmaco/airone-liquido/"}
+      - {titolo: "Grifon 280 Liquido, Gowan Italia (stessa composizione di Airone Liquido)", url: "https://gowanitalia.it/agrofarmaco/grifon-280-liquido/"}
+      - {titolo: "Double- or Triple-Tiered Protection: Prospects for the Sustainable Application of Copper-Based Antimicrobial Compounds for Another Fourteen Decades (Int J Mol Sci 2023: dimensione delle particelle e resistenza alla pioggia)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10342166/"}
+      - {titolo: "Copper Compounds: A Narrative and Regulatory Review of Agricultural Uses, Risks, and Environmental Assessment (Toxics 2026: micronizzazione, formulazioni WG)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13416924/"}
+    verifica:
+      - domanda: "Cosa c'è in Airone Liquido?"
+        opzioni: ["Solo ossicloruro di rame", "Idrossido e ossicloruro di rame, metà e metà", "Solfato di rame e calce"]
+        giusta: 1
+        perche: "Il rame metallo è il 20%: 10% da idrossido e 10% da ossicloruro."
+      - domanda: "Perché Airone ha due sali, secondo il produttore?"
+        opzioni: ["L'idrossido agisce subito, l'ossicloruro dura a lungo", "L'ossicloruro agisce subito, l'idrossido dura a lungo", "Per cambiare il colore del flacone"]
+        giusta: 0
+        perche: "Il depliant dice che l'idrossido libera subito gli ioni e l'ossicloruro assicura attività nel tempo: azione pronta e persistente."
+      - domanda: "Cosa succede alla spora che si posa sul velo bagnato dalla rugiada?"
+        opzioni: ["Incontra ioni rame che la colpiscono in molti punti", "Il rame entra nella pianta e la cura da dentro", "Non succede nulla finché non piove forte"]
+        giusta: 0
+        perche: "Il rame lavora fuori dalla foglia: gli ioni liberati dal velo colpiscono la spora in molti punti insieme."
+      - domanda: "Airone è miscelato con un altro prodotto: quale intervallo di sicurezza vale?"
+        opzioni: ["Il più corto dei due", "Il più lungo dei due", "Sempre quello di Airone"]
+        giusta: 1
+        perche: "L'etichetta dice che in miscela va rispettato il periodo di carenza più lungo."
+
+  - id: rame_ossicloruro
+    gruppo: rame
+    scena: rame_ossicloruro
+    titolo: "Rame ossicloruro: Cuproram, Iperion, Cuprin"
+    breve: "Il sale di Cuproram, Iperion e Cuprin: come lavora, cosa dicono le fonti sulla sua durata e come si legge in etichetta."
+    chiavi: [ossicloruro, ossicloruro di rame, cuproram, cuproram 35, iperion, cuprin, cuprizol, cuthiol, tetraramico, occhio di pavone, rogna, olivo, vite, polvere bagnabile, granuli]
+    numeri_fonti:
+      - "28 kg/ha"
+      - "7 anni"
+      - "4 kg/ha"
+    passi:
+      - {titolo: "Il sale: ossicloruro di rame", testo: "La formula è 3Cu(OH)₂·CuCl₂ (per l'EFSA, cloruro triidrossido di dirame) e non si scioglie in acqua. Lo trovi in Cuproram 35 WG (35% di rame), in Iperion (37,5%, «ossicloruro tetraramico»), nel Cuprin di Mormino (14%), in Cuprizol e Cuthiol con lo zolfo e in Airone con l'idrossido."}
+      - {titolo: "Quanto dura: le fonti non concordano", testo: "Resta come velo di particelle e libera ioni rame con l'acqua, poi agisce come tutti i rameici: ioni rame che colpiscono molti punti della cellula insieme. Sulla durata le fonti non sono d'accordo: una rassegna indipendente lo dà come stabile ma di breve durata, il produttore di Airone come il sale che dura «a lungo nel tempo»."}
+      - {titolo: "Granuli o polvere", testo: "Cuproram e Iperion sono granuli idrodispersibili (WG): in botte si disperdono in particelle fini. Cuprin è una polvere bagnabile (WP): per una rassegna le polveri bagnabili e le sospensioni spesso trattengono poco la pioggia. Per il produttore Cuproram è studiato per massimizzare l'adesione e la copertura della foglia."}
+      - {titolo: "Occhio di pavone dell'olivo", testo: "Contro l'occhio di pavone (Venturia oleaginea) una prova su olivi molto infetti con ossicloruro indica che i trattamenti devono partire presto, subito dopo l'inizio dell'attacco, ed essere ripetuti per tenere bassa l'infezione. Il rame entra dalle aperture della cuticola fatte dal fungo e può far cadere le foglie."}
+      - {titolo: "Sull'etichetta", testo: "Cuproram sulla vite: 1,7-1,9 kg/ha in modo preventivo ogni 7-8 giorni, dose alta con forte pressione e molta pioggia, intervallo di sicurezza 21 giorni. Iperion sulla vite: 2 kg/ha ogni 7-10 giorni, fino a 2,5 kg/ha sulle varietà sensibili, al massimo 6 applicazioni, 21 giorni."}
+      - {titolo: "Limiti e compatibilità", testo: "Non è compatibile con i formulati alcalini. Per gli insetti e acari utili (artropodi non bersaglio) l'EFSA ha chiesto altri dati sull'ossicloruro e una rassegna del 2026 parla di rischio considerevole. Il rame si somma tra tutti i prodotti: 28 kg/ha in 7 anni, in media 4 kg/ha all'anno."}
+    semplice:
+      - "L'ossicloruro è il rame «classico» in granuli: un velo di particelle fini che libera ioni con l'acqua. Il nome del sale ti dice cosa c'è dentro, la formulazione ti dice come si attacca alla foglia."
+    ricorda:
+      - "Ossicloruro: sale poco solubile, velo di particelle, ioni rame liberati con l'acqua."
+      - "Cuproram e Iperion sono granuli WG, Cuprin una polvere bagnabile WP."
+      - "Con i rameici sull'olivo si inizia presto e si ripete."
+    attenzione:
+      - "Sulla durata del sale ossicloruro le fonti sono in disaccordo: valgono gli intervalli dell'etichetta."
+      - "I vantaggi di adesività e copertura dei granuli sono dichiarazioni del produttore."
+    fonti:
+      - {titolo: "Cuproram 35 WG NC, Gowan Italia (composizione, dosi, etichetta)", url: "https://gowanitalia.it/agrofarmaco/cuproram-35-wg-nc/"}
+      - {titolo: "Iperion, Gowan Italia (ossicloruro tetraramico, dosi, etichetta)", url: "https://gowanitalia.it/agrofarmaco/iperion/"}
+      - {titolo: "Double- or Triple-Tiered Protection: Prospects for the Sustainable Application of Copper-Based Antimicrobial Compounds for Another Fourteen Decades (Int J Mol Sci 2023: tabella dei sali di rame)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10342166/"}
+      - {titolo: "Dodine an effective alternative to copper for controlling Venturia oleaginea in highly infected olive trees (Front Plant Sci 2024)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10954882/"}
+      - {titolo: "EFSA 2018, Peer review of the pesticide risk assessment of the active substance copper compounds", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7009614/"}
+    verifica:
+      - domanda: "Che formula ha l'ossicloruro di rame?"
+        opzioni: ["3Cu(OH)₂·CuCl₂", "CuSO₄ con calce", "Cu(OH)₂ da solo"]
+        giusta: 0
+        perche: "L'ossicloruro unisce idrossido e cloruro di rame; l'idrossido da solo è Cu(OH)₂ e la poltiglia è solfato con calce."
+      - domanda: "Sulla durata dell'ossicloruro cosa dicono le fonti?"
+        opzioni: ["Concordano: dura più di tutti", "Non concordano: la rassegna lo dà breve, il produttore di Airone lo dà duraturo", "Concordano: dura pochissimo"]
+        giusta: 1
+        perche: "Per questo la durata va guardata sull'etichetta del prodotto e sulle condizioni (pioggia, formulazione), non solo sul nome del sale."
+      - domanda: "Contro l'occhio di pavone dell'olivo, come usare i rameici?"
+        opzioni: ["Presto dopo l'inizio dell'attacco e ripetendo", "Una volta sola quando le foglie cadono", "Solo in estate"]
+        giusta: 0
+        perche: "Lo indica la prova con ossicloruro: trattamenti avviati presto e ripetuti tengono bassa l'infezione."
+
+  - id: rame_idrossido
+    gruppo: rame
+    scena: rame_idrossido
+    titolo: "Rame idrossido: Assoram Elite"
+    breve: "Il sale che per i produttori libera gli ioni in modo rapido: pronto, ma da ripetere e da usare con attenzione per la foglia."
+    chiavi: [idrossido, idrossido di rame, assoram, assoram elite, wdg, fluid bed, colpo di fuoco, cuprosensibili, olivo rogna, vite peronospora, rilascio rapido]
+    numeri_fonti:
+      - "28 kg/ha"
+      - "7 anni"
+      - "4 kg/ha"
+    passi:
+      - {titolo: "Il sale: idrossido di rame", testo: "La formula è Cu(OH)₂ e non si scioglie in acqua. Lo trovi in Assoram Elite 20 WDG (20% di rame, granuli) e, insieme all'ossicloruro, in Airone e Grifon."}
+      - {titolo: "Rilascio rapido", testo: "Secondo il produttore l'idrossido libera rapidamente gli ioni e agisce subito contro il patogeno. Una rassegna indipendente lo elenca tra i sali stabili, con il rischio di fitotossicità, cioè di danni alla foglia, come svantaggio."}
+      - {titolo: "Granuli «fluid bed»", testo: "Assoram è in granuli idrodispersibili ottenuti con un processo «fluid bed». Per il produttore la finezza delle particelle dà adesività e uniformità, permette di ridurre le dosi unitarie di rame e dà prontezza d'azione e buona resistenza al dilavamento."}
+      - {titolo: "Sulla foglia: pronto, poi da rifare", testo: "Secondo il produttore con la rugiada gli ioni escono subito: la spora che arriva trova rame da subito. Rilascio rapido vuol dire anche effetto più breve, e la pioggia può portare via il velo: per questo l'etichetta chiede trattamenti preventivi ogni 7-8 giorni."}
+      - {titolo: "Sull'etichetta", testo: "Vite: 2-2,8 kg/ha, dose alta con forte pressione e molta pioggia, al massimo 6 applicazioni, intervallo di sicurezza 21 giorni. Olivo (rogna): 2,3-3,3 kg/ha, al massimo 3 trattamenti, 14 giorni. Colpo di fuoco sul melo: solo su cultivar non cuprosensibili, al massimo 4 applicazioni."}
+      - {titolo: "Limiti e compatibilità", testo: "L'etichetta chiede di trattare nelle ore più fresche e non permette la miscela con gli antiparassitari a reazione alcalina. Per gli insetti e acari utili (artropodi non bersaglio) l'EFSA ha chiesto altri dati sull'idrossido. Il rame è limitato a 28 kg/ha in 7 anni, in media 4 kg/ha all'anno."}
+    semplice:
+      - "L'idrossido è il rame «a scatto»: esce in fretta. È utile quando serve protezione subito, ma si esaurisce prima e va ripetuto."
+    ricorda:
+      - "Idrossido: rilascio rapido secondo i produttori, azione pronta, trattamenti da ripetere."
+      - "Il rischio da tenere d'occhio è il danno alla foglia (fitotossicità): ore fresche e cultivar non cuprosensibili."
+    attenzione:
+      - "«Rilascio rapido» e «prontezza d'azione» sono dichiarazioni del produttore; la rassegna indipendente cita come svantaggio i danni alla foglia."
+      - "Il colpo di fuoco si tratta con il rame solo su cultivar non cuprosensibili, come scrive l'etichetta."
+    fonti:
+      - {titolo: "Assoram Elite 20 WDG, Gowan Italia (composizione, dosi, etichetta e scheda catalogo)", url: "https://gowanitalia.it/agrofarmaco/assoram-elite-20-wdg/"}
+      - {titolo: "Depliant Airone, Gowan Italia (rilascio degli ioni dell'idrossido: affermazione del produttore)", url: "https://gowanitalia.it/agrofarmaco/airone-liquido/"}
+      - {titolo: "Double- or Triple-Tiered Protection: Prospects for the Sustainable Application of Copper-Based Antimicrobial Compounds for Another Fourteen Decades (Int J Mol Sci 2023: tabella dei sali di rame)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10342166/"}
+      - {titolo: "Copper Compounds: A Narrative and Regulatory Review of Agricultural Uses, Risks, and Environmental Assessment (Toxics 2026: rischio per gli artropodi non bersaglio)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13416924/"}
+    verifica:
+      - domanda: "Cosa dice il produttore dell'idrossido di rame?"
+        opzioni: ["Libera rapidamente gli ioni e agisce subito", "Libera gli ioni molto lentamente per settimane", "Non libera ioni"]
+        giusta: 0
+        perche: "Il depliant di Airone attribuisce all'idrossido l'azione pronta e all'ossicloruro quella nel tempo."
+      - domanda: "Su quali cultivar si può trattare il colpo di fuoco con Assoram?"
+        opzioni: ["Su tutte le cultivar", "Solo su quelle non cuprosensibili", "Solo su quelle cuprosensibili"]
+        giusta: 1
+        perche: "L'etichetta lo scrive: trattamenti autunnali e di inizio primavera su cultivar non cuprosensibili."
+      - domanda: "Quale svantaggio cita la rassegna indipendente per l'idrossido?"
+        opzioni: ["Fitotossicità, cioè danni alla foglia", "Nessun effetto antibatterico", "Costa troppo"]
+        giusta: 0
+        perche: "Nella tabella dei sali di rame lo svantaggio dell'idrossido è la fitotossicità."
+
+  - id: rame_tribasico
+    gruppo: rame
+    scena: rame_tribasico
+    titolo: "Rame solfato tribasico: Basiram, Hattrick, Electis"
+    breve: "Il solfato basico di rame in liquido o in microgranuli, e Electis R Flow che lo unisce allo zoxamide contro la peronospora."
+    chiavi: [tribasico, solfato tribasico, solfato basico di rame, basiram, basiram elite, hattrick, hattrick 30, electis, electis r flow, zoxamide, tubulina, frac 22, peronospora vite, microgranuli]
+    numeri_fonti:
+      - "28 kg/ha"
+      - "7 anni"
+      - "4 kg/ha"
+      - "4 volte"           # zoxamide: scheda Gowan di Electis R Flow (regole FRAC 2023)
+      - "2 applicazioni"    # idem: al massimo 2 applicazioni consecutive
+    passi:
+      - {titolo: "Il sale: solfato tribasico", testo: "È il solfato basico di rame, in chimica idrossido solfato di rame (II). Lo trovi in Basiram Elite (liquido SC, 12% di rame), in Hattrick 30 WG (microgranuli, 30%) e in Electis R Flow (liquido, rame 19,1% più zoxamide)."}
+      - {titolo: "Velocità e persistenza", testo: "Per il produttore Hattrick ottimizza l'equilibrio tra velocità d'azione e persistenza, per non danneggiare le piante anche in condizioni sfavorevoli. È un'affermazione del produttore: le fonti indipendenti di questa lezione non confrontano il tribasico con gli altri sali."}
+      - {titolo: "Liquido o microgranuli", testo: "Basiram è un liquido (SC), Hattrick è in microgranuli (WG): in botte si disperdono in particelle. Per il produttore Basiram è una «pasta fluida» finissima con ottimo potere coprente, che permette dosi di rame inferiori ai rameici tradizionali. Sono affermazioni del produttore."}
+      - {titolo: "Electis: rame più zoxamide", testo: "Sulla foglia il tribasico fa il velo e libera ioni rame come gli altri sali. Electis R Flow ci aggiunge lo zoxamide (40 g/L), un inibitore della beta-tubulina, l'unico del suo tipo registrato contro gli oomiceti, come la peronospora della vite (FRAC 22): il rame colpisce molti punti, lo zoxamide uno solo, perciò l'etichetta ne limita l'uso. Per la scheda Gowan ha forte affinità con le cere della cuticola e resiste al dilavamento: preventivo di copertura per il grappolo, dalla pre-fioritura."}
+      - {titolo: "Sull'etichetta (vite)", testo: "Basiram: 3,3-4,5 L/ha in due epoche, dalla terza foglia distesa a pre-fioritura e dalla chiusura del grappolo a inizio invaiatura, 3-5 trattamenti, 21 giorni. Hattrick: 1,4-1,8 kg/ha ogni 7-8 giorni, al massimo 6, 21 giorni. Electis: 2,5-3 L/ha ogni 8-12 giorni, non più di 3 trattamenti all'anno, 28 giorni."}
+      - {titolo: "Limiti e compatibilità", testo: "Nessuno dei tre va con gli antiparassitari a reazione alcalina; Electis non si usa in fioritura. Per lo zoxamide l'etichetta nel catalogo dice al massimo 5 volte a stagione e non più di 3 consecutive, la scheda Gowan (FRAC 2023) dice 4 volte e 2 applicazioni consecutive: controlla l'etichetta in vigore e alterna fungicidi con meccanismo diverso."}
+    semplice:
+      - "Il tribasico è il rame «di mezzo» secondo il produttore: né a scatto né lentissimo. Electis aggiunge un secondo attivo, lo zoxamide, che colpisce un solo bersaglio e va usato con le regole contro la resistenza."
+    ricorda:
+      - "Tribasico: Basiram (SC), Hattrick (WG), Electis (SC con zoxamide)."
+      - "Zoxamide: blocca la beta-tubulina degli oomiceti; FRAC 22; da alternare."
+      - "Per gli insetti e acari utili (artropodi non bersaglio) l'EFSA ha chiesto altri dati sul solfato tribasico."
+    attenzione:
+      - "«Equilibrio tra velocità e persistenza» e «dosi inferiori» sono dichiarazioni del produttore: nelle fonti indipendenti non c'è un confronto diretto con gli altri sali."
+      - "Negli studi su Phytophthora sojae e P. capsici si sono trovati ceppi resistenti allo zoxamide, in un caso senza mutazioni del bersaglio: rispetta il limite di applicazioni dell'etichetta, che sul numero esatto non coincide con la scheda Gowan."
+    fonti:
+      - {titolo: "Basiram Elite, Gowan Italia (composizione, dosi, etichetta)", url: "https://gowanitalia.it/agrofarmaco/basiram-elite/"}
+      - {titolo: "Hattrick 30 WG, Gowan Italia (composizione, dosi, etichetta)", url: "https://gowanitalia.it/agrofarmaco/hattrick-30-wg/"}
+      - {titolo: "Electis R Flow, Gowan Italia (rame e zoxamide, dosi, etichetta)", url: "https://gowanitalia.it/agrofarmaco/electis-r-flow/"}
+      - {titolo: "C239S Mutation in the β-Tubulin of Phytophthora sojae Confers Resistance to Zoxamide (Front Microbiol 2016: zoxamide, unico inibitore della beta-tubulina per gli oomiceti)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4873504/"}
+      - {titolo: "Two non-target recessive genes confer resistance to the anti-oomycete microtubule inhibitor zoxamide in Phytophthora capsici (PLoS One 2014)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3930715/"}
+      - {titolo: "EFSA 2018, Peer review of the pesticide risk assessment of the active substance copper compounds (solfato tribasico = idrossido solfato di rame)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7009614/"}
+    verifica:
+      - domanda: "Cosa c'è in Electis R Flow?"
+        opzioni: ["Solo zoxamide", "Solfato tribasico di rame più zoxamide", "Idrossido e ossicloruro di rame"]
+        giusta: 1
+        perche: "Electis R Flow unisce il rame (da solfato tribasico) a 40 g/L di zoxamide."
+      - domanda: "Su cosa agisce lo zoxamide?"
+        opzioni: ["Sulla beta-tubulina degli oomiceti, come la peronospora", "Su molti punti della cellula, come il rame", "Sui vasi della pianta"]
+        giusta: 0
+        perche: "Lo zoxamide è un inibitore della beta-tubulina: colpisce un solo punto, per questo la resistenza è un rischio e l'etichetta ne limita l'uso."
+      - domanda: "Cosa chiede l'etichetta di Electis per evitare la resistenza allo zoxamide?"
+        opzioni: ["Limitare le applicazioni di zoxamide e alternare con fungicidi di meccanismo diverso", "Usarlo sempre da solo, a ogni trattamento", "Aumentare la dose quando compare la malattia"]
+        giusta: 0
+        perche: "Lo zoxamide colpisce un solo bersaglio: per questo il numero di applicazioni è limitato e si alterna con altri meccanismi (il numero esatto: controlla l'etichetta in vigore)."
+
+  - id: rame_bordolese
+    gruppo: rame
+    scena: rame_bordolese
+    titolo: "Poltiglia bordolese: Bussola WG"
+    breve: "Solfato di rame neutralizzato con calce: perché la calce cambia il rilascio e cosa dice l'etichetta di Bussola."
+    chiavi: [poltiglia bordolese, bordolese, solfato di rame neutralizzato, calce, calce spenta, bussola, bussola wg, bussola wg blu, bussola wg nc, biologico, agricoltura biologica, millardet, pomodoro, olivo]
+    numeri_fonti:
+      - "28 kg/ha"
+      - "7 anni"
+      - "4 kg/ha"
+      - "1885"              # anno della poltiglia bordolese (Millardet)
+      - "17642"             # numero di registrazione di Bussola WG BLU (scheda catalogo Gowan)
+    passi:
+      - {titolo: "La poltiglia bordolese", testo: "È la più antica: solfato di rame e calce, inventata da Millardet nel 1885. L'EFSA la descrive come miscela di solfato di rame (II) e idrossido di calcio in proporzioni variabili. Bussola WG BLU e NC sono granuli con 20% di rame «da solfato neutralizzato con calce spenta»."}
+      - {titolo: "Cosa fa la calce", testo: "La calce abbassa il rame libero subito disponibile e rende il velo più stabile sui tessuti; si ritiene che il solfato di calcio che si forma lo aiuti ad attaccarsi bene. Il produttore di Bussola parla di «prolungata capacità di rilascio graduale degli ioni Cu++»."}
+      - {titolo: "Granuli e foglia", testo: "Bussola è un granulo idrodispersibile (WG): in botte si disperde in particelle. Il produttore dichiara selettività elevata e applicazioni in ogni momento della giornata, anche nelle ore più calde. Altri rameici, come Assoram e Cuproram, chiedono invece di trattare nelle ore più fresche."}
+      - {titolo: "Sulla foglia: rilascio graduale", testo: "La calce abbassa il rame libero subito disponibile e il produttore dichiara un rilascio graduale degli ioni: la spora che arriva trova rame anche nei giorni dopo. Per l'EFSA la poltiglia ha un rischio basso per gli insetti e acari utili (artropodi non bersaglio)."}
+      - {titolo: "Sull'etichetta", testo: "Vite: 3,5-5 kg/ha, da germogli di 10 cm fino a 21 giorni prima della raccolta, al massimo 6 trattamenti a 7 giorni, dose massima 5 kg/ha, dosi alte sulle varietà sensibili e sui tendoni. Pomodoro e melanzana: 400-600 g/hl, al massimo 6 trattamenti, 3 giorni. Olivo: 350-400 g/hl, 14 giorni."}
+      - {titolo: "Limiti, bio e compatibilità", testo: "Non è compatibile con i formulati alcalini (polisolfuri) né con quelli con Thiram. La scheda Gowan di Bussola WG BLU lo dice autorizzato in agricoltura biologica (registrazione n. 17642). Il rame è limitato a 28 kg/ha in 7 anni, in media 4 kg/ha all'anno."}
+    semplice:
+      - "La poltiglia è il rame «addolcito» dalla calce: meno rame libero subito, un velo più stabile, rilascio graduale. Per questo è la ricetta più antica che ancora si usa."
+    ricorda:
+      - "Poltiglia = solfato di rame + calce spenta (Bussola: 20% di rame)."
+      - "La calce frena il rame libero e aiuta il velo ad attaccarsi."
+      - "Per l'EFSA il rischio per gli insetti e acari utili è basso con la poltiglia; per idrossido, ossicloruro e tribasico ha chiesto altri dati."
+    attenzione:
+      - "«Applicazioni anche nelle ore più calde, senza rischio di danni» è una dichiarazione del produttore: altri rameici dicono di trattare nelle ore fresche. Segui l'etichetta del tuo prodotto."
+      - "Le dosi per ettolitro di Bussola sono più alte (350-500 g/hl sulla vite) perché il prodotto ha meno rame (20%): confronta sempre il rame per ettaro."
+    fonti:
+      - {titolo: "Bussola WG BLU, Gowan Italia (composizione, dosi, etichetta e scheda catalogo: autorizzato in agricoltura biologica)", url: "https://gowanitalia.it/agrofarmaco/bussola-wg-blu/"}
+      - {titolo: "Bussola WG NC, Gowan Italia (composizione, dosi, etichetta)", url: "https://gowanitalia.it/agrofarmaco/bussola-wg-nc/"}
+      - {titolo: "Double- or Triple-Tiered Protection: Prospects for the Sustainable Application of Copper-Based Antimicrobial Compounds for Another Fourteen Decades (Int J Mol Sci 2023: poltiglia bordolese, calce e solfato di calcio)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10342166/"}
+      - {titolo: "EFSA 2018, Peer review of the pesticide risk assessment of the active substance copper compounds (definizione della poltiglia bordolese)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7009614/"}
+      - {titolo: "Copper Compounds: A Narrative and Regulatory Review of Agricultural Uses, Risks, and Environmental Assessment (Toxics 2026: rischio per gli artropodi non bersaglio)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13416924/"}
+    verifica:
+      - domanda: "Di cosa è fatta la poltiglia bordolese?"
+        opzioni: ["Solfato di rame e calce", "Ossicloruro e idrossido di rame", "Rame e zolfo"]
+        giusta: 0
+        perche: "È la miscela di solfato di rame e idrossido di calcio (calce), inventata da Millardet nel 1885."
+      - domanda: "Cosa fa la calce nella poltiglia?"
+        opzioni: ["Abbassa il rame libero subito e aiuta il velo ad attaccarsi", "Uccide il fungo al posto del rame", "Rende il rame sistemico"]
+        giusta: 0
+        perche: "La rassegna sul rame spiega che la calce limita il rame libero e che il solfato di calcio formato aiuta l'adesione del velo."
+      - domanda: "Perché Bussola ha dosi per ettaro più alte di Hattrick?"
+        opzioni: ["Perché contiene meno rame (20% contro 30%)", "Perché è più tossico", "Perché è liquido"]
+        giusta: 0
+        perche: "Per portare lo stesso rame per ettaro serve più prodotto se il prodotto ha meno rame: conta il rame per ettaro, non i chili."

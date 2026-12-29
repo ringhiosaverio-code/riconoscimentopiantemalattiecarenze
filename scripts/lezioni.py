@@ -2,7 +2,7 @@
 + corsi -> app/data/lezioni.json.
 
 Le lezioni (testi, passi, domande, fonti) sono scritte a mano nei file per gruppo (configs/lezioni_piante.yaml,
-lezioni_malattie.yaml, lezioni_insetti.yaml, lezioni_prodotti.yaml); le parti comuni (gruppi dell'elenco, glossario,
+lezioni_malattie.yaml, lezioni_insetti.yaml, lezioni_prodotti.yaml, lezioni_rame.yaml); le parti comuni (gruppi dell'elenco, glossario,
 avvertenza) sono in configs/lezioni_comuni.yaml. I disegni animati sono in app/lezioni_scene*.js: ogni scena ha un numero
 fisso di passi, che qui si controlla. I prodotti vengono dai dati dell'app, senza riscriverli:
 - prodotti Gowan: app/data/catalogo.json (composizione, codici FRAC/IRAC, parole dell'azione, frasi dell'etichetta,
@@ -25,7 +25,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "app"
 CFG = ROOT / "configs"
-FILE_LEZIONI = ("lezioni_piante.yaml", "lezioni_malattie.yaml", "lezioni_insetti.yaml", "lezioni_prodotti.yaml")
+FILE_LEZIONI = ("lezioni_piante.yaml", "lezioni_malattie.yaml", "lezioni_insetti.yaml", "lezioni_prodotti.yaml",
+                "lezioni_rame.yaml")
 FORNITORI = ("gowan", "mormino", "aifar")
 NOME_FORNITORE = {"gowan": "Gowan", "mormino": "Mormino", "aifar": "AIFAR"}
 CARENZE = {"carenza_di_ferro": "ferro", "carenza_di_magnesio": "magnesio", "carenza_di_zinco": "zinco",
@@ -55,8 +56,12 @@ def passi_scene():
     return json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
 
 
-def collega(reg, codici, azione, con_codice=True):
+def collega(reg, codici, azione, con_codice=True, nome="", composizione=""):
+    """Lezioni di un prodotto: prima quelle per nome o composizione (le più specifiche), poi per codice e per azione."""
     lez = []
+    for r in reg.get("per_prodotto", []):
+        if (not r.get("nome") or re.search(r["nome"], nome)) and (not r.get("composizione") or re.search(r["composizione"], composizione, re.I)):
+            lez += r["lezioni"]
     for c in codici:
         lez += reg["codici"].get(c, [])
     for a in azione:
@@ -75,7 +80,7 @@ def prodotti_gowan(cat, reg):
         out.append({"id": slug("gowan", p["nome"]), "fornitore": "gowan", "nome": p["nome"], "tipo": p.get("tipo") or "",
                     "composizione": p.get("composizione") or "", "codici": codici, "azione": azione, "rischio": rischio,
                     "citazioni": list(p.get("citazioni") or [])[:4], "pagina": p.get("pagina") or "",
-                    "bio": bool(p.get("bio")), "_lez": collega(reg, codici, azione)})
+                    "bio": bool(p.get("bio")), "_lez": collega(reg, codici, azione, nome=p["nome"], composizione=p.get("composizione") or "")})
     # concimi Gowan con una carenza precisa (i biostimolanti non hanno una lezione e non sono nell'elenco)
     for p in cat.get("nutrizionali", {}).get("prodotti", []):
         sit = p.get("situazioni") or []
@@ -97,7 +102,7 @@ def prodotti_altri(altri, reg):
         out.append({"id": slug(p["fornitore"], p["nome"]), "fornitore": p["fornitore"], "nome": p["nome"],
                     "tipo": "Agrofarmaco", "composizione": p["composizione"], "codici": codici, "azione": azione,
                     "rischio": [], "citazioni": [], "pagina": p.get("pagina") or "", "bio": False,
-                    "bersagli": p.get("bersagli") or "", "_lez": collega(reg, codici, azione)})
+                    "bersagli": p.get("bersagli") or "", "_lez": collega(reg, codici, azione, nome=p["nome"], composizione=p["composizione"])})
     for chiave, lista in altri["concimi"].items():
         for p in lista:
             i = slug(p["fornitore"], p["nome"])
@@ -183,7 +188,7 @@ def costruisci(comuni, lezioni, coll, cat, altri, corsi, scene=None):
             per_corso.setdefault(c, [])
             if lz["id"] not in per_corso[c]:
                 per_corso[c].append(lz["id"])
-        out.append({**lz, "chiavi": list(lz.get("chiavi", [])), "capitoli": capitoli, "schede": schede, "classi": classi,
+        out.append({**{k: v for k, v in lz.items() if k != "numeri_fonti"}, "chiavi": list(lz.get("chiavi", [])), "capitoli": capitoli, "schede": schede, "classi": classi,
                     "prodotti": [p["id"] for p in prodotti if lz["id"] in p["lezioni"]]})
     for c, ls in per_corso.items():
         assert set(ls) <= set(ids), (c, set(ls) - set(ids))

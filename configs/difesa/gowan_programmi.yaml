@@ -11,7 +11,7 @@
 
 fonte: "Gowan Italia, depliant e schede colturali di difesa 2025-2026 (gowanitalia.it)"
 
-bio_gowan:  # prodotti con il marchio "BIO - prodotto consentito in agricoltura biologica" nelle schede Gowan
+bio_gowan:  # prodotti con il marchio "BIO - prodotto consentito in agricoltura biologica" (icona «biologico» sulla pagina prodotto, o dicitura nella scheda) Gowan
   - AIRONE LIQUIDO
   - AIRONE PIÙ
   - GRIFON 280 LIQUIDO
@@ -22,6 +22,8 @@ bio_gowan:  # prodotti con il marchio "BIO - prodotto consentito in agricoltura 
   - ASSORAM ELITE 20 WDG
   - BASIRAM ELITE
   - HATTRICK 30 WG
+  - BUSSOLA WG BLU
+  - BUSSOLA WG NC
   - REMEDIER
   - ASTREL WDG
   - IBISCO
