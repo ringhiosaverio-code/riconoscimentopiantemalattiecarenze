@@ -1,6 +1,6 @@
 # Parti comuni delle video-lezioni (scripts/lezioni.py): versione, avvertenza, gruppi dell'elenco e glossario.
 # Le lezioni stanno nei file per gruppo: configs/lezioni_piante.yaml, lezioni_malattie.yaml, lezioni_insetti.yaml,
-# lezioni_prodotti.yaml, lezioni_rame.yaml. I collegamenti con i corsi e con i prodotti sono in configs/lezioni_collegamenti.yaml.
+# lezioni_prodotti.yaml, lezioni_rame.yaml, lezioni_principi.yaml. I collegamenti con i corsi e con i prodotti sono in configs/lezioni_collegamenti.yaml.
 
 versione: "2026-12-27"
 
@@ -25,6 +25,9 @@ gruppi:
   - id: rame
     titolo: "Il rame, sale per sale e prodotto per prodotto"
     breve: "Idrossido, ossicloruro, tribasico e poltiglia bordolese: come lavora ciascuno, e come difendono la pianta Airone, Cuproram, Assoram, Basiram, Hattrick, Electis e Bussola."
+  - id: principi
+    titolo: "I principi attivi uno per uno"
+    breve: "Per ogni principio attivo: dove va nella pianta, quale punto del fungo o dell'insetto colpisce, quando agisce, come si legge l'etichetta e quali limiti ha."
 
 # Parole dell'azione dei prodotti (campo "azione" del catalogo), in parole semplici.
 parole:

@@ -50,7 +50,7 @@ def test_ogni_lezione_ha_testi_passi_domande_e_fonti():
     d = dati()
     ids = [l["id"] for l in d["lezioni"]]
     assert len(ids) == len(set(ids)) and len(ids) >= 15
-    assert {l["gruppo"] for l in d["lezioni"]} == {"piante", "malattie", "insetti", "prodotti", "rame"}
+    assert {l["gruppo"] for l in d["lezioni"]} == {"piante", "malattie", "insetti", "prodotti", "rame", "principi"}
     gruppi = {g["id"] for g in d["gruppi"]}
     for l in d["lezioni"]:
         assert l["gruppo"] in gruppi, l["id"]
@@ -109,7 +109,7 @@ def test_i_prodotti_del_catalogo_ci_sono_tutti():
     assert {p["fornitore"] for p in d["prodotti"]} >= {"mormino", "aifar"}
 
 
-UNITA = r"%|g/L|g/kg|g/hl|kg/ha|L/ha|l/ha|kg/hl|giorni|gg|volte|trattamenti|applicazioni|µm|μm|nM|anni"
+UNITA = r"%|g/L|g/kg|g/hl|g/ha|ml/hl|ml/ha|kg/ha|L/ha|l/ha|kg/hl|giorni|gg|ore|settimane|volte|trattamenti|interventi|applicazioni|enzimi|punti|µm|μm|nM|anni"
 NUMERO_UNITA = re.compile(r"(\d+(?:[.,]\d+)?)(?:\s*[-–]\s*(\d+(?:[.,]\d+)?))?\s*(?:" + UNITA + r")(?![A-Za-zÀ-ÿ])")
 SOLO_NUMERI = re.compile(r"\d+(?:[.,]\d+)?")
 
@@ -138,8 +138,8 @@ def _dati_prodotto(nome, cat, altri):
     return ""
 
 
-def test_i_numeri_delle_lezioni_sul_rame_vengono_dai_dati_dei_prodotti_o_dalle_fonti():
-    """Ogni numero con la sua unità (%, g/L, kg/ha, giorni, volte...) scritto in una lezione del gruppo «rame» deve comparire nei
+def test_i_numeri_delle_lezioni_sui_prodotti_vengono_dai_dati_dei_prodotti_o_dalle_fonti():
+    """Ogni numero con la sua unità (%, g/L, kg/ha, giorni, volte...) scritto in una lezione dei gruppi «rame» e «principi» deve comparire nei
     dati dei prodotti collegati alla lezione (composizione, frasi dell'etichetta, dosi, intervalli di sicurezza) oppure nei
     «numeri_fonti» della lezione (numeri presi da una fonte o ricavati con un calcolo): così una dose o un intervallo sbagliati
     non passano."""
@@ -151,7 +151,7 @@ def test_i_numeri_delle_lezioni_sul_rame_vengono_dai_dati_dei_prodotti_o_dalle_f
     yaml_l = {l["id"]: l for l in b.leggi_lezioni()}
     n = 0
     for l in d["lezioni"]:
-        if l["gruppo"] != "rame":
+        if l["gruppo"] not in ("rame", "principi"):
             continue
         n += 1
         pool = set()
@@ -412,7 +412,7 @@ def test_la_scheda_corsi_ha_gli_schemi_animati():
     app = (APP / "app.js").read_text(encoding="utf-8")
     sw = (ROOT / "sw.js").read_text(encoding="utf-8")
     assert "repeat(7,1fr)" in html  # sempre 7 schede: gli schemi stanno dentro «Corsi»
-    extra = ("lezioni_scene_pezzi.js", "lezioni_scene_piante.js", "lezioni_scene_malattie.js", "lezioni_scene_insetti.js", "lezioni_scene_rame.js")
+    extra = ("lezioni_scene_pezzi.js", "lezioni_scene_piante.js", "lezioni_scene_malattie.js", "lezioni_scene_insetti.js", "lezioni_scene_rame.js", "lezioni_scene_principi.js")
     for pezzo in ('id="co-schemi"', 'id="co-lezione"', "app/lezioni.css", "app/lezioni_scene.js", "app/lezioni.js") + tuple("app/" + e for e in extra):
         assert pezzo in html, pezzo
     # prima le scene di base, poi quelle dei gruppi, poi il motore, poi l'app
@@ -438,7 +438,7 @@ def test_i_collegamenti_dell_app_non_si_perdono_tra_le_schede():
 def test_nessuna_richiesta_esterna_dagli_schemi():
     """Gli schemi funzionano senza rete: nessun indirizzo esterno caricato dal motore, dalle scene o dal foglio di stile
     (le fonti sono solo link su cui toccare, scritti nei dati)."""
-    for f in ("lezioni.js", "lezioni_scene.js", "lezioni_scene_pezzi.js", "lezioni_scene_piante.js", "lezioni_scene_malattie.js", "lezioni_scene_insetti.js", "lezioni_scene_rame.js", "lezioni.css"):
+    for f in ("lezioni.js", "lezioni_scene.js", "lezioni_scene_pezzi.js", "lezioni_scene_piante.js", "lezioni_scene_malattie.js", "lezioni_scene_insetti.js", "lezioni_scene_rame.js", "lezioni_scene_principi.js", "lezioni.css"):
         t = (APP / f).read_text(encoding="utf-8")
         assert not re.search(r"https?://(?!www\.w3\.org/2000/svg)", t), f
         assert "fetch(" not in t and "XMLHttpRequest" not in t, f

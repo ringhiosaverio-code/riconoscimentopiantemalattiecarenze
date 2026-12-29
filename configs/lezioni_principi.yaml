@@ -1,0 +1,256 @@
+# Lezioni sui principi attivi, uno per uno (gruppo «principi»): scripts/lezioni.py le unisce alle altre lezioni
+# (configs/lezioni_*.yaml) e ai dati dei prodotti (app/data/catalogo.json) e scrive app/data/lezioni.json.
+# Gli schemi animati sono in app/lezioni_scene_principi.js; ogni scena ha 6 passi e «passi» qui sotto deve averne 6.
+#
+# Regola delle fonti (come nelle altre lezioni): quello che le fonti non dicono, qui non c'è.
+# - Il meccanismo (bersaglio, famiglia chimica, resistenza) viene da rassegne e articoli ad accesso aperto, indicati in «fonti».
+# - Quello che dice il produttore (azione preventiva, curativa, eradicante, selettività, sistemia) è scritto come dichiarazione
+#   dell'etichetta o del produttore, con la scheda Gowan in «fonti».
+# - Dosi, intervalli, carenze, numero di trattamenti e colture sono quelli dell'etichetta nel catalogo dell'app; i limiti del
+#   Disciplinare vengono da configs/difesa/disciplinare_calabria_2026_08.json (Allegato B, ARSAC, aggiornamento del 25/08/2026).
+# - Ogni numero con la sua unità (%, g/L, ml/hl, giorni, interventi...) deve comparire nei dati dei prodotti collegati alla lezione
+#   oppure in «numeri_fonti» (numeri presi da una fonte, scritti con il loro riferimento): lo controlla tests/test_lezioni.py.
+
+lezioni:
+  - id: tetraconazolo
+    gruppo: principi
+    scena: tetraconazolo
+    titolo: "Tetraconazolo (Domark 125 Plus, Galileo): come ferma il fungo"
+    breve: "Un triazolo sistemico: si lega all'enzima CYP51 e blocca la fabbrica che costruisce la membrana del fungo."
+    chiavi: [tetraconazolo, domark, domark 125 plus, galileo, triazolo, triazoli, dmi, ibe, frac 3, cyp51, c14-demetilasi, ergosterolo, eburicolo, oidio, ticchiolatura, ruggine, septoriosi, marciume nero, sistemico, curativo, preventivo, microemulsione, resistenza]
+    numeri_fonti:
+      - "3 interventi"      # Disciplinare Calabria 2026, vite: «Al massimo 3 interventi, prodotti in alternativa tra di loro»
+    passi:
+      - {titolo: "Il prodotto: un triazolo", testo: "Il tetraconazolo è un fungicida del gruppo dei triazoli, codice FRAC 3 (inibitori della demetilazione, DMI). Nell'app è in Domark 125 Plus (125 g/L) e in Galileo (40 g/L): stesso principio attivo, concentrazione diversa, quindi dosi per ettaro diverse. Il produttore lo descrive come fungicida sistemico ad ampio spettro."}
+      - {titolo: "Sistemico: entra e si muove", testo: "L'etichetta lo definisce sistemico: entra nei tessuti e si muove dentro la pianta. I triazoli sono stati i primi fungicidi sistemici ad ampio spettro e agiscono anche dopo l'infezione; un prodotto di sola copertura resta sulla superficie e non raggiunge il fungo già entrato."}
+      - {titolo: "Il bersaglio: l'enzima CYP51", testo: "Il fungo costruisce la membrana con l'ergosterolo. Un enzima della catena, la C14-demetilasi (CYP51), ha al centro un atomo di ferro: il triazolo vi si lega con un atomo di azoto e impedisce all'ossigeno di arrivare. La catena si ferma, l'eburicolo si accumula, l'ergosterolo non si forma e la membrana perde."}
+      - {titolo: "Quando agisce", testo: "Un triazolo può agire anche dopo l'ingresso del fungo, prima dei sintomi, ma i tempi li scrive l'etichetta. Domark: trattare in via preventiva quando le condizioni favoriscono le infezioni. Galileo: trattamenti sia preventivi sia curativi. In tutti i casi valgono le dosi e gli intervalli di etichetta."}
+      - {titolo: "Sull'etichetta (vite)", testo: "Sulla vite Domark si usa a 20-25 ml/hl (240 ml/ha) contro oidio e marciume nero, ogni 12-14 giorni prima e dopo la fioritura, carenza 30 giorni. Su melo e pero, contro la ticchiolatura, ogni 7 giorni fino al frutto noce, carenza 14 giorni. Galileo sulla vite: 625-750 ml/ha, al massimo 3 trattamenti."}
+      - {titolo: "Limiti e resistenza", testo: "I triazoli colpiscono un solo punto: il fungo può cambiare l'enzima (mutazioni del gene CYP51) o farne di più (più copie o più espressione del gene). La resistenza è di tipo quantitativo: la sensibilità cala gradualmente e il gruppo conserva gran parte dell'attività. Sulla vite il Disciplinare della Calabria 2026 ammette al massimo 3 interventi per il gruppo, alternando i prodotti."}
+    semplice:
+      - "Il fungo costruisce la sua membrana con un mattone, l'ergosterolo. Il triazolo si infila in un macchinario della fabbrica dei mattoni e lo ferma: senza mattoni la membrana perde e il fungo non cresce."
+      - "«Sistemico» vuol dire che il prodotto entra nella pianta: per questo può raggiungere anche un fungo già dentro la foglia, cosa che un prodotto di sola copertura non fa."
+    ricorda:
+      - "Triazoli = FRAC 3 = DMI: bloccano l'enzima CYP51 della catena dell'ergosterolo."
+      - "Domark e Galileo hanno lo stesso principio attivo in concentrazioni diverse: confronta sempre le dosi per ettaro scritte nella tua etichetta."
+      - "Un solo bersaglio: il numero di interventi si conta sull'intero gruppo dei triazoli e va alternato con prodotti di altro meccanismo."
+    attenzione:
+      - "Non servono contro le peronospore: gli oomiceti non producono ergosterolo come i funghi veri."
+      - "Dosi, epoche, colture e intervalli: solo quelli dell'etichetta autorizzata e del Disciplinare; la lezione mostra gli esempi della vite e del melo."
+    fonti:
+      - {titolo: "Grapevine Powdery Mildew: Fungicides for Its Management and Advances in Molecular Detection of Markers Associated with Resistance (Microorganisms 2021: DMI, CYP51, legame azoto-ferro, resistenza quantitativa)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8307186/"}
+      - {titolo: "Azole Use in Agriculture, Horticulture, and Wood Preservation - Is It Indispensable? (Front Cell Infect Microbiol 2021: eburicolo, ergosterolo, funghi e oomiceti)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8453013/"}
+      - {titolo: "Domark 125 Plus, Gowan Italia (composizione, dosi, etichetta)", url: "https://gowanitalia.it/agrofarmaco/domark-125-plus/"}
+      - {titolo: "Galileo, Gowan Italia (composizione, dosi, etichetta)", url: "https://gowanitalia.it/agrofarmaco/galileo/"}
+      - {titolo: "Disciplinari di produzione integrata 2026, Regione Calabria, Allegato B (ARSAC)", url: "https://www.arsacweb.it/wp-content/uploads/2026/08/Allegato-B-Disciplinari-AGGIORNATI-parte-difesa-e-diserbo_2026.pdf"}
+    verifica:
+      - domanda: "Dove agisce il tetraconazolo?"
+        opzioni: ["Sull'enzima CYP51 della catena dell'ergosterolo", "Sulla parete della spora, sciogliendola", "Sui mitocondri, fermando la respirazione"]
+        giusta: 0
+        perche: "I triazoli (FRAC 3) si legano al ferro dell'enzima C14-demetilasi (CYP51) e bloccano la fabbrica dell'ergosterolo."
+      - domanda: "Cosa vuol dire «sistemico»?"
+        opzioni: ["Che il prodotto entra nella pianta e si muove al suo interno", "Che resta sulla superficie come uno scudo", "Che funziona solo se applicato al terreno"]
+        giusta: 0
+        perche: "Un sistemico entra nei tessuti: per questo può raggiungere anche un fungo già entrato nella foglia."
+      - domanda: "Perché i triazoli non controllano le peronospore?"
+        opzioni: ["Perché gli oomiceti non hanno l'ergosterolo dei funghi veri", "Perché si sciolgono con la pioggia", "Perché sono troppo grandi per entrare nella foglia"]
+        giusta: 0
+        perche: "L'ergosterolo è il mattone della membrana dei funghi veri (ascomiceti e basidiomiceti), non degli oomiceti come la peronospora."
+      - domanda: "Quanti interventi con i triazoli ammette sulla vite il Disciplinare 2026 della Calabria?"
+        opzioni: ["Al massimo 3 per il gruppo, alternando i prodotti", "Quanti ne servono", "Uno solo per stagione"]
+        giusta: 0
+        perche: "Il limite vale per tutto il gruppo dei triazoli, non per ogni prodotto: contano tetraconazolo, penconazolo, tebuconazolo e gli altri insieme."
+
+  - id: penconazolo
+    gruppo: principi
+    scena: penconazolo
+    titolo: "Penconazolo (Scudex): preventivo, curativo e bloccante"
+    breve: "Un triazolo assorbito in poche ore: lo stesso prodotto ha tre modi d'uso, secondo che il fungo non sia ancora arrivato, sia appena entrato o si veda già."
+    chiavi: [penconazolo, scudex, triazolo, triazoli, dmi, ibe, frac 3, curativo, bloccante, preventivo, oidio, ticchiolatura, melo, vite, pero, pesco, 100 ore, pioggia infettante, sistemico, ergosterolo]
+    numeri_fonti:
+      - "4 interventi"      # Disciplinare Calabria 2026, melo, ticchiolatura: «Max 4 interventi tra Difenoconazolo, Tebuconazolo, Tetraconazole e Penconazole di cui solo 2 con tebuconazole»
+      - "3 interventi"      # Disciplinare Calabria 2026, vite, oidio: «Al massimo 3 interventi, prodotti in alternativa tra di loro»
+    passi:
+      - {titolo: "Il prodotto: Scudex", testo: "Scudex contiene penconazolo (10,2%, cioè 100 g/L) in forma di liquido emulsionabile ed è un triazolo, FRAC 3. L'etichetta lo descrive come fungicida sistemico con azione preventiva, curativa e bloccante, ad ampio spettro. Si usa su vite, melo, pero, pesco, melone, pomodoro, peperone e fiori."}
+      - {titolo: "Assorbito in poche ore", testo: "Per l'etichetta il prodotto è assorbito rapidamente, nel giro di poche ore, poi si muove nei tessuti e ha un'efficacia prolungata. L'etichetta chiede di trattare nelle ore più fresche della giornata; su fiori e piante ornamentali chiede prima dei saggi di selettività su poche piante."}
+      - {titolo: "Se il fungo è già dentro", testo: "Un triazolo raggiunge anche il micelio già entrato nella foglia. Sulla ticchiolatura del melo l'etichetta indica i trattamenti curativi, 35-40 ml/hl, entro 100 ore dall'inizio della pioggia infettante; con i sintomi già visibili servono i trattamenti bloccanti, con la stessa dose, due applicazioni ravvicinate."}
+      - {titolo: "Tre modi d'uso sulla vite", testo: "Contro l'oidio l'etichetta dà tre calendari: preventivo, 25-30 ml/hl ogni 14-16 giorni; preventivo ravvicinato, 15-20 ml/hl ogni 7-10 giorni; con l'attacco in atto, 50 ml/hl in 2 trattamenti ogni 5-7 giorni, poi si torna al preventivo. Sempre prima e dopo la fioritura."}
+      - {titolo: "Sull'etichetta (melo)", testo: "Melo, ticchiolatura: 30-40 ml/hl in modo preventivo ogni 7-8 giorni fino al frutto noce, poi ogni 10-14 giorni; carenza 14 giorni. Bloccanti: 2 applicazioni ogni 7 giorni, aggiungendo un prodotto di copertura. Questi trattamenti bastano a controllare anche l'oidio. In pre-raccolta, al massimo 3 trattamenti settimanali."}
+      - {titolo: "Limiti e resistenza", testo: "Il Disciplinare della Calabria 2026 ammette sul melo 4 interventi in tutto con difenoconazolo, tebuconazolo, tetraconazolo e penconazolo, di cui solo 2 con tebuconazolo; sulla vite al massimo 3 per il gruppo. La resistenza ai triazoli è quantitativa: la sensibilità cala gradualmente e il gruppo conserva gran parte dell'attività."}
+    semplice:
+      - "Pensa a tre momenti: il fungo non è ancora arrivato (preventivo), è appena entrato (curativo), si vede già (bloccante). Lo stesso prodotto si usa nei tre casi, ma cambiano dose e intervalli."
+      - "Più la situazione è seria, più la dose sale e gli intervalli si accorciano, sempre dentro i limiti dell'etichetta."
+    ricorda:
+      - "Curativo: entro 100 ore dall'inizio della pioggia infettante (ticchiolatura del melo)."
+      - "Bloccante: con i sintomi già visibili, due applicazioni ravvicinate e un prodotto di copertura."
+      - "Il numero di interventi con i triazoli si conta sul gruppo intero, non su un solo prodotto."
+    attenzione:
+      - "Sui fiori e sulle piante ornamentali fai prima un saggio su poche piante, come chiede l'etichetta."
+      - "I calendari qui sono quelli di vite e melo; per le altre colture valgono dosi ed epoche della tua etichetta e del Disciplinare."
+    fonti:
+      - {titolo: "Grapevine Powdery Mildew: Fungicides for Its Management and Advances in Molecular Detection of Markers Associated with Resistance (Microorganisms 2021: DMI, azione dopo l'infezione, resistenza quantitativa)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8307186/"}
+      - {titolo: "Scudex, Gowan Italia (composizione, calendari, curativo e bloccante, etichetta)", url: "https://gowanitalia.it/agrofarmaco/scudex/"}
+      - {titolo: "Disciplinari di produzione integrata 2026, Regione Calabria, Allegato B (ARSAC)", url: "https://www.arsacweb.it/wp-content/uploads/2026/08/Allegato-B-Disciplinari-AGGIORNATI-parte-difesa-e-diserbo_2026.pdf"}
+    verifica:
+      - domanda: "La pioggia di ieri ha dato un'infezione di ticchiolatura sul melo. Quale uso di Scudex indica l'etichetta?"
+        opzioni: ["Trattamento curativo entro 100 ore dall'inizio della pioggia infettante", "Nessun trattamento è più utile", "Un trattamento bloccante dopo un mese"]
+        giusta: 0
+        perche: "L'etichetta dà per il curativo una finestra di 100 ore dall'inizio della pioggia infettante, a 35-40 ml/hl."
+      - domanda: "Contro l'oidio della vite, cosa cambia tra il trattamento preventivo e quello con l'attacco in atto?"
+        opzioni: ["Nel secondo la dose sale a 50 ml/hl e si fanno 2 trattamenti ogni 5-7 giorni", "Nulla: sono la stessa cosa", "Nel secondo si usa meno prodotto"]
+        giusta: 0
+        perche: "Con i primi sintomi l'etichetta chiede 2 trattamenti ravvicinati a dose alta, poi si torna ai trattamenti preventivi."
+      - domanda: "Quanti interventi ammette il Disciplinare 2026 della Calabria sul melo con tutti i triazoli insieme?"
+        opzioni: ["4 in tutto, di cui solo 2 con tebuconazolo", "10 all'anno", "Nessun limite"]
+        giusta: 0
+        perche: "Il limite conta il gruppo: difenoconazolo, tebuconazolo, tetraconazolo e penconazolo insieme."
+
+  - id: tebuconazolo
+    gruppo: principi
+    scena: tebuconazolo
+    titolo: "Tebuconazolo (Viver Elite WG): sopra e dentro la foglia"
+    breve: "Un triazolo sistemico a largo spettro, anche eradicante: sul melo si usa insieme a un prodotto di copertura, e la resistenza dei triazoli ha più cause."
+    chiavi: [tebuconazolo, viver, viver elite, viver elite wg, triazolo, triazoli, dmi, ibe, frac 3, ticchiolatura, oidio, monilia, botrite, ruggine, noce, nocciolo, cereali, tappeti erbosi, eradicante, curativo, preventivo, copertura, miscela, resistenza, pompe, microgranuli, wg]
+    numeri_fonti:
+      - "4 interventi"      # Disciplinare Calabria 2026, melo, ticchiolatura: «Max 4 interventi tra Difenoconazolo, Tebuconazolo, Tetraconazole e Penconazole di cui solo 2 con tebuconazole»
+      - "2 interventi"      # stessa nota: solo 2 con tebuconazolo
+      - "1 intervento"      # Disciplinare Calabria 2026, vite da tavola, oidio: «max 1 intervento/anno con difenoconazolo e tebuconazolo»
+    passi:
+      - {titolo: "Il prodotto: Viver Elite WG", testo: "Viver Elite WG contiene tebuconazolo al 25% in microgranuli idrodispersibili (WG), che si disperdono in acqua. È un triazolo, FRAC 3, descritto come fungicida sistemico ad ampio spettro con azione preventiva, curativa ed eradicante; il produttore dichiara che è selettivo verso acari e insetti utili. In etichetta: pomacee, vite, drupacee, orticole, noci, cereali, tappeti erbosi."}
+      - {titolo: "Sopra la foglia e dentro la foglia", testo: "Sul melo e sul pero, contro la ticchiolatura, l'etichetta chiede di usarlo in miscela con fungicidi citotropici o di copertura: la copertura ferma le spore sulla superficie, il sistemico lavora dentro, se il fungo è già entrato. L'etichetta cita alcuni partner: controlla nell'app che siano ancora autorizzati."}
+      - {titolo: "Quando agisce", testo: "Preventivo: ogni 6-8 giorni fino al frutto noce, poi ogni 10-15 giorni. Curativo: entro 72-96 ore dall'inizio dell'infezione. L'etichetta indica anche un'azione eradicante, cioè su infezioni già in atto. Per la ticchiolatura chiede comunque la miscela con una copertura."}
+      - {titolo: "Perché funziona meno con il tempo", testo: "Sulla ticchiolatura del melo la resistenza ai triazoli è emersa in frutteti di tutto il mondo. Le mutazioni dell'enzima non bastano a spiegarla: uno studio sul tebuconazolo ha trovato una resistenza poligenica, che dipende dalla dose, con mutazioni nei geni di trasportatori (ABC e MFS). Questi trasportatori fanno da pompe di efflusso: in altri funghi sono associati alla resistenza a più fungicidi."}
+      - {titolo: "Sull'etichetta (melo e pero)", testo: "Melo e pero: 40-50 g/hl, non oltre 0,75 kg/ha, 3 trattamenti l'anno, carenza 14 giorni. Vite, oidio: 40 g/hl ogni 10-14 giorni, non oltre 0,4 kg/ha, in miscela o in alternanza con prodotti di diverso meccanismo. Drupacee, monilia e botrite: 50-75 g/hl, 2 trattamenti, carenza 7 giorni. Melone: 50 g/hl ogni 7-10 giorni, carenza 7 giorni."}
+      - {titolo: "Limiti e resistenza", testo: "Melo e vite: al massimo 3 trattamenti l'anno con Viver Elite. Per il Disciplinare della Calabria 2026 sul melo si fanno 4 interventi in tutto con i triazoli, di cui solo 2 con tebuconazolo; sulla vite da tavola 1 intervento l'anno con tebuconazolo e difenoconazolo. Alterna o miscela con prodotti di altro meccanismo."}
+    semplice:
+      - "Una difesa a due strati: lo scudo del prodotto di copertura sopra la foglia e il triazolo dentro. Se una spora è già entrata, lo scudo non la raggiunge ma il sistemico sì."
+      - "La resistenza dipende anche dalla dose: nello studio geni diversi pesavano a dosi diverse. Superare la dose di etichetta, comunque, non è permesso."
+    ricorda:
+      - "Tebuconazolo = triazolo (FRAC 3): stesso bersaglio di tetraconazolo e penconazolo, quindi il numero di interventi si conta insieme."
+      - "Sul melo contro la ticchiolatura: miscela con un prodotto di copertura."
+      - "Il curativo vale entro 72-96 ore dall'inizio dell'infezione, come scritto in etichetta."
+    attenzione:
+      - "«Selettivo sugli utili» è una dichiarazione del produttore: valgono sempre le avvertenze dell'etichetta."
+      - "I partner citati dall'etichetta possono non essere più autorizzati: controlla lo stato delle sostanze nell'app."
+    fonti:
+      - {titolo: "Dose-Dependent Genetic Resistance to Azole Fungicides Found in the Apple Scab Pathogen (J Fungi 2023: resistenza poligenica al tebuconazolo, trasportatori ABC e MFS)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10744243/"}
+      - {titolo: "Grapevine Powdery Mildew: Fungicides for Its Management and Advances in Molecular Detection of Markers Associated with Resistance (Microorganisms 2021: DMI, CYP51, pompe di efflusso)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8307186/"}
+      - {titolo: "Viver Elite WG, Gowan Italia (composizione, dosi, miscele, etichetta)", url: "https://gowanitalia.it/agrofarmaco/viver-elite-wg/"}
+      - {titolo: "Disciplinari di produzione integrata 2026, Regione Calabria, Allegato B (ARSAC)", url: "https://www.arsacweb.it/wp-content/uploads/2026/08/Allegato-B-Disciplinari-AGGIORNATI-parte-difesa-e-diserbo_2026.pdf"}
+    verifica:
+      - domanda: "Perché sul melo, contro la ticchiolatura, il tebuconazolo si miscela con un prodotto di copertura?"
+        opzioni: ["La copertura ferma le spore fuori, il triazolo lavora dentro la foglia", "Perché da solo è tossico per la pianta", "Perché la miscela rende il prodotto biologico"]
+        giusta: 0
+        perche: "È una difesa a due strati: l'etichetta chiede la miscela con fungicidi citotropici o di copertura."
+      - domanda: "Entro quante ore dall'inizio dell'infezione l'etichetta indica il trattamento curativo su melo e pero?"
+        opzioni: ["72-96 ore", "10 giorni", "1 ora"]
+        giusta: 0
+        perche: "Il curativo su melo e pero è indicato entro 72-96 ore dall'inizio dell'infezione."
+      - domanda: "Cosa ha trovato lo studio sulla resistenza al tebuconazolo nella ticchiolatura del melo?"
+        opzioni: ["Una resistenza poligenica, con mutazioni anche nei geni delle pompe", "Una sola mutazione dell'enzima che spiega tutto", "Nessuna resistenza"]
+        giusta: 0
+        perche: "Le mutazioni del bersaglio non bastano a spiegare il calo di sensibilità: pesano più geni, anche di trasportatori ABC e MFS."
+      - domanda: "Sul melo, quanti dei 4 interventi consentiti ai triazoli dal Disciplinare 2026 della Calabria possono essere con tebuconazolo?"
+        opzioni: ["Solo 2", "Tutti e 4", "Nessuno"]
+        giusta: 0
+        perche: "La nota del Disciplinare dice: max 4 interventi tra difenoconazolo, tebuconazolo, tetraconazolo e penconazolo, di cui solo 2 con tebuconazolo."
+
+  - id: spiroxamina
+    gruppo: principi
+    scena: spiroxamina
+    titolo: "Spiroxamina (Pronto): quattro enzimi, un solo oidio"
+    breve: "Un'ammina sistemica per l'oidio della vite: agisce sugli steroli come i triazoli, ma su altri enzimi della stessa catena."
+    chiavi: [spiroxamina, pronto, ammina, ammine, morfoline, spiroketalamine, frac 5, steroli, ergosterolo, riduttasi, oidio della vite, vite, acropeta, sistemico, preventivo, curativo, eradicante, turno fisso, germogliamento, resistenza]
+    numeri_fonti:
+      - "3 trattamenti"     # etichetta Pronto (vite): massimo 3 trattamenti l'anno; Disciplinare Calabria 2026, vite: «Al massimo 3 interventi all'anno»
+      - "4 enzimi"          # etichetta Pronto: «inibisce 4 enzimi diversi»; rassegna (Microorganisms 2021): Δ14-reduttasi, squalene epossidasi, epossisqualene ciclasi, isomerasi Δ8-Δ7
+      - "1999"              # anno di registrazione della spiroxamina (rassegna, Microorganisms 2021)
+    passi:
+      - {titolo: "Il prodotto: Pronto", testo: "Pronto contiene spiroxamina (50%, cioè 500 g/L) in emulsione concentrata. È una spiroketalamina, codice FRAC 5 (ammine o morfoline). Il produttore lo definisce fungicida a sistemia acropeta per la vite, con azione preventiva, curativa ed eradicante nei confronti dell'oidio. Secondo una rassegna del 2021 è l'unica ammina registrata sull'oidio della vite."}
+      - {titolo: "Sistemia acropeta", testo: "Acropeta vuol dire che il prodotto sale verso l'alto dal punto in cui è entrato, con l'acqua della pianta. Per l'etichetta l'efficacia non è influenzata dalle basse temperature e il prodotto è ideale per i trattamenti di apertura, all'inizio del germogliamento."}
+      - {titolo: "Il bersaglio: 4 enzimi", testo: "Gli steroli del fungo si costruiscono con una catena di enzimi. I triazoli bloccano la C14-demetilasi; la spiroxamina agisce su altri: il bersaglio principale è la Δ14-reduttasi, poi la squalene epossidasi, l'epossisqualene ciclasi e l'isomerasi Δ8-Δ7. Sono 4 enzimi diversi, come dice l'etichetta, e non quello dei triazoli."}
+      - {titolo: "Quando agisce", testo: "L'etichetta parla di azione preventiva, curativa ed eradicante contro l'oidio della vite. Il calendario indicato resta però preventivo, a turno fisso ogni 10-14 giorni, con dose alta e intervallo breve quando le condizioni favoriscono la malattia."}
+      - {titolo: "Sull'etichetta (vite)", testo: "All'inizio del germogliamento un trattamento non inferiore a 0,4 L/ha; poi 60-80 ml/hl (0,6-0,8 L/ha a basso volume), ogni 10-14 giorni. Carenza 35 giorni per l'uva da vino, 14 giorni per l'uva da tavola."}
+      - {titolo: "Limiti e resistenza", testo: "Non più di 3 trattamenti l'anno, come dice anche il Disciplinare della Calabria 2026, e sempre alternando con antioidici di meccanismo diverso. La resistenza alle ammine è probabilmente di più geni insieme e in Europa la sensibilità è rimasta stabile; la base molecolare di una ridotta sensibilità non è ancora chiarita."}
+    semplice:
+      - "Pensa a una linea di montaggio con tanti macchinari in fila. I triazoli fermano un macchinario; la spiroxamina ne ferma quattro diversi della stessa linea, ma non quello dei triazoli."
+      - "«Acropeto» vuol dire verso l'alto: il prodotto segue l'acqua verso i germogli e le foglie nuove."
+    ricorda:
+      - "Spiroxamina = FRAC 5 (ammine): più enzimi della catena degli steroli, il principale è la Δ14-reduttasi."
+      - "Calendario a turno fisso ogni 10-14 giorni, con dose alta e intervallo breve nei periodi a rischio."
+      - "Al massimo 3 trattamenti l'anno."
+    attenzione:
+      - "Si usa solo sull'oidio della vite: per altre malattie e colture valgono altri prodotti e le loro etichette."
+      - "L'etichetta porta l'avvertenza «Pericolo»: leggi le indicazioni di sicurezza prima di preparare la miscela."
+    fonti:
+      - {titolo: "Grapevine Powdery Mildew: Fungicides for Its Management and Advances in Molecular Detection of Markers Associated with Resistance (Microorganisms 2021: ammine, Δ14-reduttasi, resistenza, spiroxamina unica ammina registrata)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8307186/"}
+      - {titolo: "Pronto, Gowan Italia (sistemia acropeta, 4 enzimi, dosi, etichetta)", url: "https://gowanitalia.it/agrofarmaco/pronto/"}
+      - {titolo: "Disciplinari di produzione integrata 2026, Regione Calabria, Allegato B (ARSAC)", url: "https://www.arsacweb.it/wp-content/uploads/2026/08/Allegato-B-Disciplinari-AGGIORNATI-parte-difesa-e-diserbo_2026.pdf"}
+    verifica:
+      - domanda: "Che cosa blocca la spiroxamina?"
+        opzioni: ["Quattro enzimi della catena degli steroli, diversi da quello dei triazoli", "Solo la C14-demetilasi, come i triazoli", "La respirazione dei mitocondri"]
+        giusta: 0
+        perche: "È un'ammina (FRAC 5): agisce sulla Δ14-reduttasi e su altri tre enzimi della stessa catena."
+      - domanda: "Cosa vuol dire sistemia acropeta?"
+        opzioni: ["Il prodotto sale verso l'alto dal punto di ingresso", "Il prodotto scende verso le radici", "Il prodotto resta sulla superficie della foglia"]
+        giusta: 0
+        perche: "Acropeto significa verso l'apice: segue l'acqua verso i germogli e le foglie nuove."
+      - domanda: "Perché l'etichetta lo indica per i trattamenti di apertura?"
+        opzioni: ["La sua efficacia non è influenzata dalle basse temperature", "Perché non ha carenza", "Perché si usa solo una volta l'anno"]
+        giusta: 0
+        perche: "All'inizio del germogliamento le temperature sono basse: l'etichetta dice che questo non ne riduce l'efficacia."
+      - domanda: "Quanti trattamenti l'anno al massimo, sulla vite?"
+        opzioni: ["3", "6", "10"]
+        giusta: 0
+        perche: "Lo dicono l'etichetta di Pronto e il Disciplinare 2026 della Calabria."
+
+  - id: metrafenone
+    gruppo: principi
+    scena: metrafenone
+    titolo: "Metrafenone (Nabucco): l'antioidico che deforma le ife"
+    breve: "Un antioidico preventivo del gruppo FRAC 50: interviene in cinque punti del ciclo dell'oidio, ma va usato con parsimonia perché la resistenza esiste già."
+    chiavi: [metrafenone, nabucco, aryl-fenil-chetoni, benzofenoni, frac 50, u8, oidio, vite, cetriolo, zucchino, melone, pomodoro, melanzana, peperone, actina, ife, appressorio, austorio, preventivo, resistenza, piriofenone, tela di ragno, prataiolo]
+    numeri_fonti:
+      - "5 punti"           # germinazione, appressorio e penetrazione, forma delle ife, sporulazione (Microorganisms 2020): contati nella lezione come cinque
+      - "2018"              # anno della riclassificazione da U8 a FRAC 50 (Microorganisms 2020)
+      - "2013"              # prima resistenza sulla vite in Italia (Microorganisms 2020)
+      - "3 interventi"      # Disciplinare Calabria 2026, vite da tavola: «Al massimo 3 interventi all'anno prodotti in alternativa tra di loro»
+    passi:
+      - {titolo: "Il prodotto: Nabucco", testo: "Nabucco contiene metrafenone (42,37%, cioè 500 g/L) in sospensione concentrata. Appartiene agli aryl-fenil-chetoni, FRAC 50: fino al 2018 era nel gruppo U8. Si usa contro gli oidi di vite, cucurbitacee, solanacee e fiori; in più sul prataiolo contro la tela di ragno."}
+      - {titolo: "Cinque punti del ciclo dell'oidio", testo: "L'oidio vive sopra la foglia: la spora germina, forma un appressorio, penetra con un austorio nelle cellule dell'epidermide; le ife si allargano in superficie e i conidiofori fanno nuove spore. Gli studi su frumento e orzo mostrano che il metrafenone agisce su germinazione, appressorio e penetrazione, forma delle ife e sporulazione."}
+      - {titolo: "La punta dell'ifa", testo: "Il bersaglio esatto non è del tutto chiarito. La classificazione FRAC lo mette tra i prodotti che agiscono sulla funzione di actina e miosina, cioè dello scheletro interno della cellula; l'effetto osservato è una forma anomala delle ife in superficie, con la punta deformata. Per questo si parla di ipotesi."}
+      - {titolo: "Quando agisce", testo: "L'etichetta dice che il prodotto va applicato preventivamente e nei periodi critici di sviluppo della malattia. Un'azione curativa o eradicante non è indicata in etichetta: sulle infezioni già in atto non si conta su di lui."}
+      - {titolo: "Sull'etichetta", testo: "Vite, oidio: 20-25 ml/hl (0,2-0,25 L/ha), ogni 8-12 giorni, carenza 28 giorni. Cucurbitacee: 20 ml/hl ogni 7-10 giorni, carenza 3 giorni. Pomodoro, melanzana e peperone: 30 ml/hl, carenza 3 giorni. Prataiolo, tela di ragno: 10 L/ha sul terreno di copertura, carenza 10 giorni."}
+      - {titolo: "Limiti e resistenza", testo: "Etichetta: al massimo 3 trattamenti l'anno sulla vite (2 su cucurbitacee e solanacee), in un programma con meccanismi diversi a rotazione. Il Disciplinare della Calabria 2026 ammette sulla vite da vino 1 solo intervento l'anno (3 sulla vite da tavola). La resistenza esiste già: vista sulla vite in Italia nel 2013, con resistenza incrociata al piriofenone."}
+    semplice:
+      - "L'oidio è una muffa bianca che sta sopra la foglia e affonda solo delle cannucce (gli austori) nelle cellule. Il metrafenone disturba più momenti di questa vita: la partenza della spora, l'attacco, la crescita delle ife e le nuove spore."
+      - "Non si sa ancora con certezza quale pezzo della cellula colpisca: per questo è un meccanismo «a sé» (FRAC 50)."
+    ricorda:
+      - "Nabucco: preventivo; l'etichetta non lo indica per curare."
+      - "Poche volte l'anno e in rotazione con altri meccanismi, perché la resistenza esiste già."
+      - "Stessa classe del piriofenone: la resistenza è incrociata."
+    attenzione:
+      - "Il Disciplinare 2026 della Calabria è più restrittivo dell'etichetta sulla vite da vino: 1 solo intervento l'anno."
+      - "I disegni mostrano gli effetti osservati negli studi su frumento e orzo: il meccanismo esatto non è chiarito."
+    fonti:
+      - {titolo: "Fungicide Resistance in Powdery Mildew Fungi (Microorganisms 2020: effetti del metrafenone, FRAC 50, resistenza sulla vite)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7564317/"}
+      - {titolo: "Grapevine Powdery Mildew: Fungicides for Its Management and Advances in Molecular Detection of Markers Associated with Resistance (Microorganisms 2021: aryl-fenil-chetoni, actina)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8307186/"}
+      - {titolo: "Nabucco, Gowan Italia (composizione, dosi, etichetta)", url: "https://gowanitalia.it/agrofarmaco/nabucco/"}
+      - {titolo: "Disciplinari di produzione integrata 2026, Regione Calabria, Allegato B (ARSAC)", url: "https://www.arsacweb.it/wp-content/uploads/2026/08/Allegato-B-Disciplinari-AGGIORNATI-parte-difesa-e-diserbo_2026.pdf"}
+    verifica:
+      - domanda: "Come va usato Nabucco, secondo l'etichetta?"
+        opzioni: ["In modo preventivo, nei periodi critici di sviluppo della malattia", "Solo quando l'oidio è già visibile", "Una volta l'anno a fine stagione"]
+        giusta: 0
+        perche: "L'etichetta dice che il prodotto va applicato preventivamente."
+      - domanda: "Cosa si sa del bersaglio del metrafenone?"
+        opzioni: ["Non è del tutto chiarito: si pensa all'actina, lo scheletro della cellula", "È la C14-demetilasi come per i triazoli", "È la respirazione dei mitocondri"]
+        giusta: 0
+        perche: "La classificazione FRAC 50 indica la funzione di actina e miosina, ma il bersaglio esatto resta da chiarire."
+      - domanda: "Perché si usa poche volte l'anno e in rotazione?"
+        opzioni: ["La resistenza è già stata vista sulla vite, con resistenza incrociata al piriofenone", "Perché ha una carenza lunghissima", "Perché non funziona sull'oidio"]
+        giusta: 0
+        perche: "Il primo caso su vite in Italia è del 2013; i ceppi resistenti al metrafenone lo erano anche al piriofenone."
+      - domanda: "Quanti interventi l'anno ammette il Disciplinare 2026 della Calabria sulla vite da vino?"
+        opzioni: ["1", "3", "6"]
+        giusta: 0
+        perche: "Sulla vite da vino il Disciplinare ammette 1 solo intervento l'anno con metrafenone; sulla vite da tavola 3."

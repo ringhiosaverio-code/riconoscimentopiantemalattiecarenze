@@ -120,7 +120,7 @@ lezioni:
     passi:
       - {titolo: "Le membrane dei funghi", testo: "Ogni cellula è avvolta da una membrana. Nei funghi veri (oidio, ticchiolatura, ruggini) un mattone importante della membrana è l'ergosterolo, che la cellula fabbrica da sola."}
       - {titolo: "La fabbrica", testo: "L'ergosterolo si costruisce in più passaggi, ognuno fatto da un enzima. Uno di questi enzimi, la C14-demetilasi, è il bersaglio dei triazoli (gruppo FRAC 3: tetraconazolo, penconazolo, tebuconazolo)."}
-      - {titolo: "Il blocco", testo: "Il triazolo si attacca all'enzima e la fabbrica si ferma. La spiroxamina (gruppo FRAC 5) fa lo stesso lavoro ma colpisce altri due enzimi della stessa catena."}
+      - {titolo: "Il blocco", testo: "Il triazolo si attacca all'enzima e la fabbrica si ferma. La spiroxamina (gruppo FRAC 5) fa lo stesso lavoro ma colpisce altri enzimi della stessa catena (il principale è la Δ14-reduttasi)."}
       - {titolo: "Membrana difettosa", testo: "Senza i mattoni giusti la membrana non regge: la cellula non cresce più e il fungo si ferma. Questi prodotti sono sistemici: arrivano dentro i tessuti dove il fungo si sta sviluppando."}
       - {titolo: "Un altro punto debole: la punta", testo: "Il metrafenone (gruppo FRAC 50, antioidico) agisce in un altro modo: interferisce con l'organizzazione della punta della ifa, che si deforma e smette di allungarsi. Il bersaglio esatto non è del tutto chiarito."}
     semplice:

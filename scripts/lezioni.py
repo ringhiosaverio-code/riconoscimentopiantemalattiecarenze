@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "app"
 CFG = ROOT / "configs"
 FILE_LEZIONI = ("lezioni_piante.yaml", "lezioni_malattie.yaml", "lezioni_insetti.yaml", "lezioni_prodotti.yaml",
-                "lezioni_rame.yaml")
+                "lezioni_rame.yaml", "lezioni_principi.yaml")
 FORNITORI = ("gowan", "mormino", "aifar")
 NOME_FORNITORE = {"gowan": "Gowan", "mormino": "Mormino", "aifar": "AIFAR"}
 CARENZE = {"carenza_di_ferro": "ferro", "carenza_di_magnesio": "magnesio", "carenza_di_zinco": "zinco",

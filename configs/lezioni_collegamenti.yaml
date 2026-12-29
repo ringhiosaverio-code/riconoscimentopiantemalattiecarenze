@@ -5,7 +5,7 @@
 
 corsi_collegati:
   colture: []
-  funghi: [ciclo_malattia, scudo, funghi_veri, quando, resistenza, rame_sali, rame_cellula]
+  funghi: [ciclo_malattia, scudo, funghi_veri, quando, resistenza, rame_sali, rame_cellula, tetraconazolo]
   batteri_virus: [virus, scudo, ciclo_malattia, rame_cellula]
   succhiatori: [metamorfosi, nervi, movimento]
   masticatori: [metamorfosi, bt, nervi]
@@ -15,9 +15,9 @@ corsi_collegati:
   sano: []
   agrumi: [scudo, acari, chelati, rame_sali]
   olivo: [scudo, nervi, bagnante, rame_sali, rame_ossicloruro]
-  vite: [peronospora, funghi_veri, difese, rame_sali, rame_airone]
+  vite: [peronospora, funghi_veri, difese, rame_sali, rame_airone, spiroxamina, metrafenone]
   orticole: [peronospora, antagonisti, carenze_mobili, rame_sali]
-  fruttiferi: [funghi_veri, bt, metamorfosi]
+  fruttiferi: [funghi_veri, bt, metamorfosi, penconazolo, tebuconazolo]
 
 regole_prodotti:
   # per nome o composizione del prodotto (espressioni regolari, maiuscole e minuscole uguali): le lezioni sul singolo
@@ -29,6 +29,12 @@ regole_prodotti:
     - {composizione: "solfato tribasico", lezioni: [rame_tribasico]}
     - {composizione: "solfato di rame neutralizzato", lezioni: [rame_bordolese]}
     - {composizione: "ossicloruro|idrossido di rame|solfato tribasico|solfato di rame neutralizzato", lezioni: [rame_sali, rame_cellula]}
+    # lezioni sul singolo principio attivo (gruppo «principi»): prime per i prodotti che lo contengono
+    - {composizione: "tetraconazolo", lezioni: [tetraconazolo]}
+    - {composizione: "penconazolo", lezioni: [penconazolo]}
+    - {composizione: "tebuconazolo", lezioni: [tebuconazolo]}
+    - {composizione: "spiroxamina", lezioni: [spiroxamina]}
+    - {composizione: "metrafenone", lezioni: [metrafenone]}
   # codice di resistenza (esatto, normalizzato come «FRAC 3», «FRAC M01», «FRAC P 07», «IRAC 3A»)
   codici:
     "FRAC M01": [scudo]

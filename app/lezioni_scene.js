@@ -168,8 +168,8 @@
       o += g('2-4', rect(196, 54, 150, 100, 'fW sN w1', 8) + txt(271, 48, 'la fabbrica dell\'ergosterolo', 'tb tm') +
         rect(204, 88, 36, 22, 'fT', 4) + txt(222, 102, 'inizio', 'ts tm tw') + arrow(240, 99, 262, 99, 'N') + '<g class="gira">' + ingranaggio(282, 99, 15, 'fG') + '</g>' + arrow(298, 99, 322, 99, 'N') + mattone(318, 94, 'fY') +
         txt(282, 128, 'C14-demetilasi', 'ts tm') + txt(282, 138, '(bersaglio dei triazoli)', 'ts tm'));
-      // passo 3: triazoli sull'enzima, spiroxamina su altri due passaggi
-      o += g('3-4', puntino(268, 86, 'fP', 4) + puntino(298, 86, 'fP', 4) + puntino(283, 80, 'fP', 4) + croce(310, 99, 7) + txt(271, 168, 'triazoli: FRAC 3', 'tb tm') + txt(271, 180, 'spiroxamina: FRAC 5, altri due enzimi', 'ts tm'));
+      // passo 3: triazoli sull'enzima, spiroxamina su altri passaggi della catena
+      o += g('3-4', puntino(268, 86, 'fP', 4) + puntino(298, 86, 'fP', 4) + puntino(283, 80, 'fP', 4) + croce(310, 99, 7) + txt(271, 168, 'triazoli: FRAC 3', 'tb tm') + txt(271, 180, 'spiroxamina: FRAC 5, altri enzimi', 'ts tm'));
       // passo 5: la punta della ifa
       o += g('5', path('M20,110 C80,100 140,120 200,108 C250,98 290,104 300,108', 'fW sN w3 nf') + path('M20,124 C80,114 140,134 200,122 C250,112 290,118 300,122', 'sN w3 nf') +
         path('M60,108 L270,106 M60,116 L270,115', 'sP w1 nf fluisce') +
@@ -500,6 +500,6 @@
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = API;
     // le scene degli altri gruppi si aggiungono a quelle di questo file (nel browser lo fanno i loro <script>)
-    require('./lezioni_scene_pezzi.js'); require('./lezioni_scene_piante.js'); require('./lezioni_scene_malattie.js'); require('./lezioni_scene_insetti.js'); require('./lezioni_scene_rame.js');
+    require('./lezioni_scene_pezzi.js'); require('./lezioni_scene_piante.js'); require('./lezioni_scene_malattie.js'); require('./lezioni_scene_insetti.js'); require('./lezioni_scene_rame.js'); require('./lezioni_scene_principi.js');
   } else root.LezioniScene = API;
 })(typeof window !== 'undefined' ? window : this);
