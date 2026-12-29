@@ -27,3 +27,7 @@ SECONDO PARERE (app/secondo/)
 Pl@ntDINO (PlantNet/plantdino-vitl-290m, Pl@ntNet) è un modello derivato da DINOv3 (Meta Platforms, Inc.), distribuito
 con la licenza DINOv3 (testo in app/secondo/LICENSE). Nell'app è ridotto a 4 bit e unito a lettori addestrati sulle
 nostre foto. "Built with DINOv3". Pagina del modello: https://huggingface.co/PlantNet/plantdino-vitl-290m
+
+VIDEO PER I CLIENTI (app/lib/mp4-muxer.js)
+mp4-muxer 5.2.2 (Vanilagy), licenza MIT (testo in app/lib/LICENSE-mp4-muxer.txt): scrive il file MP4 del video che «Invia al cliente»
+(app/condividi.js) crea sul telefono con WebCodecs. Si carica solo quando si chiede un video.

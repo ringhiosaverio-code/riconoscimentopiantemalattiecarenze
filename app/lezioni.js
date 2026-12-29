@@ -218,7 +218,7 @@
     opz = opz || {};
     var pa = paroleUtili(l, dati.parole);
     var h = '<p><button type="button" class="secondary" id="lz-back">&larr; ' + esc(opz.indietro || 'Tutti i corsi') + '</button></p><h2>' + esc(l.titolo) + '</h2><p class="muted">' + esc(l.breve) + '</p>' +
-      '<div id="lz-anim"></div>' + lista('In parole semplici', l.semplice) + lista('Da ricordare', l.ricorda) + lista('Attenzione', l.attenzione, 'lz-att') +
+      '<div id="lz-anim"></div><div id="lz-invia"></div>' + lista('In parole semplici', l.semplice) + lista('Da ricordare', l.ricorda) + lista('Attenzione', l.attenzione, 'lz-att') +
       '<details class="more"><summary>Tutti i passi, scritti</summary><ol>' + l.passi.map(function (s) { return '<li><strong>' + esc(s.titolo) + '.</strong> ' + esc(s.testo) + '</li>'; }).join('') + '</ol></details>' +
       htmlProdottiLezione(l, dati);
     if (pa.length) h += '<details class="more"><summary>Parole utili</summary><dl class="lz-par">' + pa.map(function (k) { return '<dt>' + esc(k) + '</dt><dd>' + esc(dati.parole[k]) + '</dd>'; }).join('') + '</dl></details>';
@@ -342,6 +342,8 @@
     box.innerHTML = htmlLezione(l, dati, opz);
     var anim = box.querySelector('#lz-anim');
     if (anim) monta(anim, l, opz);
+    // «Invia al cliente»: immagini, PDF e video della lezione (app/condividi.js, se è caricato)
+    if (root.Condividi && box.querySelector('#lz-invia')) root.Condividi.pannello(box.querySelector('#lz-invia'), l, dati);
     collegaVerifica(box);
   }
 

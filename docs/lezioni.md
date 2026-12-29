@@ -108,17 +108,42 @@ La ricostruzione di `lezioni.json` avviene da sola insieme al catalogo quando gi
    `python -m pytest tests/test_lezioni.py`.
 5. Se si aggiunge un file all'app, metterlo nell'elenco di `sw.js`, in `index.html` e cambiare il numero di versione della cache.
 
+## Invia al cliente: immagini, PDF e video
+
+In fondo allo schema di ogni lezione c'è il riquadro **Invia al cliente** (`app/condividi.js`): dalla lezione si ricavano **schede** da mandare con WhatsApp,
+e-mail o altre app. Si creano sul telefono, senza rete e senza inviare niente a nessuno (il file `app/lib/mp4-muxer.js`, MIT, si carica solo per il video).
+
+- **Immagini** (PNG, 1080 x 1350, formato 4:5): copertina, «In parole semplici», una scheda per passo (schema e testo intero; se non sta in una
+  scheda se ne fanno due, mai testo tagliato), «Da ricordare», «Attenzione» e chiusura con i prodotti della lezione e l'avvertenza comune.
+- **PDF**: le stesse schede, una per pagina (JPEG dentro il PDF, 540 x 675 pt).
+- **Video** (MP4 H.264, 720 x 900, 15 fotogrammi al secondo): le schede una dopo l'altra, con gli schemi che si muovono come nella lezione; nei passi
+  restano le prime frasi del testo e manca «Da ricordare», così dura da un minuto e mezzo a due (da 70 a 120 secondi circa) e pesa 5-7 MB. Senza voce: i testi
+  sono sullo schermo. Serve un telefono con WebCodecs e H.264 (iPhone con iOS 16.4 o più, Android e computer con Chrome recente); altrimenti il pulsante dice di usare
+  le immagini o il PDF.
+- **Invio**: se il telefono lo permette (Web Share) il pulsante **Invia** apre la scelta WhatsApp, e-mail ecc. con i file; **Salva** li scarica.
+- **Nome sulle schede**: nel riquadro si possono scrivere nome, ruolo o azienda e telefono o e-mail; compaiono in fondo a ogni scheda e nella chiusura.
+  Restano nella memoria del telefono (`localStorage`, chiave `plantcare.agente`), non in git e non sulla rete.
+- **Frase di legge**: ogni scheda, ogni pagina del PDF e ogni fotogramma del video riporta, nel piede e ben leggibile, la frase dell'articolo 66 del regolamento (CE) 1107/2009
+  «Usare i prodotti fitosanitari con precauzione. Prima dell'uso leggere sempre l'etichetta e le informazioni sul prodotto.» La stessa norma vieta diciture
+  come «non tossico», «innocuo» o «a basso rischio», chiede che ogni affermazione sia tecnicamente giustificabile (qui valgono le regole delle fonti: quello che dice il produttore è scritto
+  come tale), vieta di mostrare pratiche pericolose e la pubblicità di prodotti non autorizzati. `tests/test_condividi.py` controlla la frase su tutte le schede di tutte le lezioni,
+  che le schede non taglino il testo e che nei testi non ci siano le diciture vietate. Restano a carico di chi invia: controllare che il prodotto sia ancora autorizzato e,
+  se si vende per conto di un'azienda, se i materiali vanno approvati da lei.
+
+Prova nel browser (disegno vero, PDF e video): `NODE_PATH=$(npm root -g) node scripts/prova_condividi.js scudo,rame_airone immagini,pdf,video` scrive i file in `/tmp/condividi/`
+(poi `pdfinfo`, `ffprobe` e guardare le schede).
+
 ## Prove
 
 `tests/test_lezioni.py` controlla: dati aggiornati rispetto alle fonti, testi e domande, fonti aperte, ogni prodotto del
 catalogo con almeno una lezione, passi delle scene uguali a quelli dei testi, ogni passo che cambia il disegno, classi dei
 disegni definite nel CSS, numeri delle lezioni sul rame e sui principi attivi (dai dati dei prodotti o da `numeri_fonti`), prima lezione di ogni prodotto rameico, tema scuro e animazioni ridotte, ricerca (anche per codice), pagine HTML e collegamenti con
-Corsi (capitoli e schede), Diagnosi, Difesa e `sw.js`. In più, a mano, si può guardare ogni passo di ogni scena in Chromium (chiaro e scuro) e controllare
+Corsi (capitoli e schede), Diagnosi, Difesa e `sw.js`; `tests/test_condividi.py` le schede per i clienti (frase di legge su ogni scheda, testo senza tagli, PDF, diciture vietate, file registrati). In più, a mano, si può guardare ogni passo di ogni scena in Chromium (chiaro e scuro) e controllare
 che nessun testo esca dal disegno o si sovrapponga a un altro.
 
 ## Limiti
 
 - Sono schemi semplificati per capire, non protocolli: la scelta del prodotto e della dose spetta a chi legge l'etichetta
   e il Disciplinare, e all'agronomo.
-- La voce usa quella del telefono: se non c'è una voce italiana il pulsante non compare.
+- La voce usa quella del telefono: se non c'è una voce italiana il pulsante non compare. Il video per i clienti non ha voce.
 - Un prodotto nuovo del catalogo che non rientra in nessuna regola resta senza lezione: lo dicono la riga «prodotti senza lezione» della ricostruzione e il test, così qualcuno aggiunge la regola in `configs/lezioni_collegamenti.yaml`.

@@ -96,3 +96,24 @@
 .lz-vai{border-color:var(--green);color:var(--head);font-weight:600}
 .lz-vai-p{margin:6px 0;font-size:.9rem}
 .lz-vai-p a{display:inline-block;margin:2px 0}
+
+/* Invia al cliente (app/condividi.js): pannello nella lezione e finestra con i file pronti */
+.lz-invia{margin:12px 0;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;padding:6px 12px 10px;background:var(--card)}
+.lz-invia h3{margin:6px 0 2px;color:var(--head);font-size:1.02rem}
+.lz-invia-b{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.lz-invia-b button{flex:1 1 30%;min-height:44px}
+.cd-campo{display:block;margin:10px 0 2px;font-size:.88rem;color:var(--muted)}
+.cd-campo input{display:block;width:100%;box-sizing:border-box;margin-top:3px;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit}
+.cd-fin{position:fixed;top:0;right:0;bottom:0;left:0;z-index:1000;display:flex;flex-direction:column;background:rgba(8,16,30,.95);color:#fff}
+.cd-barra{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;background:#0b1a30}
+.cd-barra h2{flex:1 1 100%;margin:0 0 2px;font-size:1.05rem;color:#fff}
+.cd-barra button{flex:1 1 28%;min-height:44px;padding:8px 14px}
+.cd-barra button.secondary{color:#fff;border-color:#fff}
+.cd-nota{margin:0;padding:8px 14px;font-size:.82rem;color:#cfe0f7;background:#0b1a30}
+.cd-griglia{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;padding:12px;-webkit-overflow-scrolling:touch;align-content:start}
+.cd-voce{background:#13203a;border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:6px}
+.cd-voce img,.cd-voce video{width:100%;height:auto;border-radius:8px;display:block;background:#fff}
+.cd-voce a{color:#cfe6a9;font-size:.8rem;text-align:center;padding:8px 4px;min-height:32px;word-break:break-all}
+.cd-doc{padding:26px 8px;text-align:center;font-weight:800;font-size:1.4rem;background:#fff;color:var(--navy,#003468);border-radius:8px}
+.cd-doc small{display:block;font-weight:500;font-size:.75rem;margin-top:6px;word-break:break-all}
+body.cd-blocca{overflow:hidden}
