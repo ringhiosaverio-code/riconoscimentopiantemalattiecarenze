@@ -8,16 +8,16 @@ corsi_collegati:
   funghi: [ciclo_malattia, scudo, funghi_veri, quando, resistenza, rame_sali, rame_cellula, tetraconazolo]
   batteri_virus: [virus, scudo, ciclo_malattia, rame_cellula]
   succhiatori: [metamorfosi, nervi, movimento]
-  masticatori: [metamorfosi, bt, nervi]
+  masticatori: [metamorfosi, bt, bt_kurstaki, nervi]
   acari: [acari, metamorfosi]
   danni: [metamorfosi, ciclo_malattia]
   carenze: [carenze_mobili, chelati]
   sano: []
-  agrumi: [scudo, acari, chelati, rame_sali]
-  olivo: [scudo, nervi, bagnante, rame_sali, rame_ossicloruro]
-  vite: [peronospora, funghi_veri, difese, rame_sali, rame_airone, spiroxamina, metrafenone, zoxamide, cimoxanil, reboot, fenilammidi, amisulbrom, fosfonato]
-  orticole: [peronospora, antagonisti, carenze_mobili, rame_sali, zoxamide, cimoxanil, fosfonato]
-  fruttiferi: [funghi_veri, bt, metamorfosi, penconazolo, tebuconazolo, fosfonato]
+  agrumi: [scudo, acari, chelati, rame_sali, bt_kurstaki]
+  olivo: [scudo, nervi, bagnante, rame_sali, rame_ossicloruro, bt_kurstaki]
+  vite: [peronospora, funghi_veri, difese, rame_sali, rame_airone, spiroxamina, metrafenone, zoxamide, cimoxanil, reboot, fenilammidi, amisulbrom, fosfonato, cos_oga, pythium_oligandrum, trichoderma, bt_kurstaki]
+  orticole: [peronospora, antagonisti, carenze_mobili, rame_sali, zoxamide, cimoxanil, fosfonato, cos_oga, pythium_oligandrum, trichoderma, bt_kurstaki]
+  fruttiferi: [funghi_veri, bt, metamorfosi, penconazolo, tebuconazolo, fosfonato, trichoderma, bt_kurstaki]
 
 regole_prodotti:
   # per nome o composizione del prodotto (espressioni regolari, maiuscole e minuscole uguali): le lezioni sul singolo
@@ -42,6 +42,11 @@ regole_prodotti:
     - {composizione: "metalaxil|benalaxil", lezioni: [fenilammidi]}
     - {composizione: "amisulbrom", lezioni: [amisulbrom]}
     - {composizione: "fosfonato", lezioni: [fosfonato]}
+    # biologici (lotto C): una lezione per prodotto, quindi per nome
+    - {nome: "^IBISCO", lezioni: [cos_oga]}
+    - {nome: "^POLYVERSUM", lezioni: [pythium_oligandrum]}
+    - {nome: "^REMEDIER", lezioni: [trichoderma]}
+    - {nome: "^ASTREL", lezioni: [bt_kurstaki]}
   # codice di resistenza (esatto, normalizzato come «FRAC 3», «FRAC M01», «FRAC P 07», «IRAC 3A»)
   codici:
     "FRAC M01": [scudo]

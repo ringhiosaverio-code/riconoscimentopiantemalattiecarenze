@@ -572,3 +572,215 @@ lezioni:
         opzioni: ["Possibili residui di fosfonato nel vino", "Ingiallimento delle foglie", "Nessuno: non lascia residui"]
         giusta: 0
         perche: "Il fosfonato di potassio è efficace in campo, ma lascia residui nel vino, in quantità che dipende dalla strategia di applicazione."
+
+  # ---------------------------------------------------------------- lotto C: i prodotti biologici
+  - id: cos_oga
+    gruppo: principi
+    scena: cos_oga
+    titolo: "COS-OGA (Ibisco): l'allarme che accende le difese"
+    breve: "Due tipi di frammenti di parete cellulare, COS e OGA, avvisano la pianta come se un fungo la stesse attaccando: la pianta accende le sue difese prima dell'infezione. Per questo si usa in prevenzione e si ripete."
+    chiavi: [cos-oga, cos oga, ibisco, ibisco vit, elicitore, elicitori, induttore di resistenza, chito-oligosaccaridi, oligo-galatturonidi, chitosano, pectina, parete cellulare, recettori, difese, difese della pianta, sar, resistenza sistemica acquisita, acido salicilico, perossidasi, proteine pr, oidio, vite, pomodoro, cucurbitacee, fragola, riso, preventivo, cumulativo]
+    numeri_fonti:
+      - "15%"        # Plants 2022, vigneto biologico siciliano: riduzione media della gravità dell'oidio con COS-OGA e funghi micorrizici, Nero d'Avola
+      - "33%"        # stesso studio, Inzolia
+      - "65-100%"    # stesso studio: riduzione di muffa grigia e marciume acido, simile al rame-zolfo
+    passi:
+      - {titolo: "Il prodotto: i frammenti COS e OGA", testo: "Ibisco, e Ibisco Vit per la vite, contengono COS-OGA: 12,5 g/L in un liquido. COS sono i chito-oligosaccaridi, piccoli frammenti di chitosano (carica positiva), un componente delle pareti dei funghi. OGA sono gli oligo-galatturonidi, piccoli frammenti di pectina (carica negativa), un componente delle pareti delle cellule vegetali. Nel catalogo dell'app è un elicitore da usare in prevenzione, con carenza 0 giorni."}
+      - {titolo: "L'allarme: pezzi di parete cellulare", testo: "Quando un fungo attacca, i frammenti di parete diventano segnali: gli enzimi della pianta (chitinasi, glucanasi) spezzano il chitosano delle pareti del fungo e gli enzimi del fungo (poligalatturonasi) spezzano la pectina delle pareti della pianta. La pianta li rileva come allarmi. Il produttore spiega che COS e OGA riproducono questo allarme: si legano ai recettori della membrana e avviano le difese anche se il fungo non c'è ancora. Come la pianta percepisca questi frammenti è ancora in studio (rassegna 2026)."}
+      - {titolo: "Dal segnale alle difese", testo: "Secondo il produttore il segnale si sviluppa in 30 minuti e viaggia nella pianta verso l'alto e verso il basso: non si sposta il prodotto, si sposta il segnale. Su pomodoro in serra, uno studio del 2016 ha trovato più proteine PR (soprattutto proteasi simili alla subtilisina), più acido salicilico e più perossidasi di classe III; i geni dell'acido jasmonico e dell'etilene non sono cambiati. Gli autori lo leggono come resistenza sistemica acquisita (SAR). Il produttore aggiunge pareti ispessite con callosio e lignina."}
+      - {titolo: "Perché si ripete: effetto cumulativo", testo: "Nello studio del 2016 acido salicilico e perossidasi sono aumentati in modo cumulativo: dipendevano dal numero di trattamenti, e gli autori sottolineano l'importanza delle applicazioni ripetute. L'etichetta lo traduce così: uso preventivo, prima che compaia la malattia, con una sequenza di 2-4 interventi consecutivi a intervalli di 7-8 giorni. Uno studio del 2020 su pomodoro trattato tre volte ha visto cambiare la foglia: conduttanza degli stomi dimezzata, più specie reattive dell'ossigeno, meno clorofilla, ma peso fresco e secco invariati."}
+      - {titolo: "Sull'etichetta (vite)", testo: "Ibisco Vit, oidio della vite: 2-3 L/ha, in prevenzione, a intervalli di 7-8 giorni, con volumi medio-alti che bagnino bene la pagina superiore e inferiore delle foglie. Al massimo 8 trattamenti l'anno dal germogliamento (BBCH 05) a invaiatura-preraccolta (BBCH 89); carenza 0 giorni. Si può usare da solo, in miscela o in alternanza con altri antioidici, per esempio lo zolfo bagnabile. L'etichetta di Ibisco consiglia di trattare al mattino, con la rugiada sulle pareti cellulari e gli stomi aperti."}
+      - {titolo: "Limiti, studi in vigneto e resistenza", testo: "Lo studio del 2022 in un vigneto biologico siciliano ha misurato, con COS-OGA e funghi micorrizici, una riduzione media dell'oidio di circa il 15% (Nero d'Avola) e il 33% (Inzolia): parziale. Sulle varietà sensibili e con pressione alta l'etichetta chiede la dose massima e una strategia integrata con fungicidi di altro meccanismo. Contro muffa grigia e marciume acido (non sono sull'etichetta di Ibisco Vit) le riduzioni sono state del 65-100%, simili al rame-zolfo. Il produttore scrive che non c'è rischio di resistenza; il catalogo non gli assegna un codice FRAC."}
+    semplice:
+      - "COS e OGA sono due pezzettini di parete cellulare: uno ricorda le pareti dei funghi (chitosano), l'altro quelle della pianta (pectina). Insieme fanno suonare l'allarme."
+      - "L'allarme funziona come un campanello: più volte suona, più la pianta si tiene pronta. Per questo si fanno più passaggi ravvicinati prima che arrivi la malattia."
+    ricorda:
+      - "COS-OGA è un elicitore: dà l'allarme e la pianta accende le sue difese (acido salicilico, proteine PR, perossidasi)."
+      - "COS = frammenti di chitosano (carica positiva); OGA = frammenti di pectina (carica negativa)."
+      - "Effetto cumulativo: si usa in prevenzione e a ripetizione (sulla vite 2-4 interventi di fila a intervalli di 7-8 giorni, al massimo 8 trattamenti l'anno)."
+      - "Sull'oidio della vite: 2-3 L/ha, carenza 0 giorni."
+    attenzione:
+      - "Le riduzioni dell'oidio misurate nello studio siciliano sono parziali (circa il 15% e il 33% con i funghi micorrizici): sulle varietà sensibili e con pressione alta l'etichetta chiede la dose massima e fungicidi di altro meccanismo."
+      - "«Segnale in 30 minuti», «il dilavamento non conta», «nessun rischio di resistenza» sono affermazioni del produttore, non misure degli studi citati."
+      - "L'etichetta di Ibisco Vit riporta solo l'oidio della vite: muffa grigia e marciume acido sono stati misurati nello studio ma non sono usi dell'etichetta."
+      - "Dosi, epoche, intervalli e colture: solo quelli dell'etichetta autorizzata (Ibisco ha dosi e limiti diversi su cucurbitacee, solanacee, fragola, riso e insalate); la lezione mostra l'esempio della vite."
+    fonti:
+      - {titolo: "Plant immunity induced by COS-OGA elicitor is a cumulative process that involves salicylic acid (Plant Science 2016: pomodoro, proteine PR, acido salicilico, effetto cumulativo)", url: "https://doi.org/10.1016/j.plantsci.2016.03.005"}
+      - {titolo: "Chloroplast Electron Chain, ROS Production, and Redox Homeostasis Are Modulated by COS-OGA Elicitation in Tomato Leaves (Frontiers in Plant Science 2020)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7768011/"}
+      - {titolo: "COS-OGA Applications in Organic Vineyard Manage Major Airborne Diseases and Maintain Postharvest Quality of Wine Grapes (Plants 2022: vigneto siciliano)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9269060/"}
+      - {titolo: "Pathogen-Induced Cell Wall Remodeling and Immune Signaling in Plants (rassegna 2026: frammenti di parete come segnali d'allarme e recettori)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13655591/"}
+      - {titolo: "Ibisco, Gowan Italia (composizione, etichetta, meccanismo dichiarato dal produttore)", url: "https://gowanitalia.it/agrofarmaco/ibisco/"}
+      - {titolo: "Ibisco Vit, Gowan Italia (etichetta della vite)", url: "https://gowanitalia.it/agrofarmaco/ibisco-vit/"}
+    verifica:
+      - domanda: "Che cosa sono COS e OGA?"
+        opzioni: ["Frammenti di chitosano (COS) e di pectina (OGA), componenti delle pareti cellulari", "Due microrganismi del suolo che parassitano i funghi", "Due principi attivi che bloccano la respirazione del fungo"]
+        giusta: 0
+        perche: "COS sono chito-oligosaccaridi (frammenti di chitosano) e OGA oligo-galatturonidi (frammenti di pectina): la pianta li riconosce come segnali d'allarme."
+      - domanda: "Che cosa è cambiato nelle foglie di pomodoro trattate con COS-OGA nello studio del 2016?"
+        opzioni: ["Più proteine PR, più acido salicilico e più perossidasi", "Meno acido salicilico e più acido jasmonico", "Nessuna differenza rispetto alle foglie non trattate"]
+        giusta: 0
+        perche: "Lo studio ha trovato proteine PR, geni dell'acido salicilico e perossidasi di classe III in aumento; i geni dell'acido jasmonico e dell'etilene non sono cambiati."
+      - domanda: "Perché sulla vite l'etichetta prevede una sequenza di trattamenti e non uno solo?"
+        opzioni: ["Perché l'effetto sulle difese è cumulativo e cresce con il numero di trattamenti", "Perché un solo trattamento uccide solo metà dei funghi", "Perché la dose si dimezza a ogni passaggio"]
+        giusta: 0
+        perche: "Lo studio del 2016 ha trovato un effetto cumulativo: acido salicilico e perossidasi dipendevano dal numero di trattamenti. L'etichetta indica 2-4 interventi consecutivi a intervalli di 7-8 giorni."
+      - domanda: "Quanti giorni di carenza ha Ibisco Vit sulla vite?"
+        opzioni: ["0", "7", "21"]
+        giusta: 0
+        perche: "Il catalogo riporta carenza 0 giorni; l'intervallo tra un trattamento e l'altro è invece di 7-8 giorni."
+
+  - id: pythium_oligandrum
+    gruppo: principi
+    scena: pythium_oligandrum
+    titolo: "Pythium oligandrum (Polyversum): tre modi di difendere"
+    breve: "Un oomicete del suolo, il ceppo M1, avvolge e decompone i funghi dannosi, attiva le difese della pianta e ne stimola la crescita. Si usa in prevenzione e il clima conta molto."
+    chiavi: [pythium oligandrum, pythium, polyversum, ceppo m1, micoparassita, micoparassitismo, oomicete, antagonista, elicitore, induzione di resistenza, botrite, muffa grigia, marciume acido, sclerotinia, fusariosi, septoria, vite, fragola, pomodoro, cereali, preventivo, biologico, mago, oospore, clima]
+    numeri_fonti:
+      - "500-1000 L/ha"   # etichetta Polyversum, tabella dei trattamenti fogliari: vite da vino e da tavola
+      - "10 ore"          # etichetta Polyversum: la sospensione si applica entro 10 ore dalla preparazione
+      - "7-10 giorni"     # etichetta Polyversum: distanza dagli altri prodotti non miscibili
+    passi:
+      - {titolo: "Il prodotto: il ceppo M1", testo: "Polyversum è una polvere bagnabile con Pythium oligandrum ceppo M1 (17,5%), derivato da un ceppo selvatico isolato dal suolo; l'etichetta indica almeno un milione di oospore per grammo. Pythium oligandrum è un oomicete e l'etichetta lo definisce micoparassita di più di 20 generi di funghi dannosi. Nel catalogo è un antagonista ed elicitore da usare in prevenzione, con carenza 0 giorni."}
+      - {titolo: "Micoparassita: avvolge e decompone", testo: "Il primo modo d'azione è il micoparassitismo: secondo l'etichetta Pythium oligandrum penetra nei tessuti del fungo e ne decompone le cellule con enzimi idrolitici; tra i bersagli ci sono Botrytis, Sclerotinia, Fusarium, Alternaria, Verticillium e Rhizoctonia. Una rassegna del 2026 lo descrive come un micoparassita forte che si avvolge attorno a oomiceti e funghi. Intanto colonizza suolo, tessuti e radici e toglie spazio ai patogeni (etichetta)."}
+      - {titolo: "Difese e crescita", testo: "Gli altri due modi d'azione dell'etichetta sono indiretti: i metaboliti di Pythium oligandrum stimolano barriere morfologiche e biochimiche della pianta (induzione di resistenza, da usare fin dalle prime fasi della coltura) e ne favoriscono la crescita. Uno studio del 2023 su due legumi ha trovato più di mille geni attivati nelle radici, compresi quelli delle fitoalessine, crescita stimolata e protezione dal marciume da Aphanomyces, senza danni a noduli e micorrize. È uno studio sui legumi, non sulla vite."}
+      - {titolo: "Quando funziona: clima e tempi", testo: "L'etichetta lo vuole in prevenzione, nei periodi di maggiore sensibilità alla malattia; con condizioni favorevoli all'infezione o crescita rapida chiede la dose più alta e gli intervalli più brevi. Uno studio del 2023 su vite ha provato per tre stagioni otto prodotti biologici (tra cui uno con Pythium oligandrum) durante la maturazione: l'efficacia contro la muffa grigia cresceva con i gradi giorno accumulati nei periodi asciutti e calava con pioggia e abbassamento della temperatura."}
+      - {titolo: "Sull'etichetta (vite)", testo: "Vite da vino e da tavola, muffa grigia e marciume acido: 100-300 g/ha in 500-1000 L/ha, a intervalli di 5-8 giorni, al massimo 4 trattamenti, carenza 0 giorni. La migliore protezione, scrive l'etichetta, si ha con 3-4 trattamenti da 80% di fiori aperti (BBCH 68) alla maturazione (BBCH 89). L'etichetta ha usi anche su cereali, fragola, ortaggi a foglia, pomodoro e altre colture."}
+      - {titolo: "Miscele e limiti", testo: "La sospensione si prepara e si applica entro 10 ore, aggiungendo Polyversum per ultimo; l'etichetta consiglia il coadiuvante Mago. Non va in miscela estemporanea con prodotti a base di rame, folpet, fosetil-alluminio e altri fosfiti, bicarbonato di potassio e altri (elenco in etichetta): questi si usano a distanza di almeno 7-10 giorni. Il catalogo non gli assegna un codice FRAC. Per i prodotti non elencati l'etichetta rimanda al titolare o al tecnico."}
+    semplice:
+      - "Pythium oligandrum è un microrganismo del suolo che si comporta da predatore dei funghi dannosi: li avvolge e li decompone."
+      - "In più aiuta la pianta: ne attiva le difese e ne stimola la crescita."
+    ricorda:
+      - "Tre modi d'azione (etichetta): micoparassitismo, induzione di resistenza, stimolo della crescita."
+      - "Si usa in prevenzione: sulla vite 3-4 trattamenti da BBCH 68 a BBCH 89, a intervalli di 5-8 giorni, al massimo 4."
+      - "L'efficacia dipende dal clima: meglio con tempo asciutto e caldo, peggio con pioggia e abbassamento della temperatura (studio su vite)."
+      - "Si applica entro 10 ore dalla preparazione, si aggiunge per ultimo e non si miscela con rame, folpet, fosfiti e altri."
+    attenzione:
+      - "Lo studio su difese e crescita riguarda i legumi: non dimostra lo stesso effetto sulla vite."
+      - "Lo studio sul clima valuta otto prodotti biologici insieme: il risultato vale in generale per questi prodotti, non solo per Pythium oligandrum."
+      - "Dosi, epoche, intervalli e miscele: solo quelli dell'etichetta autorizzata; per i prodotti non elencati l'etichetta rimanda al titolare o al tecnico."
+    fonti:
+      - {titolo: "Pythium oligandrum Is a Type of Biocontrol Oomycete with Great Potential (Journal of Fungi 2026: micoparassita, difese, crescita)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13208319/"}
+      - {titolo: "The mycoparasite Pythium oligandrum induces legume pathogen resistance and shapes rhizosphere microbiota without impacting mutualistic interactions (Frontiers in Plant Science 2023)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625430/"}
+      - {titolo: "Efficacy of preharvest application of biocontrol agents against gray mold in grapevine (Frontiers in Plant Science 2023: otto prodotti biologici, effetto del clima)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10040820/"}
+      - {titolo: "Polyversum, Gowan Italia (composizione, etichetta, miscele)", url: "https://gowanitalia.it/agrofarmaco/polyversum/"}
+    verifica:
+      - domanda: "Che cos'è Pythium oligandrum?"
+        opzioni: ["Un oomicete del suolo che parassita altri funghi (micoparassita)", "Un batterio che uccide le larve dei lepidotteri", "Un acaro predatore del ragnetto rosso"]
+        giusta: 0
+        perche: "L'etichetta lo definisce micoparassita oomicete: penetra nei tessuti dei funghi e ne decompone le cellule con enzimi idrolitici."
+      - domanda: "Quali sono i tre modi d'azione indicati dall'etichetta?"
+        opzioni: ["Micoparassitismo, induzione di resistenza e stimolo della crescita", "Blocco della respirazione, della divisione cellulare e della sintesi dell'ergosterolo", "Contatto, sistemia e azione translaminare"]
+        giusta: 0
+        perche: "L'etichetta elenca micoparassitismo, induzione di resistenza e stimolazione della crescita."
+      - domanda: "Con quale clima l'efficacia dei prodotti biologici sulla muffa grigia è risultata maggiore nello studio del 2023?"
+        opzioni: ["Periodi asciutti con molti gradi giorno accumulati", "Pioggia e abbassamento della temperatura", "Il clima non ha avuto effetto"]
+        giusta: 0
+        perche: "L'efficacia cresceva con i gradi giorno accumulati nei periodi asciutti e calava con pioggia e abbassamento della temperatura."
+      - domanda: "Entro quanto tempo dalla preparazione si applica la miscela di Polyversum?"
+        opzioni: ["Entro 10 ore", "Entro 3 giorni", "Dopo una settimana di riposo"]
+        giusta: 0
+        perche: "L'etichetta chiede di applicare la sospensione entro 10 ore dalla preparazione, aggiungendo Polyversum per ultimo."
+
+  - id: trichoderma
+    gruppo: principi
+    scena: trichoderma
+    titolo: "Trichoderma (Remedier): occupare il posto dei funghi dannosi"
+    breve: "Due ceppi di Trichoderma (ICC 012 e ICC 080) colonizzano radici, terreno e ferite di potatura: tolgono spazio e nutrienti ai funghi dannosi e li attaccano con enzimi. Si usano in prevenzione e il risultato varia con ceppo, ambiente e anno."
+    chiavi: [trichoderma, remedier, trichoderma asperellum, trichoderma gamsii, icc 012, icc 080, antagonista, frac bm02, bm02, esca, mal dell'esca, ferite di potatura, potatura, armillaria, rhizoctonia, pythium, sclerotinia, verticillium, phytophthora, marciume radicale, suolo, radici, botrite, marciume acido, vite, kiwi, pero, frumento, fusariosi, preventivo, competizione, micoparassitismo, biologico]
+    numeri_fonti:
+      - "24-36 ore"   # etichetta Remedier: sospensione preparata 24-36 ore prima dell'uso al suolo
+      - "17-100%"     # Plant Disease 2024: recupero di Trichoderma dalle piante trattate, molto variabile
+    passi:
+      - {titolo: "Il prodotto: due ceppi", testo: "Remedier è una polvere bagnabile con due Trichoderma: T. asperellum ceppo ICC 012 (2%) e T. gamsii ceppo ICC 080 (2%); il catalogo scrive «ex T. harzianum» per il primo. L'etichetta indica almeno 3×10^7 UFC/g (unità formanti colonia). Nel catalogo è un antagonista da usare in prevenzione, con codice FRAC BM02."}
+      - {titolo: "Due armi: spazio ed enzimi", testo: "L'etichetta spiega che i due Trichoderma colonizzano terreno e radici, tolgono spazio e nutrienti ai funghi dannosi e ne attaccano le pareti cellulari con enzimi. Una rassegna del 2026 elenca anche antibiosi e resistenza sistemica indotta, ma scrive che le prestazioni dipendono da ceppo, pianta, ambiente e pratiche colturali: l'efficacia è incostante."}
+      - {titolo: "Terreno e radici", testo: "Sull'etichetta i bersagli del terreno sono Rhizoctonia solani, Pythium, Sclerotinia, Verticillium dahliae, Thielaviopsis basicola, Sclerotium rolfsii, Phytophthora e Armillaria mellea, da trattare in prevenzione. Con questi due ceppi, uno studio del 2025 su frumento ha trovato le radici colonizzate al 100% anche all'interno e meno fusariosi in serra; gli autori scrivono che l'induzione di resistenza probabilmente non è il meccanismo principale e che conta la competizione per il substrato."}
+      - {titolo: "Ferite di potatura: la prova", testo: "Per il mal dell'esca l'etichetta prevede di spruzzare i tagli di potatura, invernale o primaverile, entro la fine del pianto: 250 g/hl con almeno 400 L/ha, cioè almeno 1 kg/ha; se piove entro 6 ore si ripete. Una prova di campo su tre stagioni in Spagna e Francia (2024) ha confrontato fungicida, paste e biologici (anche questi due ceppi): nessun prodotto è stato del tutto efficace contro tutte le malattie del legno, l'efficacia dipendeva dall'anno e il recupero di Trichoderma dalle piante trattate variava dal 17% al 100%."}
+      - {titolo: "Sull'etichetta (vite e altro)", testo: "Vite: botrite e marciume acido 1 kg/ha sulla parte aerea, dalla fioritura alla pre-raccolta, fino a 4 volte ogni 10-15 giorni con 500-1000 L/ha, carenza 3 giorni. Armillaria: 2,5 kg/ha vicino alle radici a inizio primavera e a inizio autunno. L'etichetta ha usi anche su kiwi, pero, drupacee, nocciolo, carciofo e frumento."}
+      - {titolo: "Preparazione, limiti e variabilità", testo: "Per l'uso al suolo si prepara la sospensione 24-36 ore prima (500 g in 5 litri d'acqua) per favorire la germinazione dei conidi; il terreno deve avere almeno 10 °C, con una leggera irrigazione se è secco; sotto l'1% di sostanza organica si miscela a un concime fluido organico. È preferibile applicarlo da solo e distanziare di 10 giorni gli altri agrofarmaci; si sospende 3 giorni prima della raccolta."}
+    semplice:
+      - "Trichoderma è un fungo utile che arriva per primo su radici e ferite: occupa lo spazio e il cibo, e il fungo dannoso non trova posto."
+      - "Per questo funziona se c'è già prima della malattia: è un prodotto preventivo."
+    ricorda:
+      - "Remedier: Trichoderma asperellum ICC 012 + T. gamsii ICC 080, antagonisti preventivi (FRAC BM02)."
+      - "Armi: spazio e nutrienti tolti ai funghi dannosi, enzimi contro le loro pareti; sul frumento la resistenza indotta non è il meccanismo principale."
+      - "Vite: tagli di potatura 250 g/hl; botrite e marciume acido 1 kg/ha, fino a 4 volte ogni 10-15 giorni."
+      - "Da solo, con gli altri agrofarmaci a 10 giorni di distanza; sospensione preparata 24-36 ore prima dell'uso al suolo."
+    attenzione:
+      - "Sulle ferite di potatura la prova di campo del 2024 non ha trovato nessun prodotto del tutto efficace su tutte le malattie del legno: l'efficacia cambiava con l'anno."
+      - "Le rassegne scrivono di efficacia incostante: dipende da ceppo, ospite, ambiente e pratiche."
+      - "Lo studio sul frumento riguarda la fusariosi della spiga in serra: non dimostra lo stesso risultato su altre colture."
+      - "Dosi, epoche, intervalli e colture: solo quelli dell'etichetta autorizzata; la lezione mostra l'esempio della vite."
+    fonti:
+      - {titolo: "Harnessing Trichoderma Species for Sustainable Biocontrol: Mechanisms, Formulation Strategies, Commercialization, and Field Applications (Plants 2026: meccanismi, efficacia incostante)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13467692/"}
+      - {titolo: "Use in a controlled environment of Trichoderma asperellum ICC012 and Trichoderma gamsii ICC080 to manage FHB on common wheat (Microbiological Research 2025)", url: "https://doi.org/10.1016/j.micres.2024.127941"}
+      - {titolo: "Evaluating Treatments for the Protection of Grapevine Pruning Wounds from Natural Infection by Trunk Disease Fungi (Plant Disease 2024: prove di campo in Spagna e Francia)", url: "https://doi.org/10.1094/pdis-02-24-0473-re"}
+      - {titolo: "Remedier, Gowan Italia (composizione, etichetta, dosi)", url: "https://gowanitalia.it/agrofarmaco/remedier/"}
+    verifica:
+      - domanda: "Con quali mezzi i Trichoderma di Remedier ostacolano i funghi dannosi, secondo l'etichetta?"
+        opzioni: ["Tolgono spazio e nutrienti e ne attaccano le pareti con enzimi", "Bloccano la respirazione dei mitocondri", "Salgono nello xilema fino alle foglie"]
+        giusta: 0
+        perche: "L'etichetta scrive che colonizzano terreno e radici, sottraggono spazio e nutrienti ai funghi dannosi e ne attaccano per via enzimatica le pareti cellulari."
+      - domanda: "Quando si spruzza Remedier sui tagli di potatura della vite?"
+        opzioni: ["Dopo la potatura, entro la fine del pianto", "Solo durante la fioritura", "Solo dopo la vendemmia"]
+        giusta: 0
+        perche: "L'etichetta prevede di irrorare i tagli dopo la potatura, invernale o primaverile, non oltre la fine della fase di pianto."
+      - domanda: "Che cosa ha trovato la prova di campo del 2024 sulla protezione delle ferite di potatura?"
+        opzioni: ["Nessun prodotto era del tutto efficace contro tutte le malattie del legno e il risultato cambiava con l'anno", "Tutti i prodotti proteggevano sempre le ferite", "I biologici non hanno mai funzionato"]
+        giusta: 0
+        perche: "Lo studio conclude che nessun prodotto era del tutto efficace su tutte le malattie del legno, che l'efficacia dipendeva dall'anno e che il recupero di Trichoderma variava dal 17% al 100%."
+      - domanda: "Quanti giorni di distanza consiglia il catalogo tra Remedier e gli altri agrofarmaci?"
+        opzioni: ["10", "1", "30"]
+        giusta: 0
+        perche: "Il catalogo scrive che è preferibile applicarlo da solo e che gli altri agrofarmaci vanno applicati a una distanza di 10 giorni."
+
+  - id: bt_kurstaki
+    gruppo: principi
+    scena: bt_kurstaki
+    titolo: "Bt kurstaki (Astrel WDG): dal granulo all'intestino della larva"
+    breve: "Astrel WDG contiene Bacillus thuringiensis kurstaki: agisce per ingestione sulle larve dei lepidotteri, che smettono di nutrirsi e muoiono in 24-72 ore. Si tratta alle prime larve, di sera, su vegetazione asciutta."
+    chiavi: [bacillus thuringiensis, bt, bt kurstaki, kurstaki, abts-351, astrel, astrel wdg, wdg, granuli idrodisperdibili, irac 11a, lepidotteri, larve, bruchi, tignoletta, lobesia botrana, tignola rigata, prays, plutella, tuta absoluta, nottue, ingestione, tossine cry, cristalli, recettori, caderine, resistenza, vite, olivo, agrumi, pomodoro, cavoli, prime larve]
+    numeri_fonti:
+      - "24-72 ore"   # etichetta Astrel WDG: le larve smettono di alimentarsi e muoiono in 24-72 ore a seconda della suscettibilità della specie
+    passi:
+      - {titolo: "Il prodotto: Bt kurstaki ABTS-351", testo: "Astrel WDG è un granulo idrodisperdibile con Bacillus thuringiensis subsp. kurstaki, ceppo ABTS-351: 54 g di prodotti di fermentazione, solidi e solubili, ogni 100 g. L'etichetta indica una potenza di 32.000 UI/mg misurata su Trichoplusia ni. Nel catalogo è un insetticida biologico larvicida con codice IRAC 11A, che agisce per ingestione."}
+      - {titolo: "La larva lo deve mangiare", testo: "L'etichetta scrive che Astrel agisce per ingestione sulle larve dei lepidotteri: la larva mangia la foglia trattata. Dopo la lesione della parete intestinale smette di alimentarsi e muore in 24-72 ore, a seconda della suscettibilità della specie. Conta quindi la copertura: la vegetazione che cresce dopo il trattamento non è coperta, e con forte crescita l'etichetta chiede l'intervallo più breve."}
+      - {titolo: "Nell'intestino: recettori e pori", testo: "Nei prodotti a base di Bt le proteine insetticide sono le tossine Cry (rassegna 2021). Agiscono per tappe: nell'intestino medio si legano a più proteine dell'insetto, formano un oligomero che si inserisce nella membrana e crea un poro che uccide le cellule intestinali (rassegna 2013). I recettori sono proteine come aminopeptidasi, fosfatasi alcaline, caderine e trasportatori ABC (rassegna 2025). Ogni ceppo di Bt kurstaki o aizawai è efficace su un gruppo ristretto di lepidotteri (studio 2023)."}
+      - {titolo: "Quando: prime larve, sera, asciutto", testo: "L'etichetta chiede di trattare alla comparsa delle prime larve, quando mangiano di più, e di ripetere fino al termine della schiusura delle uova. Si applica su vegetazione asciutta, non se è prevista pioggia entro 6 ore, nelle ore più fresche e meglio verso sera, con volumi medio-alti e gocce fini; dosi e concentrazioni maggiori servono con infestazioni elevate o larve di età diverse."}
+      - {titolo: "Sull'etichetta (vite)", testo: "Vite, tignoletta dell'uva (Lobesia botrana), tignola dell'uva (Clysia) ed Eulia: 50-100 g/hl, 500-1000 g/ha, al massimo 8 trattamenti, 1-4 per generazione, a intervalli di 7 giorni; carenza 2 giorni. L'etichetta ha dosi e ritmi diversi per olivo, agrumi, pomacee, drupacee, orticole e altre colture, e non è compatibile con sostanze alcaline come calce e poltiglia bordolese."}
+      - {titolo: "Limiti e resistenza", testo: "Il catalogo classifica Astrel IRAC 11A. Le rassegne collegano la resistenza di campo a mutazioni dei recettori nell'intestino dell'insetto, in particolare caderine e trasportatori ABC, e uno studio del 2023 scrive che molti lepidotteri hanno sviluppato resistenza ai ceppi commerciali. L'etichetta limita il numero di trattamenti per generazione; la carenza è di 2 giorni."}
+    semplice:
+      - "La larva deve mangiare la foglia trattata: nell'intestino la tossina trova le sue «serrature» (i recettori) e fa un buco nelle cellule."
+      - "Il granulo agisce solo su chi lo mangia: per questo contano la copertura della foglia e il momento, alle prime larve."
+    ricorda:
+      - "Astrel WDG = Bt kurstaki ABTS-351, IRAC 11A: agisce per ingestione sulle larve dei lepidotteri."
+      - "Le larve smettono di mangiare e muoiono in 24-72 ore (etichetta)."
+      - "Si tratta alla comparsa delle prime larve, su vegetazione asciutta, meglio di sera, non se piove entro 6 ore."
+      - "Vite: 50-100 g/hl, 1-4 trattamenti per generazione a intervalli di 7 giorni, carenza 2 giorni; non si mescola con calce e poltiglia bordolese."
+    attenzione:
+      - "L'etichetta scrive che sulle giovani larve l'efficacia è paragonabile a quella degli insetticidi convenzionali: è un'affermazione dell'etichetta e vale con un uso corretto."
+      - "Specifico per i lepidotteri non vuol dire senza precauzioni: valgono sempre le prescrizioni dell'etichetta."
+      - "Gli studi sulle tossine Cry descrivono il meccanismo generale di Bt: l'etichetta di Astrel indica potenza e prodotti di fermentazione, non elenca le singole tossine."
+      - "Dosi, epoche, intervalli e colture: solo quelli dell'etichetta autorizzata; la lezione mostra l'esempio della vite."
+    fonti:
+      - {titolo: "Bacillus thuringiensis insecticidal three-domain Cry toxins: mode of action, insect resistance and consequences for crop protection (FEMS Microbiology Reviews 2013)", url: "https://doi.org/10.1111/j.1574-6976.2012.00341.x"}
+      - {titolo: "The Future of Bt Proteins: From Pore Formation and Insect Resistance to the Next Generation of Pest Control (Toxins 2025: recettori, resistenza)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12656072/"}
+      - {titolo: "Response Mechanisms of Invertebrates to Bacillus thuringiensis and Its Pesticidal Proteins (Microbiology and Molecular Biology Reviews 2021)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8549848/"}
+      - {titolo: "Development of a new broad-spectrum microencapsulation-based spray drying formulation of Bacillus thuringiensis subsp. kurstaki IMBL-B9 for the control of moths (Frontiers in Microbiology 2023: specificità dei ceppi, resistenza)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10702981/"}
+      - {titolo: "Astrel WDG, Gowan Italia (composizione, etichetta, dosi)", url: "https://gowanitalia.it/agrofarmaco/astrel-wdg/"}
+    verifica:
+      - domanda: "Come agisce Astrel WDG secondo l'etichetta?"
+        opzioni: ["Per ingestione sulle larve dei lepidotteri", "Per contatto sugli adulti degli afidi", "Per via sistemica dalle radici alle foglie"]
+        giusta: 0
+        perche: "L'etichetta scrive che agisce per ingestione sulle larve dei lepidotteri; dopo la lesione della parete intestinale le larve smettono di alimentarsi e muoiono in 24-72 ore."
+      - domanda: "Che cosa succede nell'intestino della larva, secondo le rassegne?"
+        opzioni: ["La tossina si lega ai recettori, forma un oligomero e un poro che uccide le cellule intestinali", "La tossina blocca la sintesi della chitina", "La tossina attiva i recettori dell'acetilcolina"]
+        giusta: 0
+        perche: "Le tossine Cry interagiscono con più proteine dell'intestino medio, formano un oligomero che si inserisce nella membrana e crea un poro che uccide le cellule intestinali."
+      - domanda: "Quando si tratta con Astrel, secondo l'etichetta?"
+        opzioni: ["Alla comparsa delle prime larve, su vegetazione asciutta, meglio di sera", "Solo a larve adulte, dopo la pioggia", "Solo a mezzogiorno, con il sole più forte"]
+        giusta: 0
+        perche: "L'etichetta chiede di trattare alla comparsa delle prime larve, su vegetazione asciutta, nelle ore più fresche e preferibilmente verso sera, non se è prevista pioggia entro 6 ore."
+      - domanda: "Con quali sostanze non è compatibile Astrel?"
+        opzioni: ["Sostanze alcaline, come calce e poltiglia bordolese", "Sostanze acide, come l'acido citrico", "Nessuna: si può mescolare con tutto"]
+        giusta: 0
+        perche: "L'etichetta scrive che il prodotto non è compatibile con sostanze alcaline, per esempio calce e poltiglia bordolese."

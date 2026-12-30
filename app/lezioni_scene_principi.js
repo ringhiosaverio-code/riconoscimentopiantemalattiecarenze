@@ -137,11 +137,11 @@
   };
 
   // ---------------------------------------------------------------- passo: limiti e resistenza
-  // c.nmax: quanti trattamenti l'anno (quadrati colorati, fino a 6), c.n6, c.chip6[3], c.s6
+  // c.nmax: quanti trattamenti l'anno (quadrati colorati, fino a 6 oppure fino a 8), c.n6, c.chip6[3], c.s6
   L.limiti = function (c) {
     return function (p) {
-      var o = X.cap(p, c.c6), q = '', i;
-      for (i = 0; i < 6; i++) q += i < c.nmax ? rect(48 + i * 44, 32, 38, 26, 'fP', 4) + txt(67 + i * 44, 50, String(i + 1), 'tw tb tm') : rect(48 + i * 44, 32, 38, 26, 'fG o3', 4) + croce(67 + i * 44, 45, 5);
+      var o = X.cap(p, c.c6), q = '', i, tot = c.nmax > 6 ? 8 : 6, pas = tot === 8 ? 36 : 44, lar = tot === 8 ? 30 : 38, x0 = tot === 8 ? 39 : 48;
+      for (i = 0; i < tot; i++) q += i < c.nmax ? rect(x0 + i * pas, 32, lar, 26, 'fP', 4) + txt(x0 + lar / 2 + i * pas, 50, String(i + 1), 'tw tb tm') : rect(x0 + i * pas, 32, lar, 26, 'fG o3', 4) + croce(x0 + lar / 2 + i * pas, 45, 5);
       o += g(p, q + txt(180, 76, c.n6, 'tb tm') +
         c.chip6.map(function (t, j) { return rect(30, 92 + j * 26, 300, 20, 'fW sN w1', 10) + txt(180, 106 + j * 26, t, 'ts tm'); }).join('') +
         txt(180, 190, c.s6, 'ts tm') + (c.s6b ? txt(180, 203, c.s6b, 'ts tm') : ''));
@@ -664,6 +664,286 @@
   };
   scena('fosfonato', 'Fosfonato di potassio (Cuneb): sistemico che sale e scende nello xilema e nel floema; azione diretta sul patogeno e indiretta sulle difese; tre ritmi di etichetta; etichetta (vite) e limiti', [
     L.prodotto(fosf), L.movimento(fosf), T.doppia(fosf), L.regimi(fosf), L.etichetta(fosf), L.limiti(fosf)]);
+
+  // ================================================================ lotto C: i prodotti biologici (Ibisco, Polyversum, Remedier, Astrel WDG)
+  // Pannelli: P2 = due riquadri affiancati, P3 = tre, P4 = quattro (stesse misure delle altre scene)
+  var P2 = function (i, inner) { return rect(8 + i * 178, 44, 166, 122, 'fW sN w1', 10) + inner; };
+  var P3 = function (i, inner) { return rect(8 + i * 118, 46, 108, 116, 'fW sN w1', 10) + inner; };
+  var P4 = function (i, inner) { return rect(8 + i * 88, 44, 80, 118, 'fW sN w1', 10) + inner; };
+  // punto di una curva di Bézier cubica (per mettere i microrganismi lungo una radice)
+  var bez = function (a, t) {
+    var u = 1 - t;
+    return [u * u * u * a[0] + 3 * u * u * t * a[2] + 3 * u * t * t * a[4] + t * t * t * a[6], u * u * u * a[1] + 3 * u * u * t * a[3] + 3 * u * t * t * a[5] + t * t * t * a[7]];
+  };
+  // recettore: una Y sulla membrana in (x, y); rot 0 verso l'alto, -90 verso sinistra, 90 verso destra, 180 verso il basso
+  X.recettore = function (x, y, rot) {
+    return at(x, y, '<g transform="rotate(' + (rot || 0) + ')">' + line(0, 0, 0, -7, 'sN w2') + line(0, -7, -4, -12, 'sN w2') + line(0, -7, 4, -12, 'sN w2') + '</g>');
+  };
+  // frammento di parete: pallino con + (COS, blu) o - (OGA, arancio)
+  X.frammento = function (x, y, tipo) {
+    return circ(x, y, 5, tipo === 'cos' ? 'fP' : 'fO') + path('M' + N(x - 2.4) + ',' + y + ' h4.8' + (tipo === 'cos' ? ' M' + x + ',' + N(y - 2.4) + ' v4.8' : ''), 'sW w1 nf');
+  };
+  // ifa del fungo dannoso: tubo viola con il centro chiaro, da (x1, y) a (x2, y)
+  X.ifaFungo = function (x1, x2, y) { return line(x1, y, x2, y, 'sS w8') + line(x1, y, x2, y, 'sW w3'); };
+
+  // ---------------------------------------------------------------- COS-OGA: i due frammenti e i recettori
+  // c.c2, c.f1 (fungo), c.f2 (pianta), c.cella, c.t2a, c.t2b, c.t2c
+  T.cosoga_frammenti = function (c) {
+    return function (p) {
+      var o = X.cap(p, c.c2), s = '', i;
+      s += rect(12, 54, 118, 20, 'fS o6 sS w2', 10) + txt(71, 48, c.f1, 'ts tm') + ingranaggio(122, 80, 4.5, 'fG');
+      s += X.frammento(150, 62, 'cos') + X.frammento(166, 72, 'cos') + X.frammento(150, 82, 'cos') + txt(158, 100, 'COS', 'tb tm');
+      s += rect(12, 122, 118, 18, 'fL3 sL2 w2', 6) + txt(71, 154, c.f2, 'ts tm') + ingranaggio(122, 116, 4.5, 'fG');
+      s += X.frammento(150, 124, 'oga') + X.frammento(166, 134, 'oga') + X.frammento(150, 144, 'oga') + txt(158, 114, 'OGA', 'tb tm');
+      s += rect(196, 48, 148, 106, 'fL2', 12) + rect(212, 58, 124, 86, 'fL4 sA w1', 8) + txt(274, 106, c.cella, 'ts tm');
+      for (i = 0; i < 4; i++) s += X.recettore(212, 72 + i * 22, -90);
+      s += arrow(176, 72, 198, 84, 'P') + arrow(176, 134, 198, 120, 'O');
+      return o + g(p, s + txt(180, 174, c.t2a, 'tb tm') + txt(180, 188, c.t2b, 'ts tm') + (c.t2c ? txt(180, 201, c.t2c, 'ts tm') : ''));
+    };
+  };
+  // ---------------------------------------------------------------- COS-OGA: dal segnale alle difese
+  // c.c3, c.r[3] = [titolo, sotto], c.t3a, c.t3b, c.t3c
+  T.cosoga_segnale = function (c) {
+    return function (p) {
+      var o = X.cap(p, c.c3), s = '';
+      s += line(62, 170, 62, 56, 'sL2 w3') + H.fogliaTop(62, 146, 36, 'fL', -30) + H.fogliaTop(62, 104, 40, 'fL', 210) + H.fogliaTop(62, 80, 30, 'fL', -30);
+      s += goccia(30, 78, 'fP') + goccia(44, 86, 'fP') + goccia(24, 92, 'fP');
+      s += arrow(54, 98, 54, 62, 'O') + arrow(54, 112, 54, 160, 'O') + txt(86, 128, 'segnale', 'ts');
+      c.r.forEach(function (r, i) {
+        s += rect(140, 44 + i * 40, 206, 34, 'fW sN w1', 8) + circ(158, 61 + i * 40, 7, i === 0 ? 'fP' : i === 1 ? 'fO' : 'fL2') + txt(250, 58 + i * 40, r[0], 'tb tm') + txt(250, 70 + i * 40, r[1], 'ts tm');
+      });
+      return o + g(p, s + txt(180, 178, c.t3a, 'tb tm') + txt(180, 191, c.t3b, 'ts tm') + (c.t3c ? txt(180, 204, c.t3c, 'ts tm') : ''));
+    };
+  };
+  // ---------------------------------------------------------------- COS-OGA: l'effetto cresce con i trattamenti
+  // c.c4, c.n4[3], c.t4a, c.t4b, c.t4c, c.t4d (testi nel riquadro a destra), c.u4 (riga sotto), c.u4b
+  T.cosoga_cumulo = function (c) {
+    return function (p) {
+      var o = X.cap(p, c.c4), s = '', i, hs = [28, 54, 82];
+      s += txt(104, 52, c.n4, 'ts tm') + line(30, 134, 180, 134, 'sN w2');
+      for (i = 0; i < 3; i++) s += rect(44 + i * 44, 134 - hs[i], 32, hs[i], 'fO', 3) + goccia(60 + i * 44, 146, 'fP') + txt(60 + i * 44, 166, (i + 1) + '°', 'tb tm');
+      s += rect(200, 44, 150, 116, 'fW sN w1', 10) + txt(275, 61, c.t4a, 'tb tm') + txt(275, 76, c.t4b, 'ts tm') + txt(275, 88, c.t4c, 'ts tm') + txt(275, 100, c.t4d, 'ts tm') +
+        line(214, 108, 336, 108, 'sN w1 tratti') + txt(275, 122, c.e1, 'ts tm') + txt(275, 134, c.e2, 'ts tm') + txt(275, 146, c.e3, 'ts tm');
+      return o + g(p, s + txt(180, 188, c.u4, 'tb tm') + txt(180, 201, c.u4b, 'ts tm'));
+    };
+  };
+
+  // ---------------------------------------------------------------- Pythium oligandrum: avvolge e decompone
+  // c.c2, c.l1 (fungo dannoso), c.l1b, c.l2 (Pythium), c.t2a, c.t2b, c.t2c
+  T.micoparassita = function (c) {
+    return function (p) {
+      var o = X.cap(p, c.c2), s = '', i, d = 'M44,106';
+      s += X.ifaFungo(20, 340, 106);
+      for (i = 0; i < 12; i++) d += ' c3,-14 9,-14 12,0 c3,14 9,14 12,0';
+      s += path(d, 'sP w3 nf');
+      s += croce(268, 106, 5) + croce(302, 106, 5) + puntino(240, 96, 'fK', 2.2) + puntino(248, 118, 'fK', 2.2) + puntino(282, 95, 'fK', 2.2) + puntino(288, 118, 'fK', 2.2);
+      s += txt(86, 56, c.l1, 'tb tm') + txt(86, 68, c.l1b, 'ts tm') + line(86, 74, 86, 98, 'sN w1 tratti');
+      s += txt(262, 56, c.l2, 'tb tm') + txt(262, 68, 'ceppo M1', 'ts tm') + line(262, 74, 262, 90, 'sN w1 tratti');
+      s += txt(86, 140, 'si avvolge', 'ts tm') + txt(268, 140, 'enzimi idrolitici', 'ts tm') + puntino(210, 137, 'fK', 2.2);
+      return o + g(p, s + txt(180, 168, c.t2a, 'tb tm') + txt(180, 182, c.t2b, 'ts tm') + (c.t2c ? txt(180, 196, c.t2c, 'ts tm') : ''));
+    };
+  };
+  // ---------------------------------------------------------------- Pythium oligandrum: difese e crescita (radici di un legume)
+  // c.c3, c.d1, c.d1b, c.g1, c.g1b, c.t3a, c.t3b
+  T.difese_crescita = function (c) {
+    return function (p) {
+      var o = X.cap(p, c.c3), s = rect(8, 112, 160, 48, 'fA o3', 8), t;
+      s += H.radici(70, 114, 1.3);
+      [[0, 0, -4, 12, -14, 20, -22, 30], [0, 0, 0, 14, 2, 22, 0, 34], [0, 0, 4, 12, 14, 20, 22, 30]].forEach(function (a) {
+        for (t = 0.3; t < 1.01; t += 0.35) { var q = bez(a, t); s += puntino(N(70 + q[0] * 1.3), N(114 + q[1] * 1.3), 'fP', 2.8); }
+      });
+      s += H.pianta(70, 112, 1.5, '') + txt(88, 172, 'radice colonizzata', 'ts tm');
+      s += rect(180, 44, 168, 56, 'fW sN w1', 8) + path('M200,58 l14,5 v10 q0,10 -14,16 q-14,-6 -14,-16 v-10z', 'fL2') + H.spunta(200, 74) + txt(274, 62, c.d1, 'tb tm') + txt(274, 76, c.d1b, 'ts tm') + txt(274, 88, c.d1c, 'ts tm');
+      s += rect(180, 108, 168, 56, 'fW sN w1', 8) + H.pianta(196, 152, 0.7, '') + arrow(208, 138, 224, 132, 'P') + H.pianta(240, 152, 1.1, '') + txt(311, 128, c.g1, 'tb tm') + txt(311, 142, c.g1b, 'ts tm') + txt(311, 154, c.g1c, 'ts tm');
+      return o + g(p, s + txt(180, 188, c.t3a, 'tb tm') + txt(180, 201, c.t3b, 'ts tm'));
+    };
+  };
+  // ---------------------------------------------------------------- Pythium oligandrum: il clima conta
+  // c.c4, c.k1, c.k1b, c.k2, c.k2b, c.t4a, c.t4b
+  T.clima = function (c) {
+    return function (p) {
+      var o = X.cap(p, c.c4), s = '';
+      s += P2(0, H.sole(50, 84, 8) + txt(91, 62, c.k1, 'tb tm') + line(24, 140, 150, 140, 'sN w1') + line(24, 140, 24, 98, 'sN w1') + path('M26,136 C60,134 96,120 146,102', 'sO w3 nf') + arrow(132, 108, 148, 101, 'O') + txt(87, 156, c.k1b, 'ts tm'));
+      s += P2(1, H.nuvola(222, 84, 0.9) + H.pioggia(252, 84, 3) + txt(269, 62, c.k2, 'tb tm') + line(202, 140, 328, 140, 'sN w1') + line(202, 140, 202, 98, 'sN w1') + path('M204,104 C236,106 270,122 322,136', 'sP w3 nf') + arrow(308, 130, 324, 137, 'P') + txt(265, 156, c.k2b, 'ts tm'));
+      return o + g(p, s + txt(180, 184, c.t4a, 'tb tm') + txt(180, 198, c.t4b, 'ts tm'));
+    };
+  };
+
+  // ---------------------------------------------------------------- Trichoderma: spazio e enzimi
+  // c.c2, c.a1 (titolo), c.a1b, c.a2, c.a2b, c.t2a, c.t2b
+  T.trico_armi = function (c) {
+    return function (p) {
+      var o = X.cap(p, c.c2), s = '', k;
+      s += P2(0, rect(22, 108, 138, 22, 'fA o6 sA w1', 11) + txt(91, 62, c.a1, 'tb tm') + txt(91, 150, c.a1b, 'ts tm') + spora(70, 84) + croce(70, 84, 6) + arrow(70, 94, 70, 105, 'K'));
+      for (k = 0; k < 10; k++) s += puntino(30 + k * 13.5, 106 + (k % 2) * 2, 'fP', 3.4) + puntino(34 + k * 13.5, 132 - (k % 2) * 2, 'fP', 3.4);
+      s += P2(1, txt(263, 62, c.a2, 'tb tm') + X.ifaFungo(206, 320, 104) + path('M206,124 C230,124 244,112 260,106 C276,100 298,98 322,86', 'sP w3 nf') + ingranaggio(262, 106, 5, 'fG') + ingranaggio(286, 98, 4.2, 'fG') + txt(263, 150, c.a2b, 'ts tm'));
+      return o + g(p, s + txt(180, 184, c.t2a, 'tb tm') + txt(180, 198, c.t2b, 'ts tm'));
+    };
+  };
+  // ---------------------------------------------------------------- Trichoderma: terreno e radici
+  // c.c3, c.t3a, c.t3b, c.t3c, c.b[3] (bersagli)
+  T.trico_suolo = function (c) {
+    return function (p) {
+      var o = X.cap(p, c.c3), s = rect(8, 96, 344, 70, 'fA o3', 10), t;
+      s += H.radici(76, 100, 1.6);
+      [[0, 0, -4, 12, -14, 20, -22, 30], [0, 0, 0, 14, 2, 22, 0, 34], [0, 0, 4, 12, 14, 20, 22, 30], [-8, 14, -16, 16, -24, 16, -30, 14], [8, 14, 16, 16, 24, 16, 30, 14]].forEach(function (a) {
+        for (t = 0.3; t < 1.01; t += 0.35) { var q = bez(a, t); s += puntino(N(76 + q[0] * 1.6), N(100 + q[1] * 1.6), 'fP', 3); }
+      });
+      s += H.pianta(76, 98, 1.7, '') + spora(150, 120) + croce(150, 120, 7) + spora(150, 148) + croce(150, 148, 7) + spora(24, 138) + croce(24, 138, 7);
+      s += rect(176, 100, 168, 64, 'fW sN w1', 8) + txt(260, 114, 'bersagli (etichetta):', 'tb tm') + txt(260, 127, c.b[0], 'ts tm') + txt(260, 138, c.b[1], 'ts tm') + txt(260, 149, c.b[2], 'ts tm') + txt(260, 160, c.b[3], 'ts tm');
+      s += puntino(196, 50, 'fP', 4) + txt(206, 53, 'Trichoderma', 'ts') + spora(196, 70) + txt(218, 73, 'fungo dannoso (bloccato)', 'ts');
+      return o + g(p, s + txt(180, 180, c.t3a, 'tb tm') + txt(180, 193, c.t3b, 'ts tm') + txt(180, 206, c.t3c, 'ts tm'));
+    };
+  };
+  // ---------------------------------------------------------------- Trichoderma: ferite di potatura e prova di campo
+  // c.c4, c.f1, c.f1b, c.f2, c.f2b, c.f2c, c.t4a, c.t4b
+  T.trico_ferita = function (c) {
+    return function (p) {
+      var o = X.cap(p, c.c4), s = '', k;
+      s += P2(0, rect(66, 92, 28, 56, 'fA', 3) + ell(80, 92, 14, 5, 'fY o6 sA w1') + txt(87, 62, c.f1, 'tb tm') + txt(87, 158, c.f1b, 'ts tm'));
+      for (k = 0; k < 5; k++) s += puntino(70 + k * 6.5, 90 + (k % 2), 'fP', 2.6);
+      s += at(46, 70, '<g class="cade">' + goccia(0, 0) + '</g>') + at(114, 74, '<g class="cade" style="animation-delay:.5s">' + goccia(0, 0) + '</g>') + spora(138, 100) + arrow(134, 98, 98, 92, 'S') + croce(116, 95, 5);
+      s += P2(1, txt(263, 62, c.f2, 'tb tm') + rect(204, 98, 130, 12, 'fG o3', 6) + rect(226, 98, 108, 12, 'fP', 6) + txt(204, 126, '0%', 'ts tm') + txt(226, 126, '17%', 'ts tm') + txt(334, 126, '100%', 'ts tm') + txt(263, 82, c.f2b, 'ts tm') + txt(263, 142, c.f2c, 'ts tm') + txt(263, 154, c.f2d, 'ts tm'));
+      return o + g(p, s + txt(180, 184, c.t4a, 'tb tm') + txt(180, 198, c.t4b, 'ts tm'));
+    };
+  };
+
+  // ---------------------------------------------------------------- Bt kurstaki: la larva deve mangiare la foglia trattata
+  // c.c2, c.b1[2], c.b2[2], c.b3[2], c.t2a, c.t2b
+  T.bt_ingestione = function (c) {
+    return function (p) {
+      var o = X.cap(p, c.c2), s = H.fogliaTop(24, 78, 160, 'fL', -6), i, bx = [[10, 104], [138, 104], [266, 84]], ts = [c.b1, c.b2, c.b3];
+      [50, 70, 92, 112, 134, 154].forEach(function (x, j) { s += puntino(x, 76 + (j % 2) * 6 - 3, 'fP', 3); });
+      s += H.bruco(220, 72, 5, 'fO', -1) + txt(104, 48, 'foglia trattata', 'ts tm') + H.fogliaTop(262, 100, 50, 'fL4', -35) + txt(300, 50, 'foglia nuova:', 'ts tm') + txt(300, 61, 'senza prodotto', 'ts tm');
+      for (i = 0; i < 3; i++) s += rect(bx[i][0], 124, bx[i][1], 38, i === 2 ? 'fW sK w2' : 'fW sN w1', 8) + txt(bx[i][0] + bx[i][1] / 2, 140, ts[i][0], 'tb tm') + txt(bx[i][0] + bx[i][1] / 2, 153, ts[i][1], 'ts tm');
+      s += arrow(116, 143, 136, 143, 'N') + arrow(244, 143, 264, 143, 'N');
+      return o + g(p, s + txt(180, 184, c.t2a, 'tb tm') + txt(180, 197, c.t2b, 'ts tm'));
+    };
+  };
+  // ---------------------------------------------------------------- Bt kurstaki: nell'intestino, recettori e pori
+  // c.c3, c.q[4] = [titolo, sotto], c.t3a, c.t3b, c.t3c
+  T.bt_intestino = function (c) {
+    return function (p) {
+      var o = X.cap(p, c.c3), s = '', i, x;
+      for (i = 0; i < 4; i++) {
+        x = 8 + i * 88;
+        s += P4(i, H.numero(x + 14, 58, i + 1, 'fI') + txt(x + 40, 143, c.q[i][0], 'tb tm') + txt(x + 40, 154, c.q[i][1], 'ts tm'));
+      }
+      // 1: la tossina si lega ai recettori (due Y sulla membrana)
+      s += rect(16, 100, 64, 9, 'fG o6 sN w1', 4) + X.recettore(34, 100, 0) + X.recettore(60, 100, 0) + ell(47, 72, 10, 5, 'fP') + arrow(47, 79, 47, 89, 'P');
+      // 2: l'oligomero: quattro unità unite sopra la membrana
+      s += rect(104, 100, 64, 9, 'fG o6 sN w1', 4) + X.recettore(112, 100, 0) + X.recettore(160, 100, 0) + circ(130, 82, 5, 'fP') + circ(140, 82, 5, 'fP') + circ(130, 92, 5, 'fP') + circ(140, 92, 5, 'fP');
+      // 3: l'oligomero attraversa la membrana: il poro
+      s += rect(192, 100, 24, 9, 'fG o6 sN w1', 4) + rect(228, 100, 28, 9, 'fG o6 sN w1', 4) + circ(222, 104.5, 7, 'fP') + circ(222, 104.5, 3, 'fW') + arrow(222, 72, 222, 91, 'P') +
+        puntino(214, 120, 'fK', 2) + puntino(229, 125, 'fK', 2) + puntino(220, 131, 'fK', 2);
+      // 4: la cellula intestinale non regge più
+      s += rect(280, 100, 64, 9, 'fG o6 sN w1', 4) + ell(312, 122, 24, 10, 'fL4 sK w1 tratti') + croce(312, 122, 6) + ell(312, 76, 10, 5, 'fP o6');
+      return o + g(p, s + txt(180, 178, c.t3a, 'ts tm') + txt(180, 190, c.t3b, 'ts tm') + txt(180, 202, c.t3c, 'ts tm'));
+    };
+  };
+  // ---------------------------------------------------------------- Bt kurstaki: quando trattare
+  // c.c4, c.w[3] = [titolo, riga, riga], c.t4a, c.t4b
+  T.bt_quando = function (c) {
+    return function (p) {
+      var o = X.cap(p, c.c4), s = '', i;
+      s += P3(0, H.fogliaTop(26, 100, 50, 'fL', -10) + H.bruco(70, 90, 3, 'fO', 1) + H.bruco(86, 108, 2, 'fO', 1) + ell(30, 118, 3, 4, 'fW sN w1') + ell(40, 120, 3, 4, 'fW sN w1'));
+      s += P3(1, H.luna(172, 98, 11) + circ(150, 84, 1.3, 'fY') + circ(190, 76, 1.3, 'fY') + circ(196, 100, 1.3, 'fY') + H.termometro(138, 114, 0.35));
+      s += P3(2, H.nuvola(300, 92, 1) + H.pioggia(302, 106, 3) + croce(302, 100, 14));
+      for (i = 0; i < 3; i++) s += txt(62 + i * 118, 64, c.w[i][0], 'tb tm') + txt(62 + i * 118, 134, c.w[i][1], 'ts tm') + (c.w[i][2] ? txt(62 + i * 118, 146, c.w[i][2], 'ts tm') : '') + (c.w[i][3] ? txt(62 + i * 118, 158, c.w[i][3], 'ts tm') : '');
+      return o + g(p, s + txt(180, 184, c.t4a, 'tb tm') + txt(180, 198, c.t4b, 'ts tm'));
+    };
+  };
+
+  // ================================================================ COS-OGA (Ibisco, Ibisco Vit)
+  var cosoga = {
+    nome: 'Ibisco', comp: 'COS-OGA', formtxt: '12,5 g/L · liquido', altri: 'Ibisco Vit: solo vite', forma: 'SL',
+    c1: 'COS-OGA: due tipi di frammenti di parete',
+    chip: ['elicitore delle difese (catalogo)', 'COS = chitosano · OGA = pectina', 'preventivo · carenza 0 giorni', 'vite, cucurbitacee, solanacee, fragola'],
+    s1: '12,5 g/L: l\'etichetta dà le dosi in L/ha',
+    c2: 'COS e OGA: l\'allarme che la pianta riconosce',
+    f1: 'parete del fungo: chitosano', f2: 'parete della pianta: pectina', cella: 'cellula della pianta',
+    t2a: 'frammenti di parete = segnali d\'allarme', t2b: 'il produttore: COS e OGA riproducono l\'allarme', t2c: 'si legano ai recettori e avviano le difese',
+    c3: 'dal segnale alle difese',
+    r: [['proteine PR', 'soprattutto proteasi tipo subtilisina'], ['acido salicilico', 'geni attivi; jasmonato ed etilene invariati'], ['perossidasi', 'più attività (classe III)']],
+    t3a: 'il segnale viaggia su e giù', t3b: 'non il prodotto (dice il produttore)', t3c: 'pomodoro in serra: studio 2016',
+    c4: 'ripetere i trattamenti: effetto cumulativo',
+    n4: 'difese attivate (schema)', t4a: 'effetto cumulativo', t4b: 'acido salicilico e', t4c: 'perossidasi crescono con', t4d: 'il numero di trattamenti',
+    e1: 'pomodoro, 3 trattamenti (2020):', e2: 'stomi: conduttanza dimezzata', e3: 'peso fresco e secco invariato',
+    u4: 'si usa prima della malattia, a ripetizione', u4b: 'vite: 2-4 interventi di fila (etichetta)',
+    c5: 'sull\'etichetta (vite)', e5a: 'Ibisco Vit: 2-3 L/ha', e5b: 'in prevenzione · da BBCH 05 a BBCH 89', intervallo: '7-8 giorni', phi: '0 giorni', raccolta: 'grappolo',
+    e5c: 'volumi medio-alti: si bagnano le due pagine', e5d: 'al mattino, con rugiada e stomi aperti', e5e: 'da solo, in miscela o in alternanza con lo zolfo',
+    c6: 'limiti, studi in vigneto e resistenza', nmax: 8, n6: 'vite: al massimo 8 trattamenti l\'anno',
+    chip6: ['vigneto siciliano: oidio ridotto del 15% e del 33%', 'varietà sensibili: dose massima e altri meccanismi', 'resistenza: «nessun rischio» lo scrive il produttore'],
+    s6: 'catalogo: nessun codice FRAC'
+  };
+  scena('cos_oga', 'COS-OGA (Ibisco): frammenti di parete che avvisano la pianta; recettori di membrana; proteine PR, acido salicilico e perossidasi; effetto cumulativo con i trattamenti ripetuti; etichetta (vite), studio in vigneto e resistenza', [
+    L.prodotto(cosoga), T.cosoga_frammenti(cosoga), T.cosoga_segnale(cosoga), T.cosoga_cumulo(cosoga), L.etichetta(cosoga), L.limiti(cosoga)]);
+
+  // ================================================================ Pythium oligandrum ceppo M1 (Polyversum)
+  var pyth = {
+    nome: 'Polyversum', comp: 'Pythium oligandrum', formtxt: 'polvere bagnabile', altri: '17,5% · ceppo M1', forma: 'WP',
+    c1: 'un oomicete del suolo: ceppo M1',
+    chip: ['antagonista ed elicitore (catalogo)', 'micoparassita di più di 20 generi di funghi', 'isolato dal suolo (ceppo selvatico)', 'vite, cereali, fragola, orticole'],
+    s1: 'oospore vive: almeno un milione per grammo',
+    c2: 'micoparassita: avvolge e decompone', l1: 'fungo dannoso', l1b: 'Botrytis, Fusarium, altri', l2: 'Pythium oligandrum',
+    t2a: 'penetra nei tessuti e decompone le cellule', t2b: 'si nutre del fungo e ne occupa lo spazio', t2c: 'colonizza suolo, tessuti e radici (etichetta)',
+    c3: 'altri due modi: difese e crescita', d1: 'difese attivate', d1b: 'più di mille geni', d1c: 'nelle radici (legumi)', g1: 'più crescita', g1b: 'due legumi', g1c: 'studio 2023',
+    t3a: 'induzione di resistenza e crescita (etichetta)', t3b: 'è uno studio sui legumi, non sulla vite',
+    c4: 'il clima conta', k1: 'periodo asciutto', k1b: 'più gradi giorno, più efficacia', k2: 'pioggia e freddo', k2b: 'meno efficacia',
+    t4a: 'otto prodotti biologici su vite, tre stagioni', t4b: 'studio 2023 sulla muffa grigia',
+    c5: 'sull\'etichetta (vite)', e5a: 'Polyversum: 100-300 g/ha', e5b: '500-1000 L/ha · da BBCH 68 a BBCH 89', intervallo: '5-8 giorni', phi: '0 giorni', raccolta: 'grappolo',
+    e5c: 'migliore protezione: 3-4 trattamenti da 80% di fiori aperti', e5d: 'al massimo 4 trattamenti · muffa grigia e marciume acido', e5e: 'infezione favorita: dose più alta e intervalli più brevi',
+    c6: 'miscele e limiti', nmax: 4, n6: 'vite: al massimo 4 trattamenti',
+    chip6: ['miscela entro 10 ore · Polyversum per ultimo', 'non con rame, folpet, fosfiti, bicarbonato (e altri)', 'altri prodotti: a 7-10 giorni di distanza'],
+    s6: 'consigliato il coadiuvante Mago (etichetta)', s6b: 'catalogo: nessun codice FRAC'
+  };
+  scena('pythium_oligandrum', 'Pythium oligandrum (Polyversum): micoparassita che avvolge e decompone i funghi dannosi; attiva le difese e stimola la crescita; il clima cambia l\'efficacia; etichetta (vite), miscele e limiti', [
+    L.prodotto(pyth), T.micoparassita(pyth), T.difese_crescita(pyth), T.clima(pyth), L.etichetta(pyth), L.limiti(pyth)]);
+
+  // ================================================================ Trichoderma asperellum ICC 012 + T. gamsii ICC 080 (Remedier)
+  var trico = {
+    nome: 'Remedier', comp: 'due Trichoderma', formtxt: 'polvere bagnabile', altri: '2% + 2%', forma: 'WP',
+    c1: 'due ceppi di Trichoderma antagonisti',
+    chip: ['T. asperellum ICC 012 + T. gamsii ICC 080', 'almeno 3 x 10^7 UFC per grammo', 'antagonista preventivo · FRAC BM02', 'terreno, radici, ferite di potatura'],
+    s1: 'carenza 3 giorni · da solo, altri a 10 giorni',
+    c2: 'due armi: spazio ed enzimi', a1: 'occupano il posto', a1b: 'niente spazio né cibo', a2: 'enzimi', a2b: 'attaccano la parete del fungo',
+    t2a: 'competizione ed enzimi (etichetta)', t2b: 'efficacia incostante: ceppo, pianta, ambiente (2026)',
+    c3: 'terreno e radici',
+    b: ['Rhizoctonia · Pythium', 'Sclerotinia · Verticillium', 'Phytophthora · Armillaria', 'Thielaviopsis · Sclerotium'],
+    t3a: 'da trattare in prevenzione', t3b: 'frumento (2025): radici colonizzate al 100%', t3c: 'sul frumento conta la competizione più della resistenza indotta',
+    c4: 'ferite di potatura: la prova di campo', f1: 'taglio di potatura', f1b: 'colonizzato prima del fungo', f2: 'recupero di Trichoderma', f2b: 'dalle piante trattate', f2c: 'nessun prodotto del tutto', f2d: 'efficace su tutto il legno',
+    t4a: '250 g/hl sui tagli, entro la fine del pianto', t4b: 'se piove entro 6 ore si ripete · prova 2024: efficacia variabile',
+    c5: 'sull\'etichetta (vite e altro)', e5a: 'Remedier: botrite e marciume acido 1 kg/ha', e5b: 'dalla fioritura alla pre-raccolta · 500-1000 L/ha', intervallo: '10-15 giorni', phi: '3 giorni', raccolta: 'grappolo',
+    e5c: 'fino a 4 volte · tagli di potatura: 250 g/hl', e5d: 'armillaria: 2,5 kg/ha vicino alle radici, primavera e autunno', e5e: 'anche kiwi, pero, drupacee, nocciolo, carciofo, frumento',
+    c6: 'preparazione e limiti', nmax: 4, n6: 'vite (botrite): fino a 4 volte',
+    chip6: ['sospensione 24-36 ore prima · terreno almeno 10 °C', 'da solo: altri agrofarmaci a 10 giorni di distanza', 'efficacia variabile con ceppo, ambiente e anno'],
+    s6: 'sotto l\'1% di sostanza organica: con concime fluido organico', s6b: 'suolo secco: leggera irrigazione'
+  };
+  scena('trichoderma', 'Trichoderma (Remedier): due ceppi che tolgono spazio e nutrienti ai funghi dannosi e li attaccano con enzimi; terreno e radici; ferite di potatura e prova di campo; etichetta, preparazione e limiti', [
+    L.prodotto(trico), T.trico_armi(trico), T.trico_suolo(trico), T.trico_ferita(trico), L.etichetta(trico), L.limiti(trico)]);
+
+  // ================================================================ Bacillus thuringiensis kurstaki ABTS-351 (Astrel WDG)
+  var btk = {
+    nome: 'Astrel WDG', comp: 'Bt kurstaki ABTS-351', formtxt: '54% · granuli', altri: '32.000 UI/mg', forma: 'WG',
+    c1: 'Bacillus thuringiensis kurstaki in granuli',
+    chip: ['insetticida biologico larvicida', 'agisce per ingestione (etichetta)', 'IRAC 11A', 'vite, olivo, agrumi, frutteto, orticole'],
+    s1: 'carenza 2 giorni · lepidotteri: tignole, nottue, Plutella',
+    c2: 'la larva deve mangiare la foglia trattata',
+    b1: ['la larva mangia', 'la foglia trattata'], b2: ['si ferma', 'smette di nutrirsi'], b3: ['muore', 'in 24-72 ore'],
+    t2a: 'agisce solo su chi lo mangia (etichetta)', t2b: 'con forte crescita: intervalli più brevi per coprire',
+    c3: 'nell\'intestino: recettori e pori',
+    q: [['si lega', 'ai recettori'], ['oligomero', 'unità unite'], ['poro', 'nella membrana'], ['la cellula', 'muore']],
+    t3a: 'recettori: aminopeptidasi, fosfatasi alcaline,', t3b: 'caderine, trasportatori ABC (rassegna 2025)', t3c: 'ogni ceppo è efficace su pochi lepidotteri',
+    c4: 'quando trattare', w: [['prime larve', 'alla comparsa,', 'mangiano di più'], ['di sera', 'ore più fresche', ''], ['asciutto', 'non se piove', 'entro 6 ore']],
+    t4a: 'ripetere fino al termine della schiusura delle uova', t4b: 'volumi medio-alti e gocce fini (etichetta)',
+    c5: 'sull\'etichetta (vite)', e5a: 'Astrel WDG: 50-100 g/hl', e5b: '500-1000 g/ha · tignoletta, tignola, Eulia', intervallo: '7 giorni', phi: '2 giorni', raccolta: 'grappolo',
+    e5c: 'al massimo 8 trattamenti: 1-4 per generazione', e5d: 'vegetazione asciutta · gocce fini · meglio di sera', e5e: 'non con calce e poltiglia bordolese (alcalini)',
+    c6: 'limiti e resistenza', nmax: 8, n6: 'vite: al massimo 8 trattamenti, 1-4 per generazione',
+    chip6: ['IRAC 11A · resistenza: mutazioni dei recettori', 'molti lepidotteri resistenti ai ceppi commerciali (2023)', 'ogni ceppo colpisce un gruppo ristretto di lepidotteri'],
+    s6: 'carenza 2 giorni anche sugli ortaggi freschi'
+  };
+  scena('bt_kurstaki', 'Bt kurstaki (Astrel WDG): la larva mangia la foglia trattata; la tossina si lega ai recettori dell\'intestino, forma un oligomero e un poro; quando trattare; etichetta (vite), limiti e resistenza', [
+    L.prodotto(btk), T.bt_ingestione(btk), T.bt_intestino(btk), T.bt_quando(btk), L.etichetta(btk), L.limiti(btk)]);
 
   Object.keys(X).forEach(function (k) { H['principi_' + k] = X[k]; });
   H.principi_L = L; H.principi_T = T; H.principi_scena = scena;
