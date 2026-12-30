@@ -28,6 +28,9 @@ gruppi:
   - id: principi
     titolo: "I principi attivi uno per uno"
     breve: "Per ogni principio attivo: dove va nella pianta, quale punto del fungo o dell'insetto colpisce, quando agisce, come si legge l'etichetta e quali limiti ha."
+  - id: nutrienti
+    titolo: "I nutrienti e i concimi"
+    breve: "Calcio, magnesio, boro, azoto e potassio: cosa fanno nella pianta, cosa succede quando mancano e cosa dicono le schede dei concimi Mormino e AIFAR."
 
 # Parole dell'azione dei prodotti (campo "azione" del catalogo), in parole semplici.
 parole:

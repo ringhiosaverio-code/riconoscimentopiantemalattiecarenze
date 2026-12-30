@@ -2,7 +2,7 @@
 + corsi -> app/data/lezioni.json.
 
 Le lezioni (testi, passi, domande, fonti) sono scritte a mano nei file per gruppo (configs/lezioni_piante.yaml,
-lezioni_malattie.yaml, lezioni_insetti.yaml, lezioni_prodotti.yaml, lezioni_rame.yaml); le parti comuni (gruppi dell'elenco, glossario,
+lezioni_malattie.yaml, lezioni_insetti.yaml, lezioni_prodotti.yaml, lezioni_rame.yaml, lezioni_principi.yaml, lezioni_nutrienti.yaml); le parti comuni (gruppi dell'elenco, glossario,
 avvertenza) sono in configs/lezioni_comuni.yaml. I disegni animati sono in app/lezioni_scene*.js: ogni scena ha un numero
 fisso di passi, che qui si controlla. I prodotti vengono dai dati dell'app, senza riscriverli:
 - prodotti Gowan: app/data/catalogo.json (composizione, codici FRAC/IRAC, parole dell'azione, frasi dell'etichetta,
@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "app"
 CFG = ROOT / "configs"
 FILE_LEZIONI = ("lezioni_piante.yaml", "lezioni_malattie.yaml", "lezioni_insetti.yaml", "lezioni_prodotti.yaml",
-                "lezioni_rame.yaml", "lezioni_principi.yaml")
+                "lezioni_rame.yaml", "lezioni_principi.yaml", "lezioni_nutrienti.yaml")
 FORNITORI = ("gowan", "mormino", "aifar")
 NOME_FORNITORE = {"gowan": "Gowan", "mormino": "Mormino", "aifar": "AIFAR"}
 CARENZE = {"carenza_di_ferro": "ferro", "carenza_di_magnesio": "magnesio", "carenza_di_zinco": "zinco",

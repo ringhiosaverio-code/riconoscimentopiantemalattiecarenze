@@ -1009,7 +1009,7 @@
       var s = '';
       c.k.forEach(function (k, i) {
         var x = 8 + (i % 2) * 178, y = 32 + Math.floor(i / 2) * 72;
-        s += rect(x, y, 166, 66, 'fW sN w1', 10) + txt(x + 83, y + 15, k[0], 'tb tm') + txt(x + 83, y + 30, k[1], 'ts tm') + txt(x + 83, y + 43, k[2], 'ts tm') + txt(x + 83, y + 56, k[3], 'ts tm');
+        s += rect(x, y, 166, 66, 'fW sN w1', 10) + txt(x + 83, y + 15, k[0], 'tb tm') + (k[1] ? txt(x + 83, y + 30, k[1], 'ts tm') : '') + (k[2] ? txt(x + 83, y + 43, k[2], 'ts tm') : '') + (k[3] ? txt(x + 83, y + 56, k[3], 'ts tm') : '');
       });
       return X.cap(p, c.cap) + g(p, s + txt(180, 188, c.s, 'ts tm') + (c.s2 ? txt(180, 201, c.s2, 'ts tm') : ''));
     };
@@ -1364,6 +1364,286 @@
   };
   scena('mago', 'Mago (coadiuvante): tensioattivo non ionico; la goccia a perla sulla foglia cerosa; il tensioattivo abbassa la tensione superficiale e distende la goccia; funzioni scritte in etichetta; dose e preparazione della botte; limiti e cautele', [
     L.prodotto(mago), T.goccia_cera(mago.due), T.tensioattivo(mago.tre), T.mago_funzioni(mago.quattro), T.mago_botte(mago.cinque), T.mago_limiti(mago.sei)]);
+
+  // ================================================================ lotto E: zolfo e nutrienti (calcio, magnesio, boro, azoto e potassio)
+  // pezzi comuni: righe di testo centrate, riquadro con un titolo e righe
+  function righe(cx, y, arr, dy, cl) {
+    var s = '';
+    arr.forEach(function (t, i) { if (t) s += txt(cx, y + i * (dy || 13), t, cl || 'ts tm'); });
+    return s;
+  }
+  function chip(x, y, w, t, c) { return rect(x, y, w, 22, c || 'fW sN w1', 11) + txt(N(x + w / 2), y + 15, t, 'ts tm'); }
+  // cristalli di zolfo (rombi gialli)
+  X.zolfoCristalli = function (x, y) {
+    var s = '';
+    [[-20, 10, 0.95], [0, 0, 1.3], [20, 11, 0.9], [-7, 17, 0.7], [10, 19, 0.6]].forEach(function (q) {
+      s += at(q[0], q[1], '<g transform="scale(' + q[2] + ')">' + path('M0,-16 L11,-4 L7,12 L-7,12 L-11,-4Z', 'fY sN w1') + path('M0,-16 L0,12 M-11,-4 L11,-4', 'sN w1 o3 nf') + '</g>');
+    });
+    return at(x, y, s);
+  };
+
+  // ================================================================ zolfo
+  var zolfo = {
+    due: {
+      cap: 'quattro forme dello stesso zolfo',
+      k: [['Stella Scorrevole', 'polvere secca', 'zolfo 98,5%', 'vite 25 kg/ha'], ['Zolfo spruzzabile', 'polvere bagnabile', 'zolfo 91%', 'vite 200-300 g/hl'],
+        ['Liquizol M/Platinum', 'pasta fluida', 'zolfo 49,5% (670 g/L)', 'vite 200-375 ml/hl'], ['Sulfurene', 'polvere secca con bentonite', 'zolfo 35%', 'vite 25-30 kg/ha']],
+      s: 'dosi per la vite dall\'etichetta: cambia la forma, non lo zolfo'
+    },
+    quattro: {
+      cap: 'cosa colpisce, secondo l\'etichetta',
+      k: [['Oidi', 'bersaglio indicato', 'in tutte le schede', 'vite, pomacee, drupacee'], ['Eriofidi', 'erinosi e acariosi della vite', 'nocciolo e pomodoro', 'azione collaterale'],
+        ['Ticchiolatura e ruggine', 'pomacee, nespolo, drupacee', 'azione collaterale', 'Sulfurene: contenimento'], ['Muffa grigia dell\'uva', 'solo Sulfurene:', 'azione essiccante', 'sulla muffa grigia']],
+      s: 'melo biologico (2016): mono- o bicarbonato di potassio + zolfo bagnabile',
+      s2: 'il miglior controllo di ticchiolatura e oidio, con qualche eccezione'
+    }
+  };
+  scena('zolfo', 'Zolfo: il fungicida più antico; quattro forme Mormino (polvere secca, polvere bagnabile, pasta fluida, polvere con bentonite); multisito di contatto che copre la foglia; oidi ed eriofidi; acari utili: gli studi non concordano; zolfo e rame, zolfo e propiconazolo', [
+    function (p) {
+      var o = X.cap(p, 'zolfo elementare: il fungicida più antico');
+      o += g(p, X.zolfoCristalli(62, 98) + txt(62, 138, 'zolfo elementare', 'tb tm') + txt(62, 152, 'ingrediente comune', 'ts tm') +
+        ['rassegna del 2004: fungicida più antico', 'spettro d\'azione e tossicità riesaminati', 'ipotesi sul modo d\'azione, in breve', 'alcune piante lo producono per difesa'].map(function (t, j) { return chip(128, 36 + j * 28, 216, t); }).join('') +
+        txt(180, 204, 'Mormino lo offre in quattro forme (passo 2)', 'ts tm'));
+      return o;
+    },
+    L.confronto(zolfo.due),
+    function (p) {
+      var s = H.fogliaSezione(106, 58), i;
+      s += rect(34, 100, 172, 6, 'fY o8', 3);
+      for (i = 0; i < 17; i++) s += puntino(40 + i * 10, 98 + (i % 2) * 2, 'fY', 2.4);
+      s += txt(120, 44, 'dove copre: la spora si ferma', 'ts tm') + spora(96, 68) + arrow(96, 76, 96, 90, 'N') + croce(96, 92, 5) +
+        txt(280, 44, 'dove manca: la spora entra', 'ts tm') + spora(280, 68) + arrow(280, 76, 280, 112, 'K') + puntino(280, 124, 'fK', 3.4);
+      return X.cap(p, 'come difende: un velo che copre la foglia') + g(p, s + txt(180, 182, 'FRAC M02: multisito di contatto, come il rame', 'tb tm') +
+        txt(180, 196, 'irroratore a dose variabile (2022): non basta la stessa miscela', 'ts tm') + txt(180, 209, 'conta la quantità di zolfo che arriva sulla foglia', 'ts tm'));
+    },
+    L.confronto(zolfo.quattro),
+    function (p) {
+      var s = P3(0, txt(62, 62, 'Laboratorio', 'tb tm') + txt(62, 74, 'predatore (2009)', 'ts tm') + X.acaro(30, 92, 'fL', 1.1) + spunta(66, 94) + txt(62, 112, 'adulti: non tossici', 'ts tm') +
+        X.acaro(30, 128, 'fL', 0.6) + croce(66, 128, 5) + txt(62, 146, 'larve: molto tossiche', 'ts tm'));
+      s += P3(1, txt(180, 62, 'Vigneto', 'tb tm') + txt(180, 74, 'zolfo ripetuto, 2005', 'ts tm') + X.acaro(148, 92, 'fK', 1.1) + arrow(176, 84, 176, 102, 'K') + txt(180, 114, 'ragnetti: calano', 'ts tm') +
+        X.acaro(148, 130, 'fL', 1.1) + arrow(176, 122, 176, 140, 'K') + txt(180, 152, 'predatori: calano', 'ts tm'));
+      s += P3(2, txt(298, 62, 'Fragola', 'tb tm') + txt(298, 74, 'laboratorio 2012', 'ts tm') + X.acaro(266, 94, 'fK', 1.1) + arrow(294, 86, 294, 104, 'K') + txt(298, 116, 'uova: meno, per poco', 'ts tm') +
+        X.acaro(266, 130, 'fL', 1.1) + spunta(298, 132) + txt(298, 148, 'predatore:', 'ts tm') + txt(298, 158, 'nessun effetto', 'ts tm'));
+      return X.cap(p, 'acari utili: gli studi non concordano') + g(p, s + txt(180, 180, 'risultati diversi: studio, prodotto e stadio contano', 'ts tm') + txt(180, 194, 'adulti e larve reagiscono in modo diverso', 'ts tm'));
+    },
+    function (p) {
+      var s = P2(0, txt(91, 62, 'Zolfo + rame', 'tb tm') + circ(26, 60, 8, 'fO') + circ(156, 60, 8, 'fY') + txt(26, 63, 'Cu', 'ts tm') + txt(156, 64, 'S', 'tb tm') +
+        righe(91, 82, ['Cuprizol e Cuthiol', 'rame 20% (ossicloruro) + zolfo', 'pasta fluida · FRAC M01 + M02'], 13) +
+        righe(91, 126, ['Zolfo ventilato Stella Ramato', 'zolfo 95-97% + rame 0,5-0,8%'], 13));
+      s += P2(1, txt(269, 62, 'Zolfo + triazolo', 'tb tm') + righe(269, 84, ['monilia del pesco resistente', 'al propiconazolo (2008):', 'frutti staccati, in laboratorio', 'la miscela con zolfo ha dato', 'il miglior controllo'], 13) +
+        spunta(269, 160));
+      return X.cap(p, 'zolfo e rame, zolfo e altri prodotti') + g(p, s + txt(180, 184, 'etichette: Cuprizol e Cuthiol, malattie sensibili al rame e oidi;', 'ts tm') +
+        txt(180, 198, 'Stella Ramato, oidio e peronospora della vite', 'ts tm'));
+    }]);
+
+  // ================================================================ calcio (FitoFood Ca, Calcio Azoto Plus, Magnocal)
+  var calcio = {
+    sei: {
+      cap: 'i prodotti Mormino e AIFAR con calcio',
+      k: [['FitoFood Ca', 'Mormino', 'CaO 15%', 'azoto 10%'], ['Calcio Azoto Plus', 'Mormino', 'CaO 17%', 'azoto nitrico 11%'],
+        ['Magnocal', 'AIFAR', 'calcio e magnesio', 'con microelementi'], ['Prima l\'analisi', 'dosi, epoche, modo:', 'quelli del produttore', 'piano di concimazione']],
+      s: 'Magnocal: indicato per spaccature dei frutti e marciume apicale',
+      s2: 'le prove citate usano cloruro e nitrato di calcio, non questi prodotti'
+    }
+  };
+  scena('calcio', 'Calcio: collega le pectine delle pareti e stabilizza le membrane; sale con l\'acqua della traspirazione e ai frutti ne arriva poco; marciume apicale e butteratura amara; non è solo questione di calcio; spruzzi su fragola e guava; i prodotti Mormino e AIFAR', [
+    function (p) {
+      var cat1 = 'M49,86 q14,-12 28,0 t28,0 t28,0', cat2 = 'M49,124 q14,-12 28,0 t28,0 t28,0';
+      var s = P2(0, txt(91, 62, 'Pareti', 'tb tm') + path(cat1, 'sA w3 nf') + path(cat2, 'sA w3 nf') + puntino(63, 105, 'fP', 4) + puntino(91, 105, 'fP', 4) + puntino(119, 105, 'fP', 4) +
+        line(63, 88, 63, 120, 'sP w1') + line(91, 88, 91, 120, 'sP w1') + line(119, 88, 119, 120, 'sP w1') + righe(91, 142, ['il calcio collega le pectine', 'e irrigidisce la parete'], 12));
+      s += P2(1, txt(269, 62, 'Membrane e segnali', 'tb tm') + rect(204, 84, 130, 24, 'fW sN w1', 8) + [218, 232, 246, 260, 274, 288, 302, 316].map(function (x) { return mattone(x, 92, 'fY'); }).join('') +
+        puntino(222, 120, 'fP', 4) + puntino(252, 122, 'fP', 4) + puntino(284, 120, 'fP', 4) + righe(269, 142, ['stabilizza le membrane', 'ed è un segnale per la cellula'], 12));
+      return X.cap(p, 'a cosa serve il calcio') + g(p, s + txt(180, 184, 'rassegna 2016: pareti e membrane', 'ts tm') + txt(180, 198, 'rassegna 2026: sviluppo, stress e qualità del frutto', 'ts tm'));
+    },
+    function (p) {
+      var s = H.radici(100, 172, 1) + rect(97, 66, 6, 106, 'fL2', 2) + H.fogliaTop(100, 92, 52, 'fL', -38) + H.fogliaTop(100, 112, 48, 'fL', -142) + line(103, 134, 142, 126, 'sL2 w2') + circ(150, 124, 11, 'fK') +
+        puntino(96, 160, 'fP', 3.4) + puntino(96, 136, 'fP', 3.4) + puntino(96, 112, 'fP', 3.4) + puntino(96, 88, 'fP', 3.4) + arrow(90, 160, 90, 84, 'P') +
+        path('M74,60 q4,-6 0,-12 M84,56 q4,-6 0,-12 M118,60 q4,-6 0,-12', 'sP w1 nf') + arrow(108, 132, 134, 127, 'P');
+      s += rect(176, 48, 172, 24, 'fW sN w1', 10) + puntino(190, 60, 'fP', 4) + txt(200, 64, 'xilema: acqua e calcio salgono', 'ts') +
+        rect(176, 78, 172, 36, 'fW sN w1', 10) + txt(262, 92, 'foglie: traspirano molto', 'ts tm') + txt(262, 106, 'ricevono molto calcio', 'ts tm') +
+        rect(176, 120, 172, 36, 'fW sN w1', 10) + txt(262, 134, 'frutto: traspira poco', 'ts tm') + txt(262, 148, 'riceve poco calcio', 'ts tm') +
+        rect(176, 162, 172, 24, 'fW sN w1', 10) + croce(190, 174, 5) + txt(200, 178, 'floema: il calcio non scende', 'ts');
+      return X.cap(p, 'il calcio sale con l\'acqua della traspirazione') + g(p, s);
+    },
+    function (p) {
+      var s = P3(0, txt(62, 62, 'Pomodoro', 'tb tm') + circ(62, 100, 22, 'fK') + path('M50,114 q12,12 24,0 q-12,-8 -24,0Z', 'fN o6') + righe(62, 140, ['marciume apicale', 'sull\'apice del frutto'], 12));
+      s += P3(1, txt(180, 62, 'Mela', 'tb tm') + circ(180, 100, 22, 'fL3') + circ(170, 92, 3, 'fA') + circ(182, 88, 3, 'fA') + circ(190, 98, 3, 'fA') + circ(174, 104, 3, 'fA') + circ(184, 110, 3, 'fA') +
+        righe(180, 140, ['butteratura amara', 'macchie suberose'], 12));
+      s += P3(2, txt(298, 62, 'Nel frutto', 'tb tm') + rect(272, 82, 52, 38, 'fW sN w1 tratti', 10) + goccia(262, 96, 'fP') + goccia(334, 108, 'fP') + puntino(284, 96, 'fP', 3) + puntino(312, 108, 'fP', 3) +
+        righe(298, 140, ['membrane permeabili', 'pareti irregolari'], 12));
+      return X.cap(p, 'quando il frutto ne ha poco') + g(p, s + txt(180, 180, 'poco calcio nel frutto (rassegna 2016); pomodoro, studio 2014:', 'ts tm') +
+        txt(180, 194, 'acido abscissico: più linfa e calcio nel frutto, niente marciume', 'ts tm'));
+    },
+    function (p) {
+      var s = circ(180, 106, 20, 'fL3') + txt(180, 110, 'frutto', 'ts tm'), i, y;
+      var sx = ['calcio nel frutto', 'minerali squilibrati', 'auxine e gibberelline'], dx = ['funzione dello xilema', 'stress abiotici', 'carico di frutti, vigore'];
+      for (i = 0; i < 3; i++) {
+        y = 46 + i * 42;
+        s += chip(10, y, 132, sx[i]) + line(142, y + 11, 162, 100 + (i - 1) * 6, 'sN w1') + chip(218, y, 132, dx[i]) + line(218, y + 11, 198, 100 + (i - 1) * 6, 'sN w1');
+      }
+      return X.cap(p, 'non è solo questione di calcio') + g(p, s + txt(180, 184, 'rassegna 2024: il legame con il calcio non è sempre chiaro', 'ts tm') +
+        txt(180, 198, 'nutrizione, carico di frutti e vigore: il contributo più importante', 'ts tm'));
+    },
+    function (p) {
+      var fr = circ(54, 92, 18, 'fK') + [[46, 84], [60, 88], [50, 98], [62, 100], [56, 80]].map(function (q) { return puntino(q[0], q[1], 'fY', 1.4); }).join('');
+      var s = P2(0, txt(91, 62, 'Fragola (2025)', 'tb tm') + fr + goccia(98, 80, 'fP') + goccia(112, 90, 'fP') + goccia(104, 102, 'fP') + righe(91, 132, ['lo xilema del frutto in sviluppo', 'non funziona bene: il calcio', 'si alza solo con gli spruzzi'], 12));
+      s += P2(1, txt(269, 62, 'Guava (2026)', 'tb tm') + circ(236, 92, 18, 'fL3') + path('M228,82 l8,8 l-3,8', 'sK w1 nf') + goccia(276, 80, 'fP') + goccia(290, 90, 'fP') + goccia(282, 102, 'fP') +
+        righe(269, 124, ['spruzzi fogliari di K e Ca:', 'più resa e qualità; con nitrato', 'di K meno caduta dei frutti', 'e meno spaccature'], 12));
+      return X.cap(p, 'spruzzi sul frutto: fragola e guava') + g(p, s + txt(180, 184, 'fragola: assorbimento alto con cloruro e nitrato di calcio', 'ts tm') +
+        txt(180, 198, 'cresce con tensioattivi, temperatura e umidità', 'ts tm'));
+    },
+    L.confronto(calcio.sei)]);
+
+  // ================================================================ magnesio (Mg Act+, Ferro Magnesio, Magnesio chelato)
+  var magnesio = {
+    cinque: {
+      cap: 'i prodotti Mormino e AIFAR con magnesio',
+      k: [['Mg Act+', 'Mormino', 'MgO 15% con ferro,', 'manganese 0,5%, zinco 0,5%'], ['Ferro Magnesio', 'Mormino', 'ferro 10% (in parte EDTA)', 'MgO 3%'],
+        ['Magnesio chelato', 'AIFAR', 'magnesio chelato'], ['Magnocal', 'AIFAR', 'calcio e magnesio', 'con microelementi']],
+      s: 'in etichetta il magnesio è scritto come MgO (ossido di magnesio)',
+      s2: 'dosi, epoche e modo: quelli del produttore'
+    }
+  };
+  scena('magnesio', 'Magnesio: clorofilla, oltre 300 enzimi e zuccheri; quando manca clorosi e amido; perché manca nei suoli; spruzzi di solfato di magnesio sul pesco; i prodotti Mormino e AIFAR; analisi, piano di concimazione, etichetta', [
+    function (p) {
+      var s = P3(0, txt(62, 62, 'Clorofilla', 'tb tm') + H.fogliaTop(30, 104, 64, 'fL', -20) + righe(62, 132, ['serve a fare', 'la clorofilla'], 12));
+      s += P3(1, txt(180, 62, 'Enzimi', 'tb tm') + X.enzima(160, 90, false) + X.enzima(198, 100, false) + X.enzima(168, 116, false) + righe(180, 140, ['oltre 300 enzimi', 'dipendono da lui'], 12));
+      s += P3(2, txt(298, 62, 'Zuccheri', 'tb tm') + ingranaggio(298, 84, 12, 'fL') + puntino(272, 104, 'fY', 3.2) + puntino(284, 110, 'fY', 3.2) + puntino(312, 108, 'fY', 3.2) +
+        righe(298, 130, ['produzione,', 'trasporto e uso', 'degli zuccheri'], 12));
+      return X.cap(p, 'a cosa serve il magnesio') + g(p, s + txt(180, 180, 'il secondo catione più abbondante nelle cellule viventi (2015)', 'ts tm') +
+        txt(180, 194, 'rassegna 2022: anche attivazione degli enzimi e sintesi delle proteine', 'ts tm'));
+    },
+    function (p) {
+      var s = P2(0, txt(91, 62, 'Con magnesio', 'tb tm') + H.fogliaTop(46, 108, 90, 'fL', -18) + righe(91, 140, ['foglia verde', 'fotosintesi regolare'], 12));
+      s += P2(1, txt(269, 62, 'Con poco magnesio', 'tb tm') + H.fogliaTop(224, 108, 90, 'fY', -18) + circ(256, 98, 3, 'fW sN w1') + circ(272, 94, 3, 'fW sN w1') + circ(288, 90, 3, 'fW sN w1') + circ(264, 104, 3, 'fW sN w1') +
+        righe(269, 140, ['clorosi e amido accumulato', 'meno fotosintesi'], 12));
+      return X.cap(p, 'quando manca: clorosi e amido') + g(p, s + txt(180, 184, 'calano la fotosintesi e la biomassa (rassegna 2015)', 'ts tm') +
+        txt(180, 198, 'l\'ingiallimento ha molte cause: conferma con l\'analisi', 'ts tm'));
+    },
+    function (p) {
+      var s = rect(14, 96, 150, 86, 'fA o3', 6), i;
+      for (i = 0; i < 5; i++) s += goccia(34 + i * 28, 62 + (i % 2) * 6, 'fP') + arrow(34 + i * 28, 78 + (i % 2) * 6, 34 + i * 28, 104, 'P');
+      for (i = 0; i < 6; i++) s += puntino(28 + (i % 3) * 44, 114 + Math.floor(i / 3) * 24, 'fO', 4) + (i < 3 ? arrow(44 + i * 44, 110, 44 + i * 44, 150, 'O') : '');
+      s += txt(89, 196, 'suolo: Mg scambiabile', 'ts tm') + chip(178, 50, 170, 'intensive, senza reintegro') + chip(178, 80, 170, 'suolo che si acidifica') + chip(178, 110, 170, 'dilavamento del magnesio');
+      return X.cap(p, 'perché il magnesio manca nei suoli') + g(p, s + righe(264, 154, ['in Cina circa il 55% dei suoli', 'coltivati è carente (2022);', 'ogni unità di pH in meno,', 'Mg scambiabile circa 2 volte meno'], 12));
+    },
+    function (p) {
+      var s = P2(0, txt(91, 62, 'Foglie', 'tb tm') + txt(91, 74, 'solfato di Mg allo 0,3%', 'ts tm') + H.fogliaTop(52, 118, 76, 'fL', -22) + arrow(70, 108, 70, 88, 'O') + arrow(112, 104, 112, 86, 'O') +
+        righe(91, 136, ['più clorofilla', 'più magnesio fogliare'], 12));
+      s += P2(1, txt(269, 62, 'Frutti', 'tb tm') + txt(269, 74, 'con la stessa dose', 'ts tm') + circ(236, 100, 14, 'fO') + circ(296, 102, 11, 'fO') +
+        righe(269, 128, ['più zuccheri solubili', 'più vitamina C', 'più capacità antiossidante'], 12));
+      return X.cap(p, 'spruzzi sulle foglie: il pesco') + g(p, s + txt(180, 184, 'spruzzi durante lo sviluppo dei frutti: 0,1 · 0,2 · 0,3%', 'ts tm') + txt(180, 198, 'studio 2026: gli effetti maggiori con la dose più alta', 'ts tm'));
+    },
+    L.confronto(magnesio.cinque),
+    function (p) {
+      var t = [['sintomo', 'dove compare?', 'foglie vecchie', 'o giovani'], ['analisi', 'terreno o foglie,', 'come chiede il', 'Disciplinare'], ['piano', 'di concimazione', 'aziendale', ''], ['prodotto', 'dosi, epoche,', 'modo: scheda', 'del produttore']], s = '', i, cx;
+      for (i = 0; i < 4; i++) {
+        cx = 48 + i * 88;
+        s += P4(i, H.numero(cx, 66, i + 1) + txt(cx, 92, t[i][0], 'tb tm') + righe(cx, 108, [t[i][1], t[i][2], t[i][3]], 13)) + (i < 3 ? arrow(cx + 34, 66, cx + 52, 66, 'N') : '');
+      }
+      return X.cap(p, 'quando usarlo e come confermare') + g(p, s + txt(180, 184, 'rassegna 2021: il magnesio è stato a lungo dimenticato', 'ts tm') + txt(180, 198, 'nella concimazione: prima si conferma la carenza', 'ts tm'));
+    }]);
+
+  // ================================================================ boro e microelementi (Fito Food B10, Micral, Mg Act+)
+  var boro = {
+    sei: {
+      cap: 'i prodotti Mormino e AIFAR con boro e microelementi',
+      k: [['Fito Food B10', 'Mormino', 'boro 10%', 'se l\'analisi indica boro'], ['Micral', 'AIFAR', 'B, Cu, Fe, Mn, Mo, Zn', 'via fogliare, dopo l\'analisi'],
+        ['Mg Act+', 'Mormino', 'MgO 15% con ferro,', 'manganese 0,5%, zinco 0,5%'], ['Prima l\'analisi', 'il sintomo da solo', 'non basta', '(Disciplinare)']],
+      s: 'Micral: solo dopo l\'analisi fogliare (scheda AIFAR)',
+      s2: 'dosi, epoche e modo: quelli del produttore'
+    }
+  };
+  scena('boro_microelementi', 'Boro e microelementi: acido borico, pareti e membrane; punti di crescita fermi e organi deformati; margine stretto tra carenza ed eccesso; olivo e nocciolo; la calcitazione può provocare carenza di boro; i prodotti Mormino e AIFAR', [
+    function (p) {
+      var s = P2(0, txt(91, 62, 'La radice assorbe', 'tb tm') + H.radici(91, 78, 1) + puntino(58, 104, 'fP', 3.4) + puntino(74, 118, 'fP', 3.4) + puntino(110, 120, 'fP', 3.4) + puntino(126, 106, 'fP', 3.4) +
+        arrow(91, 114, 91, 90, 'P') + righe(91, 138, ['soprattutto come', 'acido borico'], 12));
+      s += P2(1, txt(269, 62, 'Pareti e membrane', 'tb tm') + path('M200,88 q14,-10 28,0 t28,0 t28,0 t28,0', 'sA w3 nf') + path('M200,118 q14,-10 28,0 t28,0 t28,0 t28,0', 'sA w3 nf') +
+        [228, 256, 284].map(function (x) { return line(x, 90, x, 116, 'sO w1') + circ(x, 103, 7, 'fO') + txt(x, 106, 'B', 'ts tm'); }).join('') +
+        righe(269, 138, ['stabilizza molecole con gruppi', 'cis-diolo: struttura e funzioni', 'di pareti e membrane'], 12));
+      return X.cap(p, 'boro: poco, ma indispensabile') + g(p, s + txt(180, 184, 'rassegna 2020: partecipa al trasporto di ioni,', 'ts tm') + txt(180, 198, 'metaboliti e ormoni attraverso le membrane', 'ts tm'));
+    },
+    function (p) {
+      var s = H.radici(80, 156, 1) + H.pianta(80, 156, 2.4, '') + circ(80, 98, 9, 'nf sK w2') + circ(58, 120, 8, 'nf sK w2') + circ(80, 182, 9, 'nf sK w2');
+      s += rect(168, 44, 180, 62, 'fW sN w1', 10) + txt(258, 62, 'punti di crescita fermi', 'tb tm') + txt(258, 78, 'apici delle radici, gemme,', 'ts tm') + txt(258, 91, 'fiori, foglie giovani', 'ts tm');
+      s += rect(168, 114, 180, 62, 'fW sN w1', 10) + txt(258, 132, 'organi deformati', 'tb tm') + txt(258, 148, 'radici, germogli,', 'ts tm') + txt(258, 161, 'foglie e frutti', 'ts tm');
+      return X.cap(p, 'dove si vede la carenza di boro') + g(p, s + txt(258, 192, 'il boro si sposta poco:', 'ts tm') + txt(258, 204, 'il sintomo sta sulle parti giovani', 'ts tm'));
+    },
+    function (p) {
+      var s = '', zone = function (x, w, c, t) { return rect(x, 0, w, 18, c) + (t ? txt(N(x + w / 2), 13, t, 'ts tm') : ''); };
+      s += txt(8, 84, 'coltura A', 'ts') + at(0, 72, zone(64, 60, 'fK o6', 'carenza') + zone(124, 26, 'fL', 'ok') + zone(150, 194, 'fK o6', 'eccesso'));
+      s += txt(8, 128, 'coltura B', 'ts') + at(0, 116, zone(64, 150, 'fK o6', 'carenza') + zone(214, 26, 'fL', 'ok') + zone(240, 104, 'fK o6', 'eccesso'));
+      s += line(180, 62, 180, 142, 'sN w2 tratti') + txt(180, 54, 'stesso livello di boro', 'tb tm');
+      return X.cap(p, 'il margine tra carenza ed eccesso è stretto') + g(p, s + txt(180, 164, 'schema: le zone non sono in scala', 'ts tm') +
+        txt(180, 180, 'il boro che manca a una coltura può essere eccessivo per un\'altra', 'ts tm') + txt(180, 194, 'per questo le schede chiedono l\'analisi (rassegna 2020)', 'ts tm'));
+    },
+    function (p) {
+      var s = P2(0, txt(91, 62, 'Olivo (2012)', 'tb tm') + H.oliva(60, 90, 'fI', 1.4) + H.oliva(76, 98, 'fI', 1.4) + H.fiore(104, 88, 7) + H.fiore(120, 100, 6) +
+        righe(91, 122, ['boro sulle foglie una', 'settimana prima della fioritura:', 'più allegagione in Frantoio', 'e Casaliva, non in Leccino'], 12));
+      s += P2(1, txt(269, 62, 'Nocciolo (2021)', 'tb tm') + circ(244, 92, 11, 'fA') + circ(268, 98, 11, 'fA') + circ(292, 90, 11, 'fA') +
+        righe(269, 122, ['Tonda di Giffoni, Cile: boro', 'e zinco, rapporto seme/noce', 'migliore e meno noci vuote;', 'meglio a fine primavera'], 12));
+      return X.cap(p, 'fioritura e frutti: olivo e nocciolo') + g(p, s + txt(180, 184, 'olivo: migliorata anche la germinazione del polline in vitro', 'ts tm') +
+        txt(180, 198, 'nocciolo: applicazioni anticipate, produzione irregolare', 'ts tm'));
+    },
+    function (p) {
+      var vaso = function (x, y) { return path('M' + (x - 22) + ',' + y + ' L' + (x + 22) + ',' + y + ' L' + (x + 16) + ',' + (y + 26) + ' L' + (x - 16) + ',' + (y + 26) + ' Z', 'fA sN w1') + rect(x - 24, y - 4, 48, 6, 'fG sN w1', 2); };
+      var s = P2(0, txt(91, 62, 'Senza calce', 'tb tm') + H.pianta(91, 112, 1.2, '') + vaso(91, 112) + txt(91, 154, 'pH acido del suolo', 'ts tm'));
+      s += P2(1, txt(269, 62, 'Con calce', 'tb tm') + H.pianta(269, 112, 0.8, '') + vaso(269, 112) + croce(312, 96, 7) + txt(269, 154, 'pH oltre 7: forte carenza di boro', 'ts tm'));
+      return X.cap(p, 'calce e pH: attenti al boro') + g(p, s + txt(180, 186, 'giovani olivi in vaso, suoli sabbiosi poveri di boro (2023)', 'ts tm') +
+        txt(180, 200, 'calce moderata, e il boro dopo la calcitazione', 'ts tm'));
+    },
+    L.confronto(boro.sei)]);
+
+  // ================================================================ azoto e potassio (Ferti M N30, Nithiol, Leafkal, Best 15-5-30)
+  var azo = {
+    due: {
+      cap: 'le forme dell\'azoto in etichetta',
+      k: [['Ferti M N30', 'Mormino', 'azoto 30%', 'nitrico, ammoniacale, ureico'], ['Nithiol', 'Mormino', 'azoto ureico 15,3%', 'e zolfo'],
+        ['Best 15-5-30', 'AIFAR', 'NPK 15-5-30', 'ricco di potassio'], ['Etichetta e scheda', 'forme dell\'azoto: etichetta;', 'in ogni coltura: scheda', 'del produttore']],
+      s: 'come si comportano in ogni coltura: scheda del produttore'
+    }
+  };
+  scena('azoto_potassio', 'Azoto: proteine, acidi nucleici e pigmenti; le forme dell\'azoto in etichetta; urea con amminoacidi sulle foglie dell\'uva Greco a invaiatura piena; potassio: processi e risposte agli stress; potassio e zuccheri nell\'arancio e nella vite; i prodotti Mormino e AIFAR', [
+    function (p) {
+      var s = P3(0, txt(62, 62, 'Proteine', 'tb tm') + [0, 1, 2, 3, 4].map(function (i) { return circ(30 + i * 15, 98 + (i % 2) * 8, 7, 'fI'); }).join('') + righe(62, 132, ['costruisce le', 'proteine'], 12));
+      s += P3(1, txt(180, 62, 'Acidi nucleici', 'tb tm') + path('M148,98 q10,-14 20,0 t20,0 t20,0', 'sT w2 nf') + path('M148,98 q10,14 20,0 t20,0 t20,0', 'sI w2 nf') +
+        [158, 178, 198, 208].map(function (x) { return line(x, 90, x, 106, 'sN w1'); }).join('') + righe(180, 132, ['e gli acidi', 'nucleici'], 12));
+      s += P3(2, txt(298, 62, 'Pigmenti', 'tb tm') + circ(274, 98, 9, 'fL') + circ(298, 92, 9, 'fY') + circ(320, 100, 9, 'fO') + righe(298, 132, ['e i pigmenti', 'vegetali'], 12));
+      return X.cap(p, 'azoto: proteine, acidi nucleici, pigmenti') + g(p, s + txt(180, 180, 'dopo carbonio, ossigeno e idrogeno è l\'elemento più richiesto (2024)', 'ts tm') +
+        txt(180, 194, 'se manca: radici diverse e segnali a lunga distanza nel floema', 'ts tm'));
+    },
+    L.confronto(azo.due),
+    function (p) {
+      var s = P3(0, txt(62, 62, 'Inizio', 'tb tm') + txt(62, 74, 'invaiatura', 'ts tm') + H.grappolo(62, 94, 1.3, 'fL3') + croce(62, 134, 6) + txt(62, 152, 'inefficace', 'ts tm'));
+      s += P3(1, txt(180, 62, 'Piena', 'tb tm') + txt(180, 74, 'invaiatura', 'ts tm') + H.grappolo(180, 94, 1.3, 'fS') + spunta(180, 130) + righe(180, 144, ['più azoto assimilabile', 'dai lieviti'], 12));
+      s += P3(2, txt(298, 62, 'Dopo', 'tb tm') + txt(298, 74, 'l\'invaiatura', 'ts tm') + H.grappolo(298, 94, 1.3, 'fS') + croce(298, 134, 6) + txt(298, 152, 'inefficace', 'ts tm'));
+      return X.cap(p, 'urea sulle foglie: l\'uva Greco') + g(p, s + txt(180, 180, 'urea con amminoacidi, a basse dosi, sulle foglie (2020)', 'ts tm') + txt(180, 194, 'zuccheri, acidità e pH non sono cambiati', 'ts tm'));
+    },
+    function (p) {
+      var s = circ(180, 104, 22, 'fY') + txt(180, 110, 'K', 'tb tm'), i, y, sx = ['malattie', 'parassiti', 'siccità'], dx = ['salinità', 'freddo e gelo', 'ristagno idrico'];
+      for (i = 0; i < 3; i++) {
+        y = 44 + i * 42;
+        s += chip(14, y, 120, sx[i]) + line(134, y + 11, 160, 100 + (i - 1) * 8, 'sN w1') + chip(226, y, 120, dx[i]) + line(226, y + 11, 200, 100 + (i - 1) * 8, 'sN w1');
+      }
+      return X.cap(p, 'il potassio: processi e risposte agli stress') + g(p, s + txt(180, 184, 'rassegna 2013: aiuta a sopravvivere a stress biotici e abiotici', 'ts tm') +
+        txt(180, 198, 'e influenza la maggior parte dei processi della pianta', 'ts tm'));
+    },
+    function (p) {
+      var s = P2(0, txt(91, 62, 'Arancio (2024)', 'tb tm') + H.fogliaTop(24, 100, 52, 'fL', -15) + puntino(86, 94, 'fY', 3) + puntino(98, 96, 'fY', 3) + arrow(80, 100, 112, 100, 'Y') + circ(134, 100, 15, 'fO') +
+        righe(91, 128, ['potassio nel frutto, 1,5% circa:', 'più saccarosio dalle foglie', 'al frutto: più zuccheri'], 12));
+      s += P2(1, txt(269, 62, 'Vite (2020)', 'tb tm') + H.grappolo(269, 90, 1.5, 'fS') + righe(269, 128, ['influenza crescita, acini,', 'mosto e vino; negli acini', 'è aumentato nei decenni'], 12));
+      return X.cap(p, 'potassio e zuccheri: arancio e vite') + g(p, s + txt(180, 184, 'arancio: più saccarosio al frutto; vite: qualità di mosto e vino', 'ts tm') +
+        txt(180, 198, 'prove in condizioni sperimentali, non sui prodotti Mormino e AIFAR', 'ts tm'));
+    },
+    function (p) {
+      var t = [['Ferti M N30', 'Mormino', 'azoto 30%', 'nitrico,', 'ammoniacale,', 'ureico'], ['Nithiol', 'Mormino', 'azoto ureico', '15,3%', 'e zolfo', ''], ['Leafkal', 'AIFAR', 'sali potassici', 'complessati,', 'via fogliare', ''], ['Best 15-5-30', 'AIFAR', 'NPK 15-5-30', 'ricco di', 'potassio', '']], s = '', i, cx;
+      for (i = 0; i < 4; i++) {
+        cx = 48 + i * 88;
+        s += P4(i, txt(cx, 62, t[i][0], 'tb tm') + txt(cx, 76, t[i][1], 'ts tm') + righe(cx, 100, [t[i][2], t[i][3], t[i][4], t[i][5]], 13));
+      }
+      return X.cap(p, 'i prodotti Mormino e AIFAR con azoto e potassio') + g(p, s + txt(180, 184, 'prove su urea con amminoacidi e potassio, non su questi prodotti', 'ts tm') +
+        txt(180, 198, 'azoto applicato spesso: falde ed eutrofizzazione (2024)', 'ts tm'));
+    }]);
 
   Object.keys(X).forEach(function (k) { H['principi_' + k] = X[k]; });
   H.principi_L = L; H.principi_T = T; H.principi_scena = scena;

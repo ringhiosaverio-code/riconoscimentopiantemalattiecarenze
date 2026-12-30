@@ -1059,3 +1059,55 @@ lezioni:
         opzioni: ["No: usano altri coadiuvanti e spiegano il meccanismo", "Sì, solo Mago", "Sì, e provano che dimezza ogni dose"]
         giusta: 0
         perche: "Gli studi citati usano organosilicone, oli e altri tensioattivi: servono a capire come funziona un coadiuvante, non misurano Mago."
+
+  - id: zolfo
+    gruppo: principi
+    scena: zolfo
+    titolo: "Zolfo: lo scudo contro l'oidio, in quattro forme"
+    breve: "Lo zolfo è il fungicida più antico. Mormino lo propone in polvere secca, polvere bagnabile, pasta fluida e polvere con bentonite: protegge la foglia per contatto (FRAC M02), soprattutto contro gli oidi."
+    chiavi: [zolfo, zolfo elementare, zolfo bagnabile, zolfo ventilato, zolfo spruzzabile, liquizol, liquizol m, sulfurene, stella scorrevole, stella ramato, cuprizol, cuthiol, mormino, frac m02, multisito, contatto, oidio, oidi, mal bianco, erinosi, acariosi, eriofidi, ticchiolatura, ruggine, muffa grigia, bentonite, polvere secca, polvere bagnabile, pasta fluida, impolverare, vite, pomacee, drupacee, nocciolo, pomodoro, fragola, acari utili, acari predatori, fitoseidi, propiconazolo]
+    passi:
+      - {titolo: "Il fungicida più antico", testo: "Lo zolfo elementare è il fungicida più antico usato dall'uomo, scrive una rassegna del 2004. La rassegna ne riesamina lo spettro d'azione e la tossicità per i funghi, riassume in breve la storia del suo uso e le ipotesi su come agisce, e ricorda che alcune piante di famiglie diverse producono zolfo elementare, in punti precisi, come parte della difesa attiva contro i patogeni vascolari."}
+      - {titolo: "Quattro forme, quattro modi d'uso", testo: "Mormino propone lo zolfo in quattro forme. Zolfo ventilato Stella Scorrevole: polvere secca, zolfo 98,5%. Zolfo spruzzabile: polvere bagnabile, zolfo 91%. Liquizol M/Platinum: pasta fluida, zolfo 49,5% (670 g/L). Sulfurene: polvere secca da impolverare, zolfo 35% con bentonite. Cambiano la concentrazione e il modo di distribuirlo; il principio attivo è lo stesso."}
+      - {titolo: "Come difende: un velo che copre", testo: "Lo zolfo ha codice FRAC M02: è un multisito di contatto, come il rame. Protegge dove arriva: conta la copertura, e dove il prodotto manca la spora non trova ostacoli. Una prova su vite del 2022 con un irroratore a dose variabile ha mostrato che, a parità di miscela, il controllo dell'oidio non è sempre sufficiente, soprattutto con fungicidi di contatto come lo zolfo; è tornato equivalente quando è aumentata la quantità di zolfo distribuita."}
+      - {titolo: "Cosa colpisce: oidi e altro", testo: "Per tutti questi prodotti l'etichetta indica come bersaglio gli oidi. Come azione collaterale cita gli eriofidi (erinosi e acariosi della vite, nocciolo, pomodoro), la ticchiolatura di pomacee e nespolo e la ruggine delle drupacee; Sulfurene parla di contenimento di ticchiolatura e ruggine e di azione essiccante sulla muffa grigia dell'uva. In una prova su melo biologico durata quattro anni, mono- o bicarbonato di potassio con zolfo bagnabile hanno dato il miglior controllo di ticchiolatura e oidio, con qualche eccezione."}
+      - {titolo: "Acari utili: gli studi non concordano", testo: "Sugli acari predatori i risultati cambiano con lo studio e con il prodotto. In laboratorio (2009) lo zolfo secco fluido non era tossico per le femmine adulte del predatore Galandromus occidentalis né per i due ragnetti provati, ma i residui erano molto tossici per le larve appena nate del predatore; polisolfuro di calcio e tiosolfato di ammonio erano tossici per contatto anche sugli adulti. In un vigneto (2005) lo zolfo ripetuto ha avuto un effetto soppressivo diretto sui ragnetti e sui predatori. Su fragola, in laboratorio (2012), il residuo ha ridotto per poco tempo le uova del ragnetto a due macchie senza toccare sopravvivenza e riproduzione di Phytoseiulus persimilis."}
+      - {titolo: "Zolfo e rame, zolfo e altri prodotti", testo: "Cuprizol e Cuthiol (Mormino) uniscono rame metallo 20% (come ossicloruro) e zolfo in pasta fluida, FRAC M01 + M02; Zolfo ventilato Stella Ramato ha zolfo 95-97% e rame 0,5-0,8% in polvere secca. L'etichetta indica come bersagli le malattie sensibili al rame e gli oidi (Cuprizol e Cuthiol) oppure oidio e peronospora della vite (Stella Ramato). Il multisito affianca bene i fungicidi a un solo bersaglio: in laboratorio (2008) zolfo e propiconazolo insieme hanno controllato meglio, su frutti di pesco staccati, la monilia resistente al propiconazolo."}
+    semplice:
+      - "Pensa a una mano di protezione sulla foglia: lo zolfo copre e protegge dove arriva. Dove resta un punto scoperto, lì il fungo trova la strada libera."
+      - "Lo stesso zolfo in quattro forme: polvere secca (Stella Scorrevole 98,5%, Sulfurene 35% con bentonite), polvere bagnabile (Spruzzabile 91%) e pasta fluida (Liquizol 49,5%)."
+    ricorda:
+      - "FRAC M02: multisito di contatto. Conta la copertura della foglia."
+      - "Quattro forme Mormino: polvere secca, polvere bagnabile, pasta fluida, polvere con bentonite."
+      - "Acari utili: gli studi non concordano. Per gli adulti lo zolfo secco fluido non era tossico, per le larve del predatore sì (2009)."
+      - "Cuprizol, Cuthiol e Stella Ramato uniscono zolfo e rame (FRAC M01 + M02)."
+    attenzione:
+      - "Dosi, epoche, numero di interventi e intervalli di sicurezza: solo quelli dell'etichetta autorizzata per la tua coltura. Per temperatura, bagnatura e avvertenze sulle foglie leggi l'etichetta del prodotto."
+      - "Gli studi sugli acari usano prodotti e condizioni diverse (laboratorio, vigneto, fragola): non sono una raccomandazione d'uso."
+      - "Come lo zolfo agisca dentro il fungo la rassegna del 2004 lo tratta solo in breve, come ipotesi: qui non ne scegliamo una."
+    fonti:
+      - {titolo: "The oldest fungicide and newest phytoalexin: a reappraisal of the fungitoxicity of elemental sulphur (Plant Pathology 2004)", url: "https://doi.org/10.1111/j.0032-0862.2004.01010.x"}
+      - {titolo: "Management of Grape Powdery Mildew with an Intelligent Sprayer and Sulfur (Plant Disease 2022)", url: "https://doi.org/10.1094/pdis-06-21-1164-re"}
+      - {titolo: "Integrated Control of Apple Scab and Powdery Mildew in an Organic Apple Orchard by Combining Potassium Carbonates with Wettable Sulfur (Plant Disease 2016)", url: "https://doi.org/10.1094/pdis-12-15-1416-re"}
+      - {titolo: "Lethal, sublethal, and behavioral effects of sulfur-containing products in bioassays of three species of orchard mites (Journal of Economic Entomology 2009)", url: "https://doi.org/10.1603/029.102.0143"}
+      - {titolo: "Effects of chlorpyrifos and sulfur on spider mites and their natural enemies (Biological Control 2005)", url: "https://doi.org/10.1016/j.biocontrol.2005.03.008"}
+      - {titolo: "Influence of sulfur, powdery mildew, and the predatory mite Phytoseiulus persimilis on two-spotted spider mite in strawberry (Biological Control 2012)", url: "https://doi.org/10.1016/j.biocontrol.2012.01.015"}
+      - {titolo: "The benefits of combining elemental sulfur with a DMI fungicide to control Monilinia fructicola isolates resistant to propiconazole (Pest Management Science 2008)", url: "https://doi.org/10.1002/ps.1492"}
+      - {titolo: "Zolfi, Cuprizol, Cuthiol e Zolfo ventilato Stella: schede Mormino", url: "https://www.mormino.it/prodotto/liquizol-m-platinum/"}
+    verifica:
+      - domanda: "Che cosa significa il codice FRAC M02 per lo zolfo?"
+        opzioni: ["Multisito di contatto: protegge dove copre la foglia", "Agisce solo dall'interno della pianta", "È un insetticida"]
+        giusta: 0
+        perche: "I codici FRAC che iniziano con M indicano i multisito di contatto: lo zolfo protegge dove il prodotto copre la foglia."
+      - domanda: "Quale prodotto Mormino è una pasta fluida?"
+        opzioni: ["Liquizol M/Platinum", "Zolfo ventilato Stella Scorrevole", "Sulfurene"]
+        giusta: 0
+        perche: "Liquizol M/Platinum è zolfo 49,5% (670 g/L) in pasta fluida; Stella Scorrevole è polvere secca al 98,5% e Sulfurene è polvere secca con bentonite al 35%."
+      - domanda: "Che cosa mostrano gli studi sugli acari predatori?"
+        opzioni: ["Risultati diversi, secondo studio, prodotto e stadio dell'acaro", "Lo zolfo non li tocca mai", "Li elimina sempre tutti"]
+        giusta: 0
+        perche: "In laboratorio gli adulti non risentivano dello zolfo secco fluido ma le larve appena nate sì (2009); in vigneto lo zolfo ripetuto ha avuto effetto soppressivo sui predatori (2005); su fragola il predatore non è stato toccato (2012)."
+      - domanda: "Perché Cuprizol e Cuthiol hanno due codici FRAC (M01 + M02)?"
+        opzioni: ["Contengono rame e zolfo, due multisito", "Contengono due insetticidi", "Sono due prodotti da mescolare nella botte"]
+        giusta: 0
+        perche: "Sono prodotti a base di rame metallo 20% (ossicloruro) e zolfo: rame è FRAC M01 e zolfo FRAC M02."

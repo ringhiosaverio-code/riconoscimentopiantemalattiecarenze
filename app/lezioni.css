@@ -91,10 +91,10 @@
 .lz-forn[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
 .lz-chip{cursor:pointer;min-height:0;font-weight:500}
 /* elenco: gruppi ripiegabili, pulsanti dentro i capitoli dei corsi, link accanto alle diagnosi */
-/* i sei gruppi sono riquadri con icona; quello aperto occupa tutta la larghezza e mostra i suoi schemi */
+/* i sette gruppi sono riquadri con icona; quello aperto occupa tutta la larghezza e mostra i suoi schemi */
 #lz-gruppi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .lz-gruppo{--g:#3f7a1f;border:1px solid var(--line);border-radius:var(--r-s,14px);padding:0;margin:0;background:var(--card);overflow:hidden;transition:border-color .2s,box-shadow .2s}
-.lz-gruppo[data-g="malattie"]{--g:#c0562a}.lz-gruppo[data-g="insetti"]{--g:#b0344b}.lz-gruppo[data-g="prodotti"]{--g:#0b5cad}.lz-gruppo[data-g="rame"]{--g:#b8732f}.lz-gruppo[data-g="principi"]{--g:#6b4bb8}
+.lz-gruppo[data-g="malattie"]{--g:#c0562a}.lz-gruppo[data-g="insetti"]{--g:#b0344b}.lz-gruppo[data-g="prodotti"]{--g:#0b5cad}.lz-gruppo[data-g="rame"]{--g:#b8732f}.lz-gruppo[data-g="principi"]{--g:#6b4bb8}.lz-gruppo[data-g="nutrienti"]{--g:#2f8a57}
 .lz-gruppo>summary{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:122px;padding:14px 12px;cursor:pointer;list-style:none}
 .lz-gruppo>summary::before{display:none}
 .lz-gruppo>summary::after{content:"";position:absolute;right:14px;top:18px;width:.5em;height:.5em;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);transition:transform .22s ease;opacity:.7}

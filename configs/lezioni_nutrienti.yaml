@@ -1,0 +1,221 @@
+# Lezioni sui nutrienti e sui concimi Mormino e AIFAR (gruppo «nutrienti»): scripts/lezioni.py le unisce alle altre lezioni
+# (configs/lezioni_*.yaml) e ai dati dei prodotti (configs/difesa/altri_fornitori.yaml) e scrive app/data/lezioni.json.
+# Gli schemi animati sono in app/lezioni_scene_principi.js; ogni scena ha 6 passi e «passi» qui sotto deve averne 6.
+#
+# Regola delle fonti (come nelle altre lezioni): quello che le fonti non dicono, qui non c'è.
+# - Che cosa fa un nutriente nella pianta e che cosa succede quando manca viene da rassegne e articoli ad accesso aperto
+#   (Europe PMC), indicati in «fonti»; dove le fonti non concordano o dicono che il quadro non è chiaro, la lezione lo scrive.
+# - Quello che sappiamo di ogni concime (contenuto, forma, via fogliare o al terreno, uso solo dopo l'analisi) è quello delle
+#   schede Mormino e AIFAR raccolte in configs/difesa/altri_fornitori.yaml: dosi, epoche e modalità sono del produttore.
+# - Le prove citate usano sali e dosi sperimentali e non misurano i prodotti dell'app: la lezione lo dice.
+# - Ogni numero con la sua unità (%, volte, enzimi...) deve comparire nei dati dei prodotti collegati alla lezione oppure in
+#   «numeri_fonti» (numeri presi da una fonte, scritti con il loro riferimento): lo controlla tests/test_lezioni.py.
+
+lezioni:
+  - id: calcio
+    gruppo: nutrienti
+    scena: calcio
+    titolo: "Calcio: perché ai frutti ne arriva poco"
+    breve: "Il calcio tiene unite le pareti delle cellule e sale con l'acqua della traspirazione: i frutti, che traspirano poco, ne ricevono poco. FitoFood Ca, Calcio Azoto Plus e Magnocal sono i concimi con calcio di Mormino e AIFAR."
+    chiavi: [calcio, cao, ossido di calcio, fitofood ca, calcio azoto plus, magnocal, mormino, aifar, marciume apicale, butteratura amara, bitter pit, spaccature dei frutti, cracking, parete cellulare, pectine, xilema, floema, traspirazione, pomodoro, mela, fragola, guava, carenza di calcio, azoto nitrico, concime, concimazione]
+    passi:
+      - {titolo: "A cosa serve il calcio", testo: "Il calcio è sia un elemento strutturale sia un segnale per la cellula. Una rassegna del 2016 spiega che stabilizza le membrane e irrigidisce le pareti collegando fra loro le pectine; una del 2026 lo descrive come regolatore di sviluppo, risposta agli stress e qualità del frutto, dall'aspetto e dal sapore ai disturbi come spaccature, rammollimento, imbrunimento, marciume apicale e butteratura amara."}
+      - {titolo: "Il calcio sale con l'acqua", testo: "Il calcio viaggia dalle radici con l'acqua che sale nello xilema, spinta dalla traspirazione, e non si sposta nel floema: i frutti, che traspirano poco, ne ricevono poco. La rassegna del 2016 aggiunge che l'arrivo del calcio al frutto dipende dall'acqua che lo raggiunge e dal legame con le pareti cellulari, e che carenze localizzate possono nascere da differenze nello xilema, nei rapporti idrici del frutto e nelle pectine."}
+      - {titolo: "Quando il frutto ne ha poco", testo: "Con poco calcio nel frutto le membrane diventano permeabili, le pareti si ammorbidiscono in modo irregolare e il frutto si sviluppa male (rassegna 2016). Due disturbi sono associati alla carenza di calcio nel frutto: il marciume apicale del pomodoro e la butteratura amara della mela, con macchie necrotiche tondeggianti e suberose, più frequenti dal lato del calice. Nel pomodoro (studio del 2014, con poco calcio disponibile e stress idrico) un trattamento con acido abscissico su tutta la pianta ha aumentato il flusso di linfa nello xilema e il calcio che arriva al frutto, e il marciume apicale è stato prevenuto."}
+      - {titolo: "Non è solo questione di calcio", testo: "La rassegna del 2024 sulla butteratura amara ricorda che il legame con la carenza di calcio non è sempre chiaro e che, dopo oltre un secolo di ricerca, i meccanismi non sono del tutto compresi: contano anche squilibri di altri minerali, auxine e gibberelline, funzionalità dello xilema e stress abiotici. Per gli autori la gestione della nutrizione, del carico di frutti e del vigore resta il contributo più importante."}
+      - {titolo: "Spruzzi sul frutto: fragola e guava", testo: "Nella fragola lo xilema del frutto in sviluppo non funziona bene, per cui il calcio del frutto si può aumentare solo con gli spruzzi. Uno studio del 2025 trova che l'assorbimento dalla superficie è alto con cloruro e nitrato di calcio, minore con i sali organici, e cresce con tensioattivi, temperatura e umidità; spruzzi in serra hanno alzato il calcio del frutto e ridotto la suscettibilità a un disturbo della superficie, il water soaking. Su guava (2026), spruzzi fogliari di nitrato e solfato di potassio e di calcio hanno migliorato resa e qualità; con il nitrato di potassio la resa più alta si è accompagnata a meno caduta dei frutti e meno spaccature."}
+      - {titolo: "I prodotti Mormino e AIFAR", testo: "FitoFood Ca (Mormino): CaO 15% e azoto 10%. Calcio Azoto Plus (Mormino): CaO 17% e azoto nitrico 11%. Magnocal (AIFAR): calcio e magnesio con microelementi, indicato per spaccature dei frutti e marciume apicale. In etichetta il calcio è scritto come CaO, ossido di calcio. Le prove citate usano cloruro e nitrato di calcio, non questi prodotti: modalità, dosi ed epoche sono quelle del produttore."}
+    semplice:
+      - "Il calcio è il mattone che tiene unite le pareti delle cellule. Sale con l'acqua che traspira: le foglie ne ricevono molto, i frutti poco."
+      - "Quando il frutto ne ha poco compaiono disturbi come il marciume apicale del pomodoro e la butteratura amara della mela, ma le cause sono varie."
+    ricorda:
+      - "Il calcio non si sposta nel floema: i sintomi stanno su frutti e organi giovani."
+      - "Marciume apicale e butteratura amara sono associati al calcio, ma non solo: contano acqua, vigore e carico di frutti."
+      - "FitoFood Ca: CaO 15% e azoto 10%. Calcio Azoto Plus: CaO 17% e azoto nitrico 11%. Magnocal: calcio, magnesio e microelementi."
+    attenzione:
+      - "Il piano di concimazione si basa sulle analisi, come chiede il Disciplinare."
+      - "Le prove citate sono su fragola, guava, pomodoro e mela con sali di calcio: non misurano i prodotti Mormino e AIFAR."
+      - "Modalità (terreno, foglia, fertirrigazione), dosi ed epoche: solo quelle dell'etichetta o della scheda del produttore."
+    fonti:
+      - {titolo: "Fruit Calcium: Transport and Physiology (Frontiers in Plant Science 2016)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850500/"}
+      - {titolo: "The multidimensional regulation roles and mechanisms of calcium in fruit quality (Journal of Integrative Plant Biology 2026)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13446630/"}
+      - {titolo: "Is calcium deficiency the real cause of bitter pit? A review (Frontiers in Plant Science 2024)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11228315/"}
+      - {titolo: "Calcium partitioning and allocation and blossom-end rot development in tomato plants (Journal of Experimental Botany 2014)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3883292/"}
+      - {titolo: "Pathways and factors in calcium uptake through the skins of strawberry fruit (Scientific Reports 2025)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12354678/"}
+      - {titolo: "Foliar potassium-calcium nutrition enhances fruit yield, quality and mitigates cracking in guava (Frontiers in Plant Science 2026)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13095797/"}
+      - {titolo: "FitoFood Ca e Calcio Azoto Plus: schede Mormino", url: "https://www.mormino.it/prodotto/fitofood-ca/"}
+      - {titolo: "Magnocal: scheda AIFAR", url: "https://www.aifar.it/shop/catalogo-prodotti-in-vendita/46-76-magnocal.html"}
+    verifica:
+      - domanda: "Perché ai frutti arriva poco calcio?"
+        opzioni: ["Il calcio sale con la traspirazione e i frutti traspirano poco", "Il calcio resta sempre nelle radici", "Il calcio non serve ai frutti"]
+        giusta: 0
+        perche: "Il calcio sale nello xilema con l'acqua della traspirazione e non si sposta nel floema: i frutti, che traspirano poco, ne ricevono poco."
+      - domanda: "Quali due disturbi sono associati alla carenza di calcio nel frutto?"
+        opzioni: ["Marciume apicale del pomodoro e butteratura amara della mela", "Ticchiolatura e oidio", "Mal secco e rogna dell'olivo"]
+        giusta: 0
+        perche: "La rassegna del 2016 cita il marciume apicale del pomodoro e la butteratura amara della mela come disturbi associati alla carenza di calcio nel frutto."
+      - domanda: "Che cosa dice la rassegna del 2024 sul legame tra calcio e butteratura amara?"
+        opzioni: ["Non è sempre chiaro: contano anche altri fattori", "Il calcio è l'unica causa", "Il calcio non c'entra mai"]
+        giusta: 0
+        perche: "Gli autori scrivono che il legame con la carenza di calcio non è sempre chiaro e che contano anche squilibri di altri minerali, ormoni, xilema e stress."
+      - domanda: "Perché nella fragola il calcio del frutto si aumenta con gli spruzzi?"
+        opzioni: ["Lo xilema del frutto in sviluppo non funziona bene", "Perché la fragola non ha radici", "Perché il calcio entra solo dalle foglie vecchie"]
+        giusta: 0
+        perche: "Secondo lo studio del 2025, a causa dello xilema poco funzionante nel frutto in sviluppo il calcio del frutto si può aumentare solo con gli spruzzi."
+
+  - id: magnesio
+    gruppo: nutrienti
+    scena: magnesio
+    titolo: "Magnesio: clorofilla ed enzimi, e perché manca"
+    breve: "Il magnesio serve alla clorofilla, a oltre 300 enzimi e al trasporto degli zuccheri. Mg Act+, Ferro Magnesio e Magnesio chelato lo portano alla pianta; la clorosi è il sintomo da guardare."
+    chiavi: [magnesio, mg, mgo, ossido di magnesio, clorofilla, clorosi, enzimi, amido, fotosintesi, mg act+, ferro magnesio, magnesio chelato, solfato di magnesio, carenza di magnesio, acidificazione, dilavamento, pesco, mormino, aifar, concime, concimazione, ferro, manganese, zinco]
+    numeri_fonti:
+      - "oltre 300 enzimi"       # rassegna 2015 (PMC4613352): oltre 300 enzimi dipendono dal magnesio
+      - "55% dei suoli coltivati"  # rassegna 2022 (PMC9085447): circa il 55% dei suoli coltivati della Cina è carente di magnesio
+      - "circa 2 volte"          # rassegna 2022 (PMC9085447): ogni unità di pH in meno dalla neutralità riduce di circa 2 volte il magnesio scambiabile
+      - "0,3%"                   # studio 2026 su pesco (PMC13611763): solfato di magnesio allo 0,3%
+    passi:
+      - {titolo: "A cosa serve il magnesio", testo: "Il magnesio è un macronutriente essenziale ed è il secondo catione più abbondante nelle cellule viventi (rassegna del 2015). Oltre 300 enzimi dipendono da lui. Una rassegna del 2022 lo collega alla sintesi della clorofilla, alla produzione, al trasporto e all'uso degli zuccheri della fotosintesi, all'attivazione degli enzimi e alla sintesi delle proteine."}
+      - {titolo: "Quando manca: clorosi e amido", testo: "Quando il magnesio scarseggia compaiono accumulo di amido e clorosi, collegati alla produzione di specie reattive dell'ossigeno; la fotosintesi cala e la pianta produce meno biomassa (rassegna del 2015). L'ingiallimento di una foglia ha però molte cause: si guarda dove compare e si conferma con l'analisi del terreno o delle foglie."}
+      - {titolo: "Perché manca nei suoli", testo: "Una rassegna del 2022 attribuisce la carenza di magnesio a coltivazioni intensive senza reintegro, acidificazione del suolo e dilavamento del magnesio scambiabile. In Cina circa il 55% dei suoli coltivati risulta carente; ogni unità di pH in meno rispetto alla neutralità ha ridotto il magnesio scambiabile di circa 2 volte, e a consumarlo di più sono frutta, ortaggi, canna da zucchero, tuberi, tè e tabacco dei climi tropicali e subtropicali."}
+      - {titolo: "Spruzzi sulle foglie: il pesco", testo: "In uno studio del 2026 su pesco, spruzzi fogliari di solfato di magnesio allo 0,1, 0,2 e 0,3% durante lo sviluppo dei frutti hanno aumentato clorofilla e magnesio delle foglie con la dose più alta, 0,3%. Con quella dose i frutti hanno avuto i maggiori aumenti di zuccheri solubili, vitamina C e capacità antiossidante: gli autori collegano lo stato del magnesio nelle foglie all'accumulo di zuccheri."}
+      - {titolo: "I prodotti Mormino e AIFAR", testo: "Mg Act+ (Mormino): MgO 15% con ferro, manganese 0,5% e zinco 0,5%. Ferro Magnesio (Mormino): ferro 10%, in parte chelato EDTA, e MgO 3%. Magnesio chelato (AIFAR): magnesio chelato. Magnocal (AIFAR) porta calcio e magnesio con microelementi. In etichetta il magnesio è scritto come MgO, ossido di magnesio."}
+      - {titolo: "Quando usarlo e come confermare", testo: "Una rassegna del 2021 osserva che il magnesio è stato a lungo dimenticato nelle strategie di concimazione, con forti riduzioni di crescita e resa. Prima di scegliere il concime si conferma la carenza con l'analisi del terreno o delle foglie, come chiede il Disciplinare, e si segue il piano di concimazione aziendale; dosi, epoche e modalità sono quelle dell'etichetta del produttore."}
+    semplice:
+      - "Il magnesio serve a fare la clorofilla e a far lavorare moltissimi enzimi: se manca, la foglia ingiallisce e produce meno zuccheri."
+      - "Mg Act+, Ferro Magnesio e Magnesio chelato sono i prodotti Mormino e AIFAR dell'app per la carenza di magnesio."
+    ricorda:
+      - "Magnesio: clorofilla, enzimi e trasporto degli zuccheri; se manca, clorosi e meno fotosintesi."
+      - "Suoli acidi, dilavamento e colture intensive senza reintegro lo fanno scarseggiare."
+      - "Mg Act+: MgO 15% con ferro, manganese e zinco. Ferro Magnesio: ferro 10% e MgO 3%."
+    attenzione:
+      - "Il dato del 55% dei suoli carenti riguarda la Cina, non l'Italia: serve l'analisi del tuo terreno."
+      - "Dove compare il sintomo può variare: la rassegna del 2015 descrive la clorosi da magnesio nelle foglie giovani già mature, mentre la regola pratica dell'app dice che gli elementi mobili compaiono prima sulle foglie vecchie. È una guida, non una prova: conferma con l'analisi."
+      - "Dosi, epoche e modalità: solo quelle dell'etichetta del produttore."
+    fonti:
+      - {titolo: "Critical Issues in the Study of Magnesium Transport Systems and Magnesium Deficiency Symptoms in Plants (International Journal of Molecular Sciences 2015)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4613352/"}
+      - {titolo: "Current Understandings on Magnesium Deficiency and Future Outlooks for Sustainable Agriculture (International Journal of Molecular Sciences 2021)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7917752/"}
+      - {titolo: "Physiological Essence of Magnesium in Plants and Its Widespread Deficiency in the Farming System of China (Frontiers in Plant Science 2022)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9085447/"}
+      - {titolo: "Effects of Foliar Calcium and Magnesium Application on Peach Nutrition Status and Fruit Quality Formation (Plants 2026)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13611763/"}
+      - {titolo: "Mg Act+ e Ferro Magnesio: schede Mormino", url: "https://www.mormino.it/prodotto/mg-act/"}
+      - {titolo: "Magnesio chelato: scheda AIFAR", url: "https://www.aifar.it/shop/catalogo-prodotti-in-vendita/33-59-magnesio-chelato.html"}
+    verifica:
+      - domanda: "A che cosa serve il magnesio nella pianta, secondo le rassegne?"
+        opzioni: ["Alla clorofilla, agli enzimi e al trasporto degli zuccheri", "Solo a rendere duro il legno", "A niente: è un elemento facoltativo"]
+        giusta: 0
+        perche: "Le rassegne lo collegano alla sintesi della clorofilla, all'attivazione degli enzimi, al trasporto degli zuccheri della fotosintesi e alla sintesi delle proteine."
+      - domanda: "Che cosa succede in una foglia con poco magnesio?"
+        opzioni: ["Accumulo di amido e clorosi, con meno fotosintesi", "Diventa più verde e più grande", "Non cambia nulla"]
+        giusta: 0
+        perche: "La rassegna del 2015 descrive accumulo di amido e clorosi, con inibizione della fotosintesi e meno biomassa."
+      - domanda: "Quali cause rendono scarso il magnesio nei suoli, secondo la rassegna del 2022?"
+        opzioni: ["Acidificazione, dilavamento e colture intensive senza reintegro", "Troppa luce estiva", "Il vento"]
+        giusta: 0
+        perche: "La rassegna cita coltivazioni intensive senza reintegro, acidificazione del suolo e dilavamento del magnesio scambiabile."
+      - domanda: "Che cosa contengono Mg Act+ e Ferro Magnesio?"
+        opzioni: ["Mg Act+ MgO 15% con ferro, manganese e zinco; Ferro Magnesio ferro 10% e MgO 3%", "Sono due prodotti identici", "Solo azoto"]
+        giusta: 0
+        perche: "Dalle schede Mormino: Mg Act+ ha MgO 15% con ferro, manganese e zinco; Ferro Magnesio ha ferro 10% (in parte chelato EDTA) e MgO 3%."
+
+  - id: boro_microelementi
+    gruppo: nutrienti
+    scena: boro_microelementi
+    titolo: "Boro e microelementi: poco, ma il margine è stretto"
+    breve: "Il boro serve a pareti, membrane e punti di crescita, e tra carenza ed eccesso il margine è molto stretto. Per questo Fito Food B10 e Micral si usano solo se l'analisi lo conferma."
+    chiavi: [boro, b, microelementi, micronutrienti, fito food b10, fitofood bio10, micral, mg act+, zinco, manganese, rame, molibdeno, ferro, acido borico, pareti cellulari, membrane, punti di crescita, fioritura, allegagione, polline, olivo, nocciolo, calce, calcitazione, ph, carenza di boro, tossicità da boro, analisi fogliare, mormino, aifar, concime, concimazione]
+    passi:
+      - {titolo: "Poco, ma indispensabile", testo: "Il boro è un microelemento essenziale che la radice assorbe soprattutto come acido borico. Stabilizza molecole con gruppi cis-diolo e partecipa alla struttura e al funzionamento di pareti cellulari e membrane, quindi anche al trasporto di ioni, metaboliti e ormoni (rassegna del 2020)."}
+      - {titolo: "Dove si vede la carenza", testo: "Nelle piante legnose la carenza di boro dà due segni tipici: i punti di crescita si fermano (apici delle radici, gemme, fiori, foglie giovani) e gli organi si deformano (radici, germogli, foglie, frutti). La rassegna del 2015 ritiene che possano dipendere dal ruolo del boro nelle pareti e nelle membrane e dal danno ai tessuti vascolari. Il boro si sposta poco: il sintomo sta sulle parti giovani, come dice la lezione sulle carenze."}
+      - {titolo: "Il margine è stretto", testo: "Il boro ha un margine estremamente stretto tra carenza e tossicità, e specie e genotipi differiscono molto nel fabbisogno: il boro che manca a una coltura può essere eccessivo per un'altra (rassegna del 2020). Coerenti con questo, le schede dei prodotti chiedono l'analisi: Fito Food B10 (Mormino) se l'analisi indica boro, Micral (AIFAR) solo dopo l'analisi fogliare."}
+      - {titolo: "Fioritura e frutti: olivo e nocciolo", testo: "Su olivo (2012) uno spruzzo fogliare di boro circa una settimana prima della fioritura ha aumentato l'allegagione in Frantoio e Casaliva ma non in Leccino, e ha migliorato la germinazione in vitro del polline. Su nocciolo Tonda di Giffoni (Cile, 2021) spruzzi combinati di boro e zinco hanno migliorato il rapporto tra seme e noce e ridotto le noci vuote; secondo gli autori vanno dati a fine primavera, perché le applicazioni anticipate hanno dato una produzione irregolare."}
+      - {titolo: "Calce e pH: attenti al boro", testo: "In uno studio del 2023 su giovani olivi in vaso, in suoli sabbiosi poveri di boro del Portogallo, la calcitazione ha portato il pH oltre 7 e causato una forte carenza di boro, con un forte calo della sostanza secca; con il boro aggiunto i vasi producevano di più. Gli autori consigliano dosi moderate di calce nei suoli sabbiosi poveri di boro e di dare il boro dopo la calcitazione."}
+      - {titolo: "Fito Food B10, Micral e Mg Act+", testo: "Fito Food B10 (Mormino): boro 10%. Micral (AIFAR): miscela di boro, rame, ferro, manganese, molibdeno e zinco, per via fogliare. Mg Act+ (Mormino): MgO 15% con ferro, manganese 0,5% e zinco 0,5%. Dosi, epoche e modalità sono quelle del produttore e il piano di concimazione parte dall'analisi, come chiede il Disciplinare: il sintomo da solo non basta."}
+    semplice:
+      - "Il boro serve in quantità minime, ma serve: alle pareti, alle membrane e ai punti di crescita. Troppo poco e troppo sono entrambi un problema."
+      - "Fito Food B10 e Micral si usano se l'analisi indica la carenza, non a occhio."
+    ricorda:
+      - "Boro: pareti, membrane e punti di crescita; poco mobile, il sintomo sta sulle parti giovani."
+      - "Margine stretto tra carenza e tossicità: prima l'analisi, poi il prodotto."
+      - "In suoli sabbiosi poveri di boro la calcitazione può provocare carenza di boro (olivo, 2023)."
+      - "Micral: boro, rame, ferro, manganese, molibdeno e zinco, per via fogliare."
+    attenzione:
+      - "Le prove sono su olivo e nocciolo con boro e zinco a dosi sperimentali: non sono dosi consigliate per i prodotti dell'app."
+      - "Per zinco, manganese, rame, molibdeno e ferro la lezione riporta solo il contenuto dei prodotti."
+      - "Dosi, epoche e modalità: solo quelle dell'etichetta o della scheda del produttore."
+    fonti:
+      - {titolo: "Boron Toxicity and Deficiency in Agricultural Plants (International Journal of Molecular Sciences 2020)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7073067/"}
+      - {titolo: "Boron deficiency in woody plants: various responses and tolerance mechanisms (Frontiers in Plant Science 2015)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4621400/"}
+      - {titolo: "Olive fertility as affected by cross-pollination and boron (The Scientific World Journal 2012)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3417202/"}
+      - {titolo: "Combined Spraying of Boron and Zinc During Fruit Set and Premature Stage Improves Yield and Fruit Quality of European Hazelnut cv. Tonda di Giffoni (Frontiers in Plant Science 2021)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8201987/"}
+      - {titolo: "On Sandy, Boron-Poor Soils, Liming Induced Severe Boron Deficiency and Drastically Reduced the Dry Matter Yield of Young Olive Trees (Plants 2023)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10748051/"}
+      - {titolo: "Fito Food B10 e Mg Act+: schede Mormino", url: "https://www.mormino.it/prodotto/fitofood-bio10/"}
+      - {titolo: "Micral: scheda AIFAR", url: "https://www.aifar.it/shop/catalogo-prodotti-in-vendita/31-55-micral.html"}
+    verifica:
+      - domanda: "Perché le schede di Fito Food B10 e Micral chiedono prima l'analisi?"
+        opzioni: ["Perché tra carenza ed eccesso di boro il margine è molto stretto", "Perché il boro non serve alle piante", "Perché i prodotti non si possono spruzzare"]
+        giusta: 0
+        perche: "La rassegna del 2020 parla di un margine estremamente stretto tra carenza e tossicità, che cambia da specie a specie."
+      - domanda: "Dove compaiono i segni di carenza di boro negli alberi?"
+        opzioni: ["Sui punti di crescita (apici, gemme, fiori, foglie giovani), con organi deformati", "Solo sulle foglie più vecchie", "Solo sul tronco"]
+        giusta: 0
+        perche: "Per la rassegna del 2015 gli alberi carenti di boro mostrano punti di crescita fermi e organi deformati: radici, germogli, foglie e frutti."
+      - domanda: "Che effetto ha avuto il boro prima della fioritura sull'olivo, nello studio del 2012?"
+        opzioni: ["Ha aumentato l'allegagione in Frantoio e Casaliva ma non in Leccino", "Ha bloccato la fioritura in tutte le cultivar", "Non ha avuto effetto in nessuna cultivar"]
+        giusta: 0
+        perche: "Lo spruzzo di boro circa una settimana prima della fioritura ha aumentato l'allegagione in due cultivar su tre e ha migliorato la germinazione del polline in vitro."
+      - domanda: "Che cosa è successo calcitando suoli sabbiosi poveri di boro, nello studio del 2023?"
+        opzioni: ["Il pH è salito oltre 7 ed è comparsa una forte carenza di boro", "Il boro nel suolo è aumentato", "Gli olivi sono cresciuti di più senza boro"]
+        giusta: 0
+        perche: "La calcitazione ha portato il pH oltre 7 e causato una forte carenza di boro nei giovani olivi in vaso: per questo si consiglia calce moderata e boro dopo la calcitazione."
+
+  - id: azoto_potassio
+    gruppo: nutrienti
+    scena: azoto_potassio
+    titolo: "Azoto e potassio: la foglia e il frutto"
+    breve: "L'azoto serve per proteine, acidi nucleici e pigmenti; il potassio aiuta nelle risposte agli stress e, nell'arancio, a portare gli zuccheri nel frutto. Ferti M N30, Nithiol, Leafkal e Best 15-5-30 sono i prodotti dell'app."
+    chiavi: [azoto, potassio, n, k, npk, best 15-5-30, ferti m n30, nithiol, leafkal, urea, azoto nitrico, azoto ammoniacale, azoto ureico, sali potassici, fogliare, proteine, clorofilla, pigmenti, stress, zuccheri, saccarosio, agrumi, arancio, vite, acino, invaiatura, mormino, aifar, concime, concimazione, zolfo]
+    numeri_fonti:
+      - "1,5%"     # studio 2024 sull'arancio Newhall (PMC11540757): contenuto ottimale di potassio nel frutto intorno all'1,5%
+    passi:
+      - {titolo: "L'azoto: proteine e pigmenti", testo: "L'azoto è, dopo carbonio, ossigeno e idrogeno, l'elemento di cui la pianta ha più bisogno, e serve a costruire proteine, acidi nucleici e pigmenti vegetali (rassegna del 2024). Davanti alle carenze di nutrienti come azoto e fosforo la pianta cambia l'architettura delle radici e usa segnali locali e a lunga distanza attraverso il floema."}
+      - {titolo: "Le forme dell'azoto in etichetta", testo: "Ferti M N30 (Mormino) contiene azoto 30%, nitrico, ammoniacale e ureico. Nithiol (Mormino) ha azoto ureico 15,3% e zolfo. Best 15-5-30 (AIFAR) è un NPK, ricco di potassio. L'etichetta indica le forme una per una; come si comportano in ogni coltura lo spiega la scheda del produttore."}
+      - {titolo: "Urea sulle foglie: l'uva Greco", testo: "Su uva Greco (2020), spruzzi fogliari di concimi a base di urea arricchiti con amminoacidi, a basse dosi, hanno aumentato alla raccolta l'azoto assimilabile dai lieviti negli acini, ma solo se dati a invaiatura piena: all'inizio dell'invaiatura o dopo erano inefficaci. Il concime non ha cambiato zuccheri, acidità e pH. Il momento dell'applicazione conta."}
+      - {titolo: "Il potassio: processi e risposte", testo: "Il potassio è un nutriente essenziale che influenza la maggior parte dei processi biochimici e fisiologici della pianta. Una rassegna del 2013 raccoglie le prove che contribuisce alla sopravvivenza in presenza di stress biotici e abiotici: malattie, parassiti, siccità, salinità, freddo, gelo e ristagno idrico, e valuta il potenziale di migliorare la resistenza agli stress modificando la concimazione potassica."}
+      - {titolo: "Potassio e zuccheri: arancio e vite", testo: "Nell'arancio Newhall (2024) un contenuto ottimale di potassio nel frutto, intorno all'1,5%, ha migliorato l'accumulo di zuccheri: il potassio ha aumentato il trasporto di saccarosio dalle foglie al frutto. Nella vite il potassio influenza crescita, composizione degli acini e qualità di mosto e vino; il suo contenuto negli acini è aumentato di decennio in decennio, in parte per il cambiamento climatico (2020)."}
+      - {titolo: "I prodotti: N30, Nithiol, Leafkal, Best", testo: "Leafkal (AIFAR) contiene sali potassici complessati, per via fogliare. Best 15-5-30 (AIFAR) è un NPK ricco di potassio. Ferti M N30 e Nithiol portano azoto, il secondo anche zolfo. Le prove citate usano urea con amminoacidi (uva) e potassio (arancio) in condizioni sperimentali, non questi prodotti. Applicare spesso l'azoto non è sostenibile per problemi ambientali come la contaminazione delle falde e l'eutrofizzazione (rassegna del 2024)."}
+    semplice:
+      - "L'azoto serve a costruire proteine, acidi nucleici e pigmenti. Il potassio aiuta la pianta a rispondere agli stress e, nell'arancio, a portare gli zuccheri nel frutto."
+      - "Ferti M N30 e Nithiol portano azoto; Leafkal e Best 15-5-30 portano potassio."
+    ricorda:
+      - "Azoto: proteine, acidi nucleici, pigmenti. È un elemento mobile: i sintomi compaiono prima sulle foglie vecchie (lezione sulle carenze)."
+      - "Potassio: essenziale per molti processi e per rispondere agli stress (rassegna 2013); nel frutto aiuta l'accumulo di zuccheri (arancio, 2024)."
+      - "Urea fogliare sull'uva Greco: conta il momento, invaiatura piena."
+    attenzione:
+      - "Le prove citate non misurano i prodotti Mormino e AIFAR: usano urea con amminoacidi (uva Greco) e potassio (arancio) in condizioni sperimentali."
+      - "L'azoto applicato spesso ha costi ambientali (falde, eutrofizzazione): il piano di concimazione segue l'analisi, come chiede il Disciplinare."
+      - "Dosi, epoche e modalità: solo quelle dell'etichetta o della scheda del produttore."
+    fonti:
+      - {titolo: "Plants Under Stress: Exploring Physiological and Molecular Responses to Nitrogen and Phosphorus Deficiency (Plants 2024)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11597474/"}
+      - {titolo: "Foliar Application of an Amino Acid-Enriched Urea Fertilizer on 'Greco' Grapevines at Full Veraison Increases Berry Yeast-Assimilable Nitrogen Content (Plants 2020)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7285263/"}
+      - {titolo: "The critical role of potassium in plant stress response (International Journal of Molecular Sciences 2013)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3645691/"}
+      - {titolo: "Potassium stimulates fruit sugar accumulation by increasing carbon flow in Citrus sinensis (Horticulture Research 2024)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11540757/"}
+      - {titolo: "Grapevine Potassium Nutrition and Fruit Quality in the Context of Climate Change (Frontiers in Plant Science 2020)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7054452/"}
+      - {titolo: "Ferti M N30 e Nithiol: schede Mormino", url: "https://www.mormino.it/prodotto/fertimn30/"}
+      - {titolo: "Leafkal e Best 15-5-30: schede AIFAR", url: "https://www.aifar.it/shop/catalogo-prodotti-in-vendita/49-80-leafkal.html"}
+    verifica:
+      - domanda: "A che cosa serve l'azoto nella pianta?"
+        opzioni: ["A costruire proteine, acidi nucleici e pigmenti", "A rendere dura la buccia dei frutti", "Solo a colorare i fiori"]
+        giusta: 0
+        perche: "La rassegna del 2024 lo descrive come vitale per sintetizzare proteine, acidi nucleici e pigmenti vegetali."
+      - domanda: "Nello studio sull'uva Greco, quando l'urea fogliare con amminoacidi ha aumentato l'azoto assimilabile dai lieviti?"
+        opzioni: ["A invaiatura piena", "Solo prima della fioritura", "Sempre, in qualsiasi epoca"]
+        giusta: 0
+        perche: "L'effetto c'è stato solo con l'applicazione a invaiatura piena: all'inizio dell'invaiatura o dopo era inefficace."
+      - domanda: "Che cosa ha fatto il potassio nell'arancio Newhall, nello studio del 2024?"
+        opzioni: ["Ha aumentato il trasporto di saccarosio dalle foglie al frutto e l'accumulo di zuccheri", "Ha ridotto gli zuccheri del frutto", "Ha bloccato la crescita del frutto"]
+        giusta: 0
+        perche: "Il potassio ha aumentato il trasporto di saccarosio dalle foglie al frutto e così l'accumulo di zuccheri."
+      - domanda: "Quali prodotti dell'app portano potassio?"
+        opzioni: ["Leafkal e Best 15-5-30", "Ferti M N30 e Nithiol", "Fito Food B10 e Micral"]
+        giusta: 0
+        perche: "Dalle schede AIFAR: Leafkal contiene sali potassici complessati, Best 15-5-30 è un NPK ricco di potassio; Ferti M N30 e Nithiol portano azoto."

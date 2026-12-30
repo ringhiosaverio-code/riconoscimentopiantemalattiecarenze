@@ -5,19 +5,19 @@
 
 corsi_collegati:
   colture: []
-  funghi: [ciclo_malattia, scudo, funghi_veri, quando, resistenza, rame_sali, rame_cellula, tetraconazolo]
+  funghi: [ciclo_malattia, scudo, funghi_veri, quando, resistenza, rame_sali, rame_cellula, tetraconazolo, zolfo]
   batteri_virus: [virus, scudo, ciclo_malattia, rame_cellula]
   succhiatori: [metamorfosi, nervi, movimento, piretroidi, formetanato]
   masticatori: [metamorfosi, bt, bt_kurstaki, nervi, piretroidi]
-  acari: [acari, metamorfosi, meti_acaricidi, exitiazox, formetanato]
+  acari: [acari, metamorfosi, meti_acaricidi, exitiazox, formetanato, zolfo]
   danni: [metamorfosi, ciclo_malattia]
-  carenze: [carenze_mobili, chelati]
+  carenze: [carenze_mobili, chelati, calcio, magnesio, boro_microelementi, azoto_potassio]
   sano: []
-  agrumi: [scudo, acari, chelati, rame_sali, bt_kurstaki, piretroidi, meti_acaricidi, exitiazox]
-  olivo: [scudo, nervi, bagnante, rame_sali, rame_ossicloruro, bt_kurstaki, piretroidi]
-  vite: [peronospora, funghi_veri, difese, rame_sali, rame_airone, spiroxamina, metrafenone, zoxamide, cimoxanil, reboot, fenilammidi, amisulbrom, fosfonato, cos_oga, pythium_oligandrum, trichoderma, bt_kurstaki, piretroidi, formetanato, exitiazox, mago]
-  orticole: [peronospora, antagonisti, carenze_mobili, rame_sali, zoxamide, cimoxanil, fosfonato, cos_oga, pythium_oligandrum, trichoderma, bt_kurstaki, piretroidi, formetanato, meti_acaricidi]
-  fruttiferi: [funghi_veri, bt, metamorfosi, penconazolo, tebuconazolo, fosfonato, trichoderma, bt_kurstaki, piretroidi, formetanato, exitiazox]
+  agrumi: [scudo, acari, chelati, rame_sali, bt_kurstaki, piretroidi, meti_acaricidi, exitiazox, zolfo, magnesio, azoto_potassio]
+  olivo: [scudo, nervi, bagnante, rame_sali, rame_ossicloruro, bt_kurstaki, piretroidi, zolfo, boro_microelementi]
+  vite: [peronospora, funghi_veri, difese, rame_sali, rame_airone, spiroxamina, metrafenone, zoxamide, cimoxanil, reboot, fenilammidi, amisulbrom, fosfonato, cos_oga, pythium_oligandrum, trichoderma, bt_kurstaki, piretroidi, formetanato, exitiazox, mago, zolfo, azoto_potassio]
+  orticole: [peronospora, antagonisti, carenze_mobili, rame_sali, zoxamide, cimoxanil, fosfonato, cos_oga, pythium_oligandrum, trichoderma, bt_kurstaki, piretroidi, formetanato, meti_acaricidi, zolfo, calcio]
+  fruttiferi: [funghi_veri, bt, metamorfosi, penconazolo, tebuconazolo, fosfonato, trichoderma, bt_kurstaki, piretroidi, formetanato, exitiazox, zolfo, calcio, magnesio, boro_microelementi]
 
 regole_prodotti:
   # per nome o composizione del prodotto (espressioni regolari, maiuscole e minuscole uguali): le lezioni sul singolo
@@ -53,6 +53,8 @@ regole_prodotti:
     - {composizione: "fenazaquin|pyridaben|piridaben", lezioni: [meti_acaricidi]}
     - {composizione: "exitiazox", lezioni: [exitiazox]}
     - {nome: "^MAGO", lezioni: [mago]}
+    # zolfo (lotto E): dopo le regole del rame, così per Cuprizol, Cuthiol e Stella Ramato la prima lezione resta quella dell'ossicloruro
+    - {composizione: "zolfo", lezioni: [zolfo]}
   # codice di resistenza (esatto, normalizzato come «FRAC 3», «FRAC M01», «FRAC P 07», «IRAC 3A»)
   codici:
     "FRAC M01": [scudo]
@@ -92,10 +94,10 @@ regole_prodotti:
   # concimi: per la carenza a cui sono collegati (chiavi di altri_fornitori.concimi)
   concimi:
     carenza_di_ferro: [chelati, carenze_mobili]
-    carenza_di_magnesio: [carenze_mobili]
-    carenza_di_zinco: [carenze_mobili]
-    carenza_di_manganese: [carenze_mobili]
-    carenza_di_calcio: [carenze_mobili]
-    carenza_di_azoto: [carenze_mobili]
-    carenza_di_potassio: [carenze_mobili]
-    sintomi_di_carenza: [carenze_mobili]
+    carenza_di_magnesio: [magnesio, carenze_mobili]
+    carenza_di_zinco: [boro_microelementi, carenze_mobili]
+    carenza_di_manganese: [boro_microelementi, carenze_mobili]
+    carenza_di_calcio: [calcio, carenze_mobili]
+    carenza_di_azoto: [azoto_potassio, carenze_mobili]
+    carenza_di_potassio: [azoto_potassio, carenze_mobili]
+    sintomi_di_carenza: [boro_microelementi, carenze_mobili]

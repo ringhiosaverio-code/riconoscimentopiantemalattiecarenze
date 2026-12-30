@@ -115,7 +115,8 @@
     insetti: '<ellipse cx="12" cy="14" rx="4.2" ry="6"/><path d="M12 8V5M9.6 6.2L8 4M14.4 6.2L16 4M7.8 12H4M7.8 16H4M16.2 12H20M16.2 16H20"/>',
     prodotti: '<path d="M9.5 3h5M10.5 3v6.2L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L13.5 9.2V3"/><path d="M8 15h8"/>',
     rame: '<path d="M12 3l7 3v5.2c0 4.6-3 7.6-7 9.8-4-2.2-7-5.2-7-9.8V6z"/>',
-    principi: '<circle cx="12" cy="12" r="1.8"/><ellipse cx="12" cy="12" rx="9" ry="3.8"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)"/>'
+    principi: '<circle cx="12" cy="12" r="1.8"/><ellipse cx="12" cy="12" rx="9" ry="3.8"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)"/>',
+    nutrienti: '<path d="M12 21v-9"/><path d="M12 12c0-4-3-6-7-6 0 4 3 6 7 6z"/><path d="M12 15c0-3.5 2.5-5.5 7-5.5 0 3.5-2.5 5.5-7 5.5z"/>'
   };
   function icona(g) { return ICO[g] ? '<span class="lz-ico" aria-hidden="true"><svg viewBox="0 0 24 24">' + ICO[g] + '</svg></span>' : ''; }
   function htmlHub(dati, viste) {

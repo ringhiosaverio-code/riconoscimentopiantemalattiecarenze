@@ -50,7 +50,7 @@ def test_ogni_lezione_ha_testi_passi_domande_e_fonti():
     d = dati()
     ids = [l["id"] for l in d["lezioni"]]
     assert len(ids) == len(set(ids)) and len(ids) >= 15
-    assert {l["gruppo"] for l in d["lezioni"]} == {"piante", "malattie", "insetti", "prodotti", "rame", "principi"}
+    assert {l["gruppo"] for l in d["lezioni"]} == {"piante", "malattie", "insetti", "prodotti", "rame", "principi", "nutrienti"}
     gruppi = {g["id"] for g in d["gruppi"]}
     for l in d["lezioni"]:
         assert l["gruppo"] in gruppi, l["id"]
@@ -135,11 +135,13 @@ def _dati_prodotto(nome, cat, altri):
     for p in altri["agrofarmaci"]:
         if p["nome"].lower() == nome.lower():
             return json.dumps(p, ensure_ascii=False)
-    return ""
+    # concimi Mormino e AIFAR: ogni carenza a cui il prodotto è collegato ha il suo record (contenuto, pagina)
+    schede = [p for lista in altri["concimi"].values() for p in lista if p["nome"].lower() == nome.lower()]
+    return " ".join(json.dumps(p, ensure_ascii=False) for p in schede)
 
 
 def test_i_numeri_delle_lezioni_sui_prodotti_vengono_dai_dati_dei_prodotti_o_dalle_fonti():
-    """Ogni numero con la sua unità (%, g/L, kg/ha, giorni, volte...) scritto in una lezione dei gruppi «rame» e «principi» deve comparire nei
+    """Ogni numero con la sua unità (%, g/L, kg/ha, giorni, volte...) scritto in una lezione dei gruppi «rame», «principi» e «nutrienti» deve comparire nei
     dati dei prodotti collegati alla lezione (composizione, frasi dell'etichetta, dosi, intervalli di sicurezza) oppure nei
     «numeri_fonti» della lezione (numeri presi da una fonte o ricavati con un calcolo): così una dose o un intervallo sbagliati
     non passano."""
@@ -151,7 +153,7 @@ def test_i_numeri_delle_lezioni_sui_prodotti_vengono_dai_dati_dei_prodotti_o_dal
     yaml_l = {l["id"]: l for l in b.leggi_lezioni()}
     n = 0
     for l in d["lezioni"]:
-        if l["gruppo"] not in ("rame", "principi"):
+        if l["gruppo"] not in ("rame", "principi", "nutrienti"):
             continue
         n += 1
         pool = set()

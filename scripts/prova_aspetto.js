@@ -54,7 +54,7 @@ const ok = (c, m) => { console.log((c ? '  ok   ' : '  MALE ') + m); if (!c) pro
   // ---- scheda Corsi: salti rapidi, riquadri dei gruppi, posizione ricordata
   await p.click('#t-corsi'); await p.waitForSelector('#lz-gruppi .lz-gruppo');
   ok(await p.$eval('#co-salta', e => !e.hidden && e.querySelectorAll('button').length === 3), 'Corsi: tre salti rapidi nell\'elenco');
-  ok(await p.$$eval('#lz-gruppi .lz-gruppo', g => g.length === 6 && g.every(x => x.querySelector('summary .lz-ico svg'))), 'Corsi: sei gruppi, ognuno con la sua icona');
+  ok(await p.$$eval('#lz-gruppi .lz-gruppo', g => g.length === 7 && g.every(x => x.querySelector('summary .lz-ico svg'))), 'Corsi: sette gruppi, ognuno con la sua icona');
   const larg = await p.$$eval('#lz-gruppi .lz-gruppo', g => g.map(x => Math.round(x.getBoundingClientRect().width)));
   ok(larg.every(w => w === larg[0]) && larg[0] < 200, 'Corsi: i gruppi chiusi sono riquadri affiancati (' + larg[0] + ' px)');
   await p.click('#lz-gruppi .lz-gruppo[data-g="principi"] > summary');
