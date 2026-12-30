@@ -2833,6 +2833,86 @@ o sezioni del Disciplinare (cotogno, sambuco, pino, ribes, rovo, melissa, rafano
 **Limiti.** Come per i giri BI e BJ: foto di iNaturalist (piante intere, fiori e frutti), non misurato su foglie malate da vicino; quiz e corsi non hanno le colture nuove. Colza e agrumi minori non si riconoscono: la colza si legge come cime di rapa,
 cedro, lime e pomelo come limone o arancio.
 
+## 73. Giro BL: più foto aperte per le classi più deboli, misurato e non pubblicato (30/12/2026)
+
+**Richiesta.** Dopo la fumaggine, l'utente ha chiesto di puntare sulle classi più deboli di malattie e insetti con foto aperte nuove.
+
+**Classi più deboli del modello pubblicato (v33, con la spinta sulla fumaggine).**
+- Insetti (4.201 foto di prova, 95,31%): afide nero degli agrumi (Toxoptera aurantii) 36% su 11 foto, Bemisia tabaci 45%, Aphelinidae 50%, Lichtensia viburni 65%, Myzus persicae 71%,
+  Aphis gossypii 76%, Lepidosaphes beckii e Pseudaulacaspis pentagona 78%, Trialeurodes vaporariorum 79%, Macrosiphum euphorbiae 81%, Aphis spiraecola 82%, Ceroplastes rusci 84%, Diaphorina citri 84%.
+  Quasi tutte sono specie sorelle di un gruppo (afidi, aleurodidi, cocciniglie) con poche foto di prova.
+- Malattie (10.680 foto di prova, 89,3%): colletto da Phytophthora 0% (8 foto), muffa bianca della melanzana 25% (12), danno da tripidi 31% (13), oidio del peperone 43% (14), ruggine del pesco 52% (25),
+  black rot del melo 52% (23), Cytospora 53% (32), maculatura batterica del peperone 54% (144, scambiata soprattutto con la septoriosi e l'alternaria del pomodoro), mosaico del pomodoro 60% (72),
+  alternaria del pomodoro 68% (161), colpo di fuoco 71%, Colletotrichum 73%, fumaggine 73%. Le classi grandi vengono da PlantDoc e PlantWild (foto e etichette rumorose).
+
+**Foto nuove disponibili.** Le 30 classi di insetti usate nel giro (scelte fra le più deboli del modello pubblicato e con foto nuove nell'elenco BH; `inat:` davanti al nome): toxoptera_aurantii, bemisia_tabaci, aphelinidae, lichtensia_viburni, myzus_persicae, aphis_gossypii, lepidosaphes_beckii,
+pseudaulacaspis_pentagona, trialeurodes_vaporariorum, macrosiphum_euphorbiae, aphis_spiraecola, ceroplastes_rusci, diaphorina_citri, aphidiinae, aspidiotus_nerii, scaphoideus_titanus, phthorimaea_absoluta, encyrtidae,
+eriosoma_lanigerum, exochomus_quadripustulatus, aleyrodes_proletella, aleurocanthus_spiniferus, planococcus_citri, grapholita_funebrana, mamestra_brassicae, dysaphis_plantaginea, nesidiocoris_tenuis,
+aleurothrixus_floccosus, adalia_bipunctata, ceroplastes_sinensis. L'elenco del giro BH (`data/elenchi/foto_scaricabili_BH.csv.gz`, 44.153 foto di iNaturalist, tutte già sul disco) ha 3.834 foto delle 30 classi di insetti più deboli
+(3.088 per l'addestramento): per la maggior parte sono 13-47 foto per classe, perché il serbatoio aperto di iNaturalist era già stato svuotato dai giri precedenti; più numerose per Diaphorina citri (289),
+Encyrtidae (270), Exochomus quadripustulatus (291), Ceroplastes rusci (178). Per le malattie più deboli iNaturalist ha pochissimo (Alternaria solani 6 foto, Botryosphaeria obtusa 18, Bremia 28,
+Pseudoperonospora 18, Tranzschelia 56, Erwinia 34) e Bugwood è già in `configs/bugwood.yaml`: quelle foto erano già nell'addestramento del modello pubblicato (fatto sul Mac, le foto non sono più su questa macchina).
+Quindi **per le malattie non c'è materiale aperto nuovo** e il giro riguarda gli insetti. Il giro ha trovato anche una classe nuova possibile: muffa dei frutti degli agrumi (Penicillium, 399 foto di iNaturalist), non aggiunta.
+
+**Strada 1: lettore degli insetti aggiornato con le foto nuove (non pubblicata).** `scripts/aggiorna_pubblicati.py aggiorna --testa pest` come nel giro AN, 20 epoche, il lettore pubblicato come maestro sulle foto già note
+e l'etichetta vera sulle foto nuove, poi pesi mescolati con quelli pubblicati. Primo tentativo con solo 4.592 foto (le foto vecchie degli insetti non avevano ancora i valori di addestramento): il lettore si
+spostava (validazione vecchia da 95,13 a 94,68 già con la mescola 0,3) e il peso scelto sulla validazione era 0. Secondo tentativo: ricalcolati i valori di 7.992 foto vecchie, 12.568 foto di addestramento.
+Misure sulle 2.605 foto di prova che hanno tutti i valori (1.938 vecchie e 667 del giro BH; fra queste 652 delle 30 classi del giro):
+
+| mescola | prova vecchie | prova BH | 30 classi del giro (652 foto) | errore di calibrazione | banchi agrumi / olivo / vite / pomodoro |
+|---|---|---|---|---|---|
+| pubblicato | 95,36 | 91,75 | 87,1 | 3,66 | 72/76, 19/19, 46/46, 32/32 |
+| **0,4 (scelta sulla validazione)** | 95,46 (+0,1) | 92,35 (+0,6) | 88,3 (+1,2) | 3,50 | uguali |
+| 0,7 | 95,25 | 91,75 | 88,7 | 3,19 | uguali |
+| 1,0 | 95,20 | 91,75 | 89,1 (+2,0) | 3,07 | 71/76, 18/19, 46/46, 32/32 |
+
+Con la mescola 0,4 le misure rispettano le regole 1, 2 e 3 (la versione quantizzata del browser e il banco dei casi non sono stati provati, perché non si pubblica), ma il guadagno è di poche foto (sulle vecchie 4 guadagnate e 2 perse, sulle BH 5 guadagnate e 1 persa): sulle 30 classi del giro sono circa 8 foto in più su 652,
+quasi tutte nelle classi che avevano già poche foto (Aphis gossypii, Diaphorina citri, Encyrtidae); Toxoptera aurantii, Bemisia tabaci e Aphelinidae non si muovono (2 su 9, 0 su 4).
+
+**Strada 2: quante foto servirebbero (curva di apprendimento).** Lettore lineare su BioCLIP 2 e Pl@ntNet (3 semi), con 0, 25, 50 e 100% delle 3.088 foto nuove; prova: 4.369 foto, fra cui le stesse 652 delle classi deboli:
+
+| foto nuove usate | 30 classi del giro | tutte le foto di prova | validazione |
+|---|---|---|---|
+| 0 | 81,3% (±1,7) | 82,69% | 81,51% |
+| 772 (25%) | 82,8% (±1,6) | 83,09% | 82,08% |
+| 1.544 (50%) | 83,4% (±0,9) | 82,76% | 81,87% |
+| 3.088 (100%) | 84,6% (±1,1) | 82,78% | 82,03% |
+
+Ogni raddoppio delle foto nuove vale circa un punto sulle classi deboli e il totale non cambia: per un salto serio ne servirebbero molte di più, e il serbatoio aperto è finito.
+
+**Come conta l'app.** L'app dichiara una risposta di gruppo (cocciniglie, afidi, aleurodidi...) quando la somma delle specie del gruppo supera il 75% (§59). Contando così, sulle 30 classi del giro la risposta è giusta
+nell'89,7% dei casi invece dell'87,1% (nel 60% dei casi la risposta è di gruppo), su tutte le foto di prova nel 95,7% invece del 94,4%: gran parte dell'errore fra specie sorelle l'utente non lo vede.
+Restano deboli, anche contando così, Myzus persicae (3 su 8), Bemisia tabaci (5 su 9), Lichtensia viburni (6 su 9), Trialeurodes (11 su 15) e gli Aphidiinae (8 su 11).
+
+**Banco dei casi** (`scripts/prova_utente.py`, 36 foto di agrumi e carciofo): 27 su 36, come dopo il giro BG. Le 9 sbagliate: 5 di fumaggine (due lette come greening con il 58% e il 26%, una come «pianta sana» al 40%,
+una come colonie di aleurodidi al 93% perché le mosche bianche ci sono davvero, una senza risposta chiara), 2 di cocciniglie (una letta come cotonello al 77%, che è una cocciniglia, una come ragnetto rosso al 30% contro il 26%)
+e 2 di mine del carciofo (una come oidio, una come tignola del pomodoro al 55%, anch'essa una minatrice). Tre sono scambi con avversità vicine o compresenti (aleurodidi con fumaggine, cotonello con cocciniglie, tignola del pomodoro con le mine); non emerge un difetto sistematico da correggere con una regola dell'app.
+
+**Strada 3: gli ultimi 2 blocchi di BioCLIP 2 riaddestrati (prova piccola del giro BE, non portata nell'app).** `scripts/prova_ultimi_blocchi.py`: sulle 6.841 foto delle 30 classi del giro (5.348 per l'addestramento,
+841 di validazione, 652 di prova, scelta fra le sole 30 classi) si salvano i gettoni di BioCLIP 2 dopo i primi 22 blocchi (0,14 s a foto, 3,6 GB in memoria), poi si riaddestrano i blocchi 23 e 24, la norma finale,
+la proiezione e una testa (5 epoche, velocità 2·10⁻⁵ per i blocchi, 40% dei gettoni oscurati a caso; circa 2-3 minuti a epoca su 4 processori). Le caratteristiche rifatte dai gettoni coincidono con quelle dell'estrazione (coseno minimo 0,9997).
+
+| lettore (stesse foto, 30 classi) | validazione | prova (652 foto) |
+|---|---|---|
+| A: BioCLIP 2 congelato, lettore lineare | 87,04 | 88,34 |
+| **B: ultimi 2 blocchi riaddestrati** | 89,18 | **90,64** (rispetto ad A: 17 foto guadagnate, 2 perse) |
+| C: BioCLIP 2 + Pl@ntNet + leggeri congelati, lettore lineare (3 semi) | 86,52 | 89,06 |
+| **E: media di B e C**, peso di B 0,5-0,6 scelto sulla validazione (3 semi) | 90,45 | **91,16** (+2,1 rispetto a C: +2,0, +1,8, +2,5) |
+
+Il guadagno è reale e **resta quando si affianca agli altri encoder** (nel giro V un riaddestramento analogo dell'estrattore per gli insetti non aggiungeva niente nella fusione, 80,7 contro 80,8, §20). Le classi che migliorano di più: Planococcus citri 73 → 91%,
+Ceroplastes sinensis 90 → 97%, Macrosiphum euphorbiae 84 → 90%, Lichtensia viburni 78 → 89%, Eriosoma lanigerum 91 → 93%; Bemisia tabaci, Myzus persicae e Toxoptera aurantii non si muovono.
+**Limiti:** scelta chiusa fra 30 classi (con le 241 dell'app il guadagno sarà minore), lettori lineari e non i lettori veri, una sola prova di riaddestramento, nessuna misura sui falsi allarmi delle piante sane né sulle altre classi.
+
+**Perché non è nell'app.** I lettori delle quattro prove (piante, malattie, carenze, insetti) leggono le caratteristiche di BioCLIP 2: con i blocchi cambiati vanno riaddestrati e rimisurati tutti, cioè rifare le caratteristiche di BioCLIP 2
+di circa 300.000 foto (0,15 s a foto: circa 12 ore su questa macchina) e di nuovo il giro di pubblicazione. In alternativa si può tenere BioCLIP 2 com'è e aggiungere i due blocchi nuovi come ramo in più solo per gli insetti:
+cambia la struttura del modello (serve `scripts/build_web.py`, che qui non ha i dati dei giri) e pesa circa 25 MB in più (a 8 bit), con un tempo di calcolo di BioCLIP 2 più alto di circa l'8%. Con una GPU, o con il Mac,
+il calcolo si accorcia molto.
+
+**Decisione: non pubblicato.** Il lettore aggiornato (strada 1) rispetta le regole ma guadagna circa un punto su 30 classi (nel totale +0,1) e ogni pubblicazione del modello riscrive i 10 pezzi del file
+(≈500 MB in più nella storia di git, che è già a 1,6 GB). Si pubblicherà quando ci sarà un guadagno più grande da portare nello stesso giro. I dati sono nei file locali del giro (`/home/user/feat_bl`,
+`pest_bl2a.pt`) e si rifanno con `scripts/aggiorna_pubblicati.py` più l'elenco BH. **Le foto nuove non bastano:** le classi deboli sono limitate dall'encoder (le specie sorelle hanno caratteristiche quasi identiche),
+non dal numero di foto; la leva che ha mosso di più è riaddestrare gli ultimi blocchi di BioCLIP 2 (+2 punti sulle 30 classi, strada 3), che richiede una GPU o il Mac per rifare tutti i lettori (giro BE, da riprendere con più foto e più classi).
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
