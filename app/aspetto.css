@@ -1,0 +1,95 @@
+/* Aspetto dell'app (rinnovo grafico). Si carica dopo lo stile della pagina e ne ritocca solo l'aspetto: i colori del marchio
+   (blu #003468, verde #6eb43f) restano quelli, niente caratteri scaricati e niente librerie. Il movimento è leggero e si
+   spegne con «riduci movimento» del telefono. Le regole con color-mix, backdrop-filter e :has() sono un di più: dove un
+   telefono non le conosce, resta lo stile della pagina. */
+
+:root{color-scheme:light;--r:20px;--r-s:14px;--ease:cubic-bezier(.22,.8,.24,1);--shadow:0 1px 2px rgba(0,30,60,.05),0 12px 30px -14px rgba(0,30,60,.24);--ring:0 0 0 4px rgba(110,180,63,.32);--glass:rgba(255,255,255,.93)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark;--glass:rgba(16,27,49,.93)}}
+:root[data-theme="dark"]{color-scheme:dark;--glass:rgba(16,27,49,.93)}
+
+html{-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(130% 46% at 50% -8%,rgba(110,180,63,.13),transparent 62%),var(--bg);background-repeat:no-repeat}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+
+/* testata */
+.topbar{background:linear-gradient(135deg,#00234a 0%,#003468 48%,#0b5aa6 130%);padding:calc(12px + env(safe-area-inset-top)) 16px 18px;border-radius:0 0 26px 26px;box-shadow:0 14px 26px -18px rgba(0,30,60,.75);margin-bottom:6px}
+.topbar .logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(150deg,#93d466,#6eb43f);box-shadow:0 4px 10px -3px rgba(0,0,0,.4),0 1px 0 rgba(255,255,255,.35) inset}
+.topbar h1{font-size:1.28rem;font-weight:760;letter-spacing:.005em}
+.topbar p{opacity:.88}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .topbar{background:linear-gradient(135deg,#091a31 0%,#0f2747 55%,#17375f 130%)}}
+:root[data-theme="dark"] .topbar{background:linear-gradient(135deg,#091a31 0%,#0f2747 55%,#17375f 130%)}
+main{padding-top:10px}
+
+/* schede */
+.card{border-radius:var(--r);padding:18px;border-color:color-mix(in srgb,var(--line) 70%,transparent);box-shadow:var(--shadow)}
+.card>h2:first-child{position:relative;padding-left:14px}
+.card>h2:first-child::before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:5px;border-radius:3px;background:var(--green)}
+.warn{border-radius:var(--r-s)}
+.verdetto,.dose-box,.pick-card,.alt-card{border-radius:var(--r-s)}
+
+/* pulsanti e campi: tocco che risponde */
+button,.btn{transition:transform .12s var(--ease),filter .18s,background-color .18s,border-color .18s,color .18s,box-shadow .18s;touch-action:manipulation}
+button:not(:disabled):active,label.btn:active,.btn:active{transform:scale(.975)}
+@media (hover:hover){button:not(:disabled):hover,label.btn:hover{filter:brightness(1.1)}}
+button,label.btn,.btn{border-radius:var(--r-s)}
+input,select,textarea{border-radius:var(--r-s);transition:border-color .15s,box-shadow .15s,background-color .15s}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;border-color:var(--accent);box-shadow:var(--ring)}
+select:disabled,input:disabled,textarea:disabled{background:color-mix(in srgb,var(--bg) 60%,var(--card));color:var(--muted);cursor:not-allowed}
+select{text-overflow:ellipsis}
+input[type=search]{-webkit-appearance:none;appearance:none}
+
+/* righe che si aprono: freccia che gira al posto del triangolo del browser */
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";display:inline-block;width:.46em;height:.46em;margin:0 .7em .14em .2em;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(-45deg);transition:transform .22s var(--ease);opacity:.8}
+details[open]>summary::before{transform:rotate(45deg)}
+
+/* barra in basso: vetro sfocato e pastiglia verde dietro la scheda attiva */
+.tabs{background:var(--glass);-webkit-backdrop-filter:saturate(1.5) blur(18px);backdrop-filter:saturate(1.5) blur(18px);border-top-color:color-mix(in srgb,var(--line) 85%,transparent);box-shadow:0 -10px 26px -16px rgba(0,30,60,.4)}
+.tabs button{isolation:isolate;transition:color .2s,transform .12s var(--ease);-webkit-tap-highlight-color:transparent}
+.tabs button[aria-selected="true"]::before{display:none}
+.tabs button::after{content:"";position:absolute;z-index:-1;top:3px;left:50%;width:54px;height:31px;margin-left:-27px;border-radius:16px;background:var(--green);opacity:0;transform:scale(.55);transition:opacity .22s,transform .3s var(--ease)}
+.tabs button[aria-selected="true"]::after{opacity:.27;transform:scale(1)}
+.tabs button .ic{transition:transform .25s var(--ease)}
+.tabs button[aria-selected="true"] .ic{transform:translateY(-1px) scale(1.07)}
+.tabs button:active{transform:scale(.93)}
+
+/* entrata dolce quando si cambia scheda o si apre un corso o una lezione */
+@keyframes entra{from{opacity:0;transform:translateY(10px)}}
+main>div[id^="tab-"]:not([hidden]),#co-corso:not([hidden]),#co-lezione:not([hidden]){animation:entra .26s var(--ease) backwards}
+
+/* salti rapidi in cima alla scheda Corsi */
+.salta{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;margin:6px -16px 0;padding:8px 16px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);scrollbar-width:none}
+.salta::-webkit-scrollbar{display:none}
+.salta button{flex:0 0 auto;min-height:38px;padding:6px 14px;border-radius:20px;background:var(--card);color:var(--head);border:1.5px solid var(--line);font-size:.9rem;font-weight:650;box-shadow:none}
+.salta button:active{background:var(--tint)}
+
+/* corsi e schemi: righe cliccabili con freccia */
+.co-item,.lz-item{position:relative;border-radius:var(--r-s);padding-right:34px;transition:border-color .18s,background-color .18s,transform .12s var(--ease)}
+.co-item::after,.lz-item::after{content:"";position:absolute;right:14px;top:50%;width:.55em;height:.55em;margin-top:-.3em;border-right:2.5px solid var(--muted);border-top:2.5px solid var(--muted);transform:rotate(45deg);opacity:.7}
+.co-item:active,.lz-item:active{background:var(--tint)}
+.co-item.cons{background:linear-gradient(135deg,var(--tint),var(--card))}
+.progress{border-radius:6px}
+.progress span{border-radius:6px;transition:width .4s var(--ease)}
+.opts button{border-radius:var(--r-s);transition:background-color .18s,border-color .18s,transform .12s var(--ease)}
+
+/* tema scuro: pastiglie e righe un po' più chiare */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tabs button[aria-selected="true"]::after{opacity:.3}}
+:root[data-theme="dark"] .tabs button[aria-selected="true"]::after{opacity:.3}
+
+/* chi preferisce meno movimento: niente entrata, niente pressione, niente scorrimento morbido */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  button:not(:disabled):active,label.btn:active,.btn:active,.tabs button:active{transform:none}
+}
+
+/* campi affiancati: se un'etichetta va a capo, le caselle restano comunque sulla stessa linea */
+@supports selector(label:has(select)) {
+  .row>label:has(>input:not([type="checkbox"]):not([type="radio"]),>select){display:flex;flex-direction:column;gap:4px}
+  .row>label:has(>input:not([type="checkbox"]):not([type="radio"]),>select)>:is(input,select){margin-top:auto}
+  /* sul telefono i menu di scelta del Calendario stanno a tutta larghezza: a metà il testo veniva tagliato */
+  @media (max-width:430px){.row>label:has(>#kl-kind,>#kl-crop,>#kl-phase,>#kl-sit){flex-basis:100%}}
+}
+label[for="kl-adv"]{margin-top:10px}
+@media (min-width:600px){.salta{border-radius:0 0 16px 16px;box-shadow:var(--shadow)}}

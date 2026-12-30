@@ -108,6 +108,16 @@
       (viste && viste[l.id] ? '<span class="tag-ok">vista</span>' : '') +
       '<p class="muted">' + esc(l.breve) + '</p><p class="small muted">' + nPassi(l) + (np ? ' · ' + np + (np === 1 ? ' prodotto' : ' prodotti') : '') + '</p></button>';
   }
+  // icona di ogni gruppo nell'elenco (tratti semplici, il colore lo dà lo stile)
+  var ICO = {
+    piante: '<path d="M5 19c0-9 6-14 14-14 0 8-5 14-14 14z"/><path d="M5 19l8-8"/>',
+    malattie: '<circle cx="12" cy="12" r="5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>',
+    insetti: '<ellipse cx="12" cy="14" rx="4.2" ry="6"/><path d="M12 8V5M9.6 6.2L8 4M14.4 6.2L16 4M7.8 12H4M7.8 16H4M16.2 12H20M16.2 16H20"/>',
+    prodotti: '<path d="M9.5 3h5M10.5 3v6.2L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L13.5 9.2V3"/><path d="M8 15h8"/>',
+    rame: '<path d="M12 3l7 3v5.2c0 4.6-3 7.6-7 9.8-4-2.2-7-5.2-7-9.8V6z"/>',
+    principi: '<circle cx="12" cy="12" r="1.8"/><ellipse cx="12" cy="12" rx="9" ry="3.8"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)"/>'
+  };
+  function icona(g) { return ICO[g] ? '<span class="lz-ico" aria-hidden="true"><svg viewBox="0 0 24 24">' + ICO[g] + '</svg></span>' : ''; }
   function htmlHub(dati, viste) {
     var h = '<h2>Video-lezioni</h2><p class="muted intro">Schemi animati, passo per passo, su piante e colture, malattie, insetti e acari, e su come agiscono i prodotti Gowan, Mormino e AIFAR. Si guardano a passi (con voce, se il telefono ha una voce italiana) e finiscono con due domande.</p>' +
       '<label for="lz-cerca"><span class="muted">Cerca uno schema o un prodotto: peronospora, afidi, olivo, rame, FRAC 3, ferro…</span>' +
@@ -116,7 +126,7 @@
       '<div id="lz-risultati" aria-live="polite"></div><div id="lz-gruppi">';
     dati.gruppi.forEach(function (g) {
       var ls = dati.lezioni.filter(function (l) { return l.gruppo === g.id; }), nv = ls.filter(function (l) { return viste && viste[l.id]; }).length;
-      h += '<details class="lz-gruppo" data-g="' + esc(g.id) + '"><summary><strong>' + esc(g.titolo) + '</strong> <span class="muted small">' + ls.length + (ls.length === 1 ? ' schema' : ' schemi') +
+      h += '<details class="lz-gruppo" data-g="' + esc(g.id) + '"><summary>' + icona(g.id) + '<strong>' + esc(g.titolo) + '</strong> <span class="muted small">' + ls.length + (ls.length === 1 ? ' schema' : ' schemi') +
         (nv ? ' · ' + nv + (nv === 1 ? ' visto' : ' visti') : '') + '</span></summary><p class="muted small">' + esc(g.breve) + '</p>' +
         ls.map(function (l) { return voceLezione(l, viste); }).join('') + '</details>';
     });

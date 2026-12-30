@@ -196,6 +196,7 @@ con il riepilogo, che una persona controlla prima di pubblicare.
 - quiz con circa 9.600 foto controllate a vista da PlantDoc, Project-AgML (CC BY o MIT), iNaturalist (CC0, CC BY, CC BY-NC, con autore) e IP102 (solo uso accademico), Sud Italia e Calabria in primo piano;
 - consigli di difesa con i prodotti Gowan e botte con il catalogo: regole e calcolatore verificati dai test (`tests/test_consigli.py`, `tests/test_sprayer.py`, `tests/test_webapp.py`);
 - il lettore degli insetti è addestrato anche su IP102, concesso solo per uso accademico;
+- aspetto: `app/aspetto.css` è lo strato grafico comune (angoli e ombre morbide, testata e barra in basso con pastiglia sulla scheda attiva, entrata dolce delle schede, tema scuro, «riduci movimento»); non carica caratteri né immagini da fuori e sta nella cache offline. Nelle schede Consigli e Calendario i menu che aspettano una scelta dicono quale («Prima scegli la coltura»); la scheda Corsi ha i salti rapidi e i sei gruppi di video-lezioni come riquadri con icona; tornando a una scheda dalla barra in basso si riparte da dove eri. Si prova con `tests/test_aspetto.py` e, con Playwright, con `scripts/prova_aspetto.js`;
 - contributi: l'agronomo corregge il risultato, la foto resta nel telefono e si esporta come file JSON da importare con `plantcare import-contributi`. Il piano per migliorare la rete è in [docs/miglioramento.md](docs/miglioramento.md).
 
 Per ricostruirla dopo un nuovo addestramento:

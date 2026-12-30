@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PlantCare</title>
 <meta name="description" content="Riconoscimento di colture, malattie e carenze dalla foto, nel browser. Consigli di difesa, calendario, botte e quiz.">
+<meta name="theme-color" content="#0f2747" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#003468">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="app/icona-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="app/lezioni.css?v=20261229c">
+<link rel="stylesheet" href="app/lezioni.css?v=20261230a">
 <style>
 /* Colori del marchio Gowan: blu #003468 e verde #6eb43f (dal logo di Gowan Italia). Il verde chiaro non regge il
    testo bianco: si usa come sfondo con testo blu, o nella versione scura #3f7a1f per testo e pulsanti "giusto". */
@@ -171,6 +172,7 @@ details.lez ul.testo li{margin:3px 0}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .topbar{background:#0f2747}:root:not([data-theme="light"]) .steps li::before,:root:not([data-theme="light"]) .num{background:var(--green);color:#0b1422}:root:not([data-theme="light"]) .pick-card{border-color:var(--green)}}
 :root[data-theme="dark"] .topbar{background:#0f2747}:root[data-theme="dark"] .steps li::before,:root[data-theme="dark"] .num{background:var(--green);color:#0b1422}:root[data-theme="dark"] .pick-card{border-color:var(--green)}
 </style>
+<link rel="stylesheet" href="app/aspetto.css?v=20261230b">
 </head>
 <body>
 <header class="topbar">
@@ -345,6 +347,7 @@ details.lez ul.testo li{margin:3px 0}
 </div>
 
 <div id="tab-corsi" hidden>
+<nav class="salta" id="co-salta" aria-label="Vai a"><button type="button" data-vai="co-schemi">Video-lezioni</button><button type="button" data-vai="co-lista">Tutti i corsi</button><button type="button" data-vai="co-cons">Consigliati</button></nav>
 <section class="card" id="co-cons">
 <h2>Corsi di riconoscimento</h2>
 <p class="muted intro">Lezioni brevi con le foto del quiz: colture, malattie, insetti e acari, carenze. I corsi consigliati vengono dalle risposte sbagliate del quiz; i progressi restano solo su questo telefono.</p>
@@ -364,8 +367,9 @@ details.lez ul.testo li{margin:3px 0}
 <h3><span class="num">1</span>La botte</h3>
 <div class="row">
 <label>Capienza della botte (litri)<input id="tk-vol" type="number" min="1" step="1" inputmode="decimal"></label>
-<label>Acqua per ettaro (l/ha) <span class="muted">quanta ne distribuisci su un ettaro</span><input id="tk-wha" type="number" min="1" step="1" inputmode="decimal"></label>
+<label>Acqua per ettaro (l/ha)<input id="tk-wha" type="number" min="1" step="1" inputmode="decimal"></label>
 </div>
+<p class="muted small" style="margin:6px 0 0">Acqua per ettaro: quanta ne distribuisci su un ettaro di coltura.</p>
 <label for="tk-crop" style="margin-top:8px">Coltura da trattare <span class="muted">facoltativa: serve a proporre le dosi registrate</span></label>
 <select id="tk-crop"><option value="">Non indicata</option></select>
 <details style="margin-top:8px">
@@ -403,8 +407,8 @@ details.lez ul.testo li{margin:3px 0}
 <script src="app/lezioni_scene_insetti.js?v=20261229b"></script>
 <script src="app/lezioni_scene_rame.js?v=20261229b"></script>
 <script src="app/lezioni_scene_principi.js?v=20261230a"></script>
-<script src="app/lezioni.js?v=20261230a"></script>
+<script src="app/lezioni.js?v=20261230b"></script>
 <script src="app/condividi.js?v=20261229c"></script>
-<script src="app/app.js?v=20261229b"></script>
+<script src="app/app.js?v=20261230a"></script>
 </body>
 </html>

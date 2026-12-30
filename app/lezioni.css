@@ -50,23 +50,25 @@
   .lz-svg .glow{opacity:.5}
 }
 /* la pagina della lezione */
-.lz{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);margin:10px 0}
-.lz-scena{background:var(--tint);padding:4px 6px}
+.lz{border:1px solid var(--line);border-radius:var(--r,18px);overflow:hidden;background:var(--card);margin:10px 0;box-shadow:var(--shadow)}
+.lz-scena{background:var(--tint);padding:6px 8px}
+@supports (background:color-mix(in srgb,red 10%,white)){.lz-scena{background:linear-gradient(180deg,var(--tint),color-mix(in srgb,var(--tint) 55%,var(--card)))}}
 .lz-scena svg{display:block;width:100%;height:auto;max-height:62vh}
 .lz-barra{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 8px 0;flex-wrap:wrap}
-.lz-barra button{min-height:44px;min-width:44px;padding:8px 12px}
+.lz-barra button{min-height:46px;min-width:46px;padding:8px 14px;border-radius:23px}
+.lz-prec,.lz-succ{width:46px;padding:8px 0!important}
 .lz-dots{order:5;flex:1 1 100%;display:flex;justify-content:center}
 .lz-play{min-width:120px}
 .lz-dot{flex:0 0 auto;position:relative;width:30px;min-width:30px;height:44px;min-height:44px;padding:0;background:transparent;border:0;border-radius:8px}
 .lz-dot::before{content:"";position:absolute;left:8px;top:16px;width:14px;height:14px;border-radius:50%;border:2px solid var(--head);background:transparent;box-sizing:border-box}
 .lz-dot[aria-current="step"]::before{background:var(--green);border-color:var(--green-d)}
 .lz-dot.fatto::before{background:var(--head);opacity:.55}
-.lz-did{padding:4px 14px 12px}
+.lz-did{margin:4px 14px 14px;padding:6px 0 6px 12px;border-left:4px solid var(--green)}
 .lz-did h3{margin:4px 0 2px;color:var(--head);font-size:1.02rem}
 .lz-did p{margin:2px 0}
 .lz-voce{font-size:.82rem}
 .lz-pagina h2{margin-bottom:4px}
-.lz-pagina .lz-box{border-left:4px solid var(--green);background:var(--tint);border-radius:10px;padding:8px 12px;margin:10px 0}
+.lz-pagina .lz-box{border-left:4px solid var(--green);background:var(--tint);border-radius:12px;padding:10px 14px;margin:12px 0}
 .lz-pagina .lz-box h3{margin:0 0 2px}
 .lz-pagina .lz-box ul{margin:4px 0;padding-left:18px}
 .lz-pagina .lz-att{border-left-color:var(--warn);background:var(--warnbg);color:var(--warn)}
@@ -89,9 +91,26 @@
 .lz-forn[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
 .lz-chip{cursor:pointer;min-height:0;font-weight:500}
 /* elenco: gruppi ripiegabili, pulsanti dentro i capitoli dei corsi, link accanto alle diagnosi */
-.lz-gruppo{border:1px solid var(--line);border-radius:14px;padding:4px 12px;margin:10px 0;background:var(--card)}
-.lz-gruppo>summary{cursor:pointer;padding:8px 0;list-style-position:inside}
-.lz-gruppo[open]>summary{border-bottom:1px solid var(--line);margin-bottom:6px}
+/* i sei gruppi sono riquadri con icona; quello aperto occupa tutta la larghezza e mostra i suoi schemi */
+#lz-gruppi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.lz-gruppo{--g:#3f7a1f;border:1px solid var(--line);border-radius:var(--r-s,14px);padding:0;margin:0;background:var(--card);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.lz-gruppo[data-g="malattie"]{--g:#c0562a}.lz-gruppo[data-g="insetti"]{--g:#b0344b}.lz-gruppo[data-g="prodotti"]{--g:#0b5cad}.lz-gruppo[data-g="rame"]{--g:#b8732f}.lz-gruppo[data-g="principi"]{--g:#6b4bb8}
+.lz-gruppo>summary{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:122px;padding:14px 12px;cursor:pointer;list-style:none}
+.lz-gruppo>summary::before{display:none}
+.lz-gruppo>summary::after{content:"";position:absolute;right:14px;top:18px;width:.5em;height:.5em;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);transition:transform .22s ease;opacity:.7}
+.lz-gruppo>summary:active{background:var(--tint)}
+.lz-gruppo>summary strong{font-size:1rem;line-height:1.25;color:var(--head)}
+.lz-gruppo>summary .muted{font-size:.8rem}
+.lz-ico{display:grid;place-items:center;width:44px;height:44px;margin-bottom:8px;border-radius:14px;color:var(--g);background:var(--tint)}
+@supports (background:color-mix(in srgb,red 10%,white)){.lz-ico{background:color-mix(in srgb,var(--g) 14%,var(--card))}}
+.lz-ico svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:600px){#lz-gruppi{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lz-gruppo[open]{grid-column:1/-1;padding:0 14px 8px;border-color:var(--g)}
+.lz-gruppo[open]>summary{flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px 12px;min-height:0;padding:12px 30px 10px 0;border-bottom:1px solid var(--line);margin-bottom:6px}
+.lz-gruppo[open]>summary .lz-ico{margin:0}
+.lz-gruppo[open]>summary::after{top:50%;margin-top:-.2em;transform:rotate(-135deg)}
+:root[data-theme="dark"] .lz-ico{color:color-mix(in srgb,var(--g) 52%,#fff)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .lz-ico{color:color-mix(in srgb,var(--g) 52%,#fff)}}
 .lz-cap{margin:6px 0 10px}
 .lz-vai{border-color:var(--green);color:var(--head);font-weight:600}
 .lz-vai-p{margin:6px 0;font-size:.9rem}

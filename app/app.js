@@ -87,7 +87,7 @@
       $('kl-crop').innerHTML = '<option value="">Scegli la coltura</option>' +
         '<optgroup label="Colture del Disciplinare della Calabria">' + cal.map(function (c) { return opt(c.nome, c.nome); }).join('') + '</optgroup>' +
         '<optgroup label="Altre colture con prodotti Gowan registrati">' + alt.map(function (c) { return opt(c.nome, c.nome); }).join('') + '</optgroup>';
-      $('kl-crop').disabled = false;
+      $('kl-crop').disabled = false; klCrop();  // i menu successivi dicono «Prima la coltura»
       var defs = (DATA.readers.deficiency || { classes: [] }).classes.filter(function (c) { return DATA.carenze && DATA.carenze[c.label]; });
       $('kl-def').innerHTML = defs.map(function (c) { return opt(c.label, c.name); }).join('');
       $('kl-start').value = isoOggi(0); $('kl-harvest').value = isoOggi(120);
@@ -115,7 +115,7 @@
   function klCrop() {
     var crop = $('kl-crop').value, adv = $('kl-adv'), ph = $('kl-phase');
     $('kl-out').innerHTML = '';
-    if (!crop) { adv.disabled = ph.disabled = $('kl-sit').disabled = true; klReady(); return; }
+    if (!crop) { inAttesa(adv, 'Prima scegli la coltura'); inAttesa(ph, 'Prima la coltura'); inAttesa($('kl-sit'), 'Prima la malattia'); klReady(); return; }
     var list = Consigli.avversita(CS, crop), c = CS.cat.colture[CS.colture[crop].i];
     var grp = function (t) {
       return list.filter(function (e) { return e.t === t; }).map(function (e) {
@@ -135,7 +135,7 @@
   function klAdv() {
     var crop = $('kl-crop').value, id = $('kl-adv').value, sit = $('kl-sit');
     $('kl-prods').innerHTML = '';
-    if (!crop || !id) { sit.disabled = true; sit.innerHTML = ''; klReady(); return; }
+    if (!crop || !id) { inAttesa(sit, crop ? 'Prima la malattia' : 'Prima la coltura'); klReady(); return; }
     var e = Consigli.avversita(CS, crop).filter(function (x) { return x.id === id; })[0];
     sit.innerHTML = Consigli.situazioni(CS, e.t).map(function (x) { return opt(x.id, x.nome); }).join('');
     sit.disabled = false;
@@ -223,7 +223,9 @@
 
   // ------------------------------------------------------------------ schede
   var TABS = ['reader', 'consigli', 'calendario', 'quiz', 'corsi', 'tank', 'info'], tabAttiva = 'reader';
-  function showTab(name) {
+  var posizioni = {};  // dove eri in ogni scheda: tornando dalla barra in basso si riparte da lì
+  function showTab(name, ricorda) {
+    posizioni[tabAttiva] = window.pageYOffset || 0;
     tabAttiva = name;
     if (name !== 'corsi' && window.Lezioni) Lezioni.ferma();
     TABS.forEach(function (t) {
@@ -234,9 +236,11 @@
     if (name === 'consigli') catReady.then(initConsigli, function () { $('cs-status').textContent = 'Catalogo non disponibile: ricarica la pagina.'; });
     if (name === 'calendario') catReady.then(initCalendario, function () { $('kl-status').textContent = 'Catalogo non disponibile: ricarica la pagina.'; });
     if (name === 'corsi') initCorsi();
-    window.scrollTo(0, 0);
+    var y = ricorda && posizioni[name] ? posizioni[name] : 0;
+    window.scrollTo(0, y);
+    if (y) window.requestAnimationFrame(function () { window.scrollTo(0, y); });
   }
-  TABS.forEach(function (t) { $('t-' + t).addEventListener('click', function () { showTab(t); }); });
+  TABS.forEach(function (t) { $('t-' + t).addEventListener('click', function () { showTab(t, t !== tabAttiva); }); });
 
   // ------------------------------------------------------------------ modello
   // Il modello si scarica una volta sola e resta nella memoria permanente dell'app (Cache Storage), legato
@@ -2906,8 +2910,15 @@
   function vistaCorsi(v) {
     $('co-cons').hidden = $('co-lista').hidden = $('co-schemi').hidden = v !== 'lista';
     $('co-corso').hidden = v !== 'corso'; $('co-lezione').hidden = v !== 'lezione';
+    $('co-salta').hidden = v !== 'lista';
     if (v !== 'lezione' && window.Lezioni) Lezioni.ferma();
   }
+  Array.prototype.forEach.call(document.querySelectorAll('#co-salta [data-vai]'), function (b) {
+    b.addEventListener('click', function () {
+      var el = $(b.getAttribute('data-vai'));
+      if (el && !el.hidden) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
   function renderSchemi() {
     var box = $('co-schemi'), forn = null;
     if (!lezOk()) { box.hidden = true; return; }
@@ -3108,7 +3119,7 @@
       $('cs-crop').innerHTML = '<option value="">Scegli la coltura</option>' +
         '<optgroup label="Colture del Disciplinare della Calabria">' + cal.map(function (c) { return opt(c.nome, c.nome); }).join('') + '</optgroup>' +
         '<optgroup label="Altre colture con prodotti Gowan registrati">' + alt.map(function (c) { return opt(c.nome, c.nome); }).join('') + '</optgroup>';
-      $('cs-crop').disabled = false;
+      $('cs-crop').disabled = false; csCrop();  // i menu successivi dicono «Prima scegli la coltura»
       $('cs-last').innerHTML = '<option value="">Nessuno o non so</option>' + cat.prodotti.filter(function (p) { return p.codici && p.codici.length; })
         .map(function (p) { return opt(p.nome, p.nome + ' (' + p.codici.join(' + ') + ')'); }).join('');
       $('cs-status').textContent = 'Catalogo Gowan: ' + cat.prodotti.length + ' prodotti e ' + cat.usi.length + ' usi registrati. ' + normeText();
@@ -3120,10 +3131,12 @@
     if (csPending) { var p = csPending; csPending = null; $('cs-crop').value = p.c; csCrop(); $('cs-adv').value = p.a; csAdv(); }
   }
   function openConsigli(crop, adv) { csPending = { c: crop, a: adv }; showTab('consigli'); }
+  // un menu che aspetta una scelta precedente dice quale, invece di restare vuoto
+  function inAttesa(sel, testo) { sel.innerHTML = '<option value="">' + testo + '</option>'; sel.disabled = true; }
   function csCrop() {
     var crop = $('cs-crop').value, adv = $('cs-adv'), ph = $('cs-phase');
     $('cs-out').innerHTML = '';
-    if (!crop) { adv.disabled = ph.disabled = $('cs-sit').disabled = true; csReady(); return; }
+    if (!crop) { inAttesa(adv, 'Prima scegli la coltura'); inAttesa(ph, 'Prima scegli la coltura'); inAttesa($('cs-sit'), 'Prima scegli la malattia'); csReady(); return; }
     var list = Consigli.avversita(CS, crop), c = CS.cat.colture[CS.colture[crop].i];
     var grp = function (t) {
       return list.filter(function (e) { return e.t === t; }).map(function (e) {
@@ -3143,7 +3156,7 @@
   }
   function csAdv() {
     var crop = $('cs-crop').value, id = $('cs-adv').value, sit = $('cs-sit');
-    if (!crop || !id) { sit.disabled = true; sit.innerHTML = ''; csReady(); return; }
+    if (!crop || !id) { inAttesa(sit, crop ? 'Prima scegli la malattia o il parassita' : 'Prima scegli la coltura'); csReady(); return; }
     var e = Consigli.avversita(CS, crop).filter(function (x) { return x.id === id; })[0];
     sit.innerHTML = Consigli.situazioni(CS, e.t).map(function (x) { return opt(x.id, x.nome); }).join('');
     sit.disabled = false;

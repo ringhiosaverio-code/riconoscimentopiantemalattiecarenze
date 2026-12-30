@@ -49,7 +49,8 @@ app/lezioni_scene_piante.js, _malattie.js, _insetti.js, _rame.js, _principi.js  
                                    nei principi: passi di base uguali per tutti, L.* = il prodotto, dove va, quando agisce, etichetta, limiti, e T.* = il disegno del
                                    bersaglio, uno per famiglia: DMI, ammine, actina, ecc.)
 app/lezioni.js                     il motore (comandi, voce, ricerca, pagine, collegamenti ai corsi)
-app/lezioni.css                    colori (variabili --sc-*, tema chiaro e scuro), animazioni, comandi
+app/lezioni.css                    colori (variabili --sc-*, tema chiaro e scuro), animazioni, comandi, riquadri dei gruppi con la loro icona
+app/aspetto.css                    strato grafico comune a tutta l'app (vedi README: «aspetto»)
 ```
 
 Ogni lezione può dire in che **capitolo** di un corso sta (`capitoli: [[funghi, "Oidi (mal bianco)"]]`, controllato contro
