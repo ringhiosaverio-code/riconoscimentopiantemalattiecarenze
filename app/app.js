@@ -31,9 +31,13 @@
       if (a) a.hidden = false;
     });
   }
-  var ready = Promise.all(['readers.json', 'organs.json', 'mixing_rules.json', 'sources.json', 'quiz.json', 'causes.json', 'quiz_tips.json'].map(getJSON))
+  // colture_nuove.json è facoltativo: senza, restano le colture del modello
+  var ready = Promise.all(['readers.json', 'organs.json', 'mixing_rules.json', 'sources.json', 'quiz.json', 'causes.json', 'quiz_tips.json'].map(function (n) { return getJSON(n); })
+    .concat([getJSON('colture_nuove.json').catch(function () { return null; })]))
     .then(function (a) {
       DATA.readers = a[0]; DATA.organs = a[1]; DATA.rules = a[2]; DATA.sources = a[3]; DATA.quiz = a[4]; DATA.causes = a[5]; DATA.quizTips = a[6];
+      // colture aggiunte dopo il modello (cavoli, bietola, legumi...): si aggiungono alle classi della coltura prima del menu
+      if (window.ColtureNuove && a[7]) ColtureNuove.carica(a[7], DATA.readers);
       var sel = $('organ');
       DATA.organs.forEach(function (o) { var op = document.createElement('option'); op.value = o.id; op.textContent = o.label; sel.appendChild(op); });
       var cs = $('crop');
@@ -745,6 +749,7 @@
         var res = {};
         Object.keys(somme).forEach(function (hd) { res[hd] = Array.prototype.slice.call(somme[hd]); });
         res.nViste = viste.length;
+        if (window.ColtureNuove) ColtureNuove.estendi(res);  // colture aggiunte dopo il modello, dall'impronta BioCLIP 2
         res.mini = miniatura(source, w, h);
         // più foto della stessa pianta (es. foglia, rovescio, frutto): si uniscono come fa un agronomo che
         // guarda più parti prima di decidere. Coltura, malattia e carenze: media; insetti: il massimo, perché
@@ -955,13 +960,13 @@
     if (!s || s.soglia > 1 || p < s.soglia || s.giuste == null) return '';
     return ' <span class="sure">risposta sicura</span><span class="muted"> (con questa confidenza, sulle foto di campo di prova: giusta nel ' + pct(s.giuste) + ' dei casi)</span>';
   }
-  function hypHtml(set, nameOf, lev, level, what) {
+  function hypHtml(set, nameOf, lev, level, what, nota) {
     var item = function (x) { return '<li>' + esc(nameOf(x[1])) + ' <span class="muted">' + pct(x[0]) + '</span></li>'; };
     var h = '<div class="hyp"><p><strong>' + what + ': ' + set.length + '</strong> <span class="muted">— sulle foto di campo di prova la risposta giusta era nell\'elenco ' +
       pct(lev.copertura) + ' delle volte (obiettivo ' + level + ' su 100)</span></p><ol>' + set.slice(0, 6).map(item).join('') + '</ol>';
     if (set.length > 6) h += '<details><summary>Altre ' + (set.length - 6) + ' ipotesi meno probabili</summary><ol start="7">' + set.slice(6).map(item).join('') + '</ol></details>';
     if (set.length > 6) h += '<p class="muted">Elenco lungo: la foto da sola non basta. Indica la coltura, inquadra la parte colpita da vicino o chiedi un\'analisi.</p>';
-    return h + '</div>';
+    return h + (nota || '') + '</div>';
   }
 
   // ------------------------------------------------------------------ quando serve il laboratorio
@@ -2242,7 +2247,8 @@
       answers[hd] = ok ? best : null;
       h += '<div class="reader"><h3>' + esc(READER_LABELS[hd]) + ': ' + esc(ok ? best.name : (assenteUE ? 'non determinabile' : 'non determinabile')) + '</h3>';
       if (assenteUE) h += '<p class="warn crit">Il lettore propone ' + esc(best.name) + ', un organismo da quarantena mai trovato in Italia né in Europa: prima vanno escluse le cause comuni con sintomi simili (vedi il ragionamento in alto).</p>';
-      if (ok && hd !== 'deficiency') h += '<p>' + sureNote(hd, t[0][0], hd === 'disease' && crop) + '</p>';
+      if (ok && hd === 'plant' && window.ColtureNuove && ColtureNuove.ePerNuova(best.label)) h += '<p class="muted">' + esc(ColtureNuove.nota(best.label)) + '</p>';
+      else if (ok && hd !== 'deficiency') h += '<p>' + sureNote(hd, t[0][0], hd === 'disease' && crop) + '</p>';
       t.forEach(function (x) {
         var c = hd === 'disease' ? perColtura(R.classes[x[1]], crop || (answers.plant && answers.plant.label)) : R.classes[x[1]];
         h += '<div class="cand"><div class="bar"><span style="width:' + (x[0] * 100).toFixed(1) + '%"></span><em>' + esc(c.name) + '</em></div><div class="p">' + pct(x[0]) + '</div></div>';
@@ -2251,10 +2257,13 @@
       if (lev) {
         var set = hypSet(res[hd], lev);
         if (hd === 'disease') dset = set;
-        h += hypHtml(set, function (i) { return hd === 'disease' ? perColtura(R.classes[i], crop || (answers.plant && answers.plant.label)).name : R.classes[i].name; }, lev, hd === 'disease' ? 99 : 95, 'Ipotesi');
+        var notaNuove = hd === 'plant' && window.ColtureNuove && set.some(function (x) { return ColtureNuove.ePerNuova(R.classes[x[1]].label); })
+          ? '<p class="muted">Tra le ipotesi c\'è una coltura aggiunta dopo il modello: la percentuale qui sopra è misurata sulle colture del modello, non su quelle aggiunte.</p>' : '';
+        h += hypHtml(set, function (i) { return hd === 'disease' ? perColtura(R.classes[i], crop || (answers.plant && answers.plant.label)).name : R.classes[i].name; }, lev, hd === 'disease' ? 99 : 95, 'Ipotesi', notaNuove);
       }
       var field = R.field && (R.field.plantdoc || R.field.inatag);
-      h += '<p class="muted">Affidabilità sul test: ' + pct(R.test_accuracy) + (R.test_note ? ' (' + esc(R.test_note) + ')' : '') + (field ? '; su foto di campo: ' + pct(field.accuracy) : '') + '.</p></div>';
+      var nNuoveR = hd === 'plant' && window.ColtureNuove && ColtureNuove.attivo() ? ColtureNuove.nuove().length : 0;  // misure del modello: valgono per le sue colture
+      h += '<p class="muted">Affidabilità sul test' + (nNuoveR ? ' (colture del modello)' : '') + ': ' + pct(R.test_accuracy) + (R.test_note ? ' (' + esc(R.test_note) + ')' : '') + (field ? '; su foto di campo: ' + pct(field.accuracy) : '') + '.</p></div>';
     });
     var dannoInsetto = insettoSicuro && !ci.utile;
     var cz = dannoInsetto ? { html: '<div class="reader"><h3>Causa dei sintomi: ' + (/acar|ragnet|eriofid/i.test(ci.name) ? 'acaro' : 'insetto') + '</h3></div>', best: null, pests: 1, ids: [] } : causeBlock(res.disease);
@@ -3590,7 +3599,8 @@
     var h = '<table><tr><th>Lettore e foto di prova</th><th class="n">Giuste</th></tr>';
     ['plant', 'disease', 'pest', 'deficiency'].forEach(function (hd) {
       if (!R[hd]) return;
-      h += '<tr><td colspan="2"><strong>' + names[hd] + '</strong> <span class="muted">(' + R[hd].classes.length + ' classi; prova mista con foto di laboratorio: ' + pct(R[hd].test_accuracy) + (R[hd].test_note ? ', ' + esc(R[hd].test_note) : '') + ')</span></td></tr>';
+      var nNuove = hd === 'plant' && window.ColtureNuove && ColtureNuove.attivo() ? ColtureNuove.nuove().length : 0;  // colture del lettore supplementare: non fanno parte di queste misure
+      h += '<tr><td colspan="2"><strong>' + names[hd] + '</strong> <span class="muted">(' + (R[hd].classes.length - nNuove) + ' classi' + (nNuove ? ' del modello, più ' + nNuove + ' colture nuove con un lettore supplementare' : '') + '; prova mista con foto di laboratorio: ' + pct(R[hd].test_accuracy) + (R[hd].test_note ? ', ' + esc(R[hd].test_note) : '') + ')</span></td></tr>';
       v.prove.filter(function (p) { return p.lettore === hd; }).forEach(function (p) {
         h += '<tr><td>' + esc(p.nome) + (p.prima ? ' <span class="muted">¹</span>' : '') + '</td><td class="n">' + pct(p.accuratezza) + '</td></tr>';
       });

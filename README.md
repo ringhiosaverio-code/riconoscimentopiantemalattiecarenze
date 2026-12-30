@@ -52,6 +52,8 @@ L'app usa la fotocamera del telefono o del computer (oppure una foto caricata) e
 
 **Risultati** (dettagli in `docs/lettori-ottici.md`): sulle foto di campo il lettore della malattia raggiunge il 76% (PlantDoc), quello della coltura il 79-89%, quello degli insetti il 74% (IP102). Su foto di laboratorio (PlantVillage) si arriva al 99%: la differenza indica che servono più foto di campo.
 
+**Colture aggiunte dopo il modello.** Il lettore della coltura del modello pubblicato conosce 56 colture. Altre 37 (cavoli, rapa, ravanello, spinacio, bietola, carota, sedano, prezzemolo, basilico, porro, zucca, patata dolce, okra, ceci, lenticchie, lupini, fagiolo dell'occhio, arachide, noce, pastinaca, valerianella, topinambur, erba cipollina, salvia, rosmarino, origano, menta, timo, alloro, orzo, avena, segale, riso, sorgo) le legge un lettore supplementare da 104 KB (`app/data/colture_nuove.json`) che guarda l'impronta BioCLIP 2 già calcolata dal modello: nessun nuovo scaricamento. Sulle foto di prova di iNaturalist le colture nuove sono giuste nell'87% dei casi e le colture del modello perdono 0,3 punti (94,4% → 94,1%). Metodo, elenco delle foto con autori e licenze, limiti: `docs/miglioramento.md`, sezione 69.
+
 Ogni lettore restituisce una **probabilità calibrata** (temperature scaling sulla validazione) e l'app mostra la sua **affidabilità misurata sul test**, separata per fonte (laboratorio o campo). Sotto la soglia di confidenza il lettore risponde "non determinabile".
 
 L'elenco dei dataset, con licenza e citazione, è in `configs/external_datasets.yaml`. Il download è riproducibile con `python -m plantcare.data.download`, l'importazione con `plantcare import-external`, l'addestramento con `plantcare train-readers`.

@@ -15,15 +15,20 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "src"))
 from plantcare import ospiti as osp  # noqa: E402
 
+SEGNAPOSTO_SOSTITUITI = {"altro:leguminose", "altro:bietola"}
+
 
 def applica(readers: dict, viste: dict, f=osp.FILE) -> tuple[dict, dict]:
     """(colture per classe, {malattia: colture aggiunte}); modifica readers."""
-    colture = [c["label"] for c in readers["plant"]["classes"]]
+    viste = {k: [x for x in v if x not in SEGNAPOSTO_SOSTITUITI] for k, v in viste.items()}
+    # le classi "su qualunque coltura" (fumaggine) valgono anche per le colture nuove, che non sono nel modello
+    colture = [c["label"] for c in readers["plant"]["classes"]] + (osp.colture_nuove() if f == osp.FILE else [])
     malattie = {c["label"] for c in readers["disease"]["classes"]}
     nuove = {k: v for k, v in osp.aggiungi(viste, colture, f).items() if k in viste or k in malattie}
     piu = {}
     for c in readers["disease"]["classes"]:
-        prima, dopo = c.get("crops") or [], osp.nell_app(c["label"], nuove, f)
+        # "altro:leguminose" e "altro:bietola" erano segnaposto per colture mancanti: ora ci sono quelle vere
+        prima, dopo = [x for x in (c.get("crops") or []) if x not in SEGNAPOSTO_SOSTITUITI], osp.nell_app(c["label"], nuove, f)
         if prima and dopo and set(prima) - set(dopo):
             raise SystemExit(f"{c['label']}: l'elenco toglierebbe colture già nell'app {sorted(set(prima) - set(dopo))}")
         if prima != dopo:

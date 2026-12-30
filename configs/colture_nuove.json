@@ -1,0 +1,605 @@
+{
+ "nota": "Ortaggi, legumi e altre colture che il lettore della coltura non conosceva (giro BI, 30/12/2026). 'taxa' sono i nomi di iNaturalist da cui si scaricano le foto aperte; 'gruppo' serve a portare le malattie e gli insetti delle colture dello stesso gruppo anche alle colture nuove (scripts/colture_nuove_ospiti.py).",
+ "colture": [
+  {
+   "label": "brassica_oleracea_botrytis",
+   "nome": "Cavolfiore",
+   "scientifico": "Brassica oleracea var. botrytis",
+   "famiglia": "Brassicaceae",
+   "gruppo": "brassicacee",
+   "taxa": [
+    "Brassica oleracea botrytis"
+   ],
+   "sezioni": [
+    "CAVOLO A INFIORESCENZA"
+   ],
+   "etichette": [
+    "Cavolfiore",
+    "Cavoli"
+   ]
+  },
+  {
+   "label": "brassica_oleracea_capitata",
+   "nome": "Cavolo cappuccio e verza",
+   "scientifico": "Brassica oleracea var. capitata, var. sabauda",
+   "famiglia": "Brassicaceae",
+   "gruppo": "brassicacee",
+   "taxa": [
+    "Brassica oleracea capitata",
+    "Brassica oleracea sabauda"
+   ],
+   "sezioni": [
+    "CAVOLO A TESTA"
+   ],
+   "etichette": [
+    "Cavoli"
+   ]
+  },
+  {
+   "label": "brassica_oleracea_acephala",
+   "nome": "Cavolo nero e cavolo riccio",
+   "scientifico": "Brassica oleracea var. acephala, var. sabellica",
+   "famiglia": "Brassicaceae",
+   "gruppo": "brassicacee",
+   "taxa": [
+    "Brassica oleracea acephala",
+    "Brassica oleracea sabellica"
+   ],
+   "sezioni": [
+    "CAVOLO A FOGLIA"
+   ],
+   "etichette": [
+    "Cavoli"
+   ]
+  },
+  {
+   "label": "brassica_oleracea_gongylodes",
+   "nome": "Cavolo rapa",
+   "scientifico": "Brassica oleracea var. gongylodes",
+   "famiglia": "Brassicaceae",
+   "gruppo": "brassicacee",
+   "taxa": [
+    "Brassica oleracea gongylodes"
+   ],
+   "sezioni": [
+    "CAVOLO RAPA"
+   ],
+   "etichette": [
+    "Cavoli"
+   ]
+  },
+  {
+   "label": "brassica_rapa",
+   "nome": "Cime di rapa e rapa",
+   "scientifico": "Brassica rapa",
+   "famiglia": "Brassicaceae",
+   "gruppo": "brassicacee",
+   "taxa": [
+    "Brassica rapa"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "raphanus_sativus",
+   "nome": "Ravanello",
+   "scientifico": "Raphanus sativus",
+   "famiglia": "Brassicaceae",
+   "gruppo": "brassicacee",
+   "taxa": [
+    "Raphanus raphanistrum sativus"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "spinacia_oleracea",
+   "nome": "Spinacio",
+   "scientifico": "Spinacia oleracea",
+   "famiglia": "Amaranthaceae",
+   "gruppo": "chenopodiacee",
+   "taxa": [
+    "Spinacia oleracea"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "beta_vulgaris",
+   "nome": "Bietola e barbabietola",
+   "scientifico": "Beta vulgaris subsp. vulgaris",
+   "famiglia": "Amaranthaceae",
+   "gruppo": "chenopodiacee",
+   "taxa": [
+    "Beta vulgaris vulgaris",
+    "Beta vulgaris cicla"
+   ],
+   "ripiego": [
+    "Beta vulgaris"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "daucus_carota_sativus",
+   "nome": "Carota",
+   "scientifico": "Daucus carota subsp. sativus",
+   "famiglia": "Apiaceae",
+   "gruppo": "apiacee",
+   "taxa": [
+    "Daucus carota sativus"
+   ],
+   "ripiego": [
+    "Daucus carota"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "apium_graveolens",
+   "nome": "Sedano",
+   "scientifico": "Apium graveolens",
+   "famiglia": "Apiaceae",
+   "gruppo": "apiacee",
+   "taxa": [
+    "Apium graveolens"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "petroselinum_crispum",
+   "nome": "Prezzemolo",
+   "scientifico": "Petroselinum crispum",
+   "famiglia": "Apiaceae",
+   "gruppo": "apiacee",
+   "taxa": [
+    "Petroselinum crispum"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "ocimum_basilicum",
+   "nome": "Basilico",
+   "scientifico": "Ocimum basilicum",
+   "famiglia": "Lamiaceae",
+   "gruppo": "lamiacee",
+   "taxa": [
+    "Ocimum basilicum"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "allium_porrum",
+   "nome": "Porro",
+   "scientifico": "Allium ampeloprasum var. porrum",
+   "famiglia": "Amaryllidaceae",
+   "gruppo": "alliacee",
+   "taxa": [
+    "Allium porrum"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "cucurbita_maxima_moschata",
+   "nome": "Zucca",
+   "scientifico": "Cucurbita maxima, C. moschata",
+   "famiglia": "Cucurbitaceae",
+   "gruppo": "cucurbitacee",
+   "taxa": [
+    "Cucurbita maxima",
+    "Cucurbita moschata"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Cucurbitacee"
+   ]
+  },
+  {
+   "label": "ipomoea_batatas",
+   "nome": "Patata dolce",
+   "scientifico": "Ipomoea batatas",
+   "famiglia": "Convolvulaceae",
+   "gruppo": "convolvulacee",
+   "taxa": [
+    "Ipomoea batatas"
+   ],
+   "sezioni": [
+    "PATATA DOLCE"
+   ],
+   "etichette": []
+  },
+  {
+   "label": "abelmoschus_esculentus",
+   "nome": "Okra (gombo)",
+   "scientifico": "Abelmoschus esculentus",
+   "famiglia": "Malvaceae",
+   "gruppo": "malvacee",
+   "taxa": [
+    "Abelmoschus esculentus"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "cicer_arietinum",
+   "nome": "Cece",
+   "scientifico": "Cicer arietinum",
+   "famiglia": "Fabaceae",
+   "gruppo": "leguminose",
+   "taxa": [
+    "Cicer arietinum"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "lens_culinaris",
+   "nome": "Lenticchia",
+   "scientifico": "Lens culinaris",
+   "famiglia": "Fabaceae",
+   "gruppo": "leguminose",
+   "taxa": [
+    "Lens culinaris"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "lupinus_albus",
+   "nome": "Lupino",
+   "scientifico": "Lupinus albus",
+   "famiglia": "Fabaceae",
+   "gruppo": "leguminose",
+   "taxa": [
+    "Lupinus albus"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "vigna_unguiculata",
+   "nome": "Fagiolo dell'occhio",
+   "scientifico": "Vigna unguiculata",
+   "famiglia": "Fabaceae",
+   "gruppo": "leguminose",
+   "taxa": [
+    "Vigna unguiculata"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "arachis_hypogaea",
+   "nome": "Arachide",
+   "scientifico": "Arachis hypogaea",
+   "famiglia": "Fabaceae",
+   "gruppo": "leguminose",
+   "taxa": [
+    "Arachis hypogaea"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "juglans_regia",
+   "nome": "Noce",
+   "scientifico": "Juglans regia",
+   "famiglia": "Juglandaceae",
+   "gruppo": "frutta_guscio",
+   "taxa": [
+    "Juglans regia"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "pastinaca_sativa",
+   "nome": "Pastinaca",
+   "scientifico": "Pastinaca sativa",
+   "famiglia": "Apiaceae",
+   "gruppo": "apiacee",
+   "taxa": [
+    "Pastinaca sativa"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Pastinaca"
+   ]
+  },
+  {
+   "label": "valerianella_locusta",
+   "nome": "Dolcetta o valerianella",
+   "scientifico": "Valerianella locusta",
+   "famiglia": "Caprifoliaceae",
+   "gruppo": "insalate",
+   "taxa": [
+    "Valerianella locusta"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Dolcetta o valerianella"
+   ]
+  },
+  {
+   "label": "helianthus_tuberosus",
+   "nome": "Topinambur",
+   "scientifico": "Helianthus tuberosus",
+   "famiglia": "Asteraceae",
+   "gruppo": "composite",
+   "taxa": [
+    "Helianthus tuberosus"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "allium_schoenoprasum",
+   "nome": "Erba cipollina",
+   "scientifico": "Allium schoenoprasum",
+   "famiglia": "Amaryllidaceae",
+   "gruppo": "alliacee",
+   "taxa": [
+    "Allium schoenoprasum"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Erba cipollina"
+   ]
+  },
+  {
+   "label": "salvia_officinalis",
+   "nome": "Salvia",
+   "scientifico": "Salvia officinalis",
+   "famiglia": "Lamiaceae",
+   "gruppo": "lamiacee",
+   "taxa": [
+    "Salvia officinalis"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Salvia officinale"
+   ]
+  },
+  {
+   "label": "salvia_rosmarinus",
+   "nome": "Rosmarino",
+   "scientifico": "Salvia rosmarinus",
+   "famiglia": "Lamiaceae",
+   "gruppo": "lamiacee",
+   "taxa": [
+    "Salvia rosmarinus"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Rosmarino"
+   ]
+  },
+  {
+   "label": "origanum_vulgare",
+   "nome": "Origano",
+   "scientifico": "Origanum vulgare",
+   "famiglia": "Lamiaceae",
+   "gruppo": "lamiacee",
+   "taxa": [
+    "Origanum vulgare"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Origano"
+   ]
+  },
+  {
+   "label": "mentha_spp",
+   "nome": "Menta",
+   "scientifico": "Mentha spp.",
+   "famiglia": "Lamiaceae",
+   "gruppo": "lamiacee",
+   "taxa": [
+    "Mentha"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Menta"
+   ]
+  },
+  {
+   "label": "thymus_vulgaris",
+   "nome": "Timo",
+   "scientifico": "Thymus vulgaris",
+   "famiglia": "Lamiaceae",
+   "gruppo": "lamiacee",
+   "taxa": [
+    "Thymus vulgaris"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Timo comune"
+   ]
+  },
+  {
+   "label": "laurus_nobilis",
+   "nome": "Alloro",
+   "scientifico": "Laurus nobilis",
+   "famiglia": "Lauraceae",
+   "gruppo": "frutta_guscio",
+   "taxa": [
+    "Laurus nobilis"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Alloro o Lauro"
+   ]
+  },
+  {
+   "label": "hordeum_vulgare",
+   "nome": "Orzo",
+   "scientifico": "Hordeum vulgare",
+   "famiglia": "Poaceae",
+   "gruppo": "cereali",
+   "taxa": [
+    "Hordeum vulgare"
+   ],
+   "sezioni": [
+    "ORZO"
+   ],
+   "etichette": [
+    "Orzo"
+   ]
+  },
+  {
+   "label": "avena_sativa",
+   "nome": "Avena",
+   "scientifico": "Avena sativa",
+   "famiglia": "Poaceae",
+   "gruppo": "cereali",
+   "taxa": [
+    "Avena sativa"
+   ],
+   "sezioni": [
+    "AVENA-SEGALE-TRITICALE"
+   ],
+   "etichette": [
+    "Avena"
+   ]
+  },
+  {
+   "label": "secale_cereale",
+   "nome": "Segale",
+   "scientifico": "Secale cereale",
+   "famiglia": "Poaceae",
+   "gruppo": "cereali",
+   "taxa": [
+    "Secale cereale"
+   ],
+   "sezioni": [
+    "AVENA-SEGALE-TRITICALE"
+   ],
+   "etichette": [
+    "Segale"
+   ]
+  },
+  {
+   "label": "oryza_sativa",
+   "nome": "Riso",
+   "scientifico": "Oryza sativa",
+   "famiglia": "Poaceae",
+   "gruppo": "cereali",
+   "taxa": [
+    "Oryza sativa"
+   ],
+   "sezioni": [
+    "RISO"
+   ],
+   "etichette": [
+    "Riso"
+   ]
+  },
+  {
+   "label": "sorghum_bicolor",
+   "nome": "Sorgo",
+   "scientifico": "Sorghum bicolor",
+   "famiglia": "Poaceae",
+   "gruppo": "cereali",
+   "taxa": [
+    "Sorghum bicolor"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Sorgo"
+   ]
+  }
+ ],
+ "negativi_nota": "Colture che il lettore della coltura già conosce ma di cui su questa macchina non ci sono foto (giro AC): servono al lettore supplementare come esempi di 'coltura già nell'app', perché una foto di pisello o di melone non venga presa per una coltura nuova. Il pistacchio è già nel modello: le foto qui sono nuove (le foto già usate dal modello sono escluse) e servono sia come banco di prova pulito sia come esempi per il lettore supplementare.",
+ "negativi": [
+  {
+   "label": "foeniculum_vulgare",
+   "nome": "Finocchio",
+   "taxa": [
+    "Foeniculum vulgare"
+   ]
+  },
+  {
+   "label": "cucumis_melo",
+   "nome": "Melone",
+   "taxa": [
+    "Cucumis melo"
+   ]
+  },
+  {
+   "label": "citrullus_lanatus",
+   "nome": "Cocomero (anguria)",
+   "taxa": [
+    "Citrullus lanatus"
+   ]
+  },
+  {
+   "label": "phaseolus_vulgaris",
+   "nome": "Fagiolo e fagiolino",
+   "taxa": [
+    "Phaseolus vulgaris"
+   ]
+  },
+  {
+   "label": "vicia_faba",
+   "nome": "Fava",
+   "taxa": [
+    "Vicia faba"
+   ]
+  },
+  {
+   "label": "pisum_sativum",
+   "nome": "Pisello",
+   "taxa": [
+    "Pisum sativum"
+   ]
+  },
+  {
+   "label": "cichorium_spp",
+   "nome": "Cicoria, radicchio e indivia",
+   "taxa": [
+    "Cichorium intybus",
+    "Cichorium endivia"
+   ]
+  },
+  {
+   "label": "eruca_vesicaria",
+   "nome": "Rucola",
+   "taxa": [
+    "Eruca vesicaria"
+   ]
+  },
+  {
+   "label": "asparagus_officinalis",
+   "nome": "Asparago",
+   "taxa": [
+    "Asparagus officinalis"
+   ]
+  },
+  {
+   "label": "triticum_aestivum",
+   "nome": "Frumento tenero",
+   "taxa": [
+    "Triticum aestivum"
+   ]
+  },
+  {
+   "label": "triticum_durum",
+   "nome": "Frumento duro",
+   "taxa": [
+    "Triticum turgidum durum",
+    "Triticum durum"
+   ]
+  },
+  {
+   "label": "pistacia_vera",
+   "nome": "Pistacchio",
+   "taxa": [
+    "Pistacia vera"
+   ]
+  }
+ ]
+}

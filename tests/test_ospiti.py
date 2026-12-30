@@ -15,6 +15,8 @@ from plantcare import ospiti as osp  # noqa: E402
 READERS = json.load(open(ROOT / "app" / "data" / "readers.json", encoding="utf-8"))
 MALATTIE = {c["label"]: c for c in READERS["disease"]["classes"]}
 COLTURE = [c["label"] for c in READERS["plant"]["classes"]]
+# colture aggiunte dopo il modello (lettore supplementare): non sono in readers.json, ma possono essere ospiti
+NUOVE = [c["label"] for c in json.load(open(ROOT / "configs" / "colture_nuove.json", encoding="utf-8"))["colture"]]
 
 # (malattia, coltura) che l'app, con quella coltura indicata, deve poter proporre
 CASI = [("zucchini_powdery_mildew", "cucumis_melo"), ("zucchini_powdery_mildew", "citrullus_lanatus"),
@@ -38,7 +40,7 @@ def test_elenco_con_nomi_veri():
     extra, tutte = osp.leggi()
     assert set(extra) <= set(MALATTIE) | {"bw:pectobacterium_carotovorum", "bw:ralstonia_solanacearum"}
     assert tutte <= set(MALATTIE)
-    ignote = {p for v in extra.values() for p in v if p not in COLTURE and not p.startswith("altro:")}
+    ignote = {p for v in extra.values() for p in v if p not in COLTURE and p not in NUOVE and not p.startswith("altro:")}
     assert not ignote
 
 
@@ -78,3 +80,49 @@ def test_colture_dell_app_con_sezioni_nel_disciplinare():
     for c in COLTURE:
         if df.CROPS.get(c, ([], []))[0]:
             assert any(not v["crops"] or c in v["crops"] for k, v in MALATTIE.items() if k not in osp.GENERICHE), c
+
+
+# (malattia, coltura nuova) che l'app, con quella coltura indicata, deve poter proporre
+CASI_NUOVE = [("broccoli_black_rot", "brassica_oleracea_capitata"), ("broccoli_alternaria", "raphanus_sativus"),
+              ("agml_vegleaf:Downy mildew", "brassica_rapa"), ("inat:botrytis_cinerea", "spinacia_oleracea"),
+              ("inat:cercospora_beticola", "beta_vulgaris"), ("inat:cercospora_beticola", "spinacia_oleracea"),
+              ("inat:erysiphe_pisi", "lens_culinaris"), ("inat:erysiphe_pisi", "cicer_arietinum"),
+              ("cucurbit_downy_mildew", "cucurbita_maxima_moschata"), ("bw:peronospora_destructor", "allium_porrum"),
+              ("danno:afidi", "daucus_carota_sativus"), ("danno:ragnatele_acari", "ocimum_basilicum"),
+              ("inat:sclerotinia_sclerotiorum", "apium_graveolens"), ("agml_tom2024:alternaria-d", "petroselinum_crispum"),
+              ("phytophthora:colletto", "juglans_regia"), ("inat:uromyces_appendiculatus", "vigna_unguiculata")]
+
+
+@pytest.mark.parametrize("classe,coltura", CASI_NUOVE)
+def test_colture_nuove_ammesse_dal_filtro_coltura(classe, coltura):
+    crops = MALATTIE[classe]["crops"]
+    assert not crops or coltura in crops
+
+
+def test_segnaposto_sostituiti_dalle_colture_vere():
+    """"altro:bietola" e "altro:leguminose" erano segnaposto: ora ci sono le colture vere e i segnaposto spariscono."""
+    for c in MALATTIE.values():
+        assert not {"altro:bietola", "altro:leguminose"} & set(c.get("crops") or []), c["label"]
+
+
+def test_elenco_delle_colture_nuove_aggiornato():
+    """configs/ospiti_colture_nuove.yaml è generato: dopo aver cambiato regole o colture si rigenera (scripts/colture_nuove_ospiti.py)."""
+    import colture_nuove_ospiti as cn
+    base = json.loads(json.dumps(READERS))
+    nuove = json.load(open(ROOT / "configs" / "colture_nuove.json", encoding="utf-8"))["colture"]
+    atteso = cn.calcola(base, nuove)
+    scritto = osp.leggi(osp.FILE_NUOVE)[0]
+    assert {k: sorted(v) for k, v in scritto.items()} == atteso
+
+
+def test_colture_nuove_con_sezioni_nel_disciplinare():
+    for c in NUOVE:
+        if df.CROPS.get(c, ([], []))[0]:
+            assert any(not v["crops"] or c in v["crops"] for k, v in MALATTIE.items() if k not in osp.GENERICHE), c
+
+
+def test_ogni_coltura_nuova_ha_trattamenti_o_nessun_dato():
+    """Le colture nuove entrano in difesa.json solo se hanno sezioni del Disciplinare o nomi Gowan: nessun elenco vuoto per errore."""
+    for c in NUOVE:
+        secs, gcrops = df.CROPS[c]
+        assert secs or gcrops or c in ("lupinus_albus", "vigna_unguiculata", "helianthus_tuberosus"), c  # senza etichette Gowan né Disciplinare

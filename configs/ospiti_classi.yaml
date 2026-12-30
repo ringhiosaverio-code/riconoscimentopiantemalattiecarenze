@@ -3,7 +3,8 @@
 # ma le foto non la mostrano). Servono al filtro "coltura indicata": con la coltura scelta dall'utente le malattie che
 # non la colpiscono non vengono proposte. Solo le colture tra quelle del lettore della coltura; si sommano a quelle delle
 # foto (src/plantcare/ospiti.py). Le classi generiche (sana, disturbo nutrizionale) valgono per tutte; le colture fuori
-# dal lettore (bietola, altre leguminose) si scrivono "altro:...": così non compaiono per le altre.
+# dal lettore (lampone, mirtillo, soia) si scrivono "altro:...": così non compaiono per le altre. Bietola, spinacio,
+# cavoli, legumi e altri ortaggi nuovi: configs/ospiti_colture_nuove.yaml (generato da scripts/colture_nuove_ospiti.py).
 # Fonti: Disciplinare di produzione integrata della Calabria 2026 (avversità per coltura); EPPO Global Database, pagine
 # "Host plants" lette il 24/12/2026 (gd.eppo.int); per i parassiti comuni che EPPO non elenca, ospiti noti in agronomia.
 # Dal 24/12/2026 (docs/miglioramento.md §66) anche melone, anguria, legumi, insalate, finocchio, asparago, albicocco,
@@ -39,7 +40,7 @@ ospiti:
   broccoli_alternaria: [brassica_oleracea_italica, eruca_vesicaria]
   broccoli_black_rot: [brassica_oleracea_italica, eruca_vesicaria]
   "bw:alternaria_alternata": [citrus_reticulata, citrus_sinensis, citrus_limon, solanum_lycopersicum, malus_domestica, pyrus_communis, actinidia_chinensis, punica_granatum]
-  "bw:colletotrichum_lindemuthianum": ["altro:leguminose", phaseolus_vulgaris]
+  "bw:colletotrichum_lindemuthianum": [phaseolus_vulgaris]
   "bw:cryphonectria_parasitica": [castanea_sativa]
   "bw:pectobacterium_carotovorum": [solanum_tuberosum, lactuca_sativa, cichorium_spp, foeniculum_vulgare, brassica_oleracea_italica, allium_cepa_tropea, capsicum_annuum, solanum_lycopersicum, solanum_melongena, cucurbita_pepo, cucumis_sativus, cucumis_melo, cynara_cardunculus]
   "bw:peronospora_destructor": [allium_cepa_tropea, allium_sativum]
@@ -64,24 +65,23 @@ ospiti:
   garlic_rust: [allium_sativum, allium_cepa_tropea]
   "inat:albugo_candida": [brassica_oleracea_italica, eruca_vesicaria]
   "inat:botrytis_cinerea": [vitis_vinifera, fragaria_ananassa, solanum_lycopersicum, capsicum_annuum, solanum_melongena, cucurbita_pepo, cucumis_sativus, lactuca_sativa, actinidia_chinensis, prunus_avium, prunus_persica, prunus_domestica, malus_domestica, pyrus_communis, citrus_limon, cynara_cardunculus, punica_granatum, phaseolus_vulgaris, pisum_sativum, vicia_faba, eruca_vesicaria, cichorium_spp, asparagus_officinalis, cucumis_melo, citrus_reticulata, citrus_sinensis, prunus_armeniaca, prunus_dulcis, diospyros_kaki, "altro:lampone", "altro:mirtillo"]
-  "inat:cercospora_beticola": ["altro:bietola"]
   "inat:cerotelium_fici": [ficus_carica]
-  "inat:colletotrichum": [mangifera_indica, carica_papaya, olea_europaea, citrus_limon, citrus_reticulata, citrus_sinensis, malus_domestica, pyrus_communis, fragaria_ananassa, capsicum_annuum, solanum_lycopersicum, persea_americana, punica_granatum, prunus_persica, prunus_avium, cucumis_sativus, cucurbita_pepo, annona_cherimola, musa_spp, "altro:leguminose", prunus_dulcis, eriobotrya_japonica, passiflora_edulis, diospyros_kaki, cucumis_melo, citrullus_lanatus, "altro:mirtillo", corylus_avellana, solanum_melongena]
+  "inat:colletotrichum": [mangifera_indica, carica_papaya, olea_europaea, citrus_limon, citrus_reticulata, citrus_sinensis, malus_domestica, pyrus_communis, fragaria_ananassa, capsicum_annuum, solanum_lycopersicum, persea_americana, punica_granatum, prunus_persica, prunus_avium, cucumis_sativus, cucurbita_pepo, annona_cherimola, musa_spp, prunus_dulcis, eriobotrya_japonica, passiflora_edulis, diospyros_kaki, cucumis_melo, citrullus_lanatus, "altro:mirtillo", corylus_avellana, solanum_melongena]
   "inat:cucumovirus_cmv": [solanum_lycopersicum, capsicum_annuum, solanum_melongena, cucurbita_pepo, cucumis_sativus, lactuca_sativa, cynara_cardunculus, cucumis_melo, citrullus_lanatus, phaseolus_vulgaris, vicia_faba]
   "inat:cytospora": [prunus_persica, prunus_dulcis, prunus_armeniaca, prunus_avium, prunus_domestica, corylus_avellana, malus_domestica, pyrus_communis, olea_europaea]
   "inat:emaravirus_fici": [ficus_carica]
   "inat:erwinia_amylovora": [pyrus_communis, malus_domestica, eriobotrya_japonica]
   "inat:erysiphe_corylacearum": [corylus_avellana]
   "inat:erysiphe_cruciferarum": [brassica_oleracea_italica, eruca_vesicaria]
-  "inat:erysiphe_pisi": ["altro:leguminose", phaseolus_vulgaris, pisum_sativum, vicia_faba, "altro:soia"]
+  "inat:erysiphe_pisi": [phaseolus_vulgaris, pisum_sativum, vicia_faba, "altro:soia"]
   "inat:gymnosporangium_sabinae": [pyrus_communis]
-  "inat:peronospora_viciae": ["altro:leguminose", vicia_faba, pisum_sativum]
+  "inat:peronospora_viciae": [vicia_faba, pisum_sativum]
   "inat:podosphaera_pannosa": [prunus_persica, prunus_domestica, prunus_avium, prunus_armeniaca, prunus_dulcis]
   "inat:polystigma_rubrum": [prunus_domestica]
   "inat:ramularia_grevilleana": [fragaria_ananassa]
   "inat:sclerotinia_sclerotiorum": [lactuca_sativa, solanum_lycopersicum, capsicum_annuum, solanum_melongena, cucurbita_pepo, cucumis_sativus, brassica_oleracea_italica, solanum_tuberosum, cynara_cardunculus, actinidia_chinensis, cucumis_melo, citrullus_lanatus, phaseolus_vulgaris, pisum_sativum, vicia_faba, cichorium_spp, foeniculum_vulgare, eruca_vesicaria, "altro:soia"]
-  "inat:uromyces_appendiculatus": ["altro:leguminose", phaseolus_vulgaris]
-  "inat:uromyces_viciae_fabae": ["altro:leguminose", vicia_faba, pisum_sativum]
+  "inat:uromyces_appendiculatus": [phaseolus_vulgaris]
+  "inat:uromyces_viciae_fabae": [vicia_faba, pisum_sativum]
   "inat:venturia_pyrina": [pyrus_communis]
   "inat:wilsonomyces_carpophilus": [prunus_persica, prunus_domestica, prunus_avium, prunus_armeniaca, prunus_dulcis]
   "inat:xylella_fastidiosa": [olea_europaea, vitis_vinifera, prunus_persica, prunus_domestica, prunus_avium, citrus_sinensis, citrus_limon, citrus_reticulata, prunus_dulcis, prunus_armeniaca, ficus_carica]

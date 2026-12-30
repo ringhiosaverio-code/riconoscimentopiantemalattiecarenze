@@ -2513,6 +2513,112 @@ Cause trovate: (1) il modello (480 MB) veniva unito in un buffer unico, copiato 
 Cosa è stato fatto: il modello si legge a pezzi (`app/motore-comune.js`: i pesi grandi del protobuf si tolgono dal grafo e si sostituiscono con dati esterni che puntano alle parti già pubblicate; i pochi pesi a cavallo di due parti, 22 MB, vanno in un file a parte), gira in un worker (`app/motore-lavoro.js`, con ripiego nella pagina e, se i thread non partono, con un processore solo); il secondo modello vive in un worker che si chiude dopo un minuto di inattività e non parte da solo sotto i 4 GB; le foto si leggono una alla volta a 2048 px; `sw.js` dà subito la copia nel telefono dopo 4 secondi di rete lenta e tiene una sola versione per file; `app/guardia.js` registra gli errori e offre «Ripara l'app»; dopo una chiusura improvvisa il modello non parte da solo.
 Controllo dei risultati: le stesse 7 foto danno testi di risultato identici byte per byte con il motore vecchio e con il nuovo; il grafo riscritto dà uscite identiche in ONNX Runtime Python 1.20.1 (`tests/test_motore.py`). I file del modello pubblicati non cambiano: chi li ha già nel telefono non li riscarica.
 
+## 69. Giro BI: 37 colture nuove nel lettore della coltura, senza cambiare il modello (30/12/2026)
+
+Richiesta dell'utente: «aggiungi pistacchio e altri ortaggi o legumi non presenti».
+
+**Pistacchio.** Era già fra le 56 colture del modello. Misura su 200 foto di iNaturalist che il modello non ha mai visto (86 autori):
+prima risposta giusta 191 volte su 200 (95,5%), fra le prime tre 194 (97%), probabilità media 0,95. Gli errori sono sparsi (carrubo 3 volte;
+fico, limone, olivo, cicoria, albicocco e fico d'India una volta). Sulle 315 foto note al modello la misura è 98,1%, ma è ottimistica.
+Nessuna modifica necessaria: il pistacchio è anche fra i «negativi» del lettore nuovo (sotto), così non viene scambiato con le colture nuove.
+
+**Colture aggiunte (37).** Cavolfiore, cavolo cappuccio e verza, cavolo nero e riccio, cavolo rapa, cime di rapa e rapa, ravanello, spinacio, bietola e
+barbabietola, carota, sedano, prezzemolo, basilico, porro, zucca, patata dolce, okra, cece, lenticchia, lupino, fagiolo dell'occhio, arachide, noce, pastinaca,
+dolcetta (valerianella), topinambur, erba cipollina, salvia, rosmarino, origano, menta, timo, alloro, orzo, avena, segale, riso, sorgo
+(`configs/colture_nuove.json`). Fagiolo, fava, pisello, finocchio, rucola, cicoria, asparago, melone, anguria e frumento c'erano già.
+
+**Perché un lettore supplementare e non un modello nuovo.** Il modello pubblicato (494 MB in 10 parti) ha 56 uscite per la coltura: aggiungerne
+vuol dire riaddestrarlo, riesportarlo e far riscaricare 494 MB a ogni telefono. Il modello però calcola già l'impronta BioCLIP 2 della foto (768 valori,
+uscita `bioclip2`). Sopra quell'impronta c'è ora un lettore lineare (regressione logistica multinomiale, pesi a 8 bit, 104 KB: `app/data/colture_nuove.json`)
+che conosce le 56 colture del modello e le 37 nuove. Si scarica con l'app, non cambia il modello e non cambia le 56 classi di `readers.json`
+(le colture nuove si aggiungono in memoria: `app/colture_nuove.js`). Il lettore è stato addestrato con `scripts/colture_nuove_lettore.py`.
+
+**Foto.** Da iNaturalist (interfaccia pubblica, senza chiavi), osservazioni «di ricerca» con licenza CC0, CC BY o CC BY-NC: 11.056 foto di 4.860 autori
+(CC BY-NC 9.657, CC BY 1.094, CC0 305). Le foto non si ridistribuiscono: in git c'è solo l'elenco con autore, licenza e indirizzo
+(`data/elenchi/foto_colture_nuove.csv.gz`). Divisione per autore: nessun autore sta in due gruppi. Le 37 colture nuove hanno 8.807 foto; altre
+2.249 sono 12 colture del modello (frumento tenero e duro, finocchio, melone, anguria, fagiolo, fava, pisello, cicoria, rucola, asparago, pistacchio) usate come
+«negativi»: servono a insegnare al lettore che finocchio e frumento non sono prezzemolo o orzo. Le colture del modello hanno inoltre 23.015 foto del
+manifest e di iNaturalist (PlantDoc, PlantWild, iNaturalist del Mediterraneo, del Sud e della Calabria, agrumi). Le foto dei banchi di campo (agrumi, olivo, pomodoro, vite, casi) non si usano mai per addestrare.
+
+**Come si uniscono le due risposte.** Se il lettore dà alle colture nuove una probabilità G, le colture del modello valgono (1 − G) del loro peso e le
+nuove prendono la quota del lettore (le probabilità sommano sempre a 1). Le colture nuove partono penalizzate di 2 volte la probabilità più alta che il modello dà a una
+sua coltura: più il modello è sicuro di una coltura che conosce, più prove servono per dire che è un'altra. Spinta e modo di unione (mix o «porta»: la
+nuova conta solo se è la prima di tutte) sono scelti sulla validazione, con la risposta intera dell'app: 2 modi × 4 spinte fisse × 6 spinte per
+sicurezza del modello. Regola: le colture nuove giuste più alte, con le colture del modello che perdono al massimo 0,6 punti. Scelto: mix, spinta fissa 0, spinta 2 per la
+sicurezza del modello (88,3% di nuove giuste e 0,53 punti persi in validazione). Il manifest non ha validazione per le foto di iNaturalist del Mediterraneo e del Sud
+(le più vicine all'uso reale e le più facili da confondere con le colture nuove): metà delle loro foto di prova (a sorte, fissa) passa alla validazione.
+Il lettore pubblicato in `app/data/colture_nuove.json` è riaddestrato con addestramento e validazione insieme; la prova resta fuori.
+
+**Misure sulle foto di prova** (856 di colture nuove e 2.093 di colture del modello; né il modello né il lettore le hanno viste), con la risposta intera dell'app:
+
+| | solo il modello | modello + lettore nuovo |
+|---|---|---|
+| colture del modello giuste | 94,36% | 94,08% (−0,28 punti; 6 foto su 2.093 rovinate) |
+| colture nuove giuste | 0% (non le conosce) | 87,1% (il solo lettore, senza spinta: 93,0%) |
+| errore di calibrazione (ECE) | 2,07% (colture del modello) | 1,49% su tutte le foto di prova (2,08% colture del modello, 2,38% nuove) |
+| quando l'app scrive la coltura (probabilità ≥ 50%) | giusta nel 95,1% | colture nuove: giusta nel 90,5% (la scrive nel 93,1% delle foto) |
+
+Regole per accettare le classi nuove (sezione «Regole per accettare un nuovo modello»): le colture già presenti perdono 0,28 punti (limite 2) con le nuove giuste
+all'87,1% (minimo 75%); calibrazione 1,49% (limite 3%). Le 6 foto rovinate: zucchina 2 su 77, broccolo, cipolla di Tropea, castagno e lattuga una ciascuna (scambiate con zucca, cavolo cappuccio, cavolo nero, porro e noce). **Senza la seconda spinta** il lettore avrebbe dato il 92% di nuove giuste ma le colture del modello avrebbero perso 2,05 punti (43 foto su 2.093, quasi metà
+zucchine scambiate per zucca): fuori regola. **Prova unione anche sulle colture del modello** (media del modello e del lettore con peso 0,15-0,6): non migliora (94,36% da solo, 93,5% al meglio):
+non adottata. Sui banchi di campo (foto vere di olivo, vite, agrumi e casi, mai usate per addestrare) la risposta cambia in 2 foto su 133 (agrumi), 0 su 36 (casi),
+0 su 58 (olivo), 2 su 103 (vite); nessuna coltura nuova diventa un nome scritto nell'app tranne per una foto su 133 di agrumi. Nel banco del pomodoro le foto che più somigliano a una coltura nuova sono insetti (larve e falene su fiori e foglie, senza pianta di pomodoro):
+lì la coltura scritta non cambia (9 risposte cambiano con probabilità molto bassa, nessuna sopra il 50%).
+
+| Coltura | Foto (addestr./valid./prova) | Autori | Giuste (foto di prova) |
+|---|---|---|---|
+| Cavolfiore | 78/8/3 | 58 | 2/3 (67%) |
+| Cavolo cappuccio e verza | 123/12/15 | 101 | 7/15 (47%) |
+| Cavolo nero e cavolo riccio | 228/18/35 | 189 | 23/35 (66%) |
+| Cavolo rapa | 39/3/4 | 37 | 1/4 (25%) |
+| Cime di rapa e rapa | 237/42/21 | 132 | 21/21 (100%) |
+| Ravanello | 245/22/33 | 140 | 30/33 (91%) |
+| Spinacio | 213/20/28 | 187 | 21/28 (75%) |
+| Bietola e barbabietola | 178/16/24 | 130 | 19/24 (79%) |
+| Carota | 255/22/23 | 195 | 20/23 (87%) |
+| Sedano | 260/16/24 | 137 | 24/24 (100%) |
+| Prezzemolo | 253/19/28 | 150 | 26/28 (93%) |
+| Basilico | 234/32/34 | 221 | 32/34 (94%) |
+| Porro | 207/16/11 | 162 | 7/11 (64%) |
+| Zucca | 247/23/30 | 181 | 14/30 (47%) |
+| Patata dolce | 255/23/22 | 186 | 21/22 (95%) |
+| Okra (gombo) | 243/30/27 | 204 | 26/27 (96%) |
+| Cece | 163/7/32 | 102 | 28/32 (88%) |
+| Lenticchia | 144/17/16 | 71 | 14/16 (88%) |
+| Lupino | 238/29/33 | 156 | 32/33 (97%) |
+| Fagiolo dell'occhio | 247/24/29 | 127 | 27/29 (93%) |
+| Arachide | 242/34/24 | 164 | 24/24 (100%) |
+| Noce | 239/29/31 | 144 | 27/31 (87%) |
+| Pastinaca | 158/23/19 | 79 | 17/19 (89%) |
+| Dolcetta o valerianella | 162/25/13 | 80 | 12/13 (92%) |
+| Topinambur | 161/18/21 | 80 | 21/21 (100%) |
+| Erba cipollina | 162/11/27 | 88 | 25/27 (93%) |
+| Salvia | 162/12/26 | 117 | 25/26 (96%) |
+| Rosmarino | 157/11/32 | 99 | 30/32 (94%) |
+| Origano | 151/30/19 | 105 | 18/19 (95%) |
+| Menta | 136/39/25 | 91 | 22/25 (88%) |
+| Timo | 169/24/7 | 95 | 7/7 (100%) |
+| Alloro | 149/29/22 | 75 | 21/22 (95%) |
+| Orzo | 200/29/21 | 135 | 15/21 (71%) |
+| Avena | 196/21/33 | 111 | 29/33 (88%) |
+| Segale | 230/12/8 | 101 | 6/8 (75%) |
+| Riso | 188/30/32 | 162 | 31/32 (97%) |
+| Sorgo | 196/30/24 | 115 | 21/24 (88%) |
+
+**Cosa resta debole.** Zucca (47%), cavolo cappuccio e verza (47%), cavolo rapa (1 su 4), cavolfiore (2 su 3), cavolo nero (66%), porro (64%) e orzo (71%) sono scambiati con la zucchina, il broccolo, la cipolla e il frumento: stesse
+malattie e stessi ospiti, ma il nome della coltura è sbagliato. Quando il lettore è incerto l'app scrive «non determinabile» e la coltura si sceglie nel menu (ora 93 voci). Il lettore
+sbaglia soprattutto fra specie dello stesso genere: è un limite delle foto, non dei dati di difesa.
+
+**Difesa e ospiti.** Ogni coltura nuova entra come ospite delle malattie e dei danni della sua famiglia o gruppo (`scripts/colture_nuove_ospiti.py`: cavoli come broccolo e rucola, carota, sedano e prezzemolo come finocchio, porro e erba cipollina come
+cipolla e aglio, zucca come zucchina, legumi come fagiolo, pisello e fava, orzo e avena come frumento; le malattie su molte ortive valgono per tutte le ortive nuove, quelle su molte specie legnose per noce e alloro): 57 malattie e danni. Per 33 delle 37 colture c'è una voce nel catalogo di Consigli (sezioni del
+Disciplinare e prodotti Gowan); mancano topinambur, patata dolce, lupino e fagiolo dell'occhio: niente prodotti con etichetta, l'app non ne inventa. In `difesa.json` 17 colture
+hanno prodotti registrati su almeno una malattia o un danno visto dal lettore. I segnaposto `altro:bietola` e
+`altro:leguminose` di `configs/ospiti_classi.yaml` sono sostituiti dalle colture vere.
+
+**Limiti.** (1) Le foto sono di iNaturalist: piante intere, fiori e frutti, spesso sani; su foglie malate o ritagli molto da vicino la misura non è stata fatta. (2) Alcune colture hanno pochissime foto di prova (cavolfiore 3, cavolo rapa 4,
+timo 7): le percentuali valgono poco. (3) L'impronta nell'app si calcola come per le altre letture del modello (foto intera, centro, zona); le misure sono sulle impronte già calcolate nel computer. (4) Quiz e corsi non hanno ancora le colture nuove.
+(5) Le «ipotesi» della coltura (insieme al 95%) sono tarate sulle 56 colture del modello: quando l'elenco contiene una coltura nuova l'app lo scrive. (6) I contributi inviati dall'app possono portare il nome di una coltura nuova: il riaddestramento del modello dovrà conoscerlo. (7) Il modello pubblicato non cambia: al prossimo riaddestramento le 37 colture potranno entrare nel modello vero, con le foto dei contributi.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:
