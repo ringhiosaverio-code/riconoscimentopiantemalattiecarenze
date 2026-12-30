@@ -15,9 +15,9 @@ corsi_collegati:
   sano: []
   agrumi: [scudo, acari, chelati, rame_sali]
   olivo: [scudo, nervi, bagnante, rame_sali, rame_ossicloruro]
-  vite: [peronospora, funghi_veri, difese, rame_sali, rame_airone, spiroxamina, metrafenone]
-  orticole: [peronospora, antagonisti, carenze_mobili, rame_sali]
-  fruttiferi: [funghi_veri, bt, metamorfosi, penconazolo, tebuconazolo]
+  vite: [peronospora, funghi_veri, difese, rame_sali, rame_airone, spiroxamina, metrafenone, zoxamide, cimoxanil, reboot, fenilammidi, amisulbrom, fosfonato]
+  orticole: [peronospora, antagonisti, carenze_mobili, rame_sali, zoxamide, cimoxanil, fosfonato]
+  fruttiferi: [funghi_veri, bt, metamorfosi, penconazolo, tebuconazolo, fosfonato]
 
 regole_prodotti:
   # per nome o composizione del prodotto (espressioni regolari, maiuscole e minuscole uguali): le lezioni sul singolo
@@ -35,6 +35,13 @@ regole_prodotti:
     - {composizione: "tebuconazolo", lezioni: [tebuconazolo]}
     - {composizione: "spiroxamina", lezioni: [spiroxamina]}
     - {composizione: "metrafenone", lezioni: [metrafenone]}
+    # antiperonosporici (lotto B): Reboot ha anche la sua lezione, prima delle lezioni dei due principi attivi
+    - {nome: "^REBOOT", lezioni: [reboot]}
+    - {composizione: "zoxamide", lezioni: [zoxamide]}
+    - {composizione: "cimoxanil", lezioni: [cimoxanil]}
+    - {composizione: "metalaxil|benalaxil", lezioni: [fenilammidi]}
+    - {composizione: "amisulbrom", lezioni: [amisulbrom]}
+    - {composizione: "fosfonato", lezioni: [fosfonato]}
   # codice di resistenza (esatto, normalizzato come «FRAC 3», «FRAC M01», «FRAC P 07», «IRAC 3A»)
   codici:
     "FRAC M01": [scudo]

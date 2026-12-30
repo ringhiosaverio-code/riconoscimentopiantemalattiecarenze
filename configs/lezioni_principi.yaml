@@ -254,3 +254,321 @@ lezioni:
         opzioni: ["1", "3", "6"]
         giusta: 0
         perche: "Sulla vite da vino il Disciplinare ammette 1 solo intervento l'anno con metrafenone; sulla vite da tavola 3."
+
+  # ------------------------------------------------------------------ lotto B: antiperonosporici
+  # Qui le frasi del produttore (depliant Gowan) sono scritte come tali: «dice il produttore», «dichiara il produttore».
+  # Le rassegne e gli studi indipendenti confermano il bersaglio, non la persistenza sulla foglia.
+  - id: zoxamide
+    gruppo: principi
+    scena: zoxamide
+    titolo: "Zoxamide (Zoxium 240 SC, Reboot): ferma la divisione delle cellule"
+    breve: "Un antiperonosporico preventivo del gruppo FRAC 22: si fissa alla β-tubulina e blocca la mitosi; secondo il produttore si fissa nelle cere della cuticola e resiste al dilavamento."
+    chiavi: [zoxamide, zoxium, zoxium 240 sc, reboot, electis r flow, toluamidi, frac 22, b3, beta-tubulina, tubulina, microtubuli, fuso mitotico, mitosi, tubetto germinativo, zoospore, peronospora, vite, patata, pomodoro, cipolla, cucurbitacee, preventivo, cere cuticolari, cuticola, dilavamento, persistenza, botrite, resistenza, codone 239]
+    numeri_fonti:
+      - "1-2 ore"           # Depliant REBOOT, Gowan: lo zoxamide «penetra rapidamente e si diffonde stabilmente nelle cere cuticolari già 1-2 ore dopo l'applicazione»
+      - "150-180 g/ha"      # calcolo dai dati di etichetta: 0,625-0,75 L/ha x 240 g/L di zoxamide
+      - "126 popolazioni"   # PMC12332111: popolazioni di Plasmopara viticola saggiate (57 vigneti, soprattutto Nord-Est Italia)
+      - "90%"               # PMC12332111: popolazioni completamente sensibili
+      - "4 volte"           # PMC12332111: resistenza soprattutto nei vigneti trattati più di quattro volte per stagione
+      - "4 interventi"      # Disciplinare Calabria 2026, vite da vino: zoxamide al massimo 4 interventi l'anno
+    passi:
+      - {titolo: "Il prodotto: lo zoxamide", testo: "Lo zoxamide è un fungicida antiperonosporico del gruppo FRAC 22 (inibitori della β-tubulina). Nell'app è in Zoxium 240 SC (21,8%, cioè 240 g/L, sospensione concentrata), in Reboot (insieme al cimoxanil) e in Electis R Flow (2,85%, insieme al rame tribasico). Zoxium è presentato come «fungicida ad azione preventiva» per la peronospora di vite, patata, pomodoro, ortaggi a bulbo e cucurbitacee."}
+      - {titolo: "Nelle cere della cuticola", testo: "Secondo il produttore lo zoxamide ha un'elevata affinità con le cere cuticolari: penetra e si diffonde stabilmente nelle cere che rivestono gli organi della pianta già 1-2 ore dopo l'applicazione, resiste quindi al dilavamento e garantisce una protezione prolungata di germogli, foglie, grappoli e bacche. Sono affermazioni del produttore (depliant Gowan): la scheda di Zoxium dice soltanto «azione preventiva»."}
+      - {titolo: "Il bersaglio: la β-tubulina", testo: "Per dividersi, la cellula monta con la tubulina i microtubuli che formano il fuso mitotico e separano i cromosomi. Il produttore scrive che lo zoxamide si fissa in modo stabile e irreversibile alla β-tubulina, componente principale del fuso; gli studi lo descrivono come inibitore della polimerizzazione della tubulina, con arresto mitotico (in Phytophthora sojae la mutazione C239S della β-tubulina dà resistenza). Senza fuso la divisione si ferma e il micelio non cresce."}
+      - {titolo: "Quando agisce", testo: "Il produttore dice che lo zoxamide blocca la mitosi del tubetto germinativo delle zoospore, cioè nelle prime fasi dell'infezione; la scheda del prodotto lo definisce preventivo. Zoxium va applicato in miscela con fungicidi antiperonosporici a diverso meccanismo d'azione (etichetta); il produttore parla di effetto sinergico e di prevenzione della resistenza e scrive che non c'è resistenza incrociata con gli altri antiperonosporici."}
+      - {titolo: "Sull'etichetta (vite)", testo: "Sulla vite (da vino e da tavola) Zoxium si usa a 0,625-0,75 L/ha (cioè 150-180 g/ha di zoxamide), in miscela con antiperonosporici di altro meccanismo, a intervalli di 8-10 giorni, con carenza 28 giorni e al massimo 5 trattamenti l'anno, non più di 3 consecutivi. Patata e pomodoro: carenza 7 e 3 giorni. Cipolla, aglio e scalogno: carenza 14 giorni, al massimo 4 trattamenti. Cucurbitacee: carenza 3 giorni, al massimo 4 trattamenti."}
+      - {titolo: "Limiti e resistenza", testo: "Il Disciplinare della Calabria 2026 ammette sulla vite da vino al massimo 4 interventi l'anno con lo zoxamide (l'etichetta ne ammette 5). Il catalogo indica un rischio di resistenza basso-medio. Uno studio su 126 popolazioni di peronospora della vite, soprattutto del Nord-Est Italia, ha trovato il 90% completamente sensibile; la resistenza è comparsa soprattutto nei vigneti trattati più di 4 volte per stagione, con mutazioni al codone 239 della β-tubulina."}
+    semplice:
+      - "Per moltiplicarsi, il fungo deve dividere le sue cellule. Prima monta un'impalcatura di tubi, i microtubuli, fatti di tubulina; poi i cromosomi vengono tirati ai due lati. Lo zoxamide, dice il produttore, si fissa a un pezzo di quell'impalcatura, la β-tubulina: senza impalcatura la divisione si ferma."
+      - "Sulla foglia c'è uno strato di cera. Il produttore dice che lo zoxamide si deposita in quello strato e che per questo la pioggia lo porta via con più difficoltà. L'etichetta lo vuole prima dell'infezione e sempre insieme a un fungicida di altro meccanismo."
+    ricorda:
+      - "Zoxamide = FRAC 22 = β-tubulina: ferma la mitosi (il fuso non si forma)."
+      - "Preventivo e sempre in miscela con un antiperonosporico di altro meccanismo (etichetta)."
+      - "Reboot ed Electis R Flow contengono lo stesso zoxamide, con il cimoxanil e con il rame."
+      - "Il numero di trattamenti si conta: 5 sull'etichetta di Zoxium, 4 sul Disciplinare della Calabria per la vite da vino."
+    attenzione:
+      - "Contro la botrite della vite l'etichetta di Zoxium parla solo di un effetto collaterale, cioè di un parziale contenimento nel programma antiperonosporico: non è una difesa completa dalla botrite."
+      - "Le frasi su cere, dilavamento, fuso e assenza di resistenza incrociata sono del produttore (depliant Gowan). Gli studi citati qui confermano il bersaglio (tubulina, arresto mitotico) e la resistenza in campo, non la persistenza sulla foglia."
+      - "Dosi, epoche, colture e intervalli: solo quelli dell'etichetta autorizzata e del Disciplinare; la lezione mostra l'esempio della vite."
+    fonti:
+      - {titolo: "The role of selection pressure in shaping zoxamide resistance in Plasmopara viticola populations (Pest Management Science 2025: arresto mitotico, resistenza, codone 239)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12332111/"}
+      - {titolo: "C239S Mutation in the β-Tubulin of Phytophthora sojae Confers Resistance to Zoxamide (Frontiers in Microbiology 2016)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4873504/"}
+      - {titolo: "Depliant ZOXIUM 240 SC, Gowan Italia (cere cuticolari, mitosi del tubetto germinativo, uso in miscela)", url: "https://gowanitalia.it/?ID_mat=498662"}
+      - {titolo: "Depliant REBOOT, Gowan Italia (zoxamide: β-tubulina e cere cuticolari)", url: "https://gowanitalia.it/?ID_mat=492248"}
+      - {titolo: "Zoxium 240 SC, Gowan Italia (composizione, dosi, etichetta)", url: "https://gowanitalia.it/agrofarmaco/zoxium-240-sc/"}
+      - {titolo: "Disciplinari di produzione integrata 2026, Regione Calabria, Allegato B (ARSAC)", url: "https://www.arsacweb.it/wp-content/uploads/2026/08/Allegato-B-Disciplinari-AGGIORNATI-parte-difesa-e-diserbo_2026.pdf"}
+    verifica:
+      - domanda: "Che cosa blocca lo zoxamide?"
+        opzioni: ["La β-tubulina: il fuso non si forma e la mitosi si ferma", "La C14-demetilasi (CYP51), come i triazoli", "La respirazione nei mitocondri"]
+        giusta: 0
+        perche: "Gli studi lo descrivono come inibitore della polimerizzazione della tubulina, con arresto mitotico; è il gruppo FRAC 22."
+      - domanda: "Come va usato Zoxium sulla vite, secondo l'etichetta?"
+        opzioni: ["In miscela con fungicidi antiperonosporici a diverso meccanismo d'azione", "Da solo, come prodotto curativo", "Una sola volta dopo la comparsa delle macchie"]
+        giusta: 0
+        perche: "L'etichetta lo vuole in miscela con antiperonosporici di altro meccanismo; la scheda lo definisce preventivo."
+      - domanda: "Dove è stata vista la resistenza allo zoxamide sulla vite?"
+        opzioni: ["Soprattutto nei vigneti trattati più di 4 volte per stagione", "Nei vigneti mai trattati", "Solo nei vigneti biologici"]
+        giusta: 0
+        perche: "Nello studio su 126 popolazioni il 90% era completamente sensibile; la resistenza è comparsa soprattutto dove si è trattato più di 4 volte per stagione."
+      - domanda: "Quanti interventi l'anno ammette il Disciplinare 2026 della Calabria con lo zoxamide sulla vite da vino?"
+        opzioni: ["4", "5", "10"]
+        giusta: 0
+        perche: "L'etichetta di Zoxium ne ammette 5; il Disciplinare, più restrittivo, ne ammette 4 sulla vite da vino."
+
+  - id: cimoxanil
+    gruppo: principi
+    scena: cimoxanil
+    titolo: "Cimoxanil (Sarmox 45 DG, Reboot): translaminare, con un bersaglio da chiarire"
+    breve: "Un antiperonosporico citotropico e translaminare del gruppo FRAC 27: il produttore dichiara un'azione parzialmente curativa sul micelio appena entrato; il meccanismo non è del tutto chiarito."
+    chiavi: [cimoxanil, cymoxanil, sarmox, sarmox 45 dg, reboot, cianoacetamide-ossime, acetamidi, frac 27, translaminare, citotropico, curativo, preventivo, dhfr, rna, acidi nucleici, peronospora, vite, patata, pomodoro, lattuga, cetriolo, zucchino, cipolla, resistenza]
+    numeri_fonti:
+      - "3 interventi"      # Disciplinare Calabria 2026, vite: cimoxanil al massimo 3 interventi l'anno
+    passi:
+      - {titolo: "Il prodotto: il cimoxanil", testo: "Il cimoxanil è un fungicida del gruppo FRAC 27, le cianoacetamide-ossime. Nell'app è in Sarmox 45 DG (45%, granuli idrodispersibili) e, insieme allo zoxamide, in Reboot. L'etichetta di Sarmox lo descrive ad azione citotropica e translaminare; i suoi usi principali sono le peronospore di vite, patata, pomodoro e orticole."}
+      - {titolo: "Citotropico e translaminare", testo: "Il produttore scrive che il cimoxanil penetra rapidamente nei tessuti e nel mesofillo fogliare, diffondendosi in maniera citotropica e translaminare, seguendo l'accrescimento degli organi vegetali. Citotropico vuol dire che si ridistribuisce solo localmente, a differenza di un sistemico che viaggia soprattutto nello xilema; una rassegna del 2022 lo definisce non sistemico."}
+      - {titolo: "Il bersaglio: ancora un'ipotesi", testo: "Anche il produttore scrive che il meccanismo d'azione è «ancora non ben definito»; una rassegna del 2021 lo indica come sconosciuto e una del 2026 lo classifica con la sintesi degli acidi nucleici (FRAC 27). Uno studio del 2024, su lievito con simulazioni al computer e prove in provetta, propone che il cimoxanil inibisca la diidrofolato reduttasi (DHFR) e disturbi così la sintesi dell'RNA. Resta un'ipotesi da confermare sulla peronospora."}
+      - {titolo: "Quando agisce", testo: "L'etichetta di Sarmox dice che agisce per contatto sulle zoospore germinanti e che, penetrando nei tessuti, è anche in grado di colpire il micelio nei primissimi stadi di sviluppo; il depliant di Reboot parla di azione parzialmente curativa. Una rassegna del 2022 precisa che è curativo se applicato nei primi giorni dopo l'infezione. Nelle modalità d'impiego l'etichetta fa cominciare i trattamenti preventivi non appena inizia il pericolo di infezioni e, viste le «peculiari modalità di azione» (citotropicità, curatività), consiglia di usarlo sempre in miscela con un prodotto di contatto o endoterapico a diverso meccanismo."}
+      - {titolo: "Sull'etichetta (vite)", testo: "Sulla vite Sarmox si usa a 300-330 g/ha (30-35 g/hl), con intervallo minimo di 7 giorni, carenza 28 giorni e al massimo 4 trattamenti. Patata e pomodoro: 300-330 g/ha, carenza 7 e 3 giorni. Cucurbitacee: 300-400 g/ha. Lattuga e spinacio: carenza 10 giorni. L'etichetta lo dice compatibile con i prodotti a reazione neutra o acida."}
+      - {titolo: "Limiti e resistenza", testo: "Etichetta: al massimo 4 trattamenti sulla vite; il Disciplinare della Calabria 2026 ne ammette 3 l'anno. Il catalogo indica un rischio di resistenza basso-medio, ma la rassegna del 2021 segnala resistenza confermata già nel 1997, con calo di efficacia in campo. L'etichetta chiede di alternare il prodotto ad altri fungicidi."}
+    semplice:
+      - "«Translaminare» vuol dire che il prodotto attraversa la foglia da una pagina all'altra; «citotropico» che si sposta solo vicino al punto in cui è arrivato. Non viaggia nello xilema verso le foglie nuove come un sistemico."
+      - "Nessuno sa ancora con certezza quale pezzo della cellula colpisca: il disegno del terzo passo è segnato come ipotesi."
+    ricorda:
+      - "Cimoxanil = FRAC 27: citotropico e translaminare, non sistemico."
+      - "Colpisce zoospore e micelio appena entrato; curativo solo nei primi giorni dopo l'infezione. L'etichetta fa cominciare in via preventiva e consiglia la miscela."
+      - "Il meccanismo non è chiarito: l'ipotesi della DHFR viene da uno studio su lievito del 2024."
+      - "Interventi: 4 sull'etichetta di Sarmox, 3 sul Disciplinare della Calabria per la vite."
+    attenzione:
+      - "La rassegna dice che l'azione curativa vale solo nei primi giorni dopo l'infezione; l'etichetta di Sarmox nomina anche la curatività, ma fa cominciare i trattamenti in via preventiva, non appena inizia il pericolo di infezioni."
+      - "Dosi, epoche, colture e intervalli: solo quelli dell'etichetta autorizzata e del Disciplinare; la lezione mostra l'esempio della vite."
+    fonti:
+      - {titolo: "Cymoxanil disrupts RNA synthesis through inhibiting the activity of dihydrofolate reductase (Scientific Reports 2024: ipotesi DHFR)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11111663/"}
+      - {titolo: "Fungicide Resistance Evolution and Detection in Plant Pathogens: Plasmopara viticola as a Case Study (Microorganisms 2021: meccanismo sconosciuto, citotropici e sistemici, resistenza dal 1997)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7825580/"}
+      - {titolo: "Plasmopara viticola the Causal Agent of Downy Mildew of Grapevine: From Its Taxonomy to Disease Management (Frontiers in Microbiology 2022: non sistemico, curativo nei primi giorni)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9130769/"}
+      - {titolo: "Modes of action and emerging strategies in next-generation fungicide development against phytopathogenic fungi (Frontiers in Plant Science 2026: FRAC 27 e acidi nucleici)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13679547/"}
+      - {titolo: "Depliant REBOOT, Gowan Italia (cimoxanil: zoospore germinanti, micelio, citotropico e translaminare)", url: "https://gowanitalia.it/?ID_mat=492248"}
+      - {titolo: "Sarmox 45 DG, Gowan Italia (composizione, dosi, etichetta)", url: "https://gowanitalia.it/agrofarmaco/sarmox-45-dg/"}
+      - {titolo: "Disciplinari di produzione integrata 2026, Regione Calabria, Allegato B (ARSAC)", url: "https://www.arsacweb.it/wp-content/uploads/2026/08/Allegato-B-Disciplinari-AGGIORNATI-parte-difesa-e-diserbo_2026.pdf"}
+    verifica:
+      - domanda: "Che cosa vuol dire che il cimoxanil è translaminare?"
+        opzioni: ["Passa da una pagina all'altra della foglia", "Sale nello xilema fino ai germogli", "Resta solo sulla superficie, legato alle cere"]
+        giusta: 0
+        perche: "Il produttore scrive che penetra nel mesofillo e si diffonde in maniera citotropica e translaminare, quindi attraversa la foglia ma resta vicino al punto di arrivo."
+      - domanda: "Che cosa si sa del bersaglio del cimoxanil?"
+        opzioni: ["Non è del tutto chiarito: uno studio del 2024 su lievito propone la DHFR, ma è un'ipotesi", "È certo che blocchi la tubulina", "È certo che blocchi la C14-demetilasi"]
+        giusta: 0
+        perche: "Anche il produttore parla di meccanismo non ben definito; l'ipotesi della DHFR va ancora confermata."
+      - domanda: "Quando è curativo il cimoxanil, secondo la rassegna del 2022?"
+        opzioni: ["Se applicato nei primi giorni dopo l'infezione", "Anche molte settimane dopo la comparsa delle macchie", "Mai: è solo preventivo"]
+        giusta: 0
+        perche: "La rassegna scrive che cimoxanil e clorotalonil sono curativi se applicati nei primi giorni dopo l'infezione."
+      - domanda: "Quanti interventi l'anno ammette il Disciplinare 2026 della Calabria con il cimoxanil sulla vite?"
+        opzioni: ["3", "4", "8"]
+        giusta: 0
+        perche: "L'etichetta di Sarmox ammette 4 trattamenti; il Disciplinare, più restrittivo, ne ammette 3."
+
+  - id: reboot
+    gruppo: principi
+    scena: reboot
+    titolo: "Reboot (cimoxanil + zoxamide): due meccanismi in un solo prodotto"
+    breve: "Un antiperonosporico con due principi attivi di gruppi diversi, FRAC 22 e FRAC 27: preventivo, con massima efficacia sul grappolo; per la vegetazione in crescita l'etichetta consiglia il fosetil-alluminio."
+    chiavi: [reboot, cimoxanil, zoxamide, frac 22, frac 27, miscela, due meccanismi, sinergia, peronospora, vite, patata, pomodoro, grappolo, preventivo, citotropico, translaminare, copertura, fosetil-alluminio, vegetazione in crescita, resistenza]
+    numeri_fonti:
+      - "3 interventi"      # Disciplinare Calabria 2026, vite: cimoxanil al massimo 3 interventi l'anno
+      - "4 interventi"      # Disciplinare Calabria 2026, vite da vino: zoxamide al massimo 4 interventi l'anno
+    passi:
+      - {titolo: "Il prodotto: due principi attivi", testo: "Reboot contiene cimoxanil (33%) e zoxamide (33%) in granuli idrodispersibili. Appartengono a gruppi diversi: lo zoxamide è FRAC 22 (blocca la β-tubulina), il cimoxanil è FRAC 27 (meccanismo non del tutto chiarito). Il produttore lo presenta come miscela complementare e sinergica per la protezione di foglie e frutti di vite, pomodoro e patata. Ogni principio attivo ha la sua lezione: qui si vede come lavorano insieme."}
+      - {titolo: "Uno nelle cere, uno nei tessuti", testo: "Secondo il produttore lo zoxamide penetra e si diffonde stabilmente nelle cere della cuticola, mentre il cimoxanil penetra nei tessuti e nel mesofillo, diffondendosi in maniera citotropica e translaminare. Insieme garantirebbero un'azione citotropico-translaminare e di copertura. Per il catalogo l'azione è citotropica, translaminare, di contatto e preventiva."}
+      - {titolo: "Quando agisce", testo: "L'etichetta vuole Reboot in maniera preventiva. Il produttore scrive che i due meccanismi agiscono su fasi diverse del ciclo del fungo: lo zoxamide blocca la mitosi del tubetto germinativo delle zoospore, il cimoxanil agisce sulle zoospore germinanti e sul micelio nei primissimi stadi, con azione parzialmente curativa. L'etichetta dice che il preparato esplica la massima efficacia nella protezione del grappolo."}
+      - {titolo: "La vegetazione che cresce", testo: "Le foglie che nascono dopo il trattamento non c'erano quando si è spruzzato. Il produttore scrive che il cimoxanil segue l'accrescimento degli organi vegetali; l'etichetta, per allungare i tempi di intervento e per un'ottimale attività sulla vegetazione in attiva crescita, consiglia di miscelare con prodotti a base di fosetil-alluminio. Controlla nella sezione Difesa che il partner di miscela sia ancora autorizzato."}
+      - {titolo: "Sull'etichetta (vite)", testo: "Sulla vite Reboot si usa a 400-450 g/ha (40-45 g/hl), in maniera preventiva, con intervallo di 7-10 giorni e carenza 28 giorni. Patata: 450 g/ha ogni 7 giorni, carenza 7 giorni. Pomodoro: 400-450 g/ha, carenza 3 giorni, trattando dopo la fase BBCH 50 (prima infiorescenza visibile)."}
+      - {titolo: "Limiti e resistenza", testo: "L'etichetta dice di non applicare Reboot per più di 3 volte consecutive nell'arco dell'anno. Per i singoli principi attivi il Disciplinare della Calabria 2026 ammette sulla vite al massimo 3 interventi l'anno con il cimoxanil e, sulla vite da vino, 4 con lo zoxamide: sono limiti per sostanza attiva, da ricordare se nello stesso anno usi anche Zoxium o Sarmox. Il catalogo indica un rischio di resistenza basso-medio per entrambi."}
+    semplice:
+      - "Reboot mette nello stesso sacco due principi attivi che colpiscono il fungo in due modi e in due momenti diversi: lo zoxamide ferma la divisione delle cellule (e il produttore dice che si deposita nelle cere della foglia), il cimoxanil entra nel tessuto e colpisce zoospore e micelio appena entrato."
+      - "Le etichette chiedono miscele e alternanze proprio per evitare la resistenza: due meccanismi diversi nello stesso prodotto vanno in quella direzione, come scrive il produttore."
+    ricorda:
+      - "Reboot = zoxamide (FRAC 22) + cimoxanil (FRAC 27): preventivo, ogni 7-10 giorni sulla vite."
+      - "Massima efficacia sul grappolo; per la vegetazione in attiva crescita l'etichetta consiglia il fosetil-alluminio."
+      - "Non più di 3 volte consecutive nell'arco dell'anno (etichetta)."
+      - "I limiti del Disciplinare sono per sostanza attiva: conta anche l'uso di Zoxium e Sarmox."
+    attenzione:
+      - "Le frasi su cere, sinergia e meccanismi complementari sono del produttore (depliant Gowan): gli studi citati nelle lezioni dello zoxamide e del cimoxanil confermano i bersagli, non la sinergia."
+      - "Controlla nella sezione Difesa che i partner di miscela, come il fosetil-alluminio, siano ancora autorizzati."
+      - "Dosi, epoche, colture e intervalli: solo quelli dell'etichetta autorizzata e del Disciplinare; la lezione mostra l'esempio della vite."
+    fonti:
+      - {titolo: "Depliant REBOOT, Gowan Italia (miscela zoxamide + cimoxanil, meccanismi e mobilità)", url: "https://gowanitalia.it/?ID_mat=492248"}
+      - {titolo: "Reboot, Gowan Italia (composizione, dosi, etichetta)", url: "https://gowanitalia.it/agrofarmaco/reboot/"}
+      - {titolo: "Disciplinari di produzione integrata 2026, Regione Calabria, Allegato B (ARSAC)", url: "https://www.arsacweb.it/wp-content/uploads/2026/08/Allegato-B-Disciplinari-AGGIORNATI-parte-difesa-e-diserbo_2026.pdf"}
+    verifica:
+      - domanda: "Quanti principi attivi contiene Reboot e di quali gruppi FRAC?"
+        opzioni: ["Due: zoxamide (FRAC 22) e cimoxanil (FRAC 27)", "Uno solo: il rame", "Tre: zoxamide, cimoxanil e fosetil-alluminio"]
+        giusta: 0
+        perche: "Reboot contiene cimoxanil 33% e zoxamide 33%; il fosetil-alluminio è un possibile partner di miscela, non è dentro il prodotto."
+      - domanda: "Come va applicato Reboot sulla vite, secondo l'etichetta?"
+        opzioni: ["In maniera preventiva, ogni 7-10 giorni", "Solo dopo la comparsa delle macchie", "Una sola volta a fine stagione"]
+        giusta: 0
+        perche: "L'etichetta dice di applicarlo in maniera preventiva con un intervallo di 7-10 giorni."
+      - domanda: "Che cosa consiglia l'etichetta per la vegetazione in attiva crescita?"
+        opzioni: ["Di miscelare con prodotti a base di fosetil-alluminio", "Di raddoppiare la dose", "Di non trattare"]
+        giusta: 0
+        perche: "Lo scrive l'etichetta, per allungare i tempi di intervento e avere un'ottimale attività sulla vegetazione in attiva crescita."
+      - domanda: "Quante volte consecutive nell'arco dell'anno si può applicare Reboot, secondo l'etichetta?"
+        opzioni: ["3", "6", "10"]
+        giusta: 0
+        perche: "L'etichetta dice: non applicare per più di 3 volte consecutive nell'arco dell'anno."
+
+  - id: fenilammidi
+    gruppo: principi
+    scena: fenilammidi
+    titolo: "Fenilammidi (Kasko Met, Fantic F NC WG): bloccano l'RNA dei ribosomi"
+    breve: "Fungicidi del gruppo FRAC 4: bloccano l'RNA polimerasi I; Kasko Met è sistemico, Fantic F è locosistemico e di copertura; il rischio di resistenza è alto, nota dai primi anni Ottanta."
+    chiavi: [fenilammidi, acilalanine, metalaxil, metalaxyl, benalaxil, benalaxil-m, benalaxyl-m, kasko, kasko met, fantic, fantic f, fantic f nc wg, folpet, frac 4, rna polimerasi, rrna, ribosomi, peronospora, vite, agrumi, allupatura, sistemico, locosistemico, copertura, multisito, resistenza, rischio alto]
+    numeri_fonti:
+      - "3 interventi"      # Disciplinare Calabria 2026, vite: fenilammidi (metalaxil, metalaxil-M, benalaxil-M) al massimo 3 interventi l'anno complessivi
+    passi:
+      - {titolo: "I prodotti: metalaxil e benalaxil-M", testo: "Le fenilammidi (acilalanine) sono il gruppo FRAC 4. Nell'app: Kasko Met (metalaxil 25%, polvere bagnabile) e Fantic F NC WG, che unisce benalaxil-M (3,75%) e folpet (48%) in granuli idrodispersibili. Per l'etichetta Kasko Met è un «fungicida sistemico ad azione preventiva», Fantic F è «dotato di azione loco-sistemica e di copertura»."}
+      - {titolo: "Sistemico e locosistemico", testo: "Una rassegna del 2021 chiama sistemici i prodotti che si traslocano nei tessuti, soprattutto nello xilema, e proteggono la vegetazione che si forma dopo; citotropici quelli che si ridistribuiscono solo localmente. Il produttore descrive il benalaxil-M come locosistemico: si ridistribuisce nella foglia dal punto di applicazione, è translaminare e migra lateralmente verso le aree non raggiunte dal trattamento, «senza disperdersi nella pianta». Dice anche che si lega alle cere cuticolari (la migliore affinità tra le fenilammidi) e sfugge al dilavamento."}
+      - {titolo: "Il bersaglio: l'RNA polimerasi I", testo: "Le fenilammidi inibiscono l'RNA polimerasi I e quindi la sintesi dell'RNA dei ribosomi (rRNA). Negli oomiceti come Plasmopara e Phytophthora infestans una rassegna del 2026 descrive micelio fermo, minore sporulazione e zoospore non liberate. Il produttore scrive che il benalaxil-M agisce inibendo l'enzima RNA-polimerasi, con blocco della sintesi degli acidi nucleici e arresto dello sviluppo."}
+      - {titolo: "Fantic F: copertura e locosistemia", testo: "In Fantic F il benalaxil-M è associato al folpet, che il produttore descrive come sostanza ad azione multisito di contatto (FRAC M04): il folpet copre la superficie, il benalaxil-M agisce dentro la foglia. Il produttore parla di azione locosistemica e di copertura, con due meccanismi diversi che evitano l'insorgere di fenomeni di resistenza. Il folpet ha anche un'azione collaterale sulla botrite."}
+      - {titolo: "Sull'etichetta (vite)", testo: "Kasko Met sulla vite: 0,8 kg/ha (80-200 g/hl) dalla pre-fioritura, a intervalli di 10-14 giorni, carenza 14 giorni, al massimo 3 trattamenti; sugli agrumi, contro l'allupatura, 40-80 g/hl in fogliare oppure 1,5 kg/ha a goccia. Fantic F sulla vite da vino: 2 kg/ha (200 g/hl), intervallo 10-14 giorni, carenza 28 giorni, non più di 3 volte nella stagione; non è miscelabile con poltiglia bordolese, polisolfuri e olio bianco."}
+      - {titolo: "Limiti e resistenza", testo: "Le etichette ammettono al massimo 3 trattamenti l'anno sia per Kasko Met sia per Fantic F. Il Disciplinare della Calabria 2026 ammette sulla vite al massimo 3 interventi l'anno per tutte le fenilammidi insieme (metalaxil, metalaxil-M, benalaxil-M). Il catalogo indica un rischio di resistenza alto. La rassegna del 2021 data le prime segnalazioni di resistenza ai primi anni Ottanta, con calo di efficacia in campo."}
+    semplice:
+      - "Ogni cellula ha delle fabbriche di proteine, i ribosomi, e per costruirli serve un RNA speciale (rRNA). Le fenilammidi bloccano l'enzima che lo fabbrica: il fungo non cresce, fa meno spore e le zoospore non escono."
+      - "Kasko Met è «sistemico»; il benalaxil-M di Fantic F è «locosistemico»: si sposta nella foglia (da una pagina all'altra e di lato) ma, dice il produttore, senza disperdersi nella pianta. In Fantic F c'è anche il folpet, che protegge da fuori."
+    ricorda:
+      - "Fenilammidi = FRAC 4: bloccano l'RNA polimerasi I (RNA dei ribosomi)."
+      - "Kasko Met: sistemico e preventivo (etichetta). Fantic F: locosistemico e di copertura, insieme al folpet."
+      - "Rischio di resistenza alto: pochi trattamenti l'anno e alternanza con altri meccanismi."
+      - "Il Disciplinare conta le fenilammidi insieme: metalaxil, metalaxil-M e benalaxil-M."
+    attenzione:
+      - "Per i tempi di intervento valgono le parole dell'etichetta: «preventiva» per Kasko Met, «loco-sistemica e di copertura» per Fantic F."
+      - "Le frasi su locosistemia, cere e doppia azione sono del produttore (depliant Fantic F): le rassegne citate qui confermano la classe, il bersaglio e la resistenza."
+      - "Dosi, epoche, colture e intervalli: solo quelli dell'etichetta autorizzata e del Disciplinare; la lezione mostra l'esempio della vite."
+    fonti:
+      - {titolo: "Modes of action and emerging strategies in next-generation fungicide development against phytopathogenic fungi (Frontiers in Plant Science 2026: fenilammidi, RNA polimerasi I, rRNA)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13679547/"}
+      - {titolo: "Fungicide Resistance Evolution and Detection in Plant Pathogens: Plasmopara viticola as a Case Study (Microorganisms 2021: fenilammidi, sistemici e citotropici, resistenza dagli anni Ottanta)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7825580/"}
+      - {titolo: "Depliant FANTIC F WG NC, Gowan Italia (benalaxil-M: cere, locosistemia, RNA-polimerasi; folpet)", url: "https://gowanitalia.it/?ID_mat=300126"}
+      - {titolo: "Kasko Met, Gowan Italia (composizione, dosi, etichetta)", url: "https://gowanitalia.it/agrofarmaco/kasko-met/"}
+      - {titolo: "Fantic F NC WG, Gowan Italia (composizione, dosi, etichetta)", url: "https://gowanitalia.it/agrofarmaco/fantic-f-nc-wg/"}
+      - {titolo: "Disciplinari di produzione integrata 2026, Regione Calabria, Allegato B (ARSAC)", url: "https://www.arsacweb.it/wp-content/uploads/2026/08/Allegato-B-Disciplinari-AGGIORNATI-parte-difesa-e-diserbo_2026.pdf"}
+    verifica:
+      - domanda: "Quale enzima bloccano le fenilammidi?"
+        opzioni: ["L'RNA polimerasi I: manca l'RNA dei ribosomi", "La C14-demetilasi, come i triazoli", "La β-tubulina, come lo zoxamide"]
+        giusta: 0
+        perche: "Le rassegne indicano l'inibizione dell'RNA polimerasi I e quindi della sintesi dell'RNA dei ribosomi (FRAC 4)."
+      - domanda: "Che differenza c'è tra Kasko Met e Fantic F nelle parole dell'etichetta?"
+        opzioni: ["Kasko Met è «sistemico ad azione preventiva», Fantic F «loco-sistemico e di copertura» (con il folpet)", "Kasko Met è di sola copertura e Fantic F è sistemico", "Nessuna: sono lo stesso prodotto"]
+        giusta: 0
+        perche: "Sono le due definizioni riportate nelle etichette: in Fantic F il benalaxil-M è associato al folpet."
+      - domanda: "Quanti interventi l'anno ammette il Disciplinare 2026 della Calabria per tutte le fenilammidi insieme sulla vite?"
+        opzioni: ["3", "6", "10"]
+        giusta: 0
+        perche: "Il Disciplinare conta insieme metalaxil, metalaxil-M e benalaxil-M: al massimo 3 interventi l'anno."
+      - domanda: "Perché si usano poche volte l'anno e in alternanza?"
+        opzioni: ["Il rischio di resistenza è alto e le prime resistenze sono note dai primi anni Ottanta", "Perché hanno una carenza lunghissima", "Perché non funzionano sulla peronospora"]
+        giusta: 0
+        perche: "Il catalogo indica rischio di resistenza alto; la rassegna del 2021 data le prime segnalazioni ai primi anni Ottanta."
+
+  - id: amisulbrom
+    gruppo: principi
+    scena: amisulbrom
+    titolo: "Amisulbrom (Genkotsu): blocca la respirazione dell'oomicete al sito Qi"
+    breve: "Un antiperonosporico del gruppo FRAC 21: blocca il sito Qi del complesso III nei mitocondri; efficacia soprattutto preventiva, limitata attività curativa."
+    chiavi: [amisulbrom, genkotsu, sulfonammidi, frac 21, qii, qi, complesso iii, citocromo bc1, respirazione, mitocondri, atp, strobilurine, cyazofamid, peronospora, vite, lattuga, pomodoro, melanzana, patata, preventivo, cere cuticolari, dilavamento, resistenza]
+    numeri_fonti:
+      - "3 interventi"      # Disciplinare Calabria 2026, vite: amisulbrom e cyazofamid al massimo 3 interventi l'anno in alternativa
+    passi:
+      - {titolo: "Il prodotto: l'amisulbrom", testo: "L'amisulbrom è un fungicida antiperonosporico della famiglia delle sulfonammidi, gruppo FRAC 21: inibitore del sito Qi (QiI) del complesso III della catena respiratoria. Nell'app è in Genkotsu (17,7%, cioè 200 g/L, sospensione concentrata), per vite, lattuga, pomodoro, melanzana e patata. L'etichetta lo definisce «ad attività penetrante e di contatto»."}
+      - {titolo: "Assorbito dagli strati superficiali", testo: "Il produttore scrive che l'amisulbrom ha la massima affinità con le cere cuticolari e viene rapidamente assorbito dagli strati superficiali di foglie e frutti, con grande resistenza al dilavamento. L'etichetta non lo indica come sistemico: dice «penetrante e di contatto». Sulla vite il produttore consiglia di cominciare presto, per proteggere le foglie giovani ricche di cere, e di ripetere dopo la fioritura per i grappoli."}
+      - {titolo: "Il bersaglio: il sito Qi", testo: "Nei mitocondri gli elettroni passano da un complesso all'altro della catena respiratoria e producono l'energia della cellula (ATP). Il complesso III (citocromo bc1) ha due siti: Qo, bersaglio delle strobilurine (FRAC 11), e Qi, bersaglio dell'amisulbrom. Le rassegne del 2017 e del 2020 scrivono che cyazofamid e amisulbrom sono gli unici inibitori Qi commercializzati e sono specifici per gli oomiceti."}
+      - {titolo: "Quando agisce", testo: "Per l'etichetta l'amisulbrom possiede «una limitata attività curativa ma una notevole efficacia preventiva». Il produttore scrive che agisce su più stadi del ciclo: inibisce lo sviluppo di zoospore e conidi, blocca il micelio e la sporulazione. Sulla vite va usato in via preventiva, associando alla miscela prodotti di copertura."}
+      - {titolo: "Sull'etichetta (vite)", testo: "Sulla vite Genkotsu si usa a 0,375 L/ha, in via preventiva con prodotti di copertura, ogni 10 giorni, con carenza 28 giorni, al massimo 3 trattamenti l'anno e non più di 2 consecutivi. Lattuga: 0,6 L/ha ogni 7 giorni circa; pomodoro e melanzana: 0,6 L/ha ogni 7-10 giorni; carenza 3 giorni per tutte e tre, al massimo 3 interventi l'anno con il prodotto o con altri dello stesso meccanismo d'azione. Patata: 0,5 L/ha ogni 7-10 giorni, carenza 7 giorni, al massimo 4 trattamenti."}
+      - {titolo: "Limiti e resistenza", testo: "Il Disciplinare della Calabria 2026 ammette al massimo 3 interventi l'anno, in alternativa, tra amisulbrom e cyazofamid, i due inibitori Qi. Il catalogo indica un rischio di resistenza presumibilmente medio-alto. Nel 2017 una rassegna scriveva che le resistenze a questi prodotti erano rare, ma monitoraggi in Francia sulla peronospora della vite hanno poi trovato popolazioni meno sensibili al cyazofamid (PLoS One 2023), con varianti del citocromo b."}
+    semplice:
+      - "Nei mitocondri, le «centrali» della cellula, una catena di complessi passa gli elettroni e produce energia. L'amisulbrom si mette nel sito Qi del complesso III e la catena si ferma: l'oomicete produce meno energia."
+      - "Il produttore dice che si lega alle cere e viene assorbito dagli strati superficiali di foglie e frutti. Per l'etichetta è penetrante e di contatto, non sistemico, e agisce soprattutto prima dell'infezione."
+    ricorda:
+      - "Amisulbrom = FRAC 21 = QiI: blocca il sito Qi del complesso III (le strobilurine bloccano il sito Qo)."
+      - "Soprattutto preventivo: la sua attività curativa è limitata (etichetta). Sulla vite sempre con prodotti di copertura."
+      - "Con il cyazofamid ha un limite comune nel Disciplinare della Calabria: al massimo 3 interventi l'anno in alternativa."
+      - "Rischio di resistenza presumibilmente medio-alto (catalogo)."
+    attenzione:
+      - "Scarsamente compatibile con i preparati a reazione alcalina (etichetta)."
+      - "Gli effetti sui singoli stadi (zoospore, conidi, micelio, sporulazione) e l'affinità con le cere sono dichiarazioni del produttore (depliant Genkotsu)."
+      - "Dosi, epoche, colture e intervalli: solo quelli dell'etichetta autorizzata e del Disciplinare; la lezione mostra l'esempio della vite."
+    fonti:
+      - {titolo: "Natural Compound-Derived Cytochrome bc1 Complex Inhibitors as Antifungal Agents (Molecules 2020: siti Qo e Qi, inibitori Qi commercializzati)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7583968/"}
+      - {titolo: "Characterization of the mechanism of action of the fungicide fenpicoxamid and its metabolite UK-2A (Pest Management Science 2017: inibitori Qi, resistenze rare)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5813142/"}
+      - {titolo: "New insights from short and long reads sequencing to explore cytochrome b variants in Plasmopara viticola populations collected from vineyards and related to resistance to complex III inhibitors (PLoS One 2023)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9851517/"}
+      - {titolo: "Fungicide Resistance Evolution and Detection in Plant Pathogens: Plasmopara viticola as a Case Study (Microorganisms 2021: QiI e QoI, complesso III)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7825580/"}
+      - {titolo: "Depliant Genkotsu, Gowan Italia (famiglia chimica, cere cuticolari, stadi del ciclo)", url: "https://gowanitalia.it/?ID_mat=264223"}
+      - {titolo: "Genkotsu, Gowan Italia (composizione, dosi, etichetta)", url: "https://gowanitalia.it/agrofarmaco/genkotsu/"}
+      - {titolo: "Disciplinari di produzione integrata 2026, Regione Calabria, Allegato B (ARSAC)", url: "https://www.arsacweb.it/wp-content/uploads/2026/08/Allegato-B-Disciplinari-AGGIORNATI-parte-difesa-e-diserbo_2026.pdf"}
+    verifica:
+      - domanda: "Quale sito del complesso III blocca l'amisulbrom?"
+        opzioni: ["Il sito Qi (le strobilurine bloccano il sito Qo)", "Il sito Qo, come le strobilurine", "Nessuno: agisce sul DNA"]
+        giusta: 0
+        perche: "L'amisulbrom è un inibitore Qi (QiI), FRAC 21; le strobilurine (FRAC 11) agiscono sul sito Qo."
+      - domanda: "Come lo descrive l'etichetta?"
+        opzioni: ["Penetrante e di contatto, con limitata attività curativa e notevole efficacia preventiva", "Sistemico e curativo", "Solo curativo"]
+        giusta: 0
+        perche: "Sono le parole dell'etichetta di Genkotsu."
+      - domanda: "Con quale altra sostanza attiva ha un limite comune di 3 interventi l'anno nel Disciplinare 2026 della Calabria?"
+        opzioni: ["Il cyazofamid, l'altro inibitore Qi", "Il rame", "Lo zolfo"]
+        giusta: 0
+        perche: "Il Disciplinare ammette al massimo 3 interventi l'anno in alternativa tra amisulbrom e cyazofamid."
+      - domanda: "Come va usato Genkotsu sulla vite, secondo l'etichetta?"
+        opzioni: ["In via preventiva, associando prodotti di copertura, ogni 10 giorni", "Da solo, dopo la comparsa delle macchie", "Solo a fine stagione"]
+        giusta: 0
+        perche: "L'etichetta dice di trattare in via preventiva associando alla miscela prodotti di copertura, con intervalli di 10 giorni."
+
+  - id: fosfonato
+    gruppo: principi
+    scena: fosfonato
+    titolo: "Fosfonato di potassio (Cuneb): sistemico che agisce due volte"
+    breve: "Un sistemico del gruppo FRAC P 07 che sale e scende nella pianta, per xilema e floema: agisce direttamente sul patogeno e indirettamente sulle difese della pianta."
+    chiavi: [fosfonato, fosfonato di potassio, fosfito, fosfonati, cuneb, frac p 07, p 07, fosetil, fosetil-al, xilema, floema, sistemico, sar, difese, elicitore, peronospora, vite, agrumi, allupatura, melo, pero, ticchiolatura, patata, lattuga, pomodoro, fragola, olivo, residui, vino, tempi di carenza]
+    numeri_fonti:
+      - "8 interventi"      # Disciplinare Calabria 2026, vite: fosfonati e fosetil-alluminio, al massimo 8 interventi l'anno in alternativa
+    passi:
+      - {titolo: "Il prodotto: il fosfonato di potassio", testo: "Il fosfonato di potassio (prima chiamato fosfito) è un fungicida del gruppo FRAC P 07. Nell'app è in Cuneb (54,5%, cioè 790 g/L, liquido solubile): per questo l'etichetta dà le dosi in litri per ettaro. L'etichetta lo definisce «fungicida sistemico e di contatto» e lo elenca per vite, pomacee, agrumi, olivo, orticole, patata, fragola e altre colture; tra le avversità compaiono peronospore, allupatura, ticchiolatura di melo e pero, occhio di pavone dell'olivo e septoria del frumento."}
+      - {titolo: "Sale e scende: xilema e floema", testo: "Una rassegna del 2023 descrive i fosfonati come fungicidi completamente sistemici: traslocati nello xilema e nel floema, con movimento sia verso l'alto sia verso il basso. Lo xilema porta acqua e sali dalle radici alle foglie; il floema porta gli zuccheri dalle foglie al resto della pianta. Nello schema il blu è lo xilema e l'arancio è il floema."}
+      - {titolo: "Due azioni: sul patogeno e sulle difese", testo: "Il meccanismo è complesso e non del tutto chiarito. Gli studi hanno dimostrato sia effetti diretti sulla crescita e sulla sporulazione del patogeno, sia effetti indiretti, che stimolano le difese della pianta (rassegna 2023). Una rassegna del 2021 scrive che il fosfito può inibire direttamente la fosforilazione ossidativa del patogeno e agire indirettamente sulle difese della pianta."}
+      - {titolo: "Tre ritmi di etichetta", testo: "Il ritmo dipende dalla coltura. Vite: dopo BBCH 20, ogni 10 giorni, al massimo 3 trattamenti. Agrumi (allupatura): dopo BBCH 40, ogni 20 giorni, al massimo 2 trattamenti. Melo: dalla fine della fioritura, ogni 5 giorni, al massimo 3 trattamenti; sul pero 5-7 giorni. Le dosi vanno da 0,75 a 2,5 L/ha su vite e pomacee."}
+      - {titolo: "Sull'etichetta (vite)", testo: "Sulla vite Cuneb si usa a 0,75-2,5 L/ha (250 ml/hl), dopo BBCH 20 ogni 10 giorni, con carenza 15 giorni e al massimo 3 trattamenti, alternando con prodotti di diverso meccanismo. Agrumi e patata: carenza 15 giorni; melo e pero: 35 giorni. In miscela si osservano i tempi di carenza più lunghi e si fa prima una prova di compatibilità."}
+      - {titolo: "Limiti, residui e resistenza", testo: "Il Disciplinare della Calabria 2026 ammette sulla vite al massimo 8 interventi l'anno, in alternativa, con i fosfonati e il fosetil-alluminio. Il catalogo indica un rischio di resistenza basso. Una rassegna del 2022 scrive che il fosfonato di potassio è efficace in campo, ma lascia residui di fosfonato nel vino, in quantità che dipende dalla strategia di applicazione."}
+    semplice:
+      - "Il fosfonato ha due modi di lavorare: agisce direttamente sul patogeno e, secondo gli studi, stimola le difese della pianta."
+      - "Xilema e floema sono le due «autostrade» della pianta: il prodotto viaggia su entrambe e si muove sia verso l'alto sia verso il basso."
+    ricorda:
+      - "Fosfonato = FRAC P 07: sistemico (xilema e floema) e di contatto (etichetta)."
+      - "Due azioni: diretta sul patogeno e indiretta sulle difese; il meccanismo non è del tutto chiarito."
+      - "Ritmi diversi per coltura: vite ogni 10 giorni (al massimo 3 trattamenti), agrumi ogni 20 (al massimo 2), melo ogni 5."
+      - "Sulla vite da vino i residui di fosfonato nel vino dipendono dalla strategia di applicazione."
+    attenzione:
+      - "Nel Disciplinare della Calabria i fosfonati e il fosetil-alluminio hanno un limite comune: al massimo 8 interventi l'anno in alternativa."
+      - "Le affermazioni su xilema, floema e difese vengono da rassegne e da studi su altre piante (castagno) oltre che sulla vite: per dosi, epoche e tempi vale solo l'etichetta."
+      - "Dosi, epoche, colture e intervalli: solo quelli dell'etichetta autorizzata e del Disciplinare; la lezione mostra l'esempio della vite."
+    fonti:
+      - {titolo: "Potassium Phosphonate Induces Resistance in Sweet Chestnut against Ink Disease Caused by Phytophthora Species (Pathogens 2023: xilema e floema, effetti diretti e indiretti)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10054612/"}
+      - {titolo: "ROS and Oxidative Response Systems in Plants Under Biotic and Abiotic Stresses: Revisiting the Crucial Role of Phosphite Triggered Plants Defense Response (Frontiers in Microbiology 2021)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8281016/"}
+      - {titolo: "Plasmopara viticola the Causal Agent of Downy Mildew of Grapevine: From Its Taxonomy to Disease Management (Frontiers in Microbiology 2022: residui di fosfonato nel vino)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9130769/"}
+      - {titolo: "Cuneb, Gowan Italia (composizione, dosi, etichetta)", url: "https://gowanitalia.it/agrofarmaco/cuneb/"}
+      - {titolo: "Disciplinari di produzione integrata 2026, Regione Calabria, Allegato B (ARSAC)", url: "https://www.arsacweb.it/wp-content/uploads/2026/08/Allegato-B-Disciplinari-AGGIORNATI-parte-difesa-e-diserbo_2026.pdf"}
+    verifica:
+      - domanda: "Per quali vie si muove il fosfonato di potassio nella pianta?"
+        opzioni: ["Xilema e floema, verso l'alto e verso il basso", "Solo sulla superficie della foglia", "Solo nello xilema, verso l'alto"]
+        giusta: 0
+        perche: "La rassegna del 2023 lo descrive come completamente sistemico, traslocato nello xilema e nel floema in entrambe le direzioni."
+      - domanda: "Quali due azioni hanno i fosfonati, secondo gli studi?"
+        opzioni: ["Diretta sul patogeno e indiretta, stimolando le difese della pianta", "Solo diretta sul patogeno", "Solo sulle difese della pianta"]
+        giusta: 0
+        perche: "Gli studi dimostrano effetti diretti su crescita e sporulazione del patogeno ed effetti indiretti sulle difese; il meccanismo non è del tutto chiarito."
+      - domanda: "Ogni quanti giorni prevede i trattamenti l'etichetta di Cuneb sulla vite?"
+        opzioni: ["10", "20", "5"]
+        giusta: 0
+        perche: "Vite ogni 10 giorni (al massimo 3 trattamenti), agrumi ogni 20 (al massimo 2), melo ogni 5."
+      - domanda: "Quale problema segnala la rassegna del 2022 per il fosfonato sulla vite da vino?"
+        opzioni: ["Possibili residui di fosfonato nel vino", "Ingiallimento delle foglie", "Nessuno: non lascia residui"]
+        giusta: 0
+        perche: "Il fosfonato di potassio è efficace in campo, ma lascia residui nel vino, in quantità che dipende dalla strategia di applicazione."

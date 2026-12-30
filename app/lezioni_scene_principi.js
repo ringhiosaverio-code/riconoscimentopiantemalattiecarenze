@@ -99,7 +99,7 @@
       [70, 130, 190, 250, 310].forEach(function (px) { dentro += puntino(px, 108, 'fP', 3.6); });
       t += dentro + puntino(100, 128, 'fP', 3.6) + puntino(160, 132, 'fP', 3.6) + puntino(220, 128, 'fP', 3.6) + puntino(280, 132, 'fP', 3.6);
       t += spora(80, 74) + croce(80, 74, 8) + txt(80, 56, 'fermata dal velo', 'ts tm');
-      t += path('M214,112 C236,106 258,116 282,110', 'sS w2 nf') + croce(262, 112, 7) + txt(262, 56, 'già dentro: la ferma il sistemico', 'ts tm') + line(262, 60, 262, 100, 'sN w1 tratti');
+      t += path('M214,112 C236,106 258,116 282,110', 'sS w2 nf') + croce(262, 112, 7) + txt(262, 56, c.dentro || 'già dentro: la ferma il sistemico', 'ts tm') + line(262, 60, 262, 100, 'sN w1 tratti');
       o += g(p, t + txt(180, 178, c.t3a, 'tb tm') + txt(180, 192, c.t3b, 'ts tm') + (c.t3c ? txt(180, 205, c.t3c, 'ts tm') : ''));
       return o;
     };
@@ -263,6 +263,142 @@
     };
   };
 
+  // ================================================================ pezzi del lotto B (antiperonosporici)
+
+  // ---------------------------------------------------------------- passo: il prodotto si fissa nelle cere della cuticola (zoxamide)
+  // c.c2, c.t2a, c.t2b, c.t2c
+  L.cere = function (c) {
+    return function (p) {
+      var o = X.cap(p, c.c2), s = H.fogliaSezione(80, 68), i;
+      for (i = 0; i < 15; i++) s += puntino(44 + i * 20, 82.5, 'fP', 2.3);
+      [96, 156, 216, 276, 330].forEach(function (x, j) { s += '<g class="cade" style="animation-delay:' + N(j * 0.37) + 's">' + goccia(x, 34, 'fT') + '</g>'; });
+      s += txt(44, 40, 'pioggia', 'ts tm') + txt(180, 70, 'cere della cuticola', 'ts tm');
+      return o + g(p, s + txt(180, 176, c.t2a, 'tb tm') + txt(180, 190, c.t2b, 'ts tm') + (c.t2c ? txt(180, 203, c.t2c, 'ts tm') : ''));
+    };
+  };
+
+  // ---------------------------------------------------------------- passo: penetrante e di contatto, assorbito dagli strati superficiali (amisulbrom)
+  // c.c2, c.t2a, c.t2b, c.t2c
+  L.penetrante = function (c) {
+    return function (p) {
+      var o = X.cap(p, c.c2), s = H.fogliaSezione(80, 68), gocce = '', dentro = '', i;
+      [70, 130, 190, 250, 310].forEach(function (px) { gocce += goccia(px, 58); });
+      for (i = 0; i < 10; i++) dentro += puntino(50 + i * 28, 72, 'fP', 2.6);
+      s += gocce + gm(p, p, 0, 10.5, dentro);
+      return o + g(p, s + txt(180, 176, c.t2a, 'tb tm') + txt(180, 190, c.t2b, 'ts tm') + (c.t2c ? txt(180, 203, c.t2c, 'ts tm') : ''));
+    };
+  };
+
+  // ---------------------------------------------------------------- bersaglio: tubulina e fuso della divisione (zoxamide)
+  T.tubulina = function (c) {
+    return function (p) {
+      var o = X.cap(p, c.c3), s = '', i;
+      var dimero = function (x, y) { return rect(x, y, 8, 12, 'fG', 2) + rect(x + 8, y, 8, 12, 'fT', 2); };
+      // senza prodotto: il microtubulo si allunga e il fuso separa i cromosomi
+      s += txt(20, 36, 'normale', 'ts');
+      for (i = 0; i < 7; i++) s += dimero(20 + i * 17, 42);
+      s += arrow(144, 48, 164, 48, 'N') + txt(80, 68, 'il microtubulo si allunga', 'ts tm');
+      s += circ(270, 50, 22, 'fW sN w2') + line(250, 50, 266, 44, 'sN w1') + line(250, 50, 266, 56, 'sN w1') + line(290, 50, 274, 44, 'sN w1') + line(290, 50, 274, 56, 'sN w1') +
+        puntino(250, 50, 'fN', 2.4) + puntino(290, 50, 'fN', 2.4) + rect(266, 42, 3, 16, 'fK', 1.5) + rect(271, 42, 3, 16, 'fK', 1.5) + txt(270, 84, 'il fuso separa i cromosomi', 'ts tm');
+      // con il prodotto: il dimero con lo zoxamide non si attacca, il fuso non si forma
+      s += txt(20, 102, 'con il prodotto', 'ts');
+      for (i = 0; i < 4; i++) s += dimero(20 + i * 17, 108);
+      s += rect(118, 108, 8, 12, 'fG', 2) + rect(126, 108, 8, 12, 'fT', 2) + puntino(130, 102, 'fP', 4.2) + arrow(114, 114, 94, 114, 'N') + croce(104, 114, 6);
+      s += txt(20, 138, 'si fissa alla β-tubulina', 'ts') + txt(20, 150, 'il microtubulo non cresce', 'ts');
+      s += circ(270, 124, 22, 'fW sN w2');
+      [[258, 116, 261, 126], [267, 112, 267, 121], [277, 116, 281, 124], [262, 129, 267, 137], [274, 130, 279, 137], [283, 126, 284, 133]].forEach(function (k) { s += line(k[0], k[1], k[2], k[3], 'sK w2'); });
+      s += path('M250,124 L262,124', 'sN w1 nf tratti o3') + path('M290,124 L278,124', 'sN w1 nf tratti o3') + txt(270, 160, 'senza fuso: la mitosi si ferma', 'ts tm');
+      return o + g(p, s + txt(180, 180, c.t3a, 'tb tm') + txt(180, 193, c.t3b, 'ts tm') + (c.t3c ? txt(180, 206, c.t3c, 'ts tm') : ''));
+    };
+  };
+
+  // ---------------------------------------------------------------- bersaglio: sintesi dell'RNA, meccanismo ancora un'ipotesi (cimoxanil)
+  T.acidi = function (c) {
+    return function (p) {
+      var o = X.cap(p, c.c3), s = '';
+      s += rect(60, 32, 240, 18, 'fY', 9) + txt(180, 45, 'ipotesi (studio su lievito, 2024)', 'tn tb tm');
+      s += ingranaggio(56, 92, 13, 'fG') + X.attorno(56, 92, 23, 4, 45) + croce(56, 92, 9) + txt(56, 126, 'DHFR?', 'tb tm');
+      s += '<g class="o3">' + arrow(80, 92, 112, 92, 'N') + rect(120, 82, 12, 8, 'fY', 2) + rect(134, 82, 12, 8, 'fY', 2) + rect(120, 93, 12, 8, 'fY', 2) + rect(134, 93, 12, 8, 'fY', 2) +
+        arrow(152, 92, 186, 92, 'N') + path('M194,92 q9,-14 18,0 t18,0 t18,0 t18,0', 'sS w3 nf tratti') + arrow(270, 92, 294, 92, 'N') +
+        circ(312, 86, 6, 'fL') + circ(324, 98, 6, 'fL') + circ(306, 100, 5, 'fL') + '</g>';
+      s += txt(133, 126, 'mattoni', 'ts tm') + txt(232, 126, 'RNA', 'ts tm') + txt(314, 126, 'proteine', 'ts tm') + txt(180, 152, 'la sintesi dell\'RNA si ferma', 'tb tm');
+      return o + g(p, s + txt(180, 176, c.t3a, 'tb tm') + txt(180, 190, c.t3b, 'ts tm') + (c.t3c ? txt(180, 203, c.t3c, 'ts tm') : ''));
+    };
+  };
+
+  // ---------------------------------------------------------------- bersaglio: RNA polimerasi I e RNA dei ribosomi (fenilammidi)
+  T.rna = function (c) {
+    return function (p) {
+      var o = X.cap(p, c.c3), s = '';
+      s += txt(270, 50, 'DNA dei ribosomi (rDNA)', 'ts tm') + line(24, 68, 336, 68, 'sN w1') + line(24, 74, 336, 74, 'sN w1');
+      s += path('M142,80 C130,92 118,86 106,94 S84,104 70,100', 'sS w3 nf') + txt(66, 118, 'RNA dei ribosomi (rRNA)', 'ts tm');
+      s += ingranaggio(150, 71, 11, 'fG') + X.attorno(150, 71, 21, 4, 45) + croce(150, 71, 8) + txt(150, 42, 'RNA polimerasi I', 'tb tm');
+      // tre effetti: il micelio non cresce, meno sporangi, le zoospore non escono
+      s += path('M22,140 q10,-10 20,0 t20,0', 'sL2 w3 nf') + path('M62,140 q10,-10 20,0 t12,0', 'sL2 w3 nf tratti o3') + croce(100, 140, 6) + txt(60, 166, 'il micelio non cresce', 'ts tm');
+      [150, 165, 180, 195, 210].forEach(function (x, j) { s += (j % 2 === 0) ? ell(x, 138, 6, 9, 'nf sS w1 tratti') : ell(x, 138, 6, 9, 'fS'); });
+      s += txt(180, 166, 'meno sporulazione', 'ts tm');
+      s += ell(300, 142, 14, 16, 'fW sS w2') + puntino(294, 140, 'fS', 3) + puntino(305, 144, 'fS', 3) + puntino(298, 150, 'fS', 3) + croce(300, 120, 6) + txt(300, 166, 'zoospore non liberate', 'ts tm');
+      return o + g(p, s + txt(180, 186, c.t3a, 'tb tm') + txt(180, 199, c.t3b, 'ts tm') + (c.t3c ? txt(180, 212, c.t3c, 'ts tm') : ''));
+    };
+  };
+
+  // ---------------------------------------------------------------- bersaglio: sito Qi del complesso III dei mitocondri (amisulbrom)
+  T.qi = function (c) {
+    return function (p) {
+      var o = X.cap(p, c.c3), s = '';
+      s += ell(180, 98, 150, 50, 'fW sN w2') + rect(40, 94, 280, 8, 'fT', 4) + rect(150, 74, 60, 52, 'fG', 8) + txt(180, 66, 'complesso III (citocromo bc1)', 'ts tm');
+      s += circ(166, 84, 6, 'fW sN w1') + txt(147, 87, 'Qo', 'ts te') + circ(194, 116, 6, 'fW sN w1') + puntino(194, 116, 'fP', 4.6) + txt(214, 119, 'Qi', 'tb');
+      s += puntino(60, 98, 'fO', 3.2) + puntino(76, 98, 'fO', 3.2) + puntino(92, 98, 'fO', 3.2) + arrow(102, 98, 146, 98, 'O');
+      s += path('M214,98 L300,98', 'sO w2 nf tratti o3') + croce(240, 98, 6) + txt(262, 84, 'meno energia (ATP)', 'ts tm');
+      s += txt(90, 162, 'Qo: strobilurine (FRAC 11)', 'ts tm') + txt(268, 162, 'Qi: amisulbrom (FRAC 21)', 'ts tm');
+      return o + g(p, s + txt(180, 180, c.t3a, 'tb tm') + txt(180, 193, c.t3b, 'ts tm') + (c.t3c ? txt(180, 206, c.t3c, 'ts tm') : ''));
+    };
+  };
+
+  // ---------------------------------------------------------------- bersaglio: azione diretta sul patogeno e indiretta sulle difese (fosfonato)
+  T.doppia = function (c) {
+    return function (p) {
+      var o = X.cap(p, c.c3), s = '';
+      s += rect(14, 30, 160, 118, 'fW sN w1', 10) + txt(94, 47, 'azione diretta', 'tb tm');
+      s += path('M28,96 q16,-18 32,0 t32,0 t32,0', 'sS w3 nf') + path('M124,96 q10,-12 20,0', 'sS w3 nf tratti o3') + croce(154, 96, 6);
+      s += puntino(44, 76, 'fP', 4) + puntino(76, 116, 'fP', 4) + puntino(108, 76, 'fP', 4) + puntino(132, 116, 'fP', 4) + txt(94, 138, 'frena crescita e sporulazione', 'ts tm');
+      s += rect(186, 30, 160, 118, 'fW sN w1', 10) + txt(266, 47, 'azione indiretta', 'tb tm');
+      s += rect(214, 60, 104, 56, 'fL4 sL2 w2', 14) + puntino(200, 76, 'fP', 4) + puntino(200, 100, 'fP', 4) + arrow(204, 76, 224, 80, 'P') + arrow(204, 100, 224, 96, 'P');
+      s += path('M266,68 l18,6 v14 q0,12 -18,20 q-18,-8 -18,-20 v-14z', 'fL2') + H.spunta(266, 88) + txt(266, 138, 'rafforza le difese (SAR)', 'ts tm');
+      return o + g(p, s + txt(180, 170, c.t3a, 'tb tm') + txt(180, 184, c.t3b, 'ts tm') + (c.t3c ? txt(180, 198, c.t3c, 'ts tm') : ''));
+    };
+  };
+
+  // ---------------------------------------------------------------- passo: due partner nella stessa miscela, uno nelle cere e uno nei tessuti (Reboot)
+  // c.c2p, c.l1a, c.l1b, c.l1c (primo partner), c.l2a, c.l2b, c.l2c (secondo partner), c.t2pa, c.t2pb, c.t2pc
+  L.partner = function (c) {
+    return function (p) {
+      var o = X.cap(p, c.c2p), s = H.fogliaSezione(98, 56), i;
+      for (i = 0; i < 6; i++) s += puntino(46 + i * 25, 100.5, 'fP', 2.3);
+      s += spora(62, 80) + croce(88, 82, 6) + txt(106, 42, c.l1a, 'tb tm') + txt(106, 54, c.l1b, 'ts tm') + txt(106, 66, c.l1c, 'ts tm');
+      [204, 232, 260, 288, 316].forEach(function (x) { s += puntino(x, 116, 'fP', 3.4); });
+      s += path('M196,134 C226,126 252,136 296,128', 'sS w2 nf') + croce(262, 132, 7) + txt(266, 42, c.l2a, 'tb tm') + txt(266, 54, c.l2b, 'ts tm') + txt(266, 66, c.l2c, 'ts tm');
+      return o + g(p, s + txt(180, 176, c.t2pa, 'tb tm') + txt(180, 190, c.t2pb, 'ts tm') + (c.t2pc ? txt(180, 203, c.t2pc, 'ts tm') : ''));
+    };
+  };
+
+  // ---------------------------------------------------------------- passo: la vegetazione che cresce dopo il trattamento (Reboot)
+  // c.c4g, c.g1, c.g2, c.g3
+  L.crescita = function (c) {
+    return function (p) {
+      var o = X.cap(p, c.c4g), s = path('M120,162 L120,62', 'sL2 w3 nf');
+      var foglia = function (y, rot, w, cl, dots) {
+        var r = rot * Math.PI / 180, f = H.fogliaTop(120, y, w, cl, rot), d = '', k;
+        for (k = 1; k <= dots; k++) d += puntino(N(120 + w * k / (dots + 1) * Math.cos(r)), N(y + w * k / (dots + 1) * Math.sin(r)), 'fP', 2.4);
+        return f + d;
+      };
+      s += foglia(152, -25, 62, 'fL', 4) + foglia(128, 205, 58, 'fL', 4) + foglia(104, -30, 50, 'fL', 3);
+      s += foglia(82, 205, 30, 'fL4', 0) + foglia(68, -35, 26, 'fL4', 0) + arrow(120, 58, 120, 44, 'N') + txt(120, 38, 'cresce', 'ts tm');
+      s += txt(268, 112, 'foglie già trattate:', 'tb tm') + txt(268, 125, 'hanno il prodotto', 'ts tm') + txt(268, 78, 'foglie nate dopo:', 'tb tm') + txt(268, 91, 'non spruzzate', 'ts tm');
+      return o + g(p, s + txt(180, 180, c.g1, 'tb tm') + txt(180, 193, c.g2, 'ts tm') + (c.g3 ? txt(180, 206, c.g3, 'ts tm') : ''));
+    };
+  };
+
   // ---------------------------------------------------------------- composizione di una scena
   function compose(nome, passi) {
     return function () {
@@ -385,6 +521,149 @@
   };
   scena('metrafenone', 'Metrafenone (Nabucco): antioidico preventivo del gruppo FRAC 50; interviene in cinque punti del ciclo dell\'oidio e deforma la punta delle ife; la resistenza è già stata vista sulla vite; etichetta e limiti', [
     L.prodotto(metra), T.oidio(metra), T.actina(metra), L.quando(metra), L.etichetta(metra), L.limiti(metra)]);
+
+  // ================================================================ lotto B: antiperonosporici
+  // I testi dei disegni dicono solo quello che dicono l'etichetta, le rassegne o il produttore (indicato ogni volta): vedi configs/lezioni_principi.yaml.
+  // ================================================================ zoxamide (Zoxium 240 SC)
+  var zox = {
+    nome: 'Zoxium 240 SC', comp: 'zoxamide 21,8%', formtxt: 'sospensione concentrata', altri: 'in Reboot e Electis R', forma: 'SC',
+    c1: 'zoxamide: antiperonosporico preventivo',
+    chip: ['FRAC 22: inibitori della β-tubulina', 'azione preventiva (etichetta)', 'si fissa alle cere (dice il produttore)', 'peronospora di vite, patata e orticole'],
+    s1: 'stesso principio attivo in tre prodotti',
+    c2: 'si fissa nelle cere della cuticola',
+    t2a: 'penetra e si diffonde nelle cere in 1-2 ore', t2b: 'resiste al dilavamento: lo dichiara il produttore', t2c: 'nell\'etichetta l\'azione è solo «preventiva»',
+    c3: 'blocca la tubulina: la cellula non si divide',
+    t3a: 'lo zoxamide si fissa alla β-tubulina', t3b: 'i microtubuli non si montano: niente fuso', t3c: 'la mitosi si ferma (arresto mitotico)',
+    c4: 'quando agisce: all\'inizio dell\'infezione',
+    fin: [[0, 1, 'P', 'preventivo']],
+    t4a: 'blocca la mitosi del tubetto germinativo', t4b: 'delle zoospore: lo dichiara il produttore', t4c: 'va in miscela con prodotti di altro meccanismo',
+    c5: 'sull\'etichetta (vite)', e5a: 'Zoxium: 0,625-0,75 L/ha', e5b: 'in miscela con antiperonosporici di altro meccanismo',
+    intervallo: '8-10 giorni', phi: '28 giorni', raccolta: 'grappolo',
+    e5c: 'al massimo 5 trattamenti l\'anno, 3 consecutivi', e5d: 'cipolla, aglio e cucurbitacee: 4 trattamenti', e5e: 'carenza: 3 giorni su pomodoro e cucurbitacee',
+    c6: 'limiti e resistenza', nmax: 5, n6: 'vite: al massimo 5 trattamenti l\'anno',
+    chip6: ['Disciplinare, vite da vino: max 4 interventi', 'resistenza vista dove si tratta più di 4 volte', 'mutazioni al codone 239 della β-tubulina'],
+    s6: 'valgono sempre l\'etichetta e il Disciplinare del tuo caso'
+  };
+  scena('zoxamide', 'Zoxamide (Zoxium 240 SC): antiperonosporico preventivo; si fissa nelle cere della cuticola (dice il produttore); si fissa alla β-tubulina e ferma la divisione delle cellule; quando agisce; etichetta (vite) e limiti', [
+    L.prodotto(zox), L.cere(zox), T.tubulina(zox), L.quando(zox), L.etichetta(zox), L.limiti(zox)]);
+
+  // ================================================================ cimoxanil (Sarmox 45 DG)
+  var cimo = {
+    nome: 'Sarmox 45 DG', comp: 'cimoxanil 45%', formtxt: 'granuli (WG)', altri: 'anche in Reboot', forma: 'WG',
+    c1: 'cimoxanil: citotropico e translaminare',
+    chip: ['FRAC 27: cianoacetamide-ossime', 'preventivo e curativo (etichetta)', 'zoospore e micelio iniziale (etichetta)', 'peronospora di vite, patata e orticole'],
+    s1: 'il bersaglio non è del tutto chiarito',
+    c2: 'penetra nella foglia: translaminare', mov: 'translaminare',
+    t2a: 'citotropico e translaminare (etichetta)', t2b: 'penetra nel mesofillo: da una pagina all\'altra', t2c: 'rassegna 2022: non sistemico, ridistribuzione locale',
+    c3: 'blocca la sintesi dell\'RNA (ipotesi)',
+    t3a: 'anche il produttore: meccanismo «non ben definito»', t3b: 'studio 2024 su lievito: forse inibisce la DHFR', t3c: 'è un\'ipotesi da confermare sulla peronospora',
+    c4: 'quando agisce: prima e subito dopo l\'ingresso',
+    fin: [[0, 1, 'P', 'preventivo'], [2, 3, 'O', 'curativo']], top: [[181, 'curativo solo nei primi giorni dopo l\'infezione']],
+    t4a: 'etichetta: in via preventiva, appena c\'è pericolo', t4b: 'il produttore: azione parzialmente curativa', t4c: 'sempre in miscela con un prodotto di contatto',
+    c5: 'sull\'etichetta (vite)', e5a: 'Sarmox: 300-330 g/ha (30-35 g/hl)', e5b: 'in via preventiva, al massimo 4 trattamenti',
+    intervallo: '7 giorni o più', phi: '28 giorni', raccolta: 'grappolo',
+    e5c: 'patata e pomodoro: 300-330 g/ha, carenza 7 e 3 giorni', e5d: 'cetriolo, zucchino, lattuga: 300-400 g/ha', e5e: 'compatibile con i prodotti a reazione neutra o acida',
+    c6: 'limiti e resistenza', nmax: 4, n6: 'vite: al massimo 4 trattamenti l\'anno (etichetta)',
+    chip6: ['Disciplinare, vite: max 3 interventi', 'resistenza segnalata già nel 1997', 'si alterna con altri fungicidi'],
+    s6: 'valgono sempre l\'etichetta e il Disciplinare del tuo caso'
+  };
+  scena('cimoxanil', 'Cimoxanil (Sarmox 45 DG): antiperonosporico citotropico e translaminare; blocca la sintesi dell\'RNA (bersaglio ancora un\'ipotesi); preventivo e curativo nei primi giorni; etichetta (vite) e limiti', [
+    L.prodotto(cimo), L.movimento(cimo), T.acidi(cimo), L.quando(cimo), L.etichetta(cimo), L.limiti(cimo)]);
+
+  // ================================================================ Reboot (cimoxanil + zoxamide)
+  var reboot = {
+    nome: 'Reboot', comp: 'cimoxanil 33%', formtxt: 'zoxamide 33% (WG)', forma: 'WG',
+    c1: 'due principi attivi, due meccanismi',
+    chip: ['cimoxanil: FRAC 27 · zoxamide: FRAC 22', 'zoxamide nelle cere, cimoxanil dentro', 'in maniera preventiva (etichetta)', 'peronospora di vite, patata e pomodoro'],
+    s1: 'ogni partner ha la sua lezione: qui lavorano insieme',
+    c2p: 'due partner: uno nelle cere, uno nei tessuti',
+    l1a: 'zoxamide', l1b: 'si fissa nelle cere della cuticola', l1c: 'blocca il tubetto della zoospora',
+    l2a: 'cimoxanil', l2b: 'penetra nel mesofillo', l2c: 'zoospore e micelio iniziale',
+    t2pa: 'complementari: fasi diverse del ciclo del fungo', t2pb: 'il produttore: azione citotropico-translaminare e di copertura', t2pc: 'zoxamide FRAC 22 · cimoxanil FRAC 27',
+    c4: 'quando agisce: in maniera preventiva',
+    fin: [[0, 2, 'P', 'zoxamide + cimoxanil']], top: [[180, 'dalla germinazione al micelio appena entrato']],
+    t4a: 'etichetta: in maniera preventiva, ogni 7-10 giorni', t4b: 'zoxamide: tubetto germinativo · cimoxanil: micelio iniziale', t4c: 'etichetta: massima efficacia sulla protezione del grappolo',
+    c4g: 'la vegetazione che cresce: due indicazioni',
+    g1: 'le foglie nate dopo il trattamento: senza spray', g2: 'il produttore: il cimoxanil segue la crescita degli organi', g3: 'etichetta: con crescita attiva, miscelare con fosetil-alluminio',
+    c5: 'sull\'etichetta (vite)', e5a: 'Reboot: 400-450 g/ha (40-45 g/hl)', e5b: 'in maniera preventiva, ogni 7-10 giorni',
+    intervallo: '7-10 giorni', phi: '28 giorni', raccolta: 'grappolo',
+    e5c: 'patata: 450 g/ha ogni 7 giorni, carenza 7 giorni', e5d: 'pomodoro: 400-450 g/ha, carenza 3 giorni', e5e: 'pomodoro: dopo BBCH 50 (prima infiorescenza visibile)',
+    c6: 'limiti e resistenza', nmax: 3, n6: 'non più di 3 volte consecutive nell\'anno',
+    chip6: ['cimoxanil: Disciplinare vite, max 3 interventi', 'zoxamide: Disciplinare vite da vino, max 4', 'rischio basso-medio per entrambi (catalogo)'],
+    s6: 'valgono sempre l\'etichetta e il Disciplinare del tuo caso'
+  };
+  scena('reboot', 'Reboot (cimoxanil + zoxamide): due principi attivi di gruppi diversi, uno nelle cere della cuticola e uno nei tessuti; preventivo, protegge soprattutto il grappolo; la vegetazione che cresce (l\'etichetta consiglia il fosetil-alluminio); etichetta e limiti', [
+    L.prodotto(reboot), L.partner(reboot), L.quando(reboot), L.crescita(reboot), L.etichetta(reboot), L.limiti(reboot)]);
+
+  // ================================================================ fenilammidi (Kasko Met, Fantic F NC WG)
+  var fenil = {
+    nome: 'Kasko Met', comp: 'metalaxil 25%', formtxt: 'polvere bagnabile (WP)', altri: 'e Fantic F NC WG', forma: 'WP',
+    c1: 'fenilammidi: metalaxil e benalaxil-M',
+    chip: ['FRAC 4: fenilammidi (acilalanine)', 'Kasko Met: sistemico, preventivo', 'Fantic F: benalaxil-M + folpet', 'peronospora di vite, patata e orticole'],
+    s1: 'Fantic F: benalaxil-M 3,75% + folpet 48%',
+    c2: 'sistemico e locosistemico', mov: 'sistemico',
+    t2a: 'Kasko Met: «fungicida sistemico» (etichetta)', t2b: 'sistemico: si sposta nei tessuti, soprattutto lo xilema', t2c: 'Fantic F: locosistemico, si ridistribuisce nella foglia',
+    c3: 'blocca l\'RNA polimerasi I: manca l\'RNA dei ribosomi',
+    t3a: 'senza ribosomi nuovi la cellula non cresce', t3b: 'micelio fermo, meno sporulazione', t3c: 'zoospore non liberate (Front Plant Sci 2026)',
+    c5: 'sull\'etichetta (vite)', e5a: 'Kasko Met: 0,8 kg/ha (80-200 g/hl)', e5b: 'dalla pre-fioritura, al massimo 3 trattamenti',
+    intervallo: '10-14 giorni', phi: '14 giorni', raccolta: 'grappolo',
+    e5c: 'Fantic F (vite da vino): 2 kg/ha, carenza 28 giorni', e5d: 'Kasko Met su agrumi: 40-80 g/hl o 1,5 kg/ha a goccia', e5e: 'Fantic F non è miscelabile con poltiglia bordolese',
+    c6: 'limiti e resistenza', nmax: 3, n6: 'al massimo 3 trattamenti l\'anno (etichette)',
+    chip6: ['Disciplinare: max 3 con tutte le fenilammidi', 'rischio di resistenza alto (catalogo)', 'resistenza nota dai primi anni Ottanta'],
+    s6: 'valgono sempre l\'etichetta e il Disciplinare del tuo caso'
+  };
+  var fenilM = {
+    c3m: 'Fantic F: copertura e azione locosistemica', copertura: 'folpet: multisito di contatto (produttore)', dentro: 'già dentro: lo ferma il benalaxil-M',
+    t3a: 'folpet sopra, benalaxil-M nella foglia', t3b: 'locosistemico: si ridistribuisce dal punto di applicazione', t3c: 'translaminare e di lato, dice il produttore'
+  };
+  scena('fenilammidi', 'Fenilammidi (Kasko Met, Fantic F NC WG): Kasko Met sistemico e Fantic F locosistemico; bloccano l\'RNA polimerasi I e la sintesi dell\'RNA dei ribosomi; Fantic F unisce una copertura (folpet); etichetta (vite), limiti e resistenza alta', [
+    L.prodotto(fenil), L.movimento(fenil), T.rna(fenil), L.miscela(fenilM), L.etichetta(fenil), L.limiti(fenil)]);
+
+  // ================================================================ amisulbrom (Genkotsu)
+  var amisul = {
+    nome: 'Genkotsu', comp: 'amisulbrom 17,7%', formtxt: 'sospensione concentrata', forma: 'SC',
+    c1: 'amisulbrom: un inibitore Qi (QiI)',
+    chip: ['FRAC 21: inibitori Qi (sulfonammidi)', 'penetrante e di contatto (etichetta)', 'efficacia preventiva (etichetta)', 'peronospora di vite e di orticole'],
+    s1: 'famiglia chimica diversa dalle strobilurine',
+    c2: 'sulla foglia: penetrante e di contatto',
+    t2a: 'etichetta: penetrante e di contatto', t2b: 'assorbito dagli strati superficiali (produttore)', t2c: 'massima affinità con le cere cuticolari (produttore)',
+    c3: 'blocca il sito Qi del complesso III',
+    t3a: 'il sito Qi è bloccato: la catena si ferma', t3b: 'il patogeno non produce l\'energia che gli serve', t3c: 'rassegne 2017 e 2020: QiI specifici per gli oomiceti',
+    c4: 'quando agisce: soprattutto prima dell\'infezione',
+    fin: [[0, 1, 'P', 'preventivo'], [2, 3, 'O', 'curativo']], top: [[181, 'curativo: limitato (etichetta)']],
+    t4a: 'efficacia preventiva notevole, curativa limitata', t4b: 'agisce su più stadi: zoospore, conidi, micelio, sporulazione', t4c: 'gli stadi sono dichiarati dal produttore',
+    c5: 'sull\'etichetta (vite)', e5a: 'Genkotsu: 0,375 L/ha', e5b: 'in via preventiva, con prodotti di copertura',
+    intervallo: '10 giorni', phi: '28 giorni', raccolta: 'grappolo',
+    e5c: 'al massimo 3 trattamenti l\'anno, 2 consecutivi', e5d: 'lattuga, pomodoro, melanzana: 0,6 L/ha, carenza 3 giorni', e5e: 'patata: 0,5 L/ha, carenza 7 giorni',
+    c6: 'limiti e resistenza', nmax: 3, n6: 'vite: al massimo 3 trattamenti, 2 di fila',
+    chip6: ['Disciplinare: max 3 con amisulbrom e cyazofamid', 'resistenza presumibilmente medio-alta (catalogo)', 'in Francia meno sensibili al cyazofamid (2023)'],
+    s6: 'scarsamente compatibile con i preparati alcalini'
+  };
+  scena('amisulbrom', 'Amisulbrom (Genkotsu): inibitore Qi della respirazione dei mitocondri, penetrante e di contatto; blocca il sito Qi del complesso III; soprattutto preventivo; etichetta (vite), limiti e resistenza', [
+    L.prodotto(amisul), L.penetrante(amisul), T.qi(amisul), L.quando(amisul), L.etichetta(amisul), L.limiti(amisul)]);
+
+  // ================================================================ fosfonato di potassio (Cuneb)
+  var fosf = {
+    nome: 'Cuneb', comp: 'fosfonato di potassio', formtxt: '54,5% · liquido solubile', forma: 'SL',
+    c1: 'fosfonato di potassio: azione diretta e indiretta',
+    chip: ['FRAC P 07: fosfonati', 'sistemico e di contatto (etichetta)', 'xilema e floema: sale e scende', 'vite, agrumi, pomacee, patata, orticole'],
+    s1: '54,5% = 790 g/L: l\'etichetta dà le dosi in L/ha',
+    c2: 'sale e scende: xilema e floema', mov: 'ambimobile',
+    t2a: 'completamente sistemico (Pathogens 2023)', t2b: 'trasportato verso l\'alto e verso il basso', t2c: 'blu: xilema (acqua e sali) · arancio: floema (zuccheri)',
+    c3: 'due azioni: sul patogeno e sulle difese',
+    t3a: 'diretta: sul patogeno, crescita e sporulazione', t3b: 'indiretta: stimola le difese della pianta (SAR)', t3c: 'meccanismo complesso, non del tutto chiarito',
+    c4r: 'vite, agrumi, melo e pero: tre ritmi di etichetta',
+    regimi: [{ t: 'vite: ogni 10 giorni, al massimo 3 trattamenti', dx: 56, n: 3 }, { t: 'agrumi: ogni 20 giorni, al massimo 2 trattamenti', dx: 112, n: 2 }, { t: 'melo: ogni 5 giorni, al massimo 3 trattamenti (pero 5-7 giorni)', dx: 28, n: 3 }],
+    t4r: 'stessa scala dei giorni nei tre calendari',
+    c5: 'sull\'etichetta (vite)', e5a: 'Cuneb: 0,75-2,5 L/ha (250 ml/hl)', e5b: 'dopo BBCH 20, ogni 10 giorni, al massimo 3 trattamenti',
+    intervallo: '10 giorni', phi: '15 giorni', raccolta: 'grappolo',
+    e5c: 'agrumi: carenza 15 giorni · melo e pero: 35 giorni', e5d: 'patata: 2,5 L/ha, carenza 15 giorni', e5e: 'in miscela valgono le carenze più lunghe',
+    c6: 'limiti e resistenza', nmax: 3, n6: 'vite: al massimo 3 trattamenti l\'anno',
+    chip6: ['Disciplinare: max 8 interventi con i fosfonati', 'rischio di resistenza basso (catalogo)', 'rassegna 2022: possibili residui nel vino'],
+    s6: 'si alterna con prodotti di altro meccanismo (etichetta)'
+  };
+  scena('fosfonato', 'Fosfonato di potassio (Cuneb): sistemico che sale e scende nello xilema e nel floema; azione diretta sul patogeno e indiretta sulle difese; tre ritmi di etichetta; etichetta (vite) e limiti', [
+    L.prodotto(fosf), L.movimento(fosf), T.doppia(fosf), L.regimi(fosf), L.etichetta(fosf), L.limiti(fosf)]);
 
   Object.keys(X).forEach(function (k) { H['principi_' + k] = X[k]; });
   H.principi_L = L; H.principi_T = T; H.principi_scena = scena;
