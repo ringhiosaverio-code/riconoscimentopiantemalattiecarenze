@@ -129,3 +129,8 @@ details.norme{margin:12px 0 4px;border-top:1px solid var(--line);padding-top:2px
 .anam .opts{display:flex;flex-wrap:wrap;gap:8px}
 .anam .opts button{flex:1 1 96px;min-height:46px;text-align:center}
 details.altre-dom{margin-top:8px}
+
+/* avviso: versione nuova dell'app pronta (sw.js) */
+.avviso-nuova{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:8px 0;padding:10px 14px;border-radius:12px;background:#e8f1fb;color:#003468;border:1px solid #b6d0ee}
+.avviso-nuova button{flex:none;min-height:40px;padding:8px 16px}
+#modello-riprova{margin:6px 0 10px}

@@ -1,11 +1,12 @@
 // PlantCare offline: l'app (pagina, script, dati) resta nel telefono e funziona anche senza rete nei campi.
-// Rete prima: con la rete si prende sempre la versione nuova (e si aggiorna la copia); senza rete si usa la copia.
+// File con la versione nell'indirizzo (?v=): si usano subito dalla copia e si aggiornano in silenzio. Il resto (pagina, dati):
+// rete prima, così si ha la versione nuova; se la rete è lenta (più di 4 secondi) o manca si usa la copia nel telefono.
 // I modelli (app/model, app/secondo) li gestisce l'app nelle sue cache e non passano di qui. Le foto del quiz si salvano
 // man mano che si vedono.
-const CACHE = 'plantcare-app-v76';
+const CACHE = 'plantcare-app-v77';
 const BASE = [
   './', './index.html', './manifest.webmanifest', './app/icona-192.png', './app/icona-512.png',
-  './app/app.js', './app/consigli.js', './app/calendario.js', './app/sprayer.js', './app/domande.js', './app/secondo.js', './app/corsi.js', './app/lezioni.js', './app/lezioni_scene.js', './app/lezioni_scene_pezzi.js', './app/lezioni_scene_piante.js', './app/lezioni_scene_malattie.js', './app/lezioni_scene_insetti.js', './app/lezioni_scene_rame.js', './app/lezioni_scene_principi.js', './app/condividi.js', './app/lib/mp4-muxer.js', './app/lezioni.css', './app/aspetto.css',
+  './app/guardia.js', './app/motore-comune.js', './app/motore.js', './app/motore-lavoro.js', './app/app.js', './app/consigli.js', './app/calendario.js', './app/sprayer.js', './app/domande.js', './app/secondo.js', './app/corsi.js', './app/lezioni.js', './app/lezioni_scene.js', './app/lezioni_scene_pezzi.js', './app/lezioni_scene_piante.js', './app/lezioni_scene_malattie.js', './app/lezioni_scene_insetti.js', './app/lezioni_scene_rame.js', './app/lezioni_scene_principi.js', './app/condividi.js', './app/lib/mp4-muxer.js', './app/lezioni.css', './app/aspetto.css',
   './app/ort/ort.wasm.min.js', './app/ort/ort-wasm-simd-threaded.mjs', './app/ort/ort-wasm-simd-threaded.wasm',
   './app/data/readers.json', './app/data/organs.json', './app/data/mixing_rules.json', './app/data/sources.json',
   './app/data/quiz.json', './app/data/causes.json', './app/data/quiz_tips.json', './app/data/difesa.json',
@@ -28,24 +29,42 @@ const isola = r => {
   h.set('Cross-Origin-Embedder-Policy', 'require-corp');
   return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
 };
+// Con poco segnale (nei campi) la rete può restare appesa: se la copia nel telefono c'è, dopo ATTESA_RETE ms si usa quella
+// e intanto la rete continua e aggiorna la copia per la volta dopo.
+const ATTESA_RETE = 4000;
+// Tiene una sola versione per file (?v=…): la pagina e i suoi script restano sempre della stessa versione.
+async function salva(c, req, r) {
+  await c.put(req, r);
+  const u = new URL(req.url);
+  if (!u.search) return;
+  for (const k of await c.keys()) {
+    const ku = new URL(k.url);
+    if (ku.pathname === u.pathname && ku.search !== u.search) await c.delete(k);
+  }
+}
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin || /\/app\/(model|secondo)\//.test(url.pathname)) return;
   const quiz = url.pathname.includes('/app/quiz/');
+  const versionato = /[?&]v=/.test(url.search);
   e.respondWith((async () => {
     const c = await caches.open(CACHE);
     if (quiz) {  // foto del quiz: dalla copia se c'è, altrimenti dalla rete (e si salva)
       const hit = await c.match(req, { ignoreSearch: true });
       if (hit) return isola(hit);
     }
-    try {
-      const r = await fetch(req);
-      if (r.ok) c.put(req, r.clone()).catch(() => {});
-      return isola(r);
-    } catch (err) {
-      const hit = await c.match(req, { ignoreSearch: true }) || (req.mode === 'navigate' ? await c.match('./index.html') : null);
-      if (hit) return isola(hit);
-      throw err;
+    if (versionato) {  // file con la versione nell'indirizzo: la copia è quella giusta, si usa subito e si aggiorna in silenzio
+      const hit = await c.match(req);
+      if (hit) {
+        e.waitUntil(fetch(req, { cache: 'no-cache' }).then(r => { if (r.ok) return salva(c, req, r); }).catch(() => {}));
+        return isola(hit);
+      }
     }
+    const rete = fetch(req, { cache: 'no-cache' }).then(r => { if (r.ok) salva(c, req, r.clone()).catch(() => {}); return r; });
+    const copia = await c.match(req, { ignoreSearch: true }) || (req.mode === 'navigate' ? await c.match('./index.html') : null);
+    if (!copia) return isola(await rete);
+    e.waitUntil(rete.catch(() => {}));
+    const r = await Promise.race([rete.then(x => (x.ok ? x : copia), () => copia), new Promise(ok => setTimeout(() => ok(copia), ATTESA_RETE))]);
+    return isola(r);
   })());
 });

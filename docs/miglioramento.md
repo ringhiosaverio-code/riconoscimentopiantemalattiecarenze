@@ -2497,6 +2497,22 @@ poco ottimistici. Misure rifacibili con `scripts/secondo_parere.py rispondi` sul
 `.nojekyll` (con quello Pages ignora `_config.yml`). Il sito pesa 974 MB: **ne restano 26**. `tests/test_sito.py` controlla il
 peso e che l'app resti nel sito; se serve altro spazio, le foto del quiz (249 MB) si possono ridurre.
 
+## 68. L'app si chiudeva o restava ferma: memoria e blocchi (30/12/2026)
+
+Segnalazione dell'utente: «l'app molte volte crasha, si bugga». Misure nel browser (Chromium, 4 processori, modello vero):
+
+| | prima | dopo |
+|---|---|---|
+| memoria massima del browser (solo il processo della pagina) | circa 2.200 MB | circa 1.250 MB |
+| memoria dopo il caricamento | circa 1.300 MB (2.100 con i buffer non ancora liberati) | circa 750 MB |
+| pagina ferma durante il caricamento | 1,7 s | nessun blocco (fotogramma più lungo 33 ms) |
+| pagina ferma durante una diagnosi | 3,6 s con 4 processori, 14 s con uno solo | nessun blocco |
+
+Cause trovate: (1) il modello (480 MB) veniva unito in un buffer unico, copiato nella memoria di WebAssembly e di nuovo letto come grafo: circa quattro copie; con il secondo modello altre 400 MB; (2) l'inferenza girava nella pagina: con un processore solo (prima visita, o telefono senza isolamento) la pagina restava ferma per tutta l'analisi; (3) fino a sei foto da 12-50 megapixel decodificate insieme (200 MB l'una); (4) con poco segnale il service worker aspettava la rete per ogni file; (5) nessun registro degli errori, nessuna uscita se una chiusura improvvisa si ripeteva a ogni apertura.
+
+Cosa è stato fatto: il modello si legge a pezzi (`app/motore-comune.js`: i pesi grandi del protobuf si tolgono dal grafo e si sostituiscono con dati esterni che puntano alle parti già pubblicate; i pochi pesi a cavallo di due parti, 22 MB, vanno in un file a parte), gira in un worker (`app/motore-lavoro.js`, con ripiego nella pagina e, se i thread non partono, con un processore solo); il secondo modello vive in un worker che si chiude dopo un minuto di inattività e non parte da solo sotto i 4 GB; le foto si leggono una alla volta a 2048 px; `sw.js` dà subito la copia nel telefono dopo 4 secondi di rete lenta e tiene una sola versione per file; `app/guardia.js` registra gli errori e offre «Ripara l'app»; dopo una chiusura improvvisa il modello non parte da solo.
+Controllo dei risultati: le stesse 7 foto danno testi di risultato identici byte per byte con il motore vecchio e con il nuovo; il grafo riscritto dà uscite identiche in ONNX Runtime Python 1.20.1 (`tests/test_motore.py`). I file del modello pubblicati non cambiano: chi li ha già nel telefono non li riscarica.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:

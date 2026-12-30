@@ -170,7 +170,7 @@ details.lez ul.testo li{margin:3px 0}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .topbar{background:#0f2747}:root:not([data-theme="light"]) .steps li::before,:root:not([data-theme="light"]) .num{background:var(--green);color:#0b1422}:root:not([data-theme="light"]) .pick-card{border-color:var(--green)}}
 :root[data-theme="dark"] .topbar{background:#0f2747}:root[data-theme="dark"] .steps li::before,:root[data-theme="dark"] .num{background:var(--green);color:#0b1422}:root[data-theme="dark"] .pick-card{border-color:var(--green)}
 </style>
-<link rel="stylesheet" href="app/aspetto.css?v=20261230c">
+<link rel="stylesheet" href="app/aspetto.css?v=20261231a">
 </head>
 <body>
 <header class="topbar">
@@ -188,6 +188,7 @@ details.lez ul.testo li{margin:3px 0}
 </nav>
 
 <main>
+<div id="nuova-versione" class="avviso-nuova" role="status" hidden><span>È pronta una versione nuova dell'app.</span> <button type="button" id="nuova-versione-vai">Aggiorna</button></div>
 <nav class="sub" id="sub-difesa" role="tablist" aria-label="Difesa" hidden><button type="button" role="tab" id="t-consigli" aria-selected="false">Consigli</button><button type="button" role="tab" id="t-calendario" aria-selected="false">Calendario</button><button type="button" role="tab" id="t-tank" aria-selected="false">Botte</button></nav>
 <nav class="sub" id="sub-impara" role="tablist" aria-label="Impara" hidden><button type="button" role="tab" id="t-corsi" aria-selected="false">Corsi e lezioni</button><button type="button" role="tab" id="t-quiz" aria-selected="false">Quiz</button></nav>
 <div id="tab-reader">
@@ -393,7 +394,10 @@ details.lez ul.testo li{margin:3px 0}
 <section class="card" id="info"></section>
 </div>
 </main>
+<script src="app/guardia.js?v=20261231a"></script>
 <script src="app/ort/ort.wasm.min.js"></script>
+<script src="app/motore-comune.js?v=20261231a"></script>
+<script src="app/motore.js?v=20261231a"></script>
 <script src="app/sprayer.js?v=20261217a"></script>
 <script src="app/consigli.js?v=20261217a"></script>
 <script src="app/calendario.js?v=20261217a"></script>
@@ -409,6 +413,6 @@ details.lez ul.testo li{margin:3px 0}
 <script src="app/lezioni_scene_principi.js?v=20261230e"></script>
 <script src="app/lezioni.js?v=20261230c"></script>
 <script src="app/condividi.js?v=20261230a"></script>
-<script src="app/app.js?v=20261230b"></script>
+<script src="app/app.js?v=20261231a"></script>
 </body>
 </html>
