@@ -9,7 +9,7 @@
   var B = (typeof module !== 'undefined' && module.exports) ? require('./lezioni_scene.js') : root.LezioniScene;
   var H = B.helpers, S = B.scene;
   var rect = H.rect, circ = H.circ, ell = H.ell, path = H.path, line = H.line, txt = H.txt, at = H.at, g = H.g, gm = H.gm, arrow = H.arrow, svg = H.svg;
-  var spora = H.spora, croce = H.croce, goccia = H.goccia, puntino = H.puntino, ingranaggio = H.ingranaggio, mattone = H.mattone;
+  var spora = H.spora, croce = H.croce, spunta = H.spunta, goccia = H.goccia, puntino = H.puntino, ingranaggio = H.ingranaggio, mattone = H.mattone;
   var N = function (v) { return Math.round(v * 10) / 10; };
   var X = {}, L = {}, T = {};
 
@@ -51,7 +51,7 @@
   // c: nome, comp (composizione), formtxt, altri, chip[4], s1, c1, forma ('WG' = granuli)
   L.prodotto = function (c) {
     return function (p) {
-      var granuli = c.forma === 'WG' || c.forma === 'WP';
+      var granuli = c.forma === 'WG' || c.forma === 'WP' || c.forma === 'SP';
       var o = X.cap(p, c.c1);
       o += g(p, (granuli ? X.sacchetto(60, 86, 'fP') : X.bottiglia(60, 86, 'fP')) + txt(60, 134, c.nome, 'tb tm') + txt(60, 147, c.comp, 'ts tm') + txt(60, 159, c.formtxt, 'ts tm') +
         (c.altri ? txt(60, 175, c.altri, 'ts tm') : '') +
@@ -944,6 +944,426 @@
   };
   scena('bt_kurstaki', 'Bt kurstaki (Astrel WDG): la larva mangia la foglia trattata; la tossina si lega ai recettori dell\'intestino, forma un oligomero e un poro; quando trattare; etichetta (vite), limiti e resistenza', [
     L.prodotto(btk), T.bt_ingestione(btk), T.bt_intestino(btk), T.bt_quando(btk), L.etichetta(btk), L.limiti(btk)]);
+
+  // ================================================================ lotto D: insetticidi, acaricidi e coadiuvante
+  // (Botto, Dorotrin, Glorial, Forza, Dicarzol, Magister Ultra, Sanmite, Tenor, Mago)
+  // ---------------------------------------------------------------- pezzi nuovi
+  // calotta di una goccia appoggiata sulla superficie a quota y: mezza larghezza a, raggio R (grande = angolo di contatto oltre 90 gradi)
+  X.gocciaProfilo = function (cx, y, a, R, grande) {
+    return path('M' + N(cx - a) + ',' + y + ' A' + R + ',' + R + ' 0 ' + (grande ? 1 : 0) + ' 1 ' + N(cx + a) + ',' + y + ' Z', 'fP o6 sP w2');
+  };
+  // cristalli di cera: tratti verticali lungo la superficie
+  X.cristalli = function (x1, x2, y) {
+    var s = '', x;
+    for (x = x1; x <= x2; x += 13) s += line(x, y, x, y - 4, 'sA w1');
+    return s;
+  };
+  // molecola di tensioattivo: testa tonda e coda
+  X.tens = function (x, y) { return circ(x, y - 3, 1.8, 'fO') + line(x, y - 1.2, x, y + 3, 'sO w1'); };
+  // enzima (acetilcolinesterasi): ellisse con la bocca; bloccato: carbammato blu nella bocca e croce
+  X.enzima = function (x, y, bloccato) {
+    return at(x, y, ell(0, 0, 11, 7, 'fG') + path('M-11,0 l8,-3.6 l0,7.2z', 'fW') + (bloccato ? ell(-9, 0, 4.4, 3.4, 'fP') + croce(4, 0, 5) : ''));
+  };
+  // due cellule nervose con la sinapsi in mezzo
+  X.sinapsi = function (bloccato) {
+    var s = rect(14, 62, 128, 62, 'fL4 sN w2', 22) + rect(218, 62, 128, 62, 'fL4 sN w2', 22), i, pts;
+    s += txt(78, 56, 'nervo', 'ts tm') + txt(180, 56, 'sinapsi', 'ts tm') + txt(282, 56, 'cellula successiva', 'ts tm');
+    s += circ(50, 88, 9, 'fW sN w1') + puntino(50, 88, 'fY', 3) + circ(82, 98, 9, 'fW sN w1') + puntino(82, 98, 'fY', 3);
+    for (i = 0; i < 3; i++) s += X.recettore(218, 78 + i * 16, -90);
+    pts = bloccato ? [[154, 74], [166, 84], [178, 72], [190, 82], [202, 76], [160, 96], [172, 104], [186, 98], [198, 106], [208, 92]] : [[158, 76], [176, 88], [194, 78], [204, 94]];
+    pts.forEach(function (q) { s += puntino(q[0], q[1], 'fY', 3); });
+    return s + X.enzima(168, 116, bloccato) + X.enzima(196, 116, bloccato);
+  };
+  // tre bersagli piccoli: tripide, acaro (k = scala), eriofide
+  X.tripide = function (x, y) {
+    return at(x, y, ell(0, 0, 15, 3.6, 'fO') + circ(-16, 0, 3.4, 'fK') + ell(2, -5, 13, 1.7, 'fW sN w1', -8) + ell(2, 5, 13, 1.7, 'fW sN w1', 8) + line(-10, 3, -12, 8, 'sN w1') + line(-4, 3, -4, 9, 'sN w1') + line(2, 3, 4, 8, 'sN w1'));
+  };
+  X.acaro = function (x, y, c, k) {
+    var s = '', i;
+    for (i = 0; i < 4; i++) s += line(-6 + i * 4, 6, -9 + i * 6, 13, 'sN w1') + line(-6 + i * 4, -6, -9 + i * 6, -13, 'sN w1');
+    return at(x, y, '<g transform="scale(' + (k || 1) + ')">' + s + ell(0, 0, 10, 8, c || 'fK') + '</g>');
+  };
+  X.eriofide = function (x, y) {
+    var s = '', i;
+    for (i = 0; i < 6; i++) s += line(-9 + i * 4, -3, -9 + i * 4, 3, 'sW w1');
+    return at(x, y, ell(0, 0, 17, 4, 'fA sN w1') + s + circ(-17, 0, 2.4, 'fA'));
+  };
+  // mitocondrio con la catena dei complessi I-IV e l'ATP; bloccato: il complesso I è fermo
+  X.mitocondrio = function (bloccato) {
+    var s = ell(180, 96, 164, 52, 'fO o3 sO w2'), i, x, nomi = ['I', 'II', 'III', 'IV'];
+    for (i = 0; i < 4; i++) {
+      x = 42 + i * 64;
+      s += rect(x, 78, 44, 28, i === 0 && bloccato ? 'fP o6 sP w2' : 'fG sN w1', 6) + txt(x + 22, 97, nomi[i], 'tb tm');
+    }
+    s += txt(64, 70, 'complesso I', 'ts tm') + line(36, 122, 290, 122, 'sN w1 tratti');
+    if (bloccato) s += croce(64, 92, 9) + puntino(30, 122, 'fY', 3) + puntino(40, 122, 'fY', 3) + puntino(50, 122, 'fY', 3) + ingranaggio(318, 96, 11, 'fG o3') + txt(318, 124, 'ATP', 'ts tm');
+    else s += '<g style="--run:240px">' + at(36, 122, '<g class="pulso">' + circ(0, 0, 3, 'fY') + '</g>') + at(36, 122, '<g class="pulso" style="animation-delay:0.55s">' + circ(0, 0, 3, 'fY') + '</g>') +
+      at(36, 122, '<g class="pulso" style="animation-delay:1.1s">' + circ(0, 0, 3, 'fY') + '</g>') + '</g>' + ingranaggio(318, 96, 11, 'fL') + txt(318, 124, 'ATP', 'ts tm');
+    return s;
+  };
+
+  // ---------------------------------------------------------------- carte 2 x 2: nome del prodotto e tre righe
+  // c.cap, c.k = [[titolo, riga, riga, riga], ...] (fino a 4), c.s e c.s2 (righe sotto)
+  L.confronto = function (c) {
+    return function (p) {
+      var s = '';
+      c.k.forEach(function (k, i) {
+        var x = 8 + (i % 2) * 178, y = 32 + Math.floor(i / 2) * 72;
+        s += rect(x, y, 166, 66, 'fW sN w1', 10) + txt(x + 83, y + 15, k[0], 'tb tm') + txt(x + 83, y + 30, k[1], 'ts tm') + txt(x + 83, y + 43, k[2], 'ts tm') + txt(x + 83, y + 56, k[3], 'ts tm');
+      });
+      return X.cap(p, c.cap) + g(p, s + txt(180, 188, c.s, 'ts tm') + (c.s2 ? txt(180, 201, c.s2, 'ts tm') : ''));
+    };
+  };
+  // ---------------------------------------------------------------- carenza per coltura: barre in giorni
+  // c.c5, c.h (titolo colonna), c.r = [[coltura e dose, giorni]], c.t5a, c.t5b, c.t5c
+  L.carenze = function (c) {
+    return function (p) {
+      var s = txt(150, 46, c.h, 'ts');
+      c.r.forEach(function (r, i) {
+        var y = 54 + i * 32, w = r[1] * 4.4;
+        s += txt(14, y + 14, r[0], 'ts') + rect(150, y, N(w), 20, 'fP', 4) + txt(N(150 + w + 8), y + 14, r[1] + ' giorni', 'tb');
+      });
+      return X.cap(p, c.c5) + g(p, s + txt(180, 168, c.t5a, 'tb tm') + txt(180, 182, c.t5b, 'ts tm') + txt(180, 195, c.t5c, 'ts tm'));
+    };
+  };
+
+  // ---------------------------------------------------------------- piretroidi: il canale del sodio in tre momenti
+  // c.c2, c.n[3] = [titolo, riga, riga], c.t2a, c.t2b
+  T.canale_sodio = function (c) {
+    return function (p) {
+      var s = '', i, px, cx;
+      for (i = 0; i < 3; i++) {
+        px = 8 + i * 118; cx = px + 54;
+        s += P3(i, txt(cx, 62, c.n[i][0], 'tb tm') + txt(px + 10, 78, 'fuori', 'ts') + txt(px + 10, 126, 'dentro', 'ts') + rect(px + 8, 90, 38, 12, 'fG o6 sN w1', 3) + rect(px + 62, 90, 38, 12, 'fG o6 sN w1', 3));
+        if (i === 1) s += puntino(cx - 3, 72, 'fY', 3) + puntino(cx + 4, 82, 'fY', 3) + puntino(cx - 1, 112, 'fY', 3) + puntino(cx + 3, 121, 'fY', 3) + arrow(cx + 22, 70, cx + 22, 116, 'Y');
+        else s += rect(cx - 9, 87, 18, 6, 'fK', 2) + puntino(cx - 14, 72, 'fY', 3) + puntino(cx + 9, 78, 'fY', 3) + (i === 2 ? puntino(cx - 3, 112, 'fY', 3) + puntino(cx + 5, 120, 'fY', 3) : '');
+        s += txt(cx, 142, c.n[i][1], 'ts tm') + (c.n[i][2] ? txt(cx, 154, c.n[i][2], 'ts tm') : '');
+      }
+      return X.cap(p, c.c2) + g(p, s + txt(180, 184, c.t2a, 'tb tm') + txt(180, 198, c.t2b, 'ts tm'));
+    };
+  };
+  // ---------------------------------------------------------------- piretroidi: la corrente del sodio senza e con il piretroide
+  // c.c3, c.l1, c.l2, c.t3a, c.t3b, c.t3c
+  T.corrente = function (c) {
+    return function (p) {
+      var s = '', i, x0, tr = ['M12,128 L32,128 L36,88 Q44,106 52,126 L66,128 L154,128', 'M12,128 L32,128 L36,88 Q44,104 54,112 L98,112 Q100,94 104,96 Q124,104 154,126'];
+      for (i = 0; i < 2; i++) {
+        x0 = 8 + i * 178;
+        s += P2(i, txt(x0 + 83, 60, i === 0 ? c.l1 : c.l2, 'tb tm') + line(x0 + 12, 128, x0 + 156, 128, 'sN w1') +
+          at(x0, 0, path(tr[i], (i === 0 ? 'sN' : 'sP') + ' w3 nf') + rect(32, 138, 66, 6, 'fG', 3)) + txt(x0 + 65, 157, 'impulso', 'ts tm'));
+      }
+      s += at(186, 0, txt(66, 90, 'tardiva', 'ts tm') + line(66, 94, 66, 108, 'sN w1 tratti') + txt(128, 82, 'di coda', 'ts tm') + line(124, 86, 114, 99, 'sN w1 tratti'));
+      return X.cap(p, c.c3) + g(p, s + txt(180, 181, c.t3a, 'tb tm') + txt(180, 194, c.t3b, 'ts tm') + txt(180, 207, c.t3c, 'ts tm'));
+    };
+  };
+  // ---------------------------------------------------------------- piretroidi: due siti di legame e mutazioni kdr
+  // c.c4, c.s1, c.s2 (nomi dei siti), c.m (mutazioni), c.t4a, c.t4b, c.t4c
+  T.kdr = function (c) {
+    return function (p) {
+      var s = rect(16, 96, 126, 14, 'fG o6 sN w1', 4) + rect(218, 96, 126, 14, 'fG o6 sN w1', 4) + rect(142, 54, 76, 104, 'fL2 sN w1', 16) + rect(168, 60, 24, 92, 'fW', 8);
+      s += circ(142, 78, 8, 'fW sP w2') + circ(218, 134, 8, 'fW sP w2') + ell(110, 70, 12, 6, 'fP') + arrow(123, 73, 133, 77, 'P') + ell(250, 142, 12, 6, 'fP') + arrow(237, 139, 227, 135, 'P');
+      s += txt(110, 56, c.s1, 'ts tm') + txt(250, 160, c.s2, 'ts tm');
+      s += circ(151, 96, 4, 'fO sW w1') + circ(149, 62, 4, 'fO sW w1') + circ(209, 120, 4, 'fO sW w1') + circ(211, 148, 4, 'fO sW w1') + circ(163, 142, 4, 'fO sW w1') + circ(197, 68, 4, 'fO sW w1');
+      s += txt(72, 132, c.m, 'ts tm') + line(94, 126, 146, 100, 'sO w1 tratti');
+      return X.cap(p, c.c4) + g(p, s + txt(180, 180, c.t4a, 'tb tm') + txt(180, 193, c.t4b, 'ts tm') + txt(180, 206, c.t4c, 'ts tm'));
+    };
+  };
+
+  // ---------------------------------------------------------------- formetanato: la sinapsi (normale o con l'enzima bloccato)
+  // c.cap, c.bloccato, c.a (grassetto), c.b, c.d
+  T.sinapsi = function (c) {
+    return function (p) {
+      var s = X.sinapsi(!!c.bloccato);
+      s += puntino(26, 142, 'fY', 3) + txt(36, 146, 'acetilcolina', 'ts') + at(122, 142, ell(0, 0, 8, 5, 'fG') + path('M-8,0 l6,-2.6 l0,5.2z', 'fW')) + txt(134, 146, 'acetilcolinesterasi', 'ts');
+      if (c.bloccato) s += ell(262, 142, 6, 3.6, 'fP') + txt(272, 146, 'carbammato', 'ts');
+      return X.cap(p, c.cap) + g(p, s + txt(180, 168, c.a, 'tb tm') + txt(180, 182, c.b, 'ts tm') + (c.d ? txt(180, 195, c.d, 'ts tm') : ''));
+    };
+  };
+  // ---------------------------------------------------------------- formetanato: tripidi, acari ed eriofidi
+  // c.c4, c.b[3] = [titolo, riga, riga, riga], c.t4a, c.t4b
+  T.bersagli3 = function (c) {
+    return function (p) {
+      var s = '', i, px;
+      for (i = 0; i < 3; i++) {
+        px = 8 + i * 118;
+        s += P3(i, txt(px + 54, 62, c.b[i][0], 'tb tm') + txt(px + 54, 124, c.b[i][1], 'ts tm') + txt(px + 54, 136, c.b[i][2], 'ts tm') + txt(px + 54, 148, c.b[i][3], 'ts tm'));
+      }
+      s += X.tripide(62, 92) + X.acaro(180, 92, 'fK', 1.3) + X.eriofide(298, 92);
+      return X.cap(p, c.c4) + g(p, s + txt(180, 184, c.t4a, 'tb tm') + txt(180, 198, c.t4b, 'ts tm'));
+    };
+  };
+
+  // ---------------------------------------------------------------- METI: la catena respiratoria (normale o con il complesso I fermo)
+  // c.cap, c.bloccato, c.a (grassetto), c.b, c.d
+  T.mito = function (c) {
+    return function (p) {
+      return X.cap(p, c.cap) + g(p, X.mitocondrio(!!c.bloccato) + txt(180, 170, c.a, 'tb tm') + txt(180, 184, c.b, 'ts tm') + txt(180, 197, c.d, 'ts tm'));
+    };
+  };
+  // ---------------------------------------------------------------- METI: mutazione della subunità PSST
+  // c.c4, c.l1, c.l2, c.a1[2], c.a2[2], c.t4a, c.t4b, c.t4c
+  T.psst = function (c) {
+    return function (p) {
+      var s = '', i, x0, a;
+      for (i = 0; i < 2; i++) {
+        x0 = 8 + i * 178; a = i === 0 ? c.a1 : c.a2;
+        s += P2(i, txt(x0 + 83, 58, i === 0 ? c.l1 : c.l2, 'tb tm') + rect(x0 + 30, 68, 100, 30, 'fG sN w1', 8) + txt(x0 + 64, 87, 'complesso I', 'ts tm') + txt(x0 + 112, 81, 'PSST', 'ts tm') +
+          circ(x0 + 112, 98, 8, i === 0 ? 'fL2 sN w1' : 'fO sN w1') + txt(x0 + 83, 146, a[0], 'ts tm') + txt(x0 + 83, 158, a[1], 'ts tm'));
+        if (i === 0) s += ell(x0 + 112, 124, 10, 5, 'fP') + arrow(x0 + 112, 118, x0 + 112, 108, 'P') + croce(x0 + 140, 84, 6);
+        else s += ell(x0 + 142, 126, 10, 5, 'fP') + arrow(x0 + 135, 121, x0 + 120, 106, 'P') + croce(x0 + 129, 112, 4);
+      }
+      return X.cap(p, c.c4) + g(p, s + txt(180, 184, c.t4a, 'tb tm') + txt(180, 197, c.t4b, 'ts tm') + txt(180, 210, c.t4c, 'ts tm'));
+    };
+  };
+
+  // ---------------------------------------------------------------- exitiazox: gli stadi dell'acaro su cui agisce
+  // c.c2, c.st[4] = [nome, riga, riga], c.t2a, c.t2b
+  T.ciclo_acaro = function (c) {
+    return function (p) {
+      var s = '', i, px, cr = [circ(0, 0, 8, 'fW sN w2'), X.acaro(0, 0, 'fL4', 0.7), X.acaro(0, 0, 'fK', 1.1)];
+      for (i = 0; i < 3; i++) {
+        px = 8 + i * 118;
+        s += P3(i, txt(px + 54, 62, c.st[i][0], 'tb tm') + txt(px + 54, 130, c.st[i][1], 'ts tm') + txt(px + 54, 142, c.st[i][2], 'ts tm')) + at(px + 54, 96, cr[i]) + (i < 2 ? rect(px, 46, 108, 116, 'nf sP w3', 10) : '');
+      }
+      return X.cap(p, c.c2) + g(p, s + txt(180, 184, c.t2a, 'tb tm') + txt(180, 198, c.t2b, 'ts tm'));
+    };
+  };
+  // ---------------------------------------------------------------- exitiazox: la chitina sintasi 1
+  // c.c3, c.l1, c.l2, c.a1, c.a2, c.t3a, c.t3b, c.t3c
+  T.chitina = function (c) {
+    return function (p) {
+      var s = '', i, x0, j;
+      for (i = 0; i < 2; i++) {
+        x0 = 8 + i * 178;
+        s += P2(i, txt(x0 + 83, 58, i === 0 ? c.l1 : c.l2, 'tb tm') + rect(x0 + 12, 68, 142, 12, 'fA o6 sA w1', 4) + txt(x0 + 130, 78, 'cuticola', 'ts te') + rect(x0 + 56, 108, 54, 24, 'fG sN w1', 8) + txt(x0 + 83, 124, 'CHS1', 'tb tm') +
+          rect(x0 + 14, 134, 138, 14, 'fL4 sN w1', 6) + txt(x0 + 83, 145, 'cellula', 'ts tm') + txt(x0 + 83, 160, i === 0 ? c.a1 : c.a2, 'ts tm'));
+        for (j = 0; j < 3; j++) s += i === 0 ? mattone(x0 + 79, 99 - j * 8, 'fY') : rect(x0 + 79, 99 - j * 8, 9, 5, 'nf sK w1 tratti', 1);
+        if (i === 1) s += ell(x0 + 128, 120, 11, 5, 'fP') + arrow(x0 + 117, 120, x0 + 112, 120, 'P') + croce(x0 + 83, 88, 6);
+      }
+      return X.cap(p, c.c3) + g(p, s + txt(180, 181, c.t3a, 'tb tm') + txt(180, 194, c.t3b, 'ts tm') + txt(180, 207, c.t3c, 'ts tm'));
+    };
+  };
+  // ---------------------------------------------------------------- exitiazox: una mutazione, tre prodotti
+  // c.c4, c.p[3] (nomi dei composti), c.m (mutazione), c.t4a, c.t4b, c.t4c
+  T.crociata = function (c) {
+    return function (p) {
+      var s = rect(180, 60, 96, 68, 'fG sN w1', 10) + txt(228, 98, 'CHS1', 'tb tm') + circ(264, 68, 8, 'fO sW w1') + txt(264, 52, c.m, 'ts tm') + txt(316, 90, 'resistenza', 'tb tm') + txt(316, 104, 'crociata', 'tb tm');
+      c.p.forEach(function (n, i) {
+        var y = 44 + i * 34;
+        s += rect(12, y, 108, 26, 'fW sP w2', 13) + txt(66, y + 17, n, 'ts tm') + arrow(124, y + 13, 174, 78 + i * 16, 'P') + croce(166, 78 + i * 16, 4);
+      });
+      return X.cap(p, c.c4) + g(p, s + txt(180, 168, c.t4a, 'tb tm') + txt(180, 182, c.t4b, 'ts tm') + txt(180, 195, c.t4c, 'ts tm'));
+    };
+  };
+
+  // ---------------------------------------------------------------- Mago: la goccia a perla sulla foglia cerosa
+  // c.c2, c.cera, c.angolo, c.t2a, c.t2b, c.t2c
+  T.goccia_cera = function (c) {
+    return function (p) {
+      var s = H.fogliaSezione(122, 50) + X.cristalli(40, 322, 122) + X.gocciaProfilo(150, 122, 20.8, 24, true);
+      s += line(170.8, 122, 183.8, 99.4, 'sN w1') + path('M156.8,122 A14,14 0 0 1 177.8,109.9', 'sK w2 nf') + txt(192, 108, c.angolo, 'ts') + txt(70, 106, c.cera, 'ts tm') + line(86, 110, 98, 121, 'sN w1 tratti');
+      return X.cap(p, c.c2) + g(p, s + txt(180, 188, c.t2a, 'tb tm') + txt(180, 201, c.t2b, 'ts tm') + txt(180, 213, c.t2c, 'ts tm'));
+    };
+  };
+  // ---------------------------------------------------------------- Mago: il tensioattivo distende la goccia
+  // c.c3, c.l1, c.l2, c.a1, c.a2, c.t3a, c.t3b
+  T.tensioattivo = function (c) {
+    return function (p) {
+      var s = '', i, x0, cx, y = 114;
+      for (i = 0; i < 2; i++) {
+        x0 = 8 + i * 178; cx = x0 + 83;
+        s += P2(i, txt(cx, 58, i === 0 ? c.l1 : c.l2, 'tb tm') + rect(x0 + 10, y, 146, 8, 'fA o6 sA w1', 3) + txt(cx, 146, i === 0 ? c.a1 : c.a2, 'ts tm')) + X.cristalli(x0 + 14, x0 + 152, y);
+      }
+      s += X.gocciaProfilo(91, y, 20.8, 24, true) + line(111.8, y, 124.8, y - 22.6, 'sN w1') + path('M97.8,114 A14,14 0 0 1 118.8,101.9', 'sK w2 nf');
+      s += X.gocciaProfilo(269, y, 44, 104, false) + line(313, y, 287, y - 12.2, 'sN w1') + path('M297,114 A16,16 0 0 1 298.5,107.2', 'sK w2 nf');
+      [[243, 112], [255, 112], [267, 112], [279, 112], [291, 112], [249, 108], [273, 108]].forEach(function (q) { s += X.tens(q[0], q[1]); });
+      return X.cap(p, c.c3) + g(p, s + txt(180, 183, c.t3a, 'ts tm') + txt(180, 196, c.t3b, 'ts tm'));
+    };
+  };
+  // ---------------------------------------------------------------- Mago: le funzioni scritte in etichetta
+  // c.c4, c.f[4] = [titolo, riga, riga], c.t4a, c.t4b
+  T.mago_funzioni = function (c) {
+    return function (p) {
+      var s = '', i, px, ic = [
+        function (x) { return X.gocciaProfilo(x, 106, 24, 60, false) + rect(x - 34, 106, 68, 5, 'fA o6 sA w1', 2) + arrow(x - 28, 98, x - 36, 98, 'P') + arrow(x + 28, 98, x + 36, 98, 'P'); },
+        function (x) { return line(x - 12, 76, x - 12, 88, 'sP w2') + line(x, 72, x, 84, 'sP w2') + line(x + 12, 76, x + 12, 88, 'sP w2') + rect(x - 34, 106, 68, 5, 'fA o6 sA w1', 2) + X.gocciaProfilo(x, 106, 14, 16, true) + spunta(x, 124); },
+        function (x) { return circ(x - 12, 100, 8, 'fW sN w1') + circ(x + 6, 94, 6, 'fW sN w1') + circ(x + 14, 106, 5, 'fW sN w1') + circ(x - 4, 86, 4, 'fW sN w1') + croce(x, 98, 22); },
+        function (x) { return arrow(x - 30, 78, x + 30, 78, 'N') + goccia(x - 14, 92, 'fP') + goccia(x, 96, 'fP') + goccia(x + 14, 92, 'fP') + rect(x - 34, 118, 68, 5, 'fA o6 sA w1', 2) + line(x - 14, 100, x - 14, 114, 'sP w1 tratti') + line(x, 104, x, 114, 'sP w1 tratti') + line(x + 14, 100, x + 14, 114, 'sP w1 tratti'); }
+      ];
+      for (i = 0; i < 4; i++) {
+        px = 8 + i * 88;
+        s += P4(i, txt(px + 40, 60, c.f[i][0], 'tb tm') + txt(px + 40, 142, c.f[i][1], 'ts tm') + txt(px + 40, 154, c.f[i][2], 'ts tm')) + ic[i](px + 40);
+      }
+      return X.cap(p, c.c4) + g(p, s + txt(180, 184, c.t4a, 'tb tm') + txt(180, 198, c.t4b, 'ts tm'));
+    };
+  };
+  // ---------------------------------------------------------------- Mago: dose e preparazione della botte
+  // c.c5, c.d (dose), c.mx (massimo), c.s[4] = [riga, riga], c.t5a, c.t5b
+  T.mago_botte = function (c) {
+    return function (p) {
+      var s = rect(60, 38, 240, 18, 'fP', 9) + txt(180, 51, c.d, 'tw tb tm') + txt(60, 70, '50', 'ts tm') + txt(300, 70, '150', 'ts tm') + rect(122, 76, 116, 20, 'fW sK w2', 10) + txt(180, 90, c.mx, 'tb tm'), i, px;
+      for (i = 0; i < 4; i++) {
+        px = 8 + i * 88;
+        s += rect(px, 106, 80, 56, 'fW sN w1', 10) + H.numero(px + 16, 122, i + 1, 'fI') + txt(px + 40, 144, c.s[i][0], 'tb tm') + txt(px + 40, 156, c.s[i][1], 'ts tm');
+      }
+      return X.cap(p, c.c5) + g(p, s + txt(180, 184, c.t5a, 'tb tm') + txt(180, 198, c.t5b, 'ts tm'));
+    };
+  };
+  // ---------------------------------------------------------------- Mago: limiti e cautele
+  // c.c6, c.p[3] = [titolo, riga, riga], c.t6a, c.t6b
+  T.mago_limiti = function (c) {
+    return function (p) {
+      var s = '', i, px, ic = [
+        function (x) { return at(x, 96, ell(0, 0, 18, 3.6, 'fN') + path('M-3,0 l-9,-15 l5,0 l10,15z M-3,0 l-9,15 l5,0 l10,-15z', 'fN') + path('M-15,0 l-5,-8 l4,0 l6,8z', 'fN')) + croce(x, 96, 20); },
+        function (x) { return arrow(x - 30, 80, x + 24, 80, 'N') + arrow(x - 30, 96, x + 24, 96, 'N') + arrow(x - 30, 112, x + 24, 112, 'N') + croce(x - 3, 96, 22); },
+        function (x) { return path('M' + (x - 22) + ',116 l22,-40 l22,40z', 'fY sN w1') + txt(x, 110, '!', 'tb tm'); }
+      ];
+      for (i = 0; i < 3; i++) {
+        px = 8 + i * 118;
+        s += P3(i, txt(px + 54, 62, c.p[i][0], 'tb tm') + txt(px + 54, 142, c.p[i][1], 'ts tm') + txt(px + 54, 154, c.p[i][2], 'ts tm')) + ic[i](px + 54);
+      }
+      return X.cap(p, c.c6) + g(p, s + txt(180, 184, c.t6a, 'tb tm') + txt(180, 198, c.t6b, 'ts tm'));
+    };
+  };
+
+  // ================================================================ piretroidi (Botto 50 EC, Dorotrin 25 EC, Glorial 25 EC, Forza)
+  var pir = {
+    uno: {
+      cap: 'quattro prodotti, tre principi attivi',
+      k: [['Botto 50 EC', 'cipermetrina 5,52%', '50 g/L · emulsione concentrata', 'contatto e ingestione'],
+        ['Dorotrin 25 EC', 'deltametrina 2,8%', '25 g/L · concentrato emulsionabile', 'contatto, ingestione, abbattente'],
+        ['Glorial 25 EC', 'deltametrina 2,8%', '25 g/L · concentrato emulsionabile', 'contatto, ingestione, abbattente'],
+        ['Forza', 'lambda-cialotrina 2,5%', 'granuli idrodispersibili', 'contatto, ingestione, abbattente']],
+      s: 'tutti nel gruppo IRAC 3A: i piretroidi (catalogo)', s2: 'stesso bersaglio, etichette diverse'
+    },
+    due: {
+      c2: 'il nervo e il canale del sodio',
+      n: [['riposo', 'canale chiuso', ''], ['impulso', 'canale aperto:', 'entra il sodio'], ['dopo', 'canale chiuso', 'di nuovo']],
+      t2a: 'i canali del sodio avviano e trasmettono', t2b: 'il potenziale d\'azione (rassegna 2014)'
+    },
+    tre: {
+      c3: 'il piretroide altera il canale', l1: 'senza piretroide', l2: 'con piretroide',
+      t3a: 'schema: studio su canali di ratto (teflutrina, 2011)', t3b: 'tardiva: durante l\'impulso · di coda: dopo l\'impulso', t3c: 'rassegna 2010: altera il passaggio tra aperto e chiuso'
+    },
+    quattro: {
+      c4: 'due siti di legame e le mutazioni kdr', s1: 'sito 1', s2: 'sito 2', m: 'mutazioni kdr',
+      t4a: 'più di 50 mutazioni kdr note (rassegna 2014)', t4b: 'molte dentro o vicino ai due siti di legame', t4c: 'stesso codice IRAC 3A: stesso bersaglio'
+    },
+    cinque: {
+      cap: 'le etichette a confronto (esempi)',
+      k: [['Botto 50 EC', 'vite 0,6 L/ha · 1 trattamento', 'carenza 21 giorni sulla vite', 'tossico per le api'],
+        ['Dorotrin e Glorial', 'olivo, mosca 500-700 ml/ha', '1 trattamento · carenza 7 giorni', 'bagnatura uniforme, bagnante'],
+        ['Forza', 'piccoli frutti e kiwi', '280-600 g/ha · carenza 7 giorni', 'non in serra · monitoraggio'],
+        ['Per tutti', 'non in fioritura', 'leggi le frasi sulle api', 'dosi: solo quelle in etichetta']],
+      s: 'per ogni coltura vale la sua riga di etichetta', s2: 'l\'olivo e la vite sono due esempi'
+    },
+    sei: {
+      c6: 'limiti e resistenza', nmax: 1, n6: 'olivo (Dorotrin) e vite (Botto): 1 trattamento',
+      chip6: ['bagnatura accurata e uniforme: contatto e ingestione', 'Botto: tossico per le api, non in fioritura', 'IRAC 3A: stesso bersaglio · più di 50 mutazioni kdr'],
+      s6: 'valgono sempre l\'etichetta e il Disciplinare del tuo caso'
+    }
+  };
+  scena('piretroidi', 'Piretroidi (Botto 50 EC, Dorotrin 25 EC, Glorial 25 EC, Forza): quattro prodotti, tre principi attivi; il canale del sodio dei nervi; la corrente di sodio con il piretroide; due siti di legame e mutazioni kdr; le etichette a confronto; limiti e resistenza', [
+    L.confronto(pir.uno), T.canale_sodio(pir.due), T.corrente(pir.tre), T.kdr(pir.quattro), L.confronto(pir.cinque), L.limiti(pir.sei)]);
+
+  // ================================================================ formetanato (Dicarzol 50 SP)
+  var forme = {
+    nome: 'Dicarzol 50 SP', comp: 'formetanato 50%', formtxt: 'polvere solubile', altri: 'reg. 14972', forma: 'SP',
+    c1: 'un carbammato in polvere solubile',
+    chip: ['insetticida-acaricida · IRAC 1A', 'carbammato (formetanato cloridrato)', 'contatto e ingestione, rapida e duratura', 'tripidi, acari ed eriofidi'],
+    s1: 'etichetta Gowan Italia · bagnatura accurata',
+    due: { cap: 'come passa il segnale nella sinapsi', a: 'l\'enzima toglie l\'acetilcolina dopo il segnale', b: 'il segnale si spegne e il nervo è pronto per il successivo', d: 'rassegne 2010 e 2025' },
+    tre: { cap: 'il carbammato blocca l\'enzima', bloccato: true, a: 'enzima bloccato: l\'acetilcolina non viene tolta', b: 'formetanato: inibitore con legame labile (etichetta)', d: 'organofosfati e carbammati: rassegna 1990' },
+    quattro: {
+      c4: 'i bersagli scritti in etichetta',
+      b: [['tripidi', 'neanidi e adulti', 'Frankliniella', 'Thrips tabaci'], ['acari', 'forme mobili', 'ragnetti', 'tetranichidi'], ['eriofidi', 'acariosi della vite', 'eriofide del', 'pomodoro']],
+      t4a: 'contatto e ingestione, azione rapida e duratura', t4b: 'la larva di tripide è meno suscettibile (studio 2010)'
+    },
+    cinque: {
+      cap: 'sull\'etichetta (esempi, 1 kg/ha)',
+      k: [['Uva da tavola', '1 kg/ha · 125 g/hl · 800 L/ha', 'a inizio fioritura', '1 intervento l\'anno'],
+        ['Pesco, albicocco', '1 kg/ha · 100 g/hl · 1000 L/ha', 'a caduta petali', '1 intervento l\'anno'],
+        ['Pomodoro, melanzana', 'tripidi ed eriofidi', '1 intervento per ciclo', 'carenza 14 giorni'],
+        ['Melone, zucca, cocomero', 'ripeti dopo 21 giorni', 'al massimo 2 interventi', 'carenza 3 giorni']],
+      s: 'lattuga e scarola: 200 g/hl in 500 L/ha, 1 trattamento', s2: 'bagnatura accurata e uniforme di tutta la vegetazione'
+    },
+    c6: 'limiti, api e resistenza', nmax: 1, n6: 'uva da tavola e drupacee: 1 intervento l\'anno',
+    chip6: ['tossico per le api: non in impollinazione, solo di sera', 'non con alcalini: poltiglia bordolese, zolfo', 'infestazione alta: alternare meccanismi d\'azione'],
+    s6: 'etichetta: H300 letale se ingerito, H330 letale se inalato', s6b: 'leggi le avvertenze complete in etichetta'
+  };
+  scena('formetanato', 'Formetanato (Dicarzol 50 SP): carbammato che inattiva l\'acetilcolinesterasi; la sinapsi con e senza il prodotto; tripidi, acari ed eriofidi; etichetta e carenze; limiti, api e resistenza', [
+    L.prodotto(forme), T.sinapsi(forme.due), T.sinapsi(forme.tre), T.bersagli3(forme.quattro), L.confronto(forme.cinque), L.limiti(forme)]);
+
+  // ================================================================ METI: fenazaquin (Magister Ultra) e piridaben (Sanmite 10 SC)
+  var meti = {
+    nome: 'Magister Ultra', comp: 'fenazaquin 18,32%', formtxt: 'liquido · SC', altri: 'con Sanmite 10 SC', forma: 'SC',
+    c1: 'due METI: fenazaquin e piridaben',
+    chip: ['gruppo 21 IRAC: i METI', 'acaricidi-insetticidi di contatto', 'larvicida e adulticida (etichetta)', 'agrumi, serra, ornamentali'],
+    s1: 'Sanmite 10 SC: piridaben 9,69% (100 g/L)',
+    due: { cap: 'i mitocondri: la centrale di energia', a: 'la catena respiratoria produce ATP', b: 'il complesso I è il primo passaggio degli elettroni', d: 'ATP: l\'energia della cellula (studio 2025)' },
+    tre: { cap: 'METI: il complesso I si ferma', bloccato: true, a: 'METI (gruppo 21): il complesso I è bloccato', b: 'gli elettroni non passano: meno ATP', d: 'studio 2025: calano ATP, uova e movimento' },
+    quattro: {
+      c4: 'resistenza: la mutazione PSST', l1: 'senza mutazione', l2: 'con mutazione PSST', a1: ['il METI inibisce il', 'complesso I'], a2: ['la mutazione dà', 'resistenza al METI'],
+      t4a: 'H107R: resistenza moderata · con V103I molto alta', t4b: 'costo per l\'acaro: meno ATP, meno uova, meno movimento', t4c: 'studio 2025 su Panonychus citri'
+    },
+    cinque: {
+      cap: 'le due etichette a confronto (esempi)',
+      k: [['Magister · cetriolo', '0,75 L/ha · solo serra', 'cetriolo 3 giorni, melone 7', '1 trattamento all\'anno'],
+        ['Magister · ornamentali', '1-1,25 L/ha (100-125 ml/hl)', 'solo serra', 'prime forme mobili'],
+        ['Sanmite · agrumi', '150-200 ml/hl · 1500-2000 L/ha', 'carenza 14 giorni', 'non in fioritura'],
+        ['Sanmite · ortaggi serra', '140-200 ml/hl · 1000-1400 L/ha', 'carenza 3 giorni', 'si impiega da solo']],
+      s: 'un solo trattamento l\'anno per entrambi', s2: 'ogni coltura ha la sua riga di etichetta'
+    },
+    c6: 'limiti e alternanza', nmax: 1, n6: 'al massimo 1 trattamento all\'anno',
+    chip6: ['Magister: alternare con acaricidi di altro meccanismo', 'Sanmite: da solo · non in fioritura · attendere 24 ore', 'resistenza: mutazioni PSST, con un costo per l\'acaro'],
+    s6: 'Magister non è compatibile con prodotti alcalini', s6b: 'api e impollinatori in serra: leggi le frasi di etichetta'
+  };
+  scena('meti_acaricidi', 'METI (Magister Ultra, Sanmite 10 SC): fenazaquin e piridaben fermano il complesso I dei mitocondri; la catena respiratoria con e senza il prodotto; mutazione PSST e costo per l\'acaro; le due etichette a confronto; limiti e alternanza', [
+    L.prodotto(meti), T.mito(meti.due), T.mito(meti.tre), T.psst(meti.quattro), L.confronto(meti.cinque), L.limiti(meti)]);
+
+  // ================================================================ exitiazox (Tenor SC)
+  var exi = {
+    nome: 'Tenor SC', comp: 'exitiazox 24%', formtxt: 'liquido · SC', altri: '(258,7 g/L)', forma: 'SC',
+    c1: 'exitiazox: acaricida ovo-larvicida',
+    chip: ['acaricida ovo-larvicida · IRAC 10A', 'contatto su uova e larve', 'azione traslaminare nelle foglie', 'agrumi, vite, pomacee, floreali'],
+    s1: 'ragnetti rossi e gialli (tetranichidi)',
+    due: {
+      c2: 'uova e larve: gli stadi dell\'etichetta', st: [['uova', 'agisce per', 'contatto'], ['larve', 'nei vari stadi: agisce', 'per contatto'], ['adulti', 'non citati', 'in etichetta']],
+      t2a: 'intervenire all\'inizio dell\'infestazione', t2b: 'azione traslaminare e di contatto (etichetta)'
+    },
+    tre: {
+      c3: 'il bersaglio: la chitina sintasi 1', l1: 'senza prodotto', l2: 'con exitiazox', a1: 'CHS1 costruisce la chitina', a2: 'CHS1 inibita (studio 2014)',
+      t3a: 'inibitori della crescita degli acari (studio 2014)', t3b: 'clofentezine, hexythiazox, etoxazole: stesso bersaglio', t3c: 'inibiscono un\'attività essenziale non catalitica'
+    },
+    quattro: {
+      c4: 'una mutazione, tre prodotti', p: ['hexythiazox', 'clofentezine', 'etoxazole'], m: 'I1017F',
+      t4a: 'la mutazione I1017F rende resistenti a tutti e tre', t4b: 'recessiva e monogenica (2014) · alti livelli di resistenza (2017)', t4c: 'cambia parametri biologici dell\'acaro (2018)'
+    },
+    cinque: {
+      c5: 'sull\'etichetta: dosi e carenze', h: 'carenza prima della raccolta', r: [['agrumi 4-6 ml/hl', 14], ['vite 20-30 ml/hl', 21], ['pomacee 20-30 ml/hl', 28]],
+      t5a: 'all\'inizio dell\'infestazione', t5b: 'una sola applicazione per stagione', t5c: 'bagnare abbondantemente la vegetazione'
+    },
+    c6: 'limiti e fasce di rispetto', nmax: 1, n6: 'una sola applicazione per stagione',
+    chip6: ['non miscibile con prodotti alcalini', 'fascia non trattata dai corpi idrici: 10-25 m', 'resistenza crociata con clofentezine ed etoxazole'],
+    s6: 'floreali e ornamentali: prima una prova su piccola superficie', s6b: 'H411: tossico per gli organismi acquatici'
+  };
+  scena('exitiazox', 'Exitiazox (Tenor SC): acaricida ovo-larvicida; agisce su uova e larve; il bersaglio è la chitina sintasi 1; una mutazione dà resistenza a tre composti; dosi e carenze; limiti e fasce di rispetto', [
+    L.prodotto(exi), T.ciclo_acaro(exi.due), T.chitina(exi.tre), T.crociata(exi.quattro), L.carenze(exi.cinque), L.limiti(exi)]);
+
+  // ================================================================ Mago (coadiuvante)
+  var mago = {
+    nome: 'Mago', comp: 'tensioattivo 12%', formtxt: 'liquido solubile', altri: '(120 g/L)', forma: 'SL',
+    c1: 'un coadiuvante: non difende da solo',
+    chip: ['coadiuvante per fungicidi e insetticidi', 'sorbitan mono oleato etossilato', 'bagnante, adesivante, antischiuma', 'antideriva · si usa in miscela'],
+    s1: '50-150 ml/hl · massimo 1,5 L/ha (etichetta)',
+    due: { c2: 'la goccia d\'acqua sulla foglia', cera: 'cristalli di cera', angolo: 'angolo di contatto', t2a: 'sulla cera la goccia resta a perla', t2b: 'angolo di contatto alto: tocca poca foglia', t2c: 'foglie di arachide: pagina superiore più cerosa (2025)' },
+    tre: { c3: 'il tensioattivo abbassa la tensione', l1: 'acqua', l2: 'acqua + tensioattivo', a1: 'angolo di contatto alto', a2: 'angolo basso: goccia distesa', t3a: 'studio 2025 (arachide): angolo 0°, area 150 volte più grande', t3b: 'organosilicone: sono altri coadiuvanti, non Mago' },
+    quattro: { c4: 'le funzioni scritte nell\'etichetta', f: [['bagna', 'migliore', 'copertura'], ['attacca', 'resiste al', 'dilavamento'], ['antischiuma', 'meno schiuma', 'nella botte'], ['antideriva', 'a 2,5 L/ha:', 'deriva -50%']], t4a: 'dichiarazioni dell\'etichetta di Mago', t4b: 'antideriva: prodotti con fascia di rispetto di almeno 10 m' },
+    cinque: { c5: 'dose e preparazione della botte', d: '50-150 ml/hl', mx: 'massimo 1,5 L/ha', s: [['3/4 acqua', 'nella botte'], ['agitazione', 'continua'], ['aggiungi', 'Mago'], ['poi gli altri', 'prodotti']], t5a: 'poi si porta al volume finale', t5b: 'vale la carenza più lunga della miscela' },
+    sei: { c6: 'limiti e cautele', p: [['mezzi aerei', 'non applicare', 'con mezzi aerei'], ['vento', 'operare in', 'assenza di vento'], ['guanti', 'H317: reazione', 'allergica cutanea']], t6a: 'in miscela valgono le regole del prodotto associato', t6b: 'microrganismi: seguire le etichette di quei prodotti' }
+  };
+  scena('mago', 'Mago (coadiuvante): tensioattivo non ionico; la goccia a perla sulla foglia cerosa; il tensioattivo abbassa la tensione superficiale e distende la goccia; funzioni scritte in etichetta; dose e preparazione della botte; limiti e cautele', [
+    L.prodotto(mago), T.goccia_cera(mago.due), T.tensioattivo(mago.tre), T.mago_funzioni(mago.quattro), T.mago_botte(mago.cinque), T.mago_limiti(mago.sei)]);
 
   Object.keys(X).forEach(function (k) { H['principi_' + k] = X[k]; });
   H.principi_L = L; H.principi_T = T; H.principi_scena = scena;

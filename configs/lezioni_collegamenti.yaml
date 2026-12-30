@@ -7,17 +7,17 @@ corsi_collegati:
   colture: []
   funghi: [ciclo_malattia, scudo, funghi_veri, quando, resistenza, rame_sali, rame_cellula, tetraconazolo]
   batteri_virus: [virus, scudo, ciclo_malattia, rame_cellula]
-  succhiatori: [metamorfosi, nervi, movimento]
-  masticatori: [metamorfosi, bt, bt_kurstaki, nervi]
-  acari: [acari, metamorfosi]
+  succhiatori: [metamorfosi, nervi, movimento, piretroidi, formetanato]
+  masticatori: [metamorfosi, bt, bt_kurstaki, nervi, piretroidi]
+  acari: [acari, metamorfosi, meti_acaricidi, exitiazox, formetanato]
   danni: [metamorfosi, ciclo_malattia]
   carenze: [carenze_mobili, chelati]
   sano: []
-  agrumi: [scudo, acari, chelati, rame_sali, bt_kurstaki]
-  olivo: [scudo, nervi, bagnante, rame_sali, rame_ossicloruro, bt_kurstaki]
-  vite: [peronospora, funghi_veri, difese, rame_sali, rame_airone, spiroxamina, metrafenone, zoxamide, cimoxanil, reboot, fenilammidi, amisulbrom, fosfonato, cos_oga, pythium_oligandrum, trichoderma, bt_kurstaki]
-  orticole: [peronospora, antagonisti, carenze_mobili, rame_sali, zoxamide, cimoxanil, fosfonato, cos_oga, pythium_oligandrum, trichoderma, bt_kurstaki]
-  fruttiferi: [funghi_veri, bt, metamorfosi, penconazolo, tebuconazolo, fosfonato, trichoderma, bt_kurstaki]
+  agrumi: [scudo, acari, chelati, rame_sali, bt_kurstaki, piretroidi, meti_acaricidi, exitiazox]
+  olivo: [scudo, nervi, bagnante, rame_sali, rame_ossicloruro, bt_kurstaki, piretroidi]
+  vite: [peronospora, funghi_veri, difese, rame_sali, rame_airone, spiroxamina, metrafenone, zoxamide, cimoxanil, reboot, fenilammidi, amisulbrom, fosfonato, cos_oga, pythium_oligandrum, trichoderma, bt_kurstaki, piretroidi, formetanato, exitiazox, mago]
+  orticole: [peronospora, antagonisti, carenze_mobili, rame_sali, zoxamide, cimoxanil, fosfonato, cos_oga, pythium_oligandrum, trichoderma, bt_kurstaki, piretroidi, formetanato, meti_acaricidi]
+  fruttiferi: [funghi_veri, bt, metamorfosi, penconazolo, tebuconazolo, fosfonato, trichoderma, bt_kurstaki, piretroidi, formetanato, exitiazox]
 
 regole_prodotti:
   # per nome o composizione del prodotto (espressioni regolari, maiuscole e minuscole uguali): le lezioni sul singolo
@@ -47,6 +47,12 @@ regole_prodotti:
     - {nome: "^POLYVERSUM", lezioni: [pythium_oligandrum]}
     - {nome: "^REMEDIER", lezioni: [trichoderma]}
     - {nome: "^ASTREL", lezioni: [bt_kurstaki]}
+    # insetticidi, acaricidi e coadiuvante (lotto D): per principio attivo (per Mago, per nome)
+    - {composizione: "cipermetrina|deltametrina|cialotrina", lezioni: [piretroidi]}
+    - {composizione: "formetanato", lezioni: [formetanato]}
+    - {composizione: "fenazaquin|pyridaben|piridaben", lezioni: [meti_acaricidi]}
+    - {composizione: "exitiazox", lezioni: [exitiazox]}
+    - {nome: "^MAGO", lezioni: [mago]}
   # codice di resistenza (esatto, normalizzato come «FRAC 3», «FRAC M01», «FRAC P 07», «IRAC 3A»)
   codici:
     "FRAC M01": [scudo]

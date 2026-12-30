@@ -784,3 +784,278 @@ lezioni:
         opzioni: ["Sostanze alcaline, come calce e poltiglia bordolese", "Sostanze acide, come l'acido citrico", "Nessuna: si può mescolare con tutto"]
         giusta: 0
         perche: "L'etichetta scrive che il prodotto non è compatibile con sostanze alcaline, per esempio calce e poltiglia bordolese."
+
+  # ---------------------------------------------------------------- lotto D: insetticidi, acaricidi, coadiuvante
+  - id: piretroidi
+    gruppo: principi
+    scena: piretroidi
+    titolo: "Piretroidi (Botto, Dorotrin, Glorial, Forza): il canale del sodio"
+    breve: "Cipermetrina, deltametrina e lambda-cialotrina sono piretroidi (IRAC 3A): agiscono sui canali del sodio dei nervi degli insetti. I quattro prodotti Gowan hanno lo stesso bersaglio ma etichette diverse: dosi, carenze e numero di trattamenti cambiano."
+    chiavi: [piretroidi, piretroide, cipermetrina, deltametrina, lambda-cialotrina, cialotrina, botto, botto 50 ec, dorotrin, dorotrin 25 ec, glorial, glorial 25 ec, forza, irac 3a, canale del sodio, canali del sodio, nervo, nervi, potenziale d'azione, abbattente, kdr, knockdown, resistenza, insetticida, contatto, ingestione, afidi, mosca delle olive, cotonello, cicaline, tignoletta, tignola, tripidi, nottue, dorifora, bagnatura, fioritura]
+    numeri_fonti: []
+    passi:
+      - {titolo: "Quattro prodotti, tre principi attivi", testo: "Botto 50 EC contiene cipermetrina (5,52%, cioè 50 g/L) in emulsione concentrata; Dorotrin 25 EC e Glorial 25 EC contengono deltametrina (2,8%, cioè 25 g/L); Forza contiene lambda-cialotrina (2,5%) in granuli idrodispersibili. Il catalogo li mette tutti nel gruppo IRAC 3A, i piretroidi, e indica contatto e ingestione; per Dorotrin, Glorial e Forza anche l'azione abbattente. Sull'etichetta di Botto il principio attivo è «non sistemico»."}
+      - {titolo: "Il nervo e il canale del sodio", testo: "I nervi lavorano con impulsi elettrici, i potenziali d'azione. Secondo una rassegna del 2014, i canali del sodio sono essenziali per avviare e far propagare il potenziale d'azione e sono il bersaglio di diverse classi di insetticidi; la maggior parte degli insetti ha un solo gene per il canale del sodio. Il canale passa in un attimo dallo stato chiuso allo stato aperto e di nuovo chiuso: è questo ritmo che il piretroide disturba."}
+      - {titolo: "Il piretroide altera il canale", testo: "Una rassegna del 2012 scrive che l'azione insetticida dei piretroidi dipende dal legarsi ai canali del sodio dei nervi degli insetti e dal disturbarne il funzionamento. Una del 2010 spiega come: il piretroide altera le rapide transizioni del canale tra lo stato che lascia passare il sodio e quello che non lo lascia passare; per almeno alcuni piretroidi il legame è preferenziale con il canale aperto. In uno studio su canali di ratto la teflutrina prolunga l'inattivazione: a impulso finito resta una corrente di sodio, la «corrente di coda»."}
+      - {titolo: "Due siti di legame e le mutazioni kdr", testo: "La rassegna del 2014 descrive due siti di legame dei piretroidi sul canale del sodio e più di 50 mutazioni, dette kdr (knockdown resistance), in insetti dannosi e vettori di malattie: molte stanno dentro o vicino ai due siti. Un'altra rassegna, del 2013, le considera marcatori utili per monitorare la resistenza in campo. I quattro prodotti hanno lo stesso codice IRAC 3A: stesso bersaglio."}
+      - {titolo: "Le quattro etichette a confronto", testo: "Botto 50 EC: vite 0,6 L/ha con un solo trattamento per stagione (carenza 21 giorni); olivo non in produzione 0,8-1 L/ha, ripetibile dopo almeno 10 giorni; patata al massimo due trattamenti distanziati di almeno 10 giorni. Dorotrin 25 EC e Glorial 25 EC: olivo, mosca 500-700 ml/ha in funzione delle catture degli adulti, un solo trattamento per stagione, carenza 7 giorni; vite al massimo tre trattamenti ogni 14 giorni. Forza: afidi su piccoli frutti e kiwi 280-600 g/ha, carenza 7 giorni (un solo trattamento sul kiwi). Sono esempi: per ogni coltura vale la sua riga di etichetta."}
+      - {titolo: "Limiti: bagnatura, fioritura, resistenza", testo: "Dorotrin e Glorial chiedono un trattamento molto accurato, con bagnatura il più uniforme possibile, e un bagnante sui vegetali difficili da bagnare; Forza chiede copertura uniforme, intervento fin dai primi stadi con regolare monitoraggio e vieta l'impiego in serra. Botto è tossico per le api, non va usato durante la fioritura e non è compatibile con i formulati a reazione alcalina. Il codice IRAC in etichetta serve a gestire la resistenza (rassegna 2021): prodotti con lo stesso codice hanno lo stesso bersaglio."}
+    semplice:
+      - "Il nervo lavora con piccole scariche elettriche: il canale del sodio si apre e si chiude in un attimo. Il piretroide si lega al canale e ne cambia il comportamento."
+      - "Botto, Dorotrin, Glorial e Forza colpiscono lo stesso punto (IRAC 3A): cambiano formulazione, dose, carenza e numero di trattamenti."
+    ricorda:
+      - "Cipermetrina (Botto), deltametrina (Dorotrin, Glorial) e lambda-cialotrina (Forza): piretroidi, IRAC 3A."
+      - "Bersaglio: i canali del sodio dei nervi; il piretroide altera le rapide transizioni tra lo stato aperto e quello chiuso."
+      - "Più di 50 mutazioni del canale (kdr) sono associate alla resistenza ai piretroidi."
+      - "Carenza: Botto 21 giorni su vite e 3 giorni sulle altre colture eduli non elencate; Dorotrin e Glorial 7 giorni su pomacee, drupacee, vite e olivo (30 giorni su agrumi); Forza 7 giorni su agrumi, kiwi e piccoli frutti."
+    attenzione:
+      - "Lo studio sulla teflutrina riguarda canali di ratto: serve a capire il meccanismo, non a stimare tempi o effetti sull'insetto."
+      - "«Abbattente» è il termine dell'etichetta e del catalogo: le rassegne descrivono il canale del sodio, non misurano tempi di abbattimento."
+      - "Per api, acque e organismi utili valgono le frasi di rischio e le prescrizioni dell'etichetta autorizzata (Botto: tossico per le api, non usare in fioritura)."
+      - "Dosi, carenze e numero di trattamenti: solo quelli dell'etichetta autorizzata per la tua coltura; la lezione ne mostra alcuni esempi."
+    fonti:
+      - {titolo: "Molecular biology of insect sodium channels and pyrethroid resistance (Insect Biochemistry and Molecular Biology 2014)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4484874/"}
+      - {titolo: "Molecular mechanisms of pyrethroid insecticide neurotoxicity: recent advances (Archives of Toxicology 2012)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3218237/"}
+      - {titolo: "State-dependent modification of voltage-gated sodium channels by pyrethroids (Pesticide Biochemistry and Physiology 2010)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2905833/"}
+      - {titolo: "Actions of tefluthrin on rat Nav1.7 voltage-gated sodium channels expressed in Xenopus oocytes (2011: studio su canali di ratto)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3181098/"}
+      - {titolo: "Diversity and convergence of sodium channel mutations involved in resistance to pyrethroids (Pesticide Biochemistry and Physiology 2013)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3765034/"}
+      - {titolo: "Insecticide resistance management and industry: the origins and evolution of IRAC and the mode of action classification scheme (Pest Management Science 2021)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8248193/"}
+      - {titolo: "Botto 50 EC, Gowan Italia (composizione, etichetta, dosi)", url: "https://gowanitalia.it/agrofarmaco/botto-50-ec/"}
+      - {titolo: "Dorotrin 25 EC, Gowan Italia (composizione, etichetta, dosi)", url: "https://gowanitalia.it/agrofarmaco/dorotrin-25-ec/"}
+      - {titolo: "Glorial 25 EC, Gowan Italia (composizione, etichetta, dosi)", url: "https://gowanitalia.it/agrofarmaco/glorial-25-ec/"}
+      - {titolo: "Forza, Gowan Italia (composizione, etichetta, dosi)", url: "https://gowanitalia.it/agrofarmaco/forza/"}
+    verifica:
+      - domanda: "Dove agiscono i piretroidi, secondo le rassegne?"
+        opzioni: ["Sui canali del sodio dei nervi degli insetti", "Sull'enzima che costruisce la chitina", "Sui mitocondri delle cellule"]
+        giusta: 0
+        perche: "Le rassegne scrivono che l'azione insetticida dei piretroidi dipende dal legarsi ai canali del sodio dei nervi degli insetti e dal disturbarne il funzionamento."
+      - domanda: "Che cosa hanno in comune Botto 50 EC, Dorotrin 25 EC, Glorial 25 EC e Forza?"
+        opzioni: ["Lo stesso codice IRAC 3A: sono piretroidi", "La stessa dose per ettaro e la stessa carenza", "Lo stesso principio attivo"]
+        giusta: 0
+        perche: "Il catalogo li classifica tutti nel gruppo IRAC 3A, ma i principi attivi sono tre (cipermetrina, deltametrina, lambda-cialotrina) e dosi, carenze e numero di trattamenti sono diversi."
+      - domanda: "Che cosa sono le mutazioni kdr?"
+        opzioni: ["Mutazioni del canale del sodio associate alla resistenza ai piretroidi", "Mutazioni dell'enzima che costruisce la chitina", "Mutazioni dei recettori dell'intestino"]
+        giusta: 0
+        perche: "La rassegna del 2014 conta più di 50 mutazioni del canale del sodio, dette kdr (knockdown resistance), in insetti dannosi e vettori di malattie."
+      - domanda: "Quale frase è scritta sull'etichetta di Botto 50 EC?"
+        opzioni: ["Non usare il prodotto durante la fioritura", "Usare solo in serra", "Un solo trattamento all'anno su ogni coltura"]
+        giusta: 0
+        perche: "L'etichetta scrive «Tossico per le api. Non usare il prodotto durante la fioritura»; su patata e altre colture sono ammessi al massimo due trattamenti distanziati di almeno 10 giorni."
+
+  - id: formetanato
+    gruppo: principi
+    scena: formetanato
+    titolo: "Formetanato (Dicarzol 50 SP): l'enzima che spegne il segnale nervoso"
+    breve: "Dicarzol 50 SP contiene formetanato, un carbammato (IRAC 1A) che inattiva l'acetilcolinesterasi, l'enzima che toglie l'acetilcolina dalla sinapsi dopo il segnale. L'etichetta lo indica contro tripidi, acari ed eriofidi, con limiti di uno o due interventi."
+    chiavi: [formetanato, formetanato cloridrato, formetanate, dicarzol, dicarzol 50 sp, sp, polvere solubile, carbammati, carbammato, irac 1a, acetilcolinesterasi, acetilcolina, sinapsi, nervo, tripidi, frankliniella occidentalis, thrips tabaci, acari, ragnetti, tetranichidi, acariosi, calepitrimerus vitis, eriofidi, aculops lycopersici, pomodoro, melanzana, cucurbitacee, lattuga, uva da tavola, pesco, albicocco, ornamentali, contatto, ingestione, resistenza, fioritura, api]
+    numeri_fonti:
+      - "800 L/ha"       # etichetta Dicarzol 50 SP: uva da tavola, 1 kg/ha pari a 125 g/hl in 800 L/ha
+      - "500 L/ha"       # etichetta Dicarzol 50 SP: lattughe e scarola, 1 kg/ha, 200 g/hl, 500 L/ha
+      - "15,4 volte"     # studio 2010 (Journal of Economic Entomology, doi 10.1603/ec09391): larva di seconda età meno suscettibile dell'adulto di 15,4 volte al formetanato nella linea di riferimento
+    passi:
+      - {titolo: "Il prodotto: formetanato cloridrato", testo: "Dicarzol 50 SP contiene formetanato (cloridrato) al 50% in polvere solubile. Il catalogo lo classifica insetticida-acaricida con codice IRAC 1A, carbammati. L'etichetta lo dice particolarmente efficace contro i tripidi (neanidi e adulti) e le forme mobili dei più comuni acari tetranichidi, e scrive che agisce per contatto e ingestione con azione rapida e duratura."}
+      - {titolo: "Il segnale tra due nervi", testo: "Tra un nervo e il successivo il messaggio passa nella sinapsi con una sostanza, l'acetilcolina. Una rassegna del 2010 scrive che l'acetilcolinesterasi, idrolizzando in fretta l'acetilcolina, termina la trasmissione nelle sinapsi colinergiche; una del 2025 precisa che la toglie dalla sinapsi dopo il segnale elettrico. L'enzima è molto veloce: così il segnale si spegne e il nervo è pronto per il successivo."}
+      - {titolo: "Il carbammato blocca l'enzima", testo: "Una rassegna del 1990 scrive che organofosfati e carbammati sono tossici per gli insetti perché inattivano l'acetilcolinesterasi; uno studio del 2002 la indica come bersaglio di due grandi famiglie di insetticidi. Nelle informazioni per il medico l'etichetta descrive il formetanato come inibitore dell'acetilcolinesterasi con cui forma un legame labile. Se l'enzima è bloccato, l'acetilcolina non viene tolta dalla sinapsi come dovrebbe."}
+      - {titolo: "Tripidi e acari: i bersagli", testo: "In etichetta: tripide occidentale (Frankliniella occidentalis) e altri tripidi (Thrips tabaci), acari tetranichidi (Tetranychus urticae, Panonychus ulmi), l'acariosi della vite (Calepitrimerus vitis) e l'eriofide del pomodoro (Aculops lycopersici). Uno studio del 2010 su tripidi allevati in laboratorio trova la larva di seconda età meno suscettibile dell'adulto, di 15,4 volte per il formetanato nella linea di riferimento."}
+      - {titolo: "Sull'etichetta: dosi e carenze", testo: "Uva da tavola: 1 kg/ha pari a 125 g/hl in 800 L/ha, a inizio fioritura, bagnando bene la zona dei grappoli. Pesco, nettarine e albicocco: 1 kg/ha, 100 g/hl, a caduta petali. Lattuga e scarola: 1 kg/ha, 200 g/hl in 500 L/ha. Carenza 14 giorni su pomodoro e melanzana, 3 giorni su melone, zucca e cocomero, dove si ripete dopo 21 giorni se serve (al massimo 2 interventi per ciclo)."}
+      - {titolo: "Limiti: un intervento, api, resistenza", testo: "L'etichetta consente al massimo 1 intervento all'anno su uva da tavola e su pesco, nettarine e albicocco, e 1 per ciclo su pomodoro, melanzana, lattuga e ornamentali; chiede una bagnatura accurata e uniforme. Tossico per le api: non trattare durante l'impollinazione e solo di sera, quando le api non sono in attività. Non è compatibile con prodotti a reazione alcalina come poltiglia bordolese e zolfo. Con infestazione storicamente molto elevata chiede un programma con alternanza di prodotti a diverso meccanismo d'azione."}
+    semplice:
+      - "Il nervo passa il messaggio con l'acetilcolina; un enzima la toglie subito dalla sinapsi, così il segnale si spegne. Il formetanato blocca quell'enzima."
+      - "Dicarzol agisce per contatto e ingestione su tripidi e forme mobili degli acari: contano la bagnatura accurata e il momento dell'intervento."
+    ricorda:
+      - "Dicarzol 50 SP = formetanato al 50% in polvere solubile, carbammato, IRAC 1A."
+      - "Bersaglio: l'acetilcolinesterasi, l'enzima che toglie l'acetilcolina dalla sinapsi."
+      - "Tripidi, acari tetranichidi, acariosi della vite ed eriofide del pomodoro: i bersagli scritti in etichetta."
+      - "Carenza 14 giorni su pomodoro e melanzana, 3 giorni su melone, zucca e cocomero; al massimo 1 intervento all'anno su uva da tavola e drupacee."
+    attenzione:
+      - "L'etichetta riporta le indicazioni di pericolo H300 (letale se ingerito) e H330 (letale se inalato): leggi le avvertenze complete e i consigli di prudenza prima dell'uso."
+      - "Tossico per le api: l'etichetta vieta di trattare durante l'impollinazione e chiede di trattare solo di sera, quando le api non sono in attività."
+      - "Gli studi su tripidi di laboratorio mostrano che la resistenza al formetanato esiste: non sono misure di campo."
+      - "Dosi, epoche, intervalli e colture: solo quelli dell'etichetta autorizzata; la lezione mostra alcuni esempi."
+    fonti:
+      - {titolo: "Mechanism of action of organophosphorus and carbamate insecticides (Environmental Health Perspectives 1990)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC1567830/"}
+      - {titolo: "Acetylcholinesterase: from 3D structure to function (Chemico-Biological Interactions 2010)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2894301/"}
+      - {titolo: "Acetylcholinesterase: Structure, dynamics, and interactions with organophosphorus compounds (Protein Science 2025)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12447245/"}
+      - {titolo: "A novel acetylcholinesterase gene in mosquitoes codes for the insecticide target (Proceedings of the Royal Society B 2002)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC1691131/"}
+      - {titolo: "Life-stage variation in insecticide resistance of the western flower thrips (Journal of Economic Entomology 2010)", url: "https://doi.org/10.1603/ec09391"}
+      - {titolo: "Dicarzol 50 SP, Gowan Italia (composizione, etichetta, dosi)", url: "https://gowanitalia.it/agrofarmaco/dicarzol-50-sp/"}
+    verifica:
+      - domanda: "Che cosa fa l'acetilcolinesterasi nella sinapsi?"
+        opzioni: ["Idrolizza l'acetilcolina e così termina la trasmissione del segnale", "Costruisce la chitina della cuticola", "Produce l'ATP nei mitocondri"]
+        giusta: 0
+        perche: "Le rassegne scrivono che l'acetilcolinesterasi idrolizza in fretta l'acetilcolina, la toglie dalla sinapsi dopo il segnale e termina la trasmissione."
+      - domanda: "Che cosa fa il formetanato, secondo le fonti?"
+        opzioni: ["Inattiva l'acetilcolinesterasi", "Blocca il canale del sodio tenendolo aperto", "Forma pori nella parete dell'intestino"]
+        giusta: 0
+        perche: "Organofosfati e carbammati sono tossici per gli insetti perché inattivano l'acetilcolinesterasi; l'etichetta descrive il formetanato come inibitore dell'enzima."
+      - domanda: "Quanti interventi consente l'etichetta di Dicarzol su uva da tavola e su pesco, nettarine e albicocco?"
+        opzioni: ["Al massimo 1 intervento all'anno", "Uno ogni settimana per tutta la stagione", "Molti interventi ravvicinati"]
+        giusta: 0
+        perche: "L'etichetta scrive che è consentito al massimo 1 intervento all'anno; su melone, zucca e cocomero sono al massimo 2 per ciclo, a 21 giorni di distanza."
+      - domanda: "Con quali prodotti Dicarzol non è compatibile?"
+        opzioni: ["Prodotti a reazione alcalina, come poltiglia bordolese e zolfo", "Prodotti a reazione acida, come l'acido citrico", "Nessuno: si mescola con tutto"]
+        giusta: 0
+        perche: "L'etichetta scrive che il prodotto non è compatibile con i prodotti a reazione alcalina come la poltiglia bordolese e lo zolfo."
+
+  - id: meti_acaricidi
+    gruppo: principi
+    scena: meti_acaricidi
+    titolo: "METI (Magister Ultra, Sanmite): togliere l'energia agli acari"
+    breve: "Magister Ultra (fenazaquin) e Sanmite 10 SC (piridaben) sono acaricidi-insetticidi del gruppo IRAC 21: inibiscono il complesso I della catena respiratoria dei mitocondri. Agiscono per contatto su larve e adulti; le etichette dei due prodotti sono diverse."
+    chiavi: [meti, fenazaquin, piridaben, pyridaben, magister, magister ultra, sanmite, sanmite 10 sc, irac 21, irac 21a, complesso i, mitocondri, atp, respirazione, acaricidi, acari, ragnetto rosso, tetranychus urticae, panonychus, aleurodidi, mosca bianca, bemisia, trialeurodes, serra, agrumi, cetriolo, melone, anguria, ornamentali, resistenza, psst, contatto, larvicida, adulticida, abbattente]
+    numeri_fonti:
+      - "100-125 ml/hl"    # etichetta Magister Ultra: ornamentali in serra, 100-125 mL diluiti in 100 L di acqua (1-1,25 L/ha)
+      - "1500-2000 L/ha"   # etichetta Sanmite 10 SC: agrumi, 150-200 ml/hl in 1500-2000 L/ha
+      - "1000-1400 L/ha"   # etichetta Sanmite 10 SC: ortaggi in serra, 140-200 ml/hl in 1000-1400 L/ha
+      - "24 ore"           # etichetta Sanmite 10 SC: in serra attendere 24 ore prima di introdurre gli insetti impollinatori
+    passi:
+      - {titolo: "Due prodotti, un solo gruppo", testo: "Magister Ultra contiene fenazaquin al 18,32% (200 g/L) in sospensione concentrata; Sanmite 10 SC contiene piridaben al 9,69% (100 g/L). L'etichetta di Magister scrive «gruppo 21 (IRAC)», quella di Sanmite «gruppo 21 A (IRAC)»: sono METI, inibitori del trasporto di elettroni nei mitocondri. Il catalogo indica azione di contatto, larvicida e adulticida; Sanmite è anche abbattente per l'etichetta."}
+      - {titolo: "I mitocondri: la centrale di energia", testo: "Uno studio del 2025 sul ragno rosso degli agrumi (Panonychus citri) descrive il piridaben come un acaricida inibitore del complesso I della catena di trasporto degli elettroni dei mitocondri. Nello stesso studio gli acari con il complesso I meno attivo (per le mutazioni PSST) hanno livelli di ATP più bassi, cioè meno della molecola che porta l'energia nella cellula, fanno meno uova e si muovono meno."}
+      - {titolo: "METI: il complesso I si ferma", testo: "Uno studio del 2020 elenca fenazaquin, piridaben, tolfenpyrad e fenpyroximate come inibitori del complesso I mitocondriale: stesso bersaglio dei due prodotti. Per l'etichetta Magister Ultra ha rapida azione di contatto, larvicida e adulticida sui principali acari fitofagi e ha azione collaterale su alcuni aleurodidi; Sanmite agisce sulle forme mobili, larve e adulti, di acari e mosca bianca (Bemisia tabaci, Trialeurodes vaporariorum)."}
+      - {titolo: "Resistenza: la subunità PSST mutata", testo: "Nel ragno rosso degli agrumi lo studio del 2025 associa la resistenza al piridaben a due mutazioni della subunità PSST del complesso I, H107R e V103I: H107R dà resistenza moderata, insieme a V103I molto alta. La resistenza è incompletamente recessiva e controllata da più geni. Ha un costo: ATP e attività del complesso I ridotti, meno uova e meno movimento. In Tetranychus urticae uno studio del 2020 trova la mutazione PSST H92R in ceppi selezionati per la resistenza a piridaben e acequinocyl."}
+      - {titolo: "Le due etichette a confronto", testo: "Magister Ultra, esclusivamente in serra: cetriolo, melone e anguria 0,75 L/ha (carenza 3 giorni sul cetriolo, 7 su melone e anguria); crisantemo, garofano, gerbera e ornamentali 1-1,25 L/ha, cioè 100-125 ml/hl. Sanmite 10 SC: agrumi in campo 150-200 ml/hl con 1500-2000 L/ha, carenza 14 giorni; ortaggi in serra 140-200 ml/hl con 1000-1400 L/ha, carenza 3 giorni; ornamentali 140 ml/hl. Iniziare con le prime forme mobili (Magister) o alla comparsa di larve e adulti (Sanmite)."}
+      - {titolo: "Limiti: un trattamento, alternanza", testo: "Entrambe le etichette: al massimo 1 trattamento all'anno. Magister va alternato con altri acaricidi di diverso meccanismo d'azione e non è compatibile con prodotti a reazione alcalina. Sanmite si impiega da solo, non va usato in fioritura e in serra va atteso 24 ore dal trattamento prima di introdurre gli insetti impollinatori; l'etichetta chiede una bagnatura abbondante e uniforme."}
+    semplice:
+      - "Gli acari hanno una piccola centrale di energia in ogni cellula, il mitocondrio. Il METI ne ferma il primo ingranaggio, il complesso I, e l'acaro resta senza energia."
+      - "Magister Ultra si usa solo in serra, Sanmite anche sugli agrumi in campo: ogni etichetta ha le sue colture, dosi e carenze."
+    ricorda:
+      - "Fenazaquin (Magister Ultra) e piridaben (Sanmite): METI, IRAC 21, inibitori del complesso I dei mitocondri."
+      - "Agiscono per contatto su larve e adulti di acari e, secondo l'etichetta, su alcuni aleurodidi."
+      - "Magister: solo serra, 1 trattamento all'anno, alternare con altri acaricidi; Sanmite: 1 trattamento all'anno, non in fioritura."
+      - "Resistenza: mutazioni della subunità PSST del complesso I, con un costo per l'acaro (meno ATP, meno uova, meno movimento)."
+    attenzione:
+      - "Gli studi citati sono su Panonychus citri e Tetranychus urticae e, per l'elenco dei composti del complesso I, su zanzare: spiegano il meccanismo, non misurano l'effetto in campo dei due prodotti."
+      - "Sanmite: l'etichetta riporta «Pericoloso per le api» e il rischio per gli impollinatori in serra; leggi le frasi complete."
+      - "Magister è per le colture in serra scritte in etichetta: «può essere fitotossico per le colture non indicate». Sulle ornamentali fai prima un saggio su alcune piante."
+      - "Dosi, carenze e numero di trattamenti: solo quelli dell'etichetta autorizzata per la tua coltura."
+    fonti:
+      - {titolo: "Mutations of the complex I PSST target gene confers acaricide resistance and a fitness cost in Panonychus citri (BMC Biology 2025)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12220261/"}
+      - {titolo: "New insecticide screening platforms indicate that Mitochondrial Complex I inhibitors are susceptible to cross-resistance by mosquito P450s (Scientific Reports 2020: elenco dei composti del complesso I)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7530702/"}
+      - {titolo: "Target-Site Mutations and Glutathione S-Transferases Are Associated with Acequinocyl and Pyridaben Resistance in the Two-Spotted Spider Mite Tetranychus urticae (Insects 2020)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7469217/"}
+      - {titolo: "Insecticide resistance management and industry: the origins and evolution of IRAC and the mode of action classification scheme (Pest Management Science 2021)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8248193/"}
+      - {titolo: "Magister Ultra, Gowan Italia (composizione, etichetta, dosi)", url: "https://gowanitalia.it/agrofarmaco/magister-ultra/"}
+      - {titolo: "Sanmite 10 SC, Gowan Italia (composizione, etichetta, dosi)", url: "https://gowanitalia.it/agrofarmaco/sanmite-10-sc/"}
+    verifica:
+      - domanda: "Che cosa inibiscono fenazaquin e piridaben?"
+        opzioni: ["Il complesso I della catena respiratoria dei mitocondri", "L'enzima che costruisce la chitina", "I canali del sodio dei nervi"]
+        giusta: 0
+        perche: "Gli studi li indicano come inibitori del complesso I della catena di trasporto degli elettroni dei mitocondri (METI)."
+      - domanda: "Dove si usa Magister Ultra, secondo l'etichetta?"
+        opzioni: ["Esclusivamente in serra", "Solo in campo su agrumi", "Solo su vite"]
+        giusta: 0
+        perche: "L'etichetta scrive di applicare Magister Ultra esclusivamente in serra, su cetriolo, melone, anguria e ornamentali."
+      - domanda: "Che cosa scrive l'etichetta di Magister Ultra per evitare la resistenza?"
+        opzioni: ["Alternarlo con altri acaricidi di diverso meccanismo d'azione", "Ripeterlo ogni settimana", "Mescolarlo sempre con un prodotto alcalino"]
+        giusta: 0
+        perche: "L'etichetta chiede di alternare Magister Ultra con altri acaricidi aventi differente meccanismo d'azione; non è compatibile con prodotti a reazione alcalina."
+      - domanda: "Quanti trattamenti l'anno consente l'etichetta di Sanmite 10 SC?"
+        opzioni: ["Un solo trattamento l'anno", "Molti trattamenti ravvicinati", "Uno ogni settimana"]
+        giusta: 0
+        perche: "L'etichetta scrive di effettuare un solo trattamento l'anno, tra la pre-fioritura e la fruttificazione e alla comparsa degli stadi suscettibili; non trattare mai in fioritura."
+
+  - id: exitiazox
+    gruppo: principi
+    scena: exitiazox
+    titolo: "Exitiazox (Tenor SC): fermare la crescita di uova e larve di acaro"
+    breve: "Tenor SC contiene exitiazox (IRAC 10A), acaricida ovo-larvicida: agisce per contatto su uova e larve dei ragnetti rossi e gialli. Gli studi sul principio attivo indicano come bersaglio la chitina sintasi 1, l'enzima che costruisce la chitina."
+    chiavi: [exitiazox, hexythiazox, tenor, tenor sc, irac 10a, acaricida, ovicida, larvicida, ovo-larvicida, uova, larve, ragnetto rosso, ragnetto giallo, tetranychus urticae, panonychus citri, eotetranychus carpini, tetranichidi, chitina, chitina sintasi, chs1, i1017f, clofentezine, etoxazole, inibitori della crescita, resistenza crociata, traslaminare, agrumi, vite, pomacee, melo, pero, floreali, ornamentali]
+    numeri_fonti:
+      - "1000-2500 L/ha"   # etichetta Tenor SC: agrumi, 4-6 ml/hl in 1000-2500 L/ha
+      - "500-1000 L/ha"    # etichetta Tenor SC: vite, 20-30 ml/hl in 500-1000 L/ha
+      - "800-1000 L/ha"    # etichetta Tenor SC: pomacee, 20-30 ml/hl in 800-1000 L/ha
+    passi:
+      - {titolo: "Il prodotto: exitiazox in sospensione", testo: "Tenor SC contiene exitiazox al 24% (258,7 g/L) in sospensione concentrata. L'etichetta lo definisce «acaricida ovo-larvicida», specifico contro gli acari tetranichidi di vite, agrumi, pomacee e floreali e ornamentali, con meccanismo d'azione IRAC 10A. Scrive che ha azione traslaminare nelle foglie e agisce per contatto sulle uova e sulle larve, nei vari stadi di sviluppo, dei ragnetti rossi (Tetranychus urticae, Panonychus citri) e gialli (Eotetranychus carpini)."}
+      - {titolo: "Uova e larve: gli stadi in etichetta", testo: "Il ciclo dell'acaro va dall'uovo alla larva, alla ninfa e all'adulto. L'etichetta di Tenor SC indica l'azione sulle uova e sulle larve «nei vari stadi di sviluppo» e non cita un'azione sugli adulti. Per questo conta il momento: l'etichetta chiede di intervenire all'inizio dell'infestazione, con una sola applicazione per stagione, e di bagnare abbondantemente la vegetazione con un sufficiente quantitativo di acqua per ettaro."}
+      - {titolo: "Il bersaglio: la chitina sintasi 1", testo: "Clofentezine, hexythiazox (cioè exitiazox) ed etoxazole sono detti inibitori della crescita degli acari. Uno studio del 2014 sul ragnetto rosso comune mostra che condividono lo stesso bersaglio, la chitina sintasi 1 (CHS1), l'enzima che costruisce la chitina: inibiscono un'attività essenziale non catalitica dell'enzima. Il loro meccanismo d'azione era rimasto a lungo poco chiaro."}
+      - {titolo: "Resistenza: una mutazione, tre prodotti", testo: "Lo stesso studio descrive una resistenza recessiva e monogenica a hexythiazox, clofentezine ed etoxazole, legata alla mutazione I1017F della CHS1: è una resistenza crociata. Uno studio del 2017 trova che le mutazioni della CHS1 danno alti livelli di resistenza e da sole possono far fallire il trattamento acaricida in campo; uno del 2018 trova che I1017F modifica in modo costante alcuni parametri biologici dell'acaro."}
+      - {titolo: "Sull'etichetta: dosi e carenze", testo: "Agrumi: 4-6 ml/hl in 1000-2500 L/ha (al massimo 40-150 ml/ha), carenza 14 giorni. Vite: 20-30 ml/hl in 500-1000 L/ha (100-300 ml/ha), carenza 21 giorni. Pomacee: 20-30 ml/hl in 800-1000 L/ha (160-300 ml/ha), carenza 28 giorni. Floreali e ornamentali: 20 ml/hl. Sempre all'inizio dell'infestazione e con una sola applicazione per stagione."}
+      - {titolo: "Limiti: fasce, alcalini, resistenza", testo: "Una sola applicazione per stagione; il prodotto non è miscibile con prodotti alcalini e in miscela vale la carenza più lunga. Per gli organismi acquatici l'etichetta (H411) chiede una fascia non trattata dai corpi idrici di 10 metri per agrumi e vite nelle applicazioni tardive e di 25 metri per le pomacee nelle applicazioni precoci. Su floreali e ornamentali l'etichetta consiglia un trattamento preliminare su piccole superfici."}
+    semplice:
+      - "L'acaro cresce cambiando la sua pelle esterna, fatta di chitina. L'exitiazox disturba l'enzima che costruisce la chitina, e uova e larve non si sviluppano."
+      - "Tenor SC agisce su uova e larve, quindi si usa all'inizio dell'infestazione: una sola applicazione per stagione."
+    ricorda:
+      - "Tenor SC = exitiazox al 24%, acaricida ovo-larvicida, IRAC 10A, azione di contatto e traslaminare."
+      - "Bersaglio: la chitina sintasi 1 (studio 2014), lo stesso di clofentezine ed etoxazole."
+      - "Carenza: 14 giorni su agrumi, 21 su vite, 28 su pomacee; una sola applicazione per stagione."
+      - "La mutazione I1017F rende resistenti a tutti e tre i composti: resistenza crociata."
+    attenzione:
+      - "Gli studi sul bersaglio sono su Tetranychus urticae e sul principio attivo hexythiazox: l'etichetta dice che Tenor SC agisce per contatto su uova e larve di ragnetti rossi e gialli."
+      - "Il meccanismo d'azione dei composti era rimasto a lungo poco chiaro: oggi le ricerche indicano la CHS1, ma il lavoro del 2014 parla di un'attività non catalitica dell'enzima, non di un semplice blocco."
+      - "Per gli organismi acquatici valgono le fasce di rispetto e l'indicazione di pericolo H411 dell'etichetta."
+      - "Dosi, carenze e numero di applicazioni: solo quelli dell'etichetta autorizzata per la tua coltura."
+    fonti:
+      - {titolo: "High resolution genetic mapping uncovers chitin synthase-1 as the target-site of the structurally diverse mite growth inhibitors clofentezine, hexythiazox and etoxazole in Tetranychus urticae (Insect Biochemistry and Molecular Biology 2014)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4124130/"}
+      - {titolo: "The relative contribution of target-site mutations in complex acaricide resistant phenotypes as assessed by marker assisted backcrossing in Tetranychus urticae (Scientific Reports 2017)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5569037/"}
+      - {titolo: "Fitness costs of key point mutations that underlie acaricide target-site resistance in the two-spotted spider mite Tetranychus urticae (Evolutionary Applications 2018)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6183448/"}
+      - {titolo: "Tenor SC, Gowan Italia (composizione, etichetta, dosi)", url: "https://gowanitalia.it/agrofarmaco/tenor-sc/"}
+    verifica:
+      - domanda: "Su quali stadi dell'acaro agisce Tenor SC, secondo l'etichetta?"
+        opzioni: ["Sulle uova e sulle larve, per contatto", "Solo sugli adulti", "Solo sulle radici della pianta"]
+        giusta: 0
+        perche: "L'etichetta lo definisce acaricida ovo-larvicida: possiede azione traslaminare nelle foglie e agisce per contatto sulle uova e sulle larve."
+      - domanda: "Qual è il bersaglio di exitiazox (hexythiazox), secondo lo studio del 2014?"
+        opzioni: ["La chitina sintasi 1, l'enzima che costruisce la chitina", "Il canale del sodio dei nervi", "Il complesso I dei mitocondri"]
+        giusta: 0
+        perche: "Lo studio mostra che clofentezine, hexythiazox ed etoxazole condividono lo stesso bersaglio, la chitina sintasi 1 (CHS1)."
+      - domanda: "Che cosa significa resistenza crociata nel caso di Tenor?"
+        opzioni: ["Una mutazione della CHS1 rende resistenti a più composti con lo stesso bersaglio", "Il prodotto non agisce sugli acari ma su altri insetti", "La resistenza passa dall'acaro alla pianta"]
+        giusta: 0
+        perche: "Nello studio del 2014 un'unica mutazione (I1017F) della CHS1 rende resistenti a hexythiazox, clofentezine ed etoxazole."
+      - domanda: "Quante applicazioni per stagione consente l'etichetta di Tenor SC?"
+        opzioni: ["Una sola applicazione per stagione", "Molte applicazioni ravvicinate", "Una ogni settimana"]
+        giusta: 0
+        perche: "L'etichetta scrive di intervenire all'inizio dell'infestazione effettuando una sola applicazione per stagione."
+
+  - id: mago
+    gruppo: principi
+    scena: mago
+    titolo: "Mago (coadiuvante): meno tensione superficiale, goccia più distesa"
+    breve: "Mago è un coadiuvante a base di sorbitan mono oleato etossilato, un tensioattivo non ionico: non difende la pianta da solo. L'etichetta scrive che riduce la tensione superficiale della miscela, migliora la copertura e agisce sulla schiuma; gli studi sui coadiuvanti mostrano come cambiano le gocce sulla foglia."
+    chiavi: [mago, coadiuvante, coadiuvanti, bagnante, adesivante, antischiuma, antideriva, tensioattivo, tensioattivi, sorbitan, sorbitan mono oleato etossilato, tensione superficiale, angolo di contatto, goccia, cera, foglia, copertura, dilavamento, schiuma, deriva, miscela, botte, polyversum]
+    numeri_fonti:
+      - "50-150 ml/hl"   # etichetta Mago: «alla dose di mL 50-150/hL (massimo 1.5 L/ha)»
+      - "1,5 L/ha"       # etichetta Mago: massimo 1.5 L/ha
+      - "150 volte"      # studio 2025 (ACS Omega, foglie di arachide): area di diffusione della goccia aumentata di 150 volte sulla pagina superiore con un coadiuvante organosiliconico
+      - "3,8 volte"      # stesso studio: pagina inferiore, area di diffusione aumentata di 3,8 volte (angolo di contatto 16,5°)
+    passi:
+      - {titolo: "Che cos'è Mago", testo: "Mago contiene sorbitan mono oleato etossilato al 12% (120 g/L) in liquido solubile. L'etichetta lo definisce coadiuvante per trattamenti fungicidi e insetticidi, antideriva e antischiuma, e scrive che è un tensioattivo non ionico. È un coadiuvante: si usa insieme ai prodotti che difendono la pianta e non sostituisce nessuno di loro."}
+      - {titolo: "La goccia sulla foglia", testo: "Uno studio del 2025 sulle foglie di arachide trova che la pagina superiore ha una struttura cerosa che aumenta rugosità e idrofobicità: l'angolo di contatto è più alto e la goccia si diffonde su un'area minore. L'angolo di contatto misura quanto la goccia si distende: più è alto, più la goccia resta a perla. Uno studio del 2023 sulla foglia di giuggiolo scrive che le foglie degli alberi da frutto hanno composizioni e strati di cera diversi e che bagnatura e diffusione delle gocce di prodotto sono relativamente scarse."}
+      - {titolo: "Il tensioattivo abbassa la tensione", testo: "Nello studio del 2025 un coadiuvante organosiliconico riduce la tensione superficiale: sulla pagina superiore l'angolo di contatto arriva a 0° e l'area di diffusione aumenta di 150 volte; sulla pagina inferiore l'angolo è 16,5° e l'area aumenta di 3,8 volte; i coadiuvanti a base di olio vegetale metilato e olio minerale hanno efficacia limitata. Nello studio del 2023 l'angolo di contatto diminuisce all'aumentare della concentrazione di tensioattivo. Sono studi su altri coadiuvanti: non misurano Mago."}
+      - {titolo: "Le funzioni scritte in etichetta", testo: "L'etichetta di Mago scrive che, riducendo la tensione superficiale, favorisce una migliore copertura e una maggior superficie di contatto del prodotto con la pianta, aumenta la resistenza al dilavamento e riduce le perdite di prodotto; che agisce sullo strato schiumoso, rendendo la soluzione pronta all'uso in tempi brevi; e che a 2,5 L/ha riduce del 50% la deriva dei prodotti associati con fascia di rispetto di almeno 10 m."}
+      - {titolo: "Dose e preparazione della botte", testo: "L'etichetta indica 50-150 ml/hl (massimo 1,5 L/ha) in miscela con fungicidi, acaricidi e insetticidi, con qualsiasi irroratrice; le dosi variano con volume di irrorazione, coltura e superficie fogliare. Preparazione: botte riempita per circa 3/4 di acqua, buona agitazione, poi Mago e gli altri prodotti, infine il volume finale. Vale l'intervallo di sicurezza del prodotto miscelato e, con più prodotti, il periodo di carenza più lungo."}
+      - {titolo: "Limiti e cautele", testo: "L'etichetta vieta le applicazioni con mezzi aerei e chiede di operare in assenza di vento; riporta H317 (può provocare una reazione allergica cutanea) e consiglia i guanti. Con prodotti a base di microrganismi vanno seguite le etichette di quei prodotti. Il produttore scrive che Mago è compatibile con tutti i formulati che non vietano in etichetta l'uso con coadiuvanti: la compatibilità si controlla sull'etichetta del prodotto associato. Il tipo di coadiuvante conta: uno studio del 2024 su tre coadiuvanti trova differenze in tensione superficiale, gocce e deposito."}
+    semplice:
+      - "Su una foglia cerosa l'acqua fa una goccia a perla che tocca poca foglia. Un tensioattivo abbassa la tensione superficiale: la goccia si distende e copre di più."
+      - "Mago non difende la pianta: aiuta gli altri prodotti ad arrivare sulla foglia e a restarci."
+    ricorda:
+      - "Mago = sorbitan mono oleato etossilato 12%, tensioattivo non ionico: bagnante, adesivante, antischiuma, antideriva (etichetta)."
+      - "Dose scritta in etichetta: 50-150 ml/hl, massimo 1,5 L/ha; in botte prima Mago, poi gli altri prodotti."
+      - "Gli studi misurano tensione superficiale e angolo di contatto di altri coadiuvanti, non di Mago."
+      - "Non con mezzi aerei, non con il vento; vale la carenza più lunga della miscela."
+    attenzione:
+      - "Gli studi citati usano altri coadiuvanti (organosilicone, tensioattivi C12E5 e Triton X-100, oli): spiegano il meccanismo, non misurano Mago."
+      - "Bagnante, adesivante, antischiuma e antideriva sono affermazioni dell'etichetta e del produttore; i due numeri dell'etichetta sulla dose (massimo 1,5 L/ha) e sull'attività antideriva (2,5 L/ha) vanno letti sull'etichetta in vigore."
+      - "Il coadiuvante non cambia le regole del prodotto associato: dose, carenza, fioritura e prescrizioni restano quelle del prodotto che difende la pianta."
+      - "Con prodotti a base di microrganismi seguire le indicazioni dei loro produttori."
+    fonti:
+      - {titolo: "Tank-Mix Adjuvants Enhance Pesticide Efficacy by Improving Physicochemical Properties and Spraying Characteristics for Application to Cotton with Unmanned Aerial Vehicles (ACS Omega 2024)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11256106/"}
+      - {titolo: "Comprehensive Study on the Effects of Peanut Leaf Characteristics and Tank-Mix Adjuvant on Droplet-Spreading Behavior (ACS Omega 2025)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11966287/"}
+      - {titolo: "Surfactants Improving the Wetting Behavior and Adhesion Mechanism of Pesticide Dilution Droplets on Jujube Leaf Surfaces (ACS Omega 2023)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10286255/"}
+      - {titolo: "Mago, Gowan Italia (composizione, etichetta, dose, preparazione)", url: "https://gowanitalia.it/agrofarmaco/mago/"}
+    verifica:
+      - domanda: "Che cosa fa un tensioattivo alla goccia sulla foglia, secondo gli studi?"
+        opzioni: ["Abbassa la tensione superficiale e l'angolo di contatto: la goccia si distende", "Rende la goccia più tonda", "Rende la foglia più cerosa"]
+        giusta: 0
+        perche: "Negli studi i tensioattivi riducono tensione superficiale e angolo di contatto: la goccia si diffonde su un'area maggiore."
+      - domanda: "Mago difende la pianta da funghi e insetti?"
+        opzioni: ["No: è un coadiuvante, si usa insieme ai prodotti che difendono la pianta", "Sì, da solo contro tutti i funghi", "Sì, ma solo contro gli insetti"]
+        giusta: 0
+        perche: "L'etichetta lo definisce coadiuvante per trattamenti fungicidi e insetticidi: aiuta la copertura, non sostituisce i prodotti di difesa."
+      - domanda: "In che ordine si prepara la botte secondo l'etichetta di Mago?"
+        opzioni: ["Acqua a 3/4, agitazione, Mago, poi gli altri prodotti, poi il volume finale", "Prima gli altri prodotti, poi Mago, senza agitazione", "Mago da solo e poi l'acqua"]
+        giusta: 0
+        perche: "L'etichetta scrive di riempire la botte con circa 3/4 di acqua, mantenere una buona agitazione, aggiungere Mago e in seguito gli altri prodotti, quindi portare al volume finale."
+      - domanda: "Gli studi citati misurano Mago?"
+        opzioni: ["No: usano altri coadiuvanti e spiegano il meccanismo", "Sì, solo Mago", "Sì, e provano che dimezza ogni dose"]
+        giusta: 0
+        perche: "Gli studi citati usano organosilicone, oli e altri tensioattivi: servono a capire come funziona un coadiuvante, non misurano Mago."
