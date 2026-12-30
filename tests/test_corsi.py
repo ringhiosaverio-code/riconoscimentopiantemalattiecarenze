@@ -180,7 +180,7 @@ def test_app_ha_la_scheda_corsi():
     app = (APP / "app.js").read_text(encoding="utf-8")
     sw = (ROOT / "sw.js").read_text(encoding="utf-8")
     assert 'id="t-corsi"' in html and 'id="tab-corsi"' in html and "app/corsi.js" in html
-    assert "repeat(7,1fr)" in html
+    assert "repeat(4,1fr)" in html  # quattro voci in basso
     assert "'corsi'" in app and "Corsi.registra" in app and "corsi.json" in app
     assert "./app/corsi.js" in sw and "./app/data/corsi.json" in sw
     assert "renderScheda" in app and "VISTA_NOME" in app

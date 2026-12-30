@@ -57,11 +57,9 @@ label>select,label>input{margin-top:4px;font-weight:400}
 video,img.preview{width:100%;max-height:360px;object-fit:cover;border-radius:12px;background:#000;display:block;margin-top:8px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .row>*{flex:1}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(7,1fr);background:var(--nav);border-top:1px solid var(--line);padding:4px max(4px,env(safe-area-inset-left)) calc(4px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px rgba(0,30,60,.08)}
-.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;color:var(--muted);border:0;border-radius:12px;padding:6px 0 4px;min-height:56px;font-size:.7rem;min-width:0;font-weight:600;position:relative}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(4,1fr);background:var(--nav);border-top:1px solid var(--line);padding:4px max(4px,env(safe-area-inset-left)) calc(4px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px rgba(0,30,60,.08)}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;color:var(--muted);border:0;border-radius:12px;padding:6px 0 4px;min-height:58px;font-size:.78rem;min-width:0;font-weight:650;position:relative}
 .tabs button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media (max-width:400px){.tabs button{font-size:.6rem;letter-spacing:-.01em}}
-@media (max-width:340px){.tabs button{font-size:.55rem}}
 .tabs button[aria-selected="true"]{color:var(--head)}
 .tabs button[aria-selected="true"]::before{content:"";position:absolute;top:-4px;left:22%;right:22%;height:4px;border-radius:0 0 4px 4px;background:var(--green)}
 .tabs button[aria-selected="true"] .ic{stroke-width:2.4}
@@ -172,46 +170,48 @@ details.lez ul.testo li{margin:3px 0}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .topbar{background:#0f2747}:root:not([data-theme="light"]) .steps li::before,:root:not([data-theme="light"]) .num{background:var(--green);color:#0b1422}:root:not([data-theme="light"]) .pick-card{border-color:var(--green)}}
 :root[data-theme="dark"] .topbar{background:#0f2747}:root[data-theme="dark"] .steps li::before,:root[data-theme="dark"] .num{background:var(--green);color:#0b1422}:root[data-theme="dark"] .pick-card{border-color:var(--green)}
 </style>
-<link rel="stylesheet" href="app/aspetto.css?v=20261230b">
+<link rel="stylesheet" href="app/aspetto.css?v=20261230c">
 </head>
 <body>
 <header class="topbar">
 <div class="in">
 <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 14-14 0 8-5 14-14 14z"/><path d="M5 19l8-8"/></svg></div>
-<div><h1>PlantCare</h1><p>Coltura, malattie e insetti dalla foto</p></div>
+<h1>PlantCare</h1>
 </div>
 </header>
 
 <nav class="tabs" role="tablist" aria-label="Sezioni dell'app">
 <button type="button" role="tab" id="t-reader" aria-selected="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Diagnosi</span></button>
-<button type="button" role="tab" id="t-consigli" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-9 6-14 14-14 0 8-5 14-14 14z"/><path d="M5 19l8-8"/></svg><span>Consigli</span></button>
-<button type="button" role="tab" id="t-calendario" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Calendario</span></button>
-<button type="button" role="tab" id="t-tank" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span>Botte</span></button>
-<button type="button" role="tab" id="t-quiz" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.7"/><path d="M12 17.3v.01"/></svg><span>Quiz</span></button>
-<button type="button" role="tab" id="t-corsi" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5C5.7 5.3 9 5.3 12 7c3-1.7 6.3-1.7 9-.5V19c-2.7-1.2-6-1.2-9 .5-3-1.7-6.3-1.7-9-.5z"/><path d="M12 7v12.5"/></svg><span>Corsi</span></button>
+<button type="button" role="tab" id="g-difesa" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.2c0 4.4-2.9 7.9-7 9.8-4.1-1.9-7-5.4-7-9.8V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg><span>Difesa</span></button>
+<button type="button" role="tab" id="g-impara" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5C5.7 5.3 9 5.3 12 7c3-1.7 6.3-1.7 9-.5V19c-2.7-1.2-6-1.2-9 .5-3-1.7-6.3-1.7-9-.5z"/><path d="M12 7v12.5"/></svg><span>Impara</span></button>
 <button type="button" role="tab" id="t-info" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span>Info</span></button>
 </nav>
 
 <main>
+<nav class="sub" id="sub-difesa" role="tablist" aria-label="Difesa" hidden><button type="button" role="tab" id="t-consigli" aria-selected="false">Consigli</button><button type="button" role="tab" id="t-calendario" aria-selected="false">Calendario</button><button type="button" role="tab" id="t-tank" aria-selected="false">Botte</button></nav>
+<nav class="sub" id="sub-impara" role="tablist" aria-label="Impara" hidden><button type="button" role="tab" id="t-corsi" aria-selected="false">Corsi e lezioni</button><button type="button" role="tab" id="t-quiz" aria-selected="false">Quiz</button></nav>
 <div id="tab-reader">
 <section class="card">
-<h2>Fotografa la parte malata</h2>
-<p class="muted intro">Foglia, frutto o fusto, da vicino e con luce naturale. Il modello gira nel telefono: la foto non lascia il telefono.</p>
+<h2>Fotografa la pianta</h2>
+<p class="muted intro">La parte colpita, da vicino e con luce naturale. La foto resta nel telefono.</p>
 <label class="btn big" for="file-cam" id="btn-cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Scatta una foto</label>
 <input id="file-cam" class="vh" type="file" accept="image/*" capture="environment">
 <label class="btn secondary" for="file" id="btn-gal" style="margin-top:10px"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M5 18l5-5 3 3 2-2 4 4"/></svg>Scegli dalla galleria</label>
 <input id="file" class="vh" type="file" accept="image/*" multiple>
-<p class="muted small">Dalla galleria puoi scegliere più foto della stessa pianta insieme (fino a 6: foglia, rovescio, frutto, ramo, pianta intera): si analizzano tutte e si uniscono.</p>
-<div class="grid2">
-<label for="crop">Coltura <span class="muted">facoltativa</span><select id="crop"><option value="">La riconosce il lettore</option></select></label>
-<label for="organ">Parte colpita <span class="muted">facoltativa</span><select id="organ"><option value="">Non indicata</option></select></label>
-</div>
-<p class="hint">Se indichi la coltura, le malattie si cercano solo tra le sue: meno errori.</p>
-<p class="muted small" id="crop-memo" hidden></p>
-<p class="muted" id="cam-status"></p>
+<p class="muted small">Dalla galleria puoi scegliere fino a 6 foto della stessa pianta: si analizzano insieme.</p>
+<p class="muted small" id="cam-status"></p>
 <div id="preview"></div>
 <div class="progress" id="prog" hidden><span></span></div>
 <p class="muted small" id="model-status">Il modello (circa 480 MB) si scarica alla prima analisi, poi resta nel telefono.</p>
+<details class="more" id="opz">
+<summary>Coltura e parte colpita <span class="muted" id="opz-sel">(facoltativo)</span></summary>
+<div class="grid2">
+<label for="crop">Coltura<select id="crop"><option value="">La riconosce il lettore</option></select></label>
+<label for="organ">Parte colpita<select id="organ"><option value="">Non indicata</option></select></label>
+</div>
+<p class="hint">Se indichi la coltura, le malattie si cercano solo tra le sue: meno errori.</p>
+</details>
+<p class="muted small" id="crop-memo" hidden></p>
 <details class="more">
 <summary>Come fotografare</summary>
 <ul>
@@ -227,7 +227,7 @@ details.lez ul.testo li{margin:3px 0}
 </ul>
 </details>
 <details class="more">
-<summary>Fotocamera dentro l'app</summary>
+<summary>Fotocamera dell'app e uso senza rete</summary>
 <video id="video" autoplay playsinline muted hidden></video>
 <canvas id="canvas" hidden></canvas>
 <div class="row">
@@ -235,10 +235,7 @@ details.lez ul.testo li{margin:3px 0}
 <button type="button" id="cam-shot" disabled>Scatta e analizza</button>
 </div>
 <div class="row"><button type="button" class="secondary" id="cam-stop" disabled>Spegni fotocamera</button></div>
-</details>
-<details class="more">
-<summary>Usarla nei campi senza rete</summary>
-<p class="muted">Aprila una volta con la rete, poi aggiungila alla schermata Home (Safari: Condividi → «Aggiungi alla schermata Home»; Chrome: menu → «Installa app»). Pagina, dati e modello restano nel telefono.</p>
+<p class="muted">Per i campi senza rete: aprila una volta con la rete, poi aggiungila alla schermata Home (Safari: Condividi → «Aggiungi alla schermata Home»; Chrome: menu → «Installa app»). Pagina, dati e modello restano nel telefono.</p>
 </details>
 <p class="muted small">Supporto alla decisione: non sostituisce la diagnosi di un tecnico abilitato.</p>
 </section>
@@ -248,7 +245,7 @@ details.lez ul.testo li{margin:3px 0}
 <div id="tab-consigli" hidden>
 <section class="card">
 <h2>Consigli di difesa</h2>
-<p class="muted intro">Quattro scelte e la ricetta è pronta: i prodotti Gowan registrati in ordine di preferenza, con dosi per ettolitro e per ettaro. Regole e fonti sono scritte in ogni consiglio.</p>
+<p class="muted intro">Quattro scelte e la ricetta è pronta: prodotti Gowan in ordine di preferenza, con dosi per ettolitro e per ettaro.</p>
 <p class="muted small" id="cs-status">Caricamento del catalogo Gowan…</p>
 <ol class="steps">
 <li><label for="cs-crop"><strong>Coltura</strong></label><select id="cs-crop" disabled></select></li>
@@ -256,8 +253,8 @@ details.lez ul.testo li{margin:3px 0}
 <li><label for="cs-phase"><strong>Fase della coltura</strong></label><select id="cs-phase" disabled></select></li>
 <li><label for="cs-sit"><strong>Situazione in campo</strong></label><select id="cs-sit" disabled></select></li>
 </ol>
-<details>
-<summary>Altre condizioni (facoltative)</summary>
+<details class="more">
+<summary>Altre condizioni <span class="muted">(facoltative)</span></summary>
 <div class="row">
 <label>Coltivazione<select id="cs-amb"><option value="campo">Pieno campo</option><option value="serra">Serra o coltura protetta</option></select></label>
 <label>Giorni alla raccolta<input id="cs-days" type="number" min="0" step="1" inputmode="numeric"></label>
@@ -269,13 +266,16 @@ details.lez ul.testo li{margin:3px 0}
 <label for="cs-goal" style="margin-top:8px">Nutrizione e biostimolanti</label>
 <select id="cs-goal"><option value="">Proposte per la fase</option><option value="stress">Dopo uno stress (caldo, freddo, siccità, grandine)</option><option value="ripresa">Ripresa vegetativa</option><option value="allegagione">Allegagione</option><option value="accrescimento">Pezzatura dei frutti</option><option value="cracking">Spaccatura dei frutti (cracking)</option><option value="carenza_ferro">Carenza di ferro (clorosi ferrica)</option></select>
 </details>
-<h3 style="margin-top:12px">Superficie da trattare</h3>
+<details class="more">
+<summary>Superficie e botte <span class="muted">(per le quantità)</span></summary>
 <div class="row">
 <label>Ettari<input id="cs-ha" type="number" min="0" step="any" inputmode="decimal"></label>
 <label>Acqua per ettaro (l/ha)<input id="cs-water" type="number" min="1" step="1" inputmode="decimal"></label>
 <label>Botte (litri) <span class="muted">facolt.</span><input id="cs-tank" type="number" min="1" step="1" inputmode="decimal"></label>
 </div>
+</details>
 <div class="row"><button type="button" id="cs-go" disabled>Prepara la ricetta</button></div>
+<details class="more"><summary>Fonti e aggiornamento dei dati</summary><p class="muted small" id="cs-fonti"></p></details>
 </section>
 <div id="cs-out" aria-live="polite"></div>
 </div>
@@ -283,7 +283,7 @@ details.lez ul.testo li{margin:3px 0}
 <div id="tab-calendario" hidden>
 <section class="card">
 <h2>Calendario dei trattamenti</h2>
-<p class="muted intro">Le date dei trattamenti per coltura e problema, nel rispetto di etichette, Disciplinare della Calabria, tempi di carenza e rame massimo. L'etichetta prevale sempre.</p>
+<p class="muted intro">Le date dei trattamenti, con etichette, Disciplinare della Calabria, tempi di carenza e rame massimo rispettati. L'etichetta prevale sempre.</p>
 <p class="muted small" id="kl-status">Caricamento del catalogo…</p>
 <div class="row">
 <label>Per cosa<select id="kl-kind"><option value="difesa">Malattia o parassita</option><option value="carenza">Carenza nutrizionale</option></select></label>
@@ -295,10 +295,6 @@ details.lez ul.testo li{margin:3px 0}
 <label>Fase all'inizio<select id="kl-phase" disabled></select></label>
 <label>Situazione<select id="kl-sit" disabled></select></label>
 </div>
-<div class="row">
-<label>Coltivazione<select id="kl-amb"><option value="campo">Pieno campo</option><option value="serra">Serra o coltura protetta</option></select></label>
-<label>Rischio di attacchi<select id="kl-press"><option value="media">Media</option><option value="alta">Alta (annata piovosa, attacchi in zona): intervalli più stretti</option><option value="bassa">Bassa (annata asciutta): intervalli più larghi</option></select></label>
-</div>
 </div>
 <div id="kl-carenza" hidden>
 <div class="row">
@@ -308,12 +304,16 @@ details.lez ul.testo li{margin:3px 0}
 </div>
 <div class="row">
 <label>Primo trattamento<input id="kl-start" type="date"></label>
-<label>Piena fioritura <span class="muted">facolt.</span><input id="kl-flower" type="date"></label>
 <label>Raccolta prevista<input id="kl-harvest" type="date"></label>
 </div>
-<details id="kl-more">
-<summary>Prodotti e altre condizioni (facoltative)</summary>
-<p class="muted">Lascia tutto senza segno per la scelta automatica, oppure segna i prodotti (principi attivi) che vuoi usare.</p>
+<details id="kl-more" class="more">
+<summary>Altre condizioni e prodotti <span class="muted">(facoltative)</span></summary>
+<div class="row">
+<label>Coltivazione<select id="kl-amb"><option value="campo">Pieno campo</option><option value="serra">Serra o coltura protetta</option></select></label>
+<label>Rischio di attacchi<select id="kl-press"><option value="media">Media</option><option value="alta">Alta (annata piovosa, attacchi in zona): intervalli più stretti</option><option value="bassa">Bassa (annata asciutta): intervalli più larghi</option></select></label>
+</div>
+<label>Piena fioritura <span class="muted">facoltativa</span><input id="kl-flower" type="date"></label>
+<p class="muted">Prodotti: lascia tutto senza segno per la scelta automatica, oppure segna i principi attivi che vuoi usare.</p>
 <div id="kl-prods"></div>
 <label class="check"><input type="checkbox" id="kl-disc" checked> <span>Rispetta il Disciplinare di produzione integrata della Calabria</span></label>
 <label class="check"><input type="checkbox" id="kl-bio"> <span>Produzione biologica</span></label>
@@ -331,7 +331,7 @@ details.lez ul.testo li{margin:3px 0}
 <div id="tab-quiz" hidden>
 <section class="card">
 <h2>Quiz: riconosci dalla foto</h2>
-<p class="muted intro">Una foto e cinque risposte, una sola giusta: le sbagliate sono quelle che si confondono di più con la giusta. Le foto già viste tornano solo dopo tutte le altre.</p>
+<p class="muted intro">Una foto, cinque risposte, una sola giusta: le sbagliate sono quelle che più si confondono con la giusta.</p>
 <label for="q-cat"><strong>Categoria</strong></label>
 <select id="q-cat"><option value="any">Tutte (Sud Italia e Calabria in primo piano)</option><option value="cal">Solo Sud Italia e Calabria: colture, insetti e malattie del Disciplinare calabrese</option><option value="plant">Colture</option><option value="disease">Malattie e danni</option><option value="deficiency">Carenze</option><option value="pest">Insetti e acari</option><option value="organ">Frutti e altre parti della pianta</option></select>
 <div class="row"><button type="button" id="q-new">Nuova domanda</button></div>
@@ -350,7 +350,7 @@ details.lez ul.testo li{margin:3px 0}
 <nav class="salta" id="co-salta" aria-label="Vai a"><button type="button" data-vai="co-schemi">Video-lezioni</button><button type="button" data-vai="co-lista">Tutti i corsi</button><button type="button" data-vai="co-cons">Consigliati</button></nav>
 <section class="card" id="co-cons">
 <h2>Corsi di riconoscimento</h2>
-<p class="muted intro">Lezioni brevi con le foto del quiz: colture, malattie, insetti e acari, carenze. I corsi consigliati vengono dalle risposte sbagliate del quiz; i progressi restano solo su questo telefono.</p>
+<p class="muted intro">Lezioni brevi con le foto del quiz. I corsi consigliati vengono dalle tue risposte sbagliate; i progressi restano su questo telefono.</p>
 <div id="co-top" aria-live="polite"></div>
 </section>
 <section class="card" id="co-schemi"></section>
@@ -362,8 +362,8 @@ details.lez ul.testo li{margin:3px 0}
 <div id="tab-tank" hidden>
 <section class="card">
 <h2>Prepara la botte</h2>
-<p class="muted intro">Tre passi: la botte, i prodotti (dal catalogo Gowan o scritti dall'etichetta), il calcolo. L'app dice quanto prodotto mettere, in che ordine e con quali attenzioni.</p>
-<div class="warn" id="tk-legal"></div>
+<p class="muted intro">Tre passi: la botte, i prodotti, il calcolo. L'app dice quanto prodotto mettere, in che ordine e con quali attenzioni.</p>
+<details class="more avviso"><summary>Avvertenza sull'uso dei prodotti</summary><p class="muted" id="tk-legal"></p></details>
 <h3><span class="num">1</span>La botte</h3>
 <div class="row">
 <label>Capienza della botte (litri)<input id="tk-vol" type="number" min="1" step="1" inputmode="decimal"></label>
@@ -409,6 +409,6 @@ details.lez ul.testo li{margin:3px 0}
 <script src="app/lezioni_scene_principi.js?v=20261230e"></script>
 <script src="app/lezioni.js?v=20261230c"></script>
 <script src="app/condividi.js?v=20261230a"></script>
-<script src="app/app.js?v=20261230a"></script>
+<script src="app/app.js?v=20261230b"></script>
 </body>
 </html>

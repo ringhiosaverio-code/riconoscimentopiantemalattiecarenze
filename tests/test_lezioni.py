@@ -417,7 +417,7 @@ def test_la_scheda_corsi_ha_gli_schemi_animati():
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     app = (APP / "app.js").read_text(encoding="utf-8")
     sw = (ROOT / "sw.js").read_text(encoding="utf-8")
-    assert "repeat(7,1fr)" in html  # sempre 7 schede: gli schemi stanno dentro «Corsi»
+    assert "repeat(4,1fr)" in html  # quattro voci in basso: gli schemi stanno dentro «Corsi», sotto «Impara»
     extra = ("lezioni_scene_pezzi.js", "lezioni_scene_piante.js", "lezioni_scene_malattie.js", "lezioni_scene_insetti.js", "lezioni_scene_rame.js", "lezioni_scene_principi.js")
     for pezzo in ('id="co-schemi"', 'id="co-lezione"', "app/lezioni.css", "app/lezioni_scene.js", "app/lezioni.js") + tuple("app/" + e for e in extra):
         assert pezzo in html, pezzo

@@ -13,10 +13,9 @@ h1,h2,h3{text-wrap:balance}
 p,li{text-wrap:pretty}
 
 /* testata */
-.topbar{background:linear-gradient(135deg,#00234a 0%,#003468 48%,#0b5aa6 130%);padding:calc(12px + env(safe-area-inset-top)) 16px 18px;border-radius:0 0 26px 26px;box-shadow:0 14px 26px -18px rgba(0,30,60,.75);margin-bottom:6px}
-.topbar .logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(150deg,#93d466,#6eb43f);box-shadow:0 4px 10px -3px rgba(0,0,0,.4),0 1px 0 rgba(255,255,255,.35) inset}
-.topbar h1{font-size:1.28rem;font-weight:760;letter-spacing:.005em}
-.topbar p{opacity:.88}
+.topbar{background:linear-gradient(135deg,#00234a 0%,#003468 48%,#0b5aa6 130%);padding:calc(8px + env(safe-area-inset-top)) 16px 10px;border-radius:0 0 20px 20px;box-shadow:0 12px 22px -18px rgba(0,30,60,.75)}
+.topbar .logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(150deg,#93d466,#6eb43f);box-shadow:0 4px 10px -3px rgba(0,0,0,.4),0 1px 0 rgba(255,255,255,.35) inset}
+.topbar h1{font-size:1.22rem;font-weight:760;letter-spacing:.005em}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .topbar{background:linear-gradient(135deg,#091a31 0%,#0f2747 55%,#17375f 130%)}}
 :root[data-theme="dark"] .topbar{background:linear-gradient(135deg,#091a31 0%,#0f2747 55%,#17375f 130%)}
 main{padding-top:10px}
@@ -49,7 +48,7 @@ details[open]>summary::before{transform:rotate(45deg)}
 .tabs{background:var(--glass);-webkit-backdrop-filter:saturate(1.5) blur(18px);backdrop-filter:saturate(1.5) blur(18px);border-top-color:color-mix(in srgb,var(--line) 85%,transparent);box-shadow:0 -10px 26px -16px rgba(0,30,60,.4)}
 .tabs button{isolation:isolate;transition:color .2s,transform .12s var(--ease);-webkit-tap-highlight-color:transparent}
 .tabs button[aria-selected="true"]::before{display:none}
-.tabs button::after{content:"";position:absolute;z-index:-1;top:3px;left:50%;width:54px;height:31px;margin-left:-27px;border-radius:16px;background:var(--green);opacity:0;transform:scale(.55);transition:opacity .22s,transform .3s var(--ease)}
+.tabs button::after{content:"";position:absolute;z-index:-1;top:4px;left:50%;width:64px;height:32px;margin-left:-32px;border-radius:16px;background:var(--green);opacity:0;transform:scale(.55);transition:opacity .22s,transform .3s var(--ease)}
 .tabs button[aria-selected="true"]::after{opacity:.27;transform:scale(1)}
 .tabs button .ic{transition:transform .25s var(--ease)}
 .tabs button[aria-selected="true"] .ic{transform:translateY(-1px) scale(1.07)}
@@ -60,7 +59,7 @@ details[open]>summary::before{transform:rotate(45deg)}
 main>div[id^="tab-"]:not([hidden]),#co-corso:not([hidden]),#co-lezione:not([hidden]){animation:entra .26s var(--ease) backwards}
 
 /* salti rapidi in cima alla scheda Corsi */
-.salta{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;margin:6px -16px 0;padding:8px 16px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);scrollbar-width:none}
+.salta{display:flex;gap:8px;overflow-x:auto;margin:6px -16px 0;padding:8px 16px;scrollbar-width:none}
 .salta::-webkit-scrollbar{display:none}
 .salta button{flex:0 0 auto;min-height:38px;padding:6px 14px;border-radius:20px;background:var(--card);color:var(--head);border:1.5px solid var(--line);font-size:.9rem;font-weight:650;box-shadow:none}
 .salta button:active{background:var(--tint)}
@@ -92,4 +91,41 @@ main>div[id^="tab-"]:not([hidden]),#co-corso:not([hidden]),#co-lezione:not([hidd
   @media (max-width:430px){.row>label:has(>#kl-kind,>#kl-crop,>#kl-phase,>#kl-sit){flex-basis:100%}}
 }
 label[for="kl-adv"]{margin-top:10px}
-@media (min-width:600px){.salta{border-radius:0 0 16px 16px;box-shadow:var(--shadow)}}
+
+
+/* due livelli di navigazione: in basso quattro voci (Diagnosi, Difesa, Impara, Info); dentro Difesa e Impara un selettore
+   a segmenti che resta in cima mentre si scorre */
+.sub{position:sticky;top:8px;z-index:6;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin:10px 0 2px;padding:4px;border-radius:18px;background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border:1px solid color-mix(in srgb,var(--line) 85%,transparent);box-shadow:var(--shadow)}
+.sub button{min-width:0;min-height:44px;padding:8px 6px;border-radius:14px;background:transparent;color:var(--muted);border:0;font-size:.95rem;font-weight:650;transition:background-color .2s,color .2s,transform .12s var(--ease);-webkit-tap-highlight-color:transparent}
+.sub button[aria-selected="true"]{background:var(--accent);color:var(--accent-fg);box-shadow:0 2px 8px -2px rgba(0,30,60,.45)}
+.sub button:not([aria-selected="true"]):active{background:var(--tint);transform:scale(.97)}
+@media (prefers-reduced-motion: reduce){.sub button:not([aria-selected="true"]):active{transform:none}}
+
+/* pagina del risultato: prima l'esito e cosa fare, poi le azioni; il resto si apre a richiesta */
+.verdetto{border-left-width:0;border-top:6px solid var(--green);padding:14px 16px 12px;border-radius:var(--r-s)}
+.verdetto.malato{border-top-color:var(--ko)}
+.verdetto.dubbio{border-top-color:#e0a100}
+.v-tag{font-size:.78rem;letter-spacing:.02em;padding:3px 12px}
+.v-cosa{font-size:1.2rem;font-weight:650;line-height:1.35;margin:10px 0 8px}
+.v-fare{margin:8px 0 12px;padding:10px 12px;border-radius:12px;background:var(--tint)}
+.azioni{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 4px}
+.azioni .pieno,.azioni .larga{grid-column:1/-1}
+.azioni button{min-height:50px}
+details.v-perche{margin-top:10px;border-top:1px solid var(--line);padding-top:2px;font-size:.95rem}
+details.v-perche>summary{font-weight:650}
+details.tecnici>summary,details.scheda>summary{font-weight:650}
+details.tecnici .reader:first-of-type{border-top:0;margin-top:4px}
+details.migliora{margin-top:10px;border-top:1px solid var(--line);padding-top:2px}
+details.migliora>summary,details.lab-d>summary,details.norme>summary{font-weight:650}
+details.migliora>summary .muted{font-weight:400;font-size:.85rem}
+details.migliora .anam{margin-top:10px}
+details.norme{margin:12px 0 4px;border-top:1px solid var(--line);padding-top:2px}
+#dif-blocco{margin-top:6px}
+/* collegamenti alle video-lezioni vicino alla diagnosi: pastiglie, non righe di testo */
+.lz-vai-p{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px;font-size:0}
+.lz-vai-p a{font-size:.9rem;font-weight:650;text-decoration:none;display:inline-block;padding:7px 14px;border-radius:20px;background:var(--tint);border:1.5px solid color-mix(in srgb,var(--green) 70%,transparent);color:var(--head)}
+.lz-vai-p a:active{transform:scale(.97)}
+/* risposte Sì/No e simili: una riga sola, non un pulsante a tutta larghezza per risposta */
+.anam .opts{display:flex;flex-wrap:wrap;gap:8px}
+.anam .opts button{flex:1 1 96px;min-height:46px;text-align:center}
+details.altre-dom{margin-top:8px}

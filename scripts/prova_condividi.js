@@ -21,7 +21,7 @@ const ok = (c, m) => { console.log((c ? '  ok   ' : '  MALE ') + m); if (!c) pro
   await p.goto('http://localhost:' + srv.address().port + '/');
   for (const id of lez) {
     console.log('== lezione ' + id);
-    await p.click('#t-corsi'); await p.waitForSelector('#co-schemi .lz-item', { state: 'attached' });
+    await p.click('#g-impara'); await p.click('#t-corsi'); await p.waitForSelector('#co-schemi .lz-item', { state: 'attached' });
     await p.evaluate(() => document.querySelectorAll('#lz-gruppi details').forEach(d => { d.open = true; }));
     await p.click('#co-schemi .lz-item[data-lz="' + id + '"]'); await p.waitForSelector('#lz-anim svg');
     ok(await p.$('#lz-invia .lz-invia') !== null, 'riquadro «Invia al cliente» presente');
