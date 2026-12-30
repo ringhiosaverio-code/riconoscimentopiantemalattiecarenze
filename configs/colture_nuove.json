@@ -1,5 +1,5 @@
 {
- "nota": "Ortaggi, legumi e altre colture che il lettore della coltura non conosceva (giro BI, 30/12/2026). 'taxa' sono i nomi di iNaturalist da cui si scaricano le foto aperte; 'gruppo' serve a portare le malattie e gli insetti delle colture dello stesso gruppo anche alle colture nuove (scripts/colture_nuove_ospiti.py). Giro BJ (30/12/2026): cinque colture in più (girasole, erba medica, sulla, rabarbaro, agretti); cedro, lime e pomelo provati e scartati (vedi 'scartate').",
+ "nota": "Ortaggi, legumi e altre colture che il lettore della coltura non conosceva (giro BI, 30/12/2026). 'taxa' sono i nomi di iNaturalist da cui si scaricano le foto aperte; 'gruppo' serve a portare le malattie e gli insetti delle colture dello stesso gruppo anche alle colture nuove (scripts/colture_nuove_ospiti.py). Giro BJ (30/12/2026): cinque colture in più (girasole, erba medica, sulla, rabarbaro, agretti); cedro, lime e pomelo provati e scartati (vedi 'scartate'). Giro BK (30/12/2026): altre 39 colture con molte foto aperte su iNaturalist (frutta e arbusti, aromatiche e verdure, foraggere e colture da campo).",
  "colture": [
   {
    "label": "brassica_oleracea_botrytis",
@@ -577,6 +577,513 @@
    "etichette": [
     "Agretti o Barba di frate"
    ]
+  },
+  {
+   "label": "morus_spp",
+   "nome": "Gelso",
+   "scientifico": "Morus spp.",
+   "famiglia": "Moraceae",
+   "gruppo": "frutta",
+   "taxa": [
+    "Morus alba",
+    "Morus nigra"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "arbutus_unedo",
+   "nome": "Corbezzolo",
+   "scientifico": "Arbutus unedo",
+   "famiglia": "Ericaceae",
+   "gruppo": "frutta",
+   "taxa": [
+    "Arbutus unedo"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "capparis_spinosa",
+   "nome": "Cappero",
+   "scientifico": "Capparis spinosa",
+   "famiglia": "Capparaceae",
+   "gruppo": "frutta",
+   "taxa": [
+    "Capparis spinosa"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "phoenix_dactylifera",
+   "nome": "Dattero",
+   "scientifico": "Phoenix dactylifera",
+   "famiglia": "Arecaceae",
+   "gruppo": "frutta",
+   "taxa": [
+    "Phoenix dactylifera"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "cydonia_oblonga",
+   "nome": "Cotogno",
+   "scientifico": "Cydonia oblonga",
+   "famiglia": "Rosaceae",
+   "gruppo": "frutta",
+   "taxa": [
+    "Cydonia oblonga"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Cotogno"
+   ]
+  },
+  {
+   "label": "ziziphus_jujuba",
+   "nome": "Giuggiolo",
+   "scientifico": "Ziziphus jujuba",
+   "famiglia": "Rhamnaceae",
+   "gruppo": "frutta",
+   "taxa": [
+    "Ziziphus jujuba"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "sambucus_nigra",
+   "nome": "Sambuco",
+   "scientifico": "Sambucus nigra",
+   "famiglia": "Adoxaceae",
+   "gruppo": "frutta",
+   "taxa": [
+    "Sambucus nigra"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Sambuco comune (ornamentale)"
+   ]
+  },
+  {
+   "label": "myrtus_communis",
+   "nome": "Mirto",
+   "scientifico": "Myrtus communis",
+   "famiglia": "Myrtaceae",
+   "gruppo": "frutta",
+   "taxa": [
+    "Myrtus communis"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "mespilus_germanica",
+   "nome": "Nespolo comune",
+   "scientifico": "Mespilus germanica",
+   "famiglia": "Rosaceae",
+   "gruppo": "frutta",
+   "taxa": [
+    "Mespilus germanica"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "prunus_cerasus",
+   "nome": "Amarena e visciola",
+   "scientifico": "Prunus cerasus",
+   "famiglia": "Rosaceae",
+   "gruppo": "frutta",
+   "taxa": [
+    "Prunus cerasus"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "pinus_pinea",
+   "nome": "Pino domestico",
+   "scientifico": "Pinus pinea",
+   "famiglia": "Pinaceae",
+   "gruppo": "frutta",
+   "taxa": [
+    "Pinus pinea"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Pino da pinoli"
+   ]
+  },
+  {
+   "label": "ribes_spp",
+   "nome": "Ribes",
+   "scientifico": "Ribes spp.",
+   "famiglia": "Grossulariaceae",
+   "gruppo": "frutta",
+   "taxa": [
+    "Ribes rubrum",
+    "Ribes nigrum",
+    "Ribes uva-crispa"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Ribes nero",
+    "Ribes rosso",
+    "Uva spina"
+   ]
+  },
+  {
+   "label": "lycium_barbarum",
+   "nome": "Goji",
+   "scientifico": "Lycium barbarum",
+   "famiglia": "Solanaceae",
+   "gruppo": "frutta",
+   "taxa": [
+    "Lycium barbarum"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "psidium_guajava",
+   "nome": "Guava",
+   "scientifico": "Psidium guajava",
+   "famiglia": "Myrtaceae",
+   "gruppo": "frutta",
+   "taxa": [
+    "Psidium guajava"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "rubus_spp",
+   "nome": "Mora e rovo",
+   "scientifico": "Rubus spp.",
+   "famiglia": "Rosaceae",
+   "gruppo": "frutta",
+   "taxa": [
+    "Rubus ulmifolius",
+    "Rubus fruticosus"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Rovo o mora"
+   ]
+  },
+  {
+   "label": "sorbus_domestica",
+   "nome": "Sorbo domestico",
+   "scientifico": "Sorbus domestica",
+   "famiglia": "Rosaceae",
+   "gruppo": "frutta",
+   "taxa": [
+    "Sorbus domestica"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "coriandrum_sativum",
+   "nome": "Coriandolo",
+   "scientifico": "Coriandrum sativum",
+   "famiglia": "Apiaceae",
+   "gruppo": "ombrellifere",
+   "taxa": [
+    "Coriandrum sativum"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "anethum_graveolens",
+   "nome": "Aneto",
+   "scientifico": "Anethum graveolens",
+   "famiglia": "Apiaceae",
+   "gruppo": "ombrellifere",
+   "taxa": [
+    "Anethum graveolens"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "melissa_officinalis",
+   "nome": "Melissa",
+   "scientifico": "Melissa officinalis",
+   "famiglia": "Lamiaceae",
+   "gruppo": "lamiacee",
+   "taxa": [
+    "Melissa officinalis"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Melissa"
+   ]
+  },
+  {
+   "label": "lavandula_spp",
+   "nome": "Lavanda",
+   "scientifico": "Lavandula spp.",
+   "famiglia": "Lamiaceae",
+   "gruppo": "lamiacee",
+   "taxa": [
+    "Lavandula"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "borago_officinalis",
+   "nome": "Borragine",
+   "scientifico": "Borago officinalis",
+   "famiglia": "Boraginaceae",
+   "gruppo": "orticole",
+   "taxa": [
+    "Borago officinalis"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "rumex_acetosa",
+   "nome": "Acetosa",
+   "scientifico": "Rumex acetosa",
+   "famiglia": "Polygonaceae",
+   "gruppo": "poligonacee",
+   "taxa": [
+    "Rumex acetosa"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "armoracia_rusticana",
+   "nome": "Rafano",
+   "scientifico": "Armoracia rusticana",
+   "famiglia": "Brassicaceae",
+   "gruppo": "crucifere",
+   "taxa": [
+    "Armoracia rusticana"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Rafano"
+   ]
+  },
+  {
+   "label": "portulaca_oleracea",
+   "nome": "Portulaca",
+   "scientifico": "Portulaca oleracea",
+   "famiglia": "Portulacaceae",
+   "gruppo": "orticole",
+   "taxa": [
+    "Portulaca oleracea"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Portulaca o Erba porcellana"
+   ]
+  },
+  {
+   "label": "artemisia_dracunculus",
+   "nome": "Dragoncello",
+   "scientifico": "Artemisia dracunculus",
+   "famiglia": "Asteraceae",
+   "gruppo": "composite",
+   "taxa": [
+    "Artemisia dracunculus"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Dragoncello"
+   ]
+  },
+  {
+   "label": "nasturtium_officinale",
+   "nome": "Crescione d'acqua",
+   "scientifico": "Nasturtium officinale",
+   "famiglia": "Brassicaceae",
+   "gruppo": "crucifere",
+   "taxa": [
+    "Nasturtium officinale"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Crescione"
+   ]
+  },
+  {
+   "label": "physalis_peruviana",
+   "nome": "Physalis",
+   "scientifico": "Physalis peruviana",
+   "famiglia": "Solanaceae",
+   "gruppo": "orticole",
+   "taxa": [
+    "Physalis peruviana"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "matricaria_chamomilla",
+   "nome": "Camomilla",
+   "scientifico": "Matricaria chamomilla",
+   "famiglia": "Asteraceae",
+   "gruppo": "composite",
+   "taxa": [
+    "Matricaria chamomilla"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "lagenaria_siceraria",
+   "nome": "Zucca lunga (cucuzza)",
+   "scientifico": "Lagenaria siceraria",
+   "famiglia": "Cucurbitaceae",
+   "gruppo": "cucurbitacee",
+   "taxa": [
+    "Lagenaria siceraria"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "trifolium_spp",
+   "nome": "Trifoglio",
+   "scientifico": "Trifolium spp.",
+   "famiglia": "Fabaceae",
+   "gruppo": "leguminose",
+   "taxa": [
+    "Trifolium pratense",
+    "Trifolium repens",
+    "Trifolium incarnatum"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "vicia_sativa",
+   "nome": "Veccia",
+   "scientifico": "Vicia sativa",
+   "famiglia": "Fabaceae",
+   "gruppo": "leguminose",
+   "taxa": [
+    "Vicia sativa"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "onobrychis_viciifolia",
+   "nome": "Lupinella",
+   "scientifico": "Onobrychis viciifolia",
+   "famiglia": "Fabaceae",
+   "gruppo": "leguminose",
+   "taxa": [
+    "Onobrychis viciifolia"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "lolium_spp",
+   "nome": "Loglio",
+   "scientifico": "Lolium spp.",
+   "famiglia": "Poaceae",
+   "gruppo": "cereali",
+   "taxa": [
+    "Lolium perenne",
+    "Lolium multiflorum"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Loglio o Loietto o Loiessa o Loglio italico"
+   ]
+  },
+  {
+   "label": "nicotiana_tabacum",
+   "nome": "Tabacco",
+   "scientifico": "Nicotiana tabacum",
+   "famiglia": "Solanaceae",
+   "gruppo": "orticole",
+   "taxa": [
+    "Nicotiana tabacum"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Tabacco"
+   ]
+  },
+  {
+   "label": "linum_usitatissimum",
+   "nome": "Lino",
+   "scientifico": "Linum usitatissimum",
+   "famiglia": "Linaceae",
+   "gruppo": "orticole",
+   "taxa": [
+    "Linum usitatissimum"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Lino"
+   ]
+  },
+  {
+   "label": "humulus_lupulus",
+   "nome": "Luppolo",
+   "scientifico": "Humulus lupulus",
+   "famiglia": "Cannabaceae",
+   "gruppo": "orticole",
+   "taxa": [
+    "Humulus lupulus"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "panicum_miliaceum",
+   "nome": "Miglio",
+   "scientifico": "Panicum miliaceum",
+   "famiglia": "Poaceae",
+   "gruppo": "cereali",
+   "taxa": [
+    "Panicum miliaceum"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Miglio"
+   ]
+  },
+  {
+   "label": "sinapis_alba",
+   "nome": "Senape",
+   "scientifico": "Sinapis alba",
+   "famiglia": "Brassicaceae",
+   "gruppo": "crucifere",
+   "taxa": [
+    "Sinapis alba"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Senape"
+   ]
+  },
+  {
+   "label": "glycyrrhiza_glabra",
+   "nome": "Liquirizia",
+   "scientifico": "Glycyrrhiza glabra",
+   "famiglia": "Fabaceae",
+   "gruppo": "leguminose",
+   "taxa": [
+    "Glycyrrhiza glabra"
+   ],
+   "sezioni": [],
+   "etichette": []
   }
  ],
  "negativi_nota": "Colture che il lettore della coltura già conosce ma di cui su questa macchina non ci sono foto (giro AC): servono al lettore supplementare come esempi di 'coltura già nell'app', perché una foto di pisello o di melone non venga presa per una coltura nuova. Il pistacchio è già nel modello: le foto qui sono nuove (le foto già usate dal modello sono escluse) e servono sia come banco di prova pulito sia come esempi per il lettore supplementare.",
@@ -669,7 +1176,7 @@
   }
  ],
  "scartate": {
-  "nota": "Agrumi minori provati nel giro BJ e non pubblicati: con le foto aperte di iNaturalist il lettore li riconosce solo in 15-41% dei casi (cedro 41%, lime 15%, pomelo 27% sulle foto di prova) e sulle foto vere di agrumi (banco di campo, mai usato per addestrare) cambia 6 risposte su 133 verso lime, pomelo o alloro. Bergamotto: la ricerca per nome su iNaturalist non trova un taxon. Cicerchia: solo 47 osservazioni aperte (111 foto).",
+  "nota": "Agrumi minori provati nel giro BJ e non pubblicati: con le foto aperte di iNaturalist il lettore li riconosce solo in 15-41% dei casi (cedro 41%, lime 15%, pomelo 27% sulle foto di prova) e sulle foto vere di agrumi (banco di campo, mai usato per addestrare) cambia 6 risposte su 133 verso lime, pomelo o alloro. Bergamotto: la ricerca per nome su iNaturalist non trova un taxon. Cicerchia: solo 47 osservazioni aperte (111 foto). Colza (Brassica napus), provata nel giro BK: 21 foto su 30 di prova giuste per il lettore e 19 su 30 nella risposta dell'app (70% e 63%, sotto il minimo del 75%): 7 foto su 30 sono lette come cime di rapa (Brassica rapa) e 2 come broccolo; non pubblicata.",
   "colture": [
    {
     "label": "citrus_medica",
@@ -715,6 +1222,20 @@
     ],
     "etichette": [
      "Pompelmo"
+    ]
+   },
+   {
+    "label": "brassica_napus",
+    "nome": "Colza",
+    "scientifico": "Brassica napus",
+    "famiglia": "Brassicaceae",
+    "gruppo": "crucifere",
+    "taxa": [
+     "Brassica napus"
+    ],
+    "sezioni": [],
+    "etichette": [
+     "Colza"
     ]
    }
   ]

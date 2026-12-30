@@ -437,6 +437,11 @@ def main() -> None:
         org = label_map.get("da_considerare_organi") or {}
         readers["disease"]["da_considerare"] = {k: [{"name": tax.diseases[v]["common"], "card": kb.disease_card(v), "organi": org.get(v)} for v in vs if v in tax.diseases]
                                                 for k, vs in (label_map.get("da_considerare") or {}).items()}
+    for h, sp in (load_yaml(ROOT / "configs" / "spinte_classi.yaml") or {}).items():  # spinte a priori su singole classi
+        if h in readers:
+            etichette = {c["label"] for c in readers[h]["classes"]}
+            assert set(sp) <= etichette, f"spinte di classi assenti dal lettore {h}: {sorted(set(sp) - etichette)}"
+            readers[h]["spinte"] = {k: float(v) for k, v in sp.items()}
     missing = [lbl for (h, lbl) in reg_of if h in readers and lbl not in {c["label"] for c in readers[h]["classes"]}]
     if missing:
         print(f"attenzione: classi di configs/lab_requirements.yaml assenti dai lettori: {missing}")

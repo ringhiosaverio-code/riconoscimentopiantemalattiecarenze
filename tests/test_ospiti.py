@@ -90,7 +90,13 @@ CASI_NUOVE = [("broccoli_black_rot", "brassica_oleracea_capitata"), ("broccoli_a
               ("cucurbit_downy_mildew", "cucurbita_maxima_moschata"), ("bw:peronospora_destructor", "allium_porrum"),
               ("danno:afidi", "daucus_carota_sativus"), ("danno:ragnatele_acari", "ocimum_basilicum"),
               ("inat:sclerotinia_sclerotiorum", "apium_graveolens"), ("agml_tom2024:alternaria-d", "petroselinum_crispum"),
-              ("phytophthora:colletto", "juglans_regia"), ("inat:uromyces_appendiculatus", "vigna_unguiculata")]
+              ("phytophthora:colletto", "juglans_regia"), ("inat:uromyces_appendiculatus", "vigna_unguiculata"),
+              # giro BK
+              ("apple_scab", "cydonia_oblonga"), ("apple_scab", "mespilus_germanica"), ("cherry_leaf_spot", "prunus_cerasus"),
+              ("inat:erysiphe_pisi", "vicia_sativa"), ("inat:erysiphe_pisi", "glycyrrhiza_glabra"), ("inat:botrytis_cinerea", "rubus_spp"),
+              ("inat:botrytis_cinerea", "ribes_spp"), ("danno:afidi", "sambucus_nigra"), ("inat:sclerotinia_sclerotiorum", "trifolium_spp"),
+              ("danno:ragnatele_acari", "lavandula_spp"), ("tomato_late_blight", "physalis_peruviana"),
+              ("danno:cocciniglie", "phoenix_dactylifera"), ("danno:afidi", "pinus_pinea")]
 
 
 @pytest.mark.parametrize("classe,coltura", CASI_NUOVE)
@@ -125,4 +131,9 @@ def test_ogni_coltura_nuova_ha_trattamenti_o_nessun_dato():
     """Le colture nuove entrano in difesa.json solo se hanno sezioni del Disciplinare o nomi Gowan: nessun elenco vuoto per errore."""
     for c in NUOVE:
         secs, gcrops = df.CROPS[c]
-        assert secs or gcrops or c in ("lupinus_albus", "vigna_unguiculata", "helianthus_tuberosus", "hedysarum_coronarium", "rheum_rhabarbarum"), c  # senza etichette Gowan né Disciplinare
+        assert secs or gcrops or c in ("lupinus_albus", "vigna_unguiculata", "helianthus_tuberosus", "hedysarum_coronarium", "rheum_rhabarbarum",
+                          "morus_spp", "arbutus_unedo", "capparis_spinosa", "phoenix_dactylifera", "ziziphus_jujuba", "myrtus_communis",
+                          "mespilus_germanica", "prunus_cerasus", "lycium_barbarum", "psidium_guajava", "sorbus_domestica",
+                          "coriandrum_sativum", "anethum_graveolens", "lavandula_spp", "borago_officinalis", "rumex_acetosa",
+                          "physalis_peruviana", "matricaria_chamomilla", "lagenaria_siceraria", "trifolium_spp", "vicia_sativa",
+                          "onobrychis_viciifolia", "humulus_lupulus", "glycyrrhiza_glabra"), c  # senza etichette Gowan né Disciplinare

@@ -1,6 +1,6 @@
 /* Colture aggiunte dopo il modello (cavoli, bietola, carota, legumi, noce...): lettore supplementare.
    Il modello pubblicato conosce 56 colture e non si cambia (sono 494 MB da riscaricare). Per le colture nuove c'è un
-   lettore lineare, piccolissimo (app/data/colture_nuove.json, circa 80 KB), che guarda l'impronta BioCLIP 2 della foto:
+   lettore lineare, piccolissimo (app/data/colture_nuove.json, circa 160 KB), che guarda l'impronta BioCLIP 2 della foto:
    la stessa che il modello calcola già per le specie dal nome, quindi non costa tempo in più.
    Il lettore sceglie fra tutte le colture, vecchie e nuove. Se la foto sembra una coltura nuova con probabilità G,
    le colture del modello valgono (1 - G) del loro peso e le nuove prendono la quota del lettore.

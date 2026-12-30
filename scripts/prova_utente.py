@@ -57,6 +57,14 @@ def probabilita(v):
     return v
 
 
+def spingi(p, classi, spinte):
+    """Come Domande.spingi (app/domande.js): la probabilità della classe si moltiplica per exp(spinta) e si rinormalizza."""
+    if not spinte:
+        return p
+    q = p * np.array([np.exp(spinte.get(c, 0.0)) for c in classi])
+    return q / q.sum()
+
+
 def valuta(modello, readers_path, casi):
     import onnxruntime as ort
     readers = json.load(open(readers_path, encoding="utf-8"))
@@ -79,7 +87,7 @@ def valuta(modello, readers_path, casi):
             attese = [attese] if isinstance(attese, str) else attese
             cl = [x["label"] for x in readers[head]["classes"]]
             nm = {x["label"]: x.get("name", x["label"]) for x in readers[head]["classes"]}
-            p = probabilita(out[head])
+            p = spingi(probabilita(out[head]), cl, readers[head].get("spinte"))  # spinte a priori di readers.json, come nell'app
             top = [(cl[i], float(p[i])) for i in np.argsort(-p)[:3]]
             giusta = top[0][0] in attese
             presenti = [a for a in attese if a in cl]

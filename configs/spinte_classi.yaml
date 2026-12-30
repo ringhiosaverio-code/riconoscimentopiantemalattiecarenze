@@ -1,0 +1,7 @@
+# Spinte a priori sul logaritmo di singole classi dei lettori (app/domande.js, spingi; scritte in app/data/readers.json da
+# scripts/build_web.py). La probabilità della classe si moltiplica per exp(spinta) e si rinormalizza: come aggiungere la
+# spinta al suo logit. Valori scelti sulle foto di validazione (docs/miglioramento.md §71), senza riaddestrare i lettori.
+disease:
+  # La fumaggine era la classe più sottostimata: le piante sane del Sud avevano una spinta "sana" (§43) e le foto di
+  # fumaggine di campo sono poche. Sulla validazione la precisione cresce fino a 1,25 e resta uguale fino a 2,5; si prende 2.
+  "agml_lemon:Sooty Mould": 2.0

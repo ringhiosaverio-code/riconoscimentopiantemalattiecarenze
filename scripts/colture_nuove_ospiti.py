@@ -8,6 +8,10 @@ non scarti le malattie che le colpiscono davvero, ereditano gli ospiti per paren
     mosche bianche, cimici, virus del mosaico del cetriolo...) valgono per tutte le ortive e i legumi nuovi;
   - per il noce: avversità del pistacchio (come noce, frutto secco con gli stessi parassiti del legno) e quelle di
     almeno 5 famiglie di colture arboree.
+  - giro BK: aromatiche e ombrellifere dal finocchio, crucifere dai cavoli, solanacee dal pomodoro e dalla patata, leguminose
+    foraggere dai legumi, loglio dai cereali, amarena dal ciliegio, cotogno, nespolo e sorbo dal melo e dal pero, gelso dal fico,
+    guava e mirto dalla feijoa, rovo dalle malattie del lampone, liquirizia dai legumi; palma da dattero e pino domestico non ereditano dalle regole generali: solo i danni visibili su qualunque pianta
+    (cocciniglie, ragnetti; afidi sul pino), elencati in DANNI_PALMA_PINO.
 Le malattie con un solo ospite proprio di un'altra famiglia (oidio del melo, ruggine del frumento...) non cambiano.
 
 Uso: PYTHONPATH=src python scripts/colture_nuove_ospiti.py [--prova]
@@ -54,6 +58,28 @@ EREDITA = {
     # giro BJ: leguminose foraggere come le leguminose del giro BI
     "medicago_sativa": (["phaseolus_vulgaris", "pisum_sativum", "vicia_faba"], 2),
     "hedysarum_coronarium": (["phaseolus_vulgaris", "pisum_sativum", "vicia_faba"], 2),
+    # giro BK: per parentela con le colture del modello
+    "coriandrum_sativum": (["foeniculum_vulgare"], 1),
+    "anethum_graveolens": (["foeniculum_vulgare"], 1),
+    "sinapis_alba": (["brassica_oleracea_italica", "eruca_vesicaria"], 1),
+    "armoracia_rusticana": (["brassica_oleracea_italica", "eruca_vesicaria"], 1),
+    "nasturtium_officinale": (["brassica_oleracea_italica", "eruca_vesicaria"], 1),
+    "physalis_peruviana": (["solanum_lycopersicum", "solanum_melongena", "solanum_tuberosum", "capsicum_annuum"], 2),
+    "nicotiana_tabacum": (["solanum_lycopersicum", "solanum_melongena", "solanum_tuberosum", "capsicum_annuum"], 2),
+    "lagenaria_siceraria": (["cucurbita_pepo"], 1),
+    "trifolium_spp": (["phaseolus_vulgaris", "pisum_sativum", "vicia_faba"], 2),
+    "vicia_sativa": (["phaseolus_vulgaris", "pisum_sativum", "vicia_faba"], 2),
+    "onobrychis_viciifolia": (["phaseolus_vulgaris", "pisum_sativum", "vicia_faba"], 2),
+    "lolium_spp": (["triticum_aestivum", "triticum_durum"], 1),
+    "prunus_cerasus": (["prunus_avium"], 1),
+    "cydonia_oblonga": (["malus_domestica", "pyrus_communis"], 1),
+    "mespilus_germanica": (["malus_domestica", "pyrus_communis"], 1),
+    "sorbus_domestica": (["malus_domestica", "pyrus_communis"], 1),
+    "morus_spp": (["ficus_carica"], 1),
+    "psidium_guajava": (["acca_sellowiana"], 1),
+    "myrtus_communis": (["acca_sellowiana"], 1),
+    "rubus_spp": (["altro:lampone"], 1),
+    "glycyrrhiza_glabra": (["phaseolus_vulgaris", "pisum_sativum", "vicia_faba"], 2),
 }
 # classi con ospiti segnati "altro:..." perché la coltura non c'era: ora hanno la coltura vera
 SOSTITUZIONI = {
@@ -65,7 +91,14 @@ SOSTITUZIONI = {
     "inat:uromyces_appendiculatus": ["vigna_unguiculata"],
     "inat:uromyces_viciae_fabae": ["lens_culinaris"],
 }
-LEGNOSE_NUOVE = {"juglans_regia", "laurus_nobilis"}  # alberi e arbusti: seguono le avversità delle colture arboree
+LEGNOSE_NUOVE = {"juglans_regia", "laurus_nobilis",  # alberi e arbusti: seguono le avversità delle colture arboree
+                 "morus_spp", "arbutus_unedo", "capparis_spinosa", "cydonia_oblonga", "ziziphus_jujuba", "sambucus_nigra",
+                 "myrtus_communis", "mespilus_germanica", "prunus_cerasus", "ribes_spp", "lycium_barbarum", "psidium_guajava",
+                 "rubus_spp", "sorbus_domestica"}
+# palma e pino non sono né ortive né latifoglie da frutto: non seguono le regole generali, solo i danni degli insetti e degli acari
+SENZA_REGOLE_GENERALI = {"phoenix_dactylifera", "pinus_pinea"}
+DANNI_PALMA_PINO = {"danno:cocciniglie": ["phoenix_dactylifera", "pinus_pinea"], "danno:ragnatele_acari": ["phoenix_dactylifera", "pinus_pinea"],
+                    "danno:afidi": ["pinus_pinea"]}
 PLACEHOLDER_SOSTITUITI = {"altro:leguminose", "altro:bietola"}
 
 
@@ -75,7 +108,7 @@ def calcola(readers: dict, nuove: list[dict]) -> dict[str, list[str]]:
     famiglia = {c["label"]: c.get("family") for c in readers["plant"]["classes"]}
     famiglia.update(FAMIGLIA_ALTRO)
     cereali_nuovi = sorted(c["label"] for c in nuove if c.get("famiglia") == "Poaceae")
-    ortive_nuove = sorted(c["label"] for c in nuove if c["label"] not in LEGNOSE_NUOVE and c.get("famiglia") != "Poaceae")
+    ortive_nuove = sorted(c["label"] for c in nuove if c["label"] not in LEGNOSE_NUOVE | SENZA_REGOLE_GENERALI and c.get("famiglia") != "Poaceae")
     legnose_vecchie = {k for k in famiglia if k not in ERBACEE and k not in ARBOREE_ESCLUSE and not k.startswith("altro:")}
     out: dict[str, list[str]] = {}
     for c in readers["disease"]["classes"]:
@@ -92,6 +125,7 @@ def calcola(readers: dict, nuove: list[dict]) -> dict[str, list[str]]:
         legn = [x for x in ospiti if x in legnose_vecchie]
         if len({famiglia.get(x) for x in legn}) >= 5:
             aggiunte.update(LEGNOSE_NUOVE)
+        aggiunte.update(DANNI_PALMA_PINO.get(c["label"], []))
         for nuova, (donatori, quanti) in EREDITA.items():
             if sum(d in ospiti for d in donatori) >= quanti:
                 aggiunte.add(nuova)

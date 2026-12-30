@@ -195,7 +195,23 @@
     return best;
   }
 
-  var api = { incerto: incerto, secondaCausa: secondaCausa, domandaRiquadri: domandaRiquadri,
+  // spinte a priori su singole classi (readers.json: <lettore>.spinte = {etichetta: spinta}): la probabilità della classe si
+  // moltiplica per exp(spinta) e si rinormalizza, come aggiungere la spinta al suo logit. Serve per le classi che il lettore
+  // sottostima (la fumaggine): la spinta si sceglie sulla validazione e si controlla sulle prove (docs/miglioramento.md §71).
+  function spingi(spinte, etichette, p) {
+    if (!spinte) return p;
+    var q = Array.prototype.slice.call(p), tot = 0, cambiata = false, i;
+    for (i = 0; i < q.length; i++) {
+      var s = spinte[etichette[i]];
+      if (s) { q[i] *= Math.exp(s); cambiata = true; }
+      tot += q[i];
+    }
+    if (!cambiata || !(tot > 0)) return p;
+    for (i = 0; i < q.length; i++) q[i] /= tot;
+    return q;
+  }
+
+  var api = { spingi: spingi, incerto: incerto, secondaCausa: secondaCausa, domandaRiquadri: domandaRiquadri,
               domandaInsettiRiquadri: domandaInsettiRiquadri, domandaDecisiva: domandaDecisiva, domandaColtura: domandaColtura,
               applicaColtura: applicaColtura, indizioMelata: indizioMelata, applicaMelata: applicaMelata,
               applicaTrasferimenti: applicaTrasferimenti, colturaEMalattia: colturaEMalattia };

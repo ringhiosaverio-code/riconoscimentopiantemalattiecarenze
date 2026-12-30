@@ -748,6 +748,9 @@
       }, Promise.resolve()).then(function () {
         var res = {};
         Object.keys(somme).forEach(function (hd) { res[hd] = Array.prototype.slice.call(somme[hd]); });
+        // classi che il lettore delle malattie sottostima (la fumaggine): spinta a priori scelta sulla validazione (readers.json, docs §71)
+        if (res.disease && window.Domande && DATA.readers.disease.spinte)
+          res.disease = Domande.spingi(DATA.readers.disease.spinte, DATA.readers.disease.classes.map(function (c) { return c.label; }), res.disease);
         res.nViste = viste.length;
         if (window.ColtureNuove) ColtureNuove.estendi(res);  // colture aggiunte dopo il modello, dall'impronta BioCLIP 2
         res.mini = miniatura(source, w, h);

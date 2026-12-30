@@ -2676,6 +2676,163 @@ nessuna delle cinque ha prodotti, come per 25 delle 42 colture aggiunte: nel ris
 Gli agrumi minori restano non riconosciuti: se la foto è di cedro, lime o pomelo l'app scrive limone o arancio (o «non determinabile»); per i trattamenti vale la sezione AGRUMI del Disciplinare,
 scegliendo dal menu limone o arancio.
 
+## 71. Giro BG: la fumaggine letta meglio con una spinta sulla classe, senza cambiare il modello (30/12/2026)
+
+**Problema.** Il modello pubblicato (v33) riconosce la fumaggine poco: sulle foto di prova della fonte `fumaggine` (foto di campo su agrumi) 6 su 12 (50%),
+su quelle di `fumaggine_altre` (foto di iNaturalist su piante diverse dagli agrumi, famiglia Capnodiaceae) 17 su 25 (68%), e sul banco dei casi (`scripts/prova_utente.py`: 13 foto di fumaggine sugli agrumi,
+13 di cocciniglie, 10 di mine del carciofo) 24 foto su 36. Nelle foto sbagliate la prima risposta era «pianta sana», un'altra malattia degli agrumi o un insetto.
+
+**Strada 1: riaddestrare i lettori con più foto (non pubblicata).** 349 foto verificate di iNaturalist (`configs/verificate_BG.json`, fonte `fumaggine_altre`) più quelle già in addestramento (471 foto di fumaggine in tutto);
+lettori delle malattie aggiornati come nel giro AN (`scripts/aggiorna_pubblicati.py aggiorna`, 20 epoche, i lettori vecchi come maestri sulle foto già note, etichetta vera sulle foto nuove),
+poi mescolati con i pesi pubblicati in proporzione diversa (0,3 = quasi quelli vecchi; 1,0 = tutti aggiornati). Misure sulle foto di prova (l'aggiornamento usa anche le foto del giro BH, quindi il guadagno su «nuove» non è tutto della fumaggine):
+
+| mescola | prova | nuove | falsi allarmi | fumaggine | fumaggine altre | Sud (inat_sud / inat_med) | agrumi (banco) | casi (banco) |
+|---|---|---|---|---|---|---|---|---|
+| pubblicato | 89,2 | 90,1 | 54 | 50,0 | 68,0 | 93,0 / 90,4 | 106/117 | 24/36 |
+| 0,3 | 89,4 | 91,8 | 55 | 75,0 | 84,0 | 92,7 / 90,4 | 105/117 | 26/36 |
+| 0,5 | 89,4 | 92,1 | 59 | 83,3 | 92,0 | 92,0 / 89,7 | 102/117 | 27/36 |
+| 0,7 | 89,5 | 92,7 | 59 | 91,7 | 96,0 | 91,6 / 90,1 | 101/117 | 28/36 |
+| 1,0 | 89,3 | 92,5 | 65 | 100 | 96,0 | 90,9 / 88,7 | 101/117 | 29/36 |
+
+La fumaggine migliora molto, ma più i lettori cambiano più chiamano malate le piante sane: i falsi allarmi sulle piante sane salgono da 54 a 65, le prove di campo del Sud perdono 2,1 e 1,7 punti
+(oltre il limite di 1 punto) e sul banco degli agrumi si perdono 5 foto su 117 (foglie sane di agrumi lette come greening, fumaggine o minatrice). Con mescola 0,3 la perdita è piccola ma il guadagno sulla fumaggine anche.
+**Non pubblicata.**
+
+**Strada 2: una spinta sulla classe (pubblicata).** I lettori sottostimano la fumaggine: le foglie con la patina nera sono poche nell'addestramento e la «spinta sana» per coltura (§26 e §42) spinge nella direzione opposta.
+La probabilità della classe si moltiplica per exp(s) e si rinormalizza (come aggiungere s al suo logit, `Domande.spingi` in `app/domande.js`); il valore sta in `configs/spinte_classi.yaml` e arriva
+in `app/data/readers.json` (`disease.spinte`, scritto da `scripts/build_web.py`). Nessun peso del modello cambia, nessun file da riscaricare oltre ai dati dell'app.
+Misure sul modello pubblicato (prova = foto di campo di tutte le fonti, test; validazione = tutte le foto di validazione):
+
+| spinta s | validazione: giuste / perse | prova | falsi allarmi | fumaggine | fumaggine altre | agrumi | casi | ECE |
+|---|---|---|---|---|---|---|---|---|
+| 0 (pubblicato) | 87,69 / 63 | 89,17 | 54 | 50,0 | 68,0 | 106/117 | 24/36 | 2,64 |
+| 1,0 | 87,93 / 61 | 89,30 | 54 | 66,7 | 76,0 | 106/117 | 26/36 | 2,48 |
+| 1,5 | 87,99 / 61 | 89,40 | 54 | 83,3 | 80,0 | 106/117 | 26/36 | 2,49 |
+| **2,0** | **87,99 / 61** | **89,36** | **54** | **83,3** | **80,0** | **106/117** | **27/36** | **2,38** |
+| 3,0 | 87,90 / 61 | 89,43 | 54 | 100 | 88,0 | 105/117 | 28/36 | 2,25 |
+
+Sulla validazione la precisione cresce fino a 1,25 e resta uguale (87,99-88,05) fino a 2,5; da 3 in poi i falsi allarmi sulla validazione salgono (19 → 20 con 3, 23 con 4) e le foto già ritrovate scendono. Si è scelto **2** (a metà del tratto piatto),
+il valore più alto che non toglie nulla da nessuna prova. Nota onesta: i risultati di prova di tutti i valori provati sono stati visti, ma la scelta si è fatta sulla validazione; il parametro è uno solo.
+Con 2: la fumaggine giusta passa da 6 a 10 foto su 12 e da 17 a 20 su 25; i casi da 24 a 27 su 36 (le 3 foto recuperate sono fumaggine sugli agrumi, nessuna foto peggiora: probabilità 0,10-0,35, quindi spesso «incerta», e l'app chiede foto da vicino);
+falsi allarmi, malattie date per sane (36 → 35), Sud, PlantDoc, olivo (39/39), vite (75/80) e pomodoro (29/30) invariati. Verificato con il modello intero e `readers.json` (come il browser):
+`scripts/prova_utente.py` dà 27/36 contro 24/36 del pubblicato, nessuna foto in meno.
+
+**Provato insieme (non pubblicato).** Lettori aggiornati con mescola 0,3 più spinta 1,5 o 2,5: fumaggine 91,7% e 88,0% (con 2,5: 100% e 96,0%), casi 28/36, ma sul banco degli agrumi 104/117 (−2) e un modello nuovo da scaricare per tutti;
+con mescola 0,5 e spinta 2,5 i casi sono 30/36 ma i falsi allarmi 60 e gli agrumi 101/117. Il guadagno rispetto alla sola spinta è di 1-3 foto di prova, dentro il rumore, e costa foglie sane lette come malate.
+
+**Una spinta adattata a ogni classe (non adottata).** Se una spinta aiuta la fumaggine, ne servirebbe una per ognuna delle 202 classi? Prova: una spinta per classe adattata sulle 5.166 foto di validazione,
+con una penalità λ che la tiene vicina a zero, misurata a 5 gruppi sulla stessa validazione (i gruppi sono a sorte: foto dello stesso autore possono finire in gruppi diversi, quindi la stima è un po' ottimista).
+Precisione 88,62% senza spinte; 88,87% con λ = 10⁻⁴ (log-verosimiglianza negativa 0,4586 → 0,4182), 88,91% con 10⁻³, 88,66% con 10⁻², 88,58% con 3·10⁻², 88,62% con 0,1.
+Il guadagno massimo è di 0,3 punti, dentro il rumore: **non adottata**. Conviene una spinta alla volta, scelta dove l'errore è noto e misurabile (come la fumaggine, +33 punti su 12 foto e +3 foto su 36 nel banco dei casi, senza perdere nulla altrove).
+
+**Dove si applica.** Alla lettura della foto intera (anche con più foto insieme, che si uniscono dopo). La lettura a riquadri ha soglie proprie e resta com'era; il secondo parere (Pl@ntDINO) lavora sulle probabilità già spinte.
+
+**Limiti.** Poche foto: 12 + 25 di prova per la fumaggine e 13 sul banco dei casi: sono stime, non garanzie. Con cocciniglie dominanti le 13 foto del banco non cambiano risposta (la fumaggine è la conseguenza dell'insetto: catena insetto → melata → fumaggine, §32). Su foglie con macchie nere di altre malattie (alternaria, cercospora) la spinta può far salire la fumaggine tra le prime tre risposte: nelle prove di campo non si è visto un peggioramento,
+ma resta da rimisurare quando arrivano foto di campo nuove (le foto dell'utente non entrano mai nell'addestramento né nei banchi). Le soglie delle «ipotesi» (insiemi di malattie plausibili, `app/data/hypotheses.json`) non sono state ricalcolate: la spinta cambia solo la probabilità della fumaggine, che compare un po' più spesso tra le ipotesi.
+
+## 72. Giro BK: 39 colture in più nel lettore supplementare (30/12/2026)
+
+Richiesta dell'utente: «aggiungi anche le altre colture che hanno molte foto». Stesso metodo dei giri BI e BJ (sezioni 69 e 70): un lettore lineare sopra l'impronta BioCLIP 2 che il modello
+calcola già, nessun modello nuovo da scaricare.
+
+**Scelta.** Ho contato su iNaturalist le osservazioni «di ricerca» con licenza aperta (CC0, CC BY, CC BY-NC) delle colture e piante coltivate o raccolte in Italia che il lettore non conosceva
+(frutta e arbusti, aromatiche e verdure, foraggere e colture da campo): 43 candidate con abbastanza foto per averne 300 di almeno 100 autori (da 538 osservazioni aperte per la zucca lunga a oltre 400.000 per il trifoglio).
+Restano fuori, per scelta: piante ornamentali o non coltivate (rosa canina, agave, aloe, calendula), cotone e canna da zucchero (non si coltivano in Calabria) e le specie con poche osservazioni aperte
+(zafferano 17, quinoa 40, anice 1, cumino 1, levistico 197, lepidio 149, litchi 253, zenzero 218). Sesamo (1.319), corniolo (11.549), pitaya (2.940), cartamo (594), senape bruna (415) e tè (622) hanno foto a sufficienza
+ma sono colture poco diffuse da noi: si aggiungono con lo stesso metodo se servono.
+
+**Quattro candidate non pubblicate.** *Colza* (*Brassica napus*): sulle foto di prova il lettore da solo ne riconosce 21 su 30 (70%) e la risposta intera dell'app 19 su 30 (63%), sotto il minimo del 75%:
+7 foto su 30 sono lette come cime di rapa (*Brassica rapa*, la stessa pianta quando fiorisce) e 2 come broccolo. Registrata in `configs/colture_nuove.json`, chiave `scartate`; le sue foto non stanno nell'elenco in git.
+*Lampone*, *mirtillo* e *soia*: le avevo scaricate (300 foto ciascuna, 89-96% giuste sulle foto di prova) prima di accorgermi che il modello le conosce già (classi `altro:lampone`, `altro:mirtillo`, `altro:soia`, da PlantDoc):
+due classi per la stessa coltura avrebbero dato due voci «Lampone» nel menu. Tolte prima della pubblicazione (nessuna traccia nei dati dell'app e nell'elenco in git).
+
+**Le 39 colture pubblicate** (11.700 foto di 4.332 autori: CC BY-NC 9.881, CC BY 1.335, CC0 484; divisione per autore: 9.470 addestramento, 1.178 validazione, 1.052 prova; elenco con autore, licenza e indirizzo in
+`data/elenchi/foto_colture_nuove.csv.gz`, ora 24.256 foto in 93 classi). Le foto stanno nella memoria condivisa (`/dev/shm`) e si riscaricano dall'elenco (`scripts/import_colture_nuove.py --riscarica`).
+Il lettore passa da 42 a 81 colture nuove (137 classi in tutto con le 56 del modello, 157 KB in `app/data/colture_nuove.json`; accordo dopo la quantizzazione a 8 bit 99,86%).
+Spinta e modo di unione scelti sulla validazione con la stessa regola del giro BI (nuove giuste più alte con perdita sulle colture del modello non oltre 0,6 punti): mix, spinta fissa 0,5 più 2 volte la sicurezza del modello,
+l2 10⁻⁴ (nuove giuste 92,2% e 0,46 punti persi in validazione).
+
+| Coltura | Foto (addestr./valid./prova) | Autori | Lettore da solo | Risposta intera dell'app |
+|---|---|---|---|---|
+| Gelso | 241/23/36 | 150 | 33/36 (92%) | 29/36 (81%) |
+| Corbezzolo | 240/27/33 | 139 | 33/33 (100%) | 33/33 (100%) |
+| Cappero | 240/38/22 | 121 | 22/22 (100%) | 22/22 (100%) |
+| Dattero | 254/25/21 | 180 | 19/21 (90%) | 18/21 (86%) |
+| Cotogno | 235/36/29 | 151 | 25/29 (86%) | 23/29 (79%) |
+| Giuggiolo | 245/24/31 | 152 | 30/31 (97%) | 29/31 (94%) |
+| Sambuco | 249/27/24 | 134 | 24/24 (100%) | 24/24 (100%) |
+| Mirto | 246/22/32 | 140 | 32/32 (100%) | 32/32 (100%) |
+| Nespolo comune | 248/27/25 | 178 | 25/25 (100%) | 24/25 (96%) |
+| Amarena e visciola | 259/16/25 | 108 | 23/25 (92%) | 21/25 (84%) |
+| Pino domestico | 228/35/37 | 149 | 37/37 (100%) | 37/37 (100%) |
+| Ribes | 248/37/15 | 138 | 15/15 (100%) | 15/15 (100%) |
+| Goji | 239/44/17 | 121 | 17/17 (100%) | 17/17 (100%) |
+| Guava | 255/17/28 | 172 | 25/28 (89%) | 25/28 (89%) |
+| Mora e rovo | 263/18/19 | 129 | 17/19 (89%) | 18/19 (95%) |
+| Sorbo domestico | 245/15/40 | 119 | 39/40 (98%) | 39/40 (98%) |
+| Coriandolo | 269/11/20 | 167 | 20/20 (100%) | 20/20 (100%) |
+| Aneto | 240/36/24 | 153 | 20/24 (83%) | 20/24 (83%) |
+| Melissa | 239/33/28 | 154 | 28/28 (100%) | 28/28 (100%) |
+| Lavanda | 236/32/32 | 120 | 32/32 (100%) | 32/32 (100%) |
+| Borragine | 248/21/31 | 181 | 31/31 (100%) | 31/31 (100%) |
+| Acetosa | 240/32/28 | 156 | 28/28 (100%) | 28/28 (100%) |
+| Rafano | 256/18/26 | 134 | 24/26 (92%) | 24/26 (92%) |
+| Portulaca | 233/33/34 | 153 | 34/34 (100%) | 34/34 (100%) |
+| Dragoncello | 224/57/19 | 114 | 19/19 (100%) | 19/19 (100%) |
+| Crescione d'acqua | 244/25/31 | 159 | 30/31 (97%) | 30/31 (97%) |
+| Physalis | 221/40/39 | 132 | 35/39 (90%) | 35/39 (90%) |
+| Camomilla | 222/51/27 | 168 | 26/27 (96%) | 26/27 (96%) |
+| Zucca lunga (cucuzza) | 243/26/31 | 154 | 29/31 (94%) | 28/31 (90%) |
+| Trifoglio | 232/28/40 | 152 | 40/40 (100%) | 40/40 (100%) |
+| Veccia | 243/39/18 | 140 | 18/18 (100%) | 18/18 (100%) |
+| Lupinella | 245/36/19 | 152 | 19/19 (100%) | 19/19 (100%) |
+| Loglio | 245/25/30 | 116 | 30/30 (100%) | 29/30 (97%) |
+| Tabacco | 252/29/19 | 160 | 19/19 (100%) | 19/19 (100%) |
+| Lino | 250/23/27 | 140 | 26/27 (96%) | 26/27 (96%) |
+| Luppolo | 225/60/15 | 121 | 15/15 (100%) | 15/15 (100%) |
+| Miglio | 245/35/20 | 133 | 18/20 (90%) | 18/20 (90%) |
+| Senape | 246/25/29 | 141 | 27/29 (93%) | 27/29 (93%) |
+| Liquirizia | 237/32/31 | 100 | 29/31 (94%) | 29/31 (94%) |
+
+Poche foto per classe (15-40 di prova): stime, non garanzie. Le più deboli sulla risposta intera: cotogno 23 su 29 (letto come albicocco 2 volte, limone e cherimoya una), gelso 29 su 36 (vite 3, nocciolo e carrubo una),
+amarena 21 su 25 (sempre ciliegio dolce, 4), aneto 20 su 24 (finocchio 3, anguria 1), palma da dattero 18 su 21 (aglio 2, fico 1).
+
+**Misure sulle foto di prova** (2.064 di colture nuove, di cui 1.052 delle 39 di questo giro, e 2.093 di colture del modello; né il modello né il lettore le hanno viste), risposta intera dell'app:
+
+| | giro BJ (42 colture nuove) | giro BK (81 colture nuove) |
+|---|---|---|
+| colture del modello giuste | 94,36% → 94,08% (−0,28 punti) | 94,41% → 93,98% (−0,43 punti: 9 foto su 2.093, nessuna corretta) |
+| colture nuove giuste | 88,8% (899 su 1.012) | 91,1% (1.881 su 2.064) |
+| ...le 39 di questo giro | | 95,2% (1.001 su 1.052; il solo lettore 96,3%) |
+| ...le 42 dei giri BI e BJ | 88,8% | 87,0% (880 su 1.012; senza le 39 nuove, ricalcolato oggi: 88,7%, 898 su 1.012) |
+| calibrazione (ECE) della risposta intera | 1,44% (colture del modello 1,99%) | 1,67% su tutte le foto di prova (colture del modello 2,06%, nuove 1,81%) |
+| pistacchio come prima risposta (200 foto mai viste) | 95,5% | 95,5% (anche con il lettore supplementare) |
+
+Regole per accettare le classi nuove (sezione «Regole per accettare un nuovo modello»): le colture già presenti perdono 0,43 punti (limite 2; in validazione 0,46), le nuove sono giuste al 91,1% (minimo 75%; la peggiore
+delle 39 è il cotogno con il 79%), calibrazione 1,67% (limite 3%). Le 9 foto rovinate sono una per coltura (cipolla di Tropea, broccolo, castagno, carrubo, arancio, zucchina, lattuga, melo, fagiolo); otto sono ora lette come una coltura aggiunta
+(vigna dell'occhio, cavolo cappuccio, alloro, noce, porro, zucca, sorbo domestico, cavolo nero).
+
+**Costo per le colture di prima.** Le 42 colture dei giri BI e BJ scendono dall'88,7% all'87,0% (−18 foto su 1.012) perché alcune nuove somigliano a loro e la prima risposta del modello, quando è sicura, pesa di più: 15 colture perdono
+qualcosa, la zucca 4 foto (13 → 9 su 30: 20 delle 21 sbagliate sono lette come zucchina), il sedano 2, altre 13 una a testa; la carota ne guadagna una. Restano sotto il 75% cavolo cappuccio 7 su 15 (broccolo 5), cavolo rapa 1 su 4,
+cavolfiore 2 su 3, cavolo nero 21 su 35 (broccolo 9), porro 6 su 11 (cipolla di Tropea 3), spinacio 20 su 28 (lattuga 5), zucca 9 su 30 e orzo 14 su 21 (frumento 5): nel giro BJ erano sotto il 75% tutte tranne lo spinacio (75%).
+Nel menu della coltura si può sempre correggere la risposta a mano.
+
+**Banchi di campo** (foto vere mai usate per addestrare). Cambia la prima risposta della coltura in 3 foto su 133 di agrumi, 0 su 36 (casi), 2 su 58 (olivo) e 2 su 103 (vite). Sono foto dove il modello era già incerto (probabilità 0,12-0,30), tranne una
+di agrumi: il modello scriveva mango con 0,78 e ora scrive alloro con 0,97 (era così anche nel giro BJ). Le altre 6 restano sotto la soglia di 0,5, quindi l'app non scrive il nome della coltura. Nel banco del pomodoro cambiano 11 risposte su 62 e
+per 4 la coltura scritta (0,50-0,60) è l'erba medica: sono foto di insetti su fiori e foglie, senza pianta di pomodoro, come nel giro BJ.
+
+**Prova nel browser** (app e modello veri, Chromium, una foto di prova per ognuna delle 39 colture): nessun errore in console, menu della coltura a 138 voci (56 + 81 + «non so»), prima risposta giusta 38 volte su 39 (la liquirizia è seconda con il 31%,
+dietro il cece con il 36%). Stessa prima risposta del calcolo in Python su 37 foto su 39 (gelso e liquirizia, due foto vicine alla soglia, cambiano con la lettura dell'immagine del browser).
+
+**Difesa e ospiti** (`scripts/colture_nuove_ospiti.py`, stessa regola dei giri BI e BJ). Per parentela: aromatiche e ombrellifere dal finocchio, crucifere dai cavoli e dalla rucola, solanacee (physalis, tabacco) dal pomodoro e dalla patata,
+foraggere (trifoglio, veccia, lupinella) e liquirizia dai legumi, loglio dai cereali, amarena dal ciliegio, cotogno, nespolo comune e sorbo dal melo e dal pero, gelso dal fico, guaiava e mirto dalla feijoa, rovo dal lampone, zucca lunga dalla zucchina;
+le altre latifoglie seguono le avversità degli alberi da frutto. 89 malattie e danni hanno ora colture nuove (dei giri BI, BJ e BK) fra gli ospiti (cotogno, nespolo e sorbo 31, crucifere e solanacee 26, trifoglio e liquirizia 22, amarena 20, gelso 14).
+Palma da dattero e pino domestico non seguono le regole generali delle ortive e dei fruttiferi: ricevono solo i danni che si vedono su qualunque pianta (cocciniglie e ragnetti, afidi sul pino). Prodotti con etichetta: 15 delle 39 colture hanno prodotti Gowan
+o sezioni del Disciplinare (cotogno, sambuco, pino, ribes, rovo, melissa, rafano, portulaca, dragoncello, crescione, loglio, tabacco, lino, miglio, senape); per le altre 24 l'app non inventa nulla e rimanda al Disciplinare.
+
+**Limiti.** Come per i giri BI e BJ: foto di iNaturalist (piante intere, fiori e frutti), non misurato su foglie malate da vicino; quiz e corsi non hanno le colture nuove. Colza e agrumi minori non si riconoscono: la colza si legge come cime di rapa,
+cedro, lime e pomelo come limone o arancio.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:

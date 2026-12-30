@@ -219,3 +219,41 @@ def test_malattia_incerta_o_di_tutte_le_colture_non_smentisce():
 
 def test_quarantena_assente_non_smentisce_la_coltura():
     assert cem(piante(aglio=0.93), [0.0, 0.9, 0.0, 0.1, 0.0], assenti="[false, true, false, false, false]")["tipo"] == "foto"
+
+
+# spinta a priori sulla fumaggine (docs/miglioramento.md §71)
+def test_spinta_moltiplica_la_classe_e_rinormalizza():
+    p = [0.1, 0.2, 0.3, 0.4]
+    q = js(f"Q.spingi({{'b': 2}}, ['a', 'b', 'c', 'd'], {json.dumps(p)})")
+    assert sum(q) == pytest.approx(1.0)
+    # come aggiungere 2 al logit della classe: il rapporto tra le altre non cambia, quello con la classe cresce di exp(2)
+    assert q[0] / q[2] == pytest.approx(p[0] / p[2])
+    assert q[1] / q[2] == pytest.approx(p[1] / p[2] * 7.38905609893065)
+    assert q[1] > p[1] and q[3] < p[3]
+
+
+def test_senza_spinte_o_con_classi_assenti_non_cambia_nulla():
+    p = [0.1, 0.2, 0.3, 0.4]
+    assert js(f"Q.spingi(null, ['a', 'b', 'c', 'd'], {json.dumps(p)})") == p
+    assert js(f"Q.spingi({{'x': 2}}, ['a', 'b', 'c', 'd'], {json.dumps(p)})") == p
+    assert js(f"Q.spingi({{'b': 0}}, ['a', 'b', 'c', 'd'], {json.dumps(p)})") == p
+
+
+def test_spinta_pubblicata_coincide_con_la_configurazione():
+    """readers.json è generato da scripts/build_web.py: la tabella delle spinte viene da configs/spinte_classi.yaml."""
+    import yaml
+    conf = yaml.safe_load(open(APP.parent / "configs" / "spinte_classi.yaml", encoding="utf-8"))
+    R = json.load(open(APP / "data" / "readers.json", encoding="utf-8"))
+    for lettore, spinte in conf.items():
+        etichette = {c["label"] for c in R[lettore]["classes"]}
+        assert set(spinte) <= etichette
+        assert R[lettore]["spinte"] == {k: float(v) for k, v in spinte.items()}
+        assert all(0 < v <= 4 for v in spinte.values())  # spinte più grandi di 4 alzano i falsi allarmi (§71)
+    assert R["disease"]["spinte"]["agml_lemon:Sooty Mould"] == 2.0
+
+
+def test_l_app_applica_la_spinta_alla_lettura_principale():
+    s = (APP / "app.js").read_text(encoding="utf-8")
+    assert "Domande.spingi(DATA.readers.disease.spinte" in s
+    # la lettura a riquadri (soglie proprie) resta senza spinta: le misure valgono per la foto intera
+    assert s.count("Domande.spingi(") == 1
