@@ -132,6 +132,10 @@ def _dati_prodotto(nome, cat, altri):
             usi = [u for u in cat["usi"] if u["p"] == i]
             note = " ".join(cat["note"][u["n"]] for u in usi if u.get("n") is not None)
             return json.dumps(p, ensure_ascii=False) + " " + note + " " + json.dumps([[u.get("ha"), u.get("hl"), u.get("phi"), u.get("n_max")] for u in usi])
+    # concimi Gowan (scheda con composizione, avvertenze e dosi per gruppo di colture)
+    for p in cat.get("nutrizionali", {}).get("prodotti", []):
+        if p["nome"].lower() == nome.lower():
+            return json.dumps(p, ensure_ascii=False)
     for p in altri["agrofarmaci"]:
         if p["nome"].lower() == nome.lower():
             return json.dumps(p, ensure_ascii=False)

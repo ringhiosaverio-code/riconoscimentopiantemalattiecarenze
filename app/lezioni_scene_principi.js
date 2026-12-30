@@ -1645,6 +1645,78 @@
         txt(180, 198, 'azoto applicato spesso: falde ed eutrofizzazione (2024)', 'ts tm'));
     }]);
 
+  // ================================================================ ferro (Sprinfer New, Ferquel, Ferrochelato, Ferro Magnesio)
+  // foglia con clorosi ferrica: lamina gialla con le nervature verdi; se «verde» è vero la metà verso la punta è già rinverdita
+  function fogliaFerro(x, y, w, rot, verde) {
+    var h = w * 0.27, s = H.fogliaTop(0, 0, w, 'fY'), i, px, u;
+    if (verde) {
+      // si divide il contorno della foglia a metà (de Casteljau) e la parte verso la punta si ridisegna in verde
+      var m = function (a, b) { return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }, sp = function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }, sp2 = function (q) { return [q[0], -q[1]]; };
+      var P1 = [w * 0.28, -h], P2c = [w * 0.75, -h], P3c = [w, 0], q0 = m([0, 0], P1), q1 = m(P1, P2c), q2 = m(P2c, P3c), r0 = m(q0, q1), r1 = m(q1, q2), mezzo = m(r0, r1);
+      s += path('M' + sp(mezzo) + ' C' + sp(r1) + ' ' + sp(q2) + ' ' + sp(P3c) + ' C' + sp(sp2(q2)) + ' ' + sp(sp2(r1)) + ' ' + sp(sp2(mezzo)) + 'Z', 'fL') + line(0, 0, N(w * 0.94), 0, 'sL2 w1');
+    }
+    for (i = 1; i <= 4; i++) {
+      px = w * (0.14 + i * 0.17); u = (px + w * 0.09) / w;
+      s += line(N(px), 0, N(px + w * 0.09), N(-0.62 * h * Math.pow(Math.sin(Math.PI * u), 0.75)), 'sL2 w1') + line(N(px), 0, N(px + w * 0.09), N(0.62 * h * Math.pow(Math.sin(Math.PI * u), 0.75)), 'sL2 w1');
+    }
+    return at(x, y, '<g transform="rotate(' + (rot || 0) + ')">' + s + '</g>');
+  }
+  // chelato: la «pinza» che tiene lo ione ferro
+  function pinza(x, y) {
+    return at(x, y, path('M-8,-12 C-24,-8 -24,14 -8,16', 'sP w3 nf') + path('M8,-12 C24,-8 24,14 8,16', 'sP w3 nf') + circ(0, 2, 8, 'fO') + txt(0, 5, 'Fe', 'ts tm'));
+  }
+  var ferro = {
+    quattro: {
+      cap: 'i prodotti Gowan, Mormino e AIFAR con ferro',
+      k: [['Sprinfer New', 'Gowan', 'soluzione di ferro solfato', 'ferro solubile 2,6%'], ['Ferquel', 'AIFAR', 'ferro 6% chelato EDDHA', 'al terreno, terreni calcarei'],
+        ['Ferrochelato', 'AIFAR', 'ferro chelato EDTA', 'per via fogliare'], ['Ferro Magnesio', 'Mormino', 'ferro 10%, in parte EDTA', 'MgO 3%']],
+      s: 'il piano di concimazione si basa sulle analisi (Disciplinare)',
+      s2: 'dosi, epoche e modo: quelli del produttore'
+    }
+  };
+  scena('ferro', 'Ferro: clorosi ferrica delle foglie giovani nei terreni calcarei; come la radice prende il ferro (Strategia I, portinnesto, bicarbonato); solfato di ferro sulle foglie con Sprinfer New; chelati EDDHA ed EDTA con Ferquel, Ferrochelato e Ferro Magnesio; il ferro si sposta poco dentro la foglia; analisi e prodotti', [
+    function (p) {
+      var s = P2(0, txt(91, 62, 'Foglie giovani', 'tb tm') + path('M26,124 C50,118 84,108 136,86', 'sA w3 nf') + H.fogliaTop(52, 119, 34, 'fL', -62) + H.fogliaTop(60, 117, 30, 'fL', 38) +
+        fogliaFerro(98, 103, 30, -60) + fogliaFerro(108, 99, 28, 28) + fogliaFerro(128, 90, 24, -22) + righe(91, 146, ['ingiallimento tra le nervature', 'sulle foglie apicali, le giovani'], 12));
+      s += P2(1, txt(269, 62, 'Frutti e gemme', 'tb tm') + circ(246, 98, 15, 'nf sN w1 tratti') + circ(246, 101, 9, 'fK') + ell(296, 98, 6, 10, 'fA') + line(296, 108, 296, 118, 'sA w2') + croce(312, 96, 6) +
+        righe(269, 134, ['meno resa e qualità', 'gemme che si sviluppano', 'male per l\'anno dopo'], 12));
+      return X.cap(p, 'clorosi ferrica: foglie giovani gialle') + g(p, s + txt(180, 184, 'rassegna 2001: terreni calcarei e alcalini, più spesso in primavera', 'ts tm') +
+        txt(180, 198, 'con i germogli in crescita rapida e il bicarbonato nel suolo', 'ts tm'));
+    },
+    function (p) {
+      var s = P3(0, txt(62, 62, 'Strategia I', 'tb tm') + circ(62, 80, 13, 'fO') + txt(62, 83, 'Fe3+', 'ts tw tm') + arrow(62, 94, 62, 103, 'N') +
+        rect(30, 105, 64, 28, 'fW sN w1', 10) + ingranaggio(46, 119, 7, 'fL') + circ(72, 119, 13, 'fL3') + txt(72, 122, 'Fe2+', 'ts tw tm') + righe(62, 146, ['la radice riduce', 'Fe3+ in Fe2+'], 12));
+      s += P3(1, txt(180, 62, 'Portinnesto', 'tb tm') + txt(180, 74, 'vite, idroponica 2024', 'ts tm') + H.fogliaTop(138, 100, 32, 'fL', -20) + fogliaFerro(186, 100, 32, -20) + txt(154, 122, 'Fercal', 'ts tm') + txt(201, 122, '3309 C', 'ts tm') +
+        righe(180, 138, ['Fercal tollerante', '3309 C: clorosi prima'], 12));
+      s += P3(2, txt(298, 62, 'Bicarbonato', 'tb tm') + txt(298, 74, 'kiwi, 2020', 'ts tm') + H.radici(298, 92, 0.8) + puntino(286, 108, 'fO', 3) + puntino(300, 114, 'fO', 3) + puntino(311, 104, 'fO', 3) +
+        line(298, 92, 298, 83, 'sL2 w2') + croce(298, 86, 4) + righe(298, 138, ['resta nelle radici,', 'sale poco ai germogli'], 12));
+      return X.cap(p, 'come la radice prende il ferro') + g(p, s + txt(180, 184, 'rassegna 2001: così fa la maggior parte delle specie da frutto', 'ts tm') +
+        txt(180, 198, 'portinnesti tolleranti: una soluzione affidabile per prevenirla', 'ts tm'));
+    },
+    function (p) {
+      var s = P2(0, txt(91, 62, 'Metà foglia trattata', 'tb tm') + fogliaFerro(26, 114, 130, 0, true) + line(91, 88, 91, 140, 'sN w1 tratti') + goccia(110, 74, 'fP') + goccia(128, 78, 'fP') + goccia(146, 74, 'fP') +
+        txt(58, 154, 'non trattata', 'ts tm') + txt(124, 154, 'trattata', 'ts tm'));
+      s += P2(1, txt(269, 62, 'Sprinfer New', 'tb tm') + X.bottiglia(222, 104, 'fP') + righe(292, 84, ['Gowan', 'ferro solfato', 'ferro solubile 2,6%', 'fogliare: 1-1,5 l/ha', 'radicale: 5-10 l/ha'], 12));
+      return X.cap(p, 'sulle foglie: il solfato di ferro') + g(p, s + txt(180, 184, 'pesco e barbabietola (2014): rinverdisce solo la parte trattata;', 'ts tm') +
+        txt(180, 198, 'dosi sulla frutta dalla scheda Gowan, altre colture in etichetta', 'ts tm'));
+    },
+    function (p) {
+      var s = P3(0, txt(62, 62, 'Ferquel', 'tb tm') + txt(62, 74, 'AIFAR', 'ts tm') + pinza(62, 100) + righe(62, 130, ['ferro 6%', 'chelato EDDHA', 'al terreno'], 12));
+      s += P3(1, txt(180, 62, 'Ferrochelato', 'tb tm') + txt(180, 74, 'AIFAR', 'ts tm') + pinza(180, 100) + righe(180, 130, ['ferro chelato', 'EDTA', 'per via fogliare'], 12));
+      s += P3(2, txt(298, 62, 'Ferro Magnesio', 'tb tm') + txt(298, 74, 'Mormino', 'ts tm') + pinza(298, 100) + righe(298, 130, ['ferro 10%,', 'in parte EDTA', 'MgO 3%'], 12));
+      return X.cap(p, 'al terreno e sulle foglie: i chelati') + g(p, s + txt(180, 184, 'soia in idroponica (2010): chelati sintetici, rimedio più efficace,', 'ts tm') +
+        txt(180, 198, 'ma di solito costosi e non degradabili', 'ts tm'));
+    },
+    function (p) {
+      var s = H.fogliaSezione(70, 62) + path('M180,70 H316 Q330,70 330,84 V118 Q330,132 316,132 H180 Z', 'fY o6') + goccia(70, 50, 'fP') + goccia(100, 54, 'fP') + goccia(130, 50, 'fP') + goccia(160, 54, 'fP') +
+        arrow(70, 58, 70, 68, 'P') + arrow(130, 58, 130, 68, 'P') + puntino(66, 98, 'fO', 3) + puntino(98, 108, 'fO', 3) + puntino(130, 96, 'fO', 3) + puntino(158, 106, 'fO', 3) +
+        puntino(206, 104, 'fO', 3.4) + puntino(232, 118, 'fO', 3.4) + puntino(258, 100, 'fO', 3.4) + puntino(284, 116, 'fO', 3.4) + puntino(310, 102, 'fO', 3.4) +
+        txt(105, 150, 'spruzzata: rinverdisce', 'ts tm') + txt(255, 150, 'non spruzzata: poco rinverdimento', 'ts tm');
+      return X.cap(p, 'nella foglia il ferro si sposta poco') + g(p, s + txt(180, 172, 'ferro applicato: si sposta poco nella pianta (cetriolo, 2018)', 'ts tm') +
+        txt(180, 186, 'rassegna 2001: parte del ferro delle radici può restare', 'ts tm') + txt(180, 200, 'fuori dalle cellule, nell\'apoplasto', 'ts tm'));
+    },
+    L.confronto(ferro.quattro)]);
+
   Object.keys(X).forEach(function (k) { H['principi_' + k] = X[k]; });
   H.principi_L = L; H.principi_T = T; H.principi_scena = scena;
 })(typeof window !== 'undefined' ? window : this);

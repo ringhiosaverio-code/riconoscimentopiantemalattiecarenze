@@ -11,13 +11,13 @@ corsi_collegati:
   masticatori: [metamorfosi, bt, bt_kurstaki, nervi, piretroidi]
   acari: [acari, metamorfosi, meti_acaricidi, exitiazox, formetanato, zolfo]
   danni: [metamorfosi, ciclo_malattia]
-  carenze: [carenze_mobili, chelati, calcio, magnesio, boro_microelementi, azoto_potassio]
+  carenze: [carenze_mobili, chelati, ferro, calcio, magnesio, boro_microelementi, azoto_potassio]
   sano: []
-  agrumi: [scudo, acari, chelati, rame_sali, bt_kurstaki, piretroidi, meti_acaricidi, exitiazox, zolfo, magnesio, azoto_potassio]
+  agrumi: [scudo, acari, chelati, ferro, rame_sali, bt_kurstaki, piretroidi, meti_acaricidi, exitiazox, zolfo, magnesio, azoto_potassio]
   olivo: [scudo, nervi, bagnante, rame_sali, rame_ossicloruro, bt_kurstaki, piretroidi, zolfo, boro_microelementi]
-  vite: [peronospora, funghi_veri, difese, rame_sali, rame_airone, spiroxamina, metrafenone, zoxamide, cimoxanil, reboot, fenilammidi, amisulbrom, fosfonato, cos_oga, pythium_oligandrum, trichoderma, bt_kurstaki, piretroidi, formetanato, exitiazox, mago, zolfo, azoto_potassio]
+  vite: [peronospora, funghi_veri, difese, rame_sali, rame_airone, spiroxamina, metrafenone, zoxamide, cimoxanil, reboot, fenilammidi, amisulbrom, fosfonato, cos_oga, pythium_oligandrum, trichoderma, bt_kurstaki, piretroidi, formetanato, exitiazox, mago, zolfo, ferro, azoto_potassio]
   orticole: [peronospora, antagonisti, carenze_mobili, rame_sali, zoxamide, cimoxanil, fosfonato, cos_oga, pythium_oligandrum, trichoderma, bt_kurstaki, piretroidi, formetanato, meti_acaricidi, zolfo, calcio]
-  fruttiferi: [funghi_veri, bt, metamorfosi, penconazolo, tebuconazolo, fosfonato, trichoderma, bt_kurstaki, piretroidi, formetanato, exitiazox, zolfo, calcio, magnesio, boro_microelementi]
+  fruttiferi: [funghi_veri, bt, metamorfosi, penconazolo, tebuconazolo, fosfonato, trichoderma, bt_kurstaki, piretroidi, formetanato, exitiazox, zolfo, ferro, calcio, magnesio, boro_microelementi]
 
 regole_prodotti:
   # per nome o composizione del prodotto (espressioni regolari, maiuscole e minuscole uguali): le lezioni sul singolo
@@ -93,7 +93,7 @@ regole_prodotti:
   con_codice: [resistenza]
   # concimi: per la carenza a cui sono collegati (chiavi di altri_fornitori.concimi)
   concimi:
-    carenza_di_ferro: [chelati, carenze_mobili]
+    carenza_di_ferro: [chelati, ferro, carenze_mobili]
     carenza_di_magnesio: [magnesio, carenze_mobili]
     carenza_di_zinco: [boro_microelementi, carenze_mobili]
     carenza_di_manganese: [boro_microelementi, carenze_mobili]

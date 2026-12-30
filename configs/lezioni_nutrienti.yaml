@@ -12,12 +12,73 @@
 #   «numeri_fonti» (numeri presi da una fonte, scritti con il loro riferimento): lo controlla tests/test_lezioni.py.
 
 lezioni:
+  - id: ferro
+    gruppo: nutrienti
+    scena: ferro
+    titolo: "Ferro: la clorosi ferrica, sulle foglie o al terreno"
+    breve: "Nei terreni calcarei le foglie giovani ingialliscono tra le nervature: come la radice prende il ferro, cosa dicono gli studi sul ferro spruzzato e sui chelati, e cosa dicono le schede di Sprinfer New, Ferquel, Ferrochelato e Ferro Magnesio."
+    chiavi: [ferro, clorosi ferrica, clorosi, carenza di ferro, chelato, chelati, eddha, edta, solfato di ferro, ferro solfato, sprinfer new, ferquel, ferrochelato, ferro magnesio, terreni calcarei, calcare, bicarbonato, foglie giovani, nervature, fogliare, portinnesto, strategia i, kiwi, pesco, vite, agrumi, mormino, aifar, gowan, concime, concimazione]
+    capitoli:
+      - [carenze, "Ferro, manganese e zinco: foglie giovani"]
+      - [agrumi, "Carenze"]
+    schede:
+      - "deficiency|carenza_di_ferro"
+    passi:
+      - {titolo: "Clorosi ferrica: foglie giovani gialle", testo: "Sui terreni calcarei e alcalini diverse colture da frutto, decidue e sempreverdi, mostrano la carenza di ferro con un ingiallimento tra le nervature delle foglie apicali, cioè le più giovani (rassegna del 2001). In quelle condizioni calano resa e qualità dei frutti dell'anno e le gemme si sviluppano male per la produzione dell'anno dopo. Il sintomo compare più spesso in primavera, quando i germogli crescono in fretta e il bicarbonato della soluzione del suolo tampona il pH intorno alle radici."}
+      - {titolo: "Come la radice prende il ferro", testo: "La maggior parte delle specie da frutto è di Strategia I: non produce fitosiderofori nelle radici, quindi prima di assorbire il ferro deve ridurlo da Fe(3+) a Fe(2+), con la reduttasi del chelato ferrico e una pompa protonica (rassegna del 2001). Il portinnesto conta: in uno studio del 2024 in idroponica, sul portinnesto di vite 3309 C, sensibile alla clorosi, l'ingiallimento tra le nervature delle foglie giovani è comparso prima che su Fercal, tollerante. Nel kiwi (2020) la carenza indotta dal bicarbonato frena il trasporto del ferro verso i germogli: il ferro si accumula nelle radici e nell'apoplasto."}
+      - {titolo: "Sulle foglie: il solfato di ferro", testo: "Sprinfer New (Gowan) è una soluzione di ferro solfato, con ferro solubile in acqua 2,6%. Sulla frutta la scheda indica 1-1,5 l/ha per via fogliare o 5-10 l/ha per via radicale: da preventivo 2-4 applicazioni a 10-15 giorni dalle prime fasi vegetative, da curativo 2-3 applicazioni a 7-10 giorni ai primi sintomi; non va miscelato con oli minerali né con prodotti fortemente alcalini o fortemente acidi. In uno studio del 2014 su pesco in campo e barbabietola in idroponica, trattando con solfato di ferro metà di una foglia clorotica, la parte trattata è rinverdita e quella non trattata molto poco: per gli autori la scarsa mobilità del ferro dentro la foglia limita l'efficacia."}
+      - {titolo: "Al terreno e sulle foglie: i chelati", testo: "Ferquel (AIFAR) è ferro 6% chelato EDDHA da dare al terreno, per i terreni calcarei. Ferrochelato (AIFAR) è ferro chelato EDTA per via fogliare. Ferro Magnesio (Mormino) ha ferro 10%, in parte chelato EDTA, e MgO 3%. Uno studio del 2010 su piante di soia clorotiche in idroponica ricorda che i chelati sintetici sono il rimedio più efficace ma di solito costosi e non degradabili; nella soluzione nutritiva hanno dato risultati migliori dei complessi naturali e, sulle foglie, hanno rinverdito di più insieme ai complessi con amminoacidi."}
+      - {titolo: "Nella foglia il ferro si sposta poco", testo: "Il ferro spruzzato fa rinverdire la parte di foglia che bagna: nel 2014, su pesco e barbabietola, il ferro della parte non trattata è aumentato appena e il rinverdimento è stato scarso. Una prova del 2018 su cetriolo ricorda che gli spruzzi di ferro causano un rinverdimento locale e che lo spostamento del ferro applicato nella pianta è molto basso; li definisce un'alternativa economica ai chelati sintetici dati al terreno, ma di efficacia piuttosto limitata. Per la rassegna del 2001, in una foglia clorotica una parte del ferro che arriva dalle radici non supera la membrana delle cellule della foglia e può restare confinata nell'apoplasto."}
+      - {titolo: "Prima l'analisi, poi il prodotto", testo: "La rassegna del 2011 ricorda che nelle colture da frutto i concimi di ferro, al suolo o sulle foglie, si usano ogni anno, ma che gli studi sulla concimazione di piante già carenti sono ancora pochi. Quella del 2001 scrive che chi coltiva frutta di valore è spesso disposto a usare i chelati sintetici, ma li giudica non sostenibili per costi e rischi ambientali; indica i portinnesti tolleranti come soluzione affidabile, anche se in alcune specie fanno crescere troppo la parte innestata e riducono le rese, e chiede attenzione all'analisi del suolo e alla prevenzione prima dell'impianto. Il piano di concimazione si basa sulle analisi, come chiede il Disciplinare. Dosi, epoche e modalità dei quattro prodotti: quelle del produttore."}
+    semplice:
+      - "Nei terreni calcarei e alcalini il ferro disponibile per la pianta è molto meno di quello che serve: le foglie giovani ingialliscono e restano verdi le nervature."
+      - "Il ferro spruzzato fa rinverdire solo la parte di foglia che bagna; il chelato dato al terreno aiuta la radice a prenderlo."
+    ricorda:
+      - "Clorosi ferrica: foglie giovani gialle con le nervature verdi, nei terreni calcarei e alcalini (rassegna 2001)."
+      - "Le specie da frutto sono di Strategia I: la radice deve ridurre il ferro da Fe(3+) a Fe(2+) per assorbirlo."
+      - "Ferro sulle foglie: rinverdisce dove arriva e si sposta poco nella pianta (pesco 2014, cetriolo 2018)."
+      - "Prodotti: Sprinfer New (ferro solfato, ferro solubile 2,6%), Ferquel (EDDHA al terreno), Ferrochelato (EDTA fogliare), Ferro Magnesio (ferro 10%, in parte EDTA)."
+    attenzione:
+      - "Dosi, epoche, numero di interventi e miscele: solo quelli dell'etichetta o della scheda del produttore per la tua coltura."
+      - "Gli studi usano pesco, barbabietola, cetriolo, soia, kiwi e vite, quasi sempre in idroponica o in condizioni sperimentali: non misurano questi prodotti e non sono una raccomandazione d'uso."
+      - "Anche la carenza di manganese dà foglie giovani con le nervature verdi, ma a disegno meno netto del ferro (corso Carenze): la causa si conferma con l'analisi, come chiede il Disciplinare."
+    fonti:
+      - {titolo: "Iron deficiency and chlorosis in orchard and vineyard ecosystems (European Journal of Agronomy 2001)", url: "https://doi.org/10.1016/s1161-0301(01)00125-3"}
+      - {titolo: "Towards a knowledge-based correction of iron chlorosis (Plant Physiology and Biochemistry 2011)", url: "https://doi.org/10.1016/j.plaphy.2011.01.026"}
+      - {titolo: "The effects of foliar fertilization with iron sulfate in chlorotic leaves are limited to the treated area: peach trees and sugar beet (Frontiers in Plant Science 2014)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3895801/"}
+      - {titolo: "Complementary Evaluation of Iron Deficiency Root Responses to Assess the Effectiveness of Different Iron Foliar Applications for Chlorosis Remediation (Frontiers in Plant Science 2018)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5870038/"}
+      - {titolo: "Comparison of iron chelates and complexes supplied as foliar sprays and in nutrient solution to correct iron chlorosis of soybean (Journal of Plant Nutrition and Soil Science 2010)", url: "https://doi.org/10.1002/jpln.200800256"}
+      - {titolo: "Direct and Bicarbonate-Induced Iron Deficiency Differently Affect Iron Translocation in Kiwifruit Roots (Plants 2020)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7696116/"}
+      - {titolo: "The activation of iron deficiency responses of grapevine rootstocks is dependent to the availability of the nitrogen forms (BMC Plant Biology 2024)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10964708/"}
+      - {titolo: "Sprinfer New: scheda Gowan", url: "https://gowanitalia.it/nutrizionale/sprinfer-new/"}
+      - {titolo: "Ferquel e Ferrochelato: schede AIFAR", url: "https://www.aifar.it/shop/catalogo-prodotti-in-vendita/40-70-ferquel.html"}
+      - {titolo: "Ferro Magnesio: scheda Mormino", url: "https://www.mormino.it/prodotto/ferro-magnesio/"}
+    verifica:
+      - domanda: "Su quali foglie si vede la clorosi ferrica?"
+        opzioni: ["Sulle foglie apicali, le più giovani, tra le nervature", "Sulle foglie vecchie, in basso", "Solo sui frutti maturi"]
+        giusta: 0
+        perche: "Nelle colture da frutto la rassegna del 2001 descrive la carenza di ferro come ingiallimento tra le nervature delle foglie apicali, le più giovani."
+      - domanda: "Nello studio del 2014 su pesco e barbabietola, che cosa è successo trattando con solfato di ferro metà di una foglia clorotica?"
+        opzioni: ["La parte trattata è rinverdita, quella non trattata molto poco", "Tutta la foglia è tornata verde", "Nessuna parte della foglia è rinverdita"]
+        giusta: 0
+        perche: "Nella parte trattata il ferro è aumentato e la foglia è rinverdita; in quella non trattata il ferro è aumentato appena e il rinverdimento è stato scarso: per gli autori il ferro si sposta poco dentro la foglia."
+      - domanda: "Che cosa succede al ferro nel kiwi con la carenza indotta dal bicarbonato (studio del 2020)?"
+        opzioni: ["Si accumula nelle radici e sale poco ai germogli", "Sale tutto alle foglie giovani", "Viene portato via dalle foglie vecchie"]
+        giusta: 0
+        perche: "Il bicarbonato frena il trasporto del ferro dalle radici ai germogli: nelle radici si accumulano ferro solubile e ferro dell'apoplasto."
+      - domanda: "Quale prodotto dell'app è ferro 6% chelato EDDHA da dare al terreno?"
+        opzioni: ["Ferquel (AIFAR)", "Ferrochelato (AIFAR)", "Sprinfer New (Gowan)"]
+        giusta: 0
+        perche: "Ferquel è ferro 6% chelato EDDHA al terreno, per i terreni calcarei; Ferrochelato è chelato EDTA per via fogliare; Sprinfer New è ferro solfato con ferro solubile 2,6%."
+
   - id: calcio
     gruppo: nutrienti
     scena: calcio
     titolo: "Calcio: perché ai frutti ne arriva poco"
     breve: "Il calcio tiene unite le pareti delle cellule e sale con l'acqua della traspirazione: i frutti, che traspirano poco, ne ricevono poco. FitoFood Ca, Calcio Azoto Plus e Magnocal sono i concimi con calcio di Mormino e AIFAR."
     chiavi: [calcio, cao, ossido di calcio, fitofood ca, calcio azoto plus, magnocal, mormino, aifar, marciume apicale, butteratura amara, bitter pit, spaccature dei frutti, cracking, parete cellulare, pectine, xilema, floema, traspirazione, pomodoro, mela, fragola, guava, carenza di calcio, azoto nitrico, concime, concimazione]
+    capitoli: [[carenze, "Calcio ed eccesso di azoto"], [orticole, "Carenze"]]
+    schede: ["deficiency|carenza_di_calcio"]
     passi:
       - {titolo: "A cosa serve il calcio", testo: "Il calcio è sia un elemento strutturale sia un segnale per la cellula. Una rassegna del 2016 spiega che stabilizza le membrane e irrigidisce le pareti collegando fra loro le pectine; una del 2026 lo descrive come regolatore di sviluppo, risposta agli stress e qualità del frutto, dall'aspetto e dal sapore ai disturbi come spaccature, rammollimento, imbrunimento, marciume apicale e butteratura amara."}
       - {titolo: "Il calcio sale con l'acqua", testo: "Il calcio viaggia dalle radici con l'acqua che sale nello xilema, spinta dalla traspirazione, e non si sposta nel floema: i frutti, che traspirano poco, ne ricevono poco. La rassegna del 2016 aggiunge che l'arrivo del calcio al frutto dipende dall'acqua che lo raggiunge e dal legame con le pareti cellulari, e che carenze localizzate possono nascere da differenze nello xilema, nei rapporti idrici del frutto e nelle pectine."}
@@ -69,6 +130,8 @@ lezioni:
     titolo: "Magnesio: clorofilla ed enzimi, e perché manca"
     breve: "Il magnesio serve alla clorofilla, a oltre 300 enzimi e al trasporto degli zuccheri. Mg Act+, Ferro Magnesio e Magnesio chelato lo portano alla pianta; la clorosi è il sintomo da guardare."
     chiavi: [magnesio, mg, mgo, ossido di magnesio, clorofilla, clorosi, enzimi, amido, fotosintesi, mg act+, ferro magnesio, magnesio chelato, solfato di magnesio, carenza di magnesio, acidificazione, dilavamento, pesco, mormino, aifar, concime, concimazione, ferro, manganese, zinco]
+    capitoli: [[carenze, "Azoto e magnesio: foglie vecchie"], [agrumi, "Carenze"]]
+    schede: ["deficiency|carenza_di_magnesio"]
     numeri_fonti:
       - "oltre 300 enzimi"       # rassegna 2015 (PMC4613352): oltre 300 enzimi dipendono dal magnesio
       - "55% dei suoli coltivati"  # rassegna 2022 (PMC9085447): circa il 55% dei suoli coltivati della Cina è carente di magnesio
@@ -123,6 +186,8 @@ lezioni:
     titolo: "Boro e microelementi: poco, ma il margine è stretto"
     breve: "Il boro serve a pareti, membrane e punti di crescita, e tra carenza ed eccesso il margine è molto stretto. Per questo Fito Food B10 e Micral si usano solo se l'analisi lo conferma."
     chiavi: [boro, b, microelementi, micronutrienti, fito food b10, fitofood bio10, micral, mg act+, zinco, manganese, rame, molibdeno, ferro, acido borico, pareti cellulari, membrane, punti di crescita, fioritura, allegagione, polline, olivo, nocciolo, calce, calcitazione, ph, carenza di boro, tossicità da boro, analisi fogliare, mormino, aifar, concime, concimazione]
+    capitoli: [[carenze, "Ferro, manganese e zinco: foglie giovani"]]
+    schede: ["deficiency|carenza_di_zinco", "deficiency|carenza_di_manganese"]
     passi:
       - {titolo: "Poco, ma indispensabile", testo: "Il boro è un microelemento essenziale che la radice assorbe soprattutto come acido borico. Stabilizza molecole con gruppi cis-diolo e partecipa alla struttura e al funzionamento di pareti cellulari e membrane, quindi anche al trasporto di ioni, metaboliti e ormoni (rassegna del 2020)."}
       - {titolo: "Dove si vede la carenza", testo: "Nelle piante legnose la carenza di boro dà due segni tipici: i punti di crescita si fermano (apici delle radici, gemme, fiori, foglie giovani) e gli organi si deformano (radici, germogli, foglie, frutti). La rassegna del 2015 ritiene che possano dipendere dal ruolo del boro nelle pareti e nelle membrane e dal danno ai tessuti vascolari. Il boro si sposta poco: il sintomo sta sulle parti giovani, come dice la lezione sulle carenze."}
@@ -174,6 +239,8 @@ lezioni:
     titolo: "Azoto e potassio: la foglia e il frutto"
     breve: "L'azoto serve per proteine, acidi nucleici e pigmenti; il potassio aiuta nelle risposte agli stress e, nell'arancio, a portare gli zuccheri nel frutto. Ferti M N30, Nithiol, Leafkal e Best 15-5-30 sono i prodotti dell'app."
     chiavi: [azoto, potassio, n, k, npk, best 15-5-30, ferti m n30, nithiol, leafkal, urea, azoto nitrico, azoto ammoniacale, azoto ureico, sali potassici, fogliare, proteine, clorofilla, pigmenti, stress, zuccheri, saccarosio, agrumi, arancio, vite, acino, invaiatura, mormino, aifar, concime, concimazione, zolfo]
+    capitoli: [[carenze, "Azoto e magnesio: foglie vecchie"]]
+    schede: ["deficiency|carenza_di_azoto"]
     numeri_fonti:
       - "1,5%"     # studio 2024 sull'arancio Newhall (PMC11540757): contenuto ottimale di potassio nel frutto intorno all'1,5%
     passi:
