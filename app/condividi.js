@@ -12,7 +12,7 @@
   var FRASE_LEGGE = 'Usare i prodotti fitosanitari con precauzione. Prima dell\u2019uso leggere sempre l\u2019etichetta e le informazioni sul prodotto.';
   var W = 1080, H = 1350;            // schede e PDF: 4:5
   var VW = 720, VH = 900, FPS = 15;  // video: stesso formato, più piccolo
-  var VERSIONE = '20261229c';
+  var VERSIONE = '20261230a';
   var CHIAVE = 'plantcare.agente';
   var FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
   var COL = { navy: '#003468', blu: '#0b5aa8', verde: '#6eb43f', verdeScuro: '#3f7a1f', arancio: '#f28c1b', testo: '#14233a', tenue: '#56657a', tinta: '#eef6e7', linea: '#dce3ec', piede: '#0a2442', carta: '#f5f8fb' };
@@ -64,7 +64,9 @@
     for (var f = fMax; f >= fMin; f -= 2) { var c = compone(misura, paras, larg, f, opz); if (c.alt <= alt) return c; }
     return null;
   }
-  // una sola scheda se ci sta; altrimenti più schede, frase dopo frase (mai testo tagliato)
+  // una sola scheda se ci sta; altrimenti più schede, frase dopo frase (mai testo tagliato).
+  // Prima si conta quante schede servono (riempiendole una dopo l'altra); poi lo stesso numero di schede
+  // si riempie in modo uniforme: niente scheda finale con una frase sola.
   function impagina(misura, paras, larg, alt, fMax, fMin, opz) {
     var uno = migliore(misura, paras, larg, alt, fMax, fMin, opz);
     if (uno) return [uno];
@@ -80,6 +82,38 @@
       else cur = prova;
     });
     if (cur.length) pagine.push(cur);
+    var n = pagine.length, m = unita.length;
+    if (n > 1) { // le stesse n schede, con le frasi distribuite in modo uniforme (somma dei quadrati degli spazi vuoti minima)
+      var memo = {};
+      var pezzo = function (j, i) { // le frasi j..i-1 in una scheda: i paragrafi e la loro altezza
+        var k = j + ',' + i, lista, t;
+        if (!memo[k]) {
+          lista = [];
+          for (t = j; t < i; t++) entra(lista, t === j ? { t: unita[t].t, punto: unita[t].punto && !unita[t].cont, cont: false } : unita[t]);
+          memo[k] = { lista: lista, alt: compone(misura, lista, larg, fSplit, opz).alt };
+        }
+        return memo[k];
+      };
+      var INF = 1e18, costo = [], da = [], k, i, j, c, a;
+      for (k = 0; k <= n; k++) { costo.push([]); da.push([]); for (i = 0; i <= m; i++) { costo[k].push(INF); da[k].push(-1); } }
+      costo[0][0] = 0;
+      for (k = 0; k < n; k++) {
+        for (j = k; j < m; j++) {
+          if (costo[k][j] >= INF) continue;
+          for (i = j + 1; i <= m; i++) {
+            a = pezzo(j, i).alt;
+            if (a > alt && i > j + 1) break; // più lunga non può che crescere
+            c = costo[k][j] + Math.pow(Math.max(0, alt - a), 2);
+            if (c < costo[k + 1][i]) { costo[k + 1][i] = c; da[k + 1][i] = j; }
+          }
+        }
+      }
+      if (costo[n][m] < INF) {
+        var nuove = [];
+        for (k = n, i = m; k > 0; k--) { j = da[k][i]; nuove.unshift(pezzo(j, i).lista); i = j; }
+        pagine = nuove;
+      }
+    }
     return pagine.map(function (pg) { return migliore(misura, pg, larg, alt, fMax, 24, opz) || compone(misura, pg, larg, 24, opz); });
   }
   function nomiProdotti(l, dati) {

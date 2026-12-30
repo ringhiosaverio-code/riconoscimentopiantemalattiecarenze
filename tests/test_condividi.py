@@ -138,6 +138,22 @@ def test_funzioni_di_testo():
     assert r["pag"] >= 2 and r["parole"] and r["alt"]
 
 
+@node
+def test_un_passo_lungo_si_divide_in_schede_simili_senza_una_frase_sola_alla_fine():
+    """Se un passo non sta in una scheda si divide in parti di lunghezza simile: niente ultima scheda con una frase sola."""
+    r = js("""(()=>{
+      const mis=f=>s=>String(s).length*f*0.5;
+      const prova=n=>{
+        const t=Array.from({length:n},(_,i)=>'Frase numero '+(i+1)+' con alcune parole in più per riempire lo spazio disponibile.').join(' ');
+        const pag=C.impagina(mis,[{t}],968,328,36,30,{});
+        const per=pag.map(p=>p.paras.map(q=>q.ls.join(' ')).join(' ').length);
+        return {n:pag.length, per, parole:norm(pag.map(p=>p.paras.map(q=>q.ls.join(' ')).join(' ')).join(' '))===norm(t), alt:pag.every(p=>p.alt<=328)};};
+      return [13,14,19,27,40].map(prova);})()""")
+    for x in r:
+        assert x["n"] >= 2 and x["parole"] and x["alt"], x
+        assert min(x["per"]) >= 0.6 * max(x["per"]), x  # la parte più corta non è un avanzo
+
+
 # --------------------------------------------------------------------------- il PDF
 @node
 def test_il_pdf_si_apre_e_ha_le_pagine_giuste():
