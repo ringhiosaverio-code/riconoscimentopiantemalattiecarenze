@@ -103,6 +103,51 @@
   I.particella = function (x, y, c) { return at(x, y, circ(0, 0, 4.4, c || 'fK') + line(0, -4.4, 0, -7, 'sK w1') + line(0, 4.4, 0, 7, 'sK w1') + line(-4.4, 0, -7, 0, 'sK w1') + line(4.4, 0, 7, 0, 'sK w1')); };
   // un rametto di colore legno e un germoglio con foglie
   I.ramo = function (x1, y1, x2, y2, sp) { return line(x1, y1, x2, y2, 'sA w' + (sp || 6)); };
+  // ---------------------------------------------------------------- pezzi per le lezioni sui capitoli minori
+  // larva senza zampe e senza capo distinto (asticciola): a destra l'estremità più sottile
+  I.asticciola = function (x, y, s, rot, c) {
+    return at(x, y, gira(rot, s, path('M-9,0 C-8,-3.2 3,-3.6 9,-0.8 C10,0 10,0 9,0.8 C3,3.6 -8,3.2 -9,0Z', c || 'fW sN w1') +
+      line(-4.5, -3.1, -4.5, 3.1, 'sN w1 o6') + line(-0.5, -3.4, -0.5, 3.4, 'sN w1 o6') + line(3.5, -2.9, 3.5, 2.9, 'sN w1 o6')));
+  };
+  // chiocciola (guscio a spirale) e limaccia, rivolte a sinistra
+  I.lumaca = function (x, y, s) {
+    return at(x, y, gira(0, s, ell(3, 6, 15, 3.2, 'fY sN w1') + circ(-14, 3.6, 3.4, 'fY sN w1') + line(-15, 1.4, -18, -5, 'sN w1') + line(-12.6, 1, -13.6, -5.6, 'sN w1') + circ(-18, -5.6, 1, 'fN') + circ(-13.6, -6.2, 1, 'fN') +
+      circ(4, -1, 8.6, 'fA sN w1') + circ(4, -1, 5.4, 'nf sN w1') + circ(4, -1, 2.2, 'nf sN w1')));
+  };
+  I.limaccia = function (x, y, s) {
+    return at(x, y, gira(0, s, path('M-17,6.4 C-16,-2.6 -5,-5.6 6,-4 C14,-3 20,1.6 23,6.4Z', 'fG sN w1') + ell(-7, -1.4, 7, 3, 'fG sN w1 o8') + line(-16.6, 1, -20.6, -5, 'sN w1') + line(-13.4, 0, -16.4, -6.2, 'sN w1') + circ(-20.6, -5.4, 1, 'fN') + circ(-16.4, -6.6, 1, 'fN')));
+  };
+  // forbicina: corpo allungato bruno e due pinze in fondo (a destra)
+  I.forbicina = function (x, y, s, rot) {
+    var z = '', i;
+    for (i = 0; i < 3; i++) z += line(-6 + i * 5, 2, -8 + i * 5, 6.4, 'sN w1') + line(-6 + i * 5, -2, -8 + i * 5, -6.4, 'sN w1');
+    return at(x, y, gira(rot, s, z + ell(0, 0, 12, 3, 'fA sN w1') + circ(-13, 0, 2.6, 'fA sN w1') + line(-14.6, -1.4, -18, -4.6, 'sN w1') + line(-14.6, 1.4, -18, 4.6, 'sN w1') +
+      path('M12,-1.2 C16,-5.4 20,-4.8 21.4,-1.6', 'nf sN w2') + path('M12,1.2 C16,5.4 20,4.8 21.4,1.6', 'nf sN w2')));
+  };
+  // grillotalpa: corpo tozzo e zampe anteriori a pala
+  I.grillotalpa = function (x, y, s) {
+    return at(x, y, gira(0, s, ell(4, 0, 12, 5, 'fA sN w1') + ell(-9, 0, 6.4, 4.6, 'fA sN w1') + path('M-11,-2.4 C-17,-9 -22,-7 -22.6,-2.6 C-20.4,-3.6 -17,-2.6 -14,-0.4Z', 'fN o8') + path('M-11,2.4 C-17,9 -22,7 -22.6,2.6 C-20.4,3.6 -17,2.6 -14,0.4Z', 'fN o8') +
+      line(2, 4.6, 0, 10, 'sN w1') + line(9, 4.6, 11, 10, 'sN w1') + line(2, -4.6, 0, -10, 'sN w1') + line(9, -4.6, 11, -10, 'sN w1') + line(-13, -1.2, -17, -5, 'sN w1')));
+  };
+  // falena grande (rodilegno): c = colore delle ali, punti = macchie scure
+  I.falena = function (x, y, s, c, punti) {
+    var p = '';
+    (punti || []).forEach(function (q) { p += circ(q[0], q[1], 1.5, 'fN'); });
+    return at(x, y, gira(0, s, ell(-9, -3, 10, 5.4, c + ' sN w1', -22) + ell(9, -3, 10, 5.4, c + ' sN w1', 22) + ell(-7, 5, 7.4, 3.8, c + ' sN w1', 24) + ell(7, 5, 7.4, 3.8, c + ' sN w1', -24) + p +
+      ell(0, 2, 2.4, 9, 'fN') + circ(0, -8, 2.2, 'fN') + line(-1, -10, -4, -15, 'sN w1') + line(1, -10, 4, -15, 'sN w1')));
+  };
+  // cinipide: vespetta nera tozza (senza ovopositore lungo)
+  I.cinipide = function (x, y, s, rot) {
+    return at(x, y, gira(rot, s, ell(-3.4, -3, 6, 1.8, 'fW sN w1', -28) + ell(3.4, -3, 6, 1.8, 'fW sN w1', 28) + ell(0, 4.4, 3, 4.4, 'fN') + circ(0, -0.6, 2, 'fN') + circ(0, -3.6, 1.6, 'fN') + line(-0.8, -5, -3, -8.6, 'sN w1') + line(0.8, -5, 3, -8.6, 'sN w1')));
+  };
+  // larva di lepidottero o di tentredine di fianco: n segmenti, 3 paia di zampe vere davanti e false zampe sui segmenti indicati
+  I.larvaZampe = function (x, y, n, falseZampe, c) {
+    var s = '', i;
+    for (i = 0; i < n; i++) s += circ(x + i * 9, y - (i % 2) * 1.2, 5.6, (c || 'fL4') + ' sL2 w1');
+    for (i = 0; i < 3; i++) s += line(x + i * 9, y + 5, x + i * 9 - 1, y + 10, 'sN w1');
+    falseZampe.forEach(function (k) { s += rect(x + k * 9 - 1.8, y + 4.6, 3.6, 6, 'fA sN w1', 1); });
+    return s + circ(x - 8, y + 1, 4.4, 'fN') + circ(x - 9.6, y, 1, 'fW');
+  };
   Object.keys(I).forEach(function (k) { H['i_' + k] = I[k]; });
 
   // ================================================================ afidi
@@ -718,6 +763,198 @@
         P2(1, txt(269, 60, 'segni delle larve', 'tb tm') + riga(186, 80, [[18, 78], [26, 82], [22, 86]].map(function (p) { return circ(186 + p[0], p[1] - 2, 1.6, 'fA'); }).join(''), 'rosure e fori con rosura') + riga(186, 102, path('M198,102 C204,96 210,108 216,100', 'nf sA w2'), 'mine nelle foglie') + riga(186, 124, path('M196,126 C200,116 214,116 218,126 C210,130 202,130 196,126Z', 'fL3 sL2 w1'), 'foglie legate dalla seta') + riga(186, 148, [[200, 148], [206, 150], [212, 147]].map(function (p) { return circ(p[0], p[1], 1.8, 'fN'); }).join(''), 'escrementi')) +
         txt(180, 192, 'poi si confronta con la soglia del Disciplinare', 'tb tm') + txt(180, 208, 'sopra la soglia si valuta l\'intervento', 'ts tm'));
       return svg(o, S.monitoraggio.etichetta);
+    }
+  };
+
+  // ================================================================ psille
+  S.psille = {
+    passi: 5, etichetta: 'Le psille sono insetti di 2-4 millimetri simili a piccole cicale: l\'adulto salta e vola e tiene le ali a tetto; dall\'uovo sui germogli nascono ninfe piatte, in cinque stadi, ferme in gruppo sui tessuti teneri, coperte di cera o immerse nella melata; sul pero la psilla Cacopsylla pyri diffonde il fitoplasma della moria, sugli agrumi Diaphorina citri e Trioza erytreae trasmettono i batteri del greening e sono da quarantena',
+    svg: function () {
+      var o = '', k;
+      o += g('1', txt(180, 20, 'psille: minuscole cicale', 'tb tm') + txt(180, 36, 'l\'adulto è lungo 2-4 mm, salta e vola', 'ts tm') +
+        P2(0, txt(91, 62, 'adulto', 'tb tm') + I.cicalina(80, 112, 3.4, 'fL') + path('M98,98 C110,74 134,76 144,100', 'nf sN w1 tratti') + arrow(139, 90, 144, 103, 'N') + txt(91, 158, 'ali a tetto sul corpo', 'ts tm')) +
+        P2(1, txt(269, 62, 'punge e beve la linfa', 'tb tm') + I.germoglio(250, 118, 3) + I.cicalina(296, 96, 1.5, 'fL') + line(287, 101, 262, 112, 'sN w1') + txt(269, 158, 'anche le forme giovani', 'ts tm')) +
+        txt(180, 192, 'ninfe e adulti pungono insieme', 'tb tm') + txt(180, 208, 'tutti gli stadi si nutrono di linfa', 'ts tm'));
+      var uova = [[78, 96], [104, 90], [90, 80], [100, 106]];
+      o += g('2', txt(180, 20, 'dall\'uovo alla ninfa piatta', 'tb tm') + txt(180, 36, 'si cercano sui germogli in accrescimento, da fine inverno', 'ts tm') +
+        P2(0, txt(91, 62, 'uova sulle gemme', 'tb tm') + I.germoglio(91, 122, 3) + uova.map(function (p) { return I.uovo(p[0], p[1] + 4, 'fO sN w1', 1.1); }).join('') + txt(91, 158, 'gialle, allungate', 'ts tm')) +
+        P2(1, txt(269, 62, 'ninfe: cinque stadi', 'tb tm') + [0, 1, 2, 3, 4].map(function (j) { return I.neanidePiatta(209 + j * 28, 104, 1.5 + j * 0.28, j < 3 ? 'fY' : 'fA') + txt(209 + j * 28, 132, String(j + 1), 'ts tm'); }).join('') + txt(269, 152, 'piatte e larghe, gialle poi brune', 'ts tm')) +
+        txt(180, 192, 'ferme in gruppo sui tessuti teneri', 'tb tm') + txt(180, 208, 'con gli abbozzi delle ali', 'ts tm'));
+      var ciglia = function (cx, cy) { var d = '', i, a; for (i = 0; i < 10; i++) { a = i * Math.PI / 5; d += line(N(cx + Math.cos(a) * 16), N(cy + Math.sin(a) * 10), N(cx + Math.cos(a) * 22), N(cy + Math.sin(a) * 15), 'sN w1 o6') + circ(N(cx + Math.cos(a) * 24), N(cy + Math.sin(a) * 17), 3, 'fW sN w1'); } return d; };
+      o += g('3', txt(180, 20, 'cera e melata', 'tb tm') + txt(180, 36, 'i segni che si vedono sui germogli', 'ts tm') +
+        P3(0, txt(62, 62, 'cera bianca', 'tb tm') + ciglia(62, 102) + I.neanidePiatta(62, 102, 2.4, 'fA') + txt(62, 142, 'filamenti cerosi', 'ts tm') + txt(62, 154, 'intorno alla ninfa', 'ts tm')) +
+        P3(1, txt(180, 62, 'cotonello', 'tb tm') + path('M138,126 C158,112 196,108 224,98', 'nf sA w3') + [[152, 114], [176, 107], [200, 103]].map(function (p) { return circ(p[0], p[1], 6, 'fL3 o6') + I.cotonello(p[0], p[1] - 2, 1.4); }).join('') + txt(180, 142, 'fiocchi bianchi su', 'ts tm') + txt(180, 154, 'mignole e germogli', 'ts tm')) +
+        P3(2, txt(298, 62, 'psilla del pero', 'tb tm') + fogliaTop(256, 118, 84, 'fL3', 0) + [[274, 108], [292, 114], [310, 108]].map(function (p) { return goccia(p[0], p[1], 'fP o8') + I.neanidePiatta(p[0], p[1] + 3, 0.9, 'fY'); }).join('') + [[322, 122], [284, 124]].map(function (p) { return circ(p[0], p[1], 2.4, 'fN o6'); }).join('') + txt(298, 142, 'ninfe nella melata', 'ts tm') + txt(298, 154, 'e fumaggine', 'ts tm')) +
+        txt(180, 192, 'cera o melata: si guardano i germogli teneri', 'tb tm') + txt(180, 208, 'sulla melata può crescere la fumaggine', 'ts tm'));
+      var griglia = '';
+      for (k = 0; k < 63; k++) griglia += rect(216 + (k % 9) * 12, 70 + Math.floor(k / 9) * 12, 10, 10, k < 46 ? 'fK sN w1' : 'fW sN w1', 2);
+      o += g('4', txt(180, 20, 'sul pero: la moria', 'tb tm') + txt(180, 36, 'la psilla diffonde il fitoplasma (Ca. Phytoplasma pyri)', 'ts tm') +
+        rect(8, 44, 170, 116, 'fW sN w1', 10) + txt(93, 62, 'psilla del pero', 'tb tm') + I.cicalina(42, 100, 2.4, 'fL') + arrow(70, 100, 96, 100, 'K') + H.albero(130, 148, 1.1, 'frutteto', true) +
+        txt(93, 156, 'pero con la moria', 'ts tm') +
+        rect(186, 44, 166, 116, 'fW sN w1', 10) + txt(269, 62, '63 gruppi di psille', 'tb tm') + griglia +
+        txt(180, 180, '46 gruppi su 63 con il fitoplasma (in rosso)', 'tb tm') + txt(180, 194, 'Campania, Basilicata e Calabria', 'ts tm') + txt(180, 208, 'quale specie lo trasmetta meglio è ancora poco noto', 'ts tm'));
+      o += g('5', txt(180, 20, 'psille degli agrumi: il greening', 'tb tm') + txt(180, 36, 'trasmettono i batteri dell\'huanglongbing', 'ts tm') +
+        P2(0, txt(91, 62, 'Diaphorina citri', 'tb tm') + I.cicalina(91, 94, 3, 'fL') + txt(91, 128, 'vettore più efficiente di', 'ts tm') + txt(91, 140, '«Ca. L. asiaticus»,', 'ts tm') + txt(91, 152, 'il più aggressivo', 'ts tm')) +
+        P2(1, txt(269, 62, 'Trioza erytreae', 'tb tm') + I.cicalina(269, 94, 3, 'fL3') + txt(269, 128, 'in Europa continentale', 'ts tm') + txt(269, 140, 'dal 2014: dalla Galizia', 'ts tm') + txt(269, 152, 'a Lisbona', 'ts tm')) +
+        rect(50, 172, 260, 22, 'fK', 11) + txt(180, 187, 'da quarantena: vanno segnalate', 'tw tb tm') +
+        txt(180, 210, 'vedere la psilla non vuol dire avere la malattia', 'ts tm'));
+      return svg(o, S.psille.etichetta);
+    }
+  };
+
+  // ================================================================ rodilegno
+  S.rodilegno = {
+    passi: 5, etichetta: 'I rodilegno sono falene grandi: lo Zeuzera (rodilegno giallo) è bianco con punti blu-neri, il Cossus (rodilegno rosso) è grigio, e le uova sono deposte a gruppi nelle fessure della corteccia; la larva entra nel ramo, scava gallerie e cresce fino a 6-10 centimetri; vive nel legno per anni, da 1-3 secondo il corso a 2-5 secondo uno studio sul rodilegno rosso; da fuori si vedono fori con rosura ed escrementi alla base del ramo, rametti che seccano e rami che si spezzano; si guarda in estate e si segue il volo con le trappole a feromoni',
+    svg: function () {
+      var o = '';
+      o += g('1', txt(180, 20, 'due falene grandi', 'tb tm') + txt(180, 36, 'l\'adulto non fa danni: depone le uova', 'ts tm') +
+        P2(0, txt(91, 62, 'Zeuzera', 'tb tm') + txt(91, 75, 'rodilegno giallo', 'ts tm') + I.falena(91, 120, 2.4, 'fW', [[-12, -4], [-6, -8], [-15, 3], [-8, 2], [6, -9], [12, -3], [8, 3], [14, 5]]) + txt(91, 158, 'bianca a punti blu-neri', 'ts tm')) +
+        P2(1, txt(269, 62, 'Cossus', 'tb tm') + txt(269, 75, 'rodilegno rosso', 'ts tm') + I.falena(269, 120, 2.4, 'fG', [[-10, -5], [10, -5]]) + txt(269, 158, 'grigia', 'ts tm')) +
+        rect(70, 170, 220, 18, 'fA sA w1', 6) + path('M148,170 L156,184 L164,170 M194,170 L200,183 L208,170', 'nf sN w1') + [[154, 178], [159, 180], [158, 175], [200, 177], [205, 179]].map(function (p) { return I.uovo(p[0], p[1], 'fW sN w1', 0.95); }).join('') +
+        txt(180, 206, 'uova a gruppi nelle fessure della corteccia', 'tb tm'));
+      var ramo = rect(14, 78, 332, 62, 'fA sA w2', 18) + rect(22, 86, 316, 46, 'fY o3', 12);
+      var galleria = path('M64,80 C66,100 78,110 104,110 L316,110', 'nf sN w8 o3');
+      o += g('2', txt(180, 20, 'la larva entra nel legno', 'tb tm') + txt(180, 36, 'scava gallerie nel ramo o nel tronco', 'ts tm') +
+        ramo + galleria + I.uovo(52, 72, 'fW sN w1', 0.9) + arrow(54, 78, 62, 94, 'N') + H.bruco(96, 109, 3, 'fL4') + 
+        '<g transform="translate(190 109)">' + H.bruco(0, 0, 7, 'fY') + '</g>' + [[196, 105], [214, 104], [232, 105]].map(function (p) { return circ(p[0], p[1], 1.2, 'fN'); }).join('') +
+        txt(70, 62, 'uovo', 'ts tm') + txt(112, 160, 'piccolo bruco', 'ts tm') + txt(230, 160, 'cresce fino a 6-10 cm', 'tb tm') +
+        txt(180, 186, 'rossa o gialla con punti neri', 'ts tm') + txt(180, 204, 'tre paia di zampe vere e false zampe, come ogni bruco', 'ts tm'));
+      var X = function (a) { return 56 + a * 54; };
+      o += g('3', txt(180, 20, 'quanti anni vive nel legno?', 'tb tm') + txt(180, 36, 'le due fonti non danno lo stesso numero', 'ts tm') +
+        [0, 1, 2, 3, 4, 5].map(function (a) { return line(X(a), 56, X(a), 146, 'sN w1 o3 tratti') + txt(X(a), 160, String(a), 'ts tm'); }).join('') + txt(336, 160, 'anni', 'ts') +
+        rect(X(1), 62, X(3) - X(1), 26, 'fL4 sL2 w1', 8) + txt((X(1) + X(3)) / 2, 79, 'corso: 1-3 anni', 'tb tm') +
+        rect(X(2), 100, X(5) - X(2), 26, 'fO sN w1', 8) + txt((X(2) + X(5)) / 2, 117, 'studio: 2-5 anni', 'tb tm') + txt((X(2) + X(5)) / 2, 138, 'sul rodilegno rosso', 'ts tm') +
+        txt(180, 186, 'non c\'è un numero unico', 'tb tm') + txt(180, 204, 'la larva resta nel legno più di un anno', 'ts tm'));
+      o += g('4', txt(180, 20, 'cosa si vede da fuori', 'tb tm') + txt(180, 36, 'il danno lo fa la larva, dentro il legno', 'ts tm') +
+        P3(0, txt(62, 62, 'fori e rosura', 'tb tm') + rect(16, 80, 92, 24, 'fA sA w1', 8) + circ(52, 92, 4.4, 'fN') + ell(52, 112, 12, 4.6, 'fY o8 sA w1') + [[40, 114], [64, 114], [46, 118], [58, 118]].map(function (p) { return ell(p[0], p[1], 2.4, 1.4, 'fA'); }).join('') + txt(62, 142, 'rosura ed escrementi', 'ts tm') + txt(62, 154, 'alla base del ramo', 'ts tm')) +
+        P3(1, txt(180, 62, 'rametti secchi', 'tb tm') + line(136, 132, 214, 82, 'sA w3') + fogliaTop(148, 124, 26, 'fL3', -38) + fogliaTop(176, 106, 26, 'fA', -34) + fogliaTop(194, 94, 24, 'fA', -28) + fogliaTop(168, 114, 22, 'fA', -78) + txt(180, 148, 'rametti che seccano', 'ts tm') + txt(180, 160, 'in estate', 'ts tm')) +
+        P3(2, txt(298, 62, 'rami spezzati', 'tb tm') + path('M254,92 L296,88 L292,98 L302,106 L254,110Z', 'fA sA w1') + path('M310,104 L318,98 L342,124 L332,136 L312,114Z', 'fA sA w1') + line(292, 98, 286, 112, 'sN w1 o6') + txt(298, 148, 'rami che si spezzano', 'ts tm') + txt(298, 160, 'piante giovani', 'ts tm')) +
+        txt(180, 192, 'fori con rosura alla base dei rami', 'tb tm') + txt(180, 208, 'il segno tipico: pensa ai rodilegno', 'ts tm'));
+      o += g('5', txt(180, 20, 'quando guardare e come seguirli', 'tb tm') + H.mesi(30, 30, 300, [[6, 8, 'fO']], 14) + txt(180, 68, 'in estate: rametti che seccano e fori con rosura', 'ts tm') +
+        rect(8, 76, 170, 98, 'fW sN w1', 10) + txt(93, 92, 'trappole a feromoni', 'tb tm') + I.trappolaFer(93, 132, 1.5) + txt(93, 166, 'seguono il volo degli adulti', 'ts tm') +
+        rect(186, 76, 166, 98, 'fW sN w1', 10) + txt(269, 92, 'studio sui noci in Iran', 'tb tm') +
+        arrow(202, 128, 202, 104, 'K') + txt(214, 110, 'temperature più alte', 'ts') + txt(214, 124, 'più danno', 'tb') +
+        arrow(202, 138, 202, 162, 'P') + txt(214, 148, 'umidità e giorni di gelo', 'ts') + txt(214, 162, 'meno danno', 'tb') +
+        txt(180, 194, 'si guarda in estate e si segue il volo', 'tb tm') + txt(180, 210, 'con le trappole a feromoni', 'ts tm'));
+      return svg(o, S.rodilegno.etichetta);
+    }
+  };
+
+  // ================================================================ mosche delle radici, cecidomie, tentredini e cinipidi
+  S.mosche_cecidomie = {
+    passi: 6, etichetta: 'Le larve delle mosche della cipolla e del cavolo sono senza zampe e vivono nel colletto, nelle radici o nel bulbo, e la piantina appassisce; la cecidomia dell\'olivo forma piccole galle verrucose su entrambe le pagine della foglia, con una sola larva in ciascuna; per decidere si campionano presto foglie e infiorescenze; le larve delle tentredini sembrano bruchi ma hanno più di cinque paia di false zampe; il cinipide del castagno depone nelle gemme in estate, le larve svernano e a primavera formano galle verdi o rosate, poi secche e legnose; i metodi più efficaci sono le varietà resistenti e il parassitoide Torymus sinensis',
+    svg: function () {
+      var o = '';
+      var radiciC = path('M91,110 C88,126 80,138 74,152 M91,110 C94,128 102,140 110,154 M91,110 C91,128 90,140 90,156', 'sA w2 nf');
+      o += g('1', txt(180, 20, 'mosche delle radici', 'tb tm') + txt(180, 36, 'mosca del cavolo e mosca della cipolla (Delia)', 'ts tm') +
+        P2(0, rect(10, 108, 162, 56, 'fA o3') + txt(91, 62, 'cavolo', 'tb tm') + line(91, 108, 91, 86, 'sL2 w3') + fogliaTop(91, 90, 32, 'fL3', 158) + fogliaTop(91, 90, 32, 'fL3', 22) + radiciC +
+          I.uovo(82, 106, 'fW sN w1', 0.7) + I.uovo(100, 106, 'fW sN w1', 0.7) + I.asticciola(100, 122, 1.4, 25) + I.asticciola(80, 130, 1.3, 155) + txt(91, 158, 'larve nel colletto', 'ts tm')) +
+        P2(1, rect(188, 108, 162, 56, 'fA o3') + txt(269, 62, 'cipolla', 'tb tm') + line(262, 112, 258, 82, 'sL2 w3') + line(269, 110, 269, 76, 'sL2 w3') + line(276, 112, 282, 84, 'sL2 w3') +
+          ell(269, 128, 24, 19, 'fW sN w1') + ell(269, 130, 14, 5, 'fA o6') + I.asticciola(269, 130, 1.7, 0) + path('M258,146 L255,156 M269,148 L269,158 M280,146 L283,156', 'nf sA w2') + txt(269, 158, 'larve nel bulbo', 'ts tm')) +
+        txt(180, 192, 'larve senza zampe, danno sotto terra', 'tb tm') + txt(180, 208, 'la piantina appassisce; 2-4 generazioni l\'anno', 'ts tm'));
+      var fogliaO = function (cx, cy, galle, k) {
+        k = k || 1;
+        return ell(cx, cy, N(62 * k), N(11 * k), 'fL4 sL2 w1', -6) + line(N(cx - 60 * k), N(cy + 6 * k), N(cx + 60 * k), N(cy - 6 * k), 'sL2 w1') + galle.map(function (p) { return circ(N(cx + p[0] * k), N(cy + p[1] * k), N(4.2 * Math.max(k, 0.8)), 'fL3 sL2 w1'); }).join('');
+      };
+      o += g('2', txt(180, 20, 'cecidomia dell\'olivo (Dasineura oleae)', 'tb tm') + txt(180, 36, 'galle sulle foglie giovani, su entrambe le pagine', 'ts tm') +
+        P2(0, txt(91, 60, 'galle sulla foglia', 'tb tm') + fogliaO(91, 90, [[-32, 4], [-10, 0], [16, -4], [38, -8]]) + txt(91, 112, 'pagina superiore', 'ts tm') + fogliaO(91, 134, [[-36, 6], [-14, 2], [10, -1], [34, -5]]) + txt(91, 156, 'pagina inferiore', 'ts tm')) +
+        P2(1, txt(269, 60, 'dentro la galla', 'tb tm') + circ(252, 108, 28, 'fL3 sL2 w2') + ell(252, 108, 18, 12, 'fW o8') + I.asticciola(252, 108, 1.7, -20, 'fO sN w1') + circ(276, 94, 2.8, 'fN') + line(281, 91, 296, 84, 'sN w1') + txt(318, 82, 'foro d\'uscita', 'ts tm') +
+          txt(269, 154, 'una sola larva per galla', 'ts tm')) +
+        txt(180, 192, 'tutto lo sviluppo avviene nella galla', 'tb tm') + txt(180, 208, 'di solito una generazione l\'anno', 'ts tm'));
+      var contatore = function (x0, y0, liv, c) { return rect(x0, y0, 80, 8, 'fW sN w1', 4) + rect(x0, y0, liv, 8, c, 4); };
+      o += g('3', txt(180, 20, 'quanto danno fa la cecidomia', 'tb tm') + txt(180, 36, 'secondo il corso e secondo il Servizio fitosanitario', 'ts tm') +
+        P3(0, txt(62, 62, 'danno modesto', 'tb tm') + txt(62, 75, 'secondo il corso', 'ts tm') + fogliaO(62, 96, [[-20, 3], [24, -2]], 0.7) + contatore(22, 114, 16, 'fL3') + txt(62, 140, 'di solito poche galle', 'ts tm')) +
+        P3(1, txt(180, 62, 'attacchi forti', 'tb tm') + txt(180, 75, 'giovani piante', 'ts tm') + fogliaO(180, 96, [[-40, 5], [-26, 2], [-12, 0], [2, -2], [16, -4], [30, -6], [42, -8]], 0.7) + contatore(140, 114, 62, 'fK') + txt(180, 138, 'vegetazione e produzione', 'ts tm') + txt(180, 150, 'dell\'anno compromesse', 'ts tm')) +
+        P3(2, txt(298, 62, 'campionare', 'tb tm') + fogliaO(298, 100, [[-20, 3], [20, -3]], 0.7) + H.lente(310, 104, 12) + txt(298, 140, 'foglie e infiorescenze', 'ts tm') + txt(298, 152, 'presto: cerca le larve', 'ts tm')) +
+        txt(180, 184, 'le fonti non coincidono', 'tb tm') + txt(180, 198, 'intervento solo con presenze molto elevate', 'ts tm') + txt(180, 211, 'o con forte danno l\'anno prima', 'ts tm'));
+      o += g('4', txt(180, 20, 'tentredini: bruchi con più false zampe', 'tb tm') + txt(180, 36, 'sono imenotteri, non farfalle', 'ts tm') +
+        P2(0, txt(91, 62, 'bruco di farfalla', 'tb tm') + I.larvaZampe(36, 100, 9, [3, 4, 5, 6, 7], 'fL4') + txt(91, 130, 'fino a 5 paia', 'ts tm') + txt(91, 143, 'di false zampe', 'ts tm')) +
+        P2(1, txt(269, 62, 'larva di tentredine', 'tb tm') + I.larvaZampe(214, 100, 9, [3, 4, 5, 6, 7, 8], 'fL3') + txt(269, 130, 'più di 5 paia', 'ts tm') + txt(269, 143, 'di false zampe', 'ts tm')) +
+        H.frutto(40, 190, 10, 'fL3') + circ(44, 194, 2.4, 'fN') + txt(60, 188, 'alcune larve scavano nei frutticini', 'tb') + txt(60, 203, 'si controlla dalla fioritura alla caduta dei frutticini', 'ts'));
+      var P4 = function (i, inner) { return rect(6 + i * 89, 46, 84, 122, 'fW sN w1', 10) + inner; };
+      var gemma = function (x, y, s) { return ell(x, y, 8 * s, 12 * s, 'fA sA w1') + path('M' + N(x - 8 * s) + ',' + N(y - 2 * s) + ' C' + x + ',' + N(y - 8 * s) + ' ' + x + ',' + N(y - 8 * s) + ' ' + N(x + 8 * s) + ',' + N(y - 2 * s), 'nf sA w1 o6'); };
+      o += g('5', txt(180, 20, 'cinipide del castagno', 'tb tm') + txt(180, 36, 'una generazione l\'anno, solo femmine', 'ts tm') +
+        P4(0, txt(48, 62, 'estate', 'tb tm') + I.cinipide(48, 92, 2, 0) + gemma(48, 130, 1) + circ(46, 128, 1.4, 'fW') + circ(51, 133, 1.4, 'fW') + txt(48, 150, 'uova in gemma', 'ts tm')) +
+        P4(1, txt(137, 62, 'inverno', 'tb tm') + gemma(137, 100, 1.3) + ell(137, 104, 4, 6.4, 'fW sN w1') + txt(137, 138, 'larve in gemma', 'ts tm') + txt(137, 151, 'non si vedono', 'ts tm')) +
+        P4(2, txt(226, 62, 'primavera', 'tb tm') + line(226, 140, 226, 86, 'sL2 w3') + circ(214, 100, 9, 'fL3 sL2 w1') + circ(238, 94, 8, 'fK o6 sK w1') + circ(220, 122, 7, 'fL3 sL2 w1') + fogliaTop(226, 112, 20, 'fL3', 20) + txt(226, 148, 'galle verdi', 'ts tm') + txt(226, 160, 'o rosate', 'ts tm')) +
+        P4(3, txt(315, 62, 'poi', 'tb tm') + line(315, 140, 315, 90, 'sA w3') + circ(303, 104, 8, 'fA sA w1') + circ(327, 98, 7, 'fA sA w1') + circ(309, 124, 6, 'fA sA w1') + txt(315, 148, 'galle secche', 'ts tm') + txt(315, 160, 'e legnose', 'ts tm')) +
+        txt(180, 190, 'adulti: vespette nere di 2-3 mm, in estate', 'tb tm') + txt(180, 206, 'uova e larve nelle gemme non si vedono: si vedono le galle', 'ts tm'));
+      o += g('6', txt(180, 20, 'cinipide: danno e nemico naturale', 'tb tm') + txt(180, 36, 'secondo la scheda EPPO', 'ts tm') +
+        P3(0, txt(62, 62, 'meno foglia', 'tb tm') + fogliaTop(16, 92, 90, 'fL3', 0) + rect(26, 122, 72, 10, 'fW sN w1', 5) + rect(26, 122, 22, 10, 'fL3', 5) + txt(62, 148, 'fino al 70%', 'tb tm') + txt(62, 160, 'di superficie in meno', 'ts tm')) +
+        P3(1, txt(180, 62, 'Torymus sinensis', 'tb tm') + I.parassitoide(180, 90, 2.4, 0) + circ(180, 126, 7, 'fL3 sL2 w1') + txt(180, 148, 'parassitoide', 'ts tm') + txt(180, 160, 'in Italia dal 2005', 'ts tm')) +
+        P3(2, txt(298, 62, 'metodi efficaci', 'tb tm') + spunta(258, 92) + txt(270, 90, 'varietà', 'ts') + txt(270, 102, 'resistenti', 'ts') + spunta(258, 128) + txt(270, 126, 'controllo', 'ts') + txt(270, 138, 'biologico', 'ts')) +
+        txt(180, 186, 'nessun insetticida efficace (corso)', 'tb tm') + txt(180, 202, 'in Calabria dal 2009, oggi contenuto', 'ts tm') + txt(180, 214, 'in gran parte dei castagneti', 'ts tm'));
+      return svg(o, S.mosche_cecidomie.etichetta);
+    }
+  };
+
+  // ================================================================ lumache, forbicine, formiche
+  S.lumache_forbicine = {
+    passi: 5, etichetta: 'Chiocciole e limacce sono molluschi, non insetti: rodono le foglie in modo irregolare e lasciano scie di bava lucida, di notte e dopo la pioggia; si cercano di sera o con trappole a tegola; sul mais giovane il loro danno somiglia a un danno meccanico, con poco danno la pianta compensa e con danni forti il raccolto cala; le forbicine di notte rodono frutti maturi e germogli ma mangiano anche afidi; le formiche allevano afidi e cocciniglie; il grillotalpa si nutre di molte colture e danneggia anche scavando',
+    svg: function () {
+      var o = '';
+      o += g('1', txt(180, 20, 'chiocciole e limacce', 'tb tm') + txt(180, 36, 'molluschi, non insetti', 'ts tm') +
+        rect(8, 44, 170, 84, 'fW sN w1', 10) + txt(93, 60, 'chiocciola', 'tb tm') + I.lumaca(93, 90, 2.8) + txt(93, 124, 'con il guscio', 'ts tm') +
+        rect(186, 44, 166, 84, 'fW sN w1', 10) + txt(269, 60, 'limaccia', 'tb tm') + I.limaccia(269, 92, 2.8) + txt(269, 124, 'senza guscio', 'ts tm') +
+        fogliaTop(20, 176, 124, 'fL3', 0) + [[60, 154], [84, 152], [108, 156]].map(function (p) { return circ(p[0], p[1], 4.6, 'fW'); }).join('') + txt(82, 144, 'rosure irregolari', 'ts tm') +
+        path('M156,178 C190,164 230,192 270,174', 'nf sP w3 o6') + I.lumaca(300, 174, 0.9) + txt(220, 198, 'scia di bava lucida', 'ts tm') +
+        txt(180, 214, 'uova in nidi nel terreno: i piccoli sono lumache in miniatura', 'ts tm'));
+      o += g('2', txt(180, 20, 'quando guardarle e quanto contano', 'tb tm') + txt(180, 36, 'attive con piogge e irrigazioni, poi nascoste', 'ts tm') +
+        P2(0, txt(91, 60, 'sera o dopo la pioggia', 'tb tm') + H.luna(36, 88, 9) + H.pioggia(70, 74, 4) + I.lumaca(60, 118, 1.6) + path('M112,138 C112,100 168,100 168,138Z', 'fA sA w2') + I.lumaca(120, 136, 0.7) + txt(91, 158, 'si usano trappole a tegola', 'ts tm')) +
+        P2(1, txt(269, 60, 'mais giovane', 'tb tm') + line(210, 140, 210, 74, 'sN w1') + line(210, 140, 338, 140, 'sN w1') + path('M214,112 C230,102 248,100 266,108 C290,120 314,134 336,138', 'nf sO w3') +
+          txt(222, 84, 'poco danno:', 'ts') + txt(222, 96, 'compensa', 'ts') + txt(300, 100, 'molto danno:', 'ts tm') + txt(300, 112, 'la resa cala', 'ts tm') + txt(274, 154, 'danno delle limacce →', 'ts tm') + txt(222, 70, 'resa', 'ts tm')) +
+        txt(180, 192, 'il danno somiglia a un danno meccanico', 'tb tm') + txt(180, 208, 'dipende da quanto danno e dalle condizioni', 'ts tm'));
+      o += g('3', txt(180, 20, 'forbicine: ladre o alleate?', 'tb tm') + txt(180, 36, 'Forficula auricularia', 'ts tm') +
+        P3(0, txt(62, 62, 'di giorno', 'tb tm') + rect(22, 78, 80, 32, 'fY sA w1', 4) + [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return line(28 + i * 9, 80, 28 + i * 9, 108, 'sA w1'); }).join('') + I.forbicina(60, 124, 1.1, 0) + txt(62, 144, 'nascoste in fessure', 'ts tm') + txt(62, 156, 'e bande di cartone', 'ts tm')) +
+        P3(1, txt(180, 62, 'di notte', 'tb tm') + H.luna(146, 82, 8) + H.frutto(190, 104, 14, 'fK') + circ(196, 100, 4.4, 'fW') + I.forbicina(168, 124, 1.1, -10) + txt(180, 144, 'rodono frutti maturi', 'ts tm') + txt(180, 156, 'e germogli', 'ts tm')) +
+        P3(2, txt(298, 62, 'predatrici', 'tb tm') + I.afide(270, 96, 'fO', 1.2) + I.afide(288, 104, 'fO', 1.2) + I.forbicina(300, 124, 1.1, 0) + spunta(328, 90) + txt(298, 144, 'mangiano afidi,', 'ts tm') + txt(298, 156, 'cocciniglie e larve', 'ts tm')) +
+        txt(180, 186, 'melo: bande collose che le escludevano', 'tb tm') + txt(180, 202, 'hanno fatto salire del 20-25% l\'afide lanigero', 'ts tm') + txt(180, 214, 'sui germogli nuovi', 'ts tm'));
+      var fila = [[85, 150], [88, 134], [84, 118], [87, 102], [85, 86]].map(function (p) { return I.formica(p[0], p[1], 1.1, -90); }).join('');
+      o += g('4', txt(180, 20, 'formiche: allevano afidi e cocciniglie', 'tb tm') + txt(180, 36, 'salgono sulle piante per la melata', 'ts tm') +
+        P2(0, txt(91, 60, 'file sul tronco', 'tb tm') + rect(70, 70, 30, 90, 'fA sA w1', 3) + fila + txt(137, 98, 'segnale di', 'ts tm') + txt(137, 110, 'afidi o', 'ts tm') + txt(137, 122, 'cocciniglie', 'ts tm')) +
+        P2(1, txt(269, 60, 'melata e nemici', 'tb tm') + path('M200,150 C230,134 262,124 332,108', 'nf sL2 w3') + I.afide(222, 140, 'fO', 1.1) + I.afide(244, 132, 'fO', 1.1) + goccia(232, 152, 'fY') + I.formica(262, 120, 1.1, -25) +
+          H.coccinella(312, 132) + croce(312, 132, 9) + txt(312, 154, 'nemici disturbati', 'ts tm')) +
+        txt(180, 192, 'formica argentina (Linepithema humile)', 'tb tm') + txt(180, 208, 'colonie perenni, invasiva nei citreti', 'ts tm'));
+      var card = function (x0, y0, titolo, riga, icona) { return rect(x0, y0, 170, 62, 'fW sN w1', 10) + icona + txt(x0 + 122, y0 + 26, titolo, 'tb tm') + txt(x0 + 122, y0 + 40, riga, 'ts tm'); };
+      o += g('5', txt(180, 20, 'leggere le tracce', 'tb tm') + txt(180, 36, 'che cosa lascia ciascuno', 'ts tm') +
+        card(6, 44, 'molluschi', 'bava e rosure', I.lumaca(40, 78, 1.3) + path('M12,92 C22,96 32,92 60,94', 'nf sP w2 o6')) +
+        card(184, 44, 'forbicine', 'rosure di notte', H.frutto(206, 84, 10, 'fK') + circ(210, 80, 3.2, 'fW') + I.forbicina(228, 90, 0.9, 0)) +
+        card(6, 112, 'formiche', 'afidi o cocciniglie', I.formica(30, 150, 1.1, 0) + I.formica(44, 142, 1.1, -30)) +
+        card(184, 112, 'grillotalpa', 'danneggia scavando', I.grillotalpa(224, 148, 1.4)) +
+        txt(180, 196, 'cavallette: alcune specie, come Calliptamus italicus,', 'ts tm') + txt(180, 210, 'possono essere parassiti molto importanti', 'ts tm'));
+      return svg(o, S.lumache_forbicine.etichetta);
+    }
+  };
+
+  // ================================================================ altri acari
+  S.altri_acari = {
+    passi: 5, etichetta: 'Gli acari sono tanto piccoli che nella foto si vede il danno: il tarsonemide (Polyphagotarsonemus latus) lascia foglie giovani piccole, deformate, indurite e bronzate sotto, con gli apici bloccati, ed è frequente su peperone e melanzana in serra; è polifago e forse un complesso di specie; con la lente si separa dai ragnetti rossi, dagli eriofidi e dai tripidi; sui cereali ci sono due acari, Penthaleus major e Petrobia latens; contro i ragnetti si usano i fitoseidi, contro il tarsonemide si studiano il predatore Neoseiulus californicus e le varietà di peperone resistenti',
+    svg: function () {
+      var o = '';
+      o += g('1', txt(180, 20, 'si vede il danno, non l\'acaro', 'tb tm') + txt(180, 36, 'tarsonemide: attacca le foglie giovani dei germogli', 'ts tm') +
+        P2(0, txt(91, 62, 'tarsonemide', 'tb tm') + I.acaro(91, 104, 5, 'fY') + circ(91, 104, 30, 'nf sN w1 tratti') + txt(91, 150, 'Polyphagotarsonemus latus', 'ts tm') + txt(91, 162, 'tanto piccolo: si vede il danno', 'ts tm')) +
+        P2(1, txt(269, 62, 'peperone e melanzana', 'tb tm') + path('M200,118 L269,84 L338,118Z', 'fW sN w2') + rect(208, 118, 122, 40, 'fW sN w2') + H.pianta(244, 156, 0.9, 'fK') + H.pianta(296, 156, 0.9, 'fS') + txt(269, 108, 'serra', 'ts tm')) +
+        txt(180, 192, 'frequente in serra', 'tb tm') + txt(180, 208, 'sulle foglie giovani, in cima ai germogli', 'ts tm'));
+      o += g('2', txt(180, 20, 'foglie piccole, dure, bronzate sotto', 'tb tm') + txt(180, 36, 'e gli apici dei germogli si bloccano', 'ts tm') +
+        P2(0, txt(91, 62, 'germoglio', 'tb tm') + line(70, 148, 80, 84, 'sL2 w3') + path('M80,100 C66,88 56,100 62,112 C72,110 78,106 80,100Z', 'fL3 sL2 w1') + path('M80,112 C96,102 106,112 100,124 C90,122 84,118 80,112Z', 'fL3 sL2 w1') + path('M78,88 C70,76 82,70 86,80 C84,84 82,86 78,88Z', 'fL3 sL2 w1') + txt(130, 80, 'apice bloccato', 'ts tm') + line(104, 82, 86, 82, 'sN w1') + txt(91, 158, 'piccole e deformate', 'ts tm')) +
+        P2(1, txt(269, 62, 'rovescio della foglia', 'tb tm') + fogliaTop(210, 108, 100, 'fA', 0) + ell(252, 102, 24, 4, 'fW o3') + I.acaro(250, 112, 1.2, 'fY') + txt(269, 158, 'bronzata sotto, indurita', 'ts tm')) +
+        H.chip(95, 192, 170, 'polifago: 57 famiglie di piante') + H.chip(270, 192, 170, 'forse un complesso di specie') + txt(180, 210, 'ipotesi di uno studio del 2022', 'ts tm'));
+      var web = path('M18,96 L98,118 M24,122 L96,100 M40,92 L70,126', 'nf sN w1 o3');
+      o += g('3', txt(180, 20, 'come separarlo da ragnetti e tripidi', 'tb tm') + txt(180, 36, 'con la lente guarda sotto la foglia', 'ts tm') +
+        P3(0, txt(62, 62, 'ragnetto rosso', 'tb tm') + fogliaTop(14, 108, 92, 'fL3', 0) + [[30, -6], [44, 2], [56, -4], [68, 3], [80, -2]].map(function (p) { return circ(14 + p[0], 108 + p[1], 2.4, 'fY'); }).join('') + web + I.acaro(58, 124, 1, 'fK') + txt(62, 148, 'puntini gialli', 'ts tm') + txt(62, 160, 'e ragnatele', 'ts tm')) +
+        P3(1, txt(180, 62, 'eriofide', 'tb tm') + fogliaTop(132, 108, 92, 'fA', 0) + ell(176, 102, 22, 3.6, 'fW o3') + I.eriofide(178, 124, 1.2, 0) + circ(178, 124, 14, 'nf sN w1 tratti') + txt(180, 148, 'bronzatura', 'ts tm') + txt(180, 160, 'senza ragnatele', 'ts tm')) +
+        P3(2, txt(298, 62, 'tripidi', 'tb tm') + fogliaTop(250, 108, 92, 'fL3', 0) + ell(278, 104, 14, 5, 'fW o8') + ell(306, 110, 12, 4, 'fW o8') + [[274, 106], [284, 102], [304, 112], [310, 108]].map(function (p) { return circ(p[0], p[1], 1.3, 'fN'); }).join('') + txt(298, 148, 'argentature con', 'ts tm') + txt(298, 160, 'puntini neri', 'ts tm')) +
+        txt(180, 190, 'se la foto mostra solo il danno', 'tb tm') + txt(180, 206, 'serve la lente per vedere se sono acari o tripidi', 'ts tm'));
+      o += g('4', txt(180, 20, 'acari dei cereali', 'tb tm') + txt(180, 36, 'due specie riconosciute dall\'app', 'ts tm') +
+        rect(8, 44, 170, 86, 'fW sN w1', 10) + txt(93, 60, 'Penthaleus major', 'tb tm') + I.acaro(93, 92, 3.6, 'fP') + txt(93, 122, '«blue oat mite»', 'ts tm') +
+        rect(186, 44, 166, 86, 'fW sN w1', 10) + txt(269, 60, 'Petrobia latens', 'tb tm') + I.acaro(269, 92, 3.6, 'fA') + txt(269, 122, '«brown wheat mite»', 'ts tm') +
+        txt(180, 146, 'in Colorado è nel campo dalla semina alla raccolta', 'ts tm') + H.mesi(30, 152, 300, [[9, 12, 'fO'], [1, 6, 'fO']], 14) +
+        txt(180, 196, 'parassita sporadico dei cereali invernali', 'tb tm') + txt(180, 212, 'ma può fare danni economici', 'ts tm'));
+      o += g('5', txt(180, 20, 'predatori e resistenza', 'tb tm') + txt(180, 36, 'ragnetti e tarsonemide si gestiscono in modo diverso', 'ts tm') +
+        P2(0, txt(91, 62, 'ragnetti: fitoseidi', 'tb tm') + I.fitoseide(50, 100, 3.2) + arrow(76, 100, 100, 100, 'N') + I.acaro(124, 100, 3.2, 'fK') + txt(91, 128, 'Phytoseiulus, Amblyseius', 'ts tm') + txt(91, 140, 'evitare polvere e stress idrico', 'ts tm') + txt(91, 152, 'acaricidi selettivi oltre soglia', 'ts tm')) +
+        P2(1, txt(269, 62, 'tarsonemide', 'tb tm') + I.fitoseide(228, 100, 3.2) + arrow(254, 100, 278, 100, 'N') + I.acaro(300, 100, 3.2, 'fY') + txt(269, 128, 'Neoseiulus californicus', 'ts tm') + txt(269, 140, 'e peperone resistente:', 'ts tm') + txt(269, 152, 'in studio su peperone in serra', 'ts tm')) +
+        rect(30, 180, 300, 24, 'fK', 12) + txt(180, 196, 'alta resistenza ad alcuni acaricidi comuni', 'tw tb tm'));
+      return svg(o, S.altri_acari.etichetta);
     }
   };
 

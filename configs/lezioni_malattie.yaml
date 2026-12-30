@@ -613,3 +613,54 @@ lezioni:
       - {titolo: "Nematicidal volatiles from Bacillus atrophaeus promote growth in tomato against Meloidogyne incognita (International Journal of Molecular Sciences, 2021)", url: "https://doi.org/10.3390/ijms22095049"}
       - {titolo: "Metagenomic insights into endophytes and infection by the root-knot nematode in tomato roots (Scientific Reports, 2015)", url: "https://doi.org/10.1038/srep17087"}
       - {titolo: "Corso dell'app: Nematodi", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- altre malattie da funghi: la patata
+  - id: funghi_patata
+    gruppo: malattie
+    scena: funghi_patata
+    titolo: "Altre malattie da funghi: l'esempio della patata"
+    breve: "Come ragionare quando la malattia non è tra le più note: foglia, stelo, radici o tubero? Alternaria, rizoctonia, verticilliosi, silver scurf e marciume secco."
+    chiavi: [patata, alternaria, Alternaria solani, rizoctonia, Rhizoctonia solani, black scurf, cancro dello stelo, verticilliosi, Verticillium, potato early dying, silver scurf, Helminthosporium solani, marciume secco, Fusarium, tubero, funghi, anelli concentrici, sclerozi]
+    capitoli: [[funghi, "Altri casi"]]
+    passi:
+      - {titolo: "Prima: dove sta il danno?", testo: "Quando una malattia da fungo non è tra le più note, si parte dall'organo colpito: foglia, stelo e colletto, radici e vasi, tubero. Sulla patata i funghi attaccano tutte queste parti e ognuna dà indizi diversi."}
+      - {titolo: "Sulla foglia: alternaria", testo: "L'alternariosi (Alternaria solani) fa una serie di anelli concentrici sulla foglia, l'effetto «bersaglio». Riduce la superficie che fa fotosintesi, quindi i tuberi sono meno numerosi e più piccoli. È diffusa e può essere molto dannosa secondo varietà, meteo e inoculo nel terreno."}
+      - {titolo: "Stelo e colletto: rizoctonia", testo: "Rhizoctonia solani vive nel terreno e viaggia anche con i tuberi da seme. Provoca il cancro dello stelo e il black scurf (croste nere); si riproduce per ife e sclerozi, le strutture con cui il fungo resiste. Fa perdere resa e qualità."}
+      - {titolo: "Nel terreno e nei vasi: verticilliosi", testo: "La verticilliosi (Verticillium dahliae e V. albo-atrum), detta anche «potato early dying», è considerata una delle malattie più dannose della patata nel mondo. Peggiora quando nel terreno ci sono anche i nematodi delle lesioni radicali (Pratylenchus): la pianta appassisce e la resa cala."}
+      - {titolo: "Sul tubero: silver scurf e marciumi", testo: "Il silver scurf (Helminthosporium solani) è un difetto della buccia del tubero ed è più frequente con più umidità nel terreno. Il marciume secco da Fusarium colpisce i tuberi in magazzino ed è una delle principali malattie di post-raccolta, con perdite importanti."}
+    semplice:
+      - "Un fungo può attaccare foglia, stelo, radici o tubero: si capisce quale guardando dove sta il danno."
+      - "Anelli a bersaglio sulla foglia; cancro e croste allo stelo; appassimento da radici e vasi; difetti e marciumi sul tubero."
+    ricorda:
+      - "Anelli concentrici a bersaglio sulla foglia di patata: alternaria."
+      - "Rizoctonia: cancro dello stelo e black scurf, dal terreno e dal seme."
+      - "Verticilliosi: appassimento da funghi del terreno, peggio con i nematodi delle lesioni radicali."
+      - "Sul tubero: silver scurf in campo, marciume secco da Fusarium in magazzino."
+    attenzione:
+      - "Nell'app la classe «Malattie fungine della patata (generiche)» raccoglie foto di malattie da funghi diverse senza distinguerle: da sola non dice quale sia; conta l'organo colpito."
+      - "La peronospora della patata non è un fungo vero (è un oomicete) e ha una lezione propria: Peronospore."
+      - "Le fonti sono studi su ciascuna malattia: gli interventi dipendono da etichetta e Disciplinare."
+    verifica:
+      - domanda: "Che segno lascia l'alternaria sulla foglia di patata?"
+        opzioni: ["Anelli concentrici a bersaglio", "Polvere arancione", "Muffa bianca soffice sotto la foglia"]
+        giusta: 0
+        perche: "L'alternariosi si riconosce da una serie di anelli concentrici: l'effetto bersaglio."
+      - domanda: "Dove vive la rizoctonia e come si diffonde?"
+        opzioni: ["Nel terreno e con i tuberi da seme", "Solo nell'aria, portata dagli insetti", "Solo nei frutti"]
+        giusta: 0
+        perche: "Rhizoctonia solani è un fungo del terreno e del seme."
+      - domanda: "Quale malattia peggiora quando ci sono anche i nematodi delle lesioni radicali?"
+        opzioni: ["La verticilliosi (potato early dying)", "L'alternariosi", "Il silver scurf"]
+        giusta: 0
+        perche: "La gravità del potato early dying aumenta con Verticillium e nematodi delle lesioni radicali insieme."
+      - domanda: "Dove colpisce il marciume secco da Fusarium?"
+        opzioni: ["Il tubero in magazzino", "La foglia in primavera", "Il fiore"]
+        giusta: 0
+        perche: "È una malattia di post-raccolta dei tuberi conservati."
+    fonti:
+      - {titolo: "Eco-Safe Management of Potato Early Blight Caused by Alternaria solani (Potato Research, 2024)", url: "https://doi.org/10.1007/s11540-022-09612-6"}
+      - {titolo: "Potato black scurf and stem canker: pathogen biology, global distribution, traditional and modern diagnostics (Plant Disease, 2026)", url: "https://doi.org/10.1094/pdis-10-25-2158-fe"}
+      - {titolo: "Status and Best Management Practices of Potato Early Dying Disease in New Brunswick, Canada (Biology, 2025)", url: "https://doi.org/10.3390/biology14050514"}
+      - {titolo: "Effect of Geographic Location and Soil Moisture on In-Field Development of Silver Scurf of Potato (Plant Disease, 2026)", url: "https://doi.org/10.1094/pdis-12-25-2622-re"}
+      - {titolo: "Morphological Characterization and Pathogenicity Screening of Fusarium Isolates Associated with Dry Rot of Stored Potato Tubers in Mascara, Algeria (Plants, 2026)", url: "https://doi.org/10.3390/plants15131999"}
+      - {titolo: "Corso dell'app: Malattie da funghi e peronospore - Altri casi", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}

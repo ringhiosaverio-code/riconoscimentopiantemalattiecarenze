@@ -599,3 +599,52 @@ lezioni:
     fonti:
       - {titolo: "Characteristics of Sunburn Browning Fruit and Rootstock-Dependent Damage-Free Yield of Ambrosia Apple after Sustained Summer Heat Events (Plants, 2022)", url: "https://doi.org/10.3390/plants11091201"}
       - {titolo: "Corso dell'app: Pianta sana, stress o malattia?", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- mais, soia e banano
+  - id: mais_soia_banano
+    gruppo: piante
+    scena: mais_soia_banano
+    titolo: "Mais, soia e banano: tre colture da riconoscere dalla foglia"
+    breve: "Come si riconoscono dal portamento, dalla foglia, dal fiore e dal frutto, e quali problemi aspettarsi in ogni fase."
+    chiavi: [mais, soia, banano, Zea mays, Glycine max, Musa, foglia a nastro, nervatura centrale, tre foglioline, pseudofusto, rizoma, polloni, spiga, baccelli, piralide, diabrotica, elateridi, nottue, strelitzia]
+    capitoli: [[colture, "Cereali, legumi e tropicali"]]
+    passi:
+      - {titolo: "Mais: la foglia a nastro", testo: "Il mais è una graminacea annuale alta 1,5-3 m, con un fusto unico. La foglia è lunga come un nastro, alterna, con la nervatura centrale chiara e il margine ondulato. La nervatura centrale sostiene la foglia e aiuta la fotosintesi."}
+      - {titolo: "Mais: fiori, spiga e radici", testo: "In cima c'è il pennacchio maschile; il fiore femminile è sulla spiga laterale, con i «capelli» (le sete). La spiga ha i chicchi in file ed è avvolta dalle brattee. Il fusto è un culmo pieno con nodi; le radici sono fascicolate, con radici aeree alla base."}
+      - {titolo: "Soia: tre foglioline pelose", testo: "La soia è una leguminosa annuale estiva. La foglia è composta da tre foglioline ovali e pelose: le leguminose come la soia hanno tipicamente foglie trifogliate. I fiori sono piccoli, bianchi o viola, all'ascella delle foglie; i baccelli sono pelosi, con 2-3 semi; il fusto è eretto e peloso."}
+      - {titolo: "Banano: un'erba gigante", testo: "Il banano è una grande erba perenne: il «tronco» è uno pseudofusto di guaine fogliari e il fusto vero è il rizoma sotterraneo. Le foglie sono enormi, a nastro, e si lacerano col vento. L'infiorescenza pende, con brattee viola, e dà caschi di bacche allungate. Ogni pseudofusto fruttifica una volta e viene sostituito dai polloni."}
+      - {titolo: "L'anno della coltura e i problemi", testo: "Mais: alla nascita elateridi (ferretti) e nottue grigie tagliano le piantine; alla levata piralide, afidi, ruggine ed elmintosporiosi; poi fioritura, riempimento della granella e raccolta a fine estate. Sulle radici diabrotica e ferretti. Soia: semina in primavera, fioritura in estate, raccolta a fine estate."}
+    semplice:
+      - "Mais: foglia lunga come un nastro, con una nervatura chiara al centro."
+      - "Soia: foglia fatta da tre foglioline pelose."
+      - "Banano: foglie enormi e un finto tronco fatto di guaine."
+    ricorda:
+      - "Mais: nervatura centrale chiara, margine ondulato, pennacchio in cima e spiga laterale con le sete; il sorgo ha foglie simili ma la pannocchia in cima."
+      - "Soia: tre foglioline ovali e pelose; baccelli pelosi con 2-3 semi."
+      - "Banano: pseudofusto di guaine, il fusto vero è il rizoma; la strelitzia ha foglie più piccole e coriacee."
+    attenzione:
+      - "In Sicilia e in Calabria il banano si coltiva solo in zone riparate."
+      - "Sapere su che coltura si è cambia tutto: le malattie e gli insetti possibili, i prodotti registrati e le soglie del Disciplinare (corso dell'app)."
+      - "Dove il mais si coltiva senza lavorazioni e con molta pioggia, le limacce sono spesso i parassiti invertebrati più difficili: il loro danno somiglia a un danno meccanico, poco danno può essere compensato dalla pianta e un danno forte riduce la resa (studio del 2025)."
+    verifica:
+      - domanda: "Com'è la foglia del mais?"
+        opzioni: ["Lunga come un nastro, con la nervatura centrale chiara", "Composta da tre foglioline pelose", "Piccola, coriacea e lucida"]
+        giusta: 0
+        perche: "Il mais ha foglie lunghe a nastro con la nervatura centrale chiara e il margine ondulato."
+      - domanda: "Quante foglioline ha la foglia composta della soia?"
+        opzioni: ["Tre", "Cinque", "Una"]
+        giusta: 0
+        perche: "La soia ha foglie trifogliate: tre foglioline ovali e pelose."
+      - domanda: "Che cos'è il «tronco» del banano?"
+        opzioni: ["Uno pseudofusto fatto di guaine fogliari", "Un tronco di legno duro", "Un ramo che si lignifica"]
+        giusta: 0
+        perche: "Il fusto vero è il rizoma sotterraneo; il «tronco» è fatto di guaine delle foglie."
+      - domanda: "Cosa taglia le piantine di mais appena nate?"
+        opzioni: ["Elateridi (ferretti) e nottue grigie", "La piralide", "La ruggine"]
+        giusta: 0
+        perche: "Alla nascita elateridi e nottue grigie tagliano le piantine; la piralide arriva alla levata."
+    fonti:
+      - {titolo: "Genome-wide association studies on leaf midrib architecture in maize (Frontiers in Plant Science, 2025)", url: "https://doi.org/10.3389/fpls.2025.1671460"}
+      - {titolo: "QTL mapping and BSR-seq revealed loci and candidate genes associated with the sporadic multifoliolate phenotype in soybean (Theoretical and Applied Genetics, 2024)", url: "https://doi.org/10.1007/s00122-024-04765-z"}
+      - {titolo: "Feeding by slugs on maize imposes variable productivity costs but can induce compensatory growth under some conditions (Pest Management Science, 2025)", url: "https://doi.org/10.1002/ps.70148"}
+      - {titolo: "Corso dell'app: Riconoscere le colture - Cereali, legumi e tropicali", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}

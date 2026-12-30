@@ -722,3 +722,251 @@ lezioni:
       - {titolo: "Environmental variables influence the developmental stages of the citrus leafminer, infestation level and mined leaves physiological response of Kinnow mandarin (Scientific Reports, 2021)", url: "https://doi.org/10.1038/s41598-021-87160-8"}
       - {titolo: "Nitrogen and water availability to tomato plants triggers bottom-up effects on the leafminer Tuta absoluta (Scientific Reports, 2014)", url: "https://doi.org/10.1038/srep04455"}
       - {titolo: "Corso dell'app: Riconoscere il danno senza vedere l'insetto", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- psille
+  - id: psille
+    gruppo: insetti
+    scena: psille
+    titolo: "Psille: le piccole cicale dalle ninfe piatte (cotonello, pero, agrumi)"
+    breve: "Come si riconoscono, perché fanno cera o melata e perché alcune portano malattie e vanno segnalate."
+    chiavi: [psille, psilla, cotonello, Euphyllura olivina, psilla del pero, Cacopsylla pyri, Diaphorina citri, Trioza erytreae, greening, huanglongbing, moria del pero, fitoplasma, melata, cera, ninfe piatte, quarantena, Liberibacter]
+    capitoli: [[succhiatori, "Psille"]]
+    passi:
+      - {titolo: "Piccole cicale che saltano", testo: "Le psille sono insetti di 2-4 mm che sembrano minuscole cicale: l'adulto salta e vola e tiene le ali a tetto sul corpo. Come gli altri succhiatori pungono la pianta e bevono la linfa; ninfe e adulti fanno il danno insieme."}
+      - {titolo: "Ninfe piatte, ferme in gruppo", testo: "Dall'uovo, deposto sulle gemme e sui germogli in apertura, nascono ninfe piatte e larghe, gialle poi brune, con gli abbozzi delle ali. Passano per cinque stadi e vivono ferme in gruppo sui tessuti teneri: si cercano sui germogli in accrescimento, da fine inverno."}
+      - {titolo: "Cera e melata", testo: "Le ninfe sono coperte di cera bianca o immerse nella melata. Il cotonello dell'olivo (Euphyllura) forma fiocchi bianchi cotonosi sulle mignole e sui germogli in primavera; la psilla del pero lascia ninfe gialle in goccioline di melata. Sulla melata può crescere la fumaggine."}
+      - {titolo: "Sul pero: la moria", testo: "Sul pero le psille diffondono il fitoplasma della moria del pero (Candidatus Phytoplasma pyri). Il Servizio fitosanitario dell'Emilia-Romagna scrive che nei nostri pereti sembra più probabile la diffusione da parte di Cacopsylla pyri, ma che l'efficienza delle singole specie come vettori è ancora poco nota. In Campania, Basilicata e Calabria il fitoplasma è stato trovato in 46 gruppi di psille su 63."}
+      - {titolo: "Sugli agrumi: il greening", testo: "Diaphorina citri e Trioza erytreae trasmettono i batteri del greening (huanglongbing). Secondo la scheda EPPO D. citri è il vettore più efficiente di «Ca. Liberibacter asiaticus», il più aggressivo; T. erytreae ha raggiunto l'Europa continentale nel 2014, dalla Galizia a Lisbona. Il corso dell'app le indica da quarantena: vanno segnalate."}
+    semplice:
+      - "Una psilla è una cicalina minuscola: l'adulto salta, le forme giovani sono piatte e stanno ferme in gruppo sui germogli."
+      - "Alcune, pungendo prima una pianta malata e poi una sana, trasmettono batteri o fitoplasmi: per questo quelle degli agrumi vanno segnalate."
+    ricorda:
+      - "I germogli teneri sono il posto dove cercare uova e ninfe."
+      - "Fiocchi bianchi cotonosi sulle mignole dell'olivo in primavera: cotonello (Euphyllura)."
+      - "Ninfe gialle nella melata, con fumaggine, sul pero: psilla del pero."
+      - "Diaphorina e Trioza sugli agrumi: da quarantena, vanno segnalate."
+    attenzione:
+      - "La lezione spiega come si riconoscono e perché contano: prodotti, soglie e interventi obbligatori dipendono da etichetta, Disciplinare e Servizio fitosanitario."
+      - "Vedere la psilla non vuol dire avere la malattia: la scheda EPPO scrive che in Spagna e Portogallo, dove Trioza erytreae è presente, il batterio «Ca. Liberibacter africanus» non risultava ancora registrato."
+      - "Il corso dice che il cotonello raramente riduce la produzione; uno studio del 2025 lo indica come minaccia per gli oliveti, con la crescita migliore tra 25 e 32 °C in laboratorio: le fonti non coincidono."
+    verifica:
+      - domanda: "Com'è fatta una ninfa di psilla?"
+        opzioni: ["Piatta e larga, gialla o bruna, ferma in gruppo sui germogli", "Lunga e senza zampe, dentro il terreno", "Grande come un bruco, con peli e false zampe"]
+        giusta: 0
+        perche: "Le ninfe sono piatte, con gli abbozzi alari, e vivono ferme in gruppo sui tessuti teneri."
+      - domanda: "Cosa sono i fiocchi bianchi cotonosi sulle mignole dell'olivo in primavera?"
+        opzioni: ["Ninfe di psilla (cotonello) coperte di cera", "Muffa del terreno", "Uova di ragnetto"]
+        giusta: 0
+        perche: "Le ninfe di Euphyllura vivono sui germogli e sui fiori coperte da una secrezione cerosa bianca e cotonosa."
+      - domanda: "Cosa diffondono le psille sul pero?"
+        opzioni: ["Il fitoplasma della moria del pero", "Xylella fastidiosa", "La peronospora"]
+        giusta: 0
+        perche: "La moria del pero è causata da un fitoplasma diffuso in natura dalle psille."
+      - domanda: "Perché Diaphorina citri e Trioza erytreae vanno segnalate?"
+        opzioni: ["Trasmettono i batteri del greening e sono da quarantena", "Sono insetti utili", "Fanno solo un po' di fumaggine"]
+        giusta: 0
+        perche: "Sono vettori dei batteri del greening e il corso le indica da quarantena."
+    fonti:
+      - {titolo: "EPPO Global Database: Diaphorina citri (scheda dei dati)", url: "https://gd.eppo.int/taxon/DIAACI/datasheet"}
+      - {titolo: "EPPO Global Database: Trioza erytreae (scheda dei dati)", url: "https://gd.eppo.int/taxon/TRIZER/datasheet"}
+      - {titolo: "Servizio fitosanitario Emilia-Romagna: Moria del pero, scheda tecnica (aggiornamento novembre 2010)", url: "https://agricoltura.regione.emilia-romagna.it/fitosanitario/avversita/schede/avversita-per-nome/moria-o-deperimento-del-pero/scheda-tecnica-per-il-riconoscimento-dellorganismo-nocivo/@@download/file"}
+      - {titolo: "Occurrence, Epidemiological Aspects and Multilocus Sequence Typing of Pear Decline Phytoplasma in Southern Italy (Plants, 2026)", url: "https://doi.org/10.3390/plants15213432"}
+      - {titolo: "Effect of temperature on the development and reproduction of olive psyllid Euphyllura olivina Costa (2025)", url: "https://europepmc.org/article/AGR/IND608819433"}
+      - {titolo: "Corso dell'app: Insetti che pungono e succhiano - Psille", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- rodilegno
+  - id: rodilegno
+    gruppo: insetti
+    scena: rodilegno
+    titolo: "Rodilegno: le larve grandi che scavano gallerie nel legno"
+    breve: "Come si riconoscono i fori con la rosura, come vive la larva dentro il ramo e perché il suo sviluppo dura anni."
+    chiavi: [rodilegno, rodilegno giallo, rodilegno rosso, Zeuzera pyrina, Cossus cossus, rosura, gallerie, fori, rami che seccano, larva, falena, trappole a feromoni, legno]
+    capitoli: [[masticatori, "Rodilegno"]]
+    passi:
+      - {titolo: "Una falena grande", testo: "I rodilegno sono falene grandi: lo Zeuzera (rodilegno giallo) è bianco con punti blu-neri, il Cossus (rodilegno rosso) è grigio. L'adulto non fa danni: depone le uova a gruppi nelle fessure della corteccia."}
+      - {titolo: "La larva entra nel legno", testo: "Dall'uovo nasce un piccolo bruco che entra nel ramo e scava gallerie. Cresce fino a 6-10 cm ed è rossa o gialla con punti neri; come ogni bruco ha tre paia di zampe vere e false zampe."}
+      - {titolo: "Vive nel legno per anni", testo: "La larva si nutre di legno dentro il ramo o il tronco. Il corso dell'app indica cicli di 1-3 anni; uno studio recente sul rodilegno rosso parla di 2-5 anni dentro il tronco di alberi decidui. Le due fonti non coincidono: non c'è un numero unico."}
+      - {titolo: "Cosa si vede da fuori", testo: "Dai fori esce la rosura (segatura) con gli escrementi, che si accumulano alla base del ramo. I rametti seccano e i rami colpiti possono spezzarsi, soprattutto nelle piante giovani."}
+      - {titolo: "Quando guardare e come seguirli", testo: "In estate si cercano rametti che seccano e fori con rosura; le trappole a feromoni servono a seguire il volo. Nei noceti dell'Iran il rodilegno giallo è stato misurato con rami infestati e fori attivi per pianta: le temperature più alte di gennaio, autunno e inverno aumentavano popolazione e danno, l'umidità relativa e i giorni di gelo li riducevano."}
+    semplice:
+      - "Il rodilegno è un bruco grande che vive e mangia dentro il legno: da fuori si vedono solo i fori e la segatura."
+      - "Un ramo con fori, segatura alla base e rametti che seccano è il segno tipico."
+    ricorda:
+      - "Fori con rosura ed escrementi alla base dei rami: pensa ai rodilegno."
+      - "Il danno lo fa la larva, dentro il legno, per più di un anno."
+      - "Il corso elenca: confusione o cattura massale con feromoni, eliminare i rami colpiti, filo di ferro nelle gallerie."
+    attenzione:
+      - "La durata dello sviluppo cambia secondo la fonte: 1-3 anni nel corso dell'app, 2-5 anni per il rodilegno rosso in uno studio del 2026."
+      - "La lezione spiega come si riconoscono e come vivono: interventi e prodotti dipendono da etichetta e Disciplinare."
+    verifica:
+      - domanda: "Cosa si trova alla base di un ramo attaccato dal rodilegno?"
+        opzioni: ["Rosura (segatura) ed escrementi che escono dai fori", "Una muffa bianca", "Ragnatele fitte"]
+        giusta: 0
+        perche: "La larva scava gallerie nel legno e dai fori esce la rosura con gli escrementi."
+      - domanda: "Chi fa il danno nel rodilegno?"
+        opzioni: ["La larva, dentro il legno", "L'adulto, rodendo le foglie", "Le uova sulla corteccia"]
+        giusta: 0
+        perche: "Danneggia quasi sempre la larva, che scava gallerie nel legno."
+      - domanda: "Quanto dura lo sviluppo della larva di rodilegno?"
+        opzioni: ["Più di un anno, anche diversi anni", "Qualche giorno", "Una sola notte"]
+        giusta: 0
+        perche: "La larva vive nel legno per più di un anno: 1-3 anni nel corso, 2-5 anni per il rodilegno rosso in uno studio."
+    fonti:
+      - {titolo: "The microbiome of the wood-dwelling Cossus cossus (Lepidoptera: Cossidae): a functional approach (Environmental Entomology, 2026)", url: "https://doi.org/10.1093/ee/nvag081"}
+      - {titolo: "Influence of climate factors on population density and damage of the leopard moth, Zeuzera pyrina, in walnut orchards, Iran (Bulletin of Entomological Research, 2023)", url: "https://doi.org/10.1017/s0007485323000470"}
+      - {titolo: "Corso dell'app: Insetti che rodono e scavano - Rodilegno", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- mosche, cecidomie e imenotteri
+  - id: mosche_cecidomie
+    gruppo: insetti
+    scena: mosche_cecidomie
+    titolo: "Mosche delle radici, cecidomie, tentredini e cinipidi: le larve nascoste"
+    breve: "Come si riconoscono le larve che stanno nelle radici, nelle galle o sui frutticini: mosca del cavolo e della cipolla, cecidomia dell'olivo, tentredini, cinipide del castagno."
+    chiavi: [mosca della cipolla, mosca del cavolo, Delia radicum, Delia antiqua, cecidomia, Dasineura oleae, galle, tentredine, Athalia rosae, Hoplocampa, cinipide del castagno, Dryocosmus kuriphilus, Torymus sinensis, false zampe, colletto, radici, bulbo, imenotteri, ditteri]
+    capitoli: [[masticatori, "Altre mosche, cecidomie e imenotteri"]]
+    passi:
+      - {titolo: "Mosche delle radici: danno nascosto", testo: "La mosca del cavolo (Delia radicum) e quella della cipolla (Delia antiqua) hanno larve senza zampe e senza capo distinto, che vivono nel colletto e nelle radici o nel bulbo. Sopra si vede solo la piantina che appassisce; il danno alle radici passa spesso inosservato finché le larve sono grandi. Hanno 2-4 generazioni l'anno."}
+      - {titolo: "Cecidomia dell'olivo: la galla", testo: "La cecidomia delle foglie dell'olivo (Dasineura oleae) è un piccolo dittero. Sulle foglie giovani compaiono piccole galle verrucose, sporgenti su entrambe le pagine e con un foro d'uscita. In ogni galla vive una sola larva e tutto lo sviluppo avviene lì dentro; di solito c'è una generazione l'anno."}
+      - {titolo: "Quanto danno fa la cecidomia", testo: "Il corso la indica a danno di solito modesto; il Servizio fitosanitario dell'Emilia-Romagna scrive che in Italia è sempre stata considerata un parassita secondario, ma con attacchi forti, soprattutto sulle giovani piante, si compromettono vegetazione e produzione dell'anno. Per decidere si campionano presto foglie e infiorescenze, cercando le larve."}
+      - {titolo: "Tentredini: bruchi con più false zampe", testo: "Le tentredini (Athalia rosae, Hoplocampa flava) sono imenotteri tozzi, senza «vita» stretta, che inseriscono le uova nei tessuti con un ovopositore a sega. Le larve sembrano bruchi ma hanno più di 5 paia di false zampe; alcune scavano nei frutticini. Si controlla dalla fioritura alla caduta dei frutticini."}
+      - {titolo: "Cinipide del castagno: le galle", testo: "Il cinipide galligeno (Dryocosmus kuriphilus) ha una generazione l'anno e solo femmine. Gli adulti, vespette nere di 2-3 mm, depongono in estate nelle gemme; le larve svernano dentro e a primavera formano galle verdi o rosate di 8-15 mm su germogli e nervature. Poi le galle seccano e restano legnose."}
+      - {titolo: "Cinipide: danno e nemico naturale", testo: "Con le galle la superficie delle foglie si riduce fino al 70% e calano fiori, castagne e legno. Secondo la scheda EPPO i metodi più efficaci sono le varietà resistenti e il controllo biologico: il parassitoide Torymus sinensis, lanciato in Italia nel 2005, ha ridotto molto le popolazioni. Il corso: nessun insetticida efficace; in Calabria è arrivato nel 2009."}
+    semplice:
+      - "Queste larve non si vedono: stanno nelle radici (mosche), dentro una galla (cecidomie, cinipide) o sembrano bruchi (tentredini)."
+      - "Si capisce chi è dal posto in cui sta la larva e da ciò che si vede fuori: piantina che appassisce, galla, frutticino che cade."
+    ricorda:
+      - "Piantine che appassiscono e larve senza zampe al colletto: mosche della cipolla e del cavolo."
+      - "Piccole galle sulle due pagine della foglia d'olivo: cecidomia (Dasineura)."
+      - "Larve come bruchi ma con più false zampe: tentredini."
+      - "Galle verdi o rosate sui germogli del castagno in primavera: cinipide."
+    attenzione:
+      - "Per la cecidomia dell'olivo il corso dice: nessun intervento specifico, potatura degli organi colpiti negli attacchi forti. Il Servizio fitosanitario aggiunge che un intervento ha senso solo con presenze molto elevate o con forte danno l'anno prima."
+      - "Il corso dice che la cecidomia ha di solito danno modesto; uno studio del 2021 scrive che i recenti focolai l'hanno fatta considerare una seria minaccia per gli oliveti, ma che della specie si sa ancora poco: le fonti non coincidono."
+      - "Uova e giovani larve del cinipide dentro le gemme non si vedono con un controllo visivo: si vedono solo le galle."
+    verifica:
+      - domanda: "Che aspetto ha la larva di una mosca delle radici?"
+        opzioni: ["Senza zampe e senza capo distinto", "Con tre paia di zampe e false zampe", "Con otto zampe"]
+        giusta: 0
+        perche: "La larva delle mosche è senza zampe e senza capo distinto e vive nel colletto, nelle radici o nel bulbo."
+      - domanda: "Dove vive la larva della cecidomia dell'olivo?"
+        opzioni: ["Dentro una piccola galla della foglia", "Nel terreno", "Dentro il frutto"]
+        giusta: 0
+        perche: "Una sola larva per galla: tutto lo sviluppo avviene dentro la galla."
+      - domanda: "Come si distingue la larva di una tentredine da un bruco?"
+        opzioni: ["Ha più false zampe", "Ha otto zampe", "Non ha false zampe"]
+        giusta: 0
+        perche: "Le tentredini sono imenotteri: le larve sembrano bruchi ma con più false zampe."
+      - domanda: "Cosa forma il cinipide del castagno?"
+        opzioni: ["Galle verdi o rosate sui germogli", "Fori con rosura nel tronco", "Macchie d'olio sulle foglie"]
+        giusta: 0
+        perche: "Le larve nelle gemme a primavera fanno galle verdi o rosate su germogli e nervature."
+    fonti:
+      - {titolo: "EPPO Global Database: Dryocosmus kuriphilus (scheda dei dati)", url: "https://gd.eppo.int/taxon/DRYCKU/datasheet"}
+      - {titolo: "Servizio fitosanitario Emilia-Romagna: Dasineura olea, il pericolo corre sulle foglie degli ulivi (rivista Agricoltura, 2015)", url: "https://agricoltura.regione.emilia-romagna.it/fitosanitario/pubblicazioni/articoli/dasineura-olea-il-pericolo-corre-sulle-foglie-degli-ulivi"}
+      - {titolo: "Climate Change and Major Pests of Mediterranean Olive Orchards: Are We Ready to Face the Global Heating? (Insects, 2021)", url: "https://doi.org/10.3390/insects12090802"}
+      - {titolo: "Diverse cropping systems lead to higher larval mortality of the cabbage root fly, Delia radicum (Journal of Pest Science, 2023)", url: "https://doi.org/10.1007/s10340-023-01629-1"}
+      - {titolo: "Characterization of abdominal appendages in the sawfly Athalia rosae (Development Genes and Evolution, 2010)", url: "https://doi.org/10.1007/s00427-010-0325-5"}
+      - {titolo: "Corso dell'app: Insetti che rodono e scavano - Altre mosche, cecidomie e imenotteri", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- lumache, forbicine, formiche
+  - id: lumache_forbicine
+    gruppo: insetti
+    scena: lumache_forbicine
+    titolo: "Lumache, forbicine e formiche: chi rode di notte e chi protegge gli afidi"
+    breve: "Come si riconoscono i danni di chiocciole e limacce, che cosa fanno le forbicine e perché le formiche contano."
+    chiavi: [lumache, chiocciole, limacce, Deroceras reticulatum, Cornu aspersum, bava, forbicine, forbicina, Forficula auricularia, formiche, formica argentina, Linepithema humile, melata, afidi, grillotalpa, cavallette, trappole a tegola, bande di cartone]
+    capitoli: [[masticatori, "Lumache, forbicine, formiche e cavallette"]]
+    passi:
+      - {titolo: "Chiocciole e limacce: rosure e bava", testo: "Chiocciole (con il guscio) e limacce (senza) sono molluschi, non insetti. Rodono le foglie in modo irregolare e lasciano scie di bava lucida; sono attive di notte e dopo la pioggia. Le uova stanno in nidi nel terreno e i piccoli sono lumache in miniatura."}
+      - {titolo: "Quando e quanto contano", testo: "Si cercano di sera o dopo la pioggia, oppure con trappole a tegola: con piogge e irrigazioni sono attive, poi svernano o estivano nascoste. Sul mais giovane il danno delle limacce è risultato simile a un danno meccanico: con poco danno la pianta può compensare, con danni forti il raccolto cala."}
+      - {titolo: "Forbicine: ladre o alleate?", testo: "Le forbicine (Forficula auricularia) cercano cibo di notte e di giorno si nascondono nelle fessure della corteccia e nei ripari, come le bande di cartone. Il corso indica rosure su frutti maturi e germogli, ma sono anche predatrici di afidi, cocciniglie e larve: nel melo, bande collose che le escludevano hanno fatto salire del 20-25% l'infestazione di afide lanigero sui germogli nuovi."}
+      - {titolo: "Formiche: le allevatrici di afidi", testo: "Le formiche allevano afidi e cocciniglie: le operaie salgono sulle piante per la melata e ne disturbano i nemici naturali. File di formiche sul tronco sono quindi un segnale di afidi o cocciniglie. La formica argentina (Linepithema humile) ha colonie perenni ed è invasiva nei citreti del Mediterraneo; in laboratorio due formiche native, Tapinoma nigerrimum e Lasius grandis, hanno mostrato di poterla limitare."}
+      - {titolo: "Leggere le tracce", testo: "Bava lucida e rosure irregolari: molluschi. Rosure notturne su frutti maturi e germogli: forbicine. File di formiche sul tronco: cerca afidi o cocciniglie. Il grillotalpa si nutre di molte colture e danneggia le piante anche scavando; nei suoli umidi e ricchi i suoi numeri possono salire molto. Tra le cavallette, alcune specie come Calliptamus italicus possono essere parassiti molto importanti."}
+    semplice:
+      - "Le lumache si riconoscono dalla bava, le forbicine dalle rosure notturne e dai ripari, le formiche dalle file sul tronco."
+      - "Non tutti sono nemici: le forbicine mangiano anche gli afidi."
+    ricorda:
+      - "Rosure irregolari e scie di bava lucida: chiocciole e limacce."
+      - "Forbicine: rosure su frutti maturi e germogli, ma anche predatrici di afidi."
+      - "File di formiche sui tronchi: guarda se ci sono afidi o cocciniglie."
+      - "Il grillotalpa si nutre di molte colture e danneggia anche scavando."
+    attenzione:
+      - "Le forbicine sono sensibili a molti prodotti fitosanitari (Insects, 2021): trattare senza guardare può togliere un alleato."
+      - "Un po' di rosura di limacce sulle piantine non vuol dire sempre perdita di raccolto: dipende da quanto danno e dalle condizioni (studio sul mais)."
+      - "Una rassegna del 2021 scrive che nei piccoli frutti le forbicine sono considerate dannose per la dieta onnivora, ma che non fanno danno diretto alle mele."
+      - "Nell'app questo capitolo comprende anche le classi «Grillotalpa» e «Cavallette e locuste»: per le cavallette il corso non ha un testo dedicato e la lezione dice solo quello che dicono le fonti."
+      - "La lezione spiega come si riconoscono e cosa fanno: prodotti e soglie sono in etichetta e nel Disciplinare."
+    verifica:
+      - domanda: "Cosa lasciano sulle foglie le lumache?"
+        opzioni: ["Rosure irregolari e scie di bava lucida", "Fori tondi con rosura", "Ragnatele fitte"]
+        giusta: 0
+        perche: "Rosure irregolari e scie di bava lucida sono il segno di chiocciole e limacce."
+      - domanda: "Quando si cercano le lumache?"
+        opzioni: ["Di sera o dopo la pioggia", "A mezzogiorno con il sole", "Solo d'inverno"]
+        giusta: 0
+        perche: "Sono attive di notte e dopo la pioggia; si usano anche trappole a tegola."
+      - domanda: "Cosa indicano file di formiche sul tronco?"
+        opzioni: ["Afidi o cocciniglie sulla pianta", "Una carenza di ferro", "Un attacco di rodilegno"]
+        giusta: 0
+        perche: "Le formiche allevano afidi e cocciniglie per la melata e ne disturbano i nemici naturali."
+      - domanda: "Perché le forbicine non vanno sempre considerate nemiche?"
+        opzioni: ["Sono anche predatrici di afidi e di altri insetti", "Non danneggiano mai nulla", "Producono la melata"]
+        giusta: 0
+        perche: "Mangiano afidi, cocciniglie e larve di insetti; il loro danno ai frutti maturi è un altro aspetto."
+    fonti:
+      - {titolo: "Semiochemical applications for managing the grey field slug (Deroceras reticulatum), a major pest of arable crops (Pest Management Science, 2025)", url: "https://doi.org/10.1002/ps.70007"}
+      - {titolo: "Feeding by slugs on maize imposes variable productivity costs but can induce compensatory growth under some conditions (Pest Management Science, 2025)", url: "https://doi.org/10.1002/ps.70148"}
+      - {titolo: "Organic Control Strategies for Use in IPM of Invertebrate Pests in Apple and Pear Orchards (Insects, 2021)", url: "https://doi.org/10.3390/insects12121106"}
+      - {titolo: "Do Dominant Native Ants Outcompete the Invasive Argentine Ant in Mediterranean Citrus Ecosystems? A Laboratory Test (Insects, 2024)", url: "https://doi.org/10.3390/insects15050333"}
+      - {titolo: "The habitat-suitability models of the European mole cricket (Gryllotalpa gryllotalpa) as information tool for conservation and pest management (Heliyon, 2023)", url: "https://doi.org/10.1016/j.heliyon.2023.e14826"}
+      - {titolo: "Distribution Patterns of the Italian Locust Calliptamus italicus in the Easternmost Part of Its Range (Insects, 2025)", url: "https://doi.org/10.3390/insects16020211"}
+      - {titolo: "Corso dell'app: Insetti che rodono e scavano - Lumache, forbicine, formiche e cavallette", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+
+  # ---------------------------------------------------------------------------------------------- altri acari
+  - id: altri_acari
+    gruppo: insetti
+    scena: altri_acari
+    titolo: "Altri acari: il tarsonemide e i danni da acari che si vedono in foto"
+    breve: "Come riconoscere il danno del tarsonemide sulle foglie giovani e come separarlo da ragnetti, eriofidi e tripidi."
+    chiavi: [acari, tarsonemide, acaro tropicale, Polyphagotarsonemus latus, peperone, melanzana, serra, foglie deformate, bronzatura, apici bloccati, ragnetto rosso, eriofide, tripidi, lente, Penthaleus major, Petrobia latens, cereali, acaro dei cereali]
+    capitoli: [[acari, "Altri acari"]]
+    passi:
+      - {titolo: "Si vede il danno, non l'acaro", testo: "Gli acari sono molto piccoli: nella foto si vede spesso solo il danno. Il tarsonemide (Polyphagotarsonemus latus) attacca le foglie giovani all'apice dei germogli ed è frequente su peperone e melanzana in serra."}
+      - {titolo: "Foglie piccole, dure, bronzate sotto", testo: "Le foglie giovani restano piccole, deformate e indurite, bronzate sulla pagina inferiore, e gli apici si bloccano. È un acaro polifago: danneggia piante di 57 famiglie. Uno studio del 2022 sostiene l'ipotesi che sia un complesso di specie, perché ospiti, sintomi e forme variano."}
+      - {titolo: "Come separarlo da ragnetti e tripidi", testo: "Con la lente guarda sotto la foglia. Il ragnetto rosso lascia puntini gialli sopra, acari verdastri o rossi con due macchie sotto e sottili ragnatele. L'eriofide rugginoso del pomodoro bronza fusto e foglie senza ragnatele, con acari invisibili a occhio nudo. I tripidi lasciano argentature con puntini neri di escrementi."}
+      - {titolo: "Acari dei cereali", testo: "L'app riconosce due «acari dei cereali»: Penthaleus major («blue oat mite») e Petrobia latens («brown wheat mite»). Petrobia latens è un parassita sporadico dei cereali invernali, ma può fare danni economici: in Colorado è nel campo dalla semina, a fine settembre, alla raccolta, a inizio giugno."}
+      - {titolo: "Predatori e resistenza", testo: "Contro i ragnetti il corso indica i fitoseidi (Phytoseiulus persimilis, Amblyseius), evitare polvere e stress idrico e usare acaricidi selettivi solo oltre soglia. Sul tarsonemide si studiano il predatore Neoseiulus californicus e le varietà di peperone resistenti; la specie ha già mostrato alta resistenza ad alcuni acaricidi comuni."}
+    semplice:
+      - "Un acaro è più piccolo di un insetto e ha otto zampe: dalla foto si vede soprattutto che cosa ha fatto alla foglia."
+      - "Foglia giovane piccola, dura e bronzata sotto: pensa al tarsonemide e guarda con la lente."
+    ricorda:
+      - "Foglie giovani piccole, deformate, indurite, bronzate sotto, apici bloccati: tarsonemide."
+      - "Frequente su peperone e melanzana in serra."
+      - "Ragnetto: puntini gialli e ragnatele. Eriofide: bronzatura senza ragnatele. Tripidi: argentature con puntini neri."
+    attenzione:
+      - "Quando la foto mostra solo il danno (punteggiatura, bronzatura), guarda sotto la foglia con la lente per capire se sono acari o tripidi."
+      - "I prodotti contro gli acari sono nella lezione «Acaricidi»; soglie e dosi sono nel Disciplinare e in etichetta."
+    verifica:
+      - domanda: "Che aspetto hanno le foglie giovani attaccate dal tarsonemide?"
+        opzioni: ["Piccole, deformate, indurite e bronzate sotto", "Coperte di polvere arancio", "Bucate da fori tondi"]
+        giusta: 0
+        perche: "Il tarsonemide lascia foglie giovani piccole, deformate e indurite, con gli apici bloccati."
+      - domanda: "Dove è frequente il tarsonemide?"
+        opzioni: ["Su peperone e melanzana in serra", "Sulla vite in campo", "Sulle palme"]
+        giusta: 0
+        perche: "Il corso lo indica frequente su peperone e melanzana in serra."
+      - domanda: "Come si separano acari e tripidi quando la foto mostra solo il danno?"
+        opzioni: ["Con la lente, guardando sotto la foglia", "Dal colore del cielo", "Non si può"]
+        giusta: 0
+        perche: "Con la lente si vedono gli acari o i puntini neri dei tripidi."
+      - domanda: "Cosa lasciano i tripidi sulle foglie?"
+        opzioni: ["Argentature con puntini neri di escrementi", "Fili di ragnatela", "Galle"]
+        giusta: 0
+        perche: "Le argentature con puntini neri sono il segno dei tripidi."
+    fonti:
+      - {titolo: "The miniature genome of broad mite, Polyphagotarsonemus latus (Scientific Data, 2024)", url: "https://doi.org/10.1038/s41597-024-03579-4"}
+      - {titolo: "Morphological and genetic characterization of the broad mite Polyphagotarsonemus latus from two Mexican populations (PLoS ONE, 2022)", url: "https://doi.org/10.1371/journal.pone.0266335"}
+      - {titolo: "An ecofriendly approach to broad mite management: integrating pepper resistance and predatory mite Neoseiulus californicus in a tritrophic system (Pest Management Science, 2025)", url: "https://doi.org/10.1002/ps.70153"}
+      - {titolo: "Population Genetic Diversity of Two Blue Oat Mite Species on Triticum Hosts in China (Insects, 2023)", url: "https://doi.org/10.3390/insects14040377"}
+      - {titolo: "Temperature Limits for the Brown Wheat Mite, in Colorado (Journal of Economic Entomology, 2019)", url: "https://doi.org/10.1093/jee/toz157"}
+      - {titolo: "Corso dell'app: Acari - Altri acari", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}

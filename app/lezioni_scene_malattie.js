@@ -421,6 +421,49 @@
     }
   };
 
+  // ================================================================ altre malattie da funghi: la patata
+  S.funghi_patata = {
+    passi: 5, etichetta: 'Davanti a una malattia da fungo poco nota si parte dall\'organo colpito: foglia, stelo e colletto, radici e vasi, tubero; sulla foglia l\'alternaria fa anelli concentrici a bersaglio e riduce la superficie che fa fotosintesi, per cui i tuberi sono meno e più piccoli; la rizoctonia vive nel terreno e nel seme e causa cancro dello stelo e black scurf; la verticilliosi, o potato early dying, è tra le malattie più dannose e peggiora con i nematodi delle lesioni radicali; sul tubero il silver scurf è un difetto della buccia con più umidità del suolo e il marciume secco da Fusarium è una malattia di post-raccolta',
+    svg: function () {
+      var o = '';
+      var N = function (v) { return Math.round(v * 10) / 10; };
+      var P2 = function (i, inner) { return rect(8 + i * 178, 44, 166, 122, 'fW sN w1', 10) + inner; };
+      var P3 = function (i, inner) { return rect(8 + i * 118, 46, 108, 116, 'fW sN w1', 10) + inner; };
+      var verme = function (x, y, rot, s) { var d = 'M-9,0 C-5,-4 -1,4 3,0 C6,-3 8,2 10,0'; return at(x, y, '<g transform="rotate(' + (rot || 0) + ') scale(' + (s || 1) + ')">' + path(d, 'sN w4 nf') + path(d, 'sW w2 nf') + '</g>'); };
+      var tubero = function (x, y, rx, ry, c) { return ell(x, y, rx, ry, (c || 'fA') + ' sA w1') + circ(N(x - rx * 0.4), N(y - ry * 0.2), 1, 'fW o6') + circ(N(x + rx * 0.3), N(y + ry * 0.3), 1, 'fW o6'); };
+      var pianta = function (cx) { return line(cx, 118, cx, 62, 'sL2 w3') + fogliaTop(cx, 100, 40, 'fL3', -32) + fogliaTop(cx, 90, 40, 'fL3', -148) + fogliaTop(cx, 78, 36, 'fL3', -58) + fogliaTop(cx, 68, 34, 'fL3', -122); };
+      o += g('1', txt(180, 20, 'sulla patata: dove sta il danno?', 'tb tm') + txt(180, 36, 'ogni organo dà indizi diversi', 'ts tm') +
+        H.terra(118) + pianta(100) + path('M100,118 C92,132 84,140 76,150 M100,118 C100,134 100,142 100,152 M100,118 C108,132 116,140 124,150', 'sA w2 nf') +
+        tubero(70, 168, 15, 10) + tubero(106, 176, 17, 11) + tubero(142, 166, 13, 9) +
+        H.numero(150, 74, 1) + H.numero(122, 114, 2) + H.numero(64, 138, 3) + H.numero(160, 190, 4) +
+        H.numero(218, 58, 1) + txt(232, 56, 'foglia', 'tb') + txt(232, 68, 'alternaria', 'ts') +
+        H.numero(218, 94, 2) + txt(232, 92, 'stelo e colletto', 'tb') + txt(232, 104, 'rizoctonia', 'ts') +
+        H.numero(218, 130, 3) + txt(232, 128, 'radici e vasi', 'tb') + txt(232, 140, 'verticilliosi', 'ts') +
+        H.numero(218, 166, 4) + txt(232, 164, 'tubero', 'tb') + txt(232, 176, 'silver scurf e marciumi', 'ts'));
+      o += g('2', txt(180, 20, 'sulla foglia: alternaria', 'tb tm') + txt(180, 36, 'anelli concentrici, l\'effetto «bersaglio»', 'ts tm') +
+        rect(8, 44, 170, 130, 'fW sN w1', 10) + fogliaTop(20, 112, 146, 'fL3', 0) + H.segno('anelli', 60, 104, 9) + H.segno('anelli', 94, 116, 10) + H.segno('anelli', 124, 102, 8) + txt(93, 62, 'anelli concentrici', 'tb tm') + txt(93, 164, 'meno foglia che fa fotosintesi', 'ts tm') +
+        rect(186, 44, 166, 130, 'fW sN w1', 10) + txt(269, 62, 'tuberi', 'tb tm') + txt(228, 78, 'senza alternaria', 'ts tm') + tubero(204, 100, 13, 9) + tubero(230, 104, 13, 9) + tubero(256, 100, 13, 9) +
+        txt(310, 78, 'con alternaria', 'ts tm') + tubero(300, 102, 8, 6) + tubero(318, 106, 8, 6) + arrow(272, 124, 296, 124, 'K') + txt(269, 150, 'meno numerosi e più piccoli', 'ts tm') +
+        txt(180, 196, 'diffusa e molto dannosa secondo varietà, meteo e inoculo', 'tb tm') + txt(180, 212, 'riduce la superficie verde della pianta', 'ts tm'));
+      o += g('3', txt(180, 20, 'stelo e colletto: rizoctonia', 'tb tm') + txt(180, 36, 'Rhizoctonia solani: nel terreno e nel seme', 'ts tm') +
+        P3(0, txt(62, 62, 'cancro dello stelo', 'tb tm') + rect(54, 76, 16, 66, 'fL4 sL2 w1', 4) + ell(62, 118, 9, 14, 'fA sA w1') + ell(62, 118, 4.4, 8, 'fI o6') + rect(10, 142, 104, 16, 'fA o3')) +
+        P3(1, txt(180, 62, 'black scurf', 'tb tm') + tubero(180, 106, 32, 22) + [[162, 96, 5, 3], [178, 90, 6, 3.4], [196, 100, 5, 3], [170, 112, 6, 3.4], [190, 116, 5, 3], [180, 104, 4, 2.6]].map(function (p) { return ell(p[0], p[1], p[2], p[3], 'fI'); }).join('') + txt(180, 146, 'croste nere', 'ts tm') + txt(180, 158, 'sul tubero', 'ts tm')) +
+        P3(2, txt(298, 62, 'ife e sclerozi', 'tb tm') + H.ifa(262, 96, 36, -10) + H.ifa(266, 112, 30, 12) + [[304, 90], [316, 100], [310, 112], [322, 108]].map(function (p) { return circ(p[0], p[1], 3.4, 'fI'); }).join('') + txt(298, 142, 'il fungo resiste', 'ts tm') + txt(298, 154, 'con gli sclerozi', 'ts tm')) +
+        txt(180, 186, 'viaggia con i tuberi da seme', 'tb tm') + txt(180, 202, 'perdita di resa e di qualità', 'ts tm'));
+      o += g('4', txt(180, 20, 'radici e vasi: verticilliosi', 'tb tm') + txt(180, 36, 'Verticillium dahliae e V. albo-atrum', 'ts tm') +
+        P2(0, txt(91, 62, 'appassimento', 'tb tm') + rect(10, 126, 162, 38, 'fA o3') + line(91, 128, 91, 84, 'sL2 w3') + fogliaTop(91, 92, 34, 'fA o8', 150) + fogliaTop(91, 92, 34, 'fA o8', 30) + fogliaTop(91, 104, 30, 'fY o8', 160) + fogliaTop(91, 104, 30, 'fY o8', 20) + path('M91,128 C86,140 80,146 74,154 M91,128 C94,140 100,146 106,154', 'sA w2 nf') + txt(91, 158, 'la pianta appassisce', 'ts tm')) +
+        P2(1, txt(269, 62, 'nematodi delle lesioni', 'tb tm') + rect(188, 76, 162, 80, 'fA o3') + path('M269,78 C262,98 252,112 240,128 M269,78 C270,100 270,112 270,132 M269,78 C278,98 288,112 300,128', 'sA w3 nf') +
+          verme(246, 116, -30, 1.4) + verme(296, 114, 40, 1.4) + verme(270, 132, 10, 1.4) + txt(269, 158, 'peggio con Pratylenchus', 'ts tm')) +
+        txt(180, 192, 'potato early dying', 'tb tm') + txt(180, 208, 'una delle malattie più dannose: la resa cala', 'ts tm'));
+      o += g('5', txt(180, 20, 'sul tubero: silver scurf e marciumi', 'tb tm') + txt(180, 36, 'due problemi diversi della buccia e della polpa', 'ts tm') +
+        P2(0, txt(91, 62, 'silver scurf', 'tb tm') + tubero(91, 106, 38, 26) + ell(76, 96, 14, 8, 'fG o8') + ell(102, 112, 16, 9, 'fG o8') + ell(90, 118, 10, 6, 'fG o8') + goccia(48, 74, 'fP') + goccia(60, 80, 'fP') + goccia(134, 76, 'fP') + txt(91, 152, 'difetto della buccia', 'ts tm') + txt(91, 164, 'più umidità, più incidenza', 'ts tm')) +
+        P2(1, txt(269, 62, 'marciume secco', 'tb tm') + tubero(269, 100, 38, 26) + ell(256, 100, 18, 13, 'fA o6 sA w1') + path('M242,100 C250,92 262,92 270,100 M246,106 C254,98 264,98 270,106', 'nf sN w1') + circ(250, 98, 2, 'fW') + circ(262, 106, 2, 'fW') +
+          rect(226, 132, 86, 16, 'fA sA w1', 2) + path('M240,132 L240,148 M254,132 L254,148 M268,132 L268,148 M282,132 L282,148 M296,132 L296,148', 'nf sA w1') + txt(269, 160, 'Fusarium, in magazzino', 'ts tm')) +
+        txt(180, 192, 'silver scurf: difetto della buccia', 'tb tm') + txt(180, 208, 'marciume secco: malattia di post-raccolta, con perdite', 'ts tm'));
+      return svg(o, S.funghi_patata.etichetta);
+    }
+  };
+
   function P_albero(x, y, s) { return H.albero(x, y, s, 'frutteto'); }
   function P_frutto(x, y, r) { return H.frutto(x, y, r, 'fL3'); }
 })(typeof window !== 'undefined' ? window : this);

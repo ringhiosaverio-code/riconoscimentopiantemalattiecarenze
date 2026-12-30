@@ -906,4 +906,55 @@
     }
   };
 
+  // ================================================================ mais, soia e banano
+  S.mais_soia_banano = {
+    passi: 5, etichetta: 'Il mais è una graminacea annuale alta 1,5-3 metri con foglie lunghe a nastro, alterne, con la nervatura centrale chiara e il margine ondulato; ha il pennacchio maschile in cima, la spiga femminile con le sete sul lato del fusto e radici fascicolate con radici aeree alla base; la soia è una leguminosa estiva con foglie di tre foglioline ovali e pelose, fiori piccoli bianchi o viola e baccelli pelosi con 2-3 semi; il banano è una grande erba con uno pseudofusto di guaine, foglie enormi che si lacerano col vento, infiorescenza pendula con brattee viola e polloni; il mais ha elateridi e nottue alla nascita, piralide, afidi, ruggine ed elmintosporiosi alla levata, diabrotica e ferretti alle radici',
+    svg: function () {
+      var o = '';
+      var P3 = function (i, inner) { return rect(8 + i * 118, 46, 108, 116, 'fW sN w1', 10) + inner; };
+      var fMais = function (lato, y, lung, c) {
+        var x0 = 100, xe = x0 + lato * lung;
+        return path('M' + x0 + ',' + y + ' C' + N(x0 + lato * 28) + ',' + (y - 28) + ' ' + N(x0 + lato * lung * 0.62) + ',' + (y - 36) + ' ' + xe + ',' + (y - 14) + ' C' + N(x0 + lato * lung * 0.62) + ',' + (y - 24) + ' ' + N(x0 + lato * 28) + ',' + (y - 10) + ' ' + x0 + ',' + (y + 4) + 'Z', c || 'fL3 sL2 w1') +
+          path('M' + x0 + ',' + (y - 2) + ' C' + N(x0 + lato * 28) + ',' + (y - 19) + ' ' + N(x0 + lato * lung * 0.62) + ',' + (y - 30) + ' ' + N(xe - lato * 6) + ',' + (y - 15), 'nf sY w1');
+      };
+      o += g('1', txt(180, 20, 'mais: la foglia a nastro', 'tb tm') + txt(180, 36, 'graminacea annuale alta 1,5-3 m, con un fusto unico', 'ts tm') +
+        line(100, 172, 100, 60, 'sL2 w4') + fMais(-1, 156, 80) + fMais(1, 134, 84) + fMais(-1, 112, 74) + fMais(1, 92, 66) + fMais(-1, 76, 50) +
+        circ(262, 112, 48, 'fW sN w2') + path('M222,86 Q230,80 238,86 T254,86 T270,86 T286,86 T302,86 L302,138 Q294,144 286,138 T270,138 T254,138 T238,138 T222,138Z', 'fL3 sL2 w1') + line(222, 112, 302, 112, 'sY w3') +
+        line(150, 124, 218, 106, 'sN w1 tratti') + txt(100, 190, 'foglie alterne a nastro', 'ts tm') + txt(262, 176, 'nervatura centrale chiara', 'tb tm') + txt(262, 190, 'margine ondulato', 'ts tm') +
+        txt(180, 210, 'la nervatura sostiene la foglia e aiuta la fotosintesi', 'ts tm'));
+      o += g('2', txt(180, 20, 'mais: fiori, spiga e radici', 'tb tm') + txt(180, 36, 'fusto a culmo pieno, con nodi', 'ts tm') +
+        rect(0, 162, 360, 58, 'fA o3') + line(100, 162, 100, 62, 'sL2 w4') + fMais(-1, 140, 60) + fMais(1, 118, 62) +
+        path('M100,62 C92,46 84,44 78,48 M100,62 C100,46 100,42 100,38 M100,62 C108,46 116,44 122,48', 'nf sA w2') + [[80, 50], [92, 46], [100, 42], [108, 46], [120, 50]].map(function (p) { return circ(p[0], p[1], 1.6, 'fY'); }).join('') +
+        ell(116, 112, 9, 20, 'fL4 sL2 w1', -14) + path('M120,92 C128,84 134,80 140,74 M122,94 C132,90 140,88 146,84 M118,92 C122,82 124,76 126,70', 'nf sY w1') +
+        path('M100,150 L86,166 M100,152 L114,166', 'nf sA w2') + path('M100,166 C92,176 82,184 74,196 M100,166 C100,180 100,190 100,200 M100,166 C108,176 118,184 126,196', 'nf sA w2') +
+        txt(190, 54, 'pennacchio maschile', 'tb') + txt(190, 66, 'in cima alla pianta', 'ts') + line(186, 52, 126, 46, 'sN w1') +
+        txt(190, 106, 'spiga femminile', 'tb') + txt(190, 118, 'con i «capelli» (le sete),', 'ts') + txt(190, 130, 'chicchi in file nelle brattee', 'ts') + line(186, 108, 130, 108, 'sN w1') +
+        txt(190, 158, 'radici aeree alla base', 'tb') + line(186, 156, 112, 162, 'sN w1') + txt(190, 192, 'radici fascicolate', 'ts') + line(186, 190, 130, 190, 'sN w1'));
+      o += g('3', txt(180, 20, 'soia: tre foglioline pelose', 'tb tm') + txt(180, 36, 'leguminosa annuale estiva, in pieno campo', 'ts tm') +
+        P3(0, txt(62, 62, 'foglia composta', 'tb tm') + line(62, 144, 62, 110, 'sL2 w2') + ell(62, 88, 14, 23, 'fL3 sL2 w1') + ell(40, 114, 12, 20, 'fL3 sL2 w1', -60) + ell(84, 114, 12, 20, 'fL3 sL2 w1', 60) + txt(62, 148, 'tre foglioline', 'ts tm') + txt(62, 159, 'ovali e pelose', 'ts tm')) +
+        P3(1, txt(180, 62, 'fiori piccoli', 'tb tm') + line(140, 136, 210, 84, 'sL2 w3') + fogliaTop(148, 128, 30, 'fL3', -44) + H.fiore(176, 110, 6, 'fW sN w1') + H.fiore(192, 100, 5, 'fS sN w1') + txt(180, 148, 'bianchi o viola,', 'ts tm') + txt(180, 159, 'all\'ascella delle foglie', 'ts tm')) +
+        P3(2, txt(298, 62, 'baccelli', 'tb tm') + '<g transform="rotate(-35 298 104)">' + ell(298, 104, 11, 34, 'fL4 sL2 w1') + circ(298, 88, 6, 'fL3 sL2 w1') + circ(298, 104, 6, 'fL3 sL2 w1') + circ(298, 120, 6, 'fL3 sL2 w1') + [[288, 90], [308, 96], [287, 112], [309, 118]].map(function (p) { return line(p[0], p[1], p[0] + (p[0] < 298 ? -3 : 3), p[1] - 2, 'sA w1'); }).join('') + '</g>' + txt(298, 148, 'pelosi, con', 'ts tm') + txt(298, 159, '2-3 semi', 'ts tm')) +
+        txt(180, 192, 'erbacea annuale con fusto eretto e peloso', 'tb tm') + txt(180, 208, 'semina in primavera, raccolta a fine estate', 'ts tm'));
+      o += g('4', txt(180, 20, 'banano: un\'erba gigante', 'tb tm') + txt(180, 36, 'il «tronco» non è legno', 'ts tm') +
+        rect(0, 166, 360, 54, 'fA o3') + rect(76, 92, 28, 76, 'fL4 sL2 w2', 9) + path('M76,112 C90,120 90,120 104,112 M76,132 C90,140 90,140 104,132 M76,152 C90,160 90,160 104,152', 'nf sL2 w1') +
+        path('M90,94 C66,66 34,62 12,84 C38,82 66,90 90,104Z', 'fL3 sL2 w1') + path('M90,94 C112,62 144,58 168,78 C142,80 114,90 90,104Z', 'fL3 sL2 w1') + path('M90,94 C84,72 90,54 100,40 C102,62 100,82 90,102Z', 'fL3 sL2 w1') +
+        line(30, 78, 36, 92, 'sW w2') + line(46, 72, 50, 88, 'sW w2') + line(138, 70, 132, 86, 'sW w2') + line(154, 74, 146, 88, 'sW w2') +
+        path('M104,96 C118,106 126,126 126,146', 'nf sA w3') + ell(126, 154, 9, 13, 'fS') + ell(121, 150, 6, 11, 'fS o8', 10) + ell(136, 118, 3.4, 9, 'fY sA w1', -15) + ell(140, 128, 3.4, 9, 'fY sA w1', -15) + ell(142, 138, 3.4, 9, 'fY sA w1', -15) +
+        txt(190, 56, 'pseudofusto di guaine', 'tb') + txt(190, 68, 'fusto vero: rizoma sotterraneo', 'ts') + line(186, 60, 108, 110, 'sN w1') +
+        txt(190, 96, 'foglie enormi a nastro', 'tb') + txt(190, 108, 'si lacerano col vento', 'ts') + line(186, 98, 150, 82, 'sN w1') +
+        txt(190, 136, 'infiorescenza pendula', 'tb') + txt(190, 148, 'brattee viola e caschi di bacche', 'ts') + line(186, 140, 150, 146, 'sN w1') +
+        txt(190, 176, 'ogni pseudofusto fruttifica', 'ts') + txt(190, 188, 'una volta, poi i polloni', 'tb') +
+        txt(180, 210, 'la strelitzia ha foglie più piccole e coriacee', 'ts tm'));
+      var riga = function (x0, y, nome, l1, l2) { return rect(x0, y, 56, 22, 'fW sN w1', 7) + txt(x0 + 28, y + 14.5, nome, 'ts tm') + txt(x0 + 62, y + 9, l1, 'ts') + (l2 ? txt(x0 + 62, y + 21, l2, 'ts') : ''); };
+      o += g('5', txt(180, 20, 'l\'anno della coltura e i problemi', 'tb tm') + txt(180, 36, 'dalla nascita alla raccolta', 'ts tm') +
+        rect(6, 44, 204, 138, 'fW sN w1', 10) + txt(108, 60, 'mais', 'tb tm') +
+        riga(12, 68, 'nascita', 'elateridi e nottue grigie:', 'tagliano le piantine') + riga(12, 98, 'levata', 'piralide, afidi, ruggine', 'ed elmintosporiosi') +
+        riga(12, 128, 'fioritura', 'pennacchio e sete,', 'riempimento della granella') + riga(12, 158, 'raccolta', 'a fine estate', '') +
+        rect(216, 44, 138, 138, 'fW sN w1', 10) + txt(285, 60, 'soia', 'tb tm') +
+        riga(222, 68, 'semina', 'in primavera', '') + riga(222, 98, 'fioritura', 'in estate', '') + riga(222, 128, 'raccolta', 'a fine estate', '') +
+        txt(180, 198, 'sulle radici del mais: diabrotica e ferretti', 'tb tm') + txt(180, 212, 'nel fusto: gallerie della piralide e rotture', 'ts tm'));
+      return svg(o, S.mais_soia_banano.etichetta);
+    }
+  };
+
 })(typeof window !== 'undefined' ? window : this);
