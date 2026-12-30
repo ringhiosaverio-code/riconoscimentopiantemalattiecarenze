@@ -19,7 +19,8 @@ def js(codice, dati):
     """Esegue codice JS con C = ColtureNuove e `dati` (JSON) a disposizione; ritorna il JSON stampato."""
     script = (f"const C=require({json.dumps(str(APP / 'colture_nuove.js'))});const D={json.dumps(dati)};"
               f"{codice}")
-    r = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True)
+    # il codice passa dall'ingresso standard: i dati veri del lettore superano i 128 KB che Linux ammette in un solo argomento
+    r = subprocess.run(["node", "-"], input=script, capture_output=True, text=True, check=True)
     return json.loads(r.stdout)
 
 

@@ -51,6 +51,9 @@ EREDITA = {
     "lens_culinaris": (["phaseolus_vulgaris", "pisum_sativum", "vicia_faba"], 2),
     "lupinus_albus": (["phaseolus_vulgaris", "pisum_sativum", "vicia_faba"], 2),
     "juglans_regia": (["pistacia_vera"], 1),
+    # giro BJ: leguminose foraggere come le leguminose del giro BI
+    "medicago_sativa": (["phaseolus_vulgaris", "pisum_sativum", "vicia_faba"], 2),
+    "hedysarum_coronarium": (["phaseolus_vulgaris", "pisum_sativum", "vicia_faba"], 2),
 }
 # classi con ospiti segnati "altro:..." perché la coltura non c'era: ora hanno la coltura vera
 SOSTITUZIONI = {

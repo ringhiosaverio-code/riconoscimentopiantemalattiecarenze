@@ -105,6 +105,12 @@ CROPS = {
     "secale_cereale": (["AVENA-SEGALE-TRITICALE"], ["Segale"]),
     "oryza_sativa": (["RISO"], ["Riso"]),
     "sorghum_bicolor": ([], ["Sorgo"]),
+    # giro BJ: girasole, foraggere e ortaggi rari nel lettore supplementare
+    "helianthus_annuus": ([], ["Girasole"]),
+    "medicago_sativa": ([], ["Erba medica"]),
+    "hedysarum_coronarium": ([], []),
+    "rheum_rhabarbarum": ([], []),
+    "salsola_soda": ([], ["Agretti o Barba di frate"]),
 }
 BINOMIAL = re.compile(r"\b([A-Z][a-z]{2,})\s+(?:[a-z]\.\s+)?([a-z][a-z\-]{2,})\b")
 NOT_SPECIES = {"spp", "sp", "pv", "var", "ceppo", "subsp", "complex", "group", "virus", "e", "ed", "o"}

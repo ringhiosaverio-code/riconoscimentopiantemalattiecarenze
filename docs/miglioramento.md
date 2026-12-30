@@ -2619,6 +2619,63 @@ hanno prodotti registrati su almeno una malattia o un danno visto dal lettore. I
 timo 7): le percentuali valgono poco. (3) L'impronta nell'app si calcola come per le altre letture del modello (foto intera, centro, zona); le misure sono sulle impronte già calcolate nel computer. (4) Quiz e corsi non hanno ancora le colture nuove.
 (5) Le «ipotesi» della coltura (insieme al 95%) sono tarate sulle 56 colture del modello: quando l'elenco contiene una coltura nuova l'app lo scrive. (6) I contributi inviati dall'app possono portare il nome di una coltura nuova: il riaddestramento del modello dovrà conoscerlo. (7) Il modello pubblicato non cambia: al prossimo riaddestramento le 37 colture potranno entrare nel modello vero, con le foto dei contributi.
 
+## 70. Giro BJ: cinque colture in più nel lettore supplementare, agrumi minori provati e scartati (30/12/2026)
+
+Proposta accettata dall'utente: un'altra tranche di colture (cardo, scalogno, girasole, erba medica, cicerchia, peperoncino) e la prova degli agrumi minori
+(bergamotto, cedro), con cautela perché somigliano a limone e arancio e potevano peggiorarli; condizione: gli agrumi già nel modello non devono peggiorare.
+
+**Cosa si poteva fare.** Cardo, scalogno e peperoncino sono la stessa specie di carciofo (*Cynara cardunculus*), cipolla (*Allium cepa*) e peperone
+(*Capsicum annuum*): per il modello sono già quelle colture, non c'è nulla da aggiungere. La cicerchia ha solo 47 osservazioni aperte su iNaturalist (111 foto di 45 autori):
+troppo poche. Per il bergamotto su iNaturalist non c'è un taxon (la ricerca per nome non lo trova): nessuna foto etichettata come bergamotto. Restano girasole ed erba medica;
+ho aggiunto sulla (*Hedysarum coronarium*), rabarbaro e agretti (*Salsola soda*), colture presenti in Italia con foto sufficienti (da 938 a 64.045 osservazioni aperte su iNaturalist),
+e tre agrumi con foto sufficienti: cedro, lime e pomelo.
+
+**Foto.** Come nel giro BI (sezione 69): iNaturalist, CC0 / CC BY / CC BY-NC, divise per autore, 300 foto per coltura (2.400 scaricate per le otto colture; 1.500 restano per le cinque pubblicate),
+elenco con autori e licenze in `data/elenchi/foto_colture_nuove.csv.gz` (ora 12.556 foto, 42 colture nuove più 12 «negativi»). Le impronte BioCLIP 2 si leggono con lo stesso metodo
+(`scripts/colture_nuove_lettore.py`, `scripts/estrai_encoder.py`); per misurare la risposta intera dell'app anche Pl@ntNet e il ramo «leggeri» sulle 453 foto di validazione e prova delle otto colture.
+Le foto stanno nella memoria condivisa (`/dev/shm`), che si svuota a ogni riavvio della macchina: l'elenco in git permette di riscaricarle (`scripts/import_colture_nuove.py --riscarica`).
+
+**Agrumi minori: scartati.** Con cedro, lime e pomelo nel lettore (45 colture nuove) la misura sulla validazione era peggiore a parità di spinta (le colture del modello perdevano 0,63 punti dove prima ne perdevano 0,53)
+e la scelta passava al modo «porta» con spinta fissa 2. Prese una per una, le tre colture restano molto sotto il 75% di foto giuste: sulle foto di prova cedro 12 su 29 (41%), lime 2 su 13 (15%), pomelo 4 su 15 (27%);
+sulle foto di validazione cedro 9/28, lime 4/37, pomelo 12/28. Le foto vengono scambiate con limone, arancio e (per il lime) fico: l'impronta di BioCLIP 2 su foglie e alberi non basta a separare gli agrumi.
+Peggio: sul banco di foto vere di agrumi (133 foto, mai usate per addestrare) il lettore cambiava 6 risposte e in tutte e 6 scriveva una coltura nuova (lime 4, pomelo 1, alloro 1): il 4,5% di falsi allarmi su una coltura centrale
+per l'utente. Limone, arancio e mandarino non peggioravano sulle foto di validazione e prova, ma sulle foto vere di campo il rischio era evidente: **non pubblicati**. Le tre colture sono registrate in
+`configs/colture_nuove.json`, chiave `scartate`, con il motivo; le loro foto non stanno nell'elenco in git.
+
+**Le cinque colture pubblicate** (stessi metodo, spinta e modo del giro BI: mix, spinta 0 + 2 volte la sicurezza del modello, l2 3·10⁻⁴, T 0,7; il lettore passa da 37 a 42 colture nuove, 110 KB):
+
+| Coltura | Foto (addestr./valid./prova) | Autori | Giuste (foto di prova) |
+|---|---|---|---|
+| Girasole | 249/32/19 | 164 | 18/19 (95%) |
+| Erba medica | 247/31/22 | 127 | 22/22 (100%) |
+| Sulla | 236/26/38 | 166 | 38/38 (100%) |
+| Rabarbaro | 223/33/44 | 166 | 43/44 (98%) |
+| Agretti | 242/25/33 | 131 | 32/33 (97%) |
+
+Erba medica e sulla sono giuste al 100% e quindi non si scambiano fra loro; il topinambur (21 su 21) non viene mai scambiato con il girasole.
+Sono poche foto per classe (19-44 di prova): stime, non garanzie.
+
+**Misure sulle foto di prova** (1.012 di colture nuove e 2.093 di colture del modello; risposta intera dell'app, lettore riaddestrato su addestramento e validazione):
+
+| | giro BI (37 colture nuove) | giro BJ (42 colture nuove) |
+|---|---|---|
+| colture del modello giuste | 94,36% → 94,08% (−0,28 punti) | 94,36% → 94,08% (−0,28 punti: 6 foto su 2.093, con gli stessi scambi) |
+| colture nuove giuste | 87,1% (746 su 856 foto) | 88,8% (899 su 1.012 foto); sulle 856 del giro BI sempre 87,1%, sulle 156 delle cinque nuove 98,1% (153 su 156) |
+| pistacchio come prima risposta (200 foto mai viste) | 95,5% | 95,5% |
+
+Regole per accettare le classi nuove: perdita sulle colture già presenti 0,28 punti (limite 2), nuove giuste 88,8% (minimo 75%), calibrazione della risposta intera 1,44% (limite 3%; colture del modello 1,99%, nuove 2,24%). Quando l'app scrive il nome della coltura (probabilità almeno 0,5) lo scrive nel 98,0% delle foto delle colture del modello e nel 93,7% di quelle nuove, ed è giusta nel 95,0% e nel 92,2% dei casi. Sui banchi di campo (foto vere mai usate per addestrare) la risposta cambia in
+2 foto su 133 di agrumi (una scrive l'alloro), 0 su 36 (casi), 0 su 58 (olivo) e 2 su 103 (vite, in nessuna compare un nome di coltura nuova); nel banco del pomodoro, fatto di insetti su fiori e
+foglie senza pianta di pomodoro, cambiano 11 risposte su 62 e per 4 la coltura scritta è una delle nuove (la proposta più frequente è l'erba medica): lì la «coltura» non è nella foto.
+
+**Difesa e ospiti** (`scripts/colture_nuove_ospiti.py`, stessa regola del giro BI). Girasole, rabarbaro e agretti sono ospiti di 19 malattie e danni ciascuno, erba medica e sulla di 22 (ereditano anche le malattie dei legumi:
+fagiolo, pisello e fava). Nel catalogo di Consigli (prodotti Gowan registrati) ci sono tre delle cinque colture: girasole (2 prodotti su 10 avversità), erba medica (4 prodotti su 13 avversità) e agretti
+(1 prodotto su 4 avversità); sulla e rabarbaro non hanno prodotti con etichetta e l'app non ne inventa. In `difesa.json` (prodotti collegati a una malattia o a un danno che il lettore riconosce)
+nessuna delle cinque ha prodotti, come per 25 delle 42 colture aggiunte: nel risultato della diagnosi non compaiono prodotti, le registrazioni si consultano da Consigli.
+
+**Limiti.** Come per il giro BI (sezione 69): foto di iNaturalist, piante intere e fiori; non misurato su foglie malate da vicino. Quiz e corsi non hanno le colture nuove.
+Gli agrumi minori restano non riconosciuti: se la foto è di cedro, lime o pomelo l'app scrive limone o arancio (o «non determinabile»); per i trattamenti vale la sezione AGRUMI del Disciplinare,
+scegliendo dal menu limone o arancio.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:

@@ -1,5 +1,5 @@
 {
- "nota": "Ortaggi, legumi e altre colture che il lettore della coltura non conosceva (giro BI, 30/12/2026). 'taxa' sono i nomi di iNaturalist da cui si scaricano le foto aperte; 'gruppo' serve a portare le malattie e gli insetti delle colture dello stesso gruppo anche alle colture nuove (scripts/colture_nuove_ospiti.py).",
+ "nota": "Ortaggi, legumi e altre colture che il lettore della coltura non conosceva (giro BI, 30/12/2026). 'taxa' sono i nomi di iNaturalist da cui si scaricano le foto aperte; 'gruppo' serve a portare le malattie e gli insetti delle colture dello stesso gruppo anche alle colture nuove (scripts/colture_nuove_ospiti.py). Giro BJ (30/12/2026): cinque colture in più (girasole, erba medica, sulla, rabarbaro, agretti); cedro, lime e pomelo provati e scartati (vedi 'scartate').",
  "colture": [
   {
    "label": "brassica_oleracea_botrytis",
@@ -511,6 +511,72 @@
    "etichette": [
     "Sorgo"
    ]
+  },
+  {
+   "label": "helianthus_annuus",
+   "nome": "Girasole",
+   "scientifico": "Helianthus annuus",
+   "famiglia": "Asteraceae",
+   "gruppo": "composite",
+   "taxa": [
+    "Helianthus annuus"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Girasole"
+   ]
+  },
+  {
+   "label": "medicago_sativa",
+   "nome": "Erba medica",
+   "scientifico": "Medicago sativa",
+   "famiglia": "Fabaceae",
+   "gruppo": "leguminose",
+   "taxa": [
+    "Medicago sativa"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Erba medica"
+   ]
+  },
+  {
+   "label": "hedysarum_coronarium",
+   "nome": "Sulla",
+   "scientifico": "Sulla coronaria (Hedysarum coronarium)",
+   "famiglia": "Fabaceae",
+   "gruppo": "leguminose",
+   "taxa": [
+    "Hedysarum coronarium"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "rheum_rhabarbarum",
+   "nome": "Rabarbaro",
+   "scientifico": "Rheum rhabarbarum",
+   "famiglia": "Polygonaceae",
+   "gruppo": "poligonacee",
+   "taxa": [
+    "Rheum rhabarbarum"
+   ],
+   "sezioni": [],
+   "etichette": []
+  },
+  {
+   "label": "salsola_soda",
+   "nome": "Agretti",
+   "scientifico": "Salsola soda",
+   "famiglia": "Amaranthaceae",
+   "gruppo": "chenopodiacee",
+   "taxa": [
+    "Salsola soda"
+   ],
+   "sezioni": [],
+   "etichette": [
+    "Agretti o Barba di frate"
+   ]
   }
  ],
  "negativi_nota": "Colture che il lettore della coltura già conosce ma di cui su questa macchina non ci sono foto (giro AC): servono al lettore supplementare come esempi di 'coltura già nell'app', perché una foto di pisello o di melone non venga presa per una coltura nuova. Il pistacchio è già nel modello: le foto qui sono nuove (le foto già usate dal modello sono escluse) e servono sia come banco di prova pulito sia come esempi per il lettore supplementare.",
@@ -601,5 +667,56 @@
     "Pistacia vera"
    ]
   }
- ]
+ ],
+ "scartate": {
+  "nota": "Agrumi minori provati nel giro BJ e non pubblicati: con le foto aperte di iNaturalist il lettore li riconosce solo in 15-41% dei casi (cedro 41%, lime 15%, pomelo 27% sulle foto di prova) e sulle foto vere di agrumi (banco di campo, mai usato per addestrare) cambia 6 risposte su 133 verso lime, pomelo o alloro. Bergamotto: la ricerca per nome su iNaturalist non trova un taxon. Cicerchia: solo 47 osservazioni aperte (111 foto).",
+  "colture": [
+   {
+    "label": "citrus_medica",
+    "nome": "Cedro",
+    "scientifico": "Citrus medica",
+    "famiglia": "Rutaceae",
+    "gruppo": "agrumi",
+    "taxa": [
+     "Citrus medica"
+    ],
+    "sezioni": [
+     "AGRUMI"
+    ],
+    "etichette": [
+     "Cedro"
+    ]
+   },
+   {
+    "label": "citrus_aurantiifolia",
+    "nome": "Lime",
+    "scientifico": "Citrus × aurantiifolia",
+    "famiglia": "Rutaceae",
+    "gruppo": "agrumi",
+    "taxa": [
+     "Citrus × aurantiifolia"
+    ],
+    "sezioni": [
+     "AGRUMI"
+    ],
+    "etichette": []
+   },
+   {
+    "label": "citrus_maxima",
+    "nome": "Pomelo e pompelmo",
+    "scientifico": "Citrus maxima",
+    "famiglia": "Rutaceae",
+    "gruppo": "agrumi",
+    "taxa": [
+     "Citrus maxima"
+    ],
+    "sezioni": [
+     "AGRUMI"
+    ],
+    "etichette": [
+     "Pompelmo"
+    ]
+   }
+  ]
+ }
 }

@@ -125,4 +125,4 @@ def test_ogni_coltura_nuova_ha_trattamenti_o_nessun_dato():
     """Le colture nuove entrano in difesa.json solo se hanno sezioni del Disciplinare o nomi Gowan: nessun elenco vuoto per errore."""
     for c in NUOVE:
         secs, gcrops = df.CROPS[c]
-        assert secs or gcrops or c in ("lupinus_albus", "vigna_unguiculata", "helianthus_tuberosus"), c  # senza etichette Gowan né Disciplinare
+        assert secs or gcrops or c in ("lupinus_albus", "vigna_unguiculata", "helianthus_tuberosus", "hedysarum_coronarium", "rheum_rhabarbarum"), c  # senza etichette Gowan né Disciplinare
