@@ -26,7 +26,8 @@
   // posizioni sulla mappa (stesso riquadro, ricavate da latitudine e longitudine: sono indicative)
   var Z = {
     a1: [39.7, 62.3], a2: [65.3, 40.3], a3: [39.7, 86.4], a4: [59.6, 95.2], a5: [79.5, 71.1], a6: [17, 153.8], a7: [24.4, 126.7], a8: [41.4, 134.1],
-    sibari: [51.1, 31.5], cedri: [16, 26], reggio_ion: [43, 133], pollino: [34.1, 16.1], sila: [56.8, 62.3], serre: [45.4, 117.2], aspromonte: [22.7, 141.4]
+    sibari: [51.1, 31.5], cedri: [16, 26], reggio_ion: [43, 133], pollino: [34.1, 16.1], sila: [56.8, 62.3], serre: [45.4, 117.2], aspromonte: [22.7, 141.4],
+    crati: [37, 47]
   };
   K.Z = Z;
   var monte = function (p) { return path('M' + N(p[0] - 5) + ',' + N(p[1] + 3.5) + ' L' + p[0] + ',' + N(p[1] - 4) + ' L' + N(p[0] + 5) + ',' + N(p[1] + 3.5) + 'Z', 'fA o6'); };
@@ -96,6 +97,11 @@
   K.ramo = function (x, y) { return line(x - 16, y + 8, x + 16, y - 6, 'sA w3') + fogliaTop(x - 6, y + 4, 10, 'fY o8', -50) + fogliaTop(x + 4, y, 10, 'fY o8', -40) + fogliaTop(x - 12, y + 6, 9, 'fA', 40); };
   K.fruttoMarcio = function (x, y) { return circ(x, y, 12, 'fO sW w1') + ell(x, N(y + 8), 9, 5, 'fA o8') + circ(N(x - 3), N(y + 9), 1.6, 'fI'); };
   K.fruttoAcqua = function (x, y) { return circ(x, y, 12, 'fO sW w1') + ell(N(x + 2), N(y + 1), 7, 5, 'fC1 o6') + ell(N(x - 3), N(y - 6), 3, 2, 'fW o6', -30); };
+
+  // fiore giallo; pomodoro (frutto con il picciolo); foglia con la mina scavata dalla larva
+  K.fiore = function (x, y) { var s = '', i, a; for (i = 0; i < 5; i++) { a = i * 72 * Math.PI / 180; s += circ(N(x + 5 * Math.sin(a)), N(y - 5 * Math.cos(a)), 3.4, 'fY sN w1'); } return s + circ(x, y, 2.6, 'fO'); };
+  K.pomodoro = function (x, y, r, c) { return K.frutto(x, y, r, c) + line(x, N(y - r), x, N(y - r - 4), 'sL2 w2') + fogliaTop(N(x - 4), N(y - r - 2), 8, 'fL3', -20); };
+  K.minatrice = function (x, y) { return fogliaTop(x - 14, y + 4, 28, 'fL3', -15) + path('M' + (x - 8) + ',' + (y + 2) + ' q3,-5 6,0 t6,0 t6,0', 'sA w1 nf'); };
 
   // scheda con icona accanto al titolo e righe di testo sotto: (x, y, w, h, titolo, icona già disegnata, righe)
   K.famiglia = function (x, y, w, h, titolo, icona, righe) {
@@ -222,6 +228,138 @@
         K.famiglia(184, 110, 168, 70, 'cocciniglia rossa', K.fulmine(202, 123), ['piretroide: agisce sul nervo', 'Gowan: Forza (lambda-cialotrina)', 'api e utili: leggi l\'etichetta']) +
         K.scheda(8, 184, 344, 30) + K.righe(180, 197, ['ferro e magnesio, dopo la diagnosi: AIFAR Ferrochelato, Ferquel;', 'Mormino Ferro Magnesio, Mg Act+'], 'ts tm', 10.5));
       return svg(o, S.cal_agrumi.etichetta);
+    }
+  };
+
+  // ================================================================ pomodoro da industria in Calabria
+  S.cal_pomodoro = {
+    passi: 6, etichetta: 'Pomodoro da industria in Calabria: le quattro zone e gli ettari; peronospora e alternaria nelle fasi della coltura nel 2024 e nel 2025; giorni con foglie bagnate e giorni caldi sulla costa e nella Valle del Crati; Helicoverpa, Tuta e ragnetti per zona; il rischio di resistenza dei fungicidi con i prodotti Gowan e Mormino; gli insetticidi revocati e quelli che restano',
+    svg: function () {
+      var o = '';
+      // 1: dove si coltiva
+      var ZP = [['Valle del Crati', Z.crati], ['Sibaritide', Z.sibari], ['Crotonese', Z.a5], ['Catanzarese ionico', Z.a4]];
+      o += g('1', K.regione(10, 44, 1) + K.titolo('il pomodoro da industria', 'bilancio ARSAC: 1.290 ha nel 2024, 1.610 ha nel 2025') +
+        ZP.map(function (z, k) { return K.numero(10, 44, z[1], 1, k + 1) + circ(124, 62 + k * 15, 6, 'fP sW w1') + txt(124, 65.6 + k * 15, String(k + 1), 'tw tb tm') + txt(135, 66 + k * 15, z[0], 't'); }).join('') +
+        txt(116, 134, 'ettari nel 2025', 'tb') +
+        K.barre(110, 138, [['Crotone', 1100, '1.100 ha', 'fK'], ['Catanzaro', 300, '300 ha', 'fK'], ['Cosenza', 150, '150 ha', 'fK'], ['Vibo V.', 40, '40 ha', 'fK'], ['Reggio C.', 20, '20 ha', 'fK']], 1100, 110, 13, 'fK', 52) +
+        txt(240, 214, 'pomodoro a sviluppo determinato, in pieno campo', 'ts tm'));
+      // 2: peronospora e alternaria nelle fasi della coltura
+      var fase = function (cx, nome, icona) { return icona + txt(cx, 86, nome, 'ts tm'); };
+      o += g('2', K.titolo('peronospora e alternaria: quando', 'bilancio ARSAC: le fasi del pomodoro') +
+        fase(55, 'fiori', K.fiore(55, 62)) + fase(140, 'allegagione', K.pomodoro(140, 64, 6, 'fL2')) + fase(225, 'ingrossamento', K.pomodoro(225, 62, 11, 'fL2')) + fase(310, 'maturazione', K.pomodoro(310, 62, 13, 'fK')) +
+        arrow(76, 62, 120, 62, 'N') + arrow(160, 62, 202, 62, 'N') + arrow(244, 62, 290, 62, 'N') +
+        txt(10, 108, '2024', 'tb') + rect(100, 98, 84, 12, 'fK', 4) + txt(142, 124, 'fine luglio-inizio agosto', 'ts tm') +
+        txt(10, 140, '2025', 'tb') + rect(188, 130, 162, 12, 'fO', 4) + txt(269, 156, 'soprattutto trapianti tardivi', 'ts tm') +
+        K.scheda(10, 166, 340, 44) + K.righe(180, 183, ['2024: «chiave» nel Crotonese e a Sibari, meno nel Crati', '2025: estate asciutta, pressione più bassa'], 'ts tm', 14));
+      // 3: foglie bagnate e giorni caldi
+      o += g('3', K.titolo('foglie bagnate e giorni caldi', 'stazioni meteo ARSAC: costa e Valle del Crati') +
+        txt(10, 49, '2024 (aprile-settembre)', 'tb') +
+        K.barre(4, 54, [['bagnate: costa', 81, '81 giorni', 'fC1'], ['bagnate: Crati', 20, '20 giorni', 'fC1'], ['35 °C: costa', 27, '27 giorni', 'fK'], ['35 °C: Crati', 69, '69 giorni', 'fK']], 81, 150, 13, 'fC1', 80) +
+        txt(10, 123, '2025 (aprile-agosto)', 'tb') +
+        K.barre(4, 128, [['bagnate: costa', 47, '47 giorni', 'fC1'], ['bagnate: Crati', 29, '29 giorni', 'fC1'], ['35 °C: costa', 19, '19 giorni', 'fK'], ['35 °C: Crati', 52, '52 giorni', 'fK']], 81, 150, 13, 'fC1', 80) +
+        txt(180, 196, 'bagnate: foglie bagnate 12 ore o più; 35 °C: giorni a 35 °C o più', 'ts tm') +
+        txt(180, 209, '2024: peronospora «chiave» nel Crotonese, meno nel Crati', 'ts tm'));
+      // 4: Helicoverpa, Tuta e ragnetti
+      var carta = function (y, icona, titolo, r1, r2) { return K.scheda(10, y, 340, 54) + icona + txt(52, y + 17, titolo, 'tb') + txt(52, y + 31, r1, 'ts') + txt(52, y + 44, r2, 'ts'); };
+      o += g('4', K.titolo('Helicoverpa, Tuta e ragnetti', 'che cosa ha segnalato l\'ARSAC nel 2024 e nel 2025') +
+        carta(34, H.bruco(20, 62, 3, 'fO'), 'Helicoverpa armigera (nottua)', '2024: marcata in tutti gli areali', '2025: massiccia nella media Valle del Crati') +
+        carta(92, K.minatrice(30, 118), 'Tuta absoluta', '2024: marcata nel Crotonese', '2025: meno presente di Helicoverpa') +
+        carta(150, K.acaro(30, 176), 'ragnetti ed eriofidi', '2024: annata normale, senza emergenze', '2025: critici in alcuni areali, come il Crotonese') +
+        txt(180, 217, 'ragnetti 2025: alte temperature e umidità dell\'aria bassa', 'ts tm'));
+      // 5: contro peronospora e alternaria
+      var riga = function (y, c, rischio, ap, prod, prod2) { return circ(18, y + 8, 6, c + ' sW w1') + txt(30, y + 11.5, rischio, 'ts') + txt(96, y + 11.5, ap, 'tb') + txt(166, y + 11.5, prod, 'ts') + (prod2 ? txt(166, y + 22.5, prod2, 'ts') : ''); };
+      o += g('5', K.titolo('contro peronospora e alternaria', 'rischio di resistenza (tabella ARSAC) e prodotti Gowan') +
+        riga(36, 'fK', 'alto', 'metalaxil', 'Kasko Met') +
+        riga(58, 'fO', 'medio-alto', 'amisulbrom', 'Genkotsu') +
+        riga(80, 'fY', 'basso-medio', 'zoxamide', 'Zoxium, Reboot (con cimoxanil)') +
+        riga(102, 'fY', 'medio-basso', 'cimoxanil', 'Sarmox, Reboot') +
+        riga(124, 'fL2', 'basso', 'rame', 'Airone, Grifon, Cuproram, Assoram,', 'Bussola, Iperion, Basiram, Hattrick') +
+        riga(158, 'fL2', 'basso', 'fosfonato', 'Cuneb') +
+        K.scheda(10, 184, 340, 28) + K.righe(180, 196, ['Mormino: rame Cuprin, Cuprizol, Cuthiol e zolfi;', 'si alternano famiglie diverse'], 'ts tm', 11));
+      // 6: insetti e acari: cosa resta
+      var tondo = function (i) { var x = N(20 + i * 15.5); return circ(x, 46, 5.8, 'fW sN w1') + H.croce(x, 46, 3.2); };
+      var rr = function (y, icona, titolo, r1, r2) { return K.scheda(10, y, 340, 42) + icona + txt(52, y + 15, titolo, 'tb') + txt(52, y + 27, r1, 'ts') + txt(52, y + 38, r2, 'ts'); };
+      var tondi = ''; for (var i = 0; i < 22; i++) tondi += tondo(i);
+      o += g('6', K.titolo('insetti e acari: cosa resta', 'elenco ARSAC degli insetticidi revocati o non autorizzati') + tondi +
+        txt(180, 66, '22 insetticidi revocati o non autorizzati in 6 anni', 'tb tm') +
+        rr(74, H.bruco(18, 94, 3, 'fO'), 'nottue e Tuta', 'Bt, spinosad, emamectina, clorantraniliprolo, piretroidi', 'Gowan: Astrel WDG (Bt kurstaki), per la Tuta') +
+        rr(120, K.acaro(30, 140), 'acari', 'exitiazox, fenpiroximate, milbemectina, acequinocil, altri', 'biologico: zolfo bagnabile, olio di arancio, sali potassici') +
+        rr(166, H.spunta(30, 190), 'regola', 'alterna le famiglie e conta i trattamenti dell\'etichetta', 'prima il monitoraggio, poi la soglia, poi il prodotto'));
+      return svg(o, S.cal_pomodoro.etichetta);
+    }
+  };
+
+  // ================================================================ olivo in Calabria
+  // mosca (ali chiare e corpo scuro); nuvoletta di zolfo
+  K.mosca = function (x, y) { return at(x, y, ell(-5, -3, 6, 2.8, 'fW sN w1', -25) + ell(5, -3, 6, 2.8, 'fW sN w1', 25) + ell(0, 1, 3.2, 5.2, 'fA sW w1') + circ(0, -5, 2.4, 'fK sW w1')); };
+  K.zolfoIcona = function (x, y) { return at(x, y, circ(-4, 2, 5, 'fY sN w1') + circ(4, 1, 5, 'fY sN w1') + circ(0, -4, 5, 'fY sN w1')); };
+  S.cal_olivo = {
+    passi: 6, etichetta: 'Olivo in Calabria: le aree e le varietà dei bollettini ARSAC; il calendario di fioritura, tignola, tripide, cocciniglia, mosca, oziorrinco e sputacchina; la mosca zona per zona fra caldo e fresco; occhio di pavone, lebbra e rogna con la diagnosi precoce; la Xylella di Taurianova con zona infetta e zona cuscinetto; rame, fosfonato, esche, attract and kill e zolfo con i prodotti Gowan e Mormino',
+    svg: function () {
+      var o = '';
+      // 1: le aree e le varietà seguite dai bollettini
+      var AR = [[1, Z.a1, 'Cosenza tirrenica', ['Giarraffa (da mensa)']], [4, Z.a4, 'Catanzarese', ['Carolea, la più diffusa in zona']], [5, Z.a5, 'Crotonese', ['Carolea; Pennulara a Caccuri']], [7, Z.a7, 'Tirreno reggino', ['Ottobratica, Sinopolese']], [8, Z.a8, 'Locride', ['Grossa di Gerace, Nocellara del Belice,', 'Nocellara messinese']]];
+      var yy = 54, elenco = '';
+      AR.forEach(function (a) {
+        elenco += circ(130, yy - 3.5, 7, 'fP sW w1') + txt(130, yy + 0.2, String(a[0]), 'tw tb tm') + txt(144, yy, a[2], 'tb') + K.righe(144, yy + 11.5, a[3], 'ts', 11);
+        yy += 13 + a[3].length * 11 + 7;
+      });
+      o += g('1', K.regione(10, 44, 1) + K.titolo('olivo: aree e varietà', 'siti seguiti dai bollettini ARSAC') + H.oliva(96, 17, 'fI', 1.2) + H.oliva(264, 17, 'fI', 1.2) +
+        AR.map(function (a) { return K.numero(10, 44, a[1], 1, a[0]); }).join('') + elenco +
+        txt(124, 214, 'drupe al 50-90% della misura finale', 'ts'));
+      // 2: il calendario degli insetti
+      o += g('2', K.titolo('insetti: i periodi dell\'anno', 'Disciplinare 2026, bollettini ARSAC e corso dell\'app') +
+        K.calendario([
+          { n: 'fioritura-allegagione', b: [[5, 7, 'fO', 1]] },
+          { n: 'tignola carpofaga', b: [[6, 8, 'fO', 1]], m: [[9.5, 'fY']] },
+          { n: 'tripide', m: [[5.8, 'fY']] },
+          { n: 'cocciniglia (neanidi)', b: [[7, 9, 'fK']] },
+          { n: 'mosca', b: [[7.5, 9, 'fO', 1], [9, 11, 'fK']] },
+          { n: 'oziorrinco', b: [[5, 7, 'fK'], [9, 11, 'fK']] },
+          { n: 'sputacchina (vettore)', b: [[3.5, 11, 'fK']] }
+        ], { y0: 34 }) +
+        K.legenda(177, [['fK', 'scritto da fonte'], ['fO', 'indicativo', 1], ['fY', 'momento']]) +
+        txt(180, 193, 'soglie 2026: mosca 4-5% (olio); tignola carpofaga 10-15% (olio);', 'ts tm') + txt(180, 205, 'cocciniglia 5-10 neanidi vive per foglia', 'ts tm'));
+      // 3: la mosca, zona per zona
+      var meteo = function (x, icona, titolo, righe) { return K.scheda(x, 36, 168, 112) + icona + txt(x + 46, 58, titolo, 'tb') + K.righe(x + 9, 78, righe, 'ts', 11); };
+      o += g('3', K.titolo('mosca dell\'olivo: zona per zona', 'bollettini ARSAC 2020-2021 e ottobre 2026') +
+        meteo(8, H.sole(30, 54, 7), 'il caldo la frena', ['Lamezia 2020: punture fertili,', 'si aspettano 33-35 °C che', 'fanno morire le larve', 'Catanzarese 2021: il caldo di', 'agosto ha ridotto la mosca;', 'una generazione dura circa', '28 giorni']) +
+        meteo(184, H.nuvola(206, 49, 0.8) + H.pioggia(204, 61, 3), 'il fresco la aiuta', ['Cosenza ionica 2021: piogge e', 'temperature nella norma:', 'occhio alle punture fertili', 'Tirreno reggino 2021:', '1 cattura per trappola per', 'ettaro, ma col fresco e le', 'prime piogge può salire']) +
+        K.scheda(8, 154, 344, 58) + K.mosca(26, 168) +
+        txt(42, 167, 'Cosentino: 7-8 adulti per trappola nel 2020, 5-6 nel 2021', 'ts') + txt(42, 179, 'Crotonese 2021: le piogge ostacolavano i voli', 'ts') +
+        txt(42, 192, '20-27 ottobre 2026: presenza critica in diverse aree', 'tb') + txt(42, 206, 'soglia: mensa alle prime punture; olio 4-5% (uova e larve)', 'ts'));
+      // 4: occhio di pavone, lebbra, rogna
+      var tappa = function (x, cerchio, t1, t2, t3) { return cerchio + txt(x, 68, t1, 'tb tm') + txt(x, 79, t2, 'ts tm') + txt(x, 90, t3, 'ts tm'); };
+      var num = function (x, n) { return circ(x, 46, 9, 'fO sW w1') + txt(x, 49.6, String(n), 'tw tb tm'); };
+      o += g('4', K.titolo('occhio di pavone, lebbra, rogna', 'Disciplinare 2026 e bollettini ARSAC') +
+        tappa(48, num(48, 1), 'prima', 'del risveglio', 'vegetativo') + tappa(136, num(136, 2), '3-4 nodi', 'fogliari', '(metà sviluppo)') +
+        tappa(224, circ(224, 46, 9, 'fW sN w1') + H.lente(221, 43, 4), 'diagnosi', 'precoce, in tarda', 'primavera') + tappa(312, num(312, 3), 'settembre', 'macchie visibili:', 'terzo trattamento') +
+        arrow(60, 46, 124, 46, 'N') + arrow(148, 46, 212, 46, 'N') + arrow(236, 46, 300, 46, 'N') +
+        K.scheda(8, 98, 344, 50) + H.fogliaSegni(16, 130, 34, -20, []) + arrow(54, 126, 70, 126, 'N') + rect(74, 108, 30, 32, 'fC1 o6 sN w1', 5) + H.fogliaSegni(78, 134, 22, -25, [['occhio', 0.5, 0, 2.4], ['occhio', 0.25, 0.2, 2]]) +
+        txt(116, 112, 'foglie in idrossido di sodio o di potassio', 'ts') + txt(116, 123, 'al 5%, a 50-60 °C, per 3-4 minuti:', 'ts') + txt(116, 134, 'le macchie nascoste compaiono', 'ts') + txt(116, 145, 'soglia 2021: 30-40% di foglie colpite', 'ts') +
+        K.scheda(8, 152, 168, 60) + H.oliva(26, 166, 'fI', 1.5) + circ(28, 168, 2.2, 'fK') + txt(44, 168, 'lebbra', 'tb') + K.righe(16, 184, ['dopo un\'annata forte si tratta', 'prima della fioritura,', 'poi dopo l\'allegagione'], 'ts', 10.5).replace(/class="t ts tm"/g, 'class="t ts"') +
+        K.scheda(184, 152, 168, 60) + line(194, 176, 214, 168, 'sA w3') + circ(204, 171, 3.2, 'fA') + txt(224, 168, 'rogna', 'tb') + K.righe(192, 184, ['potare con tempo asciutto,', 'niente ferite in autunno', 'chimico solo con forte inoculo'], 'ts', 10.5));
+      // 5: Xylella a Taurianova
+      var cx = 62, cy = 84;
+      var piante = [[0, 0], [4, -3], [-4, -3], [5, 3], [-5, 3], [0, 6], [0, -6]].map(function (p) { return circ(N(cx + p[0]), N(cy + p[1]), 1.7, 'fW'); }).join('');
+      o += g('5', K.titolo('Xylella a Taurianova', 'Regione Calabria e ARSAC, 2026; schema non in scala') +
+        circ(cx, cy, 40, 'fO o3') + circ(cx, cy, 40, 'nf sO w2') + circ(cx, cy, 11, 'fK sW w1') + piante +
+        circ(136, 52, 5, 'fK sW w1') + txt(146, 56, 'zona infetta: 80 m di raggio', 'tb') + txt(146, 68, 'decreto 15068 dell\'8 settembre 2026', 'ts') + txt(146, 79, 'prima: 50 m (decreto 14746, 1 settembre)', 'ts') +
+        circ(136, 98, 5, 'fO sW w1') + txt(146, 102, 'zona cuscinetto: 2,5 km', 'tb') + txt(146, 114, 'Taurianova, Cittanova,', 'ts') + txt(146, 125, 'Terranova Sappo Minulio', 'ts') +
+        txt(62, 136, '7 olivi positivi', 'tb tm') + txt(62, 148, 'agosto 2026', 'ts tm') +
+        K.calendario([
+          { n: 'monitoraggio vettori', b: [[3.5, 11, 'fK']] },
+          { n: 'lavorazione terreno', b: [[4, 6, 'fO']] }
+        ], { y0: 134 }) +
+        txt(180, 197, 'trattamenti agli adulti: per decreto del Servizio fitosanitario;', 'ts tm') + txt(180, 209, 'non da novembre a marzo, salvo adulti ancora presenti', 'ts tm'));
+      // 6: cosa si usa
+      o += g('6', K.titolo('olivo: cosa si usa e come agisce', 'dosi, epoche e intervalli: solo etichetta e Disciplinare') +
+        K.famiglia(8, 36, 168, 84, 'rame', K.scudo(24, 49), ['scudo: blocca i germi fuori', 'Gowan: Airone, Grifon,', 'Cuproram, Assoram, Bussola,', 'Iperion, Basiram, Hattrick', 'Mormino: Cuprizol, Cuthiol']) +
+        K.famiglia(184, 36, 168, 84, 'mosca', K.mosca(200, 50), ['adulti: esca con spinosad', 'attract and kill: trappola', 'con feromone e piretroide', 'Gowan (etichetta): Dorotrin,', 'Glorial, Botto']) +
+        K.famiglia(8, 124, 168, 54, 'fosfonato', K.dentro(24, 137), ['entra e protegge da dentro', 'Gowan: Cuneb (occhio di pavone)']) +
+        K.famiglia(184, 124, 168, 54, 'zolfo', K.zolfoIcona(200, 138), ['Mormino: Liquizol M/Platinum,', 'Zolfo spruzzabile']) +
+        K.scheda(8, 182, 344, 32) + K.righe(180, 194, ['cocciniglia: olio minerale e sali potassici di acidi grassi', 'tignola e margaronia: Bacillus thuringiensis'], 'ts tm', 11));
+      return svg(o, S.cal_olivo.etichetta);
     }
   };
 

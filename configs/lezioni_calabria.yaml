@@ -51,12 +51,12 @@ lezioni:
       - {titolo: "ARSAC, Bilancio fitosanitario delle drupacee in Calabria 2024-2025 (2 ottobre 2025): ettari e Piana di Sibari", url: "https://www.arsacweb.it/wp-content/uploads/2025/12/Drupacee-Bilancio-fitosanitario-Calabria-24-25_arsac.pdf"}
       - {titolo: "ARSAC, Principali avversità della vite 2025 (Area territoriale di Crotone): tignoletta in pianura e in alta collina", url: "https://www.arsacweb.it/wp-content/uploads/2025/11/Principali-avversita-vite-2025.pdf"}
       - {titolo: "ARSAC, Bollettino Area 1 Cosenza tirrenica (11 agosto 2020)", url: "https://www.arsacweb.it/wp-content/uploads/2020/08/20_08_11-Area1-Bollettino-arsac.pdf"}
-      - {titolo: "ARSAC, Bollettino Area 2 Cosenza ionica (7 settembre 2021)", url: "https://www.arsacweb.it/wp-content/uploads/2021/09/21_09_07-Area-2.pdf"}
+      - {titolo: "ARSAC, Bollettino Area 2 Cosenza ionica (8 settembre 2021)", url: "https://www.arsacweb.it/wp-content/uploads/2021/09/21_09_07-Area-2.pdf"}
       - {titolo: "ARSAC, Bollettino Area 3 Piana di Lamezia (11 agosto 2020)", url: "https://www.arsacweb.it/wp-content/uploads/2020/08/20_08_11_Area3-Bollettino-arsac.pdf"}
       - {titolo: "ARSAC, Bollettino Area 4 Catanzarese (7 settembre 2021)", url: "https://www.arsacweb.it/wp-content/uploads/2021/09/21_09_07-Area-4.pdf"}
       - {titolo: "ARSAC, Bollettino Area 5 Crotonese (7 settembre 2021)", url: "https://www.arsacweb.it/wp-content/uploads/2021/09/21_09_07-Area-5-arsac.pdf"}
-      - {titolo: "ARSAC, Bollettino Area 6 Ionio reggino (5 ottobre 2021)", url: "https://www.arsacweb.it/wp-content/uploads/2021/10/21_10_05-Area-6.pdf"}
-      - {titolo: "ARSAC, Bollettino Area 7 Tirreno reggino (7 settembre 2021)", url: "https://www.arsacweb.it/wp-content/uploads/2021/09/21_09_07-Area-7-arsac.pdf"}
+      - {titolo: "ARSAC, Bollettino Area 6 Ionio reggino (6 ottobre 2021)", url: "https://www.arsacweb.it/wp-content/uploads/2021/10/21_10_05-Area-6.pdf"}
+      - {titolo: "ARSAC, Bollettino Area 7 Tirreno reggino (8 settembre 2021)", url: "https://www.arsacweb.it/wp-content/uploads/2021/09/21_09_07-Area-7-arsac.pdf"}
       - {titolo: "ARSAC, Bollettino Area 8 Locride (18 maggio 2021)", url: "https://www.arsacweb.it/wp-content/uploads/2021/05/21_05_18-Area-8-arsac.pdf"}
     numeri_fonti:
       - "Bollettini ARSAC 2020 e 2021: Area 1 Cosenza tirrenica, Area 2 Cosenza ionica, Area 3 Piana di Lamezia, Area 4 Catanzarese, Area 5 Crotonese, Area 6 Ionio reggino, Area 7 Tirreno reggino, Area 8 Locride"
@@ -132,3 +132,139 @@ lezioni:
       - "Decreto dirigenziale 10918, pubblicato il 25 luglio 2025; comuni delle aree demarcate: Benestare, Bovalino, Gioia Tauro, Rizziconi, Gizzeria, Rende, Corigliano Rossano (sette comuni)"
       - "Mal secco: rimuovere i rami infetti nel periodo estivo (luglio-agosto); bilanci ARSAC 2024-2025 per la tristeza"
       - "Etichette Gowan e schede Mormino: l'elenco dei prodotti si ricava dagli impieghi su agrumi (app/data/difesa.json) e dalle dosi per il gruppo AGRUMI delle schede Mormino"
+
+  # ----------------------------------------------------------------------------------------------- pomodoro da industria
+  - id: cal_pomodoro
+    gruppo: calabria
+    scena: cal_pomodoro
+    titolo: "Pomodoro da industria in Calabria: periodi, zone e lotta"
+    breve: "Dove si coltiva, quando pesano peronospora e alternaria, come cambiano Helicoverpa, Tuta e ragnetti fra costa e Valle del Crati, e come si sceglie la difesa."
+    chiavi: [calabria, calabrese, pomodoro, pomodoro da industria, peronospora, alternaria, Phytophthora infestans, Helicoverpa, Helicoverpa armigera, nottua, nottue, Tuta absoluta, fillominatrice, ragnetto, ragno rosso, eriofidi, acari, Crotonese, Sibaritide, Valle del Crati, Catanzarese ionico, allegagione, bagnatura fogliare, rame, resistenza, rotazione, FRAC, Bacillus thuringiensis, spinosad, emamectina, clorantraniliprolo, Reboot, Zoxium, Genkotsu, Sarmox, Kasko Met, Cuneb, Astrel, Cuprin, soglia, ARSAC]
+    capitoli: [[orticole, "Malattie e danni"], [orticole, "Insetti e acari"], [orticole, "L'anno nell'orto: cosa guardare fase per fase"], [funghi, "Peronospore"]]
+    schede: []
+    colture_prodotti:
+      etichetta: [Pomodoro]
+      gruppi: [POMODORO, SOLANACEE, ORTAGGI A FRUTTO]
+    passi:
+      - {titolo: "Dove si coltiva", testo: "Il pomodoro da industria calabrese è salito da 1.290 ettari nel 2024 a 1.610 nel 2025 (bilancio ARSAC). Nel 2025: Crotone 1.100 ettari, Catanzaro 300, Cosenza 150, Vibo Valentia 40, Reggio Calabria 20. Le zone sono quattro: Valle del Crati, Sibaritide, Crotonese e Catanzarese ionico. È pomodoro a sviluppo determinato, in pieno campo e senza sostegni."}
+      - {titolo: "Peronospora e alternaria: quando", testo: "Nel 2024 erano le crittogame «chiave» nel Crotonese e lungo la piana di Sibari, con il rischio maggiore dopo l'allegagione, tra fine luglio e inizio agosto; nella media Valle del Crati meno, ma presenti. Nel 2025, con l'estate asciutta, la pressione è stata più bassa: attacchi nell'ingrossamento e nella maturazione delle bacche, danni contenuti e soprattutto sui trapianti tardivi."}
+      - {titolo: "Foglie bagnate: costa e Crati", testo: "Le stazioni ARSAC contano i giorni con le foglie bagnate per 12 ore o più. Nel 2024 (aprile-settembre) sono stati 81 sulla costa del Crotonese e del Catanzarese ionico e 20 nella Valle del Crati; nel 2025 (aprile-agosto) 47 e 29. I giorni a 35 °C o più vanno al contrario: 27 e 69 nel 2024, 19 e 52 nel 2025. La peronospora vuole foglie bagnate (lezione sulle peronospore)."}
+      - {titolo: "Helicoverpa, Tuta e ragnetti", testo: "Helicoverpa armigera: nel 2024 marcata in tutti gli areali; nel 2025 massiccia nella media Valle del Crati, con danni rilevanti, meno negli altri. Tuta absoluta: marcata nel Crotonese nel 2024, meno presente di Helicoverpa nel 2025. Ragnetti ed eriofidi: nel 2024 annata normale; nel 2025 critici in alcuni areali, come il Crotonese, per alte temperature e poca umidità dell'aria."}
+      - {titolo: "Contro peronospora e alternaria", testo: "La tabella ARSAC elenca 23 sostanze attive contro peronospora e alternaria, con rischio di resistenza diverso: alto per metalaxil e strobilurine, basso per i multisito come rame, folpet e captano. Si alternano famiglie diverse. Nel biologico la difesa poggia sul rame (in media 4 kg/ha all'anno di sostanza attiva); caolino, polvere di roccia e zeoliti nelle annate di forte pressione non hanno ancora efficacia dimostrata."}
+      - {titolo: "Insetti e acari: cosa resta", testo: "L'ARSAC conta 22 insetticidi revocati o non autorizzati negli ultimi 6 anni: le scelte sono poche, quindi pesano monitoraggio e alternanza. Contro nottue e Tuta la tabella elenca Bacillus thuringiensis, spinosad, emamectina, clorantraniliprolo e piretroidi, con pochi interventi ammessi; contro gli acari exitiazox, fenpiroximate, milbemectina, acequinocil e altri. Dosi, epoche e intervalli: solo etichetta e Disciplinare."}
+    semplice:
+      - "Il pomodoro calabrese soffre l'acqua sulle foglie (peronospora, alternaria) e il caldo con aria secca (Helicoverpa, ragnetti): per questo zona e annata cambiano il problema."
+      - "Con pochi insetticidi rimasti si alterna e si conta: prima il monitoraggio, poi il trattamento."
+    ricorda:
+      - "Nel 2024 il rischio di peronospora e alternaria è stato maggiore dopo l'allegagione, tra fine luglio e inizio agosto, nel Crotonese e nella piana di Sibari."
+      - "Nel 2025 Helicoverpa è stata massiccia nella media Valle del Crati: stessa coltura, problema diverso secondo la zona."
+      - "I fungicidi si scelgono per famiglia e rischio di resistenza (codici FRAC): alterna, non ripetere lo stesso."
+      - "In 6 anni l'ARSAC conta 22 insetticidi revocati: i pochi rimasti si usano con monitoraggio e soglia."
+    attenzione:
+      - "Il bilancio ARSAC 2024-2025 riguarda il pomodoro da industria in pieno campo: in serra e nell'orto i calendari sono diversi."
+      - "Il bilancio non scrive le date di trapianto: guarda la fase della pianta (allegagione, ingrossamento, maturazione) più del mese."
+      - "L'etichetta di Sanmite (piridaben) ha l'impiego sul pomodoro in serra, e il piridaben non è nell'elenco ARSAC degli acaricidi per il pomodoro: per l'acaro in pieno campo controlla etichetta e Disciplinare."
+      - "Le tabelle delle sostanze attive cambiano ogni anno: dosi, intervalli e numero di interventi si verificano sull'etichetta e nel Disciplinare."
+    verifica:
+      - domanda: "Quando l'ARSAC indica il rischio maggiore di peronospora e alternaria nel pomodoro del 2024?"
+        opzioni: ["Dopo l'allegagione, tra fine luglio e inizio agosto", "Al trapianto, in primavera", "Solo dopo la raccolta"]
+        giusta: 0
+        perche: "Per il Crotonese e la piana di Sibari il periodo di maggiore rischio del 2024 è stato la fase post-allegagione (fine luglio-inizio agosto)."
+      - domanda: "Dove l'ARSAC ha segnalato Helicoverpa armigera massiccia, con danni rilevanti, nel 2025?"
+        opzioni: ["Nella media Valle del Crati", "Soprattutto sulla costa del Catanzarese ionico", "In nessuna zona"]
+        giusta: 0
+        perche: "Nel 2025 la presenza massiccia con danni rilevanti è stata nella media Valle del Crati; negli altri areali è stata minore."
+      - domanda: "Perché i fungicidi contro la peronospora si alternano tra famiglie diverse?"
+        opzioni: ["Alcune famiglie hanno un rischio di resistenza alto e conviene non ripeterle", "Perché una famiglia sola costa di più", "Perché l'etichetta vieta di usare lo stesso prodotto due anni di fila"]
+        giusta: 0
+        perche: "La tabella ARSAC indica il rischio di resistenza di ogni sostanza: alto per metalaxil e strobilurine, basso per i multisito come rame, folpet e captano."
+      - domanda: "Con quali condizioni l'ARSAC spiega gli acari critici del 2025 in alcuni areali?"
+        opzioni: ["Alte temperature e poca umidità dell'aria", "Pioggia abbondante e foglie bagnate", "Gelate di primavera"]
+        giusta: 0
+        perche: "Il bilancio parla di concomitanza di temperature elevate e bassi livelli di umidità relativa, come nel Crotonese."
+    fonti:
+      - {titolo: "ARSAC, Bilancio fitosanitario del pomodoro da industria in Calabria 2024-2025 (16 ottobre 2025): ettari, tabelle meteo, peronospora e alternaria, Helicoverpa, Tuta, acari, sostanze attive", url: "https://www.arsacweb.it/wp-content/uploads/2025/12/Pomodoro-2025-Bilancio-Fito_Calabria_arsac.pdf"}
+      - {titolo: "Plasmopara viticola the causal agent of downy mildew of grapevine (Frontiers in Microbiology, 2022): le zoospore delle peronospore hanno bisogno di acqua", url: "https://doi.org/10.3389/fmicb.2022.889472"}
+      - {titolo: "Corso dell'app: Orticole e Malattie da funghi e peronospore", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+      - {titolo: "Etichette dei prodotti (impieghi su pomodoro riportati nelle schede dei prodotti)", url: "https://gowanitalia.it/"}
+      - {titolo: "Catalogo Mormino (prodotti con dosi per pomodoro e solanacee)", url: "https://www.mormino.it/catalogo/"}
+    numeri_fonti:
+      - "Pomodoro da industria (ARSAC): 1.290 ha nel 2024; 1.610 ha nel 2025; nel 2025 Crotone 1.100 ha, Catanzaro 300 ha, Cosenza 150 ha, Vibo Valentia 40 ha, Reggio Calabria 20 ha; quattro zone di coltivazione (Valle del Crati, Sibaritide, Crotonese, Catanzarese ionico)"
+      - "Giorni con le foglie bagnate per 12 ore o più (somma dei valori mensili delle tabelle ARSAC): costa del Crotonese e del Catanzarese ionico aprile-settembre 2024 = 81 (13+24+7+3+10+24), aprile-agosto 2025 = 47 (15+10+4+1+17); Valle del Crati aprile-settembre 2024 = 20 (2+2+0+2+2+12), aprile-agosto 2025 = 29 (25+4+0+0+0)"
+      - "Giorni con temperatura massima di 35 °C o più (somma dei valori mensili delle tabelle ARSAC): costa 27 nel 2024 (0+0+4+14+9+0) e 19 nel 2025 (0+0+3+13+3); Valle del Crati 69 nel 2024 (0+0+10+26+26+7) e 52 nel 2025 (0+0+19+19+14)"
+      - "Anni dei bilanci: 2024 e 2025; il rischio maggiore del 2024 è tra fine luglio e inizio agosto"
+      - "Fungicidi della tabella ARSAC per peronospora e alternaria: 23 sostanze attive; nel biologico rame in media 4 kg/ha all'anno di sostanza attiva"
+      - "Insetticidi revocati o non autorizzati negli ultimi 6 anni: 22 sostanze attive (elenco ARSAC)"
+
+  # ----------------------------------------------------------------------------------------------- olivo
+  - id: cal_olivo
+    gruppo: calabria
+    scena: cal_olivo
+    titolo: "Olivo in Calabria: periodi, zone e lotta"
+    breve: "Le varietà e le aree dei bollettini ARSAC, i periodi di mosca, tignola e cocciniglia, le malattie delle foglie e delle olive, la Xylella di Taurianova e come si sceglie la difesa."
+    chiavi: [calabria, calabrese, olivo, olive, oliveto, mosca dell'olivo, Bactrocera oleae, tignola dell'olivo, Prays oleae, cocciniglia mezzo grano di pepe, Saissetia oleae, tripide, occhio di pavone, cicloconio, piombatura, lebbra, antracnosi, rogna, oziorrinco, margaronia, cotonello, Xylella, Xylella fastidiosa, pauca, Taurianova, sputacchina, Philaenus spumarius, vettori, zona infetta, zona cuscinetto, Carolea, Ottobratica, Sinopolese, Pennulara, Grossa di Gerace, Nocellara, Giarraffa, Cittanova, Terranova Sappo Minulio, rame, fosfonato, zolfo, deltametrina, lambda-cialotrina, attract and kill, spinosad, caolino, Beauveria, Disciplinare, soglia, diagnosi precoce, ARSAC, Dorotrin, Glorial, Botto, Cuneb, Cuprizol, Cuthiol, Airone, Grifon, Cuproram, Assoram, Bussola, Iperion, Basiram, Hattrick]
+    capitoli: [[olivo, "L'anno nell'oliveto: cosa guardare fase per fase"], [olivo, "Insetti"], [olivo, "Malattie e danni"], [batteri_virus, "Batteri dei vasi: Xylella e greening"]]
+    schede: []
+    colture_prodotti:
+      etichetta: [Olivo]
+      gruppi: [OLIVO]
+    passi:
+      - {titolo: "Aree e varietà dell'olivo", testo: "L'ARSAC divide la Calabria in otto aree e, per l'olivo, segue siti di varietà diverse: la Giarraffa, da mensa, nell'area Cosenza tirrenica; la Carolea, la più diffusa in zona, nel Catanzarese e nel Crotonese, dove a Caccuri c'è la Pennulara; l'Ottobratica e la Sinopolese nel Tirreno reggino; la Grossa di Gerace e le Nocellare del Belice e messinese nella Locride. Nella stessa settimana le drupe sono fra il 50 e il 90% della misura finale, a seconda della varietà."}
+      - {titolo: "Insetti: i periodi dell'anno", testo: "Il corso dell'app divide l'anno in quattro tempi: ripresa e mignolatura (marzo-aprile), fioritura e allegagione (maggio-giugno), nocciolo e accrescimento (luglio-settembre), invaiatura e raccolta (ottobre-dicembre). In fioritura i trattamenti vanno sospesi. Il tripide fa danni gravi solo se coincide con l'allegagione, verso fine maggio. La tignola carpofaga si controlla prima dell'indurimento del nocciolo; le trappole della mosca si mettono dopo (BBCH 75). La cocciniglia si colpisce alla massima schiusura delle uova, orientativamente a luglio-agosto; l'oziorrinco sale sul tronco a maggio-giugno e a settembre-ottobre."}
+      - {titolo: "Mosca: zona per zona", testo: "La mosca segue il tempo, non il calendario. L'ARSAC contava 7-8 adulti per trappola nel Cosentino nel 2020 e 5-6 nel 2021, ma 1 per trappola per ettaro nel Tirreno reggino. A Lamezia si aspettava il caldo di 33-35 °C che fa morire le larve nelle olive; nel Catanzarese il caldo di agosto l'aveva frenata (una generazione dura circa 28 giorni); nel Crotonese le piogge ostacolavano i voli. Il 20-27 ottobre 2026 l'ARSAC la segnala critica in diverse aree. Soglia: olive da mensa alle prime punture; da olio 4-5% di infestazione attiva (uova e larve) nel Disciplinare 2026, 5-10% nei bollettini del 2021."}
+      - {titolo: "Occhio di pavone, lebbra e rogna", testo: "Per l'occhio di pavone, nelle zone e nelle varietà suscettibili, il Disciplinare 2026 indica un trattamento prima del risveglio vegetativo, uno a 3-4 nodi fogliari e, se la diagnosi precoce di tarda primavera è positiva, un terzo a settembre, quando compaiono le macchie. La diagnosi: foglie in idrossido di sodio o di potassio al 5% a 50-60 °C per 3-4 minuti; i bollettini del 2021 danno la soglia del 30-40% di foglie colpite. La lebbra entra dalle ferite delle drupe: dopo un'annata con infezioni medio-alte si tratta prima della fioritura, poi dopo l'allegagione. Rogna: potare con tempo asciutto, niente ferite in autunno."}
+      - {titolo: "Xylella a Taurianova", testo: "Ad agosto 2026 la Regione ha accertato Xylella fastidiosa subsp. pauca su 7 olivi a Taurianova, in provincia di Reggio Calabria. Il decreto del 1 settembre fissava la zona infetta a 50 metri di raggio, quello dell'8 settembre la porta a 80; attorno c'è una zona cuscinetto di 2,5 km su Taurianova, Cittanova e Terranova Sappo Minulio. Il Piano d'azione prevede il monitoraggio dei vettori da metà marzo a fine ottobre, una lavorazione superficiale del terreno dal 1 aprile al 30 maggio (obbligatoria nei comuni delimitati) e trattamenti agli adulti secondo i decreti del Servizio fitosanitario."}
+      - {titolo: "Lotta: cosa si usa e come agisce", testo: "Il rame (Gowan: Airone, Grifon, Cuproram, Assoram, Bussola, Iperion, Basiram, Hattrick; Mormino: Cuprizol e Cuthiol, con lo zolfo) fa da scudo sulle foglie contro occhio di pavone, piombatura e lebbra; il Disciplinare limita il rame a 28 kg/ha in 7 anni, con una media consigliata di 4 kg all'anno. Il fosfonato di potassio (Gowan Cuneb) entra nella pianta ed è nell'elenco dell'occhio di pavone. Per la mosca il Disciplinare elenca esche con spinosad, attract and kill con deltametrina o lambda-cialotrina, caolino e Beauveria; Dorotrin e Glorial (deltametrina) e Botto (cipermetrina) hanno la mosca in etichetta."}
+    semplice:
+      - "Olivo: si guarda prima di trattare. Trappole e conta delle drupe per la mosca, diagnosi delle foglie per l'occhio di pavone, rame e altri prodotti solo al momento giusto."
+      - "Xylella: nei comuni delimitati intorno a Taurianova le misure sono obbligatorie; nel resto della regione la lavorazione del terreno in primavera è fortemente consigliata e i sintomi sospetti si segnalano."
+    ricorda:
+      - "Mosca: soglia alle prime punture per le olive da mensa e al 4-5% di infestazione attiva (uova più larve) per le olive da olio, secondo il Disciplinare 2026."
+      - "Occhio di pavone nelle zone suscettibili: tre momenti, prima del risveglio vegetativo, a 3-4 nodi fogliari e a settembre dopo la diagnosi precoce."
+      - "Rame: 28 kg/ha in 7 anni nel Disciplinare, con una media consigliata di 4 kg all'anno; fra due trattamenti i bollettini ARSAC chiedono almeno 14 giorni."
+      - "Xylella a Taurianova: zona infetta di 80 metri, zona cuscinetto di 2,5 km, vettori monitorati da metà marzo a fine ottobre."
+    attenzione:
+      - "I bollettini ARSAC usati qui sono del 2020 e del 2021: mostrano come cambiano periodi e zone. Soglie e sostanze valide sono quelle del Disciplinare dell'anno e dell'etichetta."
+      - "Cocciniglia: il Disciplinare 2026 dice luglio-agosto, il bollettino del Catanzarese del 2021 indicava maggio-giugno e quello di Lamezia del 2020 dava la stagione riproduttiva già finita ad agosto. Le fonti non coincidono: la data cambia con zona e annata, conta contare le neanidi per foglia."
+      - "Dorotrin, Glorial e Botto hanno la mosca in etichetta, ma la riga della mosca nel Disciplinare 2026 elenca l'attract and kill con deltametrina o lambda-cialotrina e non il trattamento a copertura con piretroidi: chi segue l'integrata controlla prima."
+      - "Xylella: disseccamenti anomali di germogli e rami, foglie bruciate e altre sofferenze della chioma si segnalano al Servizio fitosanitario regionale o alle sedi ARSAC, senza iniziative personali; solo il laboratorio conferma la malattia. Confini e misure sono quelli dei documenti della Regione e possono cambiare."
+    verifica:
+      - domanda: "Quale soglia indica il Disciplinare 2026 per la mosca nelle olive da olio?"
+        opzioni: ["4-5% di infestazione attiva (uova più larve)", "Alla prima puntura, come per le olive da mensa", "Una sola cattura per trappola"]
+        giusta: 0
+        perche: "Per le olive da olio il Disciplinare 2026 indica il 4-5% di infestazione attiva, somma di uova e larve; alle prime punture si interviene solo per le olive da mensa."
+      - domanda: "Perché a Lamezia nel 2020 il bollettino non consigliava di trattare la mosca nonostante le punture fertili?"
+        opzioni: ["Si aspettava il caldo oltre 33-35 °C che fa morire le larve nelle olive", "Perché le olive erano già state raccolte", "Perché il rame ferma la mosca"]
+        giusta: 0
+        perche: "Il bollettino dell'Area 3 del 2020 aspettava il caldo estivo oltre 33-35 °C, che dovrebbe far morire le larve dentro l'oliva."
+      - domanda: "Che raggio ha la zona infetta attorno agli olivi positivi alla Xylella di Taurianova dopo il decreto dell'8 settembre 2026?"
+        opzioni: ["80 metri", "50 metri", "2,5 km"]
+        giusta: 0
+        perche: "Il decreto 15068 dell'8 settembre 2026 ha portato la zona infetta da 50 a 80 metri di raggio; la zona cuscinetto è di 2,5 km."
+      - domanda: "Quando si fa la diagnosi precoce dell'occhio di pavone secondo il Disciplinare 2026?"
+        opzioni: ["In tarda primavera, per vedere le infezioni non ancora evidenti", "A settembre, quando compaiono le macchie", "Dopo la raccolta"]
+        giusta: 0
+        perche: "La diagnosi precoce si fa in tarda primavera; se è positiva si aspetta la comparsa delle macchie (settembre) e si fa il terzo trattamento."
+    fonti:
+      - {titolo: "Disciplinari di produzione integrata 2026, Difesa e controllo infestanti, Regione Calabria (Allegato B, versione aggiornata pubblicata dall'ARSAC): schede dell'olivo e nota sul rame", url: "https://www.arsacweb.it/wp-content/uploads/2026/08/Allegato-B-Disciplinari-AGGIORNATI-parte-difesa-e-diserbo_2026.pdf"}
+      - {titolo: "ARSAC, Bollettino agrometeorologico e fitosanitario, agrumi, olivo e kiwi (20-27 ottobre 2026): mosca dell'olivo e allerta Xylella", url: "https://www.arsacweb.it/bollettino-agrometeorologico-e-fitosanitario-agrumi-olivo-e-kiwi-20-27-ottobre-2026/"}
+      - {titolo: "Regione Calabria, Piano d'azione per l'eradicazione del focolaio di Xylella fastidiosa subsp. pauca (prot. 718939 del 2 settembre 2026): zone, monitoraggio dei vettori, misure", url: "https://www.arsacweb.it/wp-content/uploads/2026/09/Piano_di_Azione_Xylella_fastidiosa_sub_specie_pauca_SFR_Calabria-Prot.n.718939-02.09.2026.pdf"}
+      - {titolo: "Regione Calabria, Decreto dirigenziale 15068 dell'8 settembre 2026: zona infetta di 80 metri e zona cuscinetto a Taurianova, Cittanova e Terranova Sappo Minulio", url: "https://www.regione.calabria.it/wp-content/uploads/2026/09/Atto_numero_15068_del_08-09-2026.pdf"}
+      - {titolo: "ARSAC, Bollettino Area 1 Cosenza tirrenica (11 agosto 2020)", url: "https://www.arsacweb.it/wp-content/uploads/2020/08/20_08_11-Area1-Bollettino-arsac.pdf"}
+      - {titolo: "ARSAC, Bollettino Area 1 Cosenza tirrenica (8 settembre 2021)", url: "https://www.arsacweb.it/wp-content/uploads/2021/09/21_09_07-Area-1.pdf"}
+      - {titolo: "ARSAC, Bollettino Area 2 Cosenza ionica (8 settembre 2021)", url: "https://www.arsacweb.it/wp-content/uploads/2021/09/21_09_07-Area-2.pdf"}
+      - {titolo: "ARSAC, Bollettino Area 3 Piana di Lamezia (11 agosto 2020)", url: "https://www.arsacweb.it/wp-content/uploads/2020/08/20_08_11_Area3-Bollettino-arsac.pdf"}
+      - {titolo: "ARSAC, Bollettino Area 4 Catanzarese (7 settembre 2021)", url: "https://www.arsacweb.it/wp-content/uploads/2021/09/21_09_07-Area-4.pdf"}
+      - {titolo: "ARSAC, Bollettino Area 5 Crotonese (7 settembre 2021)", url: "https://www.arsacweb.it/wp-content/uploads/2021/09/21_09_07-Area-5-arsac.pdf"}
+      - {titolo: "ARSAC, Bollettino Area 7 Tirreno reggino (8 settembre 2021)", url: "https://www.arsacweb.it/wp-content/uploads/2021/09/21_09_07-Area-7-arsac.pdf"}
+      - {titolo: "ARSAC, Bollettino Area 8 Locride (18 maggio 2021)", url: "https://www.arsacweb.it/wp-content/uploads/2021/05/21_05_18-Area-8-arsac.pdf"}
+      - {titolo: "Corso dell'app: Olivo, L'anno nell'oliveto (periodi indicativi) e Batteri dei vasi", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+      - {titolo: "Etichette dei prodotti (impieghi su olivo riportati nelle schede dei prodotti)", url: "https://gowanitalia.it/"}
+      - {titolo: "Catalogo Mormino (prodotti con dosi per l'olivo)", url: "https://www.mormino.it/catalogo/"}
+    numeri_fonti:
+      - "Le otto aree dei bollettini ARSAC (zona 1 Cosenza Tirrenica, 2 Cosenza Ionica, 3 Piana di Lamezia e Vibo, 4 Catanzarese, 5 Crotonese, 6 Ionio Reggino-Reggio, 7 Tirreno Reggino, 8 Locride); Area 1, 11 agosto 2020: drupe al 50% - 90% della dimensione finale a seconda delle cvs (BBCH 75 e BBCH 79)"
+      - "Mosca dell'olivo: Area 1 (agosto 2020) in media 7-8 adulti/trappola; Area 1 (settembre 2021) media 5-6 per trappola; Area 7 (settembre 2021) 1/trappola/ha; Area 3 (agosto 2020) attesa del caldo estivo oltre 33-35 gradi; Area 4 (settembre 2021) ogni generazione impiega 28 giorni circa; ARSAC 20-27 ottobre 2026: presenza critica di mosca dell'olivo"
+      - "Soglie: mosca, olive da olio 4-5% di infestazione attiva nel Disciplinare 2026 (pagina 77) e 5-10% nei bollettini del 2021; tignola carpofaga 10-15% (olive da olio) e 5-7% (olive da tavola) di uova e larvette, Disciplinare 2026 pagina 76; cocciniglia mezzo grano di pepe 5-10 neanidi vive per foglia nel periodo estivo, Disciplinare 2026 pagina 78; occhio di pavone 30-40% di foglie colpite nei bollettini del 2021"
+      - "Occhio di pavone: Disciplinare 2026 pagina 74: un trattamento prima del risveglio vegetativo, un secondo alla formazione del 3-4 nodo fogliare, diagnosi precoce in tarda primavera, terzo trattamento alla comparsa delle macchie (settembre); bollettino del Crotonese (settembre 2021): soluzione al 5% di idrossido di sodio o di potassio alla temperatura di 50-60 °C per 3-4 minuti; bollettini del 2021: intervallo minimo di 14 giorni fra i trattamenti"
+      - "Rame, Disciplinare 2026 pagina 79: prodotti rameici 28 kg/ha in 7 anni; si raccomanda di non superare il quantitativo medio di 4 kg di rame per ettaro all'anno"
+      - "Xylella fastidiosa subsp. pauca a Taurianova (RC), contrada Olivetella: positività su 7 piante di olivo (agosto 2026); DDS 14746 del 1 settembre 2026 (zona infetta di 50 m di raggio, zona cuscinetto di 2,5 km); decreto 15068 dell'8 settembre 2026 (zona infetta di 80 m di raggio, zona cuscinetto di 2,5 km di larghezza su Taurianova, Cittanova e Terranova Sappo Minulio); Piano d'azione prot. 718939 del 2 settembre 2026: monitoraggio dei vettori da metà marzo a fine ottobre, una lavorazione superficiale del terreno dal 1 aprile al 30 maggio, nessun trattamento da novembre a marzo salvo adulti ancora presenti"
