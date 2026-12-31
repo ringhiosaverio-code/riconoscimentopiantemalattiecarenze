@@ -268,3 +268,243 @@ lezioni:
       - "Occhio di pavone: Disciplinare 2026 pagina 74: un trattamento prima del risveglio vegetativo, un secondo alla formazione del 3-4 nodo fogliare, diagnosi precoce in tarda primavera, terzo trattamento alla comparsa delle macchie (settembre); bollettino del Crotonese (settembre 2021): soluzione al 5% di idrossido di sodio o di potassio alla temperatura di 50-60 °C per 3-4 minuti; bollettini del 2021: intervallo minimo di 14 giorni fra i trattamenti"
       - "Rame, Disciplinare 2026 pagina 79: prodotti rameici 28 kg/ha in 7 anni; si raccomanda di non superare il quantitativo medio di 4 kg di rame per ettaro all'anno"
       - "Xylella fastidiosa subsp. pauca a Taurianova (RC), contrada Olivetella: positività su 7 piante di olivo (agosto 2026); DDS 14746 del 1 settembre 2026 (zona infetta di 50 m di raggio, zona cuscinetto di 2,5 km); decreto 15068 dell'8 settembre 2026 (zona infetta di 80 m di raggio, zona cuscinetto di 2,5 km di larghezza su Taurianova, Cittanova e Terranova Sappo Minulio); Piano d'azione prot. 718939 del 2 settembre 2026: monitoraggio dei vettori da metà marzo a fine ottobre, una lavorazione superficiale del terreno dal 1 aprile al 30 maggio, nessun trattamento da novembre a marzo salvo adulti ancora presenti"
+
+  # ----------------------------------------------------------------------------------------------- la vite in Calabria
+  - id: cal_vite
+    gruppo: calabria
+    scena: cal_vite
+    titolo: "Vite in Calabria: periodi, zone e lotta"
+    breve: "Oidio, peronospora, muffa grigia, tignoletta, cicaline e mal dell'esca: cosa è successo nel 2024 e nel 2025, quando guardare e cosa c'è in etichetta."
+    chiavi: [calabria, calabrese, vite, vigneto, uva, vino, Gaglioppo, Cirò, Crotone, Catanzaro, Lametino, Cosentino, oidio, mal bianco, germogli a bandiera, peronospora, macchie d'olio, muffa grigia, botrite, Botrytis, tignoletta, Lobesia, cicalina, cicaline, Empoasca, Jacobiasca, mal dell'esca, esca, soglia, monitoraggio, ARSAC, zolfo, rame, Airone, Grifon, Remedier, Trichoderma]
+    capitoli: [[vite, "Cosa controllare nel vigneto"], [vite, "L'anno nel vigneto: cosa guardare fase per fase"], [vite, "Malattie e danni"], [vite, "Insetti e acari"]]
+    schede: []
+    colture_prodotti:
+      etichetta: [Vite, Vite per uva da tavola, Vite per uva da vino]
+      gruppi: [VITE]
+      extra: [Mg Act+, Magnesio chelato]
+    passi:
+      - {titolo: "La vite in Calabria", testo: "Secondo il bilancio fitosanitario ARSAC la Calabria ha 11.000 ettari di vite nel 2025 (10.800 nel 2024), l'1,6% della superficie italiana, e ha fatto circa 109.000 ettolitri di vino, il 10% in più dell'anno prima: l'80% rosso, il 20% bianco. Tra i vitigni più coltivati: Gaglioppo, Greco nero, Magliocco, Nerello calabrese, Nero d'Avola, Greco bianco. Le forme di allevamento: cordone speronato, alberello e palmetta."}
+      - {titolo: "Oidio: la malattia principale", testo: "Per l'ARSAC è la principale malattia della vite. Può svernare nelle gemme: i germogli che nascono già imbiancati, a bandiera, sono focolai. Nel 2024 e nel 2025 è comparso presto (primi di giugno) nel Lametino e a luglio nel Cosentino sui vitigni più sensibili; danni su meno del 5% dei grappoli. Si sono usati lo zolfo e fungicidi sistemici, intervenendo in pre-fioritura e alternandoli con i prodotti di copertura."}
+      - {titolo: "Peronospora e muffa grigia", testo: "Peronospora: macchie d'olio sopra la foglia e muffa bianca sotto. L'incubazione va da 15 giorni (umidità bassa, circa 14 °C) a 5 giorni (umidità alta, circa 26 °C). Nel 2025 più presenza nel Lametino e nel Cosentino, con danni non oltre il 15%. Muffa grigia: tra allegagione e invaiatura l'acino è resistente, salvo ferite; per il Disciplinare 2026 i momenti del trattamento sono la pre-chiusura del grappolo e l'invaiatura."}
+      - {titolo: "Tignoletta e cicaline", testo: "Tignoletta, a Cirò: primo volo nella prima settimana di aprile, secondo dopo il 15-20 giugno, terzo dalla terza decade di luglio. La prima generazione non si tratta (Disciplinare 2026); poi si guardano trappole e grappoli: l'ARSAC indica 5 larve ogni 100 grappoli, 2-3 se molto compatti. Cicaline, verde e africana: forti nel 2025, soprattutto a Crotone e Catanzaro. Arrossano le foglie delle uve rosse, ingialliscono quelle delle bianche e tolgono zucchero; si seguono con trappole gialle, 3 per ettaro."}
+      - {titolo: "Mal dell'esca e com'è andata", testo: "Nel bilancio ARSAC i danni di peronospora, oidio e tignoletta sono stati tra 1 e 10% nel 2024 e nel 2025, la botrite zero, il mal dell'esca tra 11 e 40%; le cicaline tra 11 e 40% nel 2024 e tra 41 e 100% nel 2025. L'esca si vede anche in vigneti giovani: foglie a strisce tra le nervature, poi secche. Nessuna sostanza la blocca: si proteggono le ferite di potatura, si pota dopo il periodo più freddo, si segnano d'estate le viti malate e si disinfettano gli attrezzi."}
+      - {titolo: "Cosa c'è in etichetta per la vite", testo: "Gowan: per la peronospora i prodotti al rame (Airone, Grifon, Cuproram, Assoram, Bussola, Basiram, Hattrick, Iperion), poi Cuneb, Electis R Flow, Fantic F, Genkotsu, Kasko Met, Reboot, Sarmox e Zoxium; per l'oidio Domark, Galileo, Scudex, Ibisco, Nabucco, Pronto e Viver Elite; per botrite e mal dell'esca Remedier, per la botrite Polyversum. Mormino: Cuprin (rame), Cuprizol e Cuthiol (rame e zolfo), Liquizol e gli zolfi. Tra le etichette Gowan dell'app non c'è un insetticida per tignoletta o cicaline della vite. Dosi, epoche e intervalli: solo etichetta e Disciplinare."}
+    semplice:
+      - "Nel vigneto calabrese l'oidio è la malattia di casa e le cicaline sono il problema del momento; peronospora e botrite pesano secondo le piogge."
+      - "Prima si guarda e si conta (trappole, foglie, grappoli), poi si sceglie; il mal dell'esca si previene, non si cura."
+    ricorda:
+      - "Oidio: occhio ai germogli imbiancati a bandiera; alternare prodotti sistemici e di copertura."
+      - "Peronospora: incubazione da 15 a 5 giorni secondo caldo e umidità; si interviene prima che finisca."
+      - "Tignoletta: la prima generazione non si tratta; poi 5 larve ogni 100 grappoli."
+      - "Mal dell'esca: nessun prodotto lo ferma, si proteggono le ferite di potatura."
+    attenzione:
+      - "Sulla tignoletta di prima generazione le fonti non dicono la stessa cosa: il Disciplinare 2026 non prevede trattamenti, la brochure ARSAC ammette un intervento solo con più del 40% di grappolini infestati. In produzione integrata vale il Disciplinare."
+      - "Nelle aree delimitate per la flavescenza dorata valgono gli interventi obbligatori contro lo scafoideo decisi dal Servizio fitosanitario."
+      - "Disseccamento del rachide: l'ARSAC lo lega a squilibri nutrizionali e consiglia trattamenti fogliari con solfato di magnesio dall'invaiatura; i concimi al magnesio qui sotto vanno confrontati con la loro etichetta."
+      - "I numeri dei danni sono quelli del bilancio 2024-2025 nel suo insieme: il tuo vigneto può andare in modo diverso."
+    verifica:
+      - domanda: "Secondo il bilancio ARSAC, quale avversità della vite è peggiorata nel 2025?"
+        opzioni: ["Le cicaline", "La muffa grigia", "La tignoletta"]
+        giusta: 0
+        perche: "Le cicaline sono passate da danni tra 11 e 40% nel 2024 a danni tra 41 e 100% nel 2025; la botrite è a zero e la tignoletta tra 1 e 10%."
+      - domanda: "Secondo il Disciplinare 2026, cosa si fa contro la prima generazione della tignoletta?"
+        opzioni: ["Non si tratta", "Si tratta ogni settimana", "Si estirpano le viti colpite"]
+        giusta: 0
+        perche: "Il Disciplinare 2026 dice che per la prima generazione, che mangia i fiori, non si fa alcun trattamento; per le altre si guarda la curva di volo delle trappole."
+      - domanda: "Perché tra allegagione e invaiatura la muffa grigia fa una pausa?"
+        opzioni: ["L'acino è resistente, salvo ferite", "Il fungo muore col caldo", "Le foglie la fermano"]
+        giusta: 0
+        perche: "La brochure ARSAC spiega che in quella fase la bacca è resistente alle infezioni, salvo ferite; torna sensibile dall'invaiatura."
+      - domanda: "Cosa blocca il mal dell'esca?"
+        opzioni: ["Nessuna sostanza: contano prevenzione e cura delle ferite", "Un trattamento di rame in estate", "Più azoto in primavera"]
+        giusta: 0
+        perche: "La brochure ARSAC dice che non esistono sostanze capaci di bloccare la malattia: si lavora su vivaio, potature, ferite e attrezzi."
+    fonti:
+      - {titolo: "ARSAC, Bilancio fitosanitario della vite da vino e da tavola in Calabria 2024-2025 (13 novembre 2025): superfici, vino, peronospora, oidio, botrite, tignoletta, cicaline, danni per avversità", url: "https://www.arsacweb.it/wp-content/uploads/2025/12/Vite-sud_-Bilancio-Fitosanitario-Vite-2025-_Calabria__arsac.pdf"}
+      - {titolo: "ARSAC, Principali avversità della vite 2025 (Area territoriale di Crotone): cicli, incubazione, soglie, mal dell'esca, disseccamento del rachide", url: "https://www.arsacweb.it/wp-content/uploads/2025/11/Principali-avversita-vite-2025.pdf"}
+      - {titolo: "Regione Calabria, Disciplinari di produzione integrata 2026, difesa della vite (peronospora, muffa grigia, tignoletta, scafoideo)", url: "https://www.arsacweb.it/wp-content/uploads/2026/04/Disciplinari-Difesa-e-Diserbo-2026-Regione-Calabria-Allegato-A_.pdf"}
+      - {titolo: "Etichette dei prodotti (impieghi sulla vite riportati nelle schede dei prodotti)", url: "https://gowanitalia.it/"}
+      - {titolo: "Catalogo Mormino (prodotti con dosi per la vite)", url: "https://www.mormino.it/catalogo/"}
+    numeri_fonti:
+      - "Bilancio vite 2024-2025 (ARSAC): Calabria 10.800 ha nel 2024 e 11.000 ha nel 2025, l'1,6% della superficie nazionale; circa 109.000 ettolitri di vino, 10% in più rispetto al 2024; 80% rossi e 20% bianchi"
+      - "Oidio 2024-2025: comparsa precoce (primi di giugno) a Lamezia, attacco a luglio nel Cosentino; meno del 5% dei grappoli con sintomi evidenti"
+      - "Peronospora, brochure ARSAC 2025: incubazione da 15 giorni (umidità bassa, circa 14 °C) a 5 giorni (umidità elevata, circa 26 °C); bilancio 2025: danni non superiori al 15% (Lametino e Cosentino)"
+      - "Muffa grigia: Disciplinare 2026, intervento in pre-chiusura del grappolo e all'invaiatura"
+      - "Tignoletta, bilancio 2024-2025 (Cirò): primo volo dalla prima settimana di aprile, secondo dopo il 15-20 giugno, terzo dalla terza decade di luglio; brochure ARSAC: 5 larve ogni 100 grappoli, 2-3 se i grappoli sono molto compatti; prima generazione solo oltre il 40% di grappolini infestati; Disciplinare 2026: prima generazione senza trattamenti"
+      - "Cicaline, bilancio: forte ripresa nel 2025, maggiori attacchi nelle province di Crotone e Catanzaro; brochure: trappole cromotropiche 3 per ettaro da metà maggio a ottobre"
+      - "Bilancio, scala del danno in percentuale: 0, 1-10, 11-40, 41-100; peronospora, oidio e tignoletta 1-10 nel 2024 e nel 2025; botrite 0; mal dell'esca 11-40; cicaline 11-40 nel 2024 e 41-100 nel 2025"
+      - "Disciplinari di produzione integrata 2026"
+
+  # ----------------------------------------------------------------------------------------------- drupacee in Calabria
+  - id: cal_drupacee
+    gruppo: calabria
+    scena: cal_drupacee
+    titolo: "Pesco, albicocco, ciliegio e susino in Calabria"
+    breve: "Le drupacee della Piana di Sibari: malattie del 2024 e del 2025, mosca della frutta, tignole, afidi e acari, con le soglie del Disciplinare e cosa c'è in etichetta."
+    chiavi: [calabria, calabrese, drupacee, pesco, pesche, nettarine, percoche, albicocco, albicocche, ciliegio, ciliegie, susino, susine, Piana di Sibari, Sibari, Corigliano, bolla, Taphrina, monilia, marciume dei frutti, corineo, oidio, mosca della frutta, Ceratitis, mosca delle ciliegie, Anarsia, Cydia molesta, tignola orientale, afidi, afide verde, tripidi, cocciniglia, San José, ragnetto rosso, acari predatori, confusione sessuale, cattura massale, ARSAC, soglia, Airone, Grifon, rame, Domark, Galileo, Remedier]
+    capitoli: [[fruttiferi, "Cosa controllare nel frutteto"], [fruttiferi, "L'anno nel frutteto: cosa guardare fase per fase"], [fruttiferi, "Insetti e acari"], [fruttiferi, "Malattie e danni"]]
+    schede: []
+    colture_prodotti:
+      etichetta: [Pesco-nettarine-percoche, Albicocco, Ciliegio dolce e acido, Susino]
+      gruppi: [DRUPACEE]
+    passi:
+      - {titolo: "Quante e dove", testo: "Nel bilancio ARSAC 2024-2025 le drupacee calabresi sono 1.800 ettari di pesco, 1.200 di nettarine, 400 di albicocco, 200 di ciliegio e 100 di susino. La maggior parte è nella Piana di Sibari, con un rinnovo delle varietà molto rapido; le forme di allevamento più usate sono il vaso catalano e l'ipsilon."}
+      - {titolo: "Malattie: cosa è successo", testo: "Bolla del pesco: poca pressione nel 2024, qualche problema in alcune aree nel 2025 con la primavera più umida. Monilia (marciume dei frutti): dipende dalle piogge, nel 2025 è andata meglio del 2024 per l'estate più asciutta. Corineo, cancri dei rami, oidio e batteriosi non hanno destato preoccupazioni. Prima di tutto: poco azoto, potatura verde per arieggiare, rami colpiti e frutti mummificati tolti e bruciati."}
+      - {titolo: "Bolla e corineo: quando", testo: "Contro la bolla il Disciplinare 2026 consiglia un primo intervento alla caduta delle foglie e poi, a fine inverno, in modo preventivo prima della pioggia infettante che segue l'apertura delle gemme a legno; dopo si guarda il tempo. Gli stessi interventi funzionano bene anche contro il corineo del pesco. Sul corineo dell'albicocco si interviene a caduta foglie o alla scamiciatura."}
+      - {titolo: "Mosca della frutta: il fitofago chiave", testo: "Per l'ARSAC è la mosca mediterranea il fitofago chiave. La cattura massale, con almeno 80 trappole per ettaro, aiuta sia in integrato sia in biologico e riduce i trattamenti. Soglie del Disciplinare 2026: alle prime punture su pesco e susino, all'1% di frutti con punture fertili sull'albicocco. Sul ciliegio la mosca delle ciliegie si controlla con trappole gialle e si interviene all'invaiatura, se ci sono adulti."}
+      - {titolo: "Tignole: la confusione sessuale", testo: "Cydia molesta (tignola orientale) e Anarsia: l'ARSAC indica la confusione sessuale all'inizio dei voli e il monitoraggio con le trappole. Sul pesco, senza confusione, il Disciplinare dà per la Cydia la soglia di 30 catture per trappola a settimana nella prima generazione e 10 nelle altre; per l'Anarsia sull'albicocco 7 catture per trappola, o 10 in 2 settimane. Nel 2024-2025 la confusione ha tenuto; in piccole zone con forte pressione, sulle varietà medio-tardive, è servito un insetticida."}
+      - {titolo: "Afidi, tripidi, acari ed etichette", testo: "Afide verde: sul pesco soglia del 3% di germogli infestati prima della fioritura e del 10% dopo (nettarine 3%). Tripidi: si interviene in primavera solo in collina, se ci sono o hanno fatto danni l'anno prima. Ragnetti: di solito bastano gli acari predatori. Gowan ha in etichetta sulle drupacee rame (Airone, Grifon, Cuproram, Assoram, Bussola, Basiram, Hattrick, Iperion), poi Domark, Galileo, Scudex, Viver Elite e Remedier; Mormino rame e zolfi. Tra le etichette Gowan dell'app non c'è un insetticida per queste colture."}
+    semplice:
+      - "Nella Piana di Sibari le drupacee si difendono guardando: piogge per bolla e monilia, trappole per mosca e tignole."
+      - "Prima la prevenzione (poco azoto, aria nella chioma, pulizia) e le trappole; il trattamento quando la soglia o la fase lo chiedono."
+    ricorda:
+      - "Bolla: intervento alla caduta delle foglie e prima della pioggia infettante a fine inverno."
+      - "Mosca: cattura massale con almeno 80 trappole per ettaro; soglie diverse per pesco e albicocco."
+      - "Tignole: confusione sessuale all'inizio dei voli."
+      - "Afide verde sul pesco: 3% di germogli infestati prima della fioritura, 10% dopo."
+    attenzione:
+      - "Le soglie delle trappole non valgono per chi usa la confusione sessuale o il disorientamento: lì si guardano i danni e i bollettini."
+      - "Aromia bungii, Popillia japonica e le mosche Bactrocera dorsalis e zonata, al momento del bilancio non presenti, sono da segnalare subito al Servizio fitosanitario."
+      - "Prima di usare un prodotto, controlla in etichetta la coltura esatta (pesco, albicocco, ciliegio o susino), la dose, il numero di trattamenti e l'intervallo prima della raccolta."
+    verifica:
+      - domanda: "Qual è il fitofago chiave delle drupacee per l'ARSAC?"
+        opzioni: ["La mosca della frutta", "La minatrice serpentina", "La tignoletta"]
+        giusta: 0
+        perche: "Il bilancio ARSAC indica la mosca mediterranea come fitofago chiave delle drupacee."
+      - domanda: "Che cosa è successo alla bolla nel 2025?"
+        opzioni: ["Qualche problema in alcune aree, con la primavera più umida", "Nessuna pioggia e nessuna bolla in tutta la regione", "Ha distrutto il raccolto di tutta la Calabria"]
+        giusta: 0
+        perche: "Il bilancio dice poca pressione nel 2024 e qualche problema limitato ad alcune aree nel 2025."
+      - domanda: "Contro la bolla, quando si fa il primo intervento secondo il Disciplinare?"
+        opzioni: ["Alla caduta delle foglie", "Solo quando i frutti sono maturi", "In piena estate"]
+        giusta: 0
+        perche: "Il Disciplinare 2026 consiglia il primo intervento alla caduta delle foglie e poi a fine inverno, prima della pioggia infettante."
+      - domanda: "Che cosa vale per le soglie delle trappole se si usa la confusione sessuale?"
+        opzioni: ["Non sono vincolanti", "Raddoppiano", "Si tratta comunque ogni settimana"]
+        giusta: 0
+        perche: "Il Disciplinare dice che le soglie non sono vincolanti per chi applica la confusione o il disorientamento sessuale."
+    fonti:
+      - {titolo: "ARSAC, Bilancio fitosanitario delle drupacee in Calabria 2024-2025 (2 ottobre 2025): superfici, Piana di Sibari, malattie, insetti, trappole, cattura massale e confusione sessuale", url: "https://www.arsacweb.it/wp-content/uploads/2025/12/Drupacee-Bilancio-fitosanitario-Calabria-24-25_arsac.pdf"}
+      - {titolo: "Regione Calabria, Disciplinari di produzione integrata 2026: bolla e corineo, mosca della frutta, afidi, tripidi, Cydia molesta e Anarsia", url: "https://www.arsacweb.it/wp-content/uploads/2026/04/Disciplinari-Difesa-e-Diserbo-2026-Regione-Calabria-Allegato-A_.pdf"}
+      - {titolo: "Etichette dei prodotti (impieghi sulle drupacee riportati nelle schede dei prodotti)", url: "https://gowanitalia.it/"}
+      - {titolo: "Catalogo Mormino (prodotti con dosi per le drupacee)", url: "https://www.mormino.it/catalogo/"}
+    numeri_fonti:
+      - "Bilancio drupacee 2024-2025 (ARSAC): pesco 1.800 ha, nettarine 1.200 ha, albicocco 400 ha, ciliegio 200 ha, susino 100 ha; anni 2024 e 2025"
+      - "Bilancio drupacee: cattura massale (mastrapping) con densità minima di 80 trappole per ettaro contro la mosca"
+      - "Disciplinare 2026, mosca mediterranea: pesco e susino soglia prime punture; albicocco 1% di frutti con punture fertili"
+      - "Disciplinare 2026, Cydia molesta sul pesco: prima generazione 30 catture per trappola la settimana, altre generazioni 10; soglie non vincolanti con confusione o disorientamento sessuale"
+      - "Disciplinare 2026, Anarsia sull'albicocco: 7 catture di adulti per trappola o 10 catture per trappola in 2 settimane"
+      - "Disciplinare 2026, afide verde sul pesco: nettarine 3% di germogli infestati in pre e post fioritura; pesche e percoche 3% in pre-fioritura e 10% dopo la fioritura"
+      - "Disciplinari di produzione integrata 2026"
+
+  # ----------------------------------------------------------------------------------------------- la lotta: come si decide
+  - id: cal_lotta
+    gruppo: calabria
+    scena: cal_lotta
+    titolo: "La lotta in Calabria: controlla, decidi, scegli il mezzo"
+    breve: "La difesa integrata con esempi calabresi: campionare e usare le trappole, confrontare con la soglia, partire dai mezzi agronomici e biologici, capire come lavora un prodotto e non ripetere sempre lo stesso meccanismo."
+    chiavi: [calabria, lotta, difesa integrata, soglia, campionamento, trappole, feromoni, trappole cromotropiche, bollettino fitosanitario, Disciplinare, confusione sessuale, cattura massale, acari predatori, Trichoderma, Bacillus thuringiensis, rame, zolfo, preventivo, curativo, resistenza, FRAC, IRAC, principi attivi]
+    capitoli: [[olivo, "Cosa controllare nell'oliveto"], [agrumi, "Cosa controllare nell'agrumeto"], [vite, "Cosa controllare nel vigneto"], [fruttiferi, "Cosa controllare nel frutteto"], [orticole, "Cosa controllare nell'orto e in serra"]]
+    schede: []
+    passi:
+      - {titolo: "Prima guardare", testo: "La difesa integrata comincia in campo: si guardano le piante a campione, si mettono le trappole (a feromoni per molte farfalle, cromotropiche per le mosche) e si seguono i dati meteo e il bollettino fitosanitario. Nel 2025 l'ARSAC ha controllato le tignole delle drupacee con le trappole elettroniche in varie località."}
+      - {titolo: "Poi la soglia", testo: "Trattare non vuol dire trattare a calendario: il Disciplinare 2026 dà delle soglie. Esempi: sugli agrumi il ragnetto rosso al 10% di foglie con forme mobili e 2% di frutti; mosca dell'olivo nelle olive da olio al 4-5% di infestazione attiva (uova e larve), in quelle da mensa alle prime punture; Cydia molesta sul pesco 30 catture per trappola a settimana nella prima generazione e 10 nelle altre."}
+      - {titolo: "Prima i mezzi senza chimica", testo: "Potatura e aria nella chioma, poco azoto, togliere e bruciare le parti malate, rotazione nell'orto. Poi le tecniche che non usano insetticidi a calendario: confusione sessuale contro le tignole, cattura massale contro la mosca della frutta (almeno 80 trappole per ettaro), lanci di insetti utili e acari predatori, microrganismi come Trichoderma, e il Bacillus thuringiensis contro le larve."}
+      - {titolo: "Come lavorano i prodotti", testo: "Di contatto o di copertura (rame, zolfo): restano sopra la pianta e proteggono prima che il patogeno entri, quindi si bagna bene tutto. Sistemici e translaminari: entrano nei tessuti, ma nei primi giorni. Elicitori e microrganismi: allenano la pianta o occupano il posto. Insetticidi: colpiscono il nervo o lo stomaco, e spesso un solo stadio dell'insetto."}
+      - {titolo: "Non ripetere sempre la stessa cosa", testo: "Se si usa sempre lo stesso meccanismo d'azione, i funghi e gli insetti resistenti restano e diventano la maggioranza. Si alternano i meccanismi indicati dai codici FRAC (funghi) e IRAC (insetti) sull'etichetta, si rispettano il numero di trattamenti, le miscele consentite e l'intervallo prima della raccolta, e si proteggono api e insetti utili."}
+    semplice:
+      - "Prima guardo, poi conto, poi decido: tratto quando serve, con il mezzo giusto."
+      - "Prima la prevenzione e la biologia, poi il prodotto, alternando il meccanismo."
+    ricorda:
+      - "Soglia: si tratta quando la conta la raggiunge, non per calendario."
+      - "Con la confusione sessuale le soglie delle trappole non sono vincolanti."
+      - "Alternare i meccanismi (codici FRAC e IRAC) per non creare resistenza."
+    attenzione:
+      - "Le soglie di questa lezione sono esempi: il testo completo, coltura per coltura, è nel Disciplinare 2026 e cambia ogni anno."
+      - "La lezione non sostituisce l'etichetta: coltura, dose, numero di trattamenti e intervallo prima della raccolta si leggono lì."
+      - "Se si trova un organismo nuovo o da quarantena, si avvisa il Servizio fitosanitario."
+    verifica:
+      - domanda: "Qual è il primo passo della difesa integrata?"
+        opzioni: ["Guardare le piante e controllare le trappole", "Trattare subito tutto il campo", "Aspettare la raccolta"]
+        giusta: 0
+        perche: "Senza campionamento e trappole non si sa cosa c'è né se supera la soglia."
+      - domanda: "Che cosa fa la soglia del Disciplinare?"
+        opzioni: ["Dice quando la conta giustifica il trattamento", "Dice quanta acqua usare", "Dice il prezzo del prodotto"]
+        giusta: 0
+        perche: "La soglia è il livello di danno o di catture oltre il quale si interviene."
+      - domanda: "Quale di questi è un mezzo senza insetticida a calendario?"
+        opzioni: ["La confusione sessuale", "Ripetere sempre lo stesso insetticida", "Aumentare la dose"]
+        giusta: 0
+        perche: "La confusione sessuale disturba l'accoppiamento delle tignole usando i feromoni."
+      - domanda: "Perché si alternano i meccanismi d'azione?"
+        opzioni: ["Per non selezionare patogeni e insetti resistenti", "Perché i prodotti si consumano da soli", "Per usare più prodotto"]
+        giusta: 0
+        perche: "Ripetere lo stesso gruppo vuol dire scegliere chi gli resiste."
+    fonti:
+      - {titolo: "Regione Calabria, Disciplinari di produzione integrata 2026: criteri generali e soglie coltura per coltura", url: "https://www.arsacweb.it/wp-content/uploads/2026/04/Disciplinari-Difesa-e-Diserbo-2026-Regione-Calabria-Allegato-A_.pdf"}
+      - {titolo: "ARSAC, Bilancio fitosanitario delle drupacee in Calabria 2024-2025: trappole elettroniche, confusione sessuale, cattura massale", url: "https://www.arsacweb.it/wp-content/uploads/2025/12/Drupacee-Bilancio-fitosanitario-Calabria-24-25_arsac.pdf"}
+      - {titolo: "Direttiva 2009/128/CE, allegato III: principi generali di difesa integrata", url: "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32009L0128"}
+      - {titolo: "FRAC, comitato per la resistenza ai fungicidi: codici dei meccanismi d'azione", url: "https://www.frac.info/"}
+      - {titolo: "IRAC, comitato per la resistenza agli insetticidi: codici dei meccanismi d'azione", url: "https://irac-online.org/"}
+    numeri_fonti:
+      - "Disciplinare 2026, agrumi, ragnetto rosso: 10% di foglie infestate da forme mobili e 2% di frutti infestati; olivo, mosca: olive da olio 4-5% di infestazione attiva (uova e larve), olive da mensa alle prime punture"
+      - "Disciplinare 2026, Cydia molesta sul pesco: prima generazione 30 catture per trappola la settimana, altre generazioni 10"
+      - "Bilancio drupacee 2024-2025 (ARSAC): cattura massale con almeno 80 trappole per ettaro; trappole elettroniche TrapView 2025"
+      - "Disciplinari di produzione integrata 2026; Direttiva 2009/128/CE"
+
+  # ----------------------------------------------------------------------------------------------- i prodotti per le colture calabresi
+  - id: cal_prodotti
+    gruppo: calabria
+    scena: cal_prodotti
+    titolo: "Gowan, Mormino e AIFAR: cosa c'è per le colture calabresi"
+    breve: "Una mappa per coltura: cosa è in etichetta per olivo, agrumi, vite, pomodoro e drupacee, e quali concimi per le carenze. Come agiscono i principi attivi è nelle loro lezioni."
+    chiavi: [calabria, prodotti, catalogo, Gowan, Mormino, AIFAR, etichetta, rame, zolfo, olivo, agrumi, vite, pomodoro, drupacee, concimi, carenze, ferro, magnesio, calcio, boro, azoto, potassio, Airone, Cuneb, Electis, Reboot, Domark, Nabucco, Remedier, Astrel, Sanmite, Tenor, Forza, Dorotrin, Glorial, Botto, Cuprizol, Cuthiol, Liquizol, Ferquel, Ferrochelato, Magnocal, Leafkal]
+    capitoli: [[olivo, "Cosa controllare nell'oliveto"], [agrumi, "Cosa controllare nell'agrumeto"], [vite, "Cosa controllare nel vigneto"], [orticole, "Cosa controllare nell'orto e in serra"], [fruttiferi, "Cosa controllare nel frutteto"]]
+    schede: []
+    colture_prodotti:
+      etichetta: [Olivo, Agrumi, Arancio, Limone, Mandarino, Clementino, Vite, Vite per uva da tavola, Vite per uva da vino, Pomodoro, Pesco-nettarine-percoche, Albicocco, Ciliegio dolce e acido, Susino]
+      gruppi: [OLIVO, AGRUMI, VITE, POMODORO, SOLANACEE, DRUPACEE]
+      extra: [Ferro Magnesio, FERROCHELATO, FERQUEL, Mg Act+, Magnesio chelato, MICRAL, FitoFood Ca, Calcio Azoto Plus, MAGNOCAL, Ferti M N30, Nithiol, LEAFKAL, BEST 15-5-30, Fito Food B10]
+    passi:
+      - {titolo: "Tre cataloghi", testo: "Gowan ha i prodotti per la difesa, ognuno con la sua etichetta. Mormino ha prodotti a base di rame e di zolfo e dei concimi. Nel catalogo online di AIFAR ci sono concimi e correttivi, non agrofarmaci. Qui c'è solo cosa è in etichetta o a catalogo per le colture calabresi: cosa usare dipende dall'avversità, dalla soglia e dal Disciplinare."}
+      - {titolo: "Olivo e agrumi", testo: "Olivo, Gowan: i rami (Airone, Grifon, Cuproram, Assoram, Bussola, Basiram, Hattrick, Iperion), Cuneb contro l'occhio di pavone, Dorotrin, Glorial e Botto contro la mosca (Dorotrin e Glorial anche contro il cotonello). Agrumi: i rami, Cuneb e Kasko Met contro l'allupatura, Forza contro la cocciniglia rossa forte, Sanmite e Tenor contro i ragni rossi. Mormino: Cuprizol, Cuthiol, Liquizol e gli zolfi."}
+      - {titolo: "Vite", testo: "Gowan, peronospora: i rami, Electis (rame e zoxamide), Cuneb, Fantic F, Genkotsu, Kasko Met, Reboot, Sarmox, Zoxium. Oidio: Domark, Galileo, Scudex, Nabucco, Pronto, Viver Elite, Ibisco, Ibisco Vit. Botrite: Airone Più, Grifon Più, Fantic F, Zoxium, Polyversum, Remedier. Mal dell'esca: Remedier. Mormino: Cuprin, Cuprizol, Cuthiol, Liquizol e gli zolfi. Tra le etichette Gowan dell'app non c'è un insetticida per la vite."}
+      - {titolo: "Pomodoro", testo: "Gowan, peronospora: i rami, Cuneb, Genkotsu, Kasko Met, Reboot, Sarmox, Zoxium, Polyversum. Oidio: Domark, Galileo, Scudex, Nabucco, Viver Elite, Ibisco. Ragnetto rosso: Sanmite. Tuta absoluta: Astrel (Bacillus thuringiensis). Mormino: Cuprin, Cuprizol, Cuthiol e gli zolfi. Tra le etichette Gowan dell'app non c'è un prodotto contro la Helicoverpa."}
+      - {titolo: "Drupacee", testo: "Gowan: i rami (Airone, Grifon, Cuproram, Assoram, Bussola, Basiram, Hattrick, Iperion), Domark, Galileo, Scudex, Viver Elite e Remedier. Mormino: Cuprizol, Cuthiol, Liquizol e gli zolfi. Tra le etichette Gowan dell'app non c'è un insetticida per pesco, albicocco, ciliegio e susino."}
+      - {titolo: "Concimi per le carenze", testo: "Ferro: Ferro Magnesio (Mormino), Ferrochelato e Ferquel (AIFAR). Magnesio: Mg Act+, Ferro Magnesio, Magnesio chelato. Calcio: FitoFood Ca, Calcio Azoto Plus, Magnocal. Zinco e manganese: Mg Act+, Micral. Azoto: Ferti M N30, Nithiol. Potassio: Leafkal, Best 15-5-30. Boro: Fito Food B10. Prima la diagnosi: meglio con un tecnico e l'analisi fogliare."}
+    semplice:
+      - "Prima la diagnosi, poi la soglia, poi l'etichetta: il prodotto giusto è quello registrato su quella coltura contro quel problema."
+      - "Come agiscono questi principi attivi lo trovi nelle lezioni dedicate, con i disegni."
+    ricorda:
+      - "Ogni etichetta vale per una coltura e un'avversità precise."
+      - "Nel catalogo online di AIFAR ci sono concimi e correttivi; Mormino ha rame, zolfo e concimi."
+      - "Per le carenze prima la diagnosi, poi il concime."
+    attenzione:
+      - "Le etichette cambiano: controlla sempre quella del prodotto in commercio, con dose, numero di trattamenti e intervallo prima della raccolta."
+      - "Questa è una mappa di ciò che c'è, non un consiglio di trattamento."
+    verifica:
+      - domanda: "Contro la Tuta absoluta del pomodoro, quale prodotto Gowan ha l'impiego in etichetta?"
+        opzioni: ["Astrel (Bacillus thuringiensis)", "Nabucco", "Cuneb"]
+        giusta: 0
+        perche: "Astrel, a base di Bacillus thuringiensis kurstaki, ha la Tuta absoluta in etichetta."
+      - domanda: "Quale prodotto Gowan è in etichetta contro il mal dell'esca della vite?"
+        opzioni: ["Remedier", "Genkotsu", "Forza"]
+        giusta: 0
+        perche: "Remedier, a base di Trichoderma, ha in etichetta le micosi legate al mal dell'esca."
+      - domanda: "Cosa c'è nel catalogo online di AIFAR letto per l'app?"
+        opzioni: ["Concimi e correttivi", "Solo insetticidi", "Solo rame e zolfo"]
+        giusta: 0
+        perche: "Il catalogo online di AIFAR contiene concimi e correttivi, non agrofarmaci."
+      - domanda: "Prima di usare un prodotto, cosa si controlla in etichetta?"
+        opzioni: ["Che ci siano la coltura e l'avversità", "Solo il colore della confezione", "Solo il prezzo"]
+        giusta: 0
+        perche: "L'uso vale solo per le colture e le avversità scritte in etichetta, con le loro dosi e i loro limiti."
+    fonti:
+      - {titolo: "Etichette Gowan: colture e avversità in etichetta, riportate nelle schede dei prodotti dell'app", url: "https://gowanitalia.it/"}
+      - {titolo: "Catalogo Mormino: rame, zolfo e concimi", url: "https://www.mormino.it/catalogo/"}
+      - {titolo: "Catalogo online AIFAR Agrochimica: concimi e correttivi", url: "https://www.aifar.it/shop/"}
+      - {titolo: "Regione Calabria, Disciplinari di produzione integrata 2026", url: "https://www.arsacweb.it/wp-content/uploads/2026/04/Disciplinari-Difesa-e-Diserbo-2026-Regione-Calabria-Allegato-A_.pdf"}
+    numeri_fonti:
+      - "Catalogo Mormino: concimi Ferti M N30 e Fito Food B10 (boro 10%)"
+      - "Catalogo AIFAR: BEST 15-5-30"
+      - "Disciplinari di produzione integrata 2026"

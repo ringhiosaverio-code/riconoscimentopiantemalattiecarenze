@@ -1,0 +1,478 @@
+{
+ "cal_vite": [
+  {
+   "id": "tignoletta",
+   "nota": "Uovo, larve sui fiori e sugli acini, pupa e danni vengono da un articolo scientifico: il nome è sotto ogni foto.",
+   "titolo": "La tignoletta dell'uva",
+   "tipo": "stadi",
+   "voci": [
+    {
+     "posto": "articolo",
+     "pid": "plants-12-00633-g001.jpg#20-15-538-441",
+     "oid": "PMC9921845",
+     "u": "https://mdpi-res.com/plants/plants-12-00633/article_deploy/html/images/plants-12-00633-g001.png",
+     "l": "",
+     "c": "Balduque-Gil e altri, Plants 2023; foto di Julio Prieto-Díaz, CC BY 4.0, ritaglio",
+     "lic": "CC BY",
+     "o": "https://doi.org/10.3390/plants12030633",
+     "img": "a68252fa1.webp",
+     "e": "Uovo su un acino verde",
+     "g": "",
+     "m": null
+    },
+    {
+     "posto": "articolo",
+     "pid": "plants-12-00633-g001.jpg#1490-15-1973-441",
+     "oid": "PMC9921845",
+     "u": "https://mdpi-res.com/plants/plants-12-00633/article_deploy/html/images/plants-12-00633-g001.png",
+     "l": "",
+     "c": "Balduque-Gil e altri, Plants 2023; foto di Julio Prieto-Díaz, CC BY 4.0, ritaglio",
+     "lic": "CC BY",
+     "o": "https://doi.org/10.3390/plants12030633",
+     "img": "a0e325c45.webp",
+     "e": "Larva tra i boccioli dei fiori",
+     "g": "",
+     "m": null
+    },
+    {
+     "posto": "articolo",
+     "pid": "plants-12-00633-g001.jpg#20-461-819-994",
+     "oid": "PMC9921845",
+     "u": "https://mdpi-res.com/plants/plants-12-00633/article_deploy/html/images/plants-12-00633-g001.png",
+     "l": "",
+     "c": "Balduque-Gil e altri, Plants 2023; foto di Julio Prieto-Díaz, CC BY 4.0, ritaglio",
+     "lic": "CC BY",
+     "o": "https://doi.org/10.3390/plants12030633",
+     "img": "a043adc62.webp",
+     "e": "Larva tra gli acini",
+     "g": "",
+     "m": null
+    },
+    {
+     "posto": "articolo",
+     "pid": "plants-12-00633-g001.jpg#844-461-1232-994",
+     "oid": "PMC9921845",
+     "u": "https://mdpi-res.com/plants/plants-12-00633/article_deploy/html/images/plants-12-00633-g001.png",
+     "l": "",
+     "c": "Balduque-Gil e altri, Plants 2023; foto di Julio Prieto-Díaz, CC BY 4.0, ritaglio",
+     "lic": "CC BY",
+     "o": "https://doi.org/10.3390/plants12030633",
+     "img": "a6c89429c.webp",
+     "e": "Pupa su un acino",
+     "g": "",
+     "m": null
+    },
+    {
+     "posto": "articolo",
+     "pid": "plants-12-00633-g002.jpg#15-12-364-658",
+     "oid": "PMC9921845",
+     "u": "https://mdpi-res.com/plants/plants-12-00633/article_deploy/html/images/plants-12-00633-g002.png",
+     "l": "",
+     "c": "Balduque-Gil e altri, Plants 2023; foto di Julio Prieto-Díaz, CC BY 4.0, ritaglio",
+     "lic": "CC BY",
+     "o": "https://doi.org/10.3390/plants12030633",
+     "img": "aeb33edfb.webp",
+     "e": "Danno sui fiori: il grappolino avvolto da fili di seta",
+     "g": "",
+     "m": null
+    },
+    {
+     "posto": "articolo",
+     "pid": "plants-12-00633-g002.jpg#380-12-829-658",
+     "oid": "PMC9921845",
+     "u": "https://mdpi-res.com/plants/plants-12-00633/article_deploy/html/images/plants-12-00633-g002.png",
+     "l": "",
+     "c": "Balduque-Gil e altri, Plants 2023; foto di Julio Prieto-Díaz, CC BY 4.0, ritaglio",
+     "lic": "CC BY",
+     "o": "https://doi.org/10.3390/plants12030633",
+     "img": "a3ad511fe.webp",
+     "e": "Danno: la larva scava nell'acino",
+     "g": "",
+     "m": null
+    },
+    {
+     "posto": "articolo",
+     "pid": "plants-12-00633-g002.jpg#12-676-883-1213",
+     "oid": "PMC9921845",
+     "u": "https://mdpi-res.com/plants/plants-12-00633/article_deploy/html/images/plants-12-00633-g002.png",
+     "l": "",
+     "c": "Balduque-Gil e altri, Plants 2023; foto di Julio Prieto-Díaz, CC BY 4.0, ritaglio",
+     "lic": "CC BY",
+     "o": "https://doi.org/10.3390/plants12030633",
+     "img": "a5fe84c90.webp",
+     "e": "Dopo il danno sull'acino entra la muffa grigia (botrite)",
+     "g": "",
+     "m": null
+    }
+   ]
+  },
+  {
+   "id": "esca",
+   "nota": "Le foglie a strisce possono somigliare ad altre cause (carenze, virus): la diagnosi la conferma un tecnico.",
+   "titolo": "Il mal dell'esca: come si presenta",
+   "tipo": "stadi",
+   "voci": [
+    {
+     "posto": "articolo",
+     "pid": "plants-12-02328-g001.jpg#13-6-557-732",
+     "oid": "PMC10305513",
+     "u": "https://mdpi-res.com/plants/plants-12-02328/article_deploy/html/images/plants-12-02328-g001.png",
+     "l": "",
+     "c": "Csótó e altri, Plants 2023, CC BY 4.0, ritaglio",
+     "lic": "CC BY",
+     "o": "https://doi.org/10.3390/plants12122328",
+     "img": "a5da5caed.webp",
+     "e": "Tralcio con le foglie a strisce",
+     "g": "",
+     "m": null
+    },
+    {
+     "posto": "articolo",
+     "pid": "plants-12-02328-g001.jpg#13-765-557-1490",
+     "oid": "PMC10305513",
+     "u": "https://mdpi-res.com/plants/plants-12-02328/article_deploy/html/images/plants-12-02328-g001.png",
+     "l": "",
+     "c": "Csótó e altri, Plants 2023, CC BY 4.0, ritaglio",
+     "lic": "CC BY",
+     "o": "https://doi.org/10.3390/plants12122328",
+     "img": "a514fc6f5.webp",
+     "e": "Le strisce sulla foglia, da vicino",
+     "g": "",
+     "m": null
+    },
+    {
+     "posto": "articolo",
+     "pid": "plants-12-02328-g001.jpg#592-765-1558-1490",
+     "oid": "PMC10305513",
+     "u": "https://mdpi-res.com/plants/plants-12-02328/article_deploy/html/images/plants-12-02328-g001.png",
+     "l": "",
+     "c": "Csótó e altri, Plants 2023, CC BY 4.0, ritaglio",
+     "lic": "CC BY",
+     "o": "https://doi.org/10.3390/plants12122328",
+     "img": "a75035b63.webp",
+     "e": "Nel vigneto: una vite morta (freccia) e altre con i sintomi",
+     "g": "",
+     "m": null
+    }
+   ]
+  }
+ ],
+ "mal_secco": [
+  {
+   "id": "sintomi",
+   "nota": "",
+   "titolo": "Il mal secco sulle piante: cosa si vede",
+   "tipo": "fasi",
+   "voci": [
+    {
+     "posto": "articolo",
+     "pid": "fmicb-13-987056-g001.jpg#13-13-702-935",
+     "oid": "PMC9493267",
+     "u": "https://www.frontiersin.org/files/Articles/987056/fmicb-13-987056-HTML/image_m/fmicb-13-987056-g001.jpg",
+     "l": "Italia",
+     "c": "El Boumlasy e altri, Frontiers in Microbiology 2022, CC BY 4.0, ritaglio",
+     "lic": "CC BY",
+     "o": "https://doi.org/10.3389/fmicb.2022.987056",
+     "img": "aed8fc208.webp",
+     "e": "Limone giovane che appassisce e perde le foglie (Mineo, Catania)",
+     "g": "",
+     "m": null
+    },
+    {
+     "posto": "articolo",
+     "pid": "fmicb-13-987056-g001.jpg#113-1144-913-1644",
+     "oid": "PMC9493267",
+     "u": "https://www.frontiersin.org/files/Articles/987056/fmicb-13-987056-HTML/image_m/fmicb-13-987056-g001.jpg",
+     "l": "Italia",
+     "c": "El Boumlasy e altri, Frontiers in Microbiology 2022, CC BY 4.0, ritaglio",
+     "lic": "CC BY",
+     "o": "https://doi.org/10.3389/fmicb.2022.987056",
+     "img": "a2d974494.webp",
+     "e": "Rametto secco con i puntini neri, i corpi del fungo",
+     "g": "",
+     "m": null
+    },
+    {
+     "posto": "articolo",
+     "pid": "fmicb-13-987056-g001.jpg#1256-944-1945-1868",
+     "oid": "PMC9493267",
+     "u": "https://www.frontiersin.org/files/Articles/987056/fmicb-13-987056-HTML/image_m/fmicb-13-987056-g001.jpg",
+     "l": "Italia",
+     "c": "El Boumlasy e altri, Frontiers in Microbiology 2022, CC BY 4.0, ritaglio",
+     "lic": "CC BY",
+     "o": "https://doi.org/10.3389/fmicb.2022.987056",
+     "img": "a1cb3fcf8.webp",
+     "e": "Rametto aperto per il lungo: il legno è arancio-rossastro",
+     "g": "",
+     "m": null
+    }
+   ]
+  }
+ ],
+ "xylella": [
+  {
+   "id": "sintomi",
+   "nota": "Foglie bruciate e rami secchi possono avere altre cause: solo il laboratorio conferma la Xylella.",
+   "titolo": "Xylella sull'olivo: cosa si vede",
+   "tipo": "fasi",
+   "voci": [
+    {
+     "posto": "articolo",
+     "pid": "pathogens-09-00723-g001.jpg#39-30-1761-1049",
+     "oid": "PMC7558191",
+     "u": "https://mdpi-res.com/pathogens/pathogens-09-00723/article_deploy/html/images/pathogens-09-00723-g001.png",
+     "l": "Italia",
+     "c": "Giampetruzzi e altri, Pathogens 2020, CC BY 4.0, ritaglio",
+     "lic": "CC BY",
+     "o": "https://doi.org/10.3390/pathogens9090723",
+     "img": "a1cbf0c82.webp",
+     "e": "Varietà sensibile (Kalamata): rami secchi nella chioma (Lecce)",
+     "g": "",
+     "m": null
+    },
+    {
+     "posto": "articolo",
+     "pid": "pathogens-09-00723-g001.jpg#1788-30-3522-1049",
+     "oid": "PMC7558191",
+     "u": "https://mdpi-res.com/pathogens/pathogens-09-00723/article_deploy/html/images/pathogens-09-00723-g001.png",
+     "l": "Italia",
+     "c": "Giampetruzzi e altri, Pathogens 2020, CC BY 4.0, ritaglio",
+     "lic": "CC BY",
+     "o": "https://doi.org/10.3390/pathogens9090723",
+     "img": "a7b76cca5.webp",
+     "e": "Varietà resistente FS17, stesso periodo: sintomi assenti o lievi",
+     "g": "",
+     "m": null
+    },
+    {
+     "posto": "articolo",
+     "pid": "plants-14-02834-g003.jpg#337-20-683-482",
+     "oid": "PMC12473791",
+     "u": "https://mdpi-res.com/plants/plants-14-02834/article_deploy/html/images/plants-14-02834-g003.png",
+     "l": "Italia",
+     "c": "Balestra e altri, Plants 2025, CC BY 4.0, ritaglio",
+     "lic": "CC BY",
+     "o": "https://doi.org/10.3390/plants14182834",
+     "img": "a3b708a48.webp",
+     "e": "Sintomi lievi: rami secchi sparsi nella chioma ancora verde (Puglia)",
+     "g": "",
+     "m": null
+    },
+    {
+     "posto": "articolo",
+     "pid": "plants-14-02834-g004.jpg#20-22-343-521",
+     "oid": "PMC12473791",
+     "u": "https://mdpi-res.com/plants/plants-14-02834/article_deploy/html/images/plants-14-02834-g004.png",
+     "l": "Italia",
+     "c": "Balestra e altri, Plants 2025, CC BY 4.0, ritaglio",
+     "lic": "CC BY",
+     "o": "https://doi.org/10.3390/plants14182834",
+     "img": "ad9c4d9f1.webp",
+     "e": "Sintomi gravi: quasi tutta la chioma è secca (Puglia)",
+     "g": "",
+     "m": null
+    }
+   ]
+  }
+ ],
+ "cal_olivo": [
+  {
+   "id": "mosca",
+   "nota": "La puntura sull'oliva e i pupari vengono da uno studio in un oliveto di Mirto, in Calabria. L'uovo è sotto la buccia: si vede la puntura.",
+   "titolo": "Mosca dell'olivo, stadio per stadio",
+   "tipo": "stadi",
+   "voci": [
+    {
+     "posto": "articolo",
+     "pid": "life-13-00607-g005.jpg#14-192-468-718",
+     "oid": "PMC10056781",
+     "u": "https://mdpi-res.com/life/life-13-00607/article_deploy/html/images/life-13-00607-g005.png",
+     "l": "Calabria",
+     "c": "Vizzarri e altri (CREA), Life 2023, CC BY 4.0, ritaglio",
+     "lic": "CC BY",
+     "o": "https://doi.org/10.3390/life13030607",
+     "img": "a90929576.webp",
+     "e": "Puntura della mosca delle olive, con un piccolo parassitoide utile",
+     "g": "",
+     "m": null
+    },
+    {
+     "posto": "articolo",
+     "pid": "life-13-00607-g006.jpg#1596-286-2285-840",
+     "oid": "PMC10056781",
+     "u": "https://mdpi-res.com/life/life-13-00607/article_deploy/html/images/life-13-00607-g006.png",
+     "l": "Calabria",
+     "c": "Vizzarri e altri (CREA), Life 2023, CC BY 4.0, ritaglio",
+     "lic": "CC BY",
+     "o": "https://doi.org/10.3390/life13030607",
+     "img": "a8f83d092.webp",
+     "e": "Pupari della mosca delle olive, con le pupette bianche di un parassitoide utile",
+     "g": "",
+     "m": null
+    }
+   ]
+  }
+ ],
+ "mosche_frutta": [
+  {
+   "id": "punture",
+   "nota": "",
+   "titolo": "Punture e pupe: mosca delle olive e mosca mediterranea",
+   "tipo": "stadi",
+   "voci": [
+    {
+     "posto": "articolo",
+     "pid": "life-13-00607-g005.jpg#14-192-468-718",
+     "oid": "PMC10056781",
+     "u": "https://mdpi-res.com/life/life-13-00607/article_deploy/html/images/life-13-00607-g005.png",
+     "l": "Calabria",
+     "c": "Vizzarri e altri (CREA), Life 2023, CC BY 4.0, ritaglio",
+     "lic": "CC BY",
+     "o": "https://doi.org/10.3390/life13030607",
+     "img": "a90929576.webp",
+     "e": "Puntura della mosca delle olive, con un piccolo parassitoide utile",
+     "g": "",
+     "m": null
+    },
+    {
+     "posto": "articolo",
+     "pid": "life-13-00607-g006.jpg#1596-286-2285-840",
+     "oid": "PMC10056781",
+     "u": "https://mdpi-res.com/life/life-13-00607/article_deploy/html/images/life-13-00607-g006.png",
+     "l": "Calabria",
+     "c": "Vizzarri e altri (CREA), Life 2023, CC BY 4.0, ritaglio",
+     "lic": "CC BY",
+     "o": "https://doi.org/10.3390/life13030607",
+     "img": "a8f83d092.webp",
+     "e": "Pupari della mosca delle olive, con le pupette bianche di un parassitoide utile",
+     "g": "",
+     "m": null
+    },
+    {
+     "posto": "eppo",
+     "pid": "19944",
+     "oid": "EPPO CERTCA",
+     "u": "https://gd.eppo.int/media/data/taxon/C/CERTCA/pics/1024x0/19944.jpg",
+     "l": "",
+     "c": "Courtesy: Gilles San Martin (Walloon Agricultural Research Centre), EPPO Global Database (uso didattico)",
+     "lic": "uso didattico",
+     "o": "https://gd.eppo.int/taxon/CERTCA/photos",
+     "img": "ab8b6e357.webp",
+     "e": "Pupa della mosca mediterranea, trovata in un mandarino",
+     "g": "",
+     "m": null
+    }
+   ]
+  }
+ ],
+ "cal_agrumi": [
+  {
+   "id": "mosca",
+   "nota": "Per le uova non ci sono foto aperte verificate. La pupa viene dall'EPPO Global Database: il nome è sotto la foto.",
+   "titolo": "Mosca mediterranea della frutta sugli agrumi: larva, pupa e adulto",
+   "tipo": "stadi",
+   "voci": [
+    {
+     "posto": "eppo",
+     "pid": "19944",
+     "oid": "EPPO CERTCA",
+     "u": "https://gd.eppo.int/media/data/taxon/C/CERTCA/pics/1024x0/19944.jpg",
+     "l": "",
+     "c": "Courtesy: Gilles San Martin (Walloon Agricultural Research Centre), EPPO Global Database (uso didattico)",
+     "lic": "uso didattico",
+     "o": "https://gd.eppo.int/taxon/CERTCA/photos",
+     "img": "ab8b6e357.webp",
+     "e": "Pupa della mosca mediterranea, trovata in un mandarino",
+     "g": "",
+     "m": null
+    }
+   ]
+  }
+ ],
+ "cal_pomodoro": [
+  {
+   "id": "tuta",
+   "nota": "Per le mine nei frutti non ci sono foto aperte verificate. Le uova vengono dall'EPPO e da un articolo scientifico: il nome è sotto ogni foto.",
+   "titolo": "Tuta absoluta: uovo, larva, pupa e adulto",
+   "tipo": "stadi",
+   "voci": [
+    {
+     "posto": "eppo",
+     "pid": "826",
+     "oid": "EPPO GNORAB",
+     "u": "https://gd.eppo.int/media/data/taxon/G/GNORAB/pics/1024x0/826.jpg",
+     "l": "",
+     "c": "Courtesy: JM Cobos Suarez, Ministerio de Medio Ambiente y Medio Rural y Marino, Madrid, EPPO Global Database (uso didattico)",
+     "lic": "uso didattico",
+     "o": "https://gd.eppo.int/taxon/GNORAB/photos",
+     "img": "a81464bfd.webp",
+     "e": "Uovo di Tuta sulla foglia (nel cerchio, ingrandito)",
+     "g": "",
+     "m": null
+    },
+    {
+     "posto": "articolo",
+     "pid": "insects-11-00286-g001.jpg#1492-40-2291-987",
+     "oid": "PMC7290810",
+     "u": "https://mdpi-res.com/insects/insects-11-00286/article_deploy/html/images/insects-11-00286-g001.png",
+     "l": "",
+     "c": "Ismoilov e altri, Insects 2020, CC BY 4.0, ritaglio",
+     "lic": "CC BY",
+     "o": "https://doi.org/10.3390/insects11050286",
+     "img": "aaad35d1c.webp",
+     "e": "Larva di crisopa (utile) su un uovo di Tuta, il puntino giallo in basso (tocca la foto)",
+     "g": "",
+     "m": null
+    }
+   ]
+  }
+ ],
+ "tripidi": [
+  {
+   "id": "danno",
+   "nota": "",
+   "titolo": "Il danno: cosa fanno i tripidi",
+   "tipo": "esempi",
+   "voci": [
+    {
+     "posto": "articolo",
+     "pid": "insects-13-00061-g003.jpg#313-982-1298-1682",
+     "oid": "PMC8780980",
+     "u": "https://mdpi-res.com/insects/insects-13-00061/article_deploy/html/images/insects-13-00061-g003.png",
+     "l": "",
+     "c": "Mound e altri, Insects 2022, CC BY 4.0, ritaglio",
+     "lic": "CC BY",
+     "o": "https://doi.org/10.3390/insects13010061",
+     "img": "ace9e6d99.webp",
+     "e": "Peperoni deformati dal tripide (Frankliniella occidentalis) e dal virus che trasmette",
+     "g": "",
+     "m": null
+    }
+   ]
+  }
+ ],
+ "ragnetti": [
+  {
+   "id": "melo",
+   "nota": "",
+   "titolo": "Il ragnetto rosso sulle foglie di melo",
+   "tipo": "esempi",
+   "voci": [
+    {
+     "posto": "articolo",
+     "pid": "sensors-22-00173-g001.jpg#2198-20-2884-931",
+     "oid": "PMC8749501",
+     "u": "https://mdpi-res.com/sensors/sensors-22-00173/article_deploy/html/images/sensors-22-00173-g001.png",
+     "l": "",
+     "c": "Li, Zhang e Wang, Sensors 2021, CC BY 4.0, ritaglio",
+     "lic": "CC BY",
+     "o": "https://doi.org/10.3390/s22010173",
+     "img": "a58170ca2.webp",
+     "e": "Foglia di melo punteggiata dal ragnetto rosso (Panonychus ulmi)",
+     "g": "",
+     "m": null
+    }
+   ]
+  }
+ ]
+}

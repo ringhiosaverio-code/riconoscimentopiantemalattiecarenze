@@ -37,7 +37,7 @@ cal_olivo:
     - id: mosca
       titolo: "Mosca dell'olivo, stadio per stadio"
       tipo: stadi
-      nota: "Per le uova e per la pupa non ci sono foto aperte verificate su iNaturalist: qui ci sono gli stadi che si trovano."
+      nota: "La puntura sull'oliva e i pupari vengono da uno studio in un oliveto di Mirto, in Calabria. L'uovo è sotto la buccia: si vede la puntura."
       posti:
         - {id: mosca_larva, taxon: Bactrocera oleae, stadio: larva, etichetta: "Larva"}
         - {id: mosca_adulto, taxon: Bactrocera oleae, stadio: adulto, etichetta: "Adulto"}
@@ -60,6 +60,7 @@ cal_olivo:
       posti:
         - {id: spu_ninfa, taxon: Philaenus spumarius, stadio: ninfa, etichetta: "Ninfa nella schiuma"}
         - {id: spu_adulto, taxon: Philaenus spumarius, stadio: adulto, etichetta: "Adulto"}
+    - {da: xylella/sintomi}
 
 anno_olivo:
   gallerie:
@@ -94,12 +95,13 @@ cal_agrumi:
         - {id: min_adulto, taxon: Phyllocnistis citrella, stadio: adulto, etichetta: "Adulto"}
         - {id: min_danno, taxon: Phyllocnistis citrella, mesi: [7, 8, 9, 10], etichetta: "Danno: mine e foglie arricciate"}
     - id: mosca
-      titolo: "Mosca mediterranea della frutta sugli agrumi: larva e adulto"
+      titolo: "Mosca mediterranea della frutta sugli agrumi: larva, pupa e adulto"
       tipo: stadi
-      nota: "Per le uova e per la pupa non ci sono foto aperte verificate su iNaturalist: qui ci sono gli stadi che si trovano."
+      nota: "Per le uova non ci sono foto aperte verificate. La pupa viene dall'EPPO Global Database: il nome è sotto la foto."
       posti:
         - {id: cer_larva, taxon: Ceratitis capitata, stadio: larva, etichetta: "Larva nella polpa"}
         - {id: cer_adulto, taxon: Ceratitis capitata, stadio: adulto, etichetta: "Adulto"}
+    - {da: mal_secco/sintomi}
 
 anno_agrumi:
   gallerie:
@@ -124,9 +126,9 @@ cal_pomodoro:
         - {id: fin_botrite, gruppo: "Fine ciclo e serre d'inverno", taxon: Botrytis cinerea, cerca: tomato, etichetta: "Muffa grigia a fine ciclo"}
         - {id: fin_aleurodidi, gruppo: "Fine ciclo e serre d'inverno", taxon: Trialeurodes vaporariorum, etichetta: "Aleurodidi sotto le foglie"}
     - id: tuta
-      titolo: "Tuta absoluta: larva, pupa e adulto"
+      titolo: "Tuta absoluta: uovo, larva, pupa e adulto"
       tipo: stadi
-      nota: "Per le uova e per le mine nei frutti non ci sono foto aperte verificate su iNaturalist: qui ci sono gli stadi che si trovano."
+      nota: "Per le mine nei frutti non ci sono foto aperte verificate. Le uova vengono dall'EPPO e da un articolo scientifico: il nome è sotto ogni foto."
       posti:
         - {id: tut_larva, taxon: Phthorimaea absoluta, stadio: larva, etichetta: "Larva"}
         - {id: tut_pupa, taxon: Phthorimaea absoluta, stadio: pupa, etichetta: "Pupa"}
@@ -234,3 +236,66 @@ nematodi:
 gommosi:
   gallerie: []
   nota: "Per la gommosi del colletto non ci sono foto aperte verificate: su iNaturalist e nelle raccolte scientifiche che usiamo non ne abbiamo trovate di Phytophthora su agrumi con una licenza che permetta di mostrarle qui. Per questa lezione ci sono solo i disegni e i testi."
+
+cal_vite:
+  gallerie:
+    - {da: anno_vite/fasi, titolo: "Il vigneto fase per fase: cosa si vede"}
+    - id: tignoletta
+      titolo: "La tignoletta dell'uva"
+      tipo: stadi
+      nota: "Uovo, larve sui fiori e sugli acini, pupa e danni vengono da un articolo scientifico: il nome è sotto ogni foto."
+      posti:
+        - {id: lob_uova, taxon: Lobesia botrana, stadio: uova, etichetta: "Uova"}
+        - {id: lob_larva, taxon: Lobesia botrana, qualita: needs_id, etichetta: "Larva"}
+        - {id: lob_adulto, taxon: Lobesia botrana, stadio: adulto, etichetta: "Adulto"}
+    - id: cicaline
+      titolo: "Le cicaline: l'insetto e il danno"
+      tipo: stadi
+      nota: "Cicalina africana e cicalina verde si somigliano: per distinguerle servono i tecnici."
+      posti:
+        - {id: cic_africana, taxon: Jacobiasca lybica, qualita: needs_id, etichetta: "Cicalina africana (Jacobiasca lybica)"}
+        - {id: cic_verde, taxon: Empoasca vitis, etichetta: "Cicalina verde (Empoasca / Hebata vitis)"}
+        - {id: cic_danno, taxon: Empoasca vitis, mesi: [7, 8, 9], cerca: damage, etichetta: "Danno da cicalina sulla foglia"}
+    - id: esca
+      titolo: "Il mal dell'esca: come si presenta"
+      tipo: stadi
+      nota: "Le foglie a strisce possono somigliare ad altre cause (carenze, virus): la diagnosi la conferma un tecnico."
+      posti:
+        - {id: esca_foglia, taxon: Vitis vinifera, cerca: esca, etichetta: "Foglie a strisce (tigratura)"}
+        - {id: esca_fungo, taxon: Phaeomoniella chlamydospora, etichetta: "Foglie con il mal dell'esca"}
+
+cal_drupacee:
+  gallerie:
+    - id: malattie
+      titolo: "Malattie delle drupacee: cosa si vede"
+      tipo: stadi
+      nota: "Foto di campo di esempio, anche da altre regioni: la diagnosi la conferma un tecnico."
+      posti:
+        - {id: dru_bolla, taxon: Taphrina deformans, etichetta: "Bolla del pesco: foglie arricciate"}
+        - {id: dru_monilia, taxon: Monilinia laxa, etichetta: "Monilia: marciume e rametti secchi"}
+        - {id: dru_corineo, taxon: Wilsonomyces carpophilus, etichetta: "Corineo (vaiolatura) sulle foglie"}
+    - id: insetti
+      titolo: "Insetti delle drupacee"
+      tipo: stadi
+      nota: "Le tignole si riconoscono meglio alla trappola: per la specie serve un occhio esperto."
+      posti:
+        - {id: dru_cerasi, taxon: Rhagoletis cerasi, etichetta: "Mosca delle ciliegie"}
+        - {id: dru_molesta, taxon: Grapholita molesta, etichetta: "Cydia (Grapholita) molesta"}
+        - {id: dru_anarsia_larva, taxon: Anarsia lineatella, etichetta: "Anarsia: larva nel frutto"}
+        - {id: dru_anarsia_pupa, taxon: Anarsia lineatella, etichetta: "Anarsia: pupa"}
+        - {id: dru_anarsia, taxon: Anarsia lineatella, etichetta: "Anarsia: adulto"}
+        - {id: dru_myzus, taxon: Myzus persicae, etichetta: "Afide verde del pesco"}
+    - {da: cal_agrumi/mosca, titolo: "Mosca mediterranea della frutta: larva, pupa e adulto"}
+
+tignole:
+  gallerie:
+    - {da: cal_vite/tignoletta, titolo: "La tignoletta dell'uva: uovo, larva, pupa e danni"}
+
+tripidi:
+  gallerie:
+    - id: fiori
+      titolo: "I tripidi dentro il fiore"
+      tipo: esempi
+      nota: "Si vedono meglio battendo un fiore su un foglio chiaro e con la lente."
+      posti:
+        - {id: tri_fiore, taxon: Frankliniella occidentalis, qualita: "needs_id,research", cerca: flower, etichetta: "Tripide dentro un fiore"}

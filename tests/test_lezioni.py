@@ -8,6 +8,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "app"
@@ -599,6 +600,26 @@ def test_le_foto_nuove_delle_lezioni_sono_registrate_con_osservazione_e_stadio_n
         assert x["c"].strip() and x["e"].strip(), x
         assert (APP / "foto_lezioni" / x["img"]).is_file(), x["img"]
         assert x["m"] is None or 1 <= x["m"] <= 12
+
+
+def test_le_foto_da_articoli_ed_eppo_hanno_licenza_credito_e_link_alla_fonte():
+    righe = [x for gal in json.load(open(ROOT / "configs" / "lezioni_foto_fonti.json", encoding="utf-8")).values()
+             for g in gal for x in g["voci"]]
+    piano = yaml.safe_load(open(ROOT / "configs" / "lezioni_foto_fonti.yaml", encoding="utf-8"))
+    assert {x["img"] for x in righe} and len({x["img"] for x in righe}) == len(piano["foto"])
+    for x in righe:
+        if x["posto"] == "eppo":
+            assert x["lic"] == "uso didattico" and "EPPO Global Database (uso didattico)" in x["c"] and x["c"].startswith("Courtesy: "), x
+            assert x["o"].startswith("https://gd.eppo.int/taxon/"), x
+        else:  # CC BY: si dice chi, la licenza e che è un ritaglio
+            assert x["lic"] == "CC BY" and "CC BY 4.0" in x["c"] and "ritaglio" in x["c"], x
+            assert x["o"].startswith("https://doi.org/10."), x
+        assert x["u"].startswith("https://") and x["e"].strip(), x
+        assert (APP / "foto_lezioni" / x["img"]).is_file(), x["img"]
+    pagina = {v["img"]: v for _, _, v in tutte_le_foto()}
+    for x in righe:  # la lezione mostra il credito e rimanda alla fonte giusta, non a iNaturalist
+        v = pagina["foto_lezioni/" + x["img"]]
+        assert v["o"] == x["o"] and v["c"] == x["c"], x["img"]
 
 
 def test_le_foto_delle_lezioni_non_vanno_in_invia_al_cliente():

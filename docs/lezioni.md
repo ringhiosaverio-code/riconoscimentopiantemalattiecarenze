@@ -32,7 +32,7 @@ I comandi sono ‹ ▶ › (indietro, avvia/pausa, avanti), i puntini dei passi 
 
 Ogni lezione ha, dopo «Attenzione», la sezione **Foto reali di campo**: foto vere, scattate in campo da altre persone, con autore e
 licenza sotto ognuna (e, quando ci sono, mese e luogo dello scatto); toccando una foto si ingrandisce. Sono esempi per riconoscere, non diagnosi.
-Le foto vengono da due fonti:
+Le foto vengono da tre fonti:
 
 - **Foto di esempio dai corsi** (`configs/lezioni_foto_esempi.yaml`): per ogni lezione le classi dei corsi (specie, malattie, carenze)
   di cui parla. `scripts/lezioni.py` prende da `app/data/corsi.json` una foto per stadio dell'insetto (uova, larva, ninfa, pupa,
@@ -48,10 +48,17 @@ Le foto vengono da due fonti:
   Su una macchina nuova `scarica` riscarica le foto che mancano. Una galleria può rimandare a quella di un'altra lezione (`da: lezione/galleria`: «L'anno nell'oliveto» usa le foto della lezione
   sull'olivo in Calabria, e così per agrumi e orto). Un posto con `qualita: any` (osservazioni non ancora confermate dalla comunità, solo per sintomi) va dichiarato nella nota della galleria.
   Non si lancia più di una `scarica` per volta: tutte scrivono `configs/lezioni_foto.json`.
-  Oggi: 102 foto nuove (2,6 MB, circa 25 KB l'una) per olivo, agrumi, pomodoro, vite, frutteto, insetti utili e nematodi.
+  Oggi: 120 foto (circa 3 MB, circa 25 KB l'una) per olivo, agrumi, pomodoro, vite, drupacee, frutteto, tripidi, insetti utili e nematodi.
+- **Figure di articoli ad accesso aperto ed EPPO** (`configs/lezioni_foto_fonti.yaml`, `scripts/lezioni_foto_fonti.py`) per gli stadi e i sintomi
+  che su iNaturalist non ci sono: uovo, larva, pupa e danni della tignoletta, malattie del legno della vite, mal secco, Xylella, puntura e pupari
+  della mosca delle olive (oliveto di Mirto, Calabria), pupa della mosca mediterranea, uovo di Tuta, danni dei tripidi e del ragnetto rosso.
+  Dagli articoli solo con licenza CC BY: ogni foto è un ritaglio di una figura, con autori, rivista, anno, la parola «ritaglio» e il collegamento
+  all'articolo (DOI). Dall'EPPO Global Database, che dà le foto per uso didattico: autore e collegamento alla pagina. Lo script scarica,
+  ritaglia e scrive `configs/lezioni_foto_fonti.json`; le foto si aggiungono alla galleria con lo stesso nome (nelle gallerie «stadio per stadio»
+  restano in ordine: uovo, larva, pupa, adulto, danno). Anche queste **si guardano a vista** prima di metterle.
 
 Regole: nessuna foto senza autore e licenza; le foto **non entrano in «Invia al cliente»** (molte sono CC BY-NC, uso non commerciale: le schede, il PDF e il video usano solo i
-disegni e i testi); se per uno stadio non c'è una foto aperta verificata (per esempio uova e pupa della mosca dell'olivo, uova della tuta) lo stadio manca e la nota della galleria lo dice; se non ce n'è
+disegni e i testi); se per uno stadio non c'è una foto aperta verificata (per esempio uova e pupa della tignola dell'olivo, uova di Helicoverpa, uova della mosca mediterranea) lo stadio manca e la nota della galleria lo dice; se non ce n'è
 nessuna per un'intera lezione (la gommosi del colletto degli agrumi: né su iNaturalist né nelle raccolte che usiamo) la pagina lo scrive con la nota della lezione
 (`nota` in `configs/lezioni_foto_piano.yaml`) e `tests/test_lezioni.py` ammette solo questo caso (`SENZA_FOTO`); i crediti nominano sempre la licenza (le foto CC0 di iNaturalist, che non hanno un autore, dicono «CC0»);
 le foto nuove stanno in `app/foto_lezioni/` e non in `app/quiz/` (che `scripts/build_web.py` ripulisce), nessun file inutilizzato, tetto di peso nei test
@@ -104,9 +111,9 @@ La ricostruzione di `lezioni.json` avviene da sola insieme al catalogo quando gi
 
 ## Le lezioni di oggi
 
-103 lezioni in otto gruppi (l'elenco si rifà con `python scripts/lezioni.py`; i titoli sono quelli dell'app):
+107 lezioni in otto gruppi (l'elenco si rifà con `python scripts/lezioni.py`; i titoli sono quelli dell'app):
 
-- **La Calabria: colture, periodi e zone** (4): La Calabria a zone: dove sono le colture e perché cambiano i calendari; Agrumi in Calabria: periodi, zone e lotta; Pomodoro in Calabria: periodi, zone e lotta; Olivo in Calabria: periodi, zone e lotta
+- **La Calabria: colture, periodi e zone** (8): La Calabria a zone: dove sono le colture e perché cambiano i calendari; Agrumi in Calabria: periodi, zone e lotta; Pomodoro da industria in Calabria: periodi, zone e lotta; Olivo in Calabria: periodi, zone e lotta; Vite in Calabria: periodi, zone e lotta; Pesco, albicocco, ciliegio e susino in Calabria; La lotta in Calabria: controlla, decidi, scegli il mezzo; Gowan, Mormino e AIFAR: cosa c'è per le colture calabresi
 - **Le piante e le colture** (15): Carenze: foglie vecchie o foglie giovani?; Gli organi della pianta: acqua, zuccheri e dove guardare; La scala BBCH: il numero che dice a che punto è la pianta; Riconoscere la coltura: dalla forma alla foglia, al fiore; Riconoscere gli agrumi: il picciolo, la foglia e il profumo; Riconoscere le orticole: la famiglia dalla foglia; Riconoscere i fruttiferi: drupacee, pomacee e gli altri; Carenze a confronto: come si distinguono dalla foglia; L'anno nell'oliveto: cosa guardare fase per fase; L'anno nell'agrumeto: cosa guardare fase per fase; L'anno nel vigneto: cosa guardare fase per fase; L'anno nell'orto e in serra: cosa guardare fase per fase; L'anno nel frutteto: cosa guardare fase per fase; Quando non è una malattia: sole, vento e pianta sana; Mais, soia e banano: tre colture da riconoscere dalla foglia.
 - **Le malattie delle piante** (16): Il ciclo di una malattia: perché la macchia è solo l'ultimo passo; I virus delle piante: come arrivano e perché non si curano; Fungo, batterio o virus? Come si riconosce chi fa ammalare la pianta; Peronospore: la muffa che vuole acqua (esempio: la vite); Oidi (mal bianco): la polvere che sta sopra la foglia (esempio: la vite); Ticchiolatura di melo e pero: le spore salgono dalle foglie cadute; Occhio di pavone dell'olivo: la malattia che aspetta nelle foglie; Muffa grigia e monilia: i marciumi di fiori e frutti; Batteri delle piante: ferite, cancri e rogne; Fumaggine: il fungo nero che vive sulla melata; Ruggini: pustole arancio che vivono solo su piante vive; Xylella: un batterio nei vasi dell'olivo e l'insetto che lo porta; Mal secco degli agrumi: il fungo che sale nei vasi del limone; Gommosi e marciume del colletto degli agrumi (Phytophthora); Nematodi galligeni: i vermi che fanno le galle sulle radici; Altre malattie da funghi: l'esempio della patata.
 - **Gli insetti e gli acari** (22): Gli stadi degli insetti: dove fanno danno e come si riconoscono; Afidi: colonie che succhiano la linfa, lasciano melata e portano virus; Cocciniglie: scudetti, cera e il «crawler» che cammina; Aleurodidi (mosche bianche): sotto la foglia, melata e virus; Tripidi: minuscoli insetti che raschiano fiori, foglie e frutti; Cicaline e sputacchine: saltano e portano malattie dei vasi; Cimici: pungono frutti e semi; Minatrici: la larva che vive dentro la foglia; Mosche della frutta: la larva è dentro il frutto; Tignole e tortrici: la larva che entra nel frutto; Nottue e altri bruchi: rodono di notte; Coleotteri: elitre, rostri e larve nel terreno; Ragnetti rossi: gli acari che svuotano le foglie; Eriofidi: gli acari invisibili e i loro danni; Insetti e acari utili: i nemici naturali; Monitoraggio: contare per decidere; Leggere il danno quando l'insetto non si vede; Psille: le piccole cicale dalle ninfe piatte (cotonello, pero, agrumi); Rodilegno: le larve grandi che scavano gallerie nel legno; Mosche delle radici, cecidomie, tentredini e cinipidi: le larve nascoste; Lumache, forbicine e formiche: chi rode di notte e chi protegge gli afidi; Altri acari: il tarsonemide e i danni da acari che si vedono in foto.

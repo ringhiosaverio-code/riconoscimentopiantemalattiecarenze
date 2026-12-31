@@ -93,6 +93,30 @@ cal_agrumi:
   - 85041846
   min_larva:
   - 250068296
+cal_drupacee:
+  dru_anarsia:
+  - 90949946
+  dru_anarsia_larva:
+  - 722065921
+  dru_anarsia_pupa:
+  - 731654514
+  dru_bolla:
+  - 383016166
+  - 500519831
+  dru_cerasi:
+  - 754288137
+  - 284987339
+  dru_corineo:
+  - 157383829
+  - 210838637
+  dru_molesta:
+  - 247341879
+  dru_monilia:
+  - 63846044
+  - 41720854
+  dru_myzus:
+  - 35534929
+  - 172778647
 cal_olivo:
   acc_mosca:
   - 403733174
@@ -177,11 +201,22 @@ cal_pomodoro:
   - 219878363
   tut_pupa:
   - 44517064
+cal_vite:
+  cic_verde:
+  - 377862503
+  - 620315255
+  lob_adulto:
+  - 619212008
+  - 2643995
 nematodi:
   nem_galle:
   - 105283801
   nem_galle2:
   - 295330098
+tripidi:
+  tri_fiore:
+  - 72714193
+  - 633397952
 utili:
   api_fiore:
   - 78013506

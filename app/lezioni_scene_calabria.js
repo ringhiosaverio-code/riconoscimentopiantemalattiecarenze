@@ -8,7 +8,7 @@
   if (typeof module !== 'undefined' && module.exports) require('./lezioni_scene_pezzi.js');
   var H = B.helpers, S = B.scene;
   var rect = H.rect, circ = H.circ, ell = H.ell, path = H.path, line = H.line, txt = H.txt, at = H.at, g = H.g, arrow = H.arrow, svg = H.svg;
-  var fogliaTop = H.fogliaTop, scala = H.scala, goccia = H.goccia;
+  var fogliaTop = H.fogliaTop, scala = H.scala, goccia = H.goccia, afide = H.afide, spora = H.spora;
   var N = function (v) { return Math.round(v * 10) / 10; };
 
   var K = {};
@@ -360,6 +360,233 @@
         K.famiglia(184, 124, 168, 54, 'zolfo', K.zolfoIcona(200, 138), ['Mormino: Liquizol M/Platinum,', 'Zolfo spruzzabile']) +
         K.scheda(8, 182, 344, 32) + K.righe(180, 194, ['cocciniglia: olio minerale e sali potassici di acidi grassi', 'tignola e margaronia: Bacillus thuringiensis'], 'ts tm', 11));
       return svg(o, S.cal_olivo.etichetta);
+    }
+  };
+
+  // ================================================================ vite in Calabria
+  // grappolo (acini viola), trappola gialla e foglia a strisce del mal dell'esca
+  K.grappolo = function (x, y) {
+    var p = [[-7, -4], [0, -5], [7, -4], [-4, 1], [4, 1], [0, 6]], i, s = line(0, -9, 0, -13, 'sA w2');
+    for (i = 0; i < p.length; i++) s += circ(p[i][0], p[i][1], 4.2, 'fS sW w1');
+    return at(x, y, s);
+  };
+  K.trappola = function (x, y) { return at(x, y, rect(-8, -12, 16, 24, 'fY sN w1', 2) + circ(-3, -4, 1.3, 'fI') + circ(3, 2, 1.3, 'fI') + circ(-1, 6, 1.3, 'fI') + line(0, -12, 0, -17, 'sA w2')); };
+  K.fogliaEsca = function (x, y) {
+    var s = fogliaTop(0, 0, 40, 'fL3', -20), i;
+    for (i = 0; i < 3; i++) s += ell(N(10 + i * 8), N(-6 - i * 3), 2.6, 9, 'fY o8', 25) + ell(N(14 + i * 8), N(-2 - i * 3), 1.4, 6, 'fA o8', 25);
+    return at(x, y, s);
+  };
+  S.cal_vite = {
+    passi: 6, etichetta: 'Vite in Calabria: ettari e vino; l\'oidio con il germoglio a bandiera; peronospora, incubazione e muffa grigia; i voli della tignoletta e le cicaline; i danni per avversità nel 2024 e nel 2025 e il mal dell\'esca; i prodotti Gowan e Mormino in etichetta per la vite',
+    svg: function () {
+      var o = '';
+      // 1: quanta vite e quanto vino
+      o += g('1', K.regione(10, 44, 1) + K.titolo('la vite in Calabria', 'bilancio fitosanitario ARSAC 2024-2025') + K.grappolo(125, 60) +
+        K.barre(140, 48, [['2024', 10800, '10.800 ha', 'fL2'], ['2025', 11000, '11.000 ha', 'fL2']], 11000, 100, 17, 'fL2', 26) +
+        txt(116, 98, 'l\'1,6% della vite italiana', 'ts') + txt(116, 116, 'circa 109.000 ettolitri di vino (+10%)', 'tb') +
+        rect(116, 122, 180, 12, 'fK', 4) + rect(296, 122, 45, 12, 'fY', 4) + txt(206, 145, 'rosso 80%', 'ts tm') + txt(318, 145, 'bianco 20%', 'ts tm') +
+        txt(116, 164, 'Gaglioppo, Greco nero, Magliocco,', 'ts') + txt(116, 175, 'Nerello calabrese, Nero d\'Avola,', 'ts') + txt(116, 186, 'Greco bianco', 'ts') +
+        txt(116, 204, 'cordone speronato, alberello, palmetta', 'ts'));
+      // 2: oidio
+      var polvere = function (pts) { return pts.map(function (p) { return circ(p[0], p[1], 2.1, 'fW o8'); }).join(''); };
+      var bandiera = line(40, 112, 46, 54, 'sA w3') + fogliaTop(46, 56, 24, 'fL4', -35) + fogliaTop(43, 72, 22, 'fL4', 200) + fogliaTop(42, 90, 22, 'fL4', -15) +
+        polvere([[58, 48], [62, 53], [52, 55], [28, 68], [34, 74], [52, 86], [59, 82], [46, 56]]);
+      var grappolino = K.grappolo(106, 78) + polvere([[101, 72], [108, 76], [111, 82], [99, 80], [106, 86]]);
+      o += g('2', K.titolo('oidio: il mal bianco', 'la principale malattia della vite per l\'ARSAC') + bandiera + grappolino +
+        txt(58, 126, 'germoglio a bandiera', 'ts tm') + txt(106, 100, 'grappolo', 'ts tm') +
+        K.righe(150, 52, ['svernamento nelle gemme:', 'i germogli escono già bianchi', 'danni: meno del 5% dei grappoli'], 'ts', 13) +
+        K.calendario([{ n: 'Lametino (inizio)', m: [[6.15, 'fK']] }, { n: 'Cosentino', b: [[7, 8, 'fK']] }], { y0: 132 }) +
+        txt(180, 200, '2024 e 2025: interventi in pre-fioritura,', 'ts tm') + txt(180, 212, 'alternando sistemici e di copertura', 'ts tm'));
+      // 3: peronospora e muffa grigia
+      var sopra = fogliaTop(14, 68, 46, 'fL3', -20) + circ(36, 58, 4, 'fY') + circ(48, 52, 3.4, 'fY') + circ(29, 66, 3, 'fY');
+      var sotto = fogliaTop(14, 104, 46, 'fL4', -20) + [[36, 94], [40, 97], [46, 89], [30, 101], [44, 94]].map(function (p) { return circ(p[0], p[1], 2.4, 'fW sN w1'); }).join('');
+      var fasi = function (x, w, c, nome) { return rect(x, 154, w - 3, 13, c, 4) + txt(N(x + (w - 3) / 2), 182, nome, 'ts tm'); };
+      o += g('3', K.titolo('peronospora e muffa grigia', 'ARSAC e Disciplinare 2026') + sopra + sotto +
+        txt(64, 60, 'sopra: macchie d\'olio', 'ts') + txt(64, 98, 'sotto: muffa bianca', 'ts') +
+        txt(180, 49, 'incubazione della peronospora', 'tb') +
+        K.barre(178, 56, [['14 °C', 15, '15 giorni', 'fC1'], ['26 °C', 5, '5 giorni', 'fK']], 15, 90, 17, 'fC1', 30) +
+        txt(180, 101, '14 °C: poca umidità; 26 °C: molta', 'ts') +
+        txt(10, 146, 'muffa grigia: quando l\'acino è attaccabile', 'tb') +
+        fasi(12, 90, 'fK', 'fino ai fiori') + fasi(102, 130, 'fL3', 'allegagione: resiste') + fasi(232, 120, 'fK', 'dall\'invaiatura') +
+        txt(180, 207, 'trattamenti (Disciplinare 2026): pre-chiusura e invaiatura', 'ts tm'));
+      // 4: tignoletta e cicaline
+      o += g('4', K.titolo('tignoletta e cicaline', 'bilancio ARSAC 2024-2025') +
+        K.calendario([
+          { n: 'tignoletta: voli', m: [[4.1, 'fK'], [6.55, 'fK'], [7.75, 'fK']] },
+          { n: 'trappole cicaline', b: [[5.5, 11, 'fY', true]] },
+          { n: 'primi danni cicaline', m: [[7.1, 'fO']] }
+        ], { y0: 36 }) +
+        K.scheda(8, 114, 166, 98) + txt(91, 131, 'tignoletta', 'tb tm') + K.righe(91, 146, ['1ª generazione: non si', 'tratta (Disciplinare 2026)', 'poi: 5 larve ogni', '100 grappoli (2-3', 'se compatti)'], 'ts tm', 12) +
+        K.scheda(186, 114, 166, 98) + txt(228, 131, 'cicaline', 'tb') + K.trappola(334, 146) + K.righe(194, 147, ['forti nel 2025 a', 'Crotone e Catanzaro', 'trappole gialle:', '3 per ettaro'], 'ts', 12) +
+        fogliaTop(194, 206, 24, 'fK', -20) + fogliaTop(228, 206, 24, 'fY', -20) + txt(266, 206, 'foglie rosse o gialle', 'ts'));
+      // 5: i danni del 2024 e del 2025; il mal dell'esca
+      var COL = { '0': 'fW sN w1', '1-10': 'fL3', '11-40': 'fY', '41-100': 'fK' };
+      var cella = function (x, y, v) { return rect(x, y, 56, 14, COL[v], 4) + txt(x + 28, y + 10.5, v === '0' ? '0%' : v + '%', v === '41-100' ? 'ts tm tw tb' : 'ts tm'); };
+      var RIGHE = [['peronospora', '1-10', '1-10'], ['oidio', '1-10', '1-10'], ['muffa grigia', '0', '0'], ['mal dell\'esca', '11-40', '11-40'], ['tignoletta', '1-10', '1-10'], ['cicaline', '11-40', '41-100']];
+      o += g('5', K.titolo('quanto danno hanno fatto', 'bilancio ARSAC: danno in percentuale') + txt(146, 46, '2024', 'tb tm') + txt(208, 46, '2025', 'tb tm') +
+        RIGHE.map(function (r, k) { var y = 52 + k * 18; return txt(112, y + 10.5, r[0], 'ts te') + cella(118, y, r[1]) + cella(180, y, r[2]); }).join('') +
+        K.scheda(244, 52, 108, 106) + K.fogliaEsca(262, 112) + txt(298, 70, 'mal dell\'esca', 'tb tm') + K.righe(298, 134, ['foglie a', 'strisce'], 'ts tm', 11) +
+        K.scheda(8, 170, 344, 44) + K.righe(180, 187, ['nessuna sostanza lo blocca: si proteggono le ferite di potatura,', 'si pota dopo il freddo e si disinfettano gli attrezzi'], 'ts tm', 13));
+      // 6: cosa c'è in etichetta
+      o += g('6', K.titolo('vite: cosa c\'è in etichetta', 'dosi, epoche e intervalli: solo etichetta e Disciplinare') +
+        K.famiglia(8, 36, 168, 98, 'peronospora', K.scudo(24, 49), ['rame Gowan: Airone, Grifon,', 'Cuproram, Assoram, Bussola,', 'Basiram, Hattrick, Iperion', 'Cuneb, Electis R Flow, Fantic F,', 'Genkotsu, Kasko Met, Reboot,', 'Sarmox, Zoxium']) +
+        K.famiglia(184, 36, 168, 98, 'oidio', K.zolfoIcona(200, 50), ['Gowan: Domark, Galileo,', 'Scudex, Ibisco, Nabucco,', 'Pronto, Viver Elite', '', 'Mormino: zolfi', 'e Liquizol (zolfo)']) +
+        K.famiglia(8, 140, 168, 72, 'botrite, esca', K.dentro(24, 153), ['Gowan: Remedier (botrite,', 'mal dell\'esca), Polyversum', '(botrite)']) +
+        K.famiglia(184, 140, 168, 72, 'Mormino: rame', K.scudo(200, 153, 'fCu'), ['Cuprin: rame', 'Cuprizol e Cuthiol:', 'rame e zolfo']));
+      return svg(o, S.cal_vite.etichetta);
+    }
+  };
+
+  // ================================================================ drupacee in Calabria
+  // albero a vaso (o a ipsilon) e erogatore della confusione sessuale
+  K.alberoVaso = function (x, y) { return at(x, y, line(0, 18, 0, 6, 'sA w4') + line(0, 6, -11, -8, 'sA w3') + line(0, 6, 11, -8, 'sA w3') + line(0, 6, 0, -10, 'sA w3') + circ(-12, -11, 7, 'fL3') + circ(0, -14, 7, 'fL3') + circ(12, -11, 7, 'fL3')); };
+  K.alberoIpsilon = function (x, y) { return at(x, y, line(0, 18, 0, 4, 'sA w4') + line(0, 4, -13, -14, 'sA w3') + line(0, 4, 13, -14, 'sA w3') + circ(-12, -13, 6, 'fL3') + circ(-6, -5, 6, 'fL3') + circ(12, -13, 6, 'fL3') + circ(6, -5, 6, 'fL3')); };
+  K.erogatore = function (x, y) { return at(x, y, line(-10, -8, 10, -8, 'sA w2') + rect(-3, -8, 6, 12, 'fO sN w1', 3) + circ(0, 8, 1.2, 'fY') + circ(5, 11, 1.2, 'fY') + circ(-5, 11, 1.2, 'fY')); };
+  S.cal_drupacee = {
+    passi: 6, etichetta: 'Drupacee in Calabria: gli ettari e la Piana di Sibari; le malattie del 2024 e del 2025; bolla e corineo e quando intervenire; la mosca della frutta con la cattura massale; Cydia molesta e Anarsia con la confusione sessuale; afidi, tripidi, acari e i prodotti in etichetta',
+    svg: function () {
+      var o = '';
+      // 1: quante e dove
+      o += g('1', K.regione(10, 44, 1) + K.titolo('le drupacee in Calabria', 'bilancio fitosanitario ARSAC 2024-2025') + K.punto(10, 44, Z.sibari, 1, 'fO', 6) + txt(10, 214, 'Piana di Sibari', 'ts') +
+        K.barre(118, 46, [['pesco', 1800, '1.800 ha', 'fO'], ['nettarine', 1200, '1.200 ha', 'fO'], ['albicocco', 400, '400 ha', 'fY'], ['ciliegio', 200, '200 ha', 'fK'], ['susino', 100, '100 ha', 'fS']], 1800, 112, 17, 'fO', 48) +
+        K.alberoVaso(170, 172) + txt(170, 205, 'vaso catalano', 'ts tm') + K.alberoIpsilon(282, 172) + txt(282, 205, 'ipsilon', 'ts tm'));
+      // 2: le malattie nei due anni
+      var riga = function (y, nome, a, b) { return K.scheda(10, y, 340, 34) + txt(20, y + 15, nome, 'tb') + txt(20, y + 28, a, 'ts') + txt(196, y + 28, b, 'ts'); };
+      o += g('2', K.titolo('malattie: cosa è successo', 'bilancio ARSAC 2024 e 2025') + txt(20, 41, 'nel 2024', 'ts') + txt(196, 41, 'nel 2025', 'ts') +
+        riga(46, 'bolla del pesco', 'poca pressione', 'qualche problema in alcune aree') + riga(84, 'monilia', 'dipende dalle piogge', 'meglio: estate più asciutta') +
+        riga(122, 'corineo, cancri, oidio, batteriosi', 'nessuna preoccupazione', 'nessuna preoccupazione') +
+        K.scheda(10, 162, 340, 50) + K.righe(180, 178, ['prima: poco azoto e potatura verde per arieggiare', 'togliere e bruciare rami colpiti e frutti mummificati'], 'ts tm', 16));
+      // 3: bolla e corineo, quando
+      var passo = function (x, t1, t2, c) { return K.scheda(x, 74, 102, 64) + circ(x + 51, 92, 9, c + ' sW w1') + K.righe(x + 51, 114, [t1, t2], 'ts tm', 11); };
+      o += g('3', K.titolo('bolla e corineo: quando', 'Disciplinare 2026') +
+        passo(8, 'caduta delle', 'foglie', 'fO') + arrow(112, 106, 127, 106, 'N') + passo(129, 'fine inverno,', 'prima della pioggia', 'fC1') + arrow(233, 106, 248, 106, 'N') + passo(250, 'poi secondo il', 'tempo', 'fL3') +
+        fogliaTop(160, 62, 30, 'fK', -15) + txt(195, 58, 'foglie con la bolla', 'ts') +
+        K.scheda(10, 150, 340, 62) + K.righe(180, 166, ['gli stessi interventi funzionano bene anche sul corineo del pesco', 'corineo dell\'albicocco: caduta foglie o scamiciatura', 'i rimedi agronomici restano: poco azoto e rami colpiti via'], 'ts tm', 15));
+      // 4: la mosca della frutta
+      o += g('4', K.titolo('mosca della frutta: il fitofago chiave', 'bilancio ARSAC e Disciplinare 2026') + K.mosca(46, 60) + K.trappola(92, 58) +
+        txt(110, 56, 'cattura massale', 'tb') + txt(110, 70, 'almeno 80 trappole per ettaro', 't') +
+        K.scheda(10, 86, 340, 84) + txt(20, 103, 'quando si tratta (Disciplinare 2026)', 'tb') + K.righe(20, 122, ['pesco e susino: alle prime punture', 'albicocco: 1% di frutti con punture fertili', 'ciliegio (mosca delle ciliegie): all\'invaiatura, se ci sono adulti'], 'ts', 16) +
+        txt(180, 190, 'la trappola serve anche a ridurre i trattamenti', 'ts tm') + txt(180, 204, 'in integrato e in biologico', 'ts tm'));
+      // 5: tignole
+      var tig = function (x, titolo, r1, r2, r3) { return K.scheda(x, 36, 168, 112) + H.bruco(x + 24, 56, 3, 'fO') + txt(x + 54, 58, titolo, 'tb') + K.righe(x + 84, 86, [r1, r2, r3], 'ts tm', 14); };
+      o += g('5', K.titolo('tignole: confusione sessuale', 'ARSAC e Disciplinare 2026') +
+        tig(8, 'Cydia molesta', 'sul pesco: 30 catture', 'per trappola a settimana', '(1ª gen.), 10 le altre') +
+        tig(184, 'Anarsia', 'sull\'albicocco: 7 catture', 'per trappola, o 10', 'in 2 settimane') +
+        K.erogatore(40, 176) + txt(64, 170, 'confusione all\'inizio dei voli: le soglie', 'ts') + txt(64, 182, 'non sono vincolanti', 'ts') +
+        txt(180, 205, 'in piccole zone a forte pressione è servito un insetticida', 'ts tm'));
+      // 6: afidi, tripidi, acari; cosa c'è in etichetta
+      o += g('6', K.titolo('afidi, tripidi, acari e prodotti', 'dosi, epoche e intervalli: solo etichetta e Disciplinare') +
+        K.famiglia(8, 36, 168, 76, 'afide verde', afide(25, 50, 'fL2'), ['pesco: 3% di germogli prima', 'dei fiori, 10% dopo', 'nettarine: 3%']) +
+        K.famiglia(184, 36, 168, 76, 'tripidi e acari', K.acaro(200, 50), ['tripidi: in primavera solo', 'in collina, con danni', 'acari: aiutano i predatori']) +
+        K.famiglia(8, 118, 344, 96, 'in etichetta', K.scudo(24, 131), ['Gowan (rame): Airone, Grifon, Cuproram, Assoram, Bussola,', 'Basiram, Hattrick, Iperion', 'Gowan: Domark, Galileo, Scudex, Viver Elite, Remedier', 'Mormino: rame e zolfi', 'nelle etichette dell\'app: nessun insetticida Gowan qui']));
+      return svg(o, S.cal_drupacee.etichetta);
+    }
+  };
+
+  // ================================================================ la lotta: come si decide
+  K.coccinella = function (x, y) { return at(x, y, ell(0, 0, 9, 7.5, 'fK sN w1') + line(0, -7.5, 0, 7.5, 'sN w1') + circ(-4, -2, 1.6, 'fI') + circ(4, -2, 1.6, 'fI') + circ(-3.5, 3, 1.4, 'fI') + circ(3.5, 3, 1.4, 'fI') + circ(0, -9, 3.2, 'fI')); };
+  K.forbici = function (x, y) { return at(x, y, line(-8, -8, 7, 6, 'sN w2') + line(8, -8, -7, 6, 'sN w2') + circ(-9, 9, 3.4, 'nf sK w2') + circ(9, 9, 3.4, 'nf sK w2') + circ(0, 0, 1.4, 'fI')); };
+  S.cal_lotta = {
+    passi: 5, etichetta: 'La difesa integrata: prima guardare con campioni, trappole e bollettino; poi confrontare con la soglia; prima i mezzi senza insetticida a calendario; come lavorano i prodotti; alternare i meccanismi',
+    svg: function () {
+      var o = '';
+      // 1: prima guardare
+      var passo = function (x, icona, t1, t2) { return K.scheda(x, 46, 80, 112) + icona + K.righe(x + 40, 132, [t1, t2], 'ts tm', 12); };
+      o += g('1', K.titolo('prima guardare', 'campioni, trappole, meteo e bollettino') +
+        passo(10, fogliaTop(32, 92, 40, 'fL3', -20) + circ(62, 80, 11, 'nf sK w3') + line(70, 88, 80, 98, 'sK w3'), 'foglie e', 'frutti') +
+        passo(98, K.trappola(138, 78) + txt(138, 112, 'mosche', 'ts tm'), 'trappola', 'gialla') +
+        passo(186, line(226, 58, 226, 66, 'sA w2') + path('M204,96 L226,66 L248,96 Z', 'fW sN w2') + rect(216, 88, 20, 6, 'fO', 2) + txt(226, 112, 'farfalle', 'ts tm'), 'trappola a', 'feromoni') +
+        passo(274, rect(298, 66, 32, 40, 'fW sN w1', 2) + line(304, 76, 324, 76, 'sA w2') + line(304, 84, 324, 84, 'sA w2') + line(304, 92, 318, 92, 'sA w2'), 'bollettino', 'e meteo') +
+        K.scheda(10, 168, 340, 40) + txt(180, 192, 'ARSAC 2025: trappole elettroniche per le tignole delle drupacee', 'ts tm'));
+      // 2: la soglia
+      var riga = function (y, nome, t) { return K.scheda(10, y, 340, 38) + txt(20, y + 16, nome, 'tb') + txt(20, y + 31, t, 'ts'); };
+      o += g('2', K.titolo('poi la soglia', 'esempi dal Disciplinare 2026') +
+        riga(40, 'ragnetto rosso sugli agrumi', '10% di foglie con forme mobili e 2% di frutti') +
+        riga(84, 'mosca dell\'olivo', 'olive da olio: 4-5% di infestazione attiva; da mensa: prime punture') +
+        riga(128, 'Cydia molesta sul pesco', '30 catture a settimana per trappola (prima gen.), 10 dopo') +
+        txt(180, 190, 'sotto soglia non si tratta: si continua a guardare', 'tb tm') + txt(180, 206, 'con la confusione sessuale le soglie delle trappole non vincolano', 'ts tm'));
+      // 3: prima i mezzi senza insetticida a calendario
+      var mezzo = function (x, y, icona, t1, t2) { return K.scheda(x, y, 108, 78) + icona + K.righe(x + 54, y + 54, [t1, t2], 'ts tm', 12); };
+      o += g('3', K.titolo('prima i mezzi agronomici e biologici', 'poi, se serve, il prodotto') +
+        mezzo(10, 38, K.forbici(64, 62), 'potatura, pulizia,', 'poco azoto') +
+        mezzo(126, 38, K.erogatore(180, 60), 'confusione', 'sessuale') +
+        mezzo(242, 38, K.trappola(296, 58), 'cattura massale:', '80 trappole/ha') +
+        mezzo(10, 124, K.coccinella(64, 148), 'insetti utili e', 'acari predatori') +
+        mezzo(126, 124, spora(176, 144) + spora(188, 152) + spora(172, 156), 'microrganismi:', 'Trichoderma') +
+        mezzo(242, 124, H.bruco(284, 148, 3, 'fL'), 'Bacillus', 'thuringiensis'));
+      // 4: come lavorano i prodotti
+      var tipo = function (x, y, titolo, icona, t1, t2) { return K.scheda(x, y, 168, 84) + txt(x + 12, y + 17, titolo, 'tb') + icona + K.righe(x + 84, y + 64, [t1, t2], 'ts tm', 12); };
+      o += g('4', K.titolo('come lavorano i prodotti', 'semplificato: il dettaglio è nelle lezioni sui principi attivi') +
+        tipo(8, 40, 'di contatto', fogliaTop(60, 82, 56, 'fL3', 0) + path('M62 74 Q88 60 114 74', 'nf sP w3'), 'rame, zolfo: restano fuori,', 'prima che entri il patogeno') +
+        tipo(184, 40, 'dentro la pianta', fogliaTop(236, 82, 56, 'fL3', 0) + arrow(268, 62, 268, 80, 'N'), 'sistemici e translaminari:', 'nei primi giorni') +
+        tipo(8, 130, 'elicitori e vivi', circ(70, 168, 9, 'fL sN w1') + circ(88, 162, 7, 'fS sN w1') + circ(100, 174, 6, 'fL2 sN w1'), 'allenano la pianta o', 'occupano il posto') +
+        tipo(184, 130, 'insetticidi', H.bruco(222, 168, 3, 'fY') + K.fulmine(276, 166), 'nervo o stomaco, spesso', 'un solo stadio'));
+      // 5: non ripetere sempre lo stesso meccanismo
+      var gruppo = function (x, y, lettera, c) { return circ(x, y, 22, c + ' sN w1') + txt(x, y + 6, lettera, 'tb tm'); };
+      o += g('5', K.titolo('alternare i meccanismi', 'codici FRAC (funghi) e IRAC (insetti) in etichetta') +
+        gruppo(110, 86, 'A', 'fY') + gruppo(180, 62, 'B', 'fC1') + gruppo(250, 86, 'C', 'fL') +
+        arrow(130, 72, 158, 64, 'N') + arrow(202, 64, 230, 72, 'N') + path('M238 108 Q180 140 122 108', 'nf sN w2') + arrow(136, 115, 122, 108, 'N') +
+        txt(180, 132, 'ripetendo sempre lo stesso gruppo restano i resistenti', 'ts tm') +
+        K.scheda(10, 146, 340, 62) + K.righe(180, 162, ['rispetta il numero di trattamenti, le miscele e l\'intervallo', 'proteggi le api e gli insetti utili', 'dosi e colture: solo dall\'etichetta'], 'ts tm', 15));
+      return svg(o, S.cal_lotta.etichetta);
+    }
+  };
+
+  // ================================================================ i prodotti per le colture calabresi
+  K.foglia = function (x, y) { return fogliaTop(x - 16, y + 3, 32, 'fL3', -18); };
+  K.oliva = function (x, y) { return ell(x - 4, y + 2, 4.6, 6.6, 'fL2 sW w1', -20) + ell(x + 5, y + 4, 4.2, 6, 'fL sW w1', 18) + fogliaTop(x - 2, y - 6, 12, 'fL3', -30); };
+  S.cal_prodotti = {
+    passi: 6, etichetta: 'I prodotti per le colture calabresi: tre cataloghi; cosa c\'è in etichetta per olivo e agrumi, vite, pomodoro e drupacee; i concimi per le carenze',
+    svg: function () {
+      var o = '';
+      // 1: tre cataloghi
+      var ditta = function (x, nome, icona, r1, r2) { return K.scheda(x, 44, 108, 120) + icona + txt(x + 54, 110, nome, 'tb tm') + K.righe(x + 54, 130, [r1, r2], 'ts tm', 13); };
+      o += g('1', K.titolo('tre cataloghi', 'cosa c\'è in etichetta o a catalogo') +
+        ditta(8, 'Gowan', K.scudo(62, 72, 'fP'), 'difesa, con le', 'sue etichette') +
+        ditta(126, 'Mormino', circ(170, 72, 9, 'fY sN w1') + circ(190, 72, 9, 'fCu sN w1'), 'rame, zolfo', 'e concimi') +
+        ditta(244, 'AIFAR', K.foglia(298, 70) + goccia(298, 80, 'fC1'), 'concimi e', 'correttivi') +
+        K.scheda(10, 174, 340, 36) + txt(180, 196, 'prima la diagnosi, poi la soglia, poi l\'etichetta', 'tb tm'));
+      // 2: olivo e agrumi
+      o += g('2', K.titolo('olivo e agrumi', 'in etichetta (dati dell\'app)') +
+        K.famiglia(8, 36, 344, 82, 'olivo', K.oliva(24, 50), ['Gowan rame: Airone, Grifon, Cuproram, Assoram, Bussola, Basiram,', 'Hattrick, Iperion · occhio di pavone: Cuneb', 'mosca: Dorotrin, Glorial, Botto · cotonello: Dorotrin, Glorial', 'Mormino: Cuprizol, Cuthiol, Liquizol, zolfi']) +
+        K.famiglia(8, 126, 344, 86, 'agrumi', K.frutto(24, 140, 9, 'fO'), ['Gowan rame: Airone, Grifon, Cuproram, Bussola, Basiram, Iperion', 'allupatura: Cuneb, Kasko Met · cocciniglia rossa forte: Forza', 'ragni rossi: Sanmite, Tenor', 'Mormino: Cuprizol, Cuthiol, Liquizol, zolfi']));
+      // 3: vite
+      o += g('3', K.titolo('vite', 'in etichetta (dati dell\'app)') +
+        K.scheda(8, 36, 344, 176) + K.grappolo(26, 58) +
+        K.righe(46, 54, ['peronospora: rame, Electis, Cuneb, Fantic F, Genkotsu,', 'Kasko Met, Reboot, Sarmox, Zoxium'], 'ts', 12) +
+        K.righe(46, 84, ['oidio: Domark, Galileo, Scudex, Nabucco, Pronto,', 'Viver Elite, Ibisco, Ibisco Vit'], 'ts', 12) +
+        K.righe(46, 114, ['botrite: Airone Più, Grifon Più, Fantic F, Zoxium,', 'Polyversum, Remedier'], 'ts', 12) +
+        txt(46, 144, 'mal dell\'esca: Remedier', 'ts') +
+        line(20, 156, 340, 156, 'sA w1') + txt(20, 172, 'Mormino: Cuprin, Cuprizol, Cuthiol, Liquizol, zolfi', 'ts') +
+        txt(20, 196, 'nessun insetticida Gowan in etichetta per la vite (app)', 'tb'));
+      // 4: pomodoro
+      o += g('4', K.titolo('pomodoro', 'in etichetta (dati dell\'app)') +
+        K.scheda(8, 36, 344, 176) + K.pomodoro(26, 60, 10, 'fK') +
+        K.righe(46, 54, ['peronospora: rame, Cuneb, Genkotsu, Kasko Met, Reboot,', 'Sarmox, Zoxium, Polyversum'], 'ts', 12) +
+        K.righe(46, 84, ['oidio: Domark, Galileo, Scudex, Nabucco, Viver Elite, Ibisco'], 'ts', 12) +
+        txt(46, 102, 'ragnetto rosso: Sanmite', 'ts') + txt(46, 120, 'Tuta absoluta: Astrel (Bacillus thuringiensis)', 'ts') +
+        line(20, 134, 340, 134, 'sA w1') + txt(20, 152, 'Mormino: Cuprin, Cuprizol, Cuthiol, zolfi', 'ts') +
+        txt(20, 180, 'nessun prodotto Gowan contro la Helicoverpa', 'tb') + txt(20, 196, 'in etichetta su pomodoro (app)', 'tb'));
+      // 5: drupacee
+      o += g('5', K.titolo('drupacee', 'pesco, albicocco, ciliegio, susino') +
+        K.scheda(8, 36, 344, 176) + K.frutto(24, 60, 10, 'fO') + K.frutto(40, 66, 7, 'fK') +
+        K.righe(58, 54, ['Gowan rame: Airone, Grifon, Cuproram, Assoram,', 'Bussola, Basiram, Hattrick, Iperion'], 'ts', 12) +
+        K.righe(58, 90, ['Domark, Galileo, Scudex, Viver Elite, Remedier'], 'ts', 12) +
+        line(20, 112, 340, 112, 'sA w1') + txt(20, 130, 'Mormino: Cuprizol, Cuthiol, Liquizol, zolfi', 'ts') +
+        txt(20, 166, 'nessun insetticida Gowan in etichetta', 'tb') + txt(20, 184, 'su queste colture (app)', 'tb') +
+        txt(20, 204, 'contro mosca e tignole: trappole e confusione sessuale', 'ts'));
+      // 6: concimi per le carenze
+      var riga = function (y, col, t) { return circ(20, y - 3, 5, col + ' sN w1') + txt(32, y, t, 'ts'); };
+      o += g('6', K.titolo('concimi per le carenze', 'prima la diagnosi') + K.scheda(8, 36, 344, 176) +
+        riga(56, 'fA', 'ferro: Ferro Magnesio, Ferrochelato, Ferquel') +
+        riga(76, 'fL2', 'magnesio: Mg Act+, Ferro Magnesio, Magnesio chelato') +
+        riga(96, 'fW', 'calcio: FitoFood Ca, Calcio Azoto Plus, Magnocal') +
+        riga(116, 'fC1', 'zinco e manganese: Mg Act+, Micral') +
+        riga(136, 'fL', 'azoto: Ferti M N30, Nithiol') +
+        riga(156, 'fS', 'potassio: Leafkal, Best 15-5-30') +
+        riga(176, 'fO', 'boro: Fito Food B10') +
+        txt(180, 202, 'meglio con un tecnico e l\'analisi fogliare', 'tb tm'));
+      return svg(o, S.cal_prodotti.etichetta);
     }
   };
 

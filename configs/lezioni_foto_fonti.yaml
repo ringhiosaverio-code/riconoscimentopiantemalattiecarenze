@@ -1,0 +1,64 @@
+# Foto per gli stadi e i sintomi che su iNaturalist non ci sono, da due fonti:
+#   - figure di articoli scientifici ad accesso aperto, solo licenza CC BY 4.0: ogni foto è un ritaglio di una figura, e sotto
+#     l'app scrive autori, rivista e anno, la licenza, che è un ritaglio, e il collegamento all'articolo (DOI);
+#   - foto dell'EPPO Global Database (uso didattico, autore citato, come le foto dei corsi).
+# Come le altre foto delle lezioni, non vanno in «Invia al cliente».
+#
+# Le scarica scripts/lezioni_foto_fonti.py, che scrive configs/lezioni_foto_fonti.json; scripts/lezioni.py lo unisce alle
+# gallerie (se una galleria con lo stesso nome c'è già, le foto si aggiungono; nelle gallerie «stadio per stadio» restano
+# nell'ordine del ciclo).
+#   misure:   larghezza e altezza della figura originale (lo script si ferma se la figura scaricata è diversa)
+#   riquadro: [x0, y0, x1, y1] in pixel della figura originale
+#   dove:     lezione/galleria, anche più di una
+articoli:
+  PMC9921845: {doi: 10.3390/plants12030633, credito: "Balduque-Gil e altri, Plants 2023; foto di Julio Prieto-Díaz"}
+  PMC10305513: {doi: 10.3390/plants12122328, credito: "Csótó e altri, Plants 2023"}
+  PMC9493267: {doi: 10.3389/fmicb.2022.987056, credito: "El Boumlasy e altri, Frontiers in Microbiology 2022", luogo: Italia}
+  PMC7558191: {doi: 10.3390/pathogens9090723, credito: "Giampetruzzi e altri, Pathogens 2020", luogo: Italia}
+  PMC12473791: {doi: 10.3390/plants14182834, credito: "Balestra e altri, Plants 2025", luogo: Italia}
+  PMC10056781: {doi: 10.3390/life13030607, credito: "Vizzarri e altri (CREA), Life 2023", luogo: Calabria}
+  PMC7290810: {doi: 10.3390/insects11050286, credito: "Ismoilov e altri, Insects 2020"}
+  PMC8780980: {doi: 10.3390/insects13010061, credito: "Mound e altri, Insects 2022"}
+  PMC8749501: {doi: 10.3390/s22010173, credito: "Li, Zhang e Wang, Sensors 2021"}
+
+# Gallerie nuove, che il piano delle foto (configs/lezioni_foto_piano.yaml) non ha.
+gallerie:
+  mal_secco/sintomi: {titolo: "Il mal secco sulle piante: cosa si vede", tipo: fasi}
+  xylella/sintomi: {titolo: "Xylella sull'olivo: cosa si vede", tipo: fasi, nota: "Foglie bruciate e rami secchi possono avere altre cause: solo il laboratorio conferma la Xylella."}
+  mosche_frutta/punture: {titolo: "Punture e pupe: mosca delle olive e mosca mediterranea", tipo: stadi}
+  tripidi/danno: {titolo: "Il danno: cosa fanno i tripidi", tipo: esempi}
+  ragnetti/melo: {titolo: "Il ragnetto rosso sulle foglie di melo", tipo: esempi}
+
+foto:
+  # --- tignoletta della vite (Lobesia botrana): stadi e danni
+  - {articolo: PMC9921845, figura: plants-12-00633-g001.jpg, misure: [1989, 1009], riquadro: [20, 15, 538, 441], e: "Uovo su un acino verde", dove: [cal_vite/tignoletta]}
+  - {articolo: PMC9921845, figura: plants-12-00633-g001.jpg, misure: [1989, 1009], riquadro: [1490, 15, 1973, 441], e: "Larva tra i boccioli dei fiori", dove: [cal_vite/tignoletta]}
+  - {articolo: PMC9921845, figura: plants-12-00633-g001.jpg, misure: [1989, 1009], riquadro: [20, 461, 819, 994], e: "Larva tra gli acini", dove: [cal_vite/tignoletta]}
+  - {articolo: PMC9921845, figura: plants-12-00633-g001.jpg, misure: [1989, 1009], riquadro: [844, 461, 1232, 994], e: "Pupa su un acino", dove: [cal_vite/tignoletta]}
+  - {articolo: PMC9921845, figura: plants-12-00633-g002.jpg, misure: [1715, 1229], riquadro: [15, 12, 364, 658], e: "Danno sui fiori: il grappolino avvolto da fili di seta", dove: [cal_vite/tignoletta]}
+  - {articolo: PMC9921845, figura: plants-12-00633-g002.jpg, misure: [1715, 1229], riquadro: [380, 12, 829, 658], e: "Danno: la larva scava nell'acino", dove: [cal_vite/tignoletta]}
+  - {articolo: PMC9921845, figura: plants-12-00633-g002.jpg, misure: [1715, 1229], riquadro: [12, 676, 883, 1213], e: "Dopo il danno sull'acino entra la muffa grigia (botrite)", dove: [cal_vite/tignoletta]}
+  # --- malattie del legno della vite (mal dell'esca e simili)
+  - {articolo: PMC10305513, figura: plants-12-02328-g001.jpg, misure: [2144, 1506], riquadro: [13, 6, 557, 732], e: "Tralcio con le foglie a strisce", dove: [cal_vite/esca]}
+  - {articolo: PMC10305513, figura: plants-12-02328-g001.jpg, misure: [2144, 1506], riquadro: [13, 765, 557, 1490], e: "Le strisce sulla foglia, da vicino", dove: [cal_vite/esca]}
+  - {articolo: PMC10305513, figura: plants-12-02328-g001.jpg, misure: [2144, 1506], riquadro: [592, 765, 1558, 1490], e: "Nel vigneto: una vite morta (freccia) e altre con i sintomi", dove: [cal_vite/esca]}
+  # --- mal secco del limone (limoneto di Mineo, Catania)
+  - {articolo: PMC9493267, figura: fmicb-13-987056-g001.jpg, misure: [1995, 1916], riquadro: [13, 13, 702, 935], e: "Limone giovane che appassisce e perde le foglie (Mineo, Catania)", dove: [mal_secco/sintomi]}
+  - {articolo: PMC9493267, figura: fmicb-13-987056-g001.jpg, misure: [1995, 1916], riquadro: [113, 1144, 913, 1644], e: "Rametto secco con i puntini neri, i corpi del fungo", dove: [mal_secco/sintomi]}
+  - {articolo: PMC9493267, figura: fmicb-13-987056-g001.jpg, misure: [1995, 1916], riquadro: [1256, 944, 1945, 1868], e: "Rametto aperto per il lungo: il legno è arancio-rossastro", dove: [mal_secco/sintomi]}
+  # --- Xylella sull'olivo (Puglia)
+  - {articolo: PMC7558191, figura: pathogens-09-00723-g001.jpg, misure: [3553, 1091], riquadro: [39, 30, 1761, 1049], e: "Varietà sensibile (Kalamata): rami secchi nella chioma (Lecce)", dove: [xylella/sintomi]}
+  - {articolo: PMC7558191, figura: pathogens-09-00723-g001.jpg, misure: [3553, 1091], riquadro: [1788, 30, 3522, 1049], e: "Varietà resistente FS17, stesso periodo: sintomi assenti o lievi", dove: [xylella/sintomi]}
+  - {articolo: PMC12473791, figura: plants-14-02834-g003.jpg, misure: [1700, 508], riquadro: [337, 20, 683, 482], e: "Sintomi lievi: rami secchi sparsi nella chioma ancora verde (Puglia)", dove: [xylella/sintomi]}
+  - {articolo: PMC12473791, figura: plants-14-02834-g004.jpg, misure: [1689, 549], riquadro: [20, 22, 343, 521], e: "Sintomi gravi: quasi tutta la chioma è secca (Puglia)", dove: [xylella/sintomi]}
+  # --- mosca delle olive (oliveto di Carolea a Mirto, Calabria)
+  - {articolo: PMC10056781, figura: life-13-00607-g005.jpg, misure: [2097, 1262], riquadro: [14, 192, 468, 718], e: "Puntura della mosca delle olive, con un piccolo parassitoide utile", dove: [cal_olivo/mosca, mosche_frutta/punture]}
+  - {articolo: PMC10056781, figura: life-13-00607-g006.jpg, misure: [4328, 1160], riquadro: [1596, 286, 2285, 840], e: "Pupari della mosca delle olive, con le pupette bianche di un parassitoide utile", dove: [cal_olivo/mosca, mosche_frutta/punture]}
+  # --- pupa della mosca mediterranea e uovo di Tuta (EPPO Global Database)
+  - {eppo: CERTCA, pid: 19944, autore: "Gilles San Martin (Walloon Agricultural Research Centre)", e: "Pupa della mosca mediterranea, trovata in un mandarino", dove: [cal_agrumi/mosca, mosche_frutta/punture]}
+  - {eppo: GNORAB, pid: 826, autore: "JM Cobos Suarez, Ministerio de Medio Ambiente y Medio Rural y Marino, Madrid", e: "Uovo di Tuta sulla foglia (nel cerchio, ingrandito)", dove: [cal_pomodoro/tuta]}
+  # --- Tuta absoluta: l'uovo attaccato da un insetto utile
+  - {articolo: PMC7290810, figura: insects-11-00286-g001.jpg, misure: [3074, 2404], riquadro: [1492, 40, 2291, 987], e: "Larva di crisopa (utile) su un uovo di Tuta, il puntino giallo in basso (tocca la foto)", dove: [cal_pomodoro/tuta]}
+  # --- tripidi e ragnetto rosso
+  - {articolo: PMC8780980, figura: insects-13-00061-g003.jpg, misure: [2212, 1721], riquadro: [313, 982, 1298, 1682], e: "Peperoni deformati dal tripide (Frankliniella occidentalis) e dal virus che trasmette", dove: [tripidi/danno]}
+  - {articolo: PMC8749501, figura: sensors-22-00173-g001.jpg, misure: [3598, 1056], riquadro: [2198, 20, 2884, 931], e: "Foglia di melo punteggiata dal ragnetto rosso (Panonychus ulmi)", dove: [ragnetti/melo]}

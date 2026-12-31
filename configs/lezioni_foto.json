@@ -207,7 +207,7 @@
    "id": "mosca",
    "titolo": "Mosca dell'olivo, stadio per stadio",
    "tipo": "stadi",
-   "nota": "Per le uova e per la pupa non ci sono foto aperte verificate su iNaturalist: qui ci sono gli stadi che si trovano.",
+   "nota": "La puntura sull'oliva e i pupari vengono da uno studio in un oliveto di Mirto, in Calabria. L'uovo è sotto la buccia: si vede la puntura.",
    "voci": [
     {
      "posto": "mosca_larva",
@@ -494,9 +494,9 @@
   },
   {
    "id": "tuta",
-   "titolo": "Tuta absoluta: larva, pupa e adulto",
+   "titolo": "Tuta absoluta: uovo, larva, pupa e adulto",
    "tipo": "stadi",
-   "nota": "Per le uova e per le mine nei frutti non ci sono foto aperte verificate su iNaturalist: qui ci sono gli stadi che si trovano.",
+   "nota": "Per le mine nei frutti non ci sono foto aperte verificate. Le uova vengono dall'EPPO e da un articolo scientifico: il nome è sotto ogni foto.",
    "voci": [
     {
      "posto": "tut_larva",
@@ -1414,9 +1414,9 @@
   },
   {
    "id": "mosca",
-   "titolo": "Mosca mediterranea della frutta sugli agrumi: larva e adulto",
+   "titolo": "Mosca mediterranea della frutta sugli agrumi: larva, pupa e adulto",
    "tipo": "stadi",
-   "nota": "Per le uova e per la pupa non ci sono foto aperte verificate su iNaturalist: qui ci sono gli stadi che si trovano.",
+   "nota": "Per le uova non ci sono foto aperte verificate. La pupa viene dall'EPPO Global Database: il nome è sotto la foto.",
    "voci": [
     {
      "posto": "cer_larva",
@@ -1478,6 +1478,312 @@
      "m": 6,
      "l": "estero",
      "c": "(c) Yonatan Gur, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC"
+    }
+   ]
+  }
+ ],
+ "cal_vite": [
+  {
+   "id": "tignoletta",
+   "titolo": "La tignoletta dell'uva",
+   "tipo": "stadi",
+   "nota": "Uovo, larve sui fiori e sugli acini, pupa e danni vengono da un articolo scientifico: il nome è sotto ogni foto.",
+   "voci": [
+    {
+     "posto": "lob_adulto",
+     "pid": 619212008,
+     "oid": 340282236,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/619212008/square.jpg",
+     "img": "l3d5b1451.webp",
+     "e": "Adulto",
+     "g": "",
+     "m": 8,
+     "l": "Italia",
+     "c": "(c) Drepanostoma, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY"
+    },
+    {
+     "posto": "lob_adulto",
+     "pid": 2643995,
+     "oid": 2373888,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/2643995/square.jpg",
+     "img": "l09a789aa.webp",
+     "e": "Adulto",
+     "g": "",
+     "m": 6,
+     "l": "Italia",
+     "c": "(c) Drepanostoma, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY"
+    }
+   ]
+  },
+  {
+   "id": "cicaline",
+   "titolo": "Le cicaline: l'insetto e il danno",
+   "tipo": "stadi",
+   "nota": "Cicalina africana e cicalina verde si somigliano: per distinguerle servono i tecnici.",
+   "voci": [
+    {
+     "posto": "cic_verde",
+     "pid": 377862503,
+     "oid": 213803424,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/377862503/square.jpeg",
+     "img": "lc6a5c044.webp",
+     "e": "Cicalina verde (Empoasca / Hebata vitis)",
+     "g": "",
+     "m": 4,
+     "l": "estero",
+     "c": "(c) Kostas Zontanos, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY"
+    },
+    {
+     "posto": "cic_verde",
+     "pid": 620315255,
+     "oid": 340829146,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/620315255/square.jpg",
+     "img": "l6553987d.webp",
+     "e": "Cicalina verde (Empoasca / Hebata vitis)",
+     "g": "",
+     "m": 3,
+     "l": "estero",
+     "c": "(c) Matthieu Le Goïc, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY"
+    }
+   ]
+  }
+ ],
+ "cal_drupacee": [
+  {
+   "id": "malattie",
+   "titolo": "Malattie delle drupacee: cosa si vede",
+   "tipo": "stadi",
+   "nota": "Foto di campo di esempio, anche da altre regioni: la diagnosi la conferma un tecnico.",
+   "voci": [
+    {
+     "posto": "dru_bolla",
+     "pid": 383016166,
+     "oid": 216564244,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/383016166/square.jpg",
+     "img": "leee96ede.webp",
+     "e": "Bolla del pesco: foglie arricciate",
+     "g": "",
+     "m": 5,
+     "l": "Italia",
+     "c": "(c) Hill Craddock, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY"
+    },
+    {
+     "posto": "dru_bolla",
+     "pid": 500519831,
+     "oid": 278746202,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/500519831/square.jpg",
+     "img": "lf1312880.webp",
+     "e": "Bolla del pesco: foglie arricciate",
+     "g": "",
+     "m": 5,
+     "l": "Calabria",
+     "c": "(c) Francesco D'Aleo, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC"
+    },
+    {
+     "posto": "dru_monilia",
+     "pid": 63846044,
+     "oid": 40193550,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/63846044/square.jpeg",
+     "img": "l557a2a26.webp",
+     "e": "Monilia: marciume e rametti secchi",
+     "g": "",
+     "m": 8,
+     "l": "estero",
+     "c": "(c) Gennadiy Okatov, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC"
+    },
+    {
+     "posto": "dru_monilia",
+     "pid": 41720854,
+     "oid": 26851735,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/41720854/square.jpg",
+     "img": "le66c365f.webp",
+     "e": "Monilia: marciume e rametti secchi",
+     "g": "",
+     "m": 6,
+     "l": "estero",
+     "c": "(c) Brian C. Hunt, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY"
+    },
+    {
+     "posto": "dru_corineo",
+     "pid": 157383829,
+     "oid": 94848981,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/157383829/square.jpeg",
+     "img": "lcfac3bee.webp",
+     "e": "Corineo (vaiolatura) sulle foglie",
+     "g": "",
+     "m": 9,
+     "l": "estero",
+     "c": "(c) Gabriel Mayrhofer, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY"
+    },
+    {
+     "posto": "dru_corineo",
+     "pid": 210838637,
+     "oid": 124392767,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/210838637/square.jpeg",
+     "img": "la4876e0d.webp",
+     "e": "Corineo (vaiolatura) sulle foglie",
+     "g": "",
+     "m": 7,
+     "l": "Italia",
+     "c": "(c) Fabio Cianferoni, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC"
+    }
+   ]
+  },
+  {
+   "id": "insetti",
+   "titolo": "Insetti delle drupacee",
+   "tipo": "stadi",
+   "nota": "Le tignole si riconoscono meglio alla trappola: per la specie serve un occhio esperto.",
+   "voci": [
+    {
+     "posto": "dru_cerasi",
+     "pid": 754288137,
+     "oid": 410161012,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/754288137/square.jpg",
+     "img": "l3de0f2fe.webp",
+     "e": "Mosca delle ciliegie",
+     "g": "",
+     "m": 7,
+     "l": "Italia",
+     "c": "(c) Bonardi Carlo, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC"
+    },
+    {
+     "posto": "dru_cerasi",
+     "pid": 284987339,
+     "oid": 164693383,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/284987339/square.jpg",
+     "img": "l3fb46d57.webp",
+     "e": "Mosca delle ciliegie",
+     "g": "",
+     "m": 5,
+     "l": "Italia",
+     "c": "(c) meistereckhardt, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC"
+    },
+    {
+     "posto": "dru_molesta",
+     "pid": 247341879,
+     "oid": 144144654,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/247341879/square.jpg",
+     "img": "lbb9f359f.webp",
+     "e": "Cydia (Grapholita) molesta",
+     "g": "",
+     "m": 7,
+     "l": "estero",
+     "c": "(c) jimeckert49, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY"
+    },
+    {
+     "posto": "dru_anarsia_larva",
+     "pid": 722065921,
+     "oid": 393906754,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/722065921/square.jpg",
+     "img": "l061da47c.webp",
+     "e": "Anarsia: larva nel frutto",
+     "g": "",
+     "m": 8,
+     "l": "estero",
+     "c": "(c) Céline, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY"
+    },
+    {
+     "posto": "dru_anarsia_pupa",
+     "pid": 731654514,
+     "oid": 398822826,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/731654514/square.jpg",
+     "img": "l210b2085.webp",
+     "e": "Anarsia: pupa",
+     "g": "",
+     "m": 8,
+     "l": "estero",
+     "c": "(c) Céline, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY"
+    },
+    {
+     "posto": "dru_anarsia",
+     "pid": 90949946,
+     "oid": 57040357,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/90949946/square.jpg",
+     "img": "l0b27f195.webp",
+     "e": "Anarsia: adulto",
+     "g": "",
+     "m": 8,
+     "l": "estero",
+     "c": "(c) David Anderson, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY"
+    },
+    {
+     "posto": "dru_myzus",
+     "pid": 35534929,
+     "oid": 22924820,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/35534929/square.jpg",
+     "img": "l970581bd.webp",
+     "e": "Afide verde del pesco",
+     "g": "",
+     "m": 4,
+     "l": "estero",
+     "c": "no rights reserved, iNaturalist",
+     "lic": "CC0"
+    },
+    {
+     "posto": "dru_myzus",
+     "pid": 172778647,
+     "oid": 103260306,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/172778647/square.jpg",
+     "img": "l57af596b.webp",
+     "e": "Afide verde del pesco",
+     "g": "",
+     "m": 6,
+     "l": "estero",
+     "c": "(c) Mihajlo Tomić, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY"
+    }
+   ]
+  }
+ ],
+ "tripidi": [
+  {
+   "id": "fiori",
+   "titolo": "I tripidi dentro il fiore",
+   "tipo": "esempi",
+   "nota": "Si vedono meglio battendo un fiore su un foglio chiaro e con la lente.",
+   "voci": [
+    {
+     "posto": "tri_fiore",
+     "pid": 72714193,
+     "oid": 45846903,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/72714193/square.jpeg",
+     "img": "lbf84060a.webp",
+     "e": "Tripide dentro un fiore",
+     "g": "",
+     "m": 5,
+     "l": "estero",
+     "c": "(c) Craig Chaddock, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC"
+    },
+    {
+     "posto": "tri_fiore",
+     "pid": 633397952,
+     "oid": 347393156,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/633397952/square.jpg",
+     "img": "l7d761c8a.webp",
+     "e": "Tripide dentro un fiore",
+     "g": "",
+     "m": 4,
+     "l": "estero",
+     "c": "(c) RandyB, some rights reserved (CC BY-NC), iNaturalist",
      "lic": "CC BY-NC"
     }
    ]

@@ -185,13 +185,13 @@ def credito_foto(c):
 
 
 def foto_lezione(gallerie):
-    """Le foto di campo cercate per una lezione (configs/lezioni_foto.json, fatto da scripts/lezioni_foto.py) come le usa
-    l'app: per ogni galleria titolo, tipo («stadi» o «fasi») e le foto con percorso, etichetta, titoletto della fase, mese,
-    luogo, credito (autore e licenza) e indirizzo dell'osservazione su iNaturalist."""
+    """Le foto di campo cercate per una lezione (vedi foto_di_campo) come le usa l'app: per ogni galleria titolo, tipo e le foto
+    con percorso, etichetta, titoletto della fase, mese, luogo, credito (autore e licenza) e indirizzo della fonte:
+    l'osservazione su iNaturalist oppure, per le foto da altre fonti, l'articolo o la pagina dell'EPPO."""
     out = []
     for g in gallerie:
         voci = [{"img": "foto_lezioni/" + v["img"], "e": v["e"], "g": v.get("g", ""), "m": v.get("m"),
-                 "l": "fuori Italia" if v.get("l") == "estero" else v.get("l", ""), "c": credito_foto(v["c"]), "o": f"https://www.inaturalist.org/observations/{v['oid']}"} for v in g["voci"]]
+                 "l": "fuori Italia" if v.get("l") == "estero" else v.get("l", ""), "c": credito_foto(v["c"]), "o": v.get("o") or f"https://www.inaturalist.org/observations/{v['oid']}"} for v in g["voci"]]
         if voci:
             out.append({"id": g["id"], "titolo": g["titolo"], "tipo": g["tipo"], "nota": g.get("nota", ""), "voci": voci})
     return out
@@ -357,10 +357,33 @@ def carica(cartella=None):
             leggi_yaml("difesa/altri_fornitori.yaml"), corsi)
 
 
+def ordine_stadio(e):
+    """Posto di una foto nel ciclo dell'insetto, dalla sua etichetta: uovo (o puntura), larva, pupa, adulto, danno."""
+    e = e.lower()
+    for inizio, n in (("danno", 4), ("dopo ", 4), ("puntura", 0), ("larva", 1), ("neanide", 1), ("ninfa", 1), ("pupa", 2),
+                      ("pupar", 2), ("adulto", 3)):
+        if e.startswith(inizio):
+            return n
+    return 0 if re.search(r"\buov[oa]\b", e) else 4
+
+
 def foto_di_campo():
-    """configs/lezioni_foto.json: foto reali di campo per stadio e per fase, scelte e controllate a vista."""
+    """Foto reali per stadio e per fase, scelte e controllate a vista: da iNaturalist (configs/lezioni_foto.json) e da figure
+    di articoli CC BY e dall'EPPO (configs/lezioni_foto_fonti.json), che si aggiungono alla galleria con lo stesso nome, se c'è."""
     f = CFG / "lezioni_foto.json"
     foto = json.load(open(f, encoding="utf-8")) if f.exists() else {}
+    art = CFG / "lezioni_foto_fonti.json"
+    for lezione, gallerie in (json.load(open(art, encoding="utf-8")) if art.exists() else {}).items():
+        lista = foto.setdefault(lezione, [])
+        for g in gallerie:
+            i = next((i for i, x in enumerate(lista) if x["id"] == g["id"]), None)
+            if i is None:
+                lista.append(g)
+            else:  # in una galleria «stadio per stadio» le foto restano nell'ordine del ciclo
+                voci = lista[i]["voci"] + g["voci"]
+                if lista[i]["tipo"] == "stadi":
+                    voci.sort(key=lambda v: ordine_stadio(v["e"]))
+                lista[i] = {**lista[i], "voci": voci}
     for lezione, piano in leggi_yaml("lezioni_foto_piano.yaml").items():  # «da: lezione/galleria»: stessa galleria di un'altra lezione
         for g in piano["gallerie"]:
             if "da" in g:

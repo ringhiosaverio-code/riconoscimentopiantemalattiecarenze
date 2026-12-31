@@ -110,3 +110,5 @@ cal_olivo: [inat:xylella_fastidiosa, inat:bactrocera_oleae, inat:prays_oleae, in
 anno_olivo: [inat:saissetia_oleae, inat:euphyllura_olivina, inat:palpita_vitrealis, inat:zeuzera_pyrina]
 cal_agrumi: [citrus_limon, citrus_reticulata, inat:toxoptera_aurantii, "agml_lemon:Sooty Mould", "agml_citrusfruit:melanose", citrus_anthracnose]
 cal_pomodoro: [inat:phthorimaea_absoluta, tomato_leafminer_damage, inat:leveillula_taurica, tomato_late_blight, tomato_early_blight]
+cal_lotta: [inat:bactrocera_oleae, inat:grapholita_molesta, inat:ceratitis_capitata, inat:panonychus_ulmi]
+cal_prodotti: [olea_europaea, citrus_sinensis, vitis_vinifera, solanum_lycopersicum, prunus_persica]
