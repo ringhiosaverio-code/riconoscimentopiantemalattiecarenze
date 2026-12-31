@@ -7,7 +7,7 @@ vettoriali, non video) e, se il telefono ha una voce italiana, possono essere le
 
 ## Dove si trovano nell'app
 
-- **Corsi → Video-lezioni**: sette gruppi che si aprono con un tocco («Le piante e le colture», «Le malattie delle piante»,
+- **Corsi → Video-lezioni**: otto gruppi che si aprono con un tocco («La Calabria: colture, periodi e zone», «Le piante e le colture», «Le malattie delle piante»,
   «Gli insetti e gli acari», «Come agiscono i prodotti», «Il rame, sale per sale e prodotto per prodotto», «I principi attivi uno per uno», «I nutrienti e i concimi»; ogni gruppo dice quante lezioni ha e quante ne hai già viste), più la
   **ricerca**: una malattia, un insetto, una coltura, un prodotto, una sostanza o un codice (`peronospora vite`, `afidi`,
   `scudex`, `eddha`, `frac 3`, `irac 3a`), con i pulsanti Gowan / Mormino / AIFAR. Prima compaiono le lezioni, poi i prodotti; tra le lezioni vengono prima quelle dove la parola cercata sta nel titolo o nel riassunto, poi nei titoli dei passi, infine nelle parole chiave.
@@ -31,7 +31,7 @@ I comandi sono ‹ ▶ › (indietro, avvia/pausa, avanti), i puntini dei passi 
 ## Da dove vengono i dati
 
 ```
-configs/lezioni_comuni.yaml        i sette gruppi, il glossario (le parole utili) e l'avvertenza
+configs/lezioni_comuni.yaml        gli otto gruppi, il glossario (le parole utili) e l'avvertenza
 configs/lezioni_piante.yaml        lezioni su piante, colture e carenze (gruppo «piante»)
 configs/lezioni_malattie.yaml      lezioni sulle malattie (gruppo «malattie»)
 configs/lezioni_insetti.yaml       lezioni su insetti e acari (gruppo «insetti»)
@@ -39,6 +39,9 @@ configs/lezioni_prodotti.yaml      13 lezioni sui prodotti (gruppo «prodotti»)
 configs/lezioni_rame.yaml          7 lezioni sul rame: i quattro sali, la cellula, Airone, ossicloruro, idrossido, tribasico, bordolese (gruppo «rame»)
 configs/lezioni_principi.yaml       lezioni sul singolo principio attivo, con il suo prodotto: tetraconazolo, penconazolo, tebuconazolo, spiroxamina, metrafenone; contro la peronospora zoxamide, cimoxanil, Reboot, fenilammidi, amisulbrom e fosfonato di potassio; i biologici COS-OGA (Ibisco), Pythium oligandrum (Polyversum), Trichoderma (Remedier) e Bt kurstaki (Astrel WDG); gli insetticidi e acaricidi piretroidi (Botto, Dorotrin, Glorial, Forza), il formetanato (Dicarzol), i METI (Magister Ultra, Sanmite), l'exitiazox (Tenor SC) il coadiuvante Mago e lo zolfo in quattro forme, con Cuprizol, Cuthiol e Stella Ramato per la parte di zolfo (gruppo «principi»)
 configs/lezioni_nutrienti.yaml      5 lezioni sui nutrienti, con i concimi Gowan, Mormino e AIFAR: ferro (Sprinfer New, Ferquel, Ferrochelato, Ferro Magnesio), calcio (FitoFood Ca, Calcio Azoto Plus, Magnocal), magnesio (Mg Act+, Ferro Magnesio, Magnesio chelato), boro e microelementi (Fito Food B10, Micral), azoto e potassio (Ferti M N30, Nithiol, Leafkal, Best 15-5-30) (gruppo «nutrienti»)
+configs/lezioni_calabria.yaml      le lezioni sulla Calabria (gruppo «calabria»): le otto aree dei bollettini ARSAC e le colture per zona e per mese; ogni numero ha il suo
+                                   «numeri_fonti» e il suo documento ARSAC; «colture_prodotti» lega la lezione ai prodotti Gowan (impieghi in etichetta su quelle colture),
+                                   Mormino (dosi per quei gruppi di colture) e ai concimi nominati a mano
 configs/lezioni_collegamenti.yaml  quali lezioni vanno in quale corso e quali regole legano un prodotto a una lezione
 configs/corsi.yaml / app/data/corsi.json   i capitoli e le schede dei corsi a cui si collegano le lezioni
 app/data/catalogo.json             prodotti Gowan (composizione, codici FRAC/IRAC, azione, frasi di etichetta)
@@ -46,6 +49,8 @@ configs/difesa/altri_fornitori.yaml  prodotti Mormino e AIFAR
         └── scripts/lezioni.py  ──►  app/data/lezioni.json      (si legge con app/lezioni.js)
 app/lezioni_scene.js               i disegni di base e le scene dei prodotti (un elemento ha il suo passo in data-p)
 app/lezioni_scene_pezzi.js         la libreria dei pezzi di disegno (sole, pioggia, mesi, frutti, foglie con i segni…)
+app/lezioni_scene_calabria.js      i pezzi per le lezioni sulla Calabria: schema della regione con le otto aree (non in scala), barre, calendario dei mesi con periodi pieni (dal
+                                   documento) e chiari (indicativi), schede delle malattie, famiglie di prodotti
 app/lezioni_scene_piante.js, _malattie.js, _insetti.js, _rame.js, _principi.js   le scene dei gruppi (nel rame: un solo disegno a sei passi per ogni sale o prodotto;
                                    nei principi: passi di base uguali per tutti, L.* = il prodotto, dove va, quando agisce, etichetta, limiti, e T.* = il disegno del
                                    bersaglio, uno per famiglia: DMI, ammine, actina, ecc.); lo stesso file ha le scene dello zolfo e dei nutrienti
@@ -70,8 +75,9 @@ La ricostruzione di `lezioni.json` avviene da sola insieme al catalogo quando gi
 
 ## Le lezioni di oggi
 
-99 lezioni in sette gruppi (l'elenco si rifà con `python scripts/lezioni.py`; i titoli sono quelli dell'app):
+101 lezioni in otto gruppi (l'elenco si rifà con `python scripts/lezioni.py`; i titoli sono quelli dell'app):
 
+- **La Calabria: colture, periodi e zone** (2): La Calabria a zone: dove sono le colture e perché cambiano i calendari; Agrumi in Calabria: periodi, zone e lotta
 - **Le piante e le colture** (15): Carenze: foglie vecchie o foglie giovani?; Gli organi della pianta: acqua, zuccheri e dove guardare; La scala BBCH: il numero che dice a che punto è la pianta; Riconoscere la coltura: dalla forma alla foglia, al fiore; Riconoscere gli agrumi: il picciolo, la foglia e il profumo; Riconoscere le orticole: la famiglia dalla foglia; Riconoscere i fruttiferi: drupacee, pomacee e gli altri; Carenze a confronto: come si distinguono dalla foglia; L'anno nell'oliveto: cosa guardare fase per fase; L'anno nell'agrumeto: cosa guardare fase per fase; L'anno nel vigneto: cosa guardare fase per fase; L'anno nell'orto e in serra: cosa guardare fase per fase; L'anno nel frutteto: cosa guardare fase per fase; Quando non è una malattia: sole, vento e pianta sana; Mais, soia e banano: tre colture da riconoscere dalla foglia.
 - **Le malattie delle piante** (16): Il ciclo di una malattia: perché la macchia è solo l'ultimo passo; I virus delle piante: come arrivano e perché non si curano; Fungo, batterio o virus? Come si riconosce chi fa ammalare la pianta; Peronospore: la muffa che vuole acqua (esempio: la vite); Oidi (mal bianco): la polvere che sta sopra la foglia (esempio: la vite); Ticchiolatura di melo e pero: le spore salgono dalle foglie cadute; Occhio di pavone dell'olivo: la malattia che aspetta nelle foglie; Muffa grigia e monilia: i marciumi di fiori e frutti; Batteri delle piante: ferite, cancri e rogne; Fumaggine: il fungo nero che vive sulla melata; Ruggini: pustole arancio che vivono solo su piante vive; Xylella: un batterio nei vasi dell'olivo e l'insetto che lo porta; Mal secco degli agrumi: il fungo che sale nei vasi del limone; Gommosi e marciume del colletto degli agrumi (Phytophthora); Nematodi galligeni: i vermi che fanno le galle sulle radici; Altre malattie da funghi: l'esempio della patata.
 - **Gli insetti e gli acari** (22): Gli stadi degli insetti: dove fanno danno e come si riconoscono; Afidi: colonie che succhiano la linfa, lasciano melata e portano virus; Cocciniglie: scudetti, cera e il «crawler» che cammina; Aleurodidi (mosche bianche): sotto la foglia, melata e virus; Tripidi: minuscoli insetti che raschiano fiori, foglie e frutti; Cicaline e sputacchine: saltano e portano malattie dei vasi; Cimici: pungono frutti e semi; Minatrici: la larva che vive dentro la foglia; Mosche della frutta: la larva è dentro il frutto; Tignole e tortrici: la larva che entra nel frutto; Nottue e altri bruchi: rodono di notte; Coleotteri: elitre, rostri e larve nel terreno; Ragnetti rossi: gli acari che svuotano le foglie; Eriofidi: gli acari invisibili e i loro danni; Insetti e acari utili: i nemici naturali; Monitoraggio: contare per decidere; Leggere il danno quando l'insetto non si vede; Psille: le piccole cicale dalle ninfe piatte (cotonello, pero, agrumi); Rodilegno: le larve grandi che scavano gallerie nel legno; Mosche delle radici, cecidomie, tentredini e cinipidi: le larve nascoste; Lumache, forbicine e formiche: chi rode di notte e chi protegge gli afidi; Altri acari: il tarsonemide e i danni da acari che si vedono in foto.
@@ -96,6 +102,9 @@ La ricostruzione di `lezioni.json` avviene da sola insieme al catalogo quando gi
 - Nelle lezioni dei gruppi «rame», «principi» e «nutrienti» ogni numero con la sua unità (%, g/L, kg/ha, giorni, volte…) deve venire dai dati dei prodotti collegati
   (composizione, etichetta, dosi, intervalli di sicurezza) oppure essere elencato in `numeri_fonti` (numeri presi da una fonte o ricavati con un
   calcolo, come 2 L/ha × 272 g/L = 544 g): lo controlla un test. `numeri_fonti` si legge dal file YAML e non va in `lezioni.json`.
+- Nelle lezioni del gruppo «calabria» **ogni numero** (ettari, date, soglie, giorni caldi, numeri delle aree), sia nel testo sia nel disegno, deve essere in `numeri_fonti` con la frase del documento
+  da cui viene (bilanci fitosanitari ARSAC 2024-2025, brochure e bollettini ARSAC) o con il calcolo che lo ha prodotto; i periodi che nessun documento scrive sono disegnati in chiaro e chiamati «indicativi».
+  I prodotti legati a una lezione per coltura nascono dai dati (impieghi in etichetta, dosi Mormino): un test controlla che nessuno compaia per una coltura che la sua scheda non nomina.
 - Si usano i **colori** dei fornitori (blu e verde Gowan), non i loro loghi.
 - Un test impedisce di mettere nei testi indirizzi e-mail, immagini o richieste di rete.
 
@@ -143,7 +152,7 @@ Prova nel browser (disegno vero, PDF e video): `NODE_PATH=$(npm root -g) node sc
 
 `tests/test_lezioni.py` controlla: dati aggiornati rispetto alle fonti, testi e domande, fonti aperte, ogni prodotto del
 catalogo con almeno una lezione, passi delle scene uguali a quelli dei testi, ogni passo che cambia il disegno, classi dei
-disegni definite nel CSS, numeri delle lezioni sul rame, sui principi attivi e sui nutrienti (dai dati dei prodotti o da `numeri_fonti`), prima lezione di ogni prodotto rameico, tema scuro e animazioni ridotte, ricerca (anche per codice), pagine HTML e collegamenti con
+disegni definite nel CSS, numeri delle lezioni sul rame, sui principi attivi e sui nutrienti (dai dati dei prodotti o da `numeri_fonti`), numeri e prodotti delle lezioni sulla Calabria (da `numeri_fonti`; dagli impieghi in etichetta e dalle schede), colore e icona di ogni gruppo, prima lezione di ogni prodotto rameico, tema scuro e animazioni ridotte, ricerca (anche per codice), pagine HTML e collegamenti con
 Corsi (capitoli e schede), Diagnosi, Difesa e `sw.js`; `tests/test_condividi.py` le schede per i clienti (frase di legge su ogni scheda, testo senza tagli, PDF, diciture vietate, file registrati). In più, a mano, si può guardare ogni passo di ogni scena in Chromium (chiaro e scuro) e controllare
 che nessun testo esca dal disegno o si sovrapponga a un altro.
 

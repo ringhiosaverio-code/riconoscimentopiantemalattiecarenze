@@ -50,7 +50,7 @@ def test_ogni_lezione_ha_testi_passi_domande_e_fonti():
     d = dati()
     ids = [l["id"] for l in d["lezioni"]]
     assert len(ids) == len(set(ids)) and len(ids) >= 15
-    assert {l["gruppo"] for l in d["lezioni"]} == {"piante", "malattie", "insetti", "prodotti", "rame", "principi", "nutrienti"}
+    assert {l["gruppo"] for l in d["lezioni"]} == {"piante", "malattie", "insetti", "prodotti", "rame", "principi", "nutrienti", "calabria"}
     gruppi = {g["id"] for g in d["gruppi"]}
     for l in d["lezioni"]:
         assert l["gruppo"] in gruppi, l["id"]
@@ -171,6 +171,98 @@ def test_i_numeri_delle_lezioni_sui_prodotti_vengono_dai_dati_dei_prodotti_o_dal
                 if x:
                     assert _val(x) in pool, (l["id"], m.group(0), "non è nei dati dei prodotti collegati né nei numeri_fonti")
     assert n >= 7
+
+
+def _numeri(testo):
+    return {_val(x) for x in SOLO_NUMERI.findall(testo)}
+
+
+def _testi_del_disegno(svg):
+    """I testi scritti dentro un disegno (non le coordinate): quello che chi guarda legge. Le cifre sole dentro i pallini dei
+    passi (1, 2, 3...) sono la numerazione del disegno, non dati."""
+    return " ".join(x for x in re.findall(r"<text[^>]*>([^<]*)</text>", svg) if not re.fullmatch(r"\d", x.strip()))
+
+
+def test_i_numeri_delle_lezioni_sulla_calabria_vengono_dalle_fonti():
+    """Nel gruppo «calabria» ogni numero scritto nel testo della lezione e nei suoi disegni (ettari, date, soglie, giorni caldi,
+    numeri delle aree) deve comparire nei «numeri_fonti» della lezione, dove sta la frase del documento citato da cui viene o
+    il calcolo con cui è ottenuto: una cifra sbagliata o inventata non passa."""
+    d = dati()
+    b = costruttore()
+    yaml_l = {l["id"]: l for l in b.leggi_lezioni()}
+    scene = json.loads(subprocess.run(["node", "-e",
+        f"const S=require({json.dumps(str(APP / 'lezioni_scene.js'))});const o={{}};Object.keys(S.scene).forEach(k=>o[k]=S.scene[k].svg());console.log(JSON.stringify(o))"],
+        capture_output=True, text=True, check=True).stdout) if shutil.which("node") else {}
+    n = 0
+    for l in d["lezioni"]:
+        if l["gruppo"] != "calabria":
+            continue
+        n += 1
+        fonti = yaml_l[l["id"]].get("numeri_fonti", [])
+        assert fonti, (l["id"], "mancano i numeri_fonti")
+        pool = set()
+        for f in fonti:
+            pool |= _numeri(str(f))
+        for x in _numeri(_testo_lezione(l)):
+            assert x in pool, (l["id"], x, "numero del testo che non è nei numeri_fonti")
+        if scene:
+            for x in _numeri(_testi_del_disegno(scene[l["scena"]])):
+                assert x in pool, (l["id"], x, "numero del disegno che non è nei numeri_fonti")
+    assert n >= 2
+
+
+def test_i_prodotti_delle_lezioni_per_coltura_vengono_dalle_etichette_e_dalle_schede():
+    """Una lezione con «colture_prodotti» è legata ai prodotti Gowan che hanno in etichetta un impiego su quelle colture
+    (app/data/difesa.json) e ai prodotti Mormino con le dosi per quei gruppi di colture, più quelli nominati a mano («extra»):
+    nessun prodotto compare per una coltura che la sua scheda non nomina, e nessuno di quelli che la nominano manca."""
+    d = dati()
+    b = costruttore()
+    usi = json.load(open(APP / "data" / "difesa.json", encoding="utf-8"))["usi"]
+    altri = b.leggi_yaml("difesa/altri_fornitori.yaml")
+    yaml_l = {l["id"]: l for l in b.leggi_lezioni()}
+    per_id = {p["id"]: p for p in d["prodotti"]}
+    n = 0
+    for l in d["lezioni"]:
+        spec = yaml_l[l["id"]].get("colture_prodotti")
+        if not spec:
+            continue
+        n += 1
+        etichetta = {c.lower() for c in spec.get("etichetta", [])}
+        gruppi = set(spec.get("gruppi", []))
+        extra = {x.lower() for x in spec.get("extra", [])}
+        assert etichetta or gruppi, l["id"]
+        for pid in l["prodotti"]:
+            p = per_id[pid]
+            if p["nome"].lower() in extra:
+                continue
+            if p["fornitore"] == "gowan":
+                assert any(u["prodotto"].lower() == p["nome"].lower() and u["coltura"].lower() in etichetta for u in usi), (l["id"], p["nome"], "nessun impiego in etichetta su queste colture")
+            else:
+                scheda = next(a for a in altri["agrofarmaci"] if a["nome"].lower() == p["nome"].lower() and a["fornitore"] == p["fornitore"])
+                assert gruppi & set(scheda["dosi"]), (l["id"], p["nome"], "la scheda non ha dosi per questi gruppi di colture")
+        nomi = {per_id[pid]["nome"].lower() for pid in l["prodotti"]}
+        for u in usi:
+            if u["coltura"].lower() in etichetta:
+                assert u["prodotto"].lower() in nomi, (l["id"], u["prodotto"], "ha un impiego su queste colture ma non è nella lezione")
+        for a in altri["agrofarmaci"]:
+            if gruppi & set(a.get("dosi", {})):
+                assert a["nome"].lower() in nomi, (l["id"], a["nome"])
+    assert n >= 1
+    # «Come agisce» continua a mostrare la lezione più specifica del prodotto: quelle per coltura stanno in coda
+    per_coltura = {i for i, l in yaml_l.items() if l.get("colture_prodotti")}
+    for p in d["prodotti"]:
+        if len(p["lezioni"]) > 1:
+            assert p["lezioni"][0] not in per_coltura, (p["nome"], p["lezioni"])
+
+
+def test_ogni_gruppo_di_lezioni_ha_colore_e_icona():
+    css = (APP / "lezioni.css").read_text(encoding="utf-8")
+    js = (APP / "lezioni.js").read_text(encoding="utf-8")
+    ico = js[js.index("var ICO = {"):js.index("function icona(")]
+    for g in dati()["gruppi"]:
+        if g["id"] != "piante":  # il colore di base (verde) è quello delle piante
+            assert f'data-g="{g["id"]}"' in css, g["id"]
+        assert re.search(rf"\b{g['id']}: '<", ico), g["id"]
 
 
 def test_le_lezioni_sul_rame_sono_le_prime_dei_loro_prodotti():
@@ -418,7 +510,7 @@ def test_la_scheda_corsi_ha_gli_schemi_animati():
     app = (APP / "app.js").read_text(encoding="utf-8")
     sw = (ROOT / "sw.js").read_text(encoding="utf-8")
     assert "repeat(4,1fr)" in html  # quattro voci in basso: gli schemi stanno dentro «Corsi», sotto «Impara»
-    extra = ("lezioni_scene_pezzi.js", "lezioni_scene_piante.js", "lezioni_scene_malattie.js", "lezioni_scene_insetti.js", "lezioni_scene_rame.js", "lezioni_scene_principi.js")
+    extra = ("lezioni_scene_pezzi.js", "lezioni_scene_piante.js", "lezioni_scene_malattie.js", "lezioni_scene_insetti.js", "lezioni_scene_rame.js", "lezioni_scene_principi.js", "lezioni_scene_calabria.js")
     for pezzo in ('id="co-schemi"', 'id="co-lezione"', "app/lezioni.css", "app/lezioni_scene.js", "app/lezioni.js") + tuple("app/" + e for e in extra):
         assert pezzo in html, pezzo
     # prima le scene di base, poi quelle dei gruppi, poi il motore, poi l'app
@@ -444,7 +536,7 @@ def test_i_collegamenti_dell_app_non_si_perdono_tra_le_schede():
 def test_nessuna_richiesta_esterna_dagli_schemi():
     """Gli schemi funzionano senza rete: nessun indirizzo esterno caricato dal motore, dalle scene o dal foglio di stile
     (le fonti sono solo link su cui toccare, scritti nei dati)."""
-    for f in ("lezioni.js", "lezioni_scene.js", "lezioni_scene_pezzi.js", "lezioni_scene_piante.js", "lezioni_scene_malattie.js", "lezioni_scene_insetti.js", "lezioni_scene_rame.js", "lezioni_scene_principi.js", "lezioni.css"):
+    for f in ("lezioni.js", "lezioni_scene.js", "lezioni_scene_pezzi.js", "lezioni_scene_piante.js", "lezioni_scene_malattie.js", "lezioni_scene_insetti.js", "lezioni_scene_rame.js", "lezioni_scene_principi.js", "lezioni_scene_calabria.js", "lezioni.css"):
         t = (APP / f).read_text(encoding="utf-8")
         assert not re.search(r"https?://(?!www\.w3\.org/2000/svg)", t), f
         assert "fetch(" not in t and "XMLHttpRequest" not in t, f

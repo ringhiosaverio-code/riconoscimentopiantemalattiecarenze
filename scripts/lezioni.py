@@ -2,7 +2,7 @@
 + corsi -> app/data/lezioni.json.
 
 Le lezioni (testi, passi, domande, fonti) sono scritte a mano nei file per gruppo (configs/lezioni_piante.yaml,
-lezioni_malattie.yaml, lezioni_insetti.yaml, lezioni_prodotti.yaml, lezioni_rame.yaml, lezioni_principi.yaml, lezioni_nutrienti.yaml); le parti comuni (gruppi dell'elenco, glossario,
+lezioni_malattie.yaml, lezioni_insetti.yaml, lezioni_prodotti.yaml, lezioni_rame.yaml, lezioni_principi.yaml, lezioni_nutrienti.yaml, lezioni_calabria.yaml); le parti comuni (gruppi dell'elenco, glossario,
 avvertenza) sono in configs/lezioni_comuni.yaml. I disegni animati sono in app/lezioni_scene*.js: ogni scena ha un numero
 fisso di passi, che qui si controlla. I prodotti vengono dai dati dell'app, senza riscriverli:
 - prodotti Gowan: app/data/catalogo.json (composizione, codici FRAC/IRAC, parole dell'azione, frasi dell'etichetta,
@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "app"
 CFG = ROOT / "configs"
 FILE_LEZIONI = ("lezioni_piante.yaml", "lezioni_malattie.yaml", "lezioni_insetti.yaml", "lezioni_prodotti.yaml",
-                "lezioni_rame.yaml", "lezioni_principi.yaml", "lezioni_nutrienti.yaml")
+                "lezioni_rame.yaml", "lezioni_principi.yaml", "lezioni_nutrienti.yaml", "lezioni_calabria.yaml")
 FORNITORI = ("gowan", "mormino", "aifar")
 NOME_FORNITORE = {"gowan": "Gowan", "mormino": "Mormino", "aifar": "AIFAR"}
 CARENZE = {"carenza_di_ferro": "ferro", "carenza_di_magnesio": "magnesio", "carenza_di_zinco": "zinco",
@@ -116,6 +116,25 @@ def prodotti_altri(altri, reg):
     return out
 
 
+def prodotti_per_colture(prodotti, usi, altri, spec):
+    """Id dei prodotti di una lezione per coltura («colture_prodotti» della lezione):
+    - «etichetta»: colture come sono scritte negli impieghi dell'etichetta Gowan (app/data/difesa.json, «usi»): vale il prodotto che
+      ha almeno un impiego su una di queste colture;
+    - «gruppi»: gruppi di colture delle schede Mormino (chiavi di «dosi» in configs/difesa/altri_fornitori.yaml);
+    - «extra»: nomi di prodotti (di qualunque fornitore) da aggiungere, ad esempio i concimi di una carenza tipica.
+    Nessun prodotto è scritto a mano per colture che le sue schede non nominano: l'elenco nasce dai dati."""
+    colture = {c.lower() for c in spec.get("etichetta", [])}
+    gruppi = set(spec.get("gruppi", []))
+    chi = {("gowan", u["prodotto"].lower()) for u in usi if u["coltura"].lower() in colture}
+    chi |= {(p["fornitore"], p["nome"].lower()) for p in altri["agrofarmaci"] if gruppi & set(p.get("dosi", {}))}
+    per_nome = {p["nome"].lower(): p["id"] for p in prodotti}
+    extra = []
+    for n in spec.get("extra", []):
+        assert n.lower() in per_nome, ("prodotto che non c'è", n)
+        extra.append(per_nome[n.lower()])
+    return list(dict.fromkeys([p["id"] for p in prodotti if (p["fornitore"], p["nome"].lower()) in chi] + extra))
+
+
 def leggi_lezioni():
     """Le lezioni di tutti i file per gruppo, nell'ordine dei file e, dentro ogni file, in quello in cui sono scritte."""
     out = []
@@ -160,7 +179,7 @@ def bilancia_risposte(lezioni):
     return n
 
 
-def costruisci(comuni, lezioni, coll, cat, altri, corsi, scene=None):
+def costruisci(comuni, lezioni, coll, cat, altri, corsi, scene=None, usi=None):
     ids = [lz["id"] for lz in lezioni]
     assert len(ids) == len(set(ids)), "id di lezione ripetuti"
     gruppi = [g["id"] for g in comuni["gruppi"]]
@@ -175,6 +194,15 @@ def costruisci(comuni, lezioni, coll, cat, altri, corsi, scene=None):
         if "carenze" in p:
             p["carenze"] = [CARENZE.get("carenza_di_" + c, c) for c in dict.fromkeys(p["carenze"])]
     prodotti.sort(key=lambda p: (FORNITORI.index(p["fornitore"]), p["nome"].lower()))
+    # lezioni per coltura (gruppo «calabria»): i prodotti con un impiego su quelle colture, in coda alle loro lezioni
+    if usi is None:
+        usi = json.load(open(APP / "data" / "difesa.json", encoding="utf-8"))["usi"]
+    per_id = {p["id"]: p for p in prodotti}
+    for lz in lezioni:
+        if lz.get("colture_prodotti"):
+            for pid in prodotti_per_colture(prodotti, usi, altri, lz["colture_prodotti"]):
+                if lz["id"] not in per_id[pid]["lezioni"]:
+                    per_id[pid]["lezioni"].append(lz["id"])
     per_corso = {c: list(ls) for c, ls in coll["corsi_collegati"].items()}
     out = []
     bilancia_risposte(lezioni)
@@ -188,7 +216,7 @@ def costruisci(comuni, lezioni, coll, cat, altri, corsi, scene=None):
             per_corso.setdefault(c, [])
             if lz["id"] not in per_corso[c]:
                 per_corso[c].append(lz["id"])
-        out.append({**{k: v for k, v in lz.items() if k != "numeri_fonti"}, "chiavi": list(lz.get("chiavi", [])), "capitoli": capitoli, "schede": schede, "classi": classi,
+        out.append({**{k: v for k, v in lz.items() if k not in ("numeri_fonti", "colture_prodotti")}, "chiavi": list(lz.get("chiavi", [])), "capitoli": capitoli, "schede": schede, "classi": classi,
                     "prodotti": [p["id"] for p in prodotti if lz["id"] in p["lezioni"]]})
     for c, ls in per_corso.items():
         assert set(ls) <= set(ids), (c, set(ls) - set(ids))

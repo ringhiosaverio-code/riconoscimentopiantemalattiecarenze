@@ -1,0 +1,134 @@
+# Video-lezioni sulla Calabria: colture più presenti, avversità, periodi, zone e lotta.
+# Regola di questo gruppo: ogni numero (ettari, date, soglie, giorni) viene da un documento citato nelle «fonti» e compare
+# nei «numeri_fonti» della lezione; dove una data o un periodo non sono scritti da una fonte, il testo dice «indicativo».
+# «colture_prodotti» lega la lezione ai prodotti: «etichetta» = colture come sono scritte negli impieghi dell'etichetta Gowan
+# (app/data/difesa.json), «gruppi» = gruppi di colture delle schede Mormino (configs/difesa/altri_fornitori.yaml), «extra» =
+# altri prodotti per nome (ad esempio i concimi di una carenza tipica). I collegamenti si aggiungono in coda alle lezioni di ogni
+# prodotto: «Come agisce» continua a mostrare la lezione più specifica.
+lezioni:
+  # ----------------------------------------------------------------------------------------------- la Calabria a zone
+  - id: cal_zone
+    gruppo: calabria
+    scena: cal_zone
+    titolo: "La Calabria a zone: dove sono le colture e perché cambiano i calendari"
+    breve: "Le otto aree dei bollettini ARSAC, dove stanno agrumi, pomodoro e frutta estiva, e quanto cambiano caldo e date fra costa, interno e collina."
+    chiavi: [calabria, calabrese, zone, zona, aree, area, ARSAC, bollettino, bollettini, province, Cosenza, Catanzaro, Crotone, Reggio Calabria, Vibo Valentia, Sibari, Sibaritide, Piana di Sibari, Crati, Crotonese, Lamezia, Locride, Tirreno, Ionio, costa, interno, collina, quota, caldo, clima, ettari, agrumi, pomodoro, drupacee, tignoletta, Riviera dei Cedri, bergamotto]
+    schede: []
+    passi:
+      - {titolo: "Otto aree nei bollettini ARSAC", testo: "L'ARSAC, l'azienda regionale per lo sviluppo dell'agricoltura calabrese, pubblica bollettini agrometeorologici e fitosanitari divisi per area. Nei bollettini del 2020 e del 2021 le aree erano otto: 1 Cosenza tirrenica, 2 Cosenza ionica, 3 Piana di Lamezia, 4 Catanzarese, 5 Crotonese, 6 Ionio reggino, 7 Tirreno reggino, 8 Locride. Il disegno della regione è uno schema, non una mappa in scala."}
+      - {titolo: "Agrumi: gli ettari per provincia", testo: "Nel bilancio fitosanitario ARSAC 2024-2025 gli agrumi calabresi sono 29.832 ettari, di cui 10.685 condotti con metodo biologico. Cosenza ne ha 13.064 (clementine: 7.312), Reggio Calabria 11.053 (arance: 5.451), Catanzaro 2.906, Vibo Valentia 1.669 e Crotone 1.140. Il bergamotto, 1.500 ettari, sta sulla costa ionica reggina; il cedro, 65 ettari, sulla Riviera dei Cedri."}
+      - {titolo: "Pomodoro e frutta estiva", testo: "Il pomodoro da industria è salito da 1.290 ettari (2024) a 1.610 (2025): Crotone ne ha 1.100, Catanzaro 300, Cosenza 150, Vibo Valentia 40, Reggio Calabria 20. Le zone sono la Valle del Crati, la Sibaritide, il Crotonese e il Catanzarese ionico. La frutta estiva si concentra nella Piana di Sibari: pesco 1.800 ettari, nettarine 1.200, albicocco 400, ciliegio 200, susino 100."}
+      - {titolo: "Costa e interno: giorni molto caldi", testo: "Per il pomodoro l'ARSAC conta i giorni con 35 °C o più. Da aprile a settembre 2024 sono stati 69 nella Valle del Crati (interno) e 27 sulla costa del Crotonese e del Catanzarese ionico; da aprile ad agosto 2025, 52 e 19. Con 40 °C o più: 14 giorni nel 2024 e 6 nel 2025 nel Crati, nessuno sulla costa. Nel 2025 il caldo secco ha favorito i ragnetti su agrumi e pomodoro."}
+      - {titolo: "La quota sposta le date", testo: "Lo stesso insetto arriva in date diverse secondo la zona. Per la tignoletta della vite, nel Crotonese le larve del secondo volo compaiono dalla seconda decade di giugno in pianura e circa 7 giorni dopo nell'alta collina (brochure ARSAC 2025 sulle avversità della vite). I calendari delle lezioni sono guide: si decide con le trappole e i controlli nel proprio campo."}
+      - {titolo: "Tre abitudini per ogni zona", testo: "Prima: leggere il bollettino ARSAC della propria area. Seconda: guardare trappole, foglie e frutti nel proprio campo, perché la soglia si misura lì. Terza: confrontare con l'annata scorsa. Nel pomodoro 2024 pesavano peronospora e alternaria; nel 2025, estate asciutta, meno malattie e molta Helicoverpa nella media Valle del Crati. Dosi, epoche e limiti: sempre etichetta e Disciplinare."}
+    semplice:
+      - "La Calabria non è un blocco unico: Tirreno e Ionio, costa e collina, pianure e valli hanno caldo, piogge e calendari diversi."
+      - "Gli ettari dicono dove una coltura pesa; il bollettino della tua area e le trappole del tuo campo dicono quando intervenire."
+    ricorda:
+      - "Agrumi: 29.832 ettari in Calabria; la provincia di Cosenza è la prima con 13.064, poi Reggio Calabria con 11.053."
+      - "Il bergamotto sta sulla costa ionica reggina, il cedro sulla Riviera dei Cedri tra Tortora e Diamante."
+      - "Pomodoro da industria: soprattutto Crotone e Catanzarese ionico; l'interno della Valle del Crati ha molti più giorni molto caldi della costa."
+      - "Per la tignoletta l'alta collina è circa 7 giorni dopo la pianura: stesso insetto, date diverse."
+    attenzione:
+      - "I numeri vengono dai bilanci ARSAC 2024-2025 e cambiano ogni anno: la lezione dice com'era, non com'è oggi nel tuo campo."
+      - "I nomi delle otto aree sono quelli dei bollettini del 2020 e del 2021: l'ARSAC può averli riorganizzati."
+    verifica:
+      - domanda: "Dove l'ARSAC colloca il bergamotto calabrese?"
+        opzioni: ["Sulla costa ionica reggina, da Monasterace a Villa San Giovanni", "Sulla Riviera dei Cedri, tra Tortora e Diamante", "Nella Piana di Sibari"]
+        giusta: 0
+        perche: "Il bilancio ARSAC assegna 1.500 ettari di bergamotto alla costa ionica reggina; la Riviera dei Cedri è l'area del cedro."
+      - domanda: "Quale area ha avuto più giorni a 35 °C o più nel pomodoro da industria del 2024?"
+        opzioni: ["La Valle del Crati, all'interno", "La costa del Crotonese e del Catanzarese ionico", "Hanno avuto gli stessi giorni"]
+        giusta: 0
+        perche: "69 giorni nella Valle del Crati contro 27 sulla costa (aprile-settembre 2024, somma dei mesi delle tabelle ARSAC)."
+      - domanda: "Perché il calendario di una lezione è una guida e non un ordine?"
+        opzioni: ["La stessa avversità arriva in date diverse secondo zona e annata", "I prodotti cambiano nome ogni anno", "Le etichette cambiano da provincia a provincia"]
+        giusta: 0
+        perche: "Per esempio la tignoletta compare nell'alta collina circa 7 giorni dopo la pianura, e ogni annata cambia: la decisione si prende con trappole e controlli nel proprio campo."
+    fonti:
+      - {titolo: "ARSAC, Bilancio fitosanitario degli agrumi in Calabria 2024-2025 (4 dicembre 2025): superfici per coltura e per provincia", url: "https://www.arsacweb.it/wp-content/uploads/2025/12/Agrumi-Bilancio-fitosanitario-CALABRIA-2024-2025-_arsac.pdf"}
+      - {titolo: "ARSAC, Bilancio fitosanitario del pomodoro da industria in Calabria 2024-2025 (16 ottobre 2025): ettari e tabelle meteo delle aree costiere e della Valle del Crati", url: "https://www.arsacweb.it/wp-content/uploads/2025/12/Pomodoro-2025-Bilancio-Fito_Calabria_arsac.pdf"}
+      - {titolo: "ARSAC, Bilancio fitosanitario delle drupacee in Calabria 2024-2025 (2 ottobre 2025): ettari e Piana di Sibari", url: "https://www.arsacweb.it/wp-content/uploads/2025/12/Drupacee-Bilancio-fitosanitario-Calabria-24-25_arsac.pdf"}
+      - {titolo: "ARSAC, Principali avversità della vite 2025 (Area territoriale di Crotone): tignoletta in pianura e in alta collina", url: "https://www.arsacweb.it/wp-content/uploads/2025/11/Principali-avversita-vite-2025.pdf"}
+      - {titolo: "ARSAC, Bollettino Area 1 Cosenza tirrenica (11 agosto 2020)", url: "https://www.arsacweb.it/wp-content/uploads/2020/08/20_08_11-Area1-Bollettino-arsac.pdf"}
+      - {titolo: "ARSAC, Bollettino Area 2 Cosenza ionica (7 settembre 2021)", url: "https://www.arsacweb.it/wp-content/uploads/2021/09/21_09_07-Area-2.pdf"}
+      - {titolo: "ARSAC, Bollettino Area 3 Piana di Lamezia (11 agosto 2020)", url: "https://www.arsacweb.it/wp-content/uploads/2020/08/20_08_11_Area3-Bollettino-arsac.pdf"}
+      - {titolo: "ARSAC, Bollettino Area 4 Catanzarese (7 settembre 2021)", url: "https://www.arsacweb.it/wp-content/uploads/2021/09/21_09_07-Area-4.pdf"}
+      - {titolo: "ARSAC, Bollettino Area 5 Crotonese (7 settembre 2021)", url: "https://www.arsacweb.it/wp-content/uploads/2021/09/21_09_07-Area-5-arsac.pdf"}
+      - {titolo: "ARSAC, Bollettino Area 6 Ionio reggino (5 ottobre 2021)", url: "https://www.arsacweb.it/wp-content/uploads/2021/10/21_10_05-Area-6.pdf"}
+      - {titolo: "ARSAC, Bollettino Area 7 Tirreno reggino (7 settembre 2021)", url: "https://www.arsacweb.it/wp-content/uploads/2021/09/21_09_07-Area-7-arsac.pdf"}
+      - {titolo: "ARSAC, Bollettino Area 8 Locride (18 maggio 2021)", url: "https://www.arsacweb.it/wp-content/uploads/2021/05/21_05_18-Area-8-arsac.pdf"}
+    numeri_fonti:
+      - "Bollettini ARSAC 2020 e 2021: Area 1 Cosenza tirrenica, Area 2 Cosenza ionica, Area 3 Piana di Lamezia, Area 4 Catanzarese, Area 5 Crotonese, Area 6 Ionio reggino, Area 7 Tirreno reggino, Area 8 Locride"
+      - "Agrumi 2024-2025: superficie totale 29.832 ha; condotta con metodo biologico 10.685 ha; Cosenza 13.064,09 ha; Reggio Calabria 11.052,79 ha (arrotondati a 11.053); Catanzaro 2.906,23 ha; Vibo Valentia 1.669,3 ha; Crotone 1.140,14 ha"
+      - "Agrumi: clementine in provincia di Cosenza 7.311,66 ha (arrotondati a 7.312); arance in provincia di Reggio Calabria 5.450,98 ha (arrotondati a 5.451); bergamotto 1500 ha, scritto anche 1.500; cedro 65 ha"
+      - "Pomodoro da industria: 1.290 ha nel 2024; 1.610 ha nel 2025; per provincia nel 2025 Crotone 1.100 ha, Catanzaro 300 ha, Cosenza 150 ha, Vibo Valentia 40 ha, Reggio Calabria 20 ha"
+      - "Drupacee: pesco 1.800 ha, nettarine 1.200 ha, ciliegio 200 ha, albicocco 400 ha, susino 100 ha"
+      - "Giorni con temperatura massima di 35 °C o più (somma dei valori mensili delle tabelle ARSAC): Valle del Crati aprile-settembre 2024 = 69 (0+0+10+26+26+7), aprile-agosto 2025 = 52 (0+0+19+19+14); aree costiere del Crotonese e del Catanzarese ionico aprile-settembre 2024 = 27 (0+0+4+14+9+0), aprile-agosto 2025 = 19 (0+0+3+13+3)"
+      - "Giorni con 40 °C o più nella Valle del Crati: 14 nel 2024 (0+0+3+7+4+0) e 6 nel 2025 (0+0+0+6+0); aree costiere: 0 nei due anni"
+      - "Tignoletta (brochure ARSAC sulla vite 2025): larve del secondo volo dalla seconda decade di giugno in pianura e circa 7 giorni dopo nell'alta collina"
+      - "Decadi del mese: la prima va dal 1 al 10, la seconda dall'11 al 20, la terza dal 21 a fine mese; l'asse del disegno parte dal 1 giugno e arriva all'11 luglio"
+
+  # ----------------------------------------------------------------------------------------------- agrumi in Calabria
+  - id: cal_agrumi
+    gruppo: calabria
+    scena: cal_agrumi
+    titolo: "Agrumi in Calabria: periodi, zone e lotta"
+    breve: "Arance, clementine, limoni, mandarini, bergamotto e cedro: quali insetti, acari e malattie nei diversi mesi, dove pesano di più e come si decide la difesa."
+    chiavi: [calabria, calabrese, agrumi, agrumeto, arance, arancio, clementine, clementino, limoni, limone, mandarini, mandarino, bergamotto, cedro, ragnetto rosso, Tetranychus, ragno rosso, Panonychus, minatrice serpentina, mosca della frutta, mosca mediterranea, Ceratitis, cocciniglia, cocciniglia rossa, Aonidiella, cotonello, afidi, aleurodide spinoso, Aleurocanthus, decreto 10918, mal secco, allupatura, marciume bruno, Phytophthora, antracnosi, macchia d'acqua, tristeza, Piana di Sibari, Reggino, Riviera dei Cedri, soglia, monitoraggio, ARSAC, Cuneb, Kasko Met, Sanmite, Tenor, Forza, Airone, Grifon, rame]
+    capitoli: [[agrumi, "Cosa controllare nell'agrumeto"], [agrumi, "L'anno nell'agrumeto: cosa guardare fase per fase"], [agrumi, "Insetti e acari"], [agrumi, "Malattie e danni"], [agrumi, "Carenze"]]
+    schede: []
+    colture_prodotti:
+      etichetta: [Agrumi, Arancio, Limone, Mandarino, Clementino]
+      gruppi: [AGRUMI]
+      extra: [SPRINFER NEW, FERROCHELATO, FERQUEL, Ferro Magnesio, Mg Act+, MICRAL]
+    passi:
+      - {titolo: "Quali agrumi e dove", testo: "Gli agrumi calabresi coprono 29.832 ettari (bilancio ARSAC 2024-2025): 11.318 di arance, 10.064 di clementine, 1.467 di limoni e 1.394 di mandarini. Il bergamotto (1.500 ettari) sta sulla costa ionica reggina da Monasterace a Villa San Giovanni, il cedro (65 ettari) sulla Riviera dei Cedri tra Tortora e Diamante. Nel disegno l'area dei cerchi è proporzionale agli ettari."}
+      - {titolo: "Insetti e acari: i mesi", testo: "Il ragnetto rosso (Tetranychus) nel 2024 ha infestato gli agrumeti da inizio giugno a settembre, con danni importanti al raccolto; nel 2025, con caldo secco, è esploso da fine luglio ad agosto e settembre. Il ragno rosso (Panonychus) nel 2024 è arrivato tardi, a fine ottobre e novembre. La minatrice serpentina parte con le prime larve di inizio giugno; per la mosca mediterranea le trappole attract and kill vanno messe da fine agosto. In chiaro, i periodi indicativi del corso dell'app."}
+      - {titolo: "Malattie e danni: quando e dove", testo: "Mal secco (Phoma tracheiphila): grave sul limone; i rami infetti si tolgono a luglio-agosto e si distruggono. Allupatura (Phytophthora): nel 2024 difficile da metà novembre per il clima, nel 2025 nessun problema. Antracnosi: sulle clementine della Piana di Sibari solo sulle foglie, non sui frutti. Macchia d'acqua: nel 2024 ha fatto perdere il 25-30% del prodotto in alcune aree, dopo piogge abbondanti e persistenti."}
+      - {titolo: "Dove pesa di più", testo: "Le clementine stanno soprattutto nel Cosentino (7.312 ettari); nella Piana di Sibari l'ARSAC segnala l'antracnosi sulle foglie. Nel Reggino ci sono più arance (5.451 ettari) e il bergamotto. L'aleurodide spinoso è segnalato quasi ovunque; il decreto dirigenziale 10918, pubblicato il 25 luglio 2025, fissa misure di contenimento a Benestare, Bovalino, Gioia Tauro, Rizziconi, Gizzeria, Rende e Corigliano Rossano: niente commercio di piante infette e potature distrutte sul posto."}
+      - {titolo: "Prima si guarda, poi si conta", testo: "L'ARSAC indica campionamenti visivi in campo e intervento solo al superamento della soglia. Per il ragnetto rosso (Tetranychus): 10% di foglie infestate da forme mobili e 2% di frutti infestati. Per il ragno rosso (Panonychus): 30% di foglie infestate o 3 acari per foglia. Sotto soglia non si tratta: si continua a guardare."}
+      - {titolo: "Cosa si usa e cosa dice l'etichetta", testo: "Per mal secco, allupatura e antracnosi l'ARSAC cita i prodotti a base di rame; per l'allupatura anche metalaxil e fosfonato di potassio; tra gli acaricidi piridaben ed exitiazox. Gowan ha in etichetta sugli agrumi: rame (Airone, Grifon, Cuproram, Bussola, Iperion, Basiram), Cuneb (fosfonato), Kasko Met (metalaxil), Sanmite (piridaben), Tenor (exitiazox) e Forza (lambda-cialotrina). Mormino: Cuprizol, Cuthiol, Liquizol e zolfi con dosi per gli agrumi; per ferro e magnesio, AIFAR e Mormino. Dosi, epoche e intervalli: solo etichetta e Disciplinare."}
+    semplice:
+      - "Nell'agrumeto calabrese l'estate è degli acari e delle cocciniglie, l'autunno dei frutti (mosca, macchia d'acqua, allupatura) e tutto l'anno vale la regola: prima si guarda, poi si conta, poi si decide."
+      - "Il rame è lo scudo contro mal secco, allupatura e antracnosi; piridaben ed exitiazox sono due modi diversi di fermare i ragnetti; ogni prodotto ha le sue colture in etichetta."
+    ricorda:
+      - "Ragnetto rosso: soglia 10% di foglie con forme mobili e 2% di frutti; ragno rosso: 30% di foglie o 3 acari per foglia."
+      - "Mal secco: si tolgono i rami infetti a luglio-agosto e si disinfettano gli attrezzi; il limone è il più colpito."
+      - "Aleurodide spinoso: nei comuni delle aree demarcate valgono le misure del decreto 10918."
+      - "Allupatura: terreno inerbito e rame solo sulla parte bassa della chioma, non su tutta la pianta."
+    attenzione:
+      - "I periodi pieni nel disegno sono quelli del bilancio ARSAC 2024-2025; quelli chiari (afidi, cocciniglie giovani) sono indicativi, dal corso dell'app: guarda la fase della pianta, non solo il calendario."
+      - "Tristeza degli agrumi: i monitoraggi 2024-2025 non hanno trovato Toxoptera citricidus; i sintomi sospetti si segnalano subito al Servizio fitosanitario regionale."
+      - "Un prodotto con l'impiego in etichetta non è per forza quello giusto per quella soglia: confronta sempre coltura, avversità, dose e numero di trattamenti con l'etichetta."
+    verifica:
+      - domanda: "Qual è la soglia che l'ARSAC indica per il ragno rosso degli agrumi (Panonychus)?"
+        opzioni: ["30% di foglie infestate o 3 acari per foglia", "10% di foglie con forme mobili e 2% di frutti", "Qualsiasi acaro sulla foglia"]
+        giusta: 0
+        perche: "Il bilancio ARSAC distingue le due specie: 10% di foglie e 2% di frutti per Tetranychus, 30% di foglie o 3 acari per foglia per Panonychus."
+      - domanda: "Quando si tolgono i rami infetti dal mal secco del limone?"
+        opzioni: ["A luglio-agosto, e si distruggono", "A novembre, subito dopo il raccolto", "Mai: si lasciano sulla pianta"]
+        giusta: 0
+        perche: "L'ARSAC indica di rimuovere i rami infetti nel periodo estivo (luglio-agosto) e distruggerli, disinfettando gli attrezzi."
+      - domanda: "Che cosa vale nei comuni delle aree demarcate per l'aleurodide spinoso?"
+        opzioni: ["Il materiale di potatura infestato si distrugge sul posto", "Si possono vendere le piante infette", "Non vale nessuna regola"]
+        giusta: 0
+        perche: "Il decreto dirigenziale 10918 vieta di commercializzare piante e prodotti infetti e obbliga a distruggere in loco il materiale di potatura infestato."
+      - domanda: "Dove l'ARSAC colloca i 65 ettari di cedro calabrese?"
+        opzioni: ["Sulla Riviera dei Cedri, tra Tortora e Diamante", "Nella Piana di Sibari", "Sulla costa ionica reggina"]
+        giusta: 0
+        perche: "Il bilancio ARSAC colloca il cedro sulla costa tirrenica cosentina, tra Tortora e Diamante."
+    fonti:
+      - {titolo: "ARSAC, Bilancio fitosanitario degli agrumi in Calabria 2024-2025 (4 dicembre 2025): superfici, ragnetti con soglie, minatrice, mosca, aleurodide spinoso e decreto 10918, mal secco, allupatura, antracnosi, macchia d'acqua", url: "https://www.arsacweb.it/wp-content/uploads/2025/12/Agrumi-Bilancio-fitosanitario-CALABRIA-2024-2025-_arsac.pdf"}
+      - {titolo: "Corso dell'app: L'anno nell'agrumeto; Carenze (periodi indicativi di afidi e cocciniglie, carenze di ferro, manganese, zinco e magnesio)", url: "https://github.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze/blob/claude/gracious-noether-kz4in8/configs/corsi.yaml"}
+      - {titolo: "Etichette dei prodotti (impieghi su agrumi riportati nelle schede dei prodotti)", url: "https://gowanitalia.it/"}
+      - {titolo: "Catalogo Mormino (prodotti con dosi per gli agrumi)", url: "https://www.mormino.it/catalogo/"}
+      - {titolo: "Catalogo AIFAR (concimi per le carenze)", url: "https://www.aifar.it/shop/"}
+    numeri_fonti:
+      - "Agrumi 2024-2025 (ARSAC): totale 29.832 ha; arance 11.318 ha; clementine 10.064 ha; limoni 1.467 ha; mandarini 1.394 ha; bergamotto 1500 ha (scritto anche 1.500); cedro 65 ha; clementine in provincia di Cosenza 7.311,66 ha (arrotondati a 7.312); arance in provincia di Reggio Calabria 5.450,98 ha (arrotondati a 5.451)"
+      - "Anni dei bilanci: 2024 e 2025; Tetranychus: infestazioni dai primi di giugno a settembre 2024, da fine luglio con esplosione in agosto-settembre 2025; Panonychus: tardive, fine ottobre-novembre 2024; minatrice serpentina: prime larve dai primi di giugno; mosca: attract and kill da fine agosto"
+      - "Allupatura: 2024 difficile da metà novembre, 2025 nessun problema; macchia d'acqua delle clementine: nel 2024 perdite dal 25 al 30% in alcune aree"
+      - "Soglie: Tetranychus urticae 10% di foglie infestate da forme mobili e 2% di frutti infestati; Panonychus citri 30% di foglie infestate o 3 acari per foglia"
+      - "Decreto dirigenziale 10918, pubblicato il 25 luglio 2025; comuni delle aree demarcate: Benestare, Bovalino, Gioia Tauro, Rizziconi, Gizzeria, Rende, Corigliano Rossano (sette comuni)"
+      - "Mal secco: rimuovere i rami infetti nel periodo estivo (luglio-agosto); bilanci ARSAC 2024-2025 per la tristeza"
+      - "Etichette Gowan e schede Mormino: l'elenco dei prodotti si ricava dagli impieghi su agrumi (app/data/difesa.json) e dalle dosi per il gruppo AGRUMI delle schede Mormino"
