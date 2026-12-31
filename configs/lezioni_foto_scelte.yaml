@@ -1,0 +1,211 @@
+anno_frutteto:
+  all_carpocapsa:
+  - 724217450
+  all_frutticini:
+  - 291482915
+  all_oidio:
+  - 280981210
+  dop_minatrici:
+  - 691478573
+  gem_bolla:
+  - 383016166
+  gem_colpo:
+  - 292805347
+  gem_pesco:
+  - 633665227
+  gem_ticchiolatura:
+  - 653796888
+  mat_cimice:
+  - 24261800
+  mat_frutti:
+  - 219220491
+  mat_monilia:
+  - 1665349
+  mat_suzukii:
+  - 403795411
+  ris_bianca:
+  - 477803332
+  ris_frutteto:
+  - 107547054
+  ris_sanjose:
+  - 151996738
+anno_vite:
+  chi_cicalina:
+  - 377862503
+  chi_grappolo:
+  - 211983401
+  chi_oidio:
+  - 713828391
+  fio_fiori:
+  - 137057341
+  ger_oidio:
+  - 393418909
+  ger_peronospora:
+  - 209402152
+  ger_vite:
+  - 38281350
+  mat_botrite:
+  - 459162635
+  mat_vite:
+  - 197483971
+  pia_erinosi:
+  - 646317875
+  pia_vite:
+  - 492894085
+  ris_vite:
+  - 114327339
+cal_agrumi:
+  acc_aleurodide:
+  - 424723295
+  acc_cotonello:
+  - 724433827
+  acc_frutti:
+  - 77663264
+  acc_ragnetto:
+  - 123860030
+  cer_adulto:
+  - 462548439
+  cer_larva:
+  - 448619255
+  fio_api:
+  - 363252375
+  fio_fiori:
+  - 124228979
+  ger_afidi:
+  - 489315516
+  ger_agrumi:
+  - 621378687
+  ger_minatrice:
+  - 115672364
+  inv_agrumi:
+  - 255671813
+  inv_rossa:
+  - 5892668
+  inva_frutti:
+  - 243500878
+  inva_mosca:
+  - 231187769
+  inva_muffa:
+  - 608377990
+  min_adulto:
+  - 327800041
+  min_danno:
+  - 85041846
+  min_larva:
+  - 250068296
+cal_olivo:
+  acc_mosca:
+  - 403733174
+  acc_olivo:
+  - 317917293
+  acc_saissetia:
+  - 691658219
+  coc_adulta:
+  - 516271214
+  coc_neanide:
+  - 591495733
+  fio_allegagione:
+  - 135689237
+  fio_fiori:
+  - 5417935
+  inv_olivo:
+  - 6342108
+  inv_pavone:
+  - 609809050
+  inv_rogna:
+  - 613928150
+  inv_saissetia:
+  - 496244728
+  mosca_adulto:
+  - 702666859
+  mosca_larva:
+  - 461232922
+  rac_mosca:
+  - 455104870
+  rac_olivo:
+  - 766481006
+  rac_pavone:
+  - 235231746
+  rip_mignole:
+  - 32081721
+  rip_olivo:
+  - 495387387
+  rip_pavone:
+  - 277143581
+  spu_adulto:
+  - 536575861
+  spu_ninfa:
+  - 122313770
+  tig_adulto:
+  - 742814029
+  tig_larva:
+  - 437937274
+cal_pomodoro:
+  fin_aleurodidi:
+  - 56798904
+  fin_botrite:
+  - 367075590
+  fin_pianta:
+  - 325519733
+  fio_fiori:
+  - 747440508
+  fio_peronospora:
+  - 32036730
+  hel_adulto:
+  - 5078015
+  hel_danno:
+  - 321596426
+  hel_larva:
+  - 747073186
+  hel_pupa:
+  - 571942562
+  ing_alternaria:
+  - 135500016
+  ing_frutti:
+  - 215433619
+  ing_ragnetto:
+  - 579693641
+  sem_piantina:
+  - 226759421
+  tra_pianta:
+  - 520781106
+  tra_tuta:
+  - 8596454
+  tut_adulto:
+  - 76496082
+  tut_larva:
+  - 219878363
+  tut_pupa:
+  - 44517064
+nematodi:
+  nem_galle:
+  - 105283801
+  nem_galle2:
+  - 295330098
+utili:
+  api_fiore:
+  - 78013506
+  cocc_adulto:
+  - 472365237
+  cocc_larva:
+  - 39146654
+  cocc_pupa:
+  - 107976532
+  cocc_uova:
+  - 197537546
+  cri_adulto:
+  - 513349798
+  cri_larva:
+  - 132103606
+  cri_uova:
+  - 180414136
+  fit_acaro:
+  - 340905460
+  par_adulto:
+  - 487043654
+  par_mummie:
+  - 115356540
+  sir_adulto:
+  - 96011721
+  sir_larva:
+  - 488059896

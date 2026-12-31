@@ -24,9 +24,38 @@ vettoriali, non video) e, se il telefono ha una voce italiana, possono essere le
 
 Ogni lezione ha da 4 a 6 passi. Per ogni passo: un disegno che cambia (e si anima), un titolo e un testo breve. In più:
 «In parole semplici», «Da ricordare», «Attenzione», tutti i passi scritti (per chi non vuole l'animazione), i prodotti che
-lavorano così, le parole utili (glossario), 2 domande di verifica con la spiegazione della risposta giusta, le fonti.
+lavorano così, le foto reali di campo (vedi sotto), le parole utili (glossario), 2 domande di verifica con la spiegazione della risposta giusta, le fonti.
 I comandi sono ‹ ▶ › (indietro, avvia/pausa, avanti), i puntini dei passi e la tastiera (frecce). Con
 «riduci animazioni» attivo nel telefono le animazioni si fermano e si vedono i disegni finali di ogni passo.
+
+## Foto reali di campo
+
+Ogni lezione ha, dopo «Attenzione», la sezione **Foto reali di campo**: foto vere, scattate in campo da altre persone, con autore e
+licenza sotto ognuna (e, quando ci sono, mese e luogo dello scatto); toccando una foto si ingrandisce. Sono esempi per riconoscere, non diagnosi.
+Le foto vengono da due fonti:
+
+- **Foto di esempio dai corsi** (`configs/lezioni_foto_esempi.yaml`): per ogni lezione le classi dei corsi (specie, malattie, carenze)
+  di cui parla. `scripts/lezioni.py` prende da `app/data/corsi.json` una foto per stadio dell'insetto (uova, larva, ninfa, pupa,
+  adulto, colonia, danno) o per organo della pianta (foglia, fiore, frutto, ramo, tronco), prima quelle di iNaturalist; non usa mai le
+  foto di IP102 («solo per uso accademico») né quelle senza credito. Le foto stanno in `app/quiz/`, già nel sito. Per le foto di iNaturalist lo stadio è quello scritto da chi ha fatto
+  l'osservazione (annotazione «fase di vita»).
+- **Foto nuove per fase della coltura e per stadio** (`configs/lezioni_foto_piano.yaml`, `scripts/lezioni_foto.py`) per le lezioni sulla
+  Calabria, «L'anno nell'oliveto, nell'agrumeto, nel vigneto, nell'orto e nel frutteto» e gli insetti utili: un «posto» è una foto che manca
+  (specie, stadio o fenologia, mesi, etichetta). `cerca` chiede a iNaturalist (API pubblica, senza chiavi) le osservazioni «research grade» con foto CC0, CC BY o CC BY-NC,
+  prima della Calabria, poi dell'Italia, poi del mondo, con il filtro sullo stadio (annotazione «fase di vita»), sulla fenologia (boccio, fiore, frutto) e sui mesi;
+  `fogli` fa i fogli di controllo e **ogni foto si guarda a vista** prima di scegliere (`scegli`); `scarica` salva `app/foto_lezioni/*.webp`
+  (lato lungo 600 px, 20-30 KB l'una) e scrive `configs/lezioni_foto.json` (autore, licenza, osservazione, mese, luogo), che `scripts/lezioni.py` unisce alle lezioni.
+  Su una macchina nuova `scarica` riscarica le foto che mancano. Una galleria può rimandare a quella di un'altra lezione (`da: lezione/galleria`: «L'anno nell'oliveto» usa le foto della lezione
+  sull'olivo in Calabria, e così per agrumi e orto). Un posto con `qualita: any` (osservazioni non ancora confermate dalla comunità, solo per sintomi) va dichiarato nella nota della galleria.
+  Non si lancia più di una `scarica` per volta: tutte scrivono `configs/lezioni_foto.json`.
+  Oggi: 102 foto nuove (2,6 MB, circa 25 KB l'una) per olivo, agrumi, pomodoro, vite, frutteto, insetti utili e nematodi.
+
+Regole: nessuna foto senza autore e licenza; le foto **non entrano in «Invia al cliente»** (molte sono CC BY-NC, uso non commerciale: le schede, il PDF e il video usano solo i
+disegni e i testi); se per uno stadio non c'è una foto aperta verificata (per esempio uova e pupa della mosca dell'olivo, uova della tuta) lo stadio manca e la nota della galleria lo dice; se non ce n'è
+nessuna per un'intera lezione (la gommosi del colletto degli agrumi: né su iNaturalist né nelle raccolte che usiamo) la pagina lo scrive con la nota della lezione
+(`nota` in `configs/lezioni_foto_piano.yaml`) e `tests/test_lezioni.py` ammette solo questo caso (`SENZA_FOTO`); i crediti nominano sempre la licenza (le foto CC0 di iNaturalist, che non hanno un autore, dicono «CC0»);
+le foto nuove stanno in `app/foto_lezioni/` e non in `app/quiz/` (che `scripts/build_web.py` ripulisce), nessun file inutilizzato, tetto di peso nei test
+(il sito su GitHub Pages non può superare 1 GB); il service worker le tiene nella copia del telefono man mano che si vedono.
 
 ## Da dove vengono i dati
 
@@ -152,7 +181,7 @@ Prova nel browser (disegno vero, PDF e video): `NODE_PATH=$(npm root -g) node sc
 
 `tests/test_lezioni.py` controlla: dati aggiornati rispetto alle fonti, testi e domande, fonti aperte, ogni prodotto del
 catalogo con almeno una lezione, passi delle scene uguali a quelli dei testi, ogni passo che cambia il disegno, classi dei
-disegni definite nel CSS, numeri delle lezioni sul rame, sui principi attivi e sui nutrienti (dai dati dei prodotti o da `numeri_fonti`), numeri e prodotti delle lezioni sulla Calabria (da `numeri_fonti`; dagli impieghi in etichetta e dalle schede), colore e icona di ogni gruppo, prima lezione di ogni prodotto rameico, tema scuro e animazioni ridotte, ricerca (anche per codice), pagine HTML e collegamenti con
+disegni definite nel CSS, foto di campo in ogni lezione (file, autore, licenza, nessun file inutilizzato, peso massimo, assenza dalle schede per i clienti), numeri delle lezioni sul rame, sui principi attivi e sui nutrienti (dai dati dei prodotti o da `numeri_fonti`), numeri e prodotti delle lezioni sulla Calabria (da `numeri_fonti`; dagli impieghi in etichetta e dalle schede), colore e icona di ogni gruppo, prima lezione di ogni prodotto rameico, tema scuro e animazioni ridotte, ricerca (anche per codice), pagine HTML e collegamenti con
 Corsi (capitoli e schede), Diagnosi, Difesa e `sw.js`; `tests/test_condividi.py` le schede per i clienti (frase di legge su ogni scheda, testo senza tagli, PDF, diciture vietate, file registrati). In più, a mano, si può guardare ogni passo di ogni scena in Chromium (chiaro e scuro) e controllare
 che nessun testo esca dal disegno o si sovrapponga a un altro.
 

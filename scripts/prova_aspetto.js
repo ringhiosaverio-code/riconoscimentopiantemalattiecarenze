@@ -103,6 +103,18 @@ const vai = async (p, t) => { const g = GRUPPO[t]; if (g && await p.$eval('#sub-
   ok(await p.$eval('#co-salta', e => e.hidden), 'dentro una lezione i salti rapidi non ci sono');
   await p.click('#lz-back'); await p.waitForTimeout(200);
   ok(await p.$eval('#co-salta', e => !e.hidden), 'tornando all\'elenco i salti rapidi ricompaiono');
+  // foto reali di campo: in una lezione con le foto (l'olivo in Calabria) ognuna ha il credito, si carica e si apre grande
+  await p.evaluate(() => document.querySelectorAll('#lz-gruppi details').forEach(d => { d.open = true; }));
+  await p.click('#co-schemi .lz-item[data-lz="cal_olivo"]'); await p.waitForSelector('#lz-anim svg');
+  await p.evaluate(() => { document.querySelectorAll('details.lz-foto').forEach(d => { d.open = true; }); document.querySelectorAll('.lz-fig img').forEach(i => { i.loading = 'eager'; }); });
+  await p.waitForTimeout(1200);
+  ok(await p.$$eval('.lz-fig', f => f.length >= 20 && f.every(x => { const c = x.querySelector('figcaption .cr'); return c && c.textContent.trim().length > 5; })), 'lezione con foto di campo: ogni foto ha il credito');
+  ok(await p.$$eval('.lz-fig img', ims => ims.every(i => i.complete && i.naturalWidth > 0)), 'le foto di campo si caricano tutte');
+  await p.click('.lz-fig img >> nth=0'); await p.waitForSelector('.lz-zoom');
+  ok(await p.$eval('.lz-zoom img', i => i.naturalWidth > 0), 'toccando una foto si apre grande');
+  await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+  ok(!(await p.$('.lz-zoom')), 'Esc chiude la foto ingrandita');
+  await p.click('#lz-back'); await p.waitForTimeout(200);
   ok(p.err.length === 0, 'nessun errore nella pagina' + (p.err.length ? ': ' + p.err.join(' | ') : ''));
   await p.context().close();
 

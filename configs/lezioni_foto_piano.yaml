@@ -1,0 +1,236 @@
+# Piano delle foto reali di campo per le video-lezioni (scripts/lezioni_foto.py).
+# Per ogni lezione: gallerie, e in ogni galleria i «posti». Un posto è una foto che manca:
+#   id        nome breve del posto (serve a scegliere e a ritrovare la foto)
+#   taxon     nome scientifico su iNaturalist (la specie, il genere o la malattia)
+#   stadio    uova | larva | ninfa | pupa | adulto  (annotazione «fase di vita» di iNaturalist)
+#   feno      boccio | fiore | frutto               (annotazione «fenologia» di iNaturalist, per le piante)
+#   mesi      mesi dello scatto (1-12): la foto è di quella stagione
+#   cerca     parola in più da cercare nelle note dell'osservazione (es. olive)
+#   qualita   research (default: identificazione confermata dalla comunità) | any (per i sintomi, che non sono organismi)
+#   gruppo    titoletto sotto cui la foto compare nella galleria (la fase della coltura)
+#   etichetta cosa mostra la foto (scritta dopo averla vista)
+# Le fasi della coltura hanno i nomi dei corsi dell'app («L'anno nell'oliveto», «nell'agrumeto», «nell'orto»).
+# Per quello che le foto dicono: solo osservazioni verificate dalla comunità di iNaturalist e viste a una a una.
+
+cal_olivo:
+  gallerie:
+    - id: fasi
+      titolo: "L'oliveto fase per fase: cosa si vede"
+      tipo: fasi
+      nota: "Le cinque fasi sono quelle del corso «L'anno nell'oliveto». Sotto ogni foto c'è il mese in cui è stata scattata."
+      posti:
+        - {id: inv_olivo, gruppo: "Inverno", taxon: Olea europaea, mesi: [1, 2], etichetta: "Olivo a riposo"}
+        - {id: inv_pavone, gruppo: "Inverno", taxon: Venturia oleaginea, mesi: [12, 1, 2, 3], etichetta: "Occhio di pavone sulle foglie"}
+        - {id: inv_rogna, gruppo: "Inverno", taxon: Pseudomonas savastanoi, etichetta: "Rogna: tumori sul ramo"}
+        - {id: inv_saissetia, gruppo: "Inverno", taxon: Saissetia oleae, stadio: adulto, etichetta: "Cocciniglia mezzo grano di pepe sul rametto"}
+        - {id: rip_olivo, gruppo: "Ripresa vegetativa e mignolatura (marzo-aprile)", taxon: Olea europaea, mesi: [3, 4], etichetta: "Olivo: ripresa dei germogli"}
+        - {id: rip_mignole, gruppo: "Ripresa vegetativa e mignolatura (marzo-aprile)", taxon: Olea europaea, feno: boccio, etichetta: "Mignole prima della fioritura"}
+        - {id: rip_pavone, gruppo: "Ripresa vegetativa e mignolatura (marzo-aprile)", taxon: Venturia oleaginea, mesi: [3, 4, 5], etichetta: "Occhio di pavone con le piogge di primavera"}
+        - {id: fio_fiori, gruppo: "Fioritura e allegagione (maggio-giugno)", taxon: Olea europaea, feno: fiore, mesi: [5, 6], etichetta: "Olivo in fiore"}
+        - {id: fio_allegagione, gruppo: "Fioritura e allegagione (maggio-giugno)", taxon: Olea europaea, feno: frutto, mesi: [6], etichetta: "Frutticini appena allegati"}
+        - {id: acc_olivo, gruppo: "Indurimento del nocciolo e accrescimento (luglio-settembre)", taxon: Olea europaea, feno: frutto, mesi: [7, 8, 9], etichetta: "Drupe verdi in accrescimento"}
+        - {id: acc_mosca, gruppo: "Indurimento del nocciolo e accrescimento (luglio-settembre)", taxon: Bactrocera oleae, mesi: [7, 8, 9], etichetta: "Mosca dell'olivo d'estate"}
+        - {id: acc_saissetia, gruppo: "Indurimento del nocciolo e accrescimento (luglio-settembre)", taxon: Saissetia oleae, stadio: ninfa, mesi: [6, 7, 8, 9], etichetta: "Cocciniglia: giovani neanidi"}
+        - {id: rac_olivo, gruppo: "Invaiatura e raccolta (ottobre-dicembre)", taxon: Olea europaea, feno: frutto, mesi: [10, 11, 12], etichetta: "Drupe in invaiatura e mature"}
+        - {id: rac_mosca, gruppo: "Invaiatura e raccolta (ottobre-dicembre)", taxon: Bactrocera oleae, stadio: larva, mesi: [10, 11, 12], etichetta: "Mosca: larva nella polpa"}
+        - {id: rac_pavone, gruppo: "Invaiatura e raccolta (ottobre-dicembre)", taxon: Venturia oleaginea, mesi: [10, 11], etichetta: "Occhio di pavone d'autunno"}
+    - id: mosca
+      titolo: "Mosca dell'olivo, stadio per stadio"
+      tipo: stadi
+      nota: "Per le uova e per la pupa non ci sono foto aperte verificate su iNaturalist: qui ci sono gli stadi che si trovano."
+      posti:
+        - {id: mosca_larva, taxon: Bactrocera oleae, stadio: larva, etichetta: "Larva"}
+        - {id: mosca_adulto, taxon: Bactrocera oleae, stadio: adulto, etichetta: "Adulto"}
+    - id: tignola
+      titolo: "Tignola dell'olivo, stadio per stadio"
+      tipo: stadi
+      nota: "Per le uova e per la pupa non ci sono foto aperte verificate su iNaturalist: qui ci sono gli stadi che si trovano."
+      posti:
+        - {id: tig_larva, taxon: Prays oleae, stadio: larva, etichetta: "Larva"}
+        - {id: tig_adulto, taxon: Prays oleae, stadio: adulto, etichetta: "Adulto"}
+    - id: cocciniglia
+      titolo: "Cocciniglia mezzo grano di pepe, stadio per stadio"
+      tipo: stadi
+      posti:
+        - {id: coc_neanide, taxon: Saissetia oleae, stadio: ninfa, etichetta: "Neanide"}
+        - {id: coc_adulta, taxon: Saissetia oleae, stadio: adulto, etichetta: "Adulta"}
+    - id: sputacchina
+      titolo: "Sputacchina, vettore della Xylella, stadio per stadio"
+      tipo: stadi
+      posti:
+        - {id: spu_ninfa, taxon: Philaenus spumarius, stadio: ninfa, etichetta: "Ninfa nella schiuma"}
+        - {id: spu_adulto, taxon: Philaenus spumarius, stadio: adulto, etichetta: "Adulto"}
+
+anno_olivo:
+  gallerie:
+    - {da: cal_olivo/fasi}
+
+cal_agrumi:
+  gallerie:
+    - id: fasi
+      titolo: "L'agrumeto fase per fase: cosa si vede"
+      tipo: fasi
+      nota: "Le cinque fasi sono quelle del corso «L'anno nell'agrumeto». Sotto ogni foto ci sono il mese e il luogo dello scatto."
+      posti:
+        - {id: inv_agrumi, gruppo: "Inverno: riposo relativo e raccolta", taxon: Citrus aurantium, feno: frutto, mesi: [12, 1, 2], etichetta: "Agrumi in inverno: frutti da raccogliere"}
+        - {id: inv_rossa, gruppo: "Inverno: riposo relativo e raccolta", taxon: Aonidiella aurantii, stadio: adulto, etichetta: "Cocciniglia rossa forte"}
+        - {id: ger_agrumi, gruppo: "Germogliamento di primavera", taxon: Citrus limon, mesi: [3, 4], etichetta: "Agrumeto a marzo-aprile: nuovi germogli"}
+        - {id: ger_afidi, gruppo: "Germogliamento di primavera", taxon: Aphis spiraecola, mesi: [3, 4, 5], etichetta: "Afidi sui germogli teneri"}
+        - {id: ger_minatrice, gruppo: "Germogliamento di primavera", taxon: Phyllocnistis citrella, mesi: [3, 4, 5, 6], etichetta: "Minatrice serpentina: mine sulle foglie giovani"}
+        - {id: fio_fiori, gruppo: "Fioritura: attenzione alle api", taxon: Citrus aurantium, feno: fiore, mesi: [4, 5], etichetta: "Zagara: agrumi in fiore"}
+        - {id: fio_api, gruppo: "Fioritura: attenzione alle api", taxon: Apis mellifera, cerca: citrus, mesi: [4, 5], etichetta: "Api sulla zagara"}
+        - {id: acc_frutti, gruppo: "Allegagione e accrescimento", taxon: Citrus aurantium, feno: frutto, mesi: [6, 7, 8], etichetta: "Frutticini in accrescimento"}
+        - {id: acc_ragnetto, gruppo: "Allegagione e accrescimento", taxon: Panonychus citri, etichetta: "Ragno rosso degli agrumi"}
+        - {id: acc_aleurodide, gruppo: "Allegagione e accrescimento", taxon: Aleurocanthus spiniferus, mesi: [6, 7, 8, 9], etichetta: "Aleurodide spinoso sotto le foglie"}
+        - {id: acc_cotonello, gruppo: "Allegagione e accrescimento", taxon: Planococcus citri, mesi: [6, 7, 8], etichetta: "Cotonello"}
+        - {id: inva_frutti, gruppo: "Invaiatura e maturazione", taxon: Citrus aurantium, feno: frutto, mesi: [10, 11, 12], etichetta: "Frutti in invaiatura e maturi"}
+        - {id: inva_mosca, gruppo: "Invaiatura e maturazione", taxon: Ceratitis capitata, mesi: [9, 10, 11], etichetta: "Mosca della frutta"}
+        - {id: inva_muffa, gruppo: "Invaiatura e maturazione", taxon: Penicillium digitatum, etichetta: "Muffa verde sui frutti"}
+    - id: minatrice
+      titolo: "Minatrice serpentina degli agrumi, stadio per stadio"
+      tipo: stadi
+      posti:
+        - {id: min_larva, taxon: Phyllocnistis citrella, stadio: larva, etichetta: "Larva dentro la mina"}
+        - {id: min_adulto, taxon: Phyllocnistis citrella, stadio: adulto, etichetta: "Adulto"}
+        - {id: min_danno, taxon: Phyllocnistis citrella, mesi: [7, 8, 9, 10], etichetta: "Danno: mine e foglie arricciate"}
+    - id: mosca
+      titolo: "Mosca mediterranea della frutta sugli agrumi: larva e adulto"
+      tipo: stadi
+      nota: "Per le uova e per la pupa non ci sono foto aperte verificate su iNaturalist: qui ci sono gli stadi che si trovano."
+      posti:
+        - {id: cer_larva, taxon: Ceratitis capitata, stadio: larva, etichetta: "Larva nella polpa"}
+        - {id: cer_adulto, taxon: Ceratitis capitata, stadio: adulto, etichetta: "Adulto"}
+
+anno_agrumi:
+  gallerie:
+    - {da: cal_agrumi/fasi}
+
+cal_pomodoro:
+  gallerie:
+    - id: fasi
+      titolo: "Il pomodoro fase per fase: cosa si vede"
+      tipo: fasi
+      nota: "Le cinque fasi sono quelle del corso «L'anno nell'orto», con il pomodoro come esempio. Sotto ogni foto ci sono il mese e il luogo dello scatto."
+      posti:
+        - {id: sem_piantina, gruppo: "Semenzaio e piantina", taxon: Solanum lycopersicum, cerca: seedling, etichetta: "Piantine di pomodoro"}
+        - {id: tra_pianta, gruppo: "Trapianto e accrescimento", taxon: Solanum lycopersicum, mesi: [5, 6], etichetta: "Dopo il trapianto: la pianta cresce"}
+        - {id: tra_tuta, gruppo: "Trapianto e accrescimento", taxon: Phthorimaea absoluta, stadio: larva, etichetta: "Tuta absoluta: larva e mine"}
+        - {id: fio_fiori, gruppo: "Fioritura e allegagione", taxon: Solanum lycopersicum, feno: fiore, etichetta: "Pomodoro in fiore"}
+        - {id: fio_peronospora, gruppo: "Fioritura e allegagione", taxon: Phytophthora infestans, mesi: [6, 7, 8], etichetta: "Peronospora: macchie su foglie e steli"}
+        - {id: ing_frutti, gruppo: "Ingrossamento e maturazione dei frutti", taxon: Solanum lycopersicum, feno: frutto, mesi: [7, 8], etichetta: "Frutti in ingrossamento e maturazione"}
+        - {id: ing_alternaria, gruppo: "Ingrossamento e maturazione dei frutti", taxon: Alternaria solani, etichetta: "Alternaria: macchie con anelli"}
+        - {id: ing_ragnetto, gruppo: "Ingrossamento e maturazione dei frutti", taxon: Tetranychus urticae, cerca: tomato, etichetta: "Ragnetto rosso con il caldo secco"}
+        - {id: fin_pianta, gruppo: "Fine ciclo e serre d'inverno", taxon: Solanum lycopersicum, mesi: [9, 10], etichetta: "Fine ciclo: piante vecchie"}
+        - {id: fin_botrite, gruppo: "Fine ciclo e serre d'inverno", taxon: Botrytis cinerea, cerca: tomato, etichetta: "Muffa grigia a fine ciclo"}
+        - {id: fin_aleurodidi, gruppo: "Fine ciclo e serre d'inverno", taxon: Trialeurodes vaporariorum, etichetta: "Aleurodidi sotto le foglie"}
+    - id: tuta
+      titolo: "Tuta absoluta: larva, pupa e adulto"
+      tipo: stadi
+      nota: "Per le uova e per le mine nei frutti non ci sono foto aperte verificate su iNaturalist: qui ci sono gli stadi che si trovano."
+      posti:
+        - {id: tut_larva, taxon: Phthorimaea absoluta, stadio: larva, etichetta: "Larva"}
+        - {id: tut_pupa, taxon: Phthorimaea absoluta, stadio: pupa, etichetta: "Pupa"}
+        - {id: tut_adulto, taxon: Phthorimaea absoluta, stadio: adulto, etichetta: "Adulto"}
+    - id: helicoverpa
+      titolo: "Helicoverpa armigera: larva, pupa, adulto e danno"
+      tipo: stadi
+      nota: "Per le uova non ci sono foto aperte verificate su iNaturalist: qui ci sono gli stadi che si trovano."
+      posti:
+        - {id: hel_larva, taxon: Helicoverpa armigera, stadio: larva, etichetta: "Larva"}
+        - {id: hel_pupa, taxon: Helicoverpa armigera, stadio: pupa, etichetta: "Pupa"}
+        - {id: hel_adulto, taxon: Helicoverpa armigera, stadio: adulto, etichetta: "Adulto"}
+        - {id: hel_danno, taxon: Helicoverpa armigera, cerca: tomato, etichetta: "Danno sul frutto"}
+
+anno_orticole:
+  gallerie:
+    - {da: cal_pomodoro/fasi}
+
+anno_vite:
+  gallerie:
+    - id: fasi
+      titolo: "Il vigneto fase per fase: cosa si vede"
+      tipo: fasi
+      nota: "Le fasi sono quelle della lezione «L'anno nel vigneto». Sotto ogni foto ci sono il mese e il luogo dello scatto."
+      posti:
+        - {id: pia_vite, gruppo: "Pianto e germogliamento", taxon: Vitis vinifera, mesi: [3, 4], etichetta: "Gemme che si aprono e primi germogli"}
+        - {id: pia_erinosi, gruppo: "Pianto e germogliamento", taxon: Colomerus vitis, etichetta: "Erinosi: bolle e feltro sulle prime foglie"}
+        - {id: ger_vite, gruppo: "Germogli di 10-30 cm", taxon: Vitis vinifera, mesi: [4, 5], etichetta: "Germogli che crescono e grappolini visibili"}
+        - {id: ger_peronospora, gruppo: "Germogli di 10-30 cm", taxon: Plasmopara viticola, mesi: [4, 5, 6], etichetta: "Peronospora: macchie d'olio"}
+        - {id: ger_oidio, gruppo: "Germogli di 10-30 cm", taxon: Erysiphe necator, mesi: [5, 6], etichetta: "Oidio sulle foglie"}
+        - {id: fio_fiori, gruppo: "Fioritura e allegagione", taxon: Vitis vinifera, feno: fiore, etichetta: "Vite in fiore"}
+        - {id: chi_grappolo, gruppo: "Chiusura del grappolo e invaiatura", taxon: Vitis vinifera, feno: frutto, mesi: [7], etichetta: "Grappoli che si chiudono e invaiano"}
+        - {id: chi_oidio, gruppo: "Chiusura del grappolo e invaiatura", taxon: Erysiphe necator, cerca: berries, etichetta: "Oidio sugli acini"}
+        - {id: chi_cicalina, gruppo: "Chiusura del grappolo e invaiatura", taxon: Empoasca vitis, etichetta: "Cicalina verde sulle foglie"}
+        - {id: mat_vite, gruppo: "Maturazione e vendemmia", taxon: Vitis vinifera, feno: frutto, mesi: [8, 9, 10], etichetta: "Uva matura"}
+        - {id: mat_botrite, gruppo: "Maturazione e vendemmia", taxon: Botrytis cinerea, cerca: grape, etichetta: "Muffa grigia sui grappoli"}
+        - {id: ris_vite, gruppo: "Riposo e potatura", taxon: Vitis vinifera, mesi: [12, 1, 2], etichetta: "Vite a riposo in inverno: legno nudo"}
+
+anno_frutteto:
+  gallerie:
+    - id: fasi
+      titolo: "Il frutteto fase per fase: cosa si vede"
+      tipo: fasi
+      nota: "Le fasi sono quelle della lezione «L'anno nel frutteto», con pesco, melo e ciliegio come esempi. Sotto ogni foto ci sono il mese e il luogo dello scatto."
+      posti:
+        - {id: ris_frutteto, gruppo: "Caduta delle foglie e riposo", taxon: Prunus persica, mesi: [12, 1, 2], etichetta: "Pesco a riposo: rami senza foglie"}
+        - {id: ris_sanjose, gruppo: "Caduta delle foglie e riposo", taxon: Diaspidiotus perniciosus, etichetta: "Cocciniglia di San José sui rami"}
+        - {id: ris_bianca, gruppo: "Caduta delle foglie e riposo", taxon: Pseudaulacaspis pentagona, etichetta: "Cocciniglia bianca del pesco"}
+        - {id: gem_pesco, gruppo: "Gemme e fioritura, febbraio-aprile", taxon: Prunus persica, feno: fiore, mesi: [2, 3, 4], etichetta: "Pesco in fiore"}
+        - {id: gem_bolla, gruppo: "Gemme e fioritura, febbraio-aprile", taxon: Taphrina deformans, etichetta: "Bolla del pesco: foglie arricciate"}
+        - {id: gem_ticchiolatura, gruppo: "Gemme e fioritura, febbraio-aprile", taxon: Venturia inaequalis, mesi: [4, 5], etichetta: "Ticchiolatura del melo"}
+        - {id: gem_colpo, gruppo: "Gemme e fioritura, febbraio-aprile", taxon: Erwinia amylovora, etichetta: "Colpo di fuoco: rametti a pastorale"}
+        - {id: all_frutticini, gruppo: "Allegagione e accrescimento", taxon: Malus domestica, feno: frutto, mesi: [5, 6], etichetta: "Frutticini di melo in accrescimento"}
+        - {id: all_carpocapsa, gruppo: "Allegagione e accrescimento", taxon: Cydia pomonella, stadio: larva, etichetta: "Carpocapsa: larva nel frutto"}
+        - {id: all_oidio, gruppo: "Allegagione e accrescimento", taxon: Podosphaera leucotricha, mesi: [5, 6], etichetta: "Oidio del melo"}
+        - {id: mat_frutti, gruppo: "Maturazione e raccolta", taxon: Prunus persica, feno: frutto, mesi: [6, 7, 8], etichetta: "Pesche mature"}
+        - {id: mat_suzukii, gruppo: "Maturazione e raccolta", taxon: Drosophila suzukii, etichetta: "Drosophila suzukii sui frutti rossi"}
+        - {id: mat_cimice, gruppo: "Maturazione e raccolta", taxon: Halyomorpha halys, mesi: [6, 7, 8, 9], etichetta: "Cimice asiatica"}
+        - {id: mat_monilia, gruppo: "Maturazione e raccolta", taxon: Monilinia fructicola, etichetta: "Monilia sui frutti"}
+        - {id: dop_minatrici, gruppo: "Dopo la raccolta", taxon: Leucoptera malifoliella, etichetta: "Minatrice fogliare"}
+
+utili:
+  gallerie:
+    - id: coccinelle
+      titolo: "Coccinella: da uovo ad adulta"
+      tipo: stadi
+      posti:
+        - {id: cocc_uova, taxon: Coccinella septempunctata, stadio: uova, etichetta: "Uova"}
+        - {id: cocc_larva, taxon: Coccinella septempunctata, stadio: larva, etichetta: "Larva: mangia gli afidi"}
+        - {id: cocc_pupa, taxon: Coccinella septempunctata, stadio: pupa, etichetta: "Pupa"}
+        - {id: cocc_adulto, taxon: Coccinella septempunctata, stadio: adulto, etichetta: "Adulta"}
+    - id: sirfidi
+      titolo: "Sirfidi e crisope"
+      tipo: stadi
+      posti:
+        - {id: sir_larva, taxon: Episyrphus balteatus, stadio: larva, etichetta: "Sirfide: larva tra gli afidi"}
+        - {id: sir_adulto, taxon: Episyrphus balteatus, stadio: adulto, etichetta: "Sirfide adulto: sembra una piccola vespa ma non punge"}
+        - {id: cri_uova, taxon: Chrysopidae, stadio: uova, etichetta: "Crisopa: uova su piccoli fili"}
+        - {id: cri_larva, taxon: Chrysopidae, stadio: larva, etichetta: "Crisopa: larva"}
+        - {id: cri_adulto, taxon: Chrysopidae, stadio: adulto, etichetta: "Crisopa adulta"}
+    - id: parassitoidi
+      titolo: "Parassitoidi e fitoseidi"
+      tipo: stadi
+      posti:
+        - {id: par_mummie, taxon: Aphidiinae, cerca: mummy, etichetta: "Afidi mummificati dal parassitoide"}
+        - {id: par_adulto, taxon: Aphidiinae, etichetta: "Parassitoide adulto: piccola vespa"}
+        - {id: fit_acaro, taxon: Phytoseiidae, etichetta: "Acaro fitoseide"}
+    - id: api
+      titolo: "Api e impollinatori"
+      tipo: stadi
+      posti:
+        - {id: api_fiore, taxon: Apis mellifera, mesi: [4, 5, 6], etichetta: "Ape su un fiore"}
+
+nematodi:
+  gallerie:
+    - id: galle
+      titolo: "Galle dei nematodi sulle radici"
+      tipo: stadi
+      posti:
+        - {id: nem_galle, taxon: Meloidogyne, etichetta: "Galle sulle radici"}
+        - {id: nem_galle2, taxon: Meloidogyne, mesi: [5, 6, 7, 8, 9, 10], etichetta: "Radici con galle, pianta in campo"}
+
+# Senza foto: per la gommosi del colletto degli agrumi (Phytophthora) non ci sono foto aperte verificate né su iNaturalist (0 osservazioni con
+# foto CC0, CC BY o CC BY-NC) né nelle raccolte che usiamo; la lezione lo dice (campo «nota» della lezione) invece di mettere foto di altro.
+gommosi:
+  gallerie: []
+  nota: "Per la gommosi del colletto non ci sono foto aperte verificate: su iNaturalist e nelle raccolte scientifiche che usiamo non ne abbiamo trovate di Phytophthora su agrumi con una licenza che permetta di mostrarle qui. Per questa lezione ci sono solo i disegni e i testi."

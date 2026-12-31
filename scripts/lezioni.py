@@ -179,7 +179,110 @@ def bilancia_risposte(lezioni):
     return n
 
 
-def costruisci(comuni, lezioni, coll, cat, altri, corsi, scene=None, usi=None):
+def credito_foto(c):
+    """iNaturalist scrive «no rights reserved» per le foto CC0: lo scriviamo, perché ogni credito nomina la licenza."""
+    return re.sub(r"^no rights reserved\b", "CC0 (nessun diritto riservato)", c)
+
+
+def foto_lezione(gallerie):
+    """Le foto di campo cercate per una lezione (configs/lezioni_foto.json, fatto da scripts/lezioni_foto.py) come le usa
+    l'app: per ogni galleria titolo, tipo («stadi» o «fasi») e le foto con percorso, etichetta, titoletto della fase, mese,
+    luogo, credito (autore e licenza) e indirizzo dell'osservazione su iNaturalist."""
+    out = []
+    for g in gallerie:
+        voci = [{"img": "foto_lezioni/" + v["img"], "e": v["e"], "g": v.get("g", ""), "m": v.get("m"),
+                 "l": "fuori Italia" if v.get("l") == "estero" else v.get("l", ""), "c": credito_foto(v["c"]), "o": f"https://www.inaturalist.org/observations/{v['oid']}"} for v in g["voci"]]
+        if voci:
+            out.append({"id": g["id"], "titolo": g["titolo"], "tipo": g["tipo"], "nota": g.get("nota", ""), "voci": voci})
+    return out
+
+
+# ---- foto di esempio dai corsi (app/quiz): una per stadio dell'insetto o per organo della pianta
+VISTA_NOME = {"uova": "Uova", "larva": "Larva", "ninfa": "Neanide o ninfa", "pupa": "Pupa", "adulto": "Adulto",
+              "colonia": "Colonia", "danno": "Danno", "piantina": "Piantina", "foglia": "Foglia", "fiore": "Fiore",
+              "frutto": "Frutto", "tronco": "Tronco o fusto", "ramo o tronco": "Ramo o tronco", "pianta intera": "Pianta intera",
+              "radice o tubero": "Radici, tuberi, bulbi", "radice o colletto": "Radice o colletto", "": "Foto"}
+ORDINE_VISTE = ["uova", "larva", "ninfa", "pupa", "adulto", "colonia", "danno", "piantina", "foglia", "fiore", "frutto",
+                "ramo o tronco", "tronco", "radice o tubero", "radice o colletto", "pianta intera", ""]
+# se di una specie si possono mostrare poche foto, prima queste viste
+PRIORITA_VISTE = ["adulto", "larva", "ninfa", "danno", "colonia", "foglia", "frutto", "fiore", "ramo o tronco", "tronco",
+                  "piantina", "pupa", "uova", "pianta intera", "radice o tubero", "radice o colletto", ""]
+FOTO_PER_LEZIONE = 12
+
+
+def carica_esempi():
+    """Piano delle foto di esempio e dati delle foto dei corsi: credito, indirizzo dell'osservazione, nome italiano."""
+    piano = leggi_yaml("lezioni_foto_esempi.yaml")
+    info, nomi = {}, {}
+    quiz = json.load(open(APP / "data" / "quiz.json", encoding="utf-8"))
+    cf = json.load(open(CFG / "corsi_foto.json", encoding="utf-8")) if (CFG / "corsi_foto.json").exists() else []
+    for x in quiz + [y for y in cf if y.get("img")]:
+        info.setdefault(x["img"], {"c": x.get("credit", ""), "o": x.get("obs", "")})
+        nomi.setdefault(x["head"] + "|" + x["label"], x.get("name", ""))
+    return {"piano": piano, "info": info, "nomi": nomi}
+
+
+def classe_per_nome(classi, nome):
+    """La classe dei corsi con quel nome: «testa|etichetta» oppure solo l'etichetta, se è una sola."""
+    if nome in classi:
+        return nome
+    trovate = [k for k in classi if k.split("|", 1)[1] == nome]
+    assert len(trovate) == 1, f"classe «{nome}»: {len(trovate)} corrispondenze"
+    return trovate[0]
+
+
+def foto_esempi_classe(classe, info, quante):
+    """Fino a `quante` foto di una classe: una per vista (stadio o organo), prima le viste che servono di più, prima le foto
+    di iNaturalist (di campo); mai le foto di IP102 («solo per uso accademico») né quelle senza credito."""
+    per_vista = {}
+    for f in classe.get("foto", []):
+        c = (f[3] if len(f) > 3 and f[3] else "") or info.get(f[0], {}).get("c", "")
+        if not c or "solo per uso accademico" in c:
+            continue
+        per_vista.setdefault(f[1] or "", []).append((0 if "iNaturalist" in c else 1, f, c))
+    viste = sorted(per_vista, key=lambda v: PRIORITA_VISTE.index(v) if v in PRIORITA_VISTE else 99)
+    scelte = []
+    for giro in range(quante):  # un giro per ogni foto in più della stessa vista, solo se le viste sono meno delle foto volute
+        for v in viste:
+            if len(scelte) >= quante:
+                break
+            cand = sorted(per_vista[v], key=lambda x: x[0])
+            if len(cand) > giro:
+                scelte.append((v, cand[giro][1], cand[giro][2]))
+    scelte.sort(key=lambda x: (ORDINE_VISTE.index(x[0]) if x[0] in ORDINE_VISTE else 99))
+    return scelte
+
+
+def galleria_esempi(lezione_id, esempi, corsi, escludi=()):
+    """La galleria «Foto di campo di esempio» di una lezione, dalle classi indicate in configs/lezioni_foto_esempi.yaml."""
+    nomi_classi = esempi["piano"].get(lezione_id)
+    if not nomi_classi:
+        return None
+    classi = corsi["classi"]
+    chiavi = [classe_per_nome(classi, n) for n in nomi_classi]
+    quante = max(2, min(6, FOTO_PER_LEZIONE // len(chiavi)))
+    voci = []
+    for k in chiavi:
+        testa = k.split("|", 1)[0]
+        for v, f, c in foto_esempi_classe(classi[k], esempi["info"], quante + len(escludi)):
+            if str(esempi["info"].get(f[0], {}).get("o", "")).rsplit("/", 1)[-1] in escludi:
+                continue  # la stessa osservazione è già in una galleria nuova della lezione
+            if sum(1 for x in voci if x["g"] == esempi["nomi"].get(k, k)) >= quante:
+                break
+            e = VISTA_NOME.get(v, v.capitalize())
+            if testa in ("pest", "disease") and len(f) > 2 and f[2]:
+                e += " su " + f[2]
+            o = esempi["info"].get(f[0], {}).get("o", "")
+            voci.append({"img": "quiz/" + f[0], "e": e, "g": esempi["nomi"].get(k, k), "m": None, "l": "", "c": credito_foto(c),
+                         "o": o if str(o).startswith("http") else ""})
+    if not voci:
+        return None
+    return {"id": "esempi", "titolo": "Foto di campo di esempio", "tipo": "esempi",
+            "nota": "Dalle foto dei corsi dell'app: osservazioni di iNaturalist, Bugwood, EPPO e dataset aperti, con autore e licenza sotto ogni foto.",
+            "voci": voci}
+
+
+def costruisci(comuni, lezioni, coll, cat, altri, corsi, scene=None, usi=None, foto=None, esempi=None, note=None):
     ids = [lz["id"] for lz in lezioni]
     assert len(ids) == len(set(ids)), "id di lezione ripetuti"
     gruppi = [g["id"] for g in comuni["gruppi"]]
@@ -216,8 +319,18 @@ def costruisci(comuni, lezioni, coll, cat, altri, corsi, scene=None, usi=None):
             per_corso.setdefault(c, [])
             if lz["id"] not in per_corso[c]:
                 per_corso[c].append(lz["id"])
-        out.append({**{k: v for k, v in lz.items() if k not in ("numeri_fonti", "colture_prodotti")}, "chiavi": list(lz.get("chiavi", [])), "capitoli": capitoli, "schede": schede, "classi": classi,
-                    "prodotti": [p["id"] for p in prodotti if lz["id"] in p["lezioni"]]})
+        voce = {**{k: v for k, v in lz.items() if k not in ("numeri_fonti", "colture_prodotti")}, "chiavi": list(lz.get("chiavi", [])), "capitoli": capitoli, "schede": schede, "classi": classi,
+                "prodotti": [p["id"] for p in prodotti if lz["id"] in p["lezioni"]]}
+        gall = foto_lezione((foto or {}).get(lz["id"], []))
+        usate = {v["o"].rsplit("/", 1)[-1] for g in gall for v in g["voci"]}
+        ge = galleria_esempi(lz["id"], esempi, corsi, usate) if esempi else None
+        if ge:
+            gall.append(ge)
+        if gall:
+            voce["foto"] = gall
+        elif note and lz["id"] in note:  # nessuna foto aperta verificata: la lezione lo dice
+            voce["foto_nota"] = note[lz["id"]]
+        out.append(voce)
     for c, ls in per_corso.items():
         assert set(ls) <= set(ids), (c, set(ls) - set(ids))
     for lz in out:
@@ -244,12 +357,37 @@ def carica(cartella=None):
             leggi_yaml("difesa/altri_fornitori.yaml"), corsi)
 
 
+def foto_di_campo():
+    """configs/lezioni_foto.json: foto reali di campo per stadio e per fase, scelte e controllate a vista."""
+    f = CFG / "lezioni_foto.json"
+    foto = json.load(open(f, encoding="utf-8")) if f.exists() else {}
+    for lezione, piano in leggi_yaml("lezioni_foto_piano.yaml").items():  # «da: lezione/galleria»: stessa galleria di un'altra lezione
+        for g in piano["gallerie"]:
+            if "da" in g:
+                src, gid = g["da"].split("/")
+                trovata = [x for x in foto.get(src, []) if x["id"] == gid]
+                if trovata:
+                    foto.setdefault(lezione, []).append({**trovata[0], **{k: g[k] for k in ("titolo", "nota") if k in g}})
+    return foto
+
+
+def note_senza_foto():
+    """Lezioni per cui non c'è nessuna foto aperta verificata: la nota (configs/lezioni_foto_piano.yaml) dice perché."""
+    return {lezione: p["nota"] for lezione, p in leggi_yaml("lezioni_foto_piano.yaml").items() if p.get("nota")}
+
+
+def dati_foto():
+    """Le fonti delle foto di campo delle lezioni, da passare a costruisci()."""
+    return {"foto": foto_di_campo(), "esempi": carica_esempi(), "note": note_senza_foto()}
+
+
 def main():
-    d = costruisci(*carica(), passi_scene())
+    d = costruisci(*carica(), passi_scene(), **dati_foto())
     json.dump(d, open(APP / "data" / "lezioni.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"{len(d['lezioni'])} lezioni, {len(d['prodotti'])} prodotti")
     for lz in d["lezioni"]:
-        print(f"  {lz['id']:18s} {lz['gruppo']:9s} {len(lz['passi'])} passi, {len(lz['prodotti']):2d} prodotti, {len(lz['classi']):2d} classi, corsi: {', '.join(lz['corsi'])}")
+        nf = sum(len(g["voci"]) for g in lz.get("foto", []))
+        print(f"  {lz['id']:18s} {lz['gruppo']:9s} {len(lz['passi'])} passi, {len(lz['prodotti']):2d} prodotti, {len(lz['classi']):2d} classi, corsi: {', '.join(lz['corsi'])}" + (f", {nf} foto" if nf else ""))
     sen = [p["nome"] for p in d["prodotti"] if not p["lezioni"]]
     print("prodotti senza lezione:", sen or "nessuno")
 

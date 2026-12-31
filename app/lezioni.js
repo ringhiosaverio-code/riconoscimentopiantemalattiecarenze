@@ -226,11 +226,56 @@
         '<p class="perche" hidden><strong class="esito"></strong> ' + esc(v.perche) + '</p></div>';
     }).join('');
   }
+  // foto reali di campo (app/foto_lezioni, scelte da scripts/lezioni_foto.py): una per stadio dell'insetto e per fase della coltura
+  var MESI_NOME = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+  function figuraFoto(g, v) {
+    var dove = [v.m ? MESI_NOME[v.m - 1] : '', v.l || ''].filter(Boolean).join(' · ');
+    return '<figure class="lz-fig"><img loading="lazy" src="app/' + esc(v.img) + '" alt="' + esc((v.g ? v.g + ' - ' : '') + v.e) + '"><figcaption><strong>' + esc(v.e) + '</strong>' +
+      (dove ? '<span class="muted">' + esc(dove) + '</span>' : '') +
+      '<span class="muted cr">' + esc(v.c) + (/^https?:\/\//.test(v.o || '') ? ' · <a href="' + esc(v.o) + '" target="_blank" rel="noopener">fonte</a>' : '') + '</span></figcaption></figure>';
+  }
+  function htmlFoto(l) {
+    if ((!l.foto || !l.foto.length) && l.foto_nota) return '<h3>Foto reali di campo</h3><p class="muted small">' + esc(l.foto_nota) + '</p>';
+    if (!l.foto || !l.foto.length) return '';
+    var n = l.foto.reduce(function (a, g) { return a + g.voci.length; }, 0);
+    var h = '<h3>Foto reali di campo</h3><p class="muted small">' + n + ' foto reali, una per ogni stadio dell\'insetto, organo della pianta o fase della coltura: quasi tutte scattate in campo da altre persone, alcune (per esempio foglie staccate su fondo scuro) vengono da raccolte scientifiche. Sotto ognuna: autore e licenza (e, quando c\'è, mese e luogo dello scatto). Toccala per ingrandirla. Sono esempi per riconoscere, non diagnosi.</p>';
+    l.foto.forEach(function (g, i) {
+      h += '<details class="more lz-foto"' + (i === 0 ? ' open' : '') + '><summary>' + esc(g.titolo) + ' <span class="muted small">(' + g.voci.length + ')</span></summary>' +
+        (g.nota ? '<p class="muted small">' + esc(g.nota) + '</p>' : '');
+      var ult = null, aperto = false;
+      g.voci.forEach(function (v) {
+        if (!aperto || (v.g && v.g !== ult)) {
+          if (aperto) h += '</div>';
+          if (v.g) h += '<h4 class="lz-fase">' + esc(v.g) + '</h4>';
+          h += '<div class="lz-fg">'; aperto = true; ult = v.g;
+        }
+        h += figuraFoto(g, v);
+      });
+      h += (aperto ? '</div>' : '') + '</details>';
+    });
+    return h;
+  }
+  // toccando una foto si apre grande, con la didascalia; si chiude toccando fuori, con la X o con Esc
+  function collegaFoto(box) {
+    var doc = root.document;
+    Array.prototype.forEach.call(box.querySelectorAll('.lz-fig img'), function (im) {
+      im.addEventListener('click', function () {
+        var vel = doc.createElement('div');
+        vel.className = 'lz-zoom'; vel.setAttribute('role', 'dialog'); vel.setAttribute('aria-label', 'Foto ingrandita');
+        vel.innerHTML = '<button type="button" class="lz-zoom-x" aria-label="Chiudi">&times;</button><img alt="' + esc(im.alt) + '" src="' + esc(im.getAttribute('src')) + '"><div class="lz-zoom-c">' + im.parentNode.querySelector('figcaption').innerHTML + '</div>';
+        var tasto = function (e) { if (e.key === 'Escape') chiudi(); };
+        var chiudi = function () { if (vel.parentNode) vel.parentNode.removeChild(vel); doc.removeEventListener('keydown', tasto); };
+        vel.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('a')) chiudi(); });
+        doc.addEventListener('keydown', tasto);
+        doc.body.appendChild(vel);
+      });
+    });
+  }
   function htmlLezione(l, dati, opz) {
     opz = opz || {};
     var pa = paroleUtili(l, dati.parole);
     var h = '<p><button type="button" class="secondary" id="lz-back">&larr; ' + esc(opz.indietro || 'Tutti i corsi') + '</button></p><h2>' + esc(l.titolo) + '</h2><p class="muted">' + esc(l.breve) + '</p>' +
-      '<div id="lz-anim"></div><div id="lz-invia"></div>' + lista('In parole semplici', l.semplice) + lista('Da ricordare', l.ricorda) + lista('Attenzione', l.attenzione, 'lz-att') +
+      '<div id="lz-anim"></div><div id="lz-invia"></div>' + lista('In parole semplici', l.semplice) + lista('Da ricordare', l.ricorda) + lista('Attenzione', l.attenzione, 'lz-att') + htmlFoto(l) +
       '<details class="more"><summary>Tutti i passi, scritti</summary><ol>' + l.passi.map(function (s) { return '<li><strong>' + esc(s.titolo) + '.</strong> ' + esc(s.testo) + '</li>'; }).join('') + '</ol></details>' +
       htmlProdottiLezione(l, dati);
     if (pa.length) h += '<details class="more"><summary>Parole utili</summary><dl class="lz-par">' + pa.map(function (k) { return '<dt>' + esc(k) + '</dt><dd>' + esc(dati.parole[k]) + '</dd>'; }).join('') + '</dl></details>';
@@ -357,6 +402,7 @@
     // «Invia al cliente»: immagini, PDF e video della lezione (app/condividi.js, se è caricato)
     if (root.Condividi && box.querySelector('#lz-invia')) root.Condividi.pannello(box.querySelector('#lz-invia'), l, dati);
     collegaVerifica(box);
+    if (root.document) collegaFoto(box);
   }
 
   var API = {
@@ -364,7 +410,7 @@
     passiScene: passiScene, durataPasso: durataPasso, lezioneDa: lezioneDa, prodottoDa: prodottoDa, prodottoPerNome: prodottoPerNome,
     trovaProdotti: trovaProdotti, trovaLezioni: trovaLezioni, paroleUtili: paroleUtili, perCapitolo: perCapitolo,
     htmlPerCapitolo: htmlPerCapitolo, lezioniClasse: lezioniClasse, htmlPerClasse: htmlPerClasse, linkClasse: linkClasse, htmlHub: htmlHub, htmlCollegate: htmlCollegate, htmlRisultati: htmlRisultati,
-    linkProdotto: linkProdotto, htmlProdottiLezione: htmlProdottiLezione, htmlVerifica: htmlVerifica, htmlLezione: htmlLezione,
+    linkProdotto: linkProdotto, htmlProdottiLezione: htmlProdottiLezione, htmlVerifica: htmlVerifica, htmlFoto: htmlFoto, htmlLezione: htmlLezione,
     monta: monta, apriPagina: apriPagina, ferma: ferma, Scene: Scene
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.Lezioni = API;

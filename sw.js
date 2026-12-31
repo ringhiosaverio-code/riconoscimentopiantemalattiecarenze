@@ -1,9 +1,9 @@
 // PlantCare offline: l'app (pagina, script, dati) resta nel telefono e funziona anche senza rete nei campi.
 // File con la versione nell'indirizzo (?v=): si usano subito dalla copia e si aggiornano in silenzio. Il resto (pagina, dati):
 // rete prima, così si ha la versione nuova; se la rete è lenta (più di 4 secondi) o manca si usa la copia nel telefono.
-// I modelli (app/model, app/secondo) li gestisce l'app nelle sue cache e non passano di qui. Le foto del quiz si salvano
-// man mano che si vedono.
-const CACHE = 'plantcare-app-v82';
+// I modelli (app/model, app/secondo) li gestisce l'app nelle sue cache e non passano di qui. Le foto del quiz e delle lezioni si
+// salvano man mano che si vedono.
+const CACHE = 'plantcare-app-v83';
 const BASE = [
   './', './index.html', './manifest.webmanifest', './app/icona-192.png', './app/icona-512.png',
   './app/guardia.js', './app/motore-comune.js', './app/motore.js', './app/motore-lavoro.js', './app/app.js', './app/consigli.js', './app/calendario.js', './app/sprayer.js', './app/domande.js', './app/colture_nuove.js', './app/secondo.js', './app/corsi.js', './app/lezioni.js', './app/lezioni_scene.js', './app/lezioni_scene_pezzi.js', './app/lezioni_scene_piante.js', './app/lezioni_scene_malattie.js', './app/lezioni_scene_insetti.js', './app/lezioni_scene_rame.js', './app/lezioni_scene_principi.js', './app/lezioni_scene_calabria.js', './app/condividi.js', './app/lib/mp4-muxer.js', './app/lezioni.css', './app/aspetto.css',
@@ -45,11 +45,11 @@ async function salva(c, req, r) {
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin || /\/app\/(model|secondo)\//.test(url.pathname)) return;
-  const quiz = url.pathname.includes('/app/quiz/');
+  const quiz = /\/app\/(quiz|foto_lezioni)\//.test(url.pathname);
   const versionato = /[?&]v=/.test(url.search);
   e.respondWith((async () => {
     const c = await caches.open(CACHE);
-    if (quiz) {  // foto del quiz: dalla copia se c'è, altrimenti dalla rete (e si salva)
+    if (quiz) {  // foto del quiz e delle lezioni: dalla copia se c'è, altrimenti dalla rete (e si salva)
       const hit = await c.match(req, { ignoreSearch: true });
       if (hit) return isola(hit);
     }

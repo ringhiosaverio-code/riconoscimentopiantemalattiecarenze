@@ -42,7 +42,7 @@ def test_i_dati_sono_aggiornati_rispetto_alle_fonti():
     """lezioni.json è quello che esce da scripts/lezioni.py con i file di configurazione e con il catalogo di oggi: dopo
     ogni cambio di testi, di catalogo o di scene va ricostruito (python scripts/lezioni.py)."""
     b = costruttore()
-    atteso = b.costruisci(*b.carica(), b.passi_scene() if shutil.which("node") else None)
+    atteso = b.costruisci(*b.carica(), b.passi_scene() if shutil.which("node") else None, **b.dati_foto())
     assert json.loads(json.dumps(atteso, ensure_ascii=False)) == dati()
 
 
@@ -540,3 +540,93 @@ def test_nessuna_richiesta_esterna_dagli_schemi():
         t = (APP / f).read_text(encoding="utf-8")
         assert not re.search(r"https?://(?!www\.w3\.org/2000/svg)", t), f
         assert "fetch(" not in t and "XMLHttpRequest" not in t, f
+
+
+# --------------------------------------------------------------------------- foto reali di campo
+# Lezioni senza foto perché non c'è nessuna foto aperta verificata (gommosi: né su iNaturalist né nelle raccolte che usiamo): la pagina lo dice
+# con la nota di configs/lezioni_foto_piano.yaml. Ogni altra lezione ha almeno due foto.
+SENZA_FOTO = {"gommosi"}
+FOTO_DIR = APP / "foto_lezioni"
+TETTO_FOTO_LEZIONI = 3_500_000  # byte: lo spazio del sito è quasi finito (tests/test_sito.py), le foto nuove stanno qui dentro
+
+
+def tutte_le_foto():
+    return [(l["id"], g, v) for l in dati()["lezioni"] for g in l.get("foto", []) for v in g["voci"]]
+
+
+def test_ogni_lezione_ha_foto_di_campo_di_esempio():
+    senza = [l["id"] for l in dati()["lezioni"] if sum(len(g["voci"]) for g in l.get("foto", [])) < 2 and l["id"] not in SENZA_FOTO]
+    assert not senza, f"lezioni senza foto di campo di esempio: {senza}"
+    for l in dati()["lezioni"]:  # chi non ha foto lo dice, e dice perché
+        if l["id"] in SENZA_FOTO:
+            assert not l.get("foto") and "non ci sono foto aperte verificate" in l.get("foto_nota", ""), l["id"]
+        else:
+            assert "foto_nota" not in l, l["id"]
+
+
+def test_ogni_foto_ha_il_file_l_autore_e_la_licenza():
+    for lid, g, v in tutte_le_foto():
+        assert v["img"].startswith(("quiz/", "foto_lezioni/")) and v["img"].endswith(".webp"), (lid, v["img"])
+        assert (APP / v["img"]).is_file(), (lid, v["img"])
+        assert v["e"].strip(), (lid, v["img"])
+        c = v["c"]
+        assert c.strip() and ("CC" in c or "MIT" in c or "uso didattico" in c or "Bugwood" in c), (lid, v["img"], c)
+        assert "solo per uso accademico" not in c, (lid, v["img"], c)  # IP102: non si ripubblica
+        assert g["tipo"] in ("esempi", "stadi", "fasi"), (lid, g["id"])
+        if v.get("o"):
+            assert v["o"].startswith("https://"), (lid, v["o"])
+
+
+def test_le_foto_nuove_sono_in_foto_lezioni_e_non_ce_ne_sono_di_inutilizzate():
+    """app/quiz lo ripulisce scripts/build_web.py: le foto nuove delle lezioni stanno in app/foto_lezioni e non devono restare
+    file che nessuna lezione usa (lo spazio del sito è limitato)."""
+    usate = {v["img"].split("/", 1)[1] for _, _, v in tutte_le_foto() if v["img"].startswith("foto_lezioni/")}
+    presenti = {f.name for f in FOTO_DIR.iterdir()} if FOTO_DIR.exists() else set()
+    assert presenti == usate, f"inutilizzate: {sorted(presenti - usate)[:5]}, mancanti: {sorted(usate - presenti)[:5]}"
+    peso = sum((FOTO_DIR / n).stat().st_size for n in presenti)
+    assert peso <= TETTO_FOTO_LEZIONI, f"app/foto_lezioni pesa {peso / 1e6:.1f} MB (tetto {TETTO_FOTO_LEZIONI / 1e6:.1f} MB)"
+    for n in presenti:
+        assert (FOTO_DIR / n).stat().st_size < 150_000, n
+
+
+def test_le_foto_nuove_delle_lezioni_sono_registrate_con_osservazione_e_stadio_nell_elenco():
+    elenco = ROOT / "configs" / "lezioni_foto.json"
+    if not elenco.exists():
+        return
+    righe = [x for gal in json.load(open(elenco, encoding="utf-8")).values() for g in gal for x in g["voci"]]
+    for x in righe:
+        assert x["oid"] and x["pid"] and x["u"].startswith("https://") and x["lic"] in ("CC0", "CC BY", "CC BY-NC"), x
+        assert x["c"].strip() and x["e"].strip(), x
+        assert (APP / "foto_lezioni" / x["img"]).is_file(), x["img"]
+        assert x["m"] is None or 1 <= x["m"] <= 12
+
+
+def test_le_foto_delle_lezioni_non_vanno_in_invia_al_cliente():
+    """Molte foto hanno licenza CC BY-NC (non commerciale): le schede, il PDF e il video che si mandano ai clienti usano solo i
+    disegni e i testi delle lezioni."""
+    cod = (APP / "condividi.js").read_text(encoding="utf-8")
+    assert "foto_lezioni" not in cod and ".foto" not in cod and "quiz/" not in cod
+
+
+def test_la_cache_offline_tiene_le_foto_delle_lezioni():
+    sw = (ROOT / "sw.js").read_text(encoding="utf-8")
+    assert "foto_lezioni" in sw
+
+
+@node
+def test_la_pagina_della_lezione_mostra_le_foto_con_credito_e_apre_l_ingrandimento():
+    d = dati()
+    l = next(x for x in d["lezioni"] if x["id"] == "cocciniglie")
+    pagina = js("L.htmlLezione(L.lezioneDa(D,'cocciniglie'),D,{})")
+    assert "Foto reali di campo" in pagina and pagina.count('<figure class="lz-fig">') == sum(len(g["voci"]) for g in l["foto"])
+    v = l["foto"][0]["voci"][0]
+    assert f'src="app/{v["img"]}"' in pagina and v["c"].split(",")[0] in pagina
+    assert 'loading="lazy"' in pagina and "<script" not in pagina and "onclick=" not in pagina
+    # lezione senza foto: nessuna sezione vuota
+    assert js("L.htmlFoto({id:'x',titolo:'x',passi:[]})") == ""
+
+
+def test_il_css_ha_lo_stile_delle_foto():
+    css = (APP / "lezioni.css").read_text(encoding="utf-8")
+    for classe in (".lz-fg", ".lz-fig", ".lz-fase", ".lz-zoom"):
+        assert classe in css, classe
