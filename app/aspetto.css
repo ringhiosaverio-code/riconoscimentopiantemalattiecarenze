@@ -152,6 +152,13 @@ details.altre-dom{margin-top:8px}
 .cg-olivo{border-left-color:#7a8b2a}.cg-agrumi{border-left-color:#e8890c}.cg-vite{border-left-color:#7b2d6e}.cg-frutta{border-left-color:#c0392b}.cg-orto{border-left-color:#2e8b57}.cg-campo{border-left-color:#b8860b}
 .cal-dove{font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 5px;vertical-align:middle}
 .cal-fonti{color:var(--muted)}
+.cal-zsel{display:block;margin:10px 0 2px}
+.cal-zsel select{margin-top:4px}
+.cal-zona{background:var(--tint);color:var(--head);border-color:transparent}
+.cal-k{font-weight:700;font-size:.82rem;color:var(--head)}
+.cal-zonabox h2{margin-top:0}
+.cal-zonabox h3{font-size:1rem;margin:14px 0 4px}
+.cal-zona-piano{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0 12px;background:var(--card)}
 details.cal-v{border-top:1px solid var(--line);padding:4px 0}
 details.cal-v:first-of-type{border-top:0}
 details.cal-v>summary{padding:8px 0}

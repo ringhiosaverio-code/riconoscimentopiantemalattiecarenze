@@ -3034,6 +3034,29 @@ Stesse regole del §77: una sensibilità c'è solo se una fonte aperta la scrive
 
 **Limiti.** Le prove sono di screen-house o di laboratorio e in gran parte fuori dalla Calabria. Mancano dati aperti per pomodoro e altre orticole, per il susino (Joanna Red e Crimson Glo compaiono nelle tabelle della sharka ma sono state lasciate fuori), per la bolla e l'oidio del pesco e per il cancro batterico dell'albicocco. Nessun classificatore della cultivar da foto è stato addestrato.
 
+## 79. Calendario per zona di produzione della Calabria (01/01/2027)
+
+**Perché.** Il Calendario (Mese per mese e Piano trattamenti) era uguale per tutta la Calabria: le voci dicevano solo «Calabria», «Sud» o «Italia», la difesa copriva 12 colture (35 voci) contro le 181 colture del Disciplinare, molte semine e raccolte erano generiche, le denominazioni legate a un luogo (Cipolla di Tropea, Patata della Sila, Finocchio di Isola Capo Rizzuto, Bergamotto, Fichi di Cosenza, Limone di Rocca Imperiale) comparivano per tutti e il Piano dei trattamenti non chiedeva la zona.
+
+**Le zone.** Sono le otto aree climaticamente omogenee dei bollettini dell'ARSAC più l'Altopiano della Sila: Piana di Gioia Tauro (Area 7, Tirreno reggino), Reggino e costa ionica reggina (Area 6), Locride (Area 8), Catanzarese (Area 4), Lametino e Vibonese (Area 3), Crotonese (Area 5), Piana di Sibari e Ionio cosentino (Area 2), Tirreno cosentino e Valle del Crati (Area 1), Sila (nessun bollettino). I nomi sono una mia scelta di etichette e i confini sono approssimati: dove una località non è citata in un bollettino non si può dire con certezza a quale area appartenga. Per ogni zona la scheda elenca le località che compaiono davvero nei bollettini dell'area (controllate una per una).
+
+**Cosa c'è per zona** (`configs/calendario_zone.yaml` → `scripts/calendario_zone.py` → `app/data/calendario_zone.json`, 26 fonti aperte):
+- **Cosa scrive l'ARSAC a <mese> in questa zona**: 203 testi di bollettini di area (175 del 2021, 28 del 2020), per olivo, agrumi, vite, scelti per mese (il bollettino più vicino al giorno 15), con data, numero, fase fenologica e situazione fitosanitaria, e il collegamento al PDF. Sono copiati parola per parola (`scripts/bollettini_arsac_aree.py`, che cerca ogni frase nel bollettino da cui viene e si ferma se non la trova: 335 testi verificati, 0 non trovati). Le aree 6, 7 e 8 hanno le tabelle con colonne mescolate: lì la fase fenologica è stata lasciata vuota invece di mostrare testo sporco.
+- **Cosa si coltiva e cosa c'è di particolare**: superfici (bilancio agrumi della Regione: arancio e clementine per provincia), denominazioni e comuni (Bergamotto 1.500 ha da Monasterace a Villa San Giovanni, Cedro della Riviera dei Cedri, Clementine IGP, Fichi di Cosenza DOP, Finocchio IGP, Cipolla di Tropea IGP 23 comuni, Limone di Rocca Imperiale IGP, Patata della Sila IGP, oli DOP Lametia, Alto Crotonese, Bruzio, vini DOP), ciascuna con la sua fonte.
+- **Da sapere a <mese>**: avvisi datati e legati al luogo: Xylella (comuni delimitati, Taurianova), Aleurocanthus (DD 10918 del 25/07/2025: Benestare, Bovalino, Gioia Tauro, Rizziconi, Gizzeria, Rende, Corigliano-Rossano), ore di freddo, cicaline della vite (Crotone e Catanzaro), gelata del 21 marzo 2025 (Cirò–Rocca di Neto).
+- **Voci già nel calendario legate a una zona**: 21 voci (semine, raccolte, lavori) portano ora la zona e si nascondono quando se ne sceglie un'altra.
+- **Dove**: menu «Zona» (Tutta la Calabria + 9 zone) in Mese per mese e nel Piano trattamenti; la scelta si ricorda sul telefono (`plantcare-cal-zona`) e vale in tutti e due. Nel Piano la scheda compare sotto il menu, per il gruppo della coltura (olivo, vite, agrumi, kiwi) e il mese del primo trattamento.
+
+**Cosa NON c'è, in chiaro.**
+1. I bollettini di area leggibili sono del 2020 (aree 1–5) e del 2021 (tutte e otto): quelli più recenti sono solo su `arsacagrometeo.it`, che ha un certificato non valido (non si aggira: la verifica TLS resta attiva). La scheda lo dice: sono testi di anni passati, utili per capire l'andamento tipico di ogni mese, non per decidere un trattamento di quest'anno.
+2. Non ci sono bollettini per dicembre, gennaio e febbraio: la scheda scrive «Tra i bollettini di area che ho letto non ce ne sono per <mese>».
+3. La Sila non ha bollettini di area: ha solo le voci di coltura (patata IGP) e un avviso.
+4. Non si mostra la parte «Difesa fitosanitaria» dei bollettini (sostanze e dosi del 2020-2021 possono essere superate o revocate): per i trattamenti valgono Disciplinare, etichetta e il Piano dei trattamenti dell'app.
+5. Le voci di difesa per coltura restano 35 (12 colture: olivo, agrumi, vite, pesco-nettarine, melo, carciofo, pomodoro, albicocco, pero, actinidia, susino, mandorlo); il Piano trattamenti copre tutte le 181 colture ma per fase, non per mese e zona. Per le altre colture il calendario per zona resta da fare, coltura per coltura, solo dove una fonte aperta lo scrive.
+6. Nessun dato inventato: dove le fonti tacciono la scheda non dice nulla.
+
+**Controlli.** `tests/test_calendario_zone.py`: il file dell'app è quello che esce dallo script; le nove zone; ogni area ha bollettini per quasi tutta la stagione; ogni bollettino è un PDF dell'ARSAC del 2020 o 2021 con data coerente; testi senza tabelle sporche e senza codice; ogni fatto ha una fonte; le voci legate a una zona sono quelle delle denominazioni; per ogni zona, mese e gruppo la scheda si scrive (648 viste); i testi non possono iniettare codice; la zona scelta si ricorda; le fonti sono nella documentazione (`arsacweb.it`). Il file delle zone pesa 91 KB nel peso del sito (margine stretto, v. `tests/test_sito.py`).
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:

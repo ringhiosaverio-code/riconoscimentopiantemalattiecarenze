@@ -171,7 +171,7 @@ details.lez ul.testo li{margin:3px 0}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .topbar{background:#0f2747}:root:not([data-theme="light"]) .steps li::before,:root:not([data-theme="light"]) .num{background:var(--green);color:#0b1422}:root:not([data-theme="light"]) .pick-card{border-color:var(--green)}}
 :root[data-theme="dark"] .topbar{background:#0f2747}:root[data-theme="dark"] .steps li::before,:root[data-theme="dark"] .num{background:var(--green);color:#0b1422}:root[data-theme="dark"] .pick-card{border-color:var(--green)}
 </style>
-<link rel="stylesheet" href="app/aspetto.css?v=20270101d">
+<link rel="stylesheet" href="app/aspetto.css?v=20270102a">
 </head>
 <body>
 <header class="topbar">
@@ -307,6 +307,10 @@ details.lez ul.testo li{margin:3px 0}
 </div>
 </div>
 <div class="row">
+<label>Zona <span class="muted">facoltativa</span><select id="kl-zona"><option value="">Tutta la Calabria</option></select></label>
+</div>
+<div id="kl-zbox" aria-live="polite"></div>
+<div class="row">
 <label>Primo trattamento<input id="kl-start" type="date"></label>
 <label>Raccolta prevista<input id="kl-harvest" type="date"></label>
 </div>
@@ -439,10 +443,10 @@ details.lez ul.testo li{margin:3px 0}
 <script src="app/lezioni_rete.js?v=20261231d"></script>
 <script src="app/lezioni.js?v=20270101d"></script>
 <script src="app/condividi.js?v=20261230a"></script>
-<script src="app/calendario_mese.js?v=20270101d"></script>
+<script src="app/calendario_mese.js?v=20270102a"></script>
 <script src="app/visita.js?v=20270101d"></script>
 <script src="app/quiz_giri.js?v=20270101c"></script>
 <script src="app/cultivar.js?v=20270101d"></script>
-<script src="app/app.js?v=20270101f"></script>
+<script src="app/app.js?v=20270102a"></script>
 </body>
 </html>

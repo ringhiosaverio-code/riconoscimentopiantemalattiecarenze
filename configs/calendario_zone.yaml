@@ -1,0 +1,254 @@
+# Calendario per zona di produzione della Calabria. Lo legge scripts/calendario_zone.py e scrive app/data/calendario_zone.json.
+# Le zone sono le otto aree dei bollettini agrometeorologici dell'ARSAC più l'altopiano della Sila (senza bollettino di area).
+# I nomi delle zone («Piana di Gioia Tauro», «Lametino»...) sono etichette mie per ritrovarle; l'area ARSAC è quella scritta
+# nell'intestazione dei bollettini. I testi dei bollettini (configs/calendario_zone_bollettini.json) sono copiati parola per
+# parola dai PDF dell'ARSAC del 2021 (2020 per il Catanzarese e il Crotonese) e controllati da scripts/bollettini_arsac_aree.py.
+aggiornato: '2027-01-01'
+avvertenza: >-
+  Le zone seguono le otto aree dei bollettini dell'ARSAC; i nomi sono le mie etichette per ritrovarle e i confini non sono netti:
+  vicino al limite guarda i comuni citati nel bollettino. I bollettini di area che riesco a leggere sono quelli del 2020 e del 2021
+  (quelli più recenti per area non si aprono): dicono cosa succedeva in quella zona in quel mese, non la data esatta di quest'anno,
+  che può spostarsi di settimane. Non sono consigli di trattamento: per trattare valgono il Disciplinare, l'etichetta e il bollettino in corso.
+pagina_bollettini: https://www.arsacweb.it/bollettini-agrometereologici-colturali-agrumi-olivo-vite-limone-peperone/
+
+fonti:
+  aree:
+    titolo: ARSAC, bollettini agrometeorologici e di difesa fitosanitaria per area (2020 e 2021)
+    url: https://www.arsacweb.it/bollettini-agrometereologici-colturali-agrumi-olivo-vite-limone-peperone/
+  agrumi_bil:
+    titolo: ARSAC, Bilancio fitosanitario degli agrumi in Calabria 2024-2025 (4 dicembre 2025)
+    url: https://www.arsacweb.it/wp-content/uploads/2025/12/Agrumi-Bilancio-fitosanitario-CALABRIA-2024-2025-_arsac.pdf
+  pomodoro_bil:
+    titolo: ARSAC, Bilancio fitosanitario del pomodoro da industria in Calabria 2024-2025
+    url: https://www.arsacweb.it/wp-content/uploads/2025/12/Pomodoro-2025-Bilancio-Fito_Calabria_arsac.pdf
+  drupacee_bil:
+    titolo: ARSAC, Bilancio fitosanitario delle drupacee in Calabria 2024-2025 (2 ottobre 2025)
+    url: https://www.arsacweb.it/wp-content/uploads/2025/12/Drupacee-Bilancio-fitosanitario-Calabria-24-25_arsac.pdf
+  vite_bil:
+    titolo: ARSAC, Bilancio fitosanitario della vite da vino e da tavola in Calabria 2024-2025
+    url: https://www.arsacweb.it/wp-content/uploads/2025/12/Vite-sud_-Bilancio-Fitosanitario-Vite-2025-_Calabria__arsac.pdf
+  arsac_ott26:
+    titolo: ARSAC, Bollettino agrometeorologico e fitosanitario agrumi, olivo e kiwi (20-27 ottobre 2026)
+    url: https://www.arsacweb.it/bollettino-agrometeorologico-e-fitosanitario-agrumi-olivo-e-kiwi-20-27-ottobre-2026/
+  xylella_dd:
+    titolo: Regione Calabria, Decreto dirigenziale 15068 dell'8 settembre 2026 (Xylella fastidiosa subsp. pauca a Taurianova)
+    url: https://www.regione.calabria.it/wp-content/uploads/2026/09/Atto_numero_15068_del_08-09-2026.pdf
+  freddo:
+    titolo: ARSAC, Andamento delle ore di freddo dei fruttiferi (bollettino n. 2 del 22 dicembre 2026)
+    url: https://www.arsacweb.it/andamento-delle-ore-di-freddo-dei-fruttiferi-pubblicato-il-bollettino-n-2-del-22-dicembre-2026/
+  bergamotto_dop:
+    titolo: ARSAC, Bergamotto di Reggio Calabria DOP
+    url: https://www.arsacweb.it/bergamotto-di-reggio-calabria-dop/
+  cedro_dop:
+    titolo: ARSAC, Cedro di Santa Maria del Cedro DOP
+    url: https://www.arsacweb.it/cedro-di-santa-maria-del-cedro-dop/
+  clementine_igp:
+    titolo: ARSAC, Clementine di Calabria IGP
+    url: https://www.arsacweb.it/clementina-di-calabria-igp/
+  fichi_dop:
+    titolo: ARSAC, Fichi di Cosenza DOP
+    url: https://www.arsacweb.it/fichi-di-cosenza-dop/
+  finocchio_igp:
+    titolo: ARSAC, Finocchio di Isola Capo Rizzuto IGP
+    url: https://www.arsacweb.it/finocchioisolacaporizzuto-i-g-p/
+  cipolla_igp:
+    titolo: ARSAC, Cipolla rossa di Tropea Calabria IGP
+    url: https://www.arsacweb.it/i-g-p-cipolla-rossa-di-tropea-calabria/
+  limone_ri_igp:
+    titolo: ARSAC, Limone di Rocca Imperiale IGP
+    url: https://www.arsacweb.it/limone-di-rocca-imperiale-igp/
+  patata_sila_igp:
+    titolo: ARSAC, Patata della Sila IGP
+    url: https://www.arsacweb.it/patata-della-sila-i-g-p/
+  olio_lametia:
+    titolo: ARSAC, Olio extravergine di oliva DOP Lametia
+    url: https://www.arsacweb.it/olio-extravergine-di-oliva-dop-lametia/
+  olio_alto_crotonese:
+    titolo: ARSAC, Olio extravergine di oliva DOP Alto Crotonese
+    url: https://www.arsacweb.it/olio-extravergine-di-oliva-dop-alto-crotonese/
+  olio_bruzio:
+    titolo: ARSAC, Olio extravergine di oliva DOP Bruzio
+    url: https://www.arsacweb.it/olio-extravergine-di-oliva-dop-bruzio/
+  vini_kr:
+    titolo: ARSAC, Vini DOP Cirò e Melissa
+    url: https://www.arsacweb.it/vini-dop-ciro-e-melissa/
+  vini_cs:
+    titolo: ARSAC, Terre di Cosenza DOP
+    url: https://www.arsacweb.it/terre-di-cosenza-dop/
+
+# Voci già presenti nel calendario (configs/calendario_mesi.yaml) che valgono solo in certe zone: si riconoscono dalla sezione,
+# dalla coltura e, se serve, dall'inizio del testo. scripts/calendario_mesi.py aggiunge loro il campo «zone».
+voci:
+  - {sezione: semine, coltura: Cipolla rossa di Tropea, zone: [lametino]}
+  - {sezione: raccolte, coltura: Cipolla rossa di Tropea, zone: [lametino]}
+  - {sezione: semine, coltura: Patata della Sila IGP, zone: [sila]}
+  - {sezione: raccolte, coltura: Patata della Sila IGP, zone: [sila]}
+  - {sezione: semine, coltura: Finocchio di Isola Capo Rizzuto IGP, zone: [crotonese]}
+  - {sezione: raccolte, coltura: Finocchio di Isola Capo Rizzuto IGP, zone: [crotonese]}
+  - {sezione: raccolte, coltura: Bergamotto di Reggio Calabria, zone: [reggino, locride]}
+  - {sezione: lavori, coltura: Bergamotto, zone: [reggino, locride]}
+  - {sezione: raccolte, coltura: Limone di Rocca Imperiale IGP, zone: [sibari]}
+  - {sezione: raccolte, coltura: Fichi di Cosenza DOP, zone: [cosentino_tirrenico, sibari]}
+  - {sezione: lavori, coltura: Olivo, inizio: Comuni delimitati per Xylella, zone: [gioia_tauro]}
+
+# Per ogni zona: luoghi (nomi scritti nei bollettini dell'area, controllati dal test), colture (cosa c'è, con la fonte) e avvisi
+# (da sapere; «mesi» se valgono solo in certi mesi). Le colture seguite dai bollettini si ricavano dai bollettini stessi.
+zone:
+  - id: gioia_tauro
+    nome: Piana di Gioia Tauro
+    arsac: Area 7, Tirreno reggino
+    area: 7
+    luoghi: [Rosarno, Taurianova, Seminara, Cittanova, Terranova Sappo Minulio]
+    colture:
+      - t: "Agrumi: nella provincia di Reggio Calabria arance 5.450,98 ha e clementine 1.618,75 ha (dato provinciale, non solo della Piana)."
+        f: [agrumi_bil]
+    avvisi:
+      - t: "Xylella fastidiosa subsp. pauca a Taurianova: zona infetta di 80 m e zona cuscinetto di 2,5 km (decreto 15068 dell'8 settembre 2026). Disseccamenti sospetti: segnalare subito, senza tagliare da soli."
+        f: [xylella_dd, 'lez:cal_olivo']
+      - t: "Aleurocanthus spiniferus: area demarcata (decreto dirigenziale 10918 del 25 luglio 2025) nei comuni di Gioia Tauro e Rizziconi."
+        f: [agrumi_bil, 'lez:cal_agrumi']
+      - t: "Mosca dell'olivo: a inizio novembre 2026 l'ARSAC ha segnalato picchi a Gioia Tauro."
+        f: [arsac_ott26]
+        mesi: [10, 11]
+      - t: "Ore di freddo dei fruttiferi: l'ARSAC le segue dal 1° dicembre al 31 marzo con le stazioni della Piana di Gioia Tauro (bassa e media, media e alta) e del Vibonese (Monte Poro)."
+        f: [freddo]
+        mesi: [12, 1, 2, 3]
+
+  - id: reggino
+    nome: Reggino e costa ionica reggina
+    arsac: Area 6, Ionio reggino
+    area: 6
+    luoghi: [Pellaro, Palizzi]
+    colture:
+      - t: "Bergamotto di Reggio Calabria DOP: fascia costiera di circa 100 km tra Villa San Giovanni e Gioiosa Ionica, sul Tirreno e sullo Ionio; per l'ARSAC 1.500 ha sulla costa ionica reggina da Monasterace a Villa San Giovanni."
+        f: [bergamotto_dop, agrumi_bil]
+      - t: "Reggio Calabria è la seconda provincia per agrumi: 11.052,79 ha su 29.832 ha della Calabria."
+        f: [agrumi_bil]
+    avvisi: []
+
+  - id: locride
+    nome: Locride
+    arsac: Area 8, Locride
+    area: 8
+    luoghi: [Locri, Caulonia, Casignana, Stilo]
+    colture:
+      - t: "Bergamotto di Reggio Calabria DOP: la fascia costiera arriva fino a Gioiosa Ionica."
+        f: [bergamotto_dop]
+    avvisi:
+      - t: "Aleurocanthus spiniferus: area demarcata (decreto dirigenziale 10918 del 25 luglio 2025) nei comuni di Benestare e Bovalino."
+        f: [agrumi_bil, 'lez:cal_agrumi']
+
+  - id: catanzarese
+    nome: Catanzarese
+    arsac: Area 4, Catanzarese
+    area: 4
+    luoghi: [Catanzaro, Sellia Marina]
+    colture:
+      - t: "Agrumi nella provincia di Catanzaro: 2.906,23 ha. Pomodoro da industria nel 2025: 300 ha."
+        f: [agrumi_bil, pomodoro_bil]
+    avvisi:
+      - t: "Cicaline della vite: nel 2025 gli attacchi maggiori sono stati nelle province di Crotone e Catanzaro; quasi assenti a Cosenza e Reggio Calabria."
+        f: [vite_bil]
+        mesi: [7, 8, 9, 10]
+
+  - id: lametino
+    nome: Lametino e Vibonese
+    arsac: Area 3, Piana di Lamezia (con il Vibonese)
+    area: 3
+    luoghi: [Lamezia, Vibo]
+    colture:
+      - t: "Olio DOP Lametia: 9 comuni della piana di Lamezia (Lamezia Terme, Gizzeria, Curinga, Maida, San Pietro a Maida, Pianopoli, Feroleto Antico e in parte Filadelfia e Francavilla Angitola); Carolea almeno 90%."
+        f: [olio_lametia]
+      - t: "Cipolla rossa di Tropea IGP: 23 comuni della costa tirrenica, 13 in provincia di Vibo Valentia, 5 in provincia di Catanzaro (Nocera Terinese, Falerna, Gizzeria, Lamezia Terme, Curinga), 5 in provincia di Cosenza (Amantea, Longobardi, Fiumefreddo Bruzio, Belmonte Calabro, Serra d'Aiello)."
+        f: [cipolla_igp]
+      - t: "Agrumi: Vibo Valentia 1.669,3 ha; Catanzaro 2.906,23 ha (dati provinciali)."
+        f: [agrumi_bil]
+    avvisi:
+      - t: "Vite: l'oidio è comparso presto, ai primi di giugno, nel Lametino (bilancio 2024-2025); peronospora con danni non oltre il 15% tra Lametino e Cosentino."
+        f: [vite_bil, 'lez:cal_vite']
+        mesi: [5, 6, 7]
+      - t: "Aleurocanthus spiniferus: area demarcata (decreto dirigenziale 10918 del 25 luglio 2025) nel comune di Gizzeria."
+        f: [agrumi_bil, 'lez:cal_agrumi']
+      - t: "Ore di freddo dei fruttiferi: l'ARSAC le segue dal 1° dicembre al 31 marzo anche con le stazioni del Vibonese (Monte Poro)."
+        f: [freddo]
+        mesi: [12, 1, 2, 3]
+
+  - id: crotonese
+    nome: Crotonese
+    arsac: Area 5, Crotonese
+    area: 5
+    luoghi: [Rocca di Neto, Cirò Marina, Isola, Cutro, Verzino]
+    colture:
+      - t: "Finocchio di Isola Capo Rizzuto IGP: 8 comuni della costa ionica (Crotone, Cutro, Isola di Capo Rizzuto, Mesoraca, Rocca di Neto, Strongoli, Belcastro, Botricello); tipologia precoce e tardiva."
+        f: [finocchio_igp]
+      - t: "Olio DOP Alto Crotonese: 6 comuni (Castelsilano e Savelli in parte, Cerenzia, Pallagorio, San Nicola dell'Alto, Verzino); Carolea almeno 70%."
+        f: [olio_alto_crotonese]
+      - t: "Vini DOP Cirò (Cirò e Cirò Marina), Melissa e Sant'Anna di Isola Capo Rizzuto."
+        f: [vini_kr]
+      - t: "Pomodoro da industria: 1.100 ha nel 2025 in provincia di Crotone, su 1.610 ha della Calabria."
+        f: [pomodoro_bil, 'lez:cal_zone']
+    avvisi:
+      - t: "Gelata del 21 marzo 2025 nella zona Cirò - Rocca di Neto."
+        f: [vite_bil]
+        mesi: [3, 4]
+      - t: "Tignoletta della vite a Cirò: primo volo dalla prima settimana di aprile, secondo dopo il 15-20 giugno, terzo dalla terza decade di luglio."
+        f: [vite_bil, 'lez:cal_vite']
+        mesi: [4, 6, 7, 8]
+      - t: "Cicaline della vite: nel 2025 gli attacchi maggiori sono stati nelle province di Crotone e Catanzaro."
+        f: [vite_bil]
+        mesi: [7, 8, 9, 10]
+
+  - id: sibari
+    nome: Piana di Sibari e Ionio cosentino
+    arsac: Area 2, Cosenza ionica
+    area: 2
+    luoghi: [Acri, Mirto]
+    colture:
+      - t: "Clementine di Calabria IGP: in tutte e cinque le province; il Consorzio è nato nel 2002 a Corigliano Calabro, nella Piana di Sibari. Clementine nella provincia di Cosenza: 7.311,66 ha."
+        f: [clementine_igp, agrumi_bil]
+      - t: "Drupacee (pesco, nettarine, albicocco, ciliegio): la maggior parte delle superfici è nella Piana di Sibari, con le organizzazioni di produttori di Corigliano-Rossano (COAB) e di Castrovillari (Agrintesa). In Calabria pesco 1.800 ha, nettarine 1.200, albicocco 400, ciliegio 200, susino 100."
+        f: [drupacee_bil, 'lez:cal_zone']
+      - t: "Limone di Rocca Imperiale IGP: solo il comune di Rocca Imperiale (CS), cultivar Femminello comune, con primofiore, maiolino e verdello."
+        f: [limone_ri_igp]
+      - t: "Olio DOP Bruzio (48 comuni della provincia di Cosenza): menzioni geografiche Colline Joniche Presilane e Sibaritide."
+        f: [olio_bruzio]
+    avvisi:
+      - t: "Aleurocanthus spiniferus: area demarcata (decreto dirigenziale 10918 del 25 luglio 2025) nel comune di Corigliano Rossano."
+        f: [agrumi_bil, 'lez:cal_agrumi']
+      - t: "Pomodoro da industria: rischio maggiore dopo l'allegagione, tra fine luglio e inizio agosto (bilancio 2024: Crotonese e piana di Sibari)."
+        f: ['lez:cal_pomodoro']
+        mesi: [7, 8]
+
+  - id: cosentino_tirrenico
+    nome: Tirreno cosentino e Valle del Crati
+    arsac: Area 1, Cosenza tirrenica
+    area: 1
+    luoghi: [San Marco Argentano, Verbicaro, Crati]
+    colture:
+      - t: "Cedro di Santa Maria del Cedro DOP: 18 comuni dell'alto Tirreno cosentino, la Riviera dei Cedri (Tortora, Praia a Mare, Scalea, Santa Maria del Cedro, Diamante, Cetraro, Verbicaro e altri). Per l'ARSAC 65 ha tra Tortora e Diamante."
+        f: [cedro_dop, agrumi_bil]
+      - t: "Fichi di Cosenza DOP: tutta la valle del Crati e il versante destro del bacino del Savuto, sulle colline fino a 800 m."
+        f: [fichi_dop]
+      - t: "Olio DOP Bruzio (48 comuni della provincia di Cosenza): menzioni geografiche Fascia Prepollinica e Valle Crati. Vini DOP Terre di Cosenza su tutta la provincia (sottozone Pollino, Donnici, Verbicaro, Esaro, Colline del Crati, Condoleo, San Vito di Luzzi)."
+        f: [olio_bruzio, vini_cs]
+    avvisi:
+      - t: "Giorni con 35 °C o più da aprile a settembre 2024: 69 nella Valle del Crati contro 27 nelle aree costiere del Crotonese e del Catanzarese ionico (52 contro 19 da aprile ad agosto 2025)."
+        f: ['lez:cal_zone']
+        mesi: [6, 7, 8, 9]
+      - t: "Vite: oidio in attacco a luglio nel Cosentino; peronospora con danni non oltre il 15% tra Lametino e Cosentino (bilancio 2024-2025)."
+        f: [vite_bil, 'lez:cal_vite']
+        mesi: [6, 7, 8]
+      - t: "Aleurocanthus spiniferus: area demarcata (decreto dirigenziale 10918 del 25 luglio 2025) nel comune di Rende."
+        f: [agrumi_bil, 'lez:cal_agrumi']
+
+  - id: sila
+    nome: Altopiano della Sila
+    arsac: nessun bollettino di area
+    area: null
+    luoghi: []
+    colture:
+      - t: "Patata della Sila IGP: semina da metà aprile a fine giugno, raccolta dalla seconda metà di agosto al 30 novembre; comuni delle province di Cosenza e Catanzaro sull'altopiano."
+        f: [patata_sila_igp]
+    avvisi:
+      - t: "Per la Sila l'ARSAC non ha un bollettino di area: valgono il bollettino delle aree vicine e il Disciplinare."
+        f: [aree]

@@ -12,6 +12,7 @@ import yaml
 
 RADICE = Path(__file__).resolve().parents[1]
 CONFIG = RADICE / "configs" / "calendario_mesi.yaml"
+ZONE = RADICE / "configs" / "calendario_zone.yaml"
 CATALOGO = RADICE / "app" / "data" / "catalogo.json"
 LEZIONI = RADICE / "app" / "data" / "lezioni.json"
 USCITA = RADICE / "app" / "data" / "calendario.json"
@@ -89,6 +90,19 @@ def costruisci() -> dict:
         out["campo"].append(dict(c))
     out["campo"].sort(key=lambda c: (c["mese"], c["anno"]))
 
+    zone = yaml.safe_load(ZONE.read_text(encoding="utf-8"))
+    nomi = {z["id"]: z["nome"] for z in zone["zone"]}
+    for i, regola in enumerate(zone["voci"]):
+        ignote = [z for z in regola["zone"] if z not in nomi]
+        if ignote or regola["sezione"] not in SEZIONI:
+            raise ValueError(f"zone.voci[{i}]: zona o sezione sconosciuta {ignote or regola['sezione']}")
+        trovate = [v for v in out[regola["sezione"]] if v["coltura"] == regola["coltura"]
+                   and v["testo"].startswith(regola.get("inizio", ""))]
+        if not trovate:
+            raise ValueError(f"zone.voci[{i}]: nessuna voce per {regola['sezione']}/{regola['coltura']}")
+        for v in trovate:
+            v["zone"] = sorted(set(v.get("zone", [])) | set(regola["zone"]))
+
     elenco = {k: v for k, v in fonti.items() if k in usate}
     mancanti = set(fonti) - usate
     if mancanti:
@@ -96,7 +110,7 @@ def costruisci() -> dict:
     for f in sorted(x for x in usate if x.startswith("lez:")):
         elenco[f] = {"titolo": lezioni[f[4:]]["titolo"].split(":")[0], "lezione": f[4:]}
     return {"aggiornato": cfg["aggiornato"], "avvertenza": cfg["avvertenza"], "bollettini": cfg["bollettini"],
-            "fonti": elenco, **out}
+            "zone": [{"id": z["id"], "nome": z["nome"]} for z in zone["zone"]], "fonti": elenco, **out}
 
 
 def main() -> None:

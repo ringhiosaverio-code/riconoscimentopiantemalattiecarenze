@@ -105,6 +105,13 @@
       $('kl-def').innerHTML = defs.map(function (c) { return opt(c.label, c.name); }).join('');
       $('kl-start').value = isoOggi(0); $('kl-harvest').value = isoOggi(120);
       $('kl-status').textContent = '';
+      calendario().then(function (c) {  // zone: stesso elenco del calendario mese per mese; la scelta si ricorda sul telefono
+        $('kl-zona').innerHTML = '<option value="">Tutta la Calabria</option>' + (c.zone || []).map(function (z) { return opt(z.id, z.nome); }).join('');
+        $('kl-zona').value = window.CalendarioMese ? CalendarioMese.zonaCorrente() : '';
+        klZona();
+      }, function () { /* senza il calendario il Piano funziona lo stesso, senza zona */ });
+      $('kl-zona').addEventListener('change', function () { if (window.CalendarioMese) CalendarioMese.impostaZona($('kl-zona').value); klZona(); });
+      $('kl-start').addEventListener('change', klZona);
       $('kl-kind').addEventListener('change', klKind);
       $('kl-crop').addEventListener('change', klCrop);
       $('kl-adv').addEventListener('change', klAdv);
@@ -127,7 +134,7 @@
     var niente = function () { return null; };
     meseReady = Promise.all([calendario(), catReady.catch(niente), ready.catch(niente)]).then(function (a) {
       CalendarioMese.monta({ el: $('cm-box'), dati: a[0], esc: esc, catalogo: function () { return DATA.cat; }, gowan: gowanPerRiga, altri: altriPerRiga,
-        consigli: openConsigli, piano: function (c, id) { openCalendario(c, id, null); } });
+        zone: zoneDati, consigli: openConsigli, piano: function (c, id) { openCalendario(c, id, null); } });
     });
     meseReady.catch(function () { meseReady = null; $('cm-box').innerHTML = '<p class="muted">Calendario non disponibile: ricarica la pagina.</p>'; });
   }
@@ -137,6 +144,22 @@
     if (cvReady || !window.Cultivar) return;
     cvReady = getJSON('cultivar.json').then(function (d) { Cultivar.monta({ el: $('cv-box'), dati: d, esc: esc }); });
     cvReady.catch(function () { cvReady = null; $('cv-box').innerHTML = '<p class="muted">Cultivar non disponibili: controlla la rete e riprova.</p>'; });
+  }
+  var zonaReady = null;
+  function zoneDati() {  // app/data/calendario_zone.json: si scarica solo quando si sceglie una zona
+    if (!zonaReady) { zonaReady = getJSON('calendario_zone.json'); zonaReady.catch(function () { zonaReady = null; }); }
+    return zonaReady;
+  }
+  // Piano dei trattamenti: con una zona scelta mostra cosa scriveva l'ARSAC per quella coltura nel mese del primo trattamento (non cambia il calcolo)
+  function klZona() {
+    var box = $('kl-zbox'), z = $('kl-zona').value;
+    if (!box || !window.CalendarioMese) return;
+    if (!z) { box.innerHTML = ''; return; }
+    var m = Number(($('kl-start').value || isoOggi(0)).slice(5, 7)), g = CalendarioMese.gruppoDi($('kl-crop').value);
+    box.innerHTML = '<p class="muted small">Carico i dati della zona…</p>';
+    zoneDati().then(function (zd) {
+      if ($('kl-zona').value === z) box.innerHTML = '<div class="cal-zonabox cal-zona-piano">' + CalendarioMese.zonaHtml(zd, z, m, g) + '</div>';
+    }, function () { box.innerHTML = '<p class="muted small">Dati della zona non disponibili: controlla la rete e riprova.</p>'; });
   }
   var calReady = null;
   function calendario() {
@@ -151,6 +174,7 @@
   function klCrop() {
     var crop = $('kl-crop').value, adv = $('kl-adv'), ph = $('kl-phase');
     $('kl-out').innerHTML = '';
+    klZona();
     if (!crop) { inAttesa(adv, 'Prima scegli la coltura'); inAttesa(ph, 'Prima la coltura'); inAttesa($('kl-sit'), 'Prima la malattia'); klReady(); return; }
     var list = Consigli.avversita(CS, crop), c = CS.cat.colture[CS.colture[crop].i];
     var grp = function (t) {
