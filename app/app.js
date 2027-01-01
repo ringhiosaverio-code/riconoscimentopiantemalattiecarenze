@@ -268,6 +268,7 @@
     if (name === 'tank') ready.then(initTank);
     if (name === 'consigli') catReady.then(initConsigli, function () { $('cs-status').textContent = 'Catalogo non disponibile: ricarica la pagina.'; });
     if (name === 'mese') initMese();
+    if (name === 'quiz' && window.QuizGiri) aggiornaQuiz();
     if (name === 'calendario') catReady.then(initCalendario, function () { $('kl-status').textContent = 'Catalogo non disponibile: ricarica la pagina.'; });
     if (name === 'corsi') initCorsi();
     var y = ricorda && posizioni[name] ? posizioni[name] : 0;
@@ -2674,7 +2675,7 @@
   }
 
   // ------------------------------------------------------------------ quiz
-  var qCur = null, score = { ok: 0, tot: 0 };
+  var qCur = null, qItem = null, ultima = null, giro = null;
   function nameOf(head, label) {
     return classOf(head, label).name;
   }
@@ -2682,7 +2683,74 @@
   function quizSeen() { try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '{}') || {}; } catch (e) { return {}; } }
   function quizSeenSave(o) { try { localStorage.setItem(SEEN_KEY, JSON.stringify(o)); } catch (e) { /* senza memoria si va avanti lo stesso */ } }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  $('q-new').addEventListener('click', nextQuestion);
+  $('q-new').addEventListener('click', function () { iniziaGiro(); });
+  // giri da 10, ripasso a distanza (app/quiz_giri.js) e foto segnalate: tutto resta in questo telefono
+  var RIP_KEY = 'plantcare-quiz-ripasso', SEGN_KEY = 'plantcare-quiz-segnalate', GIRI_KEY = 'plantcare-quiz-giri';
+  function leggi(k, vuoto) { try { return JSON.parse(localStorage.getItem(k) || 'null') || vuoto; } catch (e) { return vuoto; } }
+  function scrivi(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* senza memoria si va avanti */ } }
+  function oggi() { return QuizGiri.giorno(new Date()); }
+  function dataBreve(g) { var a = g.split('-'); return new Date(+a[0], +a[1] - 1, +a[2], 12).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' }); }
+  function chiaveQ(item) { return item.head + '|' + item.label; }
+  // in cima: il ripasso di oggi (o quando torna il prossimo); in fondo: le foto segnalate
+  function aggiornaQuiz() {
+    var piano = leggi(RIP_KEY, {}), n = QuizGiri.scadute(piano, oggi()).length, prox = QuizGiri.prossimo(piano, oggi()), box = $('q-ripasso');
+    box.innerHTML = n ? '<button type="button" class="secondary" id="q-ripasso-vai">Ripasso di oggi: ' + n + (n === 1 ? ' argomento' : ' argomenti') + '</button>'
+      : prox ? '<p class="muted small">Prossimo ripasso: ' + esc(dataBreve(prox)) + '.</p>' : '';
+    box.hidden = !box.innerHTML;
+    if (n) $('q-ripasso-vai').addEventListener('click', function () { iniziaGiro(true); });
+    var s = Object.keys(leggi(SEGN_KEY, {})).length, f = $('q-segnalate');
+    f.hidden = !s;
+    if (s) {
+      f.innerHTML = 'Foto segnalate: ' + s + ' (non te le mostro più). <button type="button" class="link" id="q-copia">Copia l\'elenco</button> per mandarmelo: le tolgo dal quiz.';
+      $('q-copia').addEventListener('click', function () {
+        var testo = QuizGiri.elenco(leggi(SEGN_KEY, {}));
+        var fallito = function () { f.innerHTML = 'Copia a mano questo elenco:<textarea rows="5" readonly>' + esc(testo) + '</textarea>'; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(testo).then(function () { $('q-copia').textContent = 'Copiato ✓'; }, fallito);
+        else fallito();
+      });
+    }
+  }
+  function iniziaGiro(soloRipasso) {
+    var chiavi = soloRipasso ? QuizGiri.scadute(leggi(RIP_KEY, {}), oggi()).slice(0, QuizGiri.DOMANDE) : null;
+    giro = { n: chiavi ? chiavi.length : QuizGiri.DOMANDE, ok: 0, tot: 0, errori: [], ripasso: chiavi, finito: false };
+    $('q-new').textContent = 'Ricomincia il giro';
+    $('tab-quiz').classList.add('in-giro');
+    $('q-fine').hidden = true;
+    nextQuestion();
+  }
+  // toccando una foto del quiz si apre grande (stesso velo delle lezioni); si chiude toccandola o con Esc
+  function apriFoto(src, didascalia) {
+    var v = document.createElement('div');
+    v.className = 'lz-zoom q-grande'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', 'Foto ingrandita');
+    v.innerHTML = '<button type="button" class="lz-zoom-x" aria-label="Chiudi">&times;</button><img alt="" src="' + esc(src) + '">' +
+      (didascalia ? '<div class="lz-zoom-c">' + didascalia + '</div>' : '');
+    var tasto = function (e) { if (e.key === 'Escape') chiudi(); };
+    var chiudi = function () { if (v.parentNode) v.parentNode.removeChild(v); document.removeEventListener('keydown', tasto); };
+    v.addEventListener('click', chiudi); document.addEventListener('keydown', tasto);
+    document.body.appendChild(v);
+  }
+  $('q-foto').addEventListener('click', function () { if ($('q-img').getAttribute('src')) apriFoto($('q-img').getAttribute('src'), ''); });
+  // «Foto sbagliata?»: non torna più su questo telefono; se avevi già risposto, quella risposta non conta
+  $('q-sbagliata').addEventListener('click', function () {
+    var item = qItem; if (!item) return;
+    var s = leggi(SEGN_KEY, {}); s[item.img] = chiaveQ(item); scrivi(SEGN_KEY, s);
+    $('q-sbagliata').disabled = true;
+    if (qCur) { qCur = null; aggiornaQuiz(); nextQuestion(); return; }
+    if (ultima && giro) {
+      giro.tot--; if (ultima.giusta) giro.ok--; else giro.errori.pop();
+      scrivi(RIP_KEY, ultima.piano); quizErrorsSave(ultima.errori);
+      ultima = null;
+      $('q-score').textContent = testoPunti();
+    }
+    $('q-exp').innerHTML = '<div class="reader"><p><strong>Segnata.</strong> Non la rivedrai e questa risposta non conta.</p>' + avanti() + '</div>';
+    collegaAvanti();
+    aggiornaQuiz();
+  });
+  function testoPunti() { return giro && giro.tot ? 'In questo giro: ' + giro.ok + ' giust' + (giro.ok === 1 ? 'a' : 'e') + ' su ' + giro.tot : ''; }
+  function avanti() {
+    return '<p class="q-avanti"><button type="button" id="q-next">' + (giro && giro.tot >= giro.n ? 'Vedi il risultato' : 'Avanti') + ' &rarr;</button></p>';
+  }
+  function collegaAvanti() { if ($('q-next')) $('q-next').addEventListener('click', function () { nextQuestion(); }); }
   var N_RISPOSTE = 5, recenti = [];  // risposte per domanda; specie delle ultime domande (non tornano subito)
   // argomenti sbagliati: tornano più spesso finché non si risponde giusto (memoria nel telefono)
   var ERR_KEY = 'plantcare-quiz-errori';
@@ -2707,44 +2775,60 @@
     return out;
   }
   function nextQuestion() {
+    if (!giro || giro.finito) { iniziaGiro(); return; }
     ready.then(function () {
+      if (giro.tot >= giro.n) { mostraRisultato(); return; }
       var cat = $('q-cat').value;
       var corso = cat.indexOf('corso:') === 0 ? corsoDa(cat.slice(6)) : null;
-      var pool = DATA.quiz.filter(function (q) {
-        if (corso) return Corsi.contiene(corso, q);
-        if (cat === 'organ') return q.organ && q.organ !== 'leaf';
-        if (cat === 'cal') return q.cal || q.sud;
-        return cat === 'any' || q.head === cat;
-      });
-      if (!pool.length) { $('q-text').textContent = 'Nessuna foto per questa categoria.'; $('q-box').hidden = false; return; }
-      // foto non ancora viste per prime; quando sono finite si ricomincia
-      var seen = quizSeen(), fresh = pool.filter(function (q) { return !seen[q.img]; });
-      if (!fresh.length) { pool.forEach(function (q) { delete seen[q.img]; }); fresh = pool; }
-      // 4 domande su 10 di ripasso se ci sono errori; delle altre, 7 su 10 su colture, malattie e insetti tipici del
-      // Sud e della Calabria, 2 su 10 su quelli del Disciplinare calabrese, 1 su 10 sul resto. Dentro ogni gruppo si
-      // sceglie prima la specie e poi la foto, così compaiono tutte le specie e non solo quelle con più foto.
-      var errs = quizErrors(), review = false, item = null;
-      var wrong = pool.filter(function (q) { return errs[q.head + '|' + q.label]; });
-      if (wrong.length && Math.random() < 0.4) {
-        var wf = wrong.filter(function (q) { return !seen[q.img]; });
-        item = pickWeighted(wf.length ? wf : wrong, function (q) { return errs[q.head + '|' + q.label]; });
-        review = true;
+      var segnalate = leggi(SEGN_KEY, {});
+      var buone = DATA.quiz.filter(function (q) { return !segnalate[q.img]; });
+      var seen = quizSeen(), errs = quizErrors(), review = false, item = null;
+      if (giro.ripasso) {
+        // il ripasso di oggi: un argomento per domanda, con una foto di quella classe (meglio se non ancora vista)
+        while (!item && giro.tot < giro.n) {
+          var k = giro.ripasso[giro.tot], lista = buone.filter(function (q) { return chiaveQ(q) === k; });
+          if (!lista.length) { var piano = leggi(RIP_KEY, {}); delete piano[k]; scrivi(RIP_KEY, piano); giro.ripasso.splice(giro.tot, 1); giro.n--; continue; }
+          var nuoveFoto = lista.filter(function (q) { return !seen[q.img]; });
+          item = pickWeighted(nuoveFoto.length ? nuoveFoto : lista, function () { return 1; });
+          review = true;
+        }
+        if (!item) { mostraRisultato(); return; }
       } else {
-        var tiers = [fresh.filter(function (q) { return q.sud; }), fresh.filter(function (q) { return q.cal && !q.sud; }),
-                     fresh.filter(function (q) { return !q.cal && !q.sud; })];
-        var probs = [0.7, 0.2, 0.1], r = Math.random(), src = null;
-        for (var t = 0; t < 3; t++) { if (tiers[t].length && r < probs[t]) { src = tiers[t]; break; } r -= probs[t]; }
-        if (!src) src = tiers.filter(function (x) { return x.length; })[0];
-        var byClass = {};
-        src.forEach(function (q) { (byClass[q.head + '|' + q.label] = byClass[q.head + '|' + q.label] || []).push(q); });
-        // le specie delle ultime domande non tornano subito, così le foto cambiano di più
-        var keys = Object.keys(byClass), nuove = keys.filter(function (k) { return recenti.indexOf(k) < 0; });
-        if (nuove.length) keys = nuove;
-        var list = byClass[keys[Math.floor(Math.random() * keys.length)]];
-        // dentro la specie, più spesso le foto difficili: quelle su cui anche il modello esita (d alto)
-        item = pickWeighted(list, function (q) { return 0.4 + (q.d != null ? q.d : 0.3); });
+        var pool = buone.filter(function (q) {
+          if (corso) return Corsi.contiene(corso, q);
+          if (cat === 'organ') return q.organ && q.organ !== 'leaf';
+          if (cat === 'cal') return q.cal || q.sud;
+          return cat === 'any' || q.head === cat;
+        });
+        if (!pool.length) { $('q-text').textContent = 'Nessuna foto per questa categoria.'; $('q-box').hidden = false; return; }
+        // foto non ancora viste per prime; quando sono finite si ricomincia
+        var fresh = pool.filter(function (q) { return !seen[q.img]; });
+        if (!fresh.length) { pool.forEach(function (q) { delete seen[q.img]; }); fresh = pool; }
+        // 4 domande su 10 di ripasso se ci sono errori; delle altre, 7 su 10 su colture, malattie e insetti tipici del
+        // Sud e della Calabria, 2 su 10 su quelli del Disciplinare calabrese, 1 su 10 sul resto. Dentro ogni gruppo si
+        // sceglie prima la specie e poi la foto, così compaiono tutte le specie e non solo quelle con più foto.
+        var wrong = pool.filter(function (q) { return errs[chiaveQ(q)]; });
+        if (wrong.length && Math.random() < 0.4) {
+          var wf = wrong.filter(function (q) { return !seen[q.img]; });
+          item = pickWeighted(wf.length ? wf : wrong, function (q) { return errs[chiaveQ(q)]; });
+          review = true;
+        } else {
+          var tiers = [fresh.filter(function (q) { return q.sud; }), fresh.filter(function (q) { return q.cal && !q.sud; }),
+                       fresh.filter(function (q) { return !q.cal && !q.sud; })];
+          var probs = [0.7, 0.2, 0.1], r = Math.random(), src = null;
+          for (var t = 0; t < 3; t++) { if (tiers[t].length && r < probs[t]) { src = tiers[t]; break; } r -= probs[t]; }
+          if (!src) src = tiers.filter(function (x) { return x.length; })[0];
+          var byClass = {};
+          src.forEach(function (q) { (byClass[chiaveQ(q)] = byClass[chiaveQ(q)] || []).push(q); });
+          // le specie delle ultime domande non tornano subito, così le foto cambiano di più
+          var keys = Object.keys(byClass), nuove = keys.filter(function (k) { return recenti.indexOf(k) < 0; });
+          if (nuove.length) keys = nuove;
+          var list = byClass[keys[Math.floor(Math.random() * keys.length)]];
+          // dentro la specie, più spesso le foto difficili: quelle su cui anche il modello esita (d alto)
+          item = pickWeighted(list, function (q) { return 0.4 + (q.d != null ? q.d : 0.3); });
+        }
       }
-      recenti.push(item.head + '|' + item.label); if (recenti.length > 15) recenti.shift();
+      recenti.push(chiaveQ(item)); if (recenti.length > 15) recenti.shift();
       seen[item.img] = 1; quizSeenSave(seen);
       var labels = {};
       DATA.quiz.forEach(function (q) { if (q.head === item.head) labels[q.label] = q.plant; });
@@ -2755,24 +2839,27 @@
       }
       // risposte sbagliate: prima 3 tra quelle che si confondono di più con la giusta (dal controllo del modello sulle
       // foto del quiz, configs/quiz_verifica.json), poi a caso tra le altre della stessa coltura
-      var simili = (((DATA.quizTips || {}).simili || {})[item.head + '|' + item.label] || []).filter(function (l) { return l in labels && l !== item.label; });
-      var opts = [item.label], seen = {};
-      chiaviEquivalenti(item.head, item.label).forEach(function (k) { seen[k] = true; });
+      var simili = (((DATA.quizTips || {}).simili || {})[chiaveQ(item)] || []).filter(function (l) { return l in labels && l !== item.label; });
+      var opts = [item.label], usate = {};
+      chiaviEquivalenti(item.head, item.label).forEach(function (k) { usate[k] = true; });
       var nSimili = 0;
       simili.concat(shuffle(others)).forEach(function (l, i) {
         var ks = chiaviEquivalenti(item.head, l), simile = i < simili.length;
         if (simile && nSimili >= 3) return;
-        if (opts.length < N_RISPOSTE && opts.indexOf(l) < 0 && !ks.some(function (k) { return seen[k]; })) {
-          opts.push(l); ks.forEach(function (k) { seen[k] = true; }); if (simile) nSimili++;
+        if (opts.length < N_RISPOSTE && opts.indexOf(l) < 0 && !ks.some(function (k) { return usate[k]; })) {
+          opts.push(l); ks.forEach(function (k) { usate[k] = true; }); if (simile) nSimili++;
         }
       });
       if (opts.length < 4) { $('q-text').textContent = 'Classi insufficienti: scegli un\'altra categoria.'; return; }
-      qCur = { item: item, opts: shuffle(opts) };
+      qCur = { item: item, opts: shuffle(opts) }; qItem = item; ultima = null;
       var questions = { plant: 'Quale coltura è?', disease: 'Quale malattia o danno si vede?', deficiency: 'Che disturbo nutrizionale si vede?', pest: 'Quale insetto o acaro è?' };
       var organ = item.organ && DATA.organs.filter(function (o) { return o.id === item.organ; })[0];
-      $('q-text').textContent = (review ? 'Ripasso, l\'ultima volta qui hai sbagliato. ' : '') + (item.danno ? 'Di quale insetto o acaro è questo danno?' : questions[item.head]) + (organ ? ' (parte della pianta: ' + organ.label.toLowerCase() + ')' : '');
+      $('q-passo').textContent = (giro.ripasso ? 'Ripasso di oggi · ' : '') + 'Domanda ' + (giro.tot + 1) + ' di ' + giro.n;
+      $('q-score').textContent = testoPunti();
+      $('q-text').textContent = (review && !giro.ripasso ? 'Ripasso, l\'ultima volta qui hai sbagliato. ' : '') + (item.danno ? 'Di quale insetto o acaro è questo danno?' : questions[item.head]) + (organ ? ' (parte della pianta: ' + organ.label.toLowerCase() + ')' : '');
       $('q-img').src = 'app/quiz/' + item.img;
       $('q-credit').innerHTML = 'Foto: ' + esc(item.credit) + (item.obs ? ' (<a href="' + esc(item.obs) + '" target="_blank" rel="noopener">fonte</a>)' : '');
+      $('q-sbagliata').disabled = false;
       $('q-exp').innerHTML = '';
       var box = $('q-opts'); box.innerHTML = '';
       qCur.opts.forEach(function (l) {
@@ -2781,9 +2868,53 @@
         box.appendChild(b);
       });
       $('q-box').hidden = false;
-      $('q-text').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      $('q-box').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
+  // una foto d'esempio di una classe, per il confronto: tipica (il modello non esita) e della stessa coltura
+  function fotoEsempio(head, label, plant) {
+    var segnalate = leggi(SEGN_KEY, {});
+    var l = DATA.quiz.filter(function (q) { return q.head === head && q.label === label && !segnalate[q.img]; });
+    var stessa = l.filter(function (q) { return q.plant === plant; });
+    return (stessa.length ? stessa : l).sort(function (a, b) { return (a.d != null ? a.d : 0.3) - (b.d != null ? b.d : 0.3); })[0] || null;
+  }
+  function confronto(item, scelta) {
+    var es = fotoEsempio(item.head, scelta, item.plant);
+    if (!es) return '';
+    var fig = function (img, classe, testo) { return '<figure><button type="button" class="q-zoom" data-src="app/quiz/' + esc(img) + '"><img alt="" src="app/quiz/' + esc(img) + '"></button><figcaption><span class="' + classe + '">' + testo + '</span></figcaption></figure>'; };
+    return '<div class="q-confronto">' + fig(es.img, 'q-ko', 'La tua: ' + esc(nameOf(item.head, scelta))) +
+      fig(item.img, 'q-ok', 'Era: ' + esc(nameOf(item.head, item.label))) + '</div>';
+  }
+  function videoLezione(item) {
+    var l = DATA.lezioni && DATA.lezioni.per_classe && DATA.lezioni.per_classe[chiaveQ(item)];
+    return l && l.length ? '<a href="#" class="go-lez q-video" data-lz="' + esc(l[0]) + '">▶ Guarda la video-lezione</a>' : '';
+  }
+  function mostraRisultato() {
+    giro.finito = true; qCur = null; qItem = null;
+    $('q-box').hidden = true; $('q-score').textContent = '';
+    var storia = leggi(GIRI_KEY, []);
+    if (giro.tot) { storia = QuizGiri.registraGiro(storia, giro.ok, giro.tot, oggi()); scrivi(GIRI_KEY, storia); }
+    var h = '<div class="q-risultato"><p class="q-voto">' + giro.ok + ' su ' + giro.tot + '</p><p>' +
+      (!giro.tot ? 'Niente da ripassare.' : !giro.errori.length ? 'Tutte giuste!' : 'Gli errori tornano nel «Ripasso di oggi»: domani, poi dopo 3 e 7 giorni.') + '</p>';
+    if (giro.errori.length) h += '<ul class="q-errori">' + giro.errori.map(function (e) {
+      return '<li><button type="button" class="q-zoom" data-src="app/quiz/' + esc(e.item.img) + '"><img alt="" src="app/quiz/' + esc(e.item.img) + '"></button><div><strong>' + esc(nameOf(e.item.head, e.item.label)) + '</strong><br><span class="muted">hai scelto ' + esc(nameOf(e.item.head, e.scelta)) + '</span><br>' + videoLezione(e.item) + '</div></li>';
+    }).join('') + '</ul>';
+    if (storia.length > 1) h += '<p class="muted small">Ultimi giri: ' + storia.slice(-6).map(function (g) { return g[1] + '/' + g[2]; }).join(' · ') + '</p>';
+    h += '<div class="row"><button type="button" id="q-rifai">Nuovo giro</button></div></div>';
+    $('q-fine').innerHTML = h; $('q-fine').hidden = false;
+    $('q-new').textContent = 'Inizia un giro di 10';
+    $('tab-quiz').classList.remove('in-giro');
+    $('q-rifai').addEventListener('click', function () { iniziaGiro(); });
+    collegaZoom($('q-fine'));
+    aggiornaQuiz();
+    $('q-fine').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function collegaZoom(box) {
+    Array.prototype.forEach.call(box.querySelectorAll('.q-zoom'), function (b) {
+      b.addEventListener('click', function () { apriFoto(b.getAttribute('data-src'), ''); });
+    });
+  }
+
   // Scheda in sintesi dopo la risposta (malattie e insetti): cos'è, gruppo, colture, causa, se serve il
   // laboratorio, se è regolamentato, dove compare nelle norme di difesa della Calabria. Solo dati con fonte.
   function quizSummary(item) {
@@ -2966,30 +3097,37 @@
       b.disabled = true;
       if (q.opts[i] === q.item.label) b.classList.add('ok'); else if (q.opts[i] === choice) b.classList.add('ko');
     });
-    score.tot++; if (right) score.ok++;
+    giro.tot++; if (right) giro.ok++; else giro.errori.push({ item: q.item, scelta: choice });
+    // com'era prima, se poi la foto viene segnalata
+    ultima = { giusta: right, piano: leggi(RIP_KEY, {}), errori: quizErrors() };
     // storico per i corsi (prima di aggiornare il ripasso: la prima volta parte dagli argomenti già da ripassare)
     var st = storicoCorsi(); Corsi.registra(st, q.item, right); storicoCorsiSave(st);
-    var errs = quizErrors(), ek = q.item.head + '|' + q.item.label;
+    var errs = quizErrors(), ek = chiaveQ(q.item);
     if (right) { if (errs[ek]) { errs[ek]--; if (errs[ek] <= 0) delete errs[ek]; } } else { errs[ek] = Math.min(5, (errs[ek] || 0) + 2); }
     quizErrorsSave(errs);
-    $('q-score').textContent = 'Punteggio: ' + score.ok + ' su ' + score.tot;
-    var h = '<div class="reader"><p><strong>' + (right ? 'Corretto!' : 'Sbagliato.') + '</strong> Risposta: ' + esc(nameOf(q.item.head, q.item.label)) + '</p>';
-    if (q.item.head === 'deficiency') h += '<p class="muted">Etichetta degli autori del dataset; la conferma richiede l\'analisi fogliare.</p>';
+    scrivi(RIP_KEY, QuizGiri.risposta(leggi(RIP_KEY, {}), ek, right, oggi()));
+    $('q-score').textContent = testoPunti();
     var qc = classOf(q.item.head, q.item.label);
-    if ((q.item.head === 'disease' && qc.cause !== 'sano') || q.item.head === 'pest') h += quizSummary(q.item);
+    var h = '<div class="reader q-esito"><p class="q-verdetto"><strong class="' + (right ? 'q-ok">Corretto!' : 'q-ko">Sbagliato.') + '</strong> ' +
+      (right ? '' : 'Era ') + '<strong>' + esc(nameOf(q.item.head, q.item.label)) + '</strong></p>';
+    if (!right) h += confronto(q.item, choice) + explainWrong(q.item.head, q.item.label, choice);
+    var video = videoLezione(q.item);
+    if (video) h += '<p>' + video + '</p>';
+    if (q.item.head === 'deficiency') h += '<p class="muted small">Etichetta degli autori del dataset; la conferma richiede l\'analisi fogliare.</p>';
+    var scheda = '';
+    if ((q.item.head === 'disease' && qc.cause !== 'sano') || q.item.head === 'pest') scheda += quizSummary(q.item);
     if ((q.item.head === 'disease' && qc.cause !== 'sano') || q.item.head === 'pest' ||
-        (q.item.head === 'deficiency' && q.item.label !== 'nessun_disturbo_nutrizionale')) h += schedaQuiz(q.item);
-    if (!right) h += explainWrong(q.item.head, q.item.label, choice);
-    var nErr = Object.keys(quizErrors()).length;
+        (q.item.head === 'deficiency' && q.item.label !== 'nessun_disturbo_nutrizionale')) scheda += schedaQuiz(q.item);
+    if (scheda) h += '<details class="q-scheda"><summary>Scheda completa: cos\'è, come si distingue, lotta</summary>' + scheda + '</details>';
     var dv = !right && DATA.corsi && Corsi.dove(DATA.corsi.corsi, q.item);
-    if (dv) h += '<p>Per ripassare: <a href="#" id="q-corso">corso «' + esc(dv.corso.titolo) + '», lezione «' + esc(dv.corso.lezioni[dv.lezione].titolo) + '»</a>.</p>';
-    if (nErr) h += '<p class="muted">Argomenti da ripassare: ' + nErr + '. Torneranno più spesso finché non rispondi giusto' +
-      (DATA.corsi ? '; nella scheda Corsi trovi i <a href="#" id="q-corsi">corsi consigliati</a>' : '') + '.</p>';
-    h += '<p><button type="button" id="q-next">Domanda successiva &rarr;</button></p>';
-    $('q-exp').innerHTML = h + '</div>';
-    $('q-next').addEventListener('click', nextQuestion);
+    if (dv) h += '<p class="small">Per ripassare: <a href="#" id="q-corso">corso «' + esc(dv.corso.titolo) + '», lezione «' + esc(dv.corso.lezioni[dv.lezione].titolo) + '»</a>.</p>';
+    $('q-exp').innerHTML = h + avanti() + '</div>';
+    collegaAvanti();
+    collegaZoom($('q-exp'));
+    // il minimo scorrimento che mostra l'esito sopra il pulsante «Avanti»
+    $('q-exp').querySelector('.q-verdetto').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     if (dv) $('q-corso').addEventListener('click', function (e) { e.preventDefault(); apriCorso(dv.corso.id, dv.lezione); });
-    if ($('q-corsi')) $('q-corsi').addEventListener('click', function (e) { e.preventDefault(); coAperto = null; showTab('corsi'); });
+    aggiornaQuiz();
   }
 
   // ------------------------------------------------------------------ corsi
@@ -3138,7 +3276,7 @@
     else h = '<h3>Consigliati per te</h3><p class="muted">Dalle tue ' + n + ' risposte al quiz: prima i corsi in cui hai più risposte sbagliate ancora da ripassare.</p>' +
       cons.map(function (x) { return corsoBox(x.corso, x.stato, true); }).join('');
     $('co-top').innerHTML = h;
-    if ($('co-vai')) $('co-vai').addEventListener('click', function () { showTab('quiz'); nextQuestion(); });
+    if ($('co-vai')) $('co-vai').addEventListener('click', function () { showTab('quiz'); iniziaGiro(); });
     var gruppo = function (tipo, titolo) {
       return '<h3>' + titolo + '</h3>' + C.filter(function (c) { return c.tipo === tipo; }).map(function (c) { return corsoBox(c, Corsi.stato(c, st), false); }).join('');
     };
@@ -3189,7 +3327,7 @@
     vistaCorsi('corso');
     if (lezOk()) collegaLezioni($('co-corso'), c.id);
     $('co-back').addEventListener('click', function () { coAperto = null; renderCorsi(); window.scrollTo(0, 0); });
-    $('co-quiz').addEventListener('click', function () { $('q-cat').value = 'corso:' + c.id; showTab('quiz'); nextQuestion(); });
+    $('co-quiz').addEventListener('click', function () { $('q-cat').value = 'corso:' + c.id; showTab('quiz'); iniziaGiro(); });
     Array.prototype.forEach.call($('co-corso').querySelectorAll('[data-cls]'), function (f) {
       var vai = function () { renderScheda(c.id, +f.getAttribute('data-lez'), f.getAttribute('data-cls')); };
       f.addEventListener('click', vai);
@@ -3237,7 +3375,7 @@
     vistaCorsi('corso');
     if (lezOk()) collegaLezioni($('co-corso'), c.id);
     $('co-back2').addEventListener('click', function () { renderCorso(id, lez); });
-    $('co-quiz2').addEventListener('click', function () { $('q-cat').value = 'corso:' + c.id; showTab('quiz'); nextQuestion(); });
+    $('co-quiz2').addEventListener('click', function () { $('q-cat').value = 'corso:' + c.id; showTab('quiz'); iniziaGiro(); });
     window.scrollTo(0, 0);
   }
 

@@ -244,5 +244,8 @@ def test_schede_yaml_solo_classi_esistenti():
     import yaml
     x = yaml.safe_load(open(ROOT / "configs" / "corsi_schede.yaml", encoding="utf-8"))
     C = dati()["classi"]
+    # una classe del modello rimasta senza foto nel quiz non sta nei corsi, ma la sua scheda resta per quando le foto tornano
+    lettori = json.load(open(APP / "data" / "readers.json", encoding="utf-8"))
+    note = set(C) | {f"{h}|{c['label']}" for h, v in lettori.items() for c in v["classes"]}
     for sez, head in (("colture", "plant"), ("insetti", "pest"), ("malattie", "disease")):
-        assert not [k for k in x[sez] if f"{head}|{k}" not in C], sez
+        assert not [k for k in x[sez] if f"{head}|{k}" not in note], sez

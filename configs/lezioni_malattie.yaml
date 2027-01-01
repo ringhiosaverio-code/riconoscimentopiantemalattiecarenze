@@ -324,7 +324,7 @@ lezioni:
     breve: "Da dove entrano i batteri, come si moltiplicano e perché pioggia e attrezzi li portano ovunque."
     chiavi: [batteri, batteriosi, rogna, cancro batterico, colpo di fuoco, Pseudomonas, Erwinia, ferite, grandine, rame, essudato, macchie angolose, potatura, kiwi, olivo]
     capitoli: [[batteri_virus, "Macchie, cancri e rogna"], [batteri_virus, "Come si diffondono e quando"]]
-    schede: ["disease|inat:pseudomonas_savastanoi", "disease|inat:erwinia_amylovora", "disease|agml_lemon:Citrus Canker", "disease|pepper_bacterial_spot", "disease|eppo:PSDMAK", "disease|eppo:PSDMSA", "disease|agml_lemon:Bacterial Blight", "disease|agml_grape:Bacterial Leaf Spot", "disease|agml_tom2024:bacterial-floundering-d", "disease|agml_banana:xamthomonas", "disease|agml_potato:Bacteria"]
+    schede: ["disease|inat:pseudomonas_savastanoi", "disease|inat:erwinia_amylovora", "disease|agml_lemon:Citrus Canker", "disease|pepper_bacterial_spot", "disease|eppo:PSDMAK", "disease|eppo:PSDMSA", "disease|agml_grape:Bacterial Leaf Spot", "disease|agml_tom2024:bacterial-floundering-d", "disease|agml_banana:xamthomonas", "disease|agml_potato:Bacteria"]
     passi:
       - {titolo: "Prima stanno fuori", testo: "Molti batteri vivono sulla superficie di foglie e rametti senza fare danni. Nei mesi caldi e piovosi le popolazioni crescono (come quelle della rogna dell'olivo) e restano in attesa di una porta d'ingresso."}
       - {titolo: "Le porte d'ingresso", testo: "Entrano da ferite (grandine, gelo, potatura, raccolta) o da aperture naturali come gli stomi. Nel colpo di fuoco di melo e pero entrano anche dal fiore: umidità o pioggia spingono i batteri verso i nettari."}

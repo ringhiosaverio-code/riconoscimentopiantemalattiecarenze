@@ -3,10 +3,10 @@
 // rete prima, così si ha la versione nuova; se la rete è lenta (più di 4 secondi) o manca si usa la copia nel telefono.
 // I modelli (app/model, app/secondo) li gestisce l'app nelle sue cache e non passano di qui. Le foto del quiz e delle lezioni si
 // salvano man mano che si vedono.
-const CACHE = 'plantcare-app-v87';
+const CACHE = 'plantcare-app-v88';
 const BASE = [
   './', './index.html', './manifest.webmanifest', './app/icona-192.png', './app/icona-512.png',
-  './app/guardia.js', './app/motore-comune.js', './app/motore.js', './app/motore-lavoro.js', './app/app.js', './app/consigli.js', './app/calendario.js', './app/calendario_mese.js', './app/sprayer.js', './app/domande.js', './app/colture_nuove.js', './app/secondo.js', './app/corsi.js', './app/lezioni.js', './app/lezioni_rete.js', './app/lezioni_scene.js', './app/lezioni_scene_pezzi.js', './app/lezioni_scene_piante.js', './app/lezioni_scene_malattie.js', './app/lezioni_scene_insetti.js', './app/lezioni_scene_rame.js', './app/lezioni_scene_principi.js', './app/lezioni_scene_calabria.js', './app/lezioni_disegni_foraggi.js', './app/lezioni_scene_foraggi.js', './app/condividi.js', './app/lib/mp4-muxer.js', './app/lezioni.css', './app/aspetto.css',
+  './app/guardia.js', './app/motore-comune.js', './app/motore.js', './app/motore-lavoro.js', './app/app.js', './app/consigli.js', './app/calendario.js', './app/calendario_mese.js', './app/quiz_giri.js', './app/sprayer.js', './app/domande.js', './app/colture_nuove.js', './app/secondo.js', './app/corsi.js', './app/lezioni.js', './app/lezioni_rete.js', './app/lezioni_scene.js', './app/lezioni_scene_pezzi.js', './app/lezioni_scene_piante.js', './app/lezioni_scene_malattie.js', './app/lezioni_scene_insetti.js', './app/lezioni_scene_rame.js', './app/lezioni_scene_principi.js', './app/lezioni_scene_calabria.js', './app/lezioni_disegni_foraggi.js', './app/lezioni_scene_foraggi.js', './app/condividi.js', './app/lib/mp4-muxer.js', './app/lezioni.css', './app/aspetto.css',
   './app/ort/ort.wasm.min.js', './app/ort/ort-wasm-simd-threaded.mjs', './app/ort/ort-wasm-simd-threaded.wasm',
   './app/data/readers.json', './app/data/organs.json', './app/data/mixing_rules.json', './app/data/sources.json',
   './app/data/quiz.json', './app/data/causes.json', './app/data/quiz_tips.json', './app/data/difesa.json',
