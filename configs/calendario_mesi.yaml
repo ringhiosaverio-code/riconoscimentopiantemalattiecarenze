@@ -22,6 +22,7 @@ fonti:
   opuscolo: {titolo: "ARSAC, I prodotti DOP e IGP della Calabria", url: "https://www.arsacweb.it/wp-content/uploads/2023/09/Opuscolo-DOP-IGP-PAT_web.pdf"}
   bergamotto_dop: {titolo: "ARSAC, Bergamotto di Reggio Calabria DOP", url: "https://www.arsacweb.it/bergamotto-di-reggio-calabria-dop/"}
   unirc_bergamotto: {titolo: "Giuffrè 2019, Università Mediterranea di Reggio Calabria (studio sul bergamotto)", url: "https://doi.org/10.3390/antiox8070221"}
+  amirante: {titolo: "P. Amirante, Macchine ed impianti per la coltivazione della pianta del bergamotto", url: "https://www.researchgate.net/publication/352413454_MACCHINE_ED_IMPIANTI_PER_LA_COLTIVAZIONE_DELLA_PIANTA_DEL_BERGAMOTTO"}
   limone_ri: {titolo: "ARSAC, Limone di Rocca Imperiale IGP", url: "https://www.arsacweb.it/limone-di-rocca-imperiale-igp/"}
   ag_pomodoro: {titolo: "Agraria.org, Pomodoro", url: "https://www.agraria.org/coltivazionierbacee/pomodoro.htm"}
   ag_peperone: {titolo: "Agraria.org, Peperone", url: "https://www.agraria.org/coltivazionierbacee/peperone.htm"}
@@ -187,7 +188,7 @@ raccolte:
   # ---------------- olivo, agrumi, vite
   - {gruppo: olivo, coltura: "Olive da olio", mesi: [10, 11, 12], testo: "Raccolta di solito da metà ottobre a dicembre.", fonti: [ag_olivo, arsac26], dove: Italia}
   - {gruppo: agrumi, coltura: "Agrumi", mesi: [10, 11, 12, 1, 2, 3, 4], testo: "La maturazione va dall'autunno alla primavera, secondo specie e varietà.", fonti: [ag_agrumi], dove: Italia}
-  - {gruppo: agrumi, coltura: "Bergamotto di Reggio Calabria", mesi: [10, 11, 12, 1, 2, 3], testo: "Maturazione da ottobre a marzo. Raccogliere quando la buccia vira dal verde al giallo, senza danneggiarla: è da lì che si estrae l'olio (DOP).", fonti: [unirc_bergamotto, bergamotto_dop], dove: Calabria}
+  - {gruppo: agrumi, coltura: "Bergamotto di Reggio Calabria", mesi: [10, 11, 12, 1, 2, 3], testo: "Maturazione da ottobre a marzo; resa in essenza massima da inizio dicembre a fine gennaio. Raccogliere a mano quando la buccia vira dal verde al giallo, in cassette basse e senza ferirla: l'olio viene da lì (DOP).", fonti: [unirc_bergamotto, bergamotto_dop, amirante], dove: Calabria}
   - {gruppo: agrumi, coltura: "Clementine di Calabria IGP", mesi: [10, 11, 12, 1, 2], testo: "Raccolta da ottobre a febbraio.", fonti: [opuscolo], dove: Calabria}
   - {gruppo: agrumi, coltura: "Limone di Rocca Imperiale IGP", mesi: [5, 6, 7], testo: "Raccolta del maiolino.", fonti: [limone_ri], dove: Calabria}
   - {gruppo: agrumi, coltura: "Limone di Rocca Imperiale IGP", mesi: [8, 9, 10], testo: "Raccolta del verdello.", fonti: [limone_ri], dove: Calabria}
@@ -238,6 +239,8 @@ lavori:
   - {gruppo: olivo, coltura: Olivo, mesi: [10, 11, 12], testo: "Rogna: potare con il tempo asciutto, niente ferite in autunno.", fonti: [lez:cal_olivo], lezione: batteriosi}
   - {gruppo: olivo, coltura: Olivo, mesi: [5, 6, 9, 10], testo: "Oziorrinco: sale sul tronco a maggio-giugno e a settembre-ottobre.", fonti: [lez:cal_olivo], lezione: coleotteri}
   - {gruppo: agrumi, coltura: Agrumi, mesi: [3, 4, 5], testo: "Messa a dimora delle giovani piante, da fine marzo a maggio, passato il rischio di gelate.", fonti: [ag_agrumi]}
+  - {gruppo: agrumi, coltura: "Bergamotto", mesi: [3, 4, 5], testo: "Fioritura da fine marzo ai primi di maggio: in fiore niente trattamenti con insetticidi, per le api.", fonti: [amirante, arsac25]}
+  - {gruppo: agrumi, coltura: "Bergamotto", mesi: [3, 4, 5], testo: "Nuovi impianti: scasso a 60 cm (meglio con il ripuntatore), buche, concime lungo le file e irrigazione a goccia; sesti da 4 × 4,5 a 5 × 6,5 m. Cultivar: Femminello (produttivo, frutti piccoli e lisci), Castagnaro (vigoroso, frutti grossi e rugosi), Fantastico (frutti a pera).", fonti: [amirante, ag_agrumi]}
   - {gruppo: agrumi, coltura: "Bergamotto", mesi: [7], testo: "Fascia ionica reggina: compensare lo stress idrico, altrimenti la resa in essenza può calare (ARSAC, luglio 2026).", fonti: [arsac26], lezione: stress_non_malattia}
   - {gruppo: agrumi, coltura: Agrumi, mesi: [7, 8], testo: "Mal secco: tagliare i rami colpiti e distruggerli.", fonti: [lez:cal_agrumi], lezione: mal_secco}
   - {gruppo: agrumi, coltura: Agrumi, mesi: [6, 7, 8, 9], testo: "Irrigare senza stress idrici: il caldo aumenta la cascola e riduce la pezzatura (ARSAC 2026).", fonti: [arsac26], lezione: stress_non_malattia}
