@@ -498,3 +498,78 @@ def test_la_lista_varietale_del_grano_dell_emilia_romagna():
     generiche = [s for r in d["cultivar"] if r["coltura"] in ("frumento_tenero", "frumento_duro") for s in r["sens"] if "non dice quali" in s["nota"]]
     assert len(generiche) == 6 and all(s["livello"] in ("bassa", "media", "molto_bassa") for s in generiche)
     assert "2019" in d["fonti"][lista]["titolo"]
+
+
+# ---------------------------------------------------------------- pagina a passi: colture, problema, ordine (app/cultivar.js)
+def _js(script: str):
+    return json.loads(subprocess.run(["node"], input=script, capture_output=True, text=True, check=True).stdout)
+
+
+_CV = (f"const C = require({json.dumps(str(APP / 'cultivar.js'))}); const d = require({json.dumps(str(APP / 'data' / 'cultivar.json'))});"
+       "const IDX = {}; d.livelli.forEach((l, i) => { IDX[l.id] = i; });"
+       "const lev = (r, k) => Math.min(...r.sens.filter(s => C.chiave(s.cosa) === k).map(s => IDX[s.livello]));"
+       "const w = s => (s.fonti.some(f => !/^(oleadb|vivc)_/.test(f)) ? 1000 : 0) + (s.n || 0);"
+       "const pk = (r, k) => Math.max(0, ...r.sens.filter(s => C.chiave(s.cosa) === k).map(w));")
+
+
+@node
+def test_i_problemi_di_una_coltura_partono_dal_piu_studiato_e_i_generici_vanno_in_fondo():
+    out = _js(_CV + """
+const P = C.problemi(d, 'olivo', {}), Q = C.problemi(d, 'pero', {});
+console.log(JSON.stringify({ olivo: P.slice(0, 2).map(p => [p.k, p.n]), due: P.every(p => p.n >= 2),
+  ord: P.filter(p => !p.generico).every((p, i, a) => !i || a[i - 1].n >= p.n),
+  pero: Q.map(p => [p.k, p.generico]), chiavi: [C.chiave('Mal secco (Plenodomus tracheiphilus)'), C.chiave('Mal secco'), C.chiave('Mosca dell\\u2019olivo')],
+  reggio: C.problemi(d, 'olivo', { zona: 'reggio' }).every(p => p.n <= 3), nome: P[0].nome }));
+""")
+    assert out["olivo"][0] == ["occhio di pavone", 70] and out["due"] and out["ord"] and out["nome"] == "Occhio di pavone (cicloconio)"
+    assert out["pero"][-1] == ["malattie e fitofagi in generale", True] and out["pero"][0][1] is False
+    assert out["chiavi"] == ["mal secco", "mal secco", "mosca dell'olivo"], "le parentesi e l'apostrofo non cambiano il problema"
+    assert out["reggio"], "i problemi seguono i filtri: con una zona restano solo quelli delle cultivar di quella zona"
+
+
+@node
+def test_l_elenco_per_problema_va_dal_piu_al_meno_sensibile_e_si_puo_rovesciare():
+    out = _js(_CV + """
+const k = 'occhio di pavone', righe = C.filtra(d, { coltura: 'olivo', problema: k, ambito: '', zona: '', mese: '', cerca: '', foto: false, sens: false });
+const alto = C.ordina(righe, k, 'alto'), basso = C.ordina(righe, k, 'basso'), ancora = C.ordina(righe, k, 'alto');
+const liv = a => a.map(r => lev(r, k));
+const stessoLivello = a => a.every((r, i) => !i || lev(a[i - 1], k) !== lev(r, k) || pk(a[i - 1], k) >= pk(r, k));
+const big = C.filtra(d, { coltura: 'albicocco', problema: 'sharka' }).filter(r => r.nome === 'Big Red')[0];
+console.log(JSON.stringify({ n: righe.length, alto: liv(alto), basso: liv(basso), uguale: alto.map(r => r.id).join() === ancora.map(r => r.id).join(),
+  stesso: alto.map(r => r.id).sort().join() === basso.map(r => r.id).sort().join(), fonti: stessoLivello(alto) && stessoLivello(basso),
+  senza: C.filtra(d, { coltura: 'olivo', problema: k }).every(r => r.sens.some(s => C.chiave(s.cosa) === k)),
+  bigLivelli: big.sens.filter(s => C.chiave(s.cosa) === 'sharka').map(s => s.livello), bigP: big._p['sharka'], idxMedia: IDX.media }));
+""")
+    assert out["n"] == 70 and out["senza"]
+    assert out["alto"] == sorted(out["alto"]) and out["basso"] == sorted(out["basso"], reverse=True) and out["alto"][0] < out["alto"][-1]
+    assert out["uguale"] and out["stesso"], "l'ordine è sempre lo stesso e non perde nessuna cultivar"
+    assert out["fonti"], "a parità di livello prima chi ha più fonti regionali e di ricerca, poi i cataloghi (OleaDB, VIVC)"
+    assert sorted(out["bigLivelli"]) == ["bassa", "media"] and out["bigP"] == out["idxMedia"], "con fonti discordanti conta il livello più alto"
+
+
+def test_la_pagina_delle_cultivar_si_usa_a_passi():
+    js = (APP / "cultivar.js").read_text(encoding="utf-8")
+    for testo in ("Parti da un problema", "Oppure scegli la coltura", "← Colture", "Vedi chi è più sensibile a…", "Più sensibili prima", "Meno sensibili prima",
+                  "Come leggere questa sezione", "Vedi solo questa coltura", "Altri filtri", "conta il livello più alto", "Nessuno: elenco normale",
+                  "Sono tutte cultivar di riferimento: non sono legate a una zona della Calabria."):
+        assert testo in js, testo
+    css = (APP / "cultivar.css").read_text(encoding="utf-8")
+    assert ".cv-t{" in css and ".cv-seg" in css and ".cv-gt" in css and ".cv-card [hidden]{display:none!important}" in css
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert re.search(r'cultivar\.js\?v=2027\d+\w*', html) and re.search(r'cultivar\.css\?v=2027\d+\w*', html)
+    assert "Condividi" not in js
+
+
+def _playwright():
+    if shutil.which("node") is None or shutil.which("npm") is None:
+        return None
+    radice = subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()
+    return radice if radice and (Path(radice) / "playwright").exists() else None
+
+
+@pytest.mark.skipif(_playwright() is None, reason="Playwright non disponibile")
+def test_la_sezione_nel_browser():
+    import os
+    env = dict(os.environ, NODE_PATH=_playwright())
+    r = subprocess.run(["node", str(ROOT / "scripts" / "prova_cultivar.js")], capture_output=True, text=True, env=env, timeout=280)
+    assert r.returncode == 0 and "  MALE " not in r.stdout, r.stdout[-3000:] + r.stderr[-1500:]

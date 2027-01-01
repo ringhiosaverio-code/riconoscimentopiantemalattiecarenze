@@ -1,14 +1,43 @@
 /* Sezione «Cultivar» (Impara › Cultivar). Usa i colori e le misure della pagina; i toni rosso/giallo/verde accompagnano sempre una parola
    (molto sensibile, media, resistente...): il colore da solo non dice niente. */
+.cv-card{scroll-margin-top:112px}
+.cv-card [hidden]{display:none!important}
 .cv-card h2{margin-bottom:6px}
 .cv-filtri{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 6px}
 .cv-filtri label{display:flex;flex-direction:column;gap:4px;font-size:.84rem;font-weight:650;color:var(--muted);min-width:0}
-.cv-filtri select,.cv-filtri input[type=search]{font:inherit;color:var(--fg);min-height:46px;width:100%;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card)}
-.cv-filtri .cv-cerca{grid-column:1/-1}
+.cv-card select,.cv-card input[type=search]{font:inherit;color:var(--fg);min-height:46px;width:100%;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card)}
+.cv-cerca{display:flex;flex-direction:column;gap:4px;font-size:.84rem;font-weight:650;color:var(--muted);margin:12px 0 4px}
 .cv-filtri .cv-spunta{flex-direction:row;align-items:center;gap:8px;min-height:44px;font-size:.92rem;font-weight:500;color:var(--fg)}
 .cv-filtri .cv-spunta input{width:22px;height:22px;flex:none;accent-color:var(--green-d)}
 @media (max-width:420px){.cv-filtri{grid-template-columns:1fr}}
 .cv-conta{margin:8px 0}
+.cv-h{margin:16px 0 2px;font-size:1rem;color:var(--head)}
+.cv-gr{margin:14px 0 6px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cv-tile{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.cv-t{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--card);color:var(--head);border:1.5px solid var(--line);border-left:5px solid var(--green);padding:8px 12px;min-height:56px;font-weight:400;box-shadow:none}
+.cv-t b{font-size:.98rem}
+.cv-t span{font-size:.8rem;color:var(--muted)}
+.cv-t:active{background:var(--tint)}
+.cv-pc b{font-weight:800;color:var(--muted);margin-left:3px}
+.cv-testa{display:flex;align-items:center;gap:12px;margin:8px 0 2px}
+.cv-indietro{flex:none;min-height:44px;padding:6px 14px}
+.cv-ctit{flex:1;margin:0;font-size:1.25rem;color:var(--head)}
+.cv-ctit small{font-weight:400;font-size:.85rem;color:var(--muted)}
+.cv-seg{display:flex;margin:8px 0}
+.cv-seg button{flex:1 1 0;min-height:48px;padding:6px 6px;font-size:.86rem;line-height:1.2;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cv-seg button b{font-weight:800}
+.cv-seg button:first-child{border-radius:12px 0 0 12px}
+.cv-seg button:last-child{border-radius:0 12px 12px 0}
+.cv-seg button+button{margin-left:-1.5px}
+.cv-seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.cv-gt{margin:16px 0 4px;font-size:.95rem;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.cv-gt small{color:var(--muted);font-weight:400}
+.cv-qui{box-shadow:0 0 0 2px currentColor;font-weight:650}
+.cv-altri{margin:6px 0}
+.cv-altri>summary,.cv-aiuto>summary{font-weight:650;min-height:44px;display:flex;align-items:center;cursor:pointer}
+.cv-aiuto{margin-top:14px;border-top:1px solid var(--line);padding-top:2px}
+.cv-aiuto p{margin:8px 0;font-size:.9rem}
+.cv-aiuto .cv-liv{margin:1px 0}
 .cv-ric{border:1px solid var(--line);border-left:5px solid var(--green);border-radius:12px;padding:8px 12px;margin:10px 0;background:var(--tint)}
 .cv-ric>summary{cursor:pointer;font-weight:650;color:var(--head);min-height:40px;display:flex;align-items:center}
 .cv-ric p{margin:6px 0}

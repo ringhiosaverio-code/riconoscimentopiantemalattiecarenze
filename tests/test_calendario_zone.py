@@ -246,3 +246,18 @@ def test_la_configurazione_ha_le_otto_aree_e_le_regole_per_le_voci():
     y = yaml.safe_load((RADICE / "configs" / "calendario_zone.yaml").read_text(encoding="utf-8"))
     assert {z["id"] for z in y["zone"]} == {x["id"] for x in zone()["zone"]}
     assert len(y["voci"]) == 11 and all(r["sezione"] in ("semine", "raccolte", "lavori") for r in y["voci"])
+
+
+def _playwright():
+    if shutil.which("node") is None or shutil.which("npm") is None:
+        return None
+    radice = subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()
+    return radice if radice and (Path(radice) / "playwright").exists() else None
+
+
+@pytest.mark.skipif(_playwright() is None, reason="Playwright non disponibile")
+def test_le_zone_nel_browser():
+    import os
+    env = dict(os.environ, NODE_PATH=_playwright())
+    r = subprocess.run(["node", str(RADICE / "scripts" / "prova_calendario_zone.js")], capture_output=True, text=True, env=env, timeout=280)
+    assert r.returncode == 0 and "  MALE " not in r.stdout, r.stdout[-3000:] + r.stderr[-1500:]
