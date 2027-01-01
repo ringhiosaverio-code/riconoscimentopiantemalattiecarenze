@@ -263,7 +263,7 @@ def build_quiz(ck, heads, names: dict) -> None:
     for f in qdir.iterdir():
         if f.name not in keep:
             f.unlink()
-    json.dump(quiz, open(APP / "data" / "quiz.json", "w", encoding="utf-8"), ensure_ascii=False)
+    json.dump(quiz, open(APP / "data" / "quiz.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     tips_path = APP / "data" / "quiz_tips.json"  # risposte che si confondono: le sbagliate del quiz si scelgono tra queste
     if tips_path.exists():
         tips = json.load(open(tips_path, encoding="utf-8"))
@@ -449,7 +449,7 @@ def main() -> None:
     missing = [lbl for (h, lbl) in reg_of if h in readers and lbl not in {c["label"] for c in readers[h]["classes"]}]
     if missing:
         print(f"attenzione: classi di configs/lab_requirements.yaml assenti dai lettori: {missing}")
-    json.dump(readers, open(APP / "data" / "readers.json", "w", encoding="utf-8"), ensure_ascii=False)
+    json.dump(readers, open(APP / "data" / "readers.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
     # --- quando serve il laboratorio, organismi regolamentati (schede EPPO), ipotesi calibrate ---
     src = {x["id"]: x for x in load_yaml(ROOT / "configs" / "sources.yaml")["sources"]}
@@ -484,7 +484,7 @@ def main() -> None:
     json.dump(crops_snapshot, open(ROOT / "configs" / "difesa" / "colture_per_classe.json", "w", encoding="utf-8"),
               ensure_ascii=False, indent=0)
     json.dump(df.build_app_data(readers, crops_snapshot),
-              open(APP / "data" / "difesa.json", "w", encoding="utf-8"), ensure_ascii=False)
+              open(APP / "data" / "difesa.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     # catalogo Gowan per la Botte e la sezione Consigli
     json.dump(consigli.build(readers), open(APP / "data" / "catalogo.json", "w", encoding="utf-8"), ensure_ascii=False,
               separators=(",", ":"))
@@ -503,7 +503,7 @@ def main() -> None:
     tips["alias"] = alias_quiz()
     # prodotti Mormino (rame, zolfo) e concimi Mormino e AIFAR per le carenze (configs/difesa/altri_fornitori.yaml)
     tips["fornitori"] = load_yaml(ROOT / "configs" / "difesa" / "altri_fornitori.yaml")
-    json.dump(tips, open(APP / "data" / "quiz_tips.json", "w", encoding="utf-8"), ensure_ascii=False)
+    json.dump(tips, open(APP / "data" / "quiz_tips.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     # schemi del calendario per le carenze nutrizionali (app/calendario.js)
     json.dump(load_yaml(ROOT / "configs" / "difesa" / "carenze_calendario.yaml"),
               open(APP / "data" / "carenze.json", "w", encoding="utf-8"), ensure_ascii=False)

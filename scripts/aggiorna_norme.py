@@ -220,7 +220,8 @@ def aggiorna_app():
     readers = json.load(open(app / "readers.json", encoding="utf-8"))
     cp = DIFESA / "colture_per_classe.json"
     crops_of = json.load(open(cp, encoding="utf-8")) if cp.exists() else None
-    json.dump(df.build_app_data(readers, crops_of), open(app / "difesa.json", "w", encoding="utf-8"), ensure_ascii=False)
+    json.dump(df.build_app_data(readers, crops_of), open(app / "difesa.json", "w", encoding="utf-8"), ensure_ascii=False,
+              separators=(",", ":"))
     json.dump(consigli.build(readers), open(app / "catalogo.json", "w", encoding="utf-8"), ensure_ascii=False,
               separators=(",", ":"))
     print("app/data/difesa.json e app/data/catalogo.json ricostruiti")

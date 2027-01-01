@@ -1,4 +1,5 @@
-"""Sezione «Cultivar» (Impara › Cultivar): configs/cultivar_calabria.yaml + atlante ARSSA → app/data/cultivar.json → app/cultivar.js."""
+"""Sezione «Cultivar» (Impara › Cultivar): configs/cultivar_calabria.yaml + configs/cultivar_riferimento.yaml + atlante ARSSA
++ OleaDB + VIVC → app/data/cultivar.json → app/cultivar.js."""
 from __future__ import annotations
 
 import importlib.util
@@ -171,12 +172,14 @@ def test_il_giudizio_sul_riconoscimento_c_e_per_ogni_coltura():
 
 def test_il_yaml_e_il_json_dicono_gli_stessi_nomi():
     y = yaml.safe_load((ROOT / "configs" / "cultivar_calabria.yaml").read_text(encoding="utf-8"))
-    nomi = {(c["coltura"], c["nome"]) for c in y["cultivar"]}
+    r = yaml.safe_load((ROOT / "configs" / "cultivar_riferimento.yaml").read_text(encoding="utf-8"))
+    nomi = {(c["coltura"], c["nome"]) for c in y["cultivar"] + r["cultivar"]}
     d = dati()
-    dentro = {(r["coltura"], r["nome"]) for r in d["cultivar"]}
+    dentro = {(x["coltura"], x["nome"]) for x in d["cultivar"]}
     assert nomi <= dentro
     assert len([c for c in y["cultivar"] if c.get("ambito", "calabria") == "calabria"]) == 121
-    assert len(y["cultivar"]) == len(dati()["cultivar"]) - 225, "121 scritte a mano + 54 di riferimento + 225 dell'atlante"
+    assert len(y["cultivar"]) + len(r["cultivar"]) == len(d["cultivar"]) - 224, "175 del primo file (121 scritte a mano + 54 olivi) + 158 del secondo + 224 dell'atlante non ripresi a mano"
+    assert not set(y["fonti"]) & set(r["fonti"]) and not set(y["colture"]) & set(r["colture"]), "i due file non si sovrappongono"
 
 
 def test_la_sezione_e_collegata_alla_pagina_e_al_service_worker():
@@ -205,11 +208,15 @@ def test_filtri_dell_elenco():
         return json.loads(subprocess.run(["node"], input=script, capture_output=True, text=True, check=True).stdout)
 
     tutte = cerca()
-    assert len(tutte) == 400
-    assert len(cerca(ambito="riferimento")) == 54 and len(cerca(ambito="calabria")) == 346
-    assert all(i.startswith("olivo-") for i in cerca(ambito="riferimento"))
+    assert len(tutte) == 557
+    assert len(cerca(ambito="riferimento")) == 187 and len(cerca(ambito="calabria")) == 370
+    assert {i.split("-")[0] for i in cerca(ambito="riferimento")} == {"olivo", "vite", "pero", "melo", "fragola", "patata", "frumento_duro", "limone", "arancio", "clementine"}
+    assert len(cerca(ambito="riferimento", coltura="vite")) == 40 and len(cerca(ambito="riferimento", coltura="frumento_duro")) == 35
+    assert "vite-cabernet-sauvignon" in cerca(ambito="riferimento", coltura="vite") and "vite-cabernet-sauvignon" not in cerca(ambito="calabria")
+    assert "pero-abate-fetel" in cerca(cerca="maculatura bruna") and "melo-granny-smith" in cerca(cerca="oidio", coltura="melo")
     assert "olivo-frantoio" in cerca(ambito="riferimento", coltura="olivo") and "olivo-frantoio" not in cerca(ambito="calabria")
     assert "olivo-frantoio" not in cerca(zona="reggio"), "le cultivar di riferimento non hanno una zona calabrese"
+    assert not [i for i in cerca(zona="reggio") if per_id()[i]["ambito"] == "riferimento"]
     assert set(cerca(cerca="peronospora")) >= {"vite-nerello", "vite-gaglioppo", "vite-mantonico-bianco"}
     assert "vite-nerello" in cerca(cerca="PERONOSPORA", coltura="vite", zona="reggio")
     assert "vite-nerello" not in cerca(coltura="vite", zona="cosenza")
@@ -224,12 +231,15 @@ def test_filtri_dell_elenco():
 
 def test_le_cultivar_di_riferimento_dell_olivo_vengono_da_oleadb():
     d = dati()
-    rif = [r for r in d["cultivar"] if r["ambito"] == "riferimento"]
-    assert len(rif) == d["conteggi"]["di_riferimento"] == 54
+    rif = [r for r in d["cultivar"] if r["ambito"] == "riferimento" and r["coltura"] == "olivo"]
+    assert len(rif) == 54 and d["conteggi"]["di_riferimento"] == 187
     for r in rif:
-        assert r["zone"] == [] and r["foto"] == [] and r["coltura"] == "olivo", r["id"]
+        assert r["zone"] == [] and r["foto"] == [], r["id"]
         assert any(f.startswith("oleadb_") for f in r["fonti"]), r["id"]
         assert r["sens"], r["id"]
+    for r in d["cultivar"]:
+        if r["ambito"] == "riferimento":
+            assert r["zone"] == [] and r["foto"] == [], r["id"]
     for r in d["cultivar"]:
         assert r["ambito"] in ("calabria", "riferimento")
     assert {r["nome"] for r in rif} >= {"Frantoio", "Leccino", "Moraiolo", "Coratina", "Nocellara del Belice", "Picual", "Arbequina", "Koroneiki"}
@@ -267,3 +277,165 @@ def test_oleadb_e_un_dato_aggregato_per_cultivar():
         assert set(r) >= {"id", "url", "pubblicazioni", "stress"}, nome
         for desc, liv in r["stress"].items():
             assert set(liv) <= {"High", "Medium", "Low"} and all(isinstance(n, int) and n > 0 for n in liv.values()), (nome, desc)
+
+
+# ------------------------------------------------------------------ cultivar di riferimento delle altre colture
+def _sens(rid: str) -> dict[str, list[dict]]:
+    out: dict[str, list[dict]] = {}
+    for s in per_id()[rid]["sens"]:
+        out.setdefault(s["cosa"], []).append(s)
+    return out
+
+
+def test_la_scala_oiv_del_vivc_si_legge_1_uguale_piu_sensibile():
+    b = _costruttore()
+    assert [b.livello_oiv(m) for m in (1, 1.5, 2, 3.5, 4, 6.5, 7, 8.5, 9)] == [
+        "molto_alta", "molto_alta", "alta", "alta", "media", "media", "bassa", "bassa", "molto_bassa"]
+    v = {"valori": {"peronospora": {"foglia": [[1], [9]]}, "oidio": {"foglia": [[2], [3]]}, "botrite": {"grappolo": [[6, 7]]}}}
+    s = {x["cosa"]: x for x in b.sens_vivc(v, "vivc_1")}
+    assert s["Peronospora"]["livello"] == "variabile" and "Valori molto diversi" in s["Peronospora"]["nota"], "1 e 9 insieme: lo dice, non fa la media"
+    assert s["Oidio (mal bianco)"]["livello"] == "alta" and "Valori molto diversi" not in s["Oidio (mal bianco)"]["nota"]
+    assert s["Muffa grigia (botrite) del grappolo"]["livello"] == "media" and "grappolo 6-7" in s["Muffa grigia (botrite) del grappolo"]["nota"], "«6|7» è un intervallo di una sola osservazione"
+    assert all(x["fonti"] == ["vivc_1"] and x["tipo"] == "malattia" for x in s.values())
+
+
+def test_la_vite_del_vivc_cabernet_sauvignon_e_cannonau():
+    cs = _sens("vite-cabernet-sauvignon")
+    assert cs["Peronospora"][0]["livello"] == "molto_alta" and cs["Antracnosi"][0]["livello"] == "bassa"
+    assert cs["Marciume nero (black rot)"][0]["livello"] == "alta"
+    assert cs["Muffa grigia (botrite) del grappolo"][0]["livello"] == "media" and "×4" in cs["Muffa grigia (botrite) del grappolo"][0]["nota"]
+    assert all("resistenza molto bassa, 9 = molto alta" in x[0]["nota"] for x in cs.values()), "la nota dice come si legge la scala"
+    can = per_id()["vite-cannonau"]
+    assert {"Garnacha tinta", "Grenache"} <= set(can["sinonimi"]) and "GARNACHA TINTA" in can["descrizione"]
+    assert "vivc_4461" in can["fonti"]
+
+
+def test_le_fonti_vivc_hanno_collegamento_e_nessuna_vite_senza_valori_riceve_dati():
+    d = dati()
+    vivc = json.loads((ROOT / "configs" / "cultivar_vivc.json").read_text(encoding="utf-8"))["cultivar"]
+    usate = {f for r in d["cultivar"] for f in r["fonti"] if f.startswith("vivc_")}
+    assert len(usate) >= 38 and usate == {k for k in d["fonti"] if k.startswith("vivc_")}
+    for f in usate:
+        n = f.split("_")[1]
+        assert d["fonti"][f]["url"] == f"https://www.vivc.de/index.php?r=passport%2Fdegreeresist&id={n}" and "VIVC" in d["fonti"][f]["titolo"]
+        assert vivc[n]["valori"], f"{f}: senza valori nel VIVC non si crea una scheda"
+    for r in d["cultivar"]:
+        if any(f.startswith("vivc_") for f in r["fonti"]):
+            assert any(any(x.startswith("vivc_") for x in s["fonti"]) for s in r["sens"]), r["id"]
+    # Gaglioppo, Magliocco, Mantonico e Nerello mascalese sono nel VIVC ma senza gradi di resistenza: restano «nessun dato»
+    for k in ("4306", "7092", "7349", "8480", "7949"):
+        assert not vivc[k]["valori"]
+    for rid in ("vite-gaglioppo", "vite-magliocco-canino", "vite-mantonico-bianco", "vite-nerello-mascalese"):
+        if rid in per_id():
+            assert not any(f.startswith("vivc_") for f in per_id()[rid]["fonti"]), rid
+
+
+def test_lo_zibibbo_dell_atlante_e_il_moscato_d_alessandria_del_vivc_in_una_sola_scheda():
+    z = per_id()["vite-zibibbo"]
+    assert z["ambito"] == "calabria" and z["zone"] == ["cz_kr_vv"] and z["foto"] and z["atlante"] == 183
+    assert "vivc_8241" in z["fonti"] and "atlante" in z["fonti"] and "Moscato d'Alessandria" in z["sinonimi"]
+    assert not [r for r in dati()["cultivar"] if r["nome"] == "Moscato d'Alessandria" or r["id"] == "atl-183"]
+
+
+def test_il_pero_e_la_maculatura_bruna_della_regione_emilia_romagna():
+    v = per_id()
+    pere = [r for r in v.values() if r["ambito"] == "riferimento" and r["coltura"] == "pero"]
+    assert len(pere) == 15
+    mac = "Maculatura bruna (Stemphylium vesicarium)"
+    molto = {"Abate Fetel", "Conference", "Passa Crassana", "Decana del Comizio"}
+    assert {r["nome"] for r in pere if _sens(r["id"]).get(mac, [{}])[0].get("livello") == "molto_alta"} == molto
+    assert {r["nome"] for r in pere if _sens(r["id"]).get(mac, [{}])[0].get("livello") == "molto_bassa"} == {
+        "William", "Morettini", "Jules Guyot", "Butirra Hardy", "Santa Maria", "Spadona", "Max Red Bartlett"}
+    assert {r["nome"] for r in pere if _sens(r["id"]).get(mac, [{}])[0].get("livello") == "media" and not _sens(r["id"])[mac][0].get("discordante")} == {
+        "Generale Leclerc", "Butirra d'Anjou", "Packham's Triumph"}
+    kaiser = _sens("pero-kaiser")[mac]
+    assert {s["livello"] for s in kaiser} == {"media", "alta"} and all(s["discordante"] for s in kaiser), "tabella e scheda 2026 non concordano: si dice"
+    assert {s["livello"] for s in _sens("pero-william")["Cancro da Valsa"]} == {"alta"}
+    for r in pere:
+        assert all(f.startswith("er_") for f in r["fonti"]) and r["zone"] == []
+
+
+def test_il_melo_oidio_marciume_amaro_e_ticchiolatura():
+    assert [s["discordante"] for s in _sens("melo-braeburn")["Oidio (mal bianco)"]] == [True, True]
+    assert {s["livello"] for s in _sens("melo-braeburn")["Oidio (mal bianco)"]} == {"molto_alta", "bassa"}
+    assert _sens("melo-delicious")["Oidio (mal bianco)"][0]["livello"] == "bassa"
+    assert _sens("melo-honeycrisp")["Marciume amaro (Colletotrichum)"][0]["livello"] == "molto_alta"
+    for nome in ("sekzie", "esmeralda", "story-inored", "golden-orange", "gemini"):
+        s = _sens(f"melo-{nome}")
+        assert s["Ticchiolatura"][0]["livello"] == "molto_bassa" and s["Maculatura fogliare da Glomerella (GLS)"][0]["livello"] == "alta", nome
+    assert "Malus domestica" in _sens("melo-granny-smith")["Marciume amaro (Colletotrichum)"][0]["nota"], "la scheda dice che non c'è una vera resistenza"
+
+
+def test_fragola_e_patata_dalle_schede_della_regione_emilia_romagna():
+    for nome in ("alba", "antea", "arosa", "asia", "irma"):
+        assert _sens(f"fragola-{nome}")["Antracnosi (Colletotrichum)"][0]["livello"] == "alta"
+    nd = "Nematode dorato (Globodera rostochiensis)"
+    att = {n: _sens(f"patata-{n}")[nd][0]["livello"] for n in (
+        "liseta", "kuroda", "sultana", "daifla", "unidea", "bafana", "leandra", "laura", "bridget", "canberra", "carrera", "volare", "montecarlo", "leonardo")}
+    assert att["liseta"] == att["kuroda"] == att["sultana"] == att["daifla"] == att["unidea"] == att["bafana"] == att["leandra"] == "molto_bassa"
+    assert att["laura"] == att["bridget"] == att["canberra"] == att["carrera"] == "bassa", "senza percentuali (Canberra, Carrera) il livello è prudente"
+    assert att["volare"] == "media" and att["montecarlo"] == att["leonardo"] == "alta"
+    assert "3% all'8%" in _sens("patata-liseta")[nd][0]["nota"] and "27% al 38%" in _sens("patata-laura")[nd][0]["nota"]
+    assert all(_sens(f"patata-{n}")[nd][0]["tipo"] == "altro" for n in att)
+    assert "moltiplicato" in _sens("patata-montecarlo")[nd][0]["nota"]
+
+
+def test_gli_agrumi_consigliati_dalla_calabria_e_il_mal_secco_della_rassegna():
+    d = dati()
+    cal = [r for r in d["cultivar"] if "allegato_c_2023" in r["fonti"]]
+    assert len(cal) == 24 and all(r["ambito"] == "calabria" and r["zone"] == [] for r in cal)
+    assert {r["coltura"] for r in cal} == {"arancio", "clementine", "limone"}
+    assert "Washington Navel" in {r["nome"] for r in cal} and "Caffin" in {r["nome"] for r in cal}
+    fs = _sens("limone-femminello-siracusano-2kr")
+    assert fs["Mal secco (Plenodomus tracheiphilus)"][0]["livello"] == "molto_alta" and fs["Freddo (gelate sotto 0 °C)"][0]["livello"] == "alta"
+    assert _sens("limone-monachello")["Mal secco (Plenodomus tracheiphilus)"][0]["livello"] == "bassa"
+    lis = _sens("limone-lisbon")
+    assert "Mal secco (Plenodomus tracheiphilus)" not in lis, "la rassegna parla di stress biotici e freddo, non di mal secco: non si inventa"
+    assert lis["Stress biotici e freddo (la fonte non dice quali)"][0]["livello"] == "alta" and "non parla di mal secco" in lis["Stress biotici e freddo (la fonte non dice quali)"][0]["nota"]
+    assert _sens("clementine-murcott")["Mal secco (Plenodomus tracheiphilus)"][0]["livello"] == "bassa"
+    # gli agrumi consigliati dalla norma senza altre fonti restano senza sensibilità: «nessun dato»
+    assert per_id()["arancio-washington-navel"]["sens"] == [] and per_id()["clementine-caffin"]["sens"] == []
+
+
+def test_il_grano_duro_dello_studio_sulla_fusariosi_della_spiga():
+    d = dati()
+    grano = [r for r in d["cultivar"] if r["coltura"] == "frumento_duro"]
+    assert len(grano) == 35 and all(r["ambito"] == "riferimento" and r["fonti"] == ["pmc_fhb_2021"] for r in grano)
+    assert "CC BY 4.0" in d["fonti"]["pmc_fhb_2021"]["titolo"] and d["fonti"]["pmc_fhb_2021"]["url"] == "https://doi.org/10.3390/plants10010068"
+    liv = {r["nome"]: r["sens"][0]["livello"] for r in grano}
+    assert {n for n, l in liv.items() if l == "molto_alta"} == {"Plinio", "Summa", "Arcangelo", "Daunia", "Italo", "Meridiano", "Nibbio", "Saadi", "Ulisse", "Vettore"}
+    assert {n for n, l in liv.items() if l == "media"} == {"Duprì", "Dylan", "Tiziana"}
+    assert sum(1 for l in liv.values() if l == "alta") == 22
+    note = {r["nome"]: r["sens"][0]["nota"] for r in grano}
+    assert "46,9%" in note["Plinio"] and "6,1%" in note["Duprì"] and "a Reggio Calabria nel 2019-20 6,9%" in note["Duprì"]
+    assert sum(1 for n in note.values() if "Reggio Calabria" in n) == 16
+    for n in ("Saragolla", "Simeto", "Virgilio", "Dylan"):
+        ss = [s for r in grano if r["nome"] == n for s in r["sens"]]
+        assert len(ss) == 2 and all(s["discordante"] for s in ss) and "tolerant to moderately tolerant" in ss[1]["nota"], f"{n}: l'articolo la descrive in due modi e lo si dice"
+        assert ss[1]["livello"] == "bassa"
+    assert len([r for r in grano if len(r["sens"]) == 2]) == 4
+    assert "Gamenya" in note["Plinio"] and "Sumai 3" in note["Plinio"], "si dice con che cosa è confrontato l'indice"
+    assert "very susceptible" in note["Plinio"] and "Vettore" in grano[-2]["nome"] + grano[-1]["nome"] + " Vettore"
+    vet = next(r for r in grano if r["nome"] == "Vettore")["sens"][0]
+    assert vet["livello"] == "molto_alta" and "si contraddice" in vet["nota"], "Vettore è in due elenchi della conclusione"
+
+
+def test_le_colture_nuove_hanno_il_giudizio_sul_riconoscimento():
+    d = dati()
+    assert "Cereali" in d["gruppi"]
+    for k, nome in (("fragola", "Fragola"), ("frumento_duro", "Grano duro")):
+        c = d["colture"][k]
+        assert c["nome"] == nome and c["fattibilita"] == "bassa" and "Giudizio mio, non misurato" in c["riconoscere"] and c["serve"], k
+        assert c["n"] == sum(1 for r in d["cultivar"] if r["coltura"] == k)
+    assert d["colture"]["patata"]["nome"] == "Patata"
+    assert d["colture"]["vite"]["n"] == 19 + 40 and d["colture"]["melo"]["n"] == 45 + 17 and d["colture"]["pero"]["n"] == 64 + 15
+
+
+def test_le_cultivar_di_riferimento_sono_una_mia_scelta_e_lo_dicono():
+    js = (APP / "cultivar.js").read_text(encoding="utf-8")
+    assert "una mia scelta" in js and "non è una classifica ufficiale" in js
+    assert "/^(oleadb|vivc)_/" in js, "i dati di catalogo (OleaDB, VIVC) passano dopo le fonti regionali e di ricerca"
+    assert "nelle fonti aperte che ho letto non ho trovato nulla su di lei" in js
+    assert "cultivar di riferimento, non legata a una zona della Calabria" in js
+    y = (ROOT / "configs" / "cultivar_riferimento.yaml").read_text(encoding="utf-8")
+    assert "La scelta delle cultivar è mia" in y

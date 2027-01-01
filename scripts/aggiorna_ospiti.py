@@ -50,7 +50,8 @@ def main():
     print(f"{len(piu)} malattie con colture nuove")
     if a.prova or not piu:
         return
-    json.dump(readers, open(fr, "w", encoding="utf-8"), ensure_ascii=False, indent=1 if "\n " in testo[:200] else None)
+    json.dump(readers, open(fr, "w", encoding="utf-8"), ensure_ascii=False, indent=1 if "\n " in testo[:200] else None,
+              separators=None if "\n " in testo[:200] else (",", ":"))
     json.dump(per_classe, open(fc, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     from aggiorna_norme import aggiorna_app
     aggiorna_app()

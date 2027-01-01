@@ -31,7 +31,7 @@
   // ------------------------------------------------------------------ sensibilità
   function ordinate(r) {
     // a parità di livello: prima quanto è scritto nelle fonti regionali e di ricerca, poi i problemi con più pubblicazioni (OleaDB)
-    function peso(x) { return (x.fonti.some(function (f) { return f.indexOf('oleadb_') !== 0; }) ? 1000 : 0) + (x.n || 0); }
+    function peso(x) { return (x.fonti.some(function (f) { return !/^(oleadb|vivc)_/.test(f); }) ? 1000 : 0) + (x.n || 0); }
     return r.sens.slice().sort(function (a, b) { return (ordine[a.livello] - ordine[b.livello]) || (peso(b) - peso(a)); });
   }
   function chip(s, lungo) {
@@ -48,7 +48,7 @@
   // ------------------------------------------------------------------ scheda
   function corpo(r) {
     var h = [];
-    h.push('<p><b>Dove si coltiva:</b> ' + (r.dove ? esc(r.dove) : 'zona non indicata dalle fonti.') + '</p>');
+    h.push('<p><b>Dove si coltiva:</b> ' + (r.dove ? esc(r.dove) : (r.ambito === 'riferimento' ? 'cultivar di riferimento, non legata a una zona della Calabria.' : 'zona non indicata dalle fonti.')) + '</p>');
     if (r.uso) h.push('<p><b>Uso:</b> ' + esc(r.uso) + '</p>');
     if (r.descrizione) h.push('<p>' + esc(r.descrizione) + '</p>');
     if (r.caratteri.length) {
@@ -139,7 +139,7 @@
   function elenco() {
     visibili = filtra(D, st);
     var lista = $('cv-lista'), n = Math.min(st.n, visibili.length);
-    lista.innerHTML = visibili.slice(0, n).map(voce).join('') || '<p class="muted">Nessuna cultivar con questi filtri. Togli un filtro: molte cultivar non hanno la zona o il mese scritti nelle fonti.</p>';
+    lista.innerHTML = visibili.slice(0, n).map(voce).join('') || '<p class="muted">Nessuna cultivar con questi filtri. Togli un filtro: molte cultivar non hanno la zona o il mese scritti nelle fonti. Se cerchi una cultivar per nome e non c\'è, nelle fonti aperte che ho letto non ho trovato nulla su di lei.</p>';
     var senzaZona = st.zona ? D.cultivar.filter(function (r) { return !r.zone.length && r.ambito === 'calabria' && (!st.coltura || r.coltura === st.coltura); }).length : 0;
     $('cv-conta').textContent = 'Mostro ' + n + ' di ' + visibili.length + ' cultivar' + (senzaZona ? ' (altre ' + senzaZona + ' non hanno la zona scritta nelle fonti e non compaiono con questo filtro)' : '') + '.';
     $('cv-altre').hidden = n >= visibili.length;
@@ -169,7 +169,7 @@
     prepara(opt.dati);
     var c = D.conteggi;
     opt.el.innerHTML = '<section class="card cv-card"><h2>Cultivar</h2>' +
-      '<p class="muted">' + c.cultivar + ' cultivar: quelle della Calabria (per zona) e quelle di riferimento che si studiano in agraria. Per ognuna, a cosa è sensibile (malattie, insetti, clima, carenze), solo da fonti scritte: dove nessuna fonte lo dice c\'è scritto «nessun dato». ' + c.con_foto + ' hanno le foto dell\'atlante.</p>' +
+      '<p class="muted">' + c.cultivar + ' cultivar: quelle della Calabria (per zona) e quelle di riferimento che si studiano in agraria. Per ognuna, a cosa è sensibile (malattie, insetti, clima, carenze), solo da fonti scritte: dove nessuna fonte lo dice c\'è scritto «nessun dato». ' + c.con_foto + ' hanno le foto dell\'atlante. Le cultivar di riferimento sono una mia scelta fra le più diffuse per cui una fonte aperta dice qualcosa: non è una classifica ufficiale.</p>' +
       '<div class="cv-filtri">' +
       '<label>Quali cultivar<select id="cv-ambito"></select></label>' +
       '<label>Coltura<select id="cv-coltura"></select></label>' +
@@ -180,7 +180,7 @@
       '<label class="cv-spunta"><input type="checkbox" id="cv-sens"> Solo con sensibilità scritte</label></div>' +
       '<div id="cv-riconosci"></div><p class="muted cv-conta" id="cv-conta" aria-live="polite"></p>' +
       '<div id="cv-lista"></div><button type="button" class="secondary" id="cv-altre">Mostra altre</button>' +
-      '<p class="muted small cv-fine">Le zone valgono per le cultivar calabresi e sono quelle dell\'atlante (Cosentino; Catanzarese, Vibonese e Crotonese; Reggino): le cultivar di riferimento non hanno una zona. Il mese vale per le cultivar che hanno l\'epoca di raccolta scritta. Le foto sono dell\'atlante ARSSA (oggi ARSAC), riprodotte citando la fonte, e non vanno in «Invia al cliente».</p></section>';
+      '<p class="muted small cv-fine">Le zone valgono per le cultivar calabresi dell\'atlante (Cosentino; Catanzarese, Vibonese e Crotonese; Reggino): le cultivar di riferimento e quelle consigliate dalle norme della Regione non hanno una zona. Per la vite i valori sono quelli del catalogo VIVC (scala OIV da 1 a 9: 1 = resistenza molto bassa, 9 = molto alta); per l\'olivo sono di OleaDB (quante pubblicazioni per livello). Il mese vale per le cultivar che hanno l\'epoca di raccolta scritta. Le foto sono dell\'atlante ARSSA (oggi ARSAC), riprodotte citando la fonte, e non vanno in «Invia al cliente».</p></section>';
     opzioni();
     $('cv-ambito').addEventListener('change', function () { st.ambito = this.value; cambiato(); });
     $('cv-coltura').addEventListener('change', function () { st.coltura = this.value; cambiato(); });

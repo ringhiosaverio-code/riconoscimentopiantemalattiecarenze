@@ -1,0 +1,2231 @@
+{
+ "fonte": "VIVC, Vitis International Variety Catalogue (JKI Geilweilerhof): Degree of resistance",
+ "scala": "OIV 1-9: 1 = resistenza molto bassa, 9 = molto alta",
+ "letto_il": "2027-01-01",
+ "cultivar": {
+  "157": {
+   "nome": "AIREN",
+   "colore": "BLANC",
+   "origine": "SPAIN",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=157",
+   "valori": {
+    "oidio": {
+     "foglia": [
+      [
+       1
+      ]
+     ],
+     "grappolo": [
+      [
+       3
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       2
+      ]
+     ]
+    }
+   }
+  },
+  "259": {
+   "nome": "ALEATICO",
+   "colore": "NOIR",
+   "origine": "ITALY",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=259",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       7
+      ]
+     ]
+    },
+    "peronospora": {
+     "foglia": [
+      [
+       1
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia e grappolo": [
+      [
+       3
+      ]
+     ]
+    }
+   }
+  },
+  "304": {
+   "nome": "ALICANTE HENRI BOUSCHET",
+   "colore": "NOIR",
+   "origine": "FRANCE",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=304",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       1
+      ]
+     ]
+    },
+    "marciume_nero": {
+     "foglia e grappolo": [
+      [
+       1
+      ]
+     ]
+    },
+    "peronospora": {
+     "foglia": [
+      [
+       1
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia": [
+      [
+       1
+      ]
+     ],
+     "grappolo": [
+      [
+       3
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       2
+      ],
+      [
+       3
+      ]
+     ]
+    }
+   }
+  },
+  "974": {
+   "nome": "BARBERA NERA",
+   "colore": "NOIR",
+   "origine": "ITALY",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=974",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       1
+      ],
+      [
+       7
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       3
+      ]
+     ]
+    },
+    "oidio": {
+     "grappolo": [
+      [
+       2
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       2
+      ]
+     ]
+    }
+   }
+  },
+  "1927": {
+   "nome": "CABERNET FRANC",
+   "colore": "NOIR",
+   "origine": "FRANCE",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=1927",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       1
+      ],
+      [
+       7
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       1
+      ]
+     ]
+    },
+    "peronospora": {
+     "foglia": [
+      [
+       2
+      ]
+     ]
+    },
+    "escoriosi": {
+     "foglia e tralcio": [
+      [
+       3
+      ],
+      [
+       5
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia": [
+      [
+       1
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       1
+      ],
+      [
+       1
+      ],
+      [
+       3
+      ]
+     ]
+    }
+   }
+  },
+  "1929": {
+   "nome": "CABERNET SAUVIGNON",
+   "colore": "NOIR",
+   "origine": "FRANCE",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=1929",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       7
+      ]
+     ]
+    },
+    "marciume_nero": {
+     "foglia": [
+      [
+       2
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       2
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       6,
+       7
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       6,
+       7
+      ]
+     ]
+    },
+    "peronospora": {
+     "foglia": [
+      [
+       1
+      ]
+     ]
+    },
+    "escoriosi": {
+     "foglia e tralcio": [
+      [
+       1
+      ],
+      [
+       1
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia": [
+      [
+       1
+      ]
+     ],
+     "grappolo": [
+      [
+       1
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       1
+      ],
+      [
+       3
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "2091": {
+   "nome": "CARDINAL",
+   "colore": "ROUGE",
+   "origine": "UNITED STATES OF AMERICA",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=2091",
+   "valori": {
+    "antracnosi": {
+     "foglia": [
+      [
+       7
+      ]
+     ],
+     "foglia e tralcio": [
+      [
+       3
+      ],
+      [
+       7
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       5
+      ]
+     ]
+    },
+    "peronospora": {
+     "foglia": [
+      [
+       1
+      ]
+     ]
+    },
+    "escoriosi": {
+     "foglia e tralcio": [
+      [
+       1
+      ],
+      [
+       1
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia": [
+      [
+       1
+      ],
+      [
+       1
+      ]
+     ],
+     "grappolo": [
+      [
+       1
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       2
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "2098": {
+   "nome": "CARIGNAN NOIR",
+   "colore": "NOIR",
+   "origine": "FRANCE",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=2098",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       1
+      ],
+      [
+       5
+      ],
+      [
+       7
+      ],
+      [
+       1
+      ],
+      [
+       7
+      ]
+     ]
+    },
+    "marciume_nero": {
+     "foglia e grappolo": [
+      [
+       1
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       1
+      ],
+      [
+       1
+      ],
+      [
+       1
+      ]
+     ]
+    },
+    "peronospora": {
+     "foglia": [
+      [
+       1
+      ]
+     ]
+    },
+    "escoriosi": {
+     "foglia e tralcio": [
+      [
+       3
+      ],
+      [
+       5
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia": [
+      [
+       1
+      ]
+     ],
+     "grappolo": [
+      [
+       1
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       1
+      ],
+      [
+       3
+      ],
+      [
+       1
+      ]
+     ]
+    },
+    "marciume_bianco": {
+     "grappolo": [
+      [
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "2109": {
+   "nome": "CARMENERE",
+   "colore": "NOIR",
+   "origine": "FRANCE",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=2109",
+   "valori": {
+    "peronospora": {
+     "foglia": [
+      [
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "2455": {
+   "nome": "CHARDONNAY BLANC",
+   "colore": "BLANC",
+   "origine": "FRANCE",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=2455",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       7
+      ]
+     ]
+    },
+    "marciume_nero": {
+     "foglia": [
+      [
+       1
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       3
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       2
+      ],
+      [
+       2
+      ]
+     ]
+    },
+    "peronospora": {
+     "foglia": [
+      [
+       2
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       3
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia": [
+      [
+       2
+      ]
+     ],
+     "grappolo": [
+      [
+       1
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       2
+      ],
+      [
+       5
+      ],
+      [
+       1
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "2473": {
+   "nome": "CHASSELAS BLANC",
+   "colore": "BLANC",
+   "origine": "",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=2473",
+   "valori": {
+    "antracnosi": {
+     "foglia": [
+      [
+       7
+      ]
+     ],
+     "foglia e tralcio": [
+      [
+       1
+      ],
+      [
+       1
+      ],
+      [
+       7
+      ],
+      [
+       5
+      ]
+     ]
+    },
+    "marciume_nero": {
+     "foglia e grappolo": [
+      [
+       2
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       5
+      ],
+      [
+       5
+      ]
+     ]
+    },
+    "peronospora": {
+     "foglia": [
+      [
+       1
+      ],
+      [
+       2
+      ]
+     ],
+     "grappolo": [
+      [
+       2
+      ]
+     ]
+    },
+    "escoriosi": {
+     "foglia e tralcio": [
+      [
+       1
+      ],
+      [
+       1
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia": [
+      [
+       3
+      ],
+      [
+       1
+      ]
+     ],
+     "grappolo": [
+      [
+       4
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ]
+     ]
+    }
+   }
+  },
+  "2527": {
+   "nome": "CHENIN BLANC",
+   "colore": "BLANC",
+   "origine": "FRANCE",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=2527",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       3
+      ],
+      [
+       7
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       3
+      ]
+     ]
+    },
+    "peronospora": {
+     "foglia": [
+      [
+       3
+      ]
+     ]
+    },
+    "escoriosi": {
+     "foglia e tralcio": [
+      [
+       1
+      ],
+      [
+       1
+      ]
+     ]
+    },
+    "oidio": {
+     "grappolo": [
+      [
+       2
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       2
+      ],
+      [
+       1
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "2889": {
+   "nome": "COT",
+   "colore": "NOIR",
+   "origine": "FRANCE",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=2889",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       1
+      ],
+      [
+       7
+      ]
+     ]
+    },
+    "marciume_nero": {
+     "foglia e grappolo": [
+      [
+       2
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       3
+      ]
+     ]
+    },
+    "peronospora": {
+     "foglia": [
+      [
+       1
+      ]
+     ]
+    },
+    "escoriosi": {
+     "foglia e tralcio": [
+      [
+       2
+      ],
+      [
+       3
+      ]
+     ]
+    },
+    "oidio": {
+     "grappolo": [
+      [
+       3
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       3
+      ],
+      [
+       2
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "4306": {
+   "nome": "GAGLIOPPO",
+   "colore": "NOIR",
+   "origine": "ITALY",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=4306",
+   "valori": {}
+  },
+  "4377": {
+   "nome": "GAMAY NOIR",
+   "colore": "NOIR",
+   "origine": "FRANCE",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=4377",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       7
+      ]
+     ]
+    },
+    "marciume_nero": {
+     "foglia e grappolo": [
+      [
+       1
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       3
+      ]
+     ]
+    },
+    "peronospora": {
+     "foglia": [
+      [
+       1
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia": [
+      [
+       1
+      ]
+     ],
+     "grappolo": [
+      [
+       3
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       2
+      ],
+      [
+       2
+      ]
+     ]
+    }
+   }
+  },
+  "4461": {
+   "nome": "GARNACHA TINTA",
+   "colore": "NOIR",
+   "origine": "SPAIN",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=4461",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       1
+      ],
+      [
+       7
+      ]
+     ]
+    },
+    "marciume_nero": {
+     "foglia": [
+      [
+       1
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       1
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       3
+      ],
+      [
+       3
+      ]
+     ]
+    },
+    "peronospora": {
+     "foglia": [
+      [
+       1
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       1
+      ]
+     ]
+    },
+    "escoriosi": {
+     "foglia e tralcio": [
+      [
+       3
+      ],
+      [
+       5
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia": [
+      [
+       1
+      ],
+      [
+       1
+      ]
+     ],
+     "grappolo": [
+      [
+       1
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       3
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ]
+     ]
+    }
+   }
+  },
+  "5019": {
+   "nome": "GRIGNOLINO",
+   "colore": "NOIR",
+   "origine": "ITALY",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=5019",
+   "valori": {
+    "oidio": {
+     "grappolo": [
+      [
+       3
+      ]
+     ]
+    }
+   }
+  },
+  "5582": {
+   "nome": "ITALIA",
+   "colore": "BLANC",
+   "origine": "ITALY",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=5582",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       7
+      ],
+      [
+       7
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       4
+      ],
+      [
+       4
+      ]
+     ]
+    },
+    "peronospora": {
+     "foglia": [
+      [
+       1
+      ]
+     ]
+    },
+    "escoriosi": {
+     "foglia e tralcio": [
+      [
+       3
+      ],
+      [
+       5
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia": [
+      [
+       1
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       2
+      ]
+     ]
+    }
+   }
+  },
+  "7092": {
+   "nome": "MAGLIOCCO CANINO",
+   "colore": "NOIR",
+   "origine": "ITALY",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=7092",
+   "valori": {}
+  },
+  "7349": {
+   "nome": "MANTONICO BIANCO",
+   "colore": "BLANC",
+   "origine": "ITALY",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=7349",
+   "valori": {}
+  },
+  "7657": {
+   "nome": "MERLOT NOIR",
+   "colore": "NOIR",
+   "origine": "FRANCE",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=7657",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       1
+      ],
+      [
+       7
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       3,
+       7
+      ],
+      [
+       3,
+       7
+      ]
+     ]
+    },
+    "peronospora": {
+     "foglia": [
+      [
+       1
+      ]
+     ]
+    },
+    "escoriosi": {
+     "foglia e tralcio": [
+      [
+       2
+      ],
+      [
+       3
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia": [
+      [
+       1
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       2
+      ],
+      [
+       1
+      ],
+      [
+       3
+      ]
+     ]
+    }
+   }
+  },
+  "7949": {
+   "nome": "MONTEPULCIANO",
+   "colore": "NOIR",
+   "origine": "ITALY",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=7949",
+   "valori": {}
+  },
+  "8141": {
+   "nome": "MUELLER THURGAU WEISS",
+   "colore": "BLANC",
+   "origine": "GERMANY",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=8141",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       1
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       3
+      ],
+      [
+       3
+      ],
+      [
+       3
+      ]
+     ]
+    },
+    "peronospora": {
+     "foglia": [
+      [
+       1
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia e grappolo": [
+      [
+       2
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "8193": {
+   "nome": "MUSCAT A PETITS GRAINS BLANCS",
+   "colore": "BLANC",
+   "origine": "GREECE",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=8193",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       5
+      ],
+      [
+       1
+      ],
+      [
+       1
+      ],
+      [
+       3
+      ],
+      [
+       6
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       3
+      ]
+     ]
+    },
+    "peronospora": {
+     "foglia": [
+      [
+       1
+      ],
+      [
+       1
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia e grappolo": [
+      [
+       1
+      ],
+      [
+       2
+      ]
+     ]
+    }
+   }
+  },
+  "8226": {
+   "nome": "MUSCAT HAMBURG",
+   "colore": "NOIR",
+   "origine": "UNITED KINGDOM",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=8226",
+   "valori": {
+    "antracnosi": {
+     "foglia": [
+      [
+       7
+      ]
+     ],
+     "foglia e tralcio": [
+      [
+       5
+      ],
+      [
+       8
+      ],
+      [
+       1
+      ],
+      [
+       6
+      ]
+     ]
+    },
+    "marciume_nero": {
+     "foglia": [
+      [
+       4
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       1
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       4
+      ],
+      [
+       4
+      ],
+      [
+       3
+      ]
+     ]
+    },
+    "peronospora": {
+     "foglia": [
+      [
+       1
+      ]
+     ]
+    },
+    "escoriosi": {
+     "foglia e tralcio": [
+      [
+       2
+      ],
+      [
+       3
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia": [
+      [
+       3
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       1
+      ],
+      [
+       2
+      ]
+     ]
+    }
+   }
+  },
+  "8241": {
+   "nome": "MUSCAT OF ALEXANDRIA",
+   "colore": "BLANC",
+   "origine": "GREECE",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=8241",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       1
+      ],
+      [
+       5
+      ],
+      [
+       6
+      ],
+      [
+       7
+      ],
+      [
+       7
+      ],
+      [
+       4
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       3,
+       7
+      ],
+      [
+       3,
+       7
+      ]
+     ]
+    },
+    "escoriosi": {
+     "foglia e tralcio": [
+      [
+       2
+      ],
+      [
+       3
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia": [
+      [
+       2
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       1
+      ],
+      [
+       3
+      ]
+     ]
+    }
+   }
+  },
+  "8417": {
+   "nome": "NEBBIOLO",
+   "colore": "NOIR",
+   "origine": "ITALY",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=8417",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       3
+      ]
+     ]
+    }
+   }
+  },
+  "8480": {
+   "nome": "NERELLO MASCALESE",
+   "colore": "NOIR",
+   "origine": "ITALY",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=8480",
+   "valori": {}
+  },
+  "9272": {
+   "nome": "PINOT BLANC",
+   "colore": "BLANC",
+   "origine": "FRANCE",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=9272",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       5
+      ],
+      [
+       5
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       1
+      ]
+     ]
+    },
+    "oidio": {
+     "grappolo": [
+      [
+       3
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       2
+      ]
+     ]
+    }
+   }
+  },
+  "9275": {
+   "nome": "PINOT GRIS",
+   "colore": "GRIS",
+   "origine": "FRANCE",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=9275",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       5
+      ],
+      [
+       7
+      ],
+      [
+       5
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia": [
+      [
+       2
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       2
+      ],
+      [
+       3
+      ]
+     ]
+    }
+   }
+  },
+  "9279": {
+   "nome": "PINOT NOIR",
+   "colore": "NOIR",
+   "origine": "FRANCE",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=9279",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       3
+      ],
+      [
+       5
+      ],
+      [
+       5
+      ],
+      [
+       7
+      ],
+      [
+       5
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       3
+      ]
+     ]
+    },
+    "peronospora": {
+     "foglia": [
+      [
+       1
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       2
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia": [
+      [
+       2
+      ],
+      [
+       1
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       2
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "9703": {
+   "nome": "PRIMITIVO",
+   "colore": "NOIR",
+   "origine": "BALKAN",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=9703",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       3
+      ],
+      [
+       9
+      ],
+      [
+       7
+      ],
+      [
+       7
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       1
+      ]
+     ]
+    },
+    "peronospora": {
+     "foglia": [
+      [
+       1
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia e grappolo": [
+      [
+       2
+      ],
+      [
+       3
+      ]
+     ]
+    }
+   }
+  },
+  "10077": {
+   "nome": "RIESLING WEISS",
+   "colore": "BLANC",
+   "origine": "GERMANY",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=10077",
+   "valori": {
+    "antracnosi": {
+     "foglia": [
+      [
+       7
+      ]
+     ],
+     "foglia e tralcio": [
+      [
+       1
+      ],
+      [
+       7
+      ],
+      [
+       1
+      ],
+      [
+       7
+      ],
+      [
+       7
+      ]
+     ]
+    },
+    "marciume_nero": {
+     "foglia": [
+      [
+       4
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       1,
+       4
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       1,
+       4
+      ]
+     ]
+    },
+    "peronospora": {
+     "foglia": [
+      [
+       1
+      ],
+      [
+       4
+      ]
+     ]
+    },
+    "escoriosi": {
+     "foglia e tralcio": [
+      [
+       3
+      ],
+      [
+       5
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia": [
+      [
+       2
+      ]
+     ],
+     "grappolo": [
+      [
+       2
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       2
+      ],
+      [
+       2
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ]
+     ]
+    }
+   }
+  },
+  "10680": {
+   "nome": "SANGIOVESE",
+   "colore": "NOIR",
+   "origine": "ITALY",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=10680",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       6
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia e grappolo": [
+      [
+       2
+      ]
+     ]
+    }
+   }
+  },
+  "10790": {
+   "nome": "SAUVIGNON BLANC",
+   "colore": "BLANC",
+   "origine": "FRANCE",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=10790",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       3
+      ],
+      [
+       7
+      ]
+     ]
+    },
+    "marciume_nero": {
+     "foglia e grappolo": [
+      [
+       1
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       3,
+       5
+      ],
+      [
+       3,
+       5
+      ]
+     ]
+    },
+    "peronospora": {
+     "foglia": [
+      [
+       2
+      ]
+     ]
+    },
+    "escoriosi": {
+     "foglia e tralcio": [
+      [
+       2
+      ],
+      [
+       3
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia e grappolo": [
+      [
+       2
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ]
+     ]
+    }
+   }
+  },
+  "10823": {
+   "nome": "SCHIAVA GROSSA",
+   "colore": "NOIR",
+   "origine": "ITALY",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=10823",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       1
+      ],
+      [
+       1
+      ],
+      [
+       7
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       3
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia e grappolo": [
+      [
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "11480": {
+   "nome": "SEMILLON",
+   "colore": "BLANC",
+   "origine": "FRANCE",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=11480",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       3
+      ],
+      [
+       7
+      ]
+     ]
+    },
+    "marciume_nero": {
+     "foglia": [
+      [
+       3
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       1
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       1,
+       5
+      ],
+      [
+       1,
+       5
+      ]
+     ]
+    },
+    "escoriosi": {
+     "foglia e tralcio": [
+      [
+       1
+      ],
+      [
+       1
+      ]
+     ]
+    },
+    "oidio": {
+     "grappolo": [
+      [
+       2
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       4
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ]
+     ]
+    }
+   }
+  },
+  "11748": {
+   "nome": "SYRAH",
+   "colore": "NOIR",
+   "origine": "FRANCE",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=11748",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       3
+      ],
+      [
+       7
+      ]
+     ]
+    },
+    "marciume_nero": {
+     "foglia": [
+      [
+       2
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       1
+      ]
+     ]
+    },
+    "peronospora": {
+     "foglia": [
+      [
+       3
+      ]
+     ]
+    },
+    "escoriosi": {
+     "foglia e tralcio": [
+      [
+       2
+      ],
+      [
+       3
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia e grappolo": [
+      [
+       3
+      ],
+      [
+       2
+      ]
+     ]
+    }
+   }
+  },
+  "12051": {
+   "nome": "SULTANINA",
+   "colore": "BLANC",
+   "origine": "CENTRAL ASIA",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=12051",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       1
+      ],
+      [
+       1
+      ],
+      [
+       9
+      ],
+      [
+       2
+      ],
+      [
+       4
+      ],
+      [
+       1
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       7
+      ]
+     ]
+    },
+    "peronospora": {
+     "foglia": [
+      [
+       1
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia": [
+      [
+       1
+      ],
+      [
+       1
+      ],
+      [
+       1
+      ]
+     ],
+     "grappolo": [
+      [
+       2
+      ],
+      [
+       3
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       1
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "12371": {
+   "nome": "TEROLDEGO",
+   "colore": "NOIR",
+   "origine": "ITALY",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=12371",
+   "valori": {
+    "peronospora": {
+     "foglia": [
+      [
+       1
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia e grappolo": [
+      [
+       3
+      ]
+     ]
+    }
+   }
+  },
+  "12543": {
+   "nome": "FRIULANO",
+   "colore": "BLANC",
+   "origine": "ITALY",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=12543",
+   "valori": {
+    "botrite": {
+     "grappolo": [
+      [
+       1
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia e grappolo": [
+      [
+       3
+      ]
+     ]
+    }
+   }
+  },
+  "12609": {
+   "nome": "GEWUERZTRAMINER",
+   "colore": "ROSE",
+   "origine": "GERMANY",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=12609",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       5
+      ]
+     ]
+    },
+    "marciume_nero": {
+     "foglia": [
+      [
+       3
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       5
+      ]
+     ]
+    },
+    "peronospora": {
+     "foglia": [
+      [
+       1
+      ]
+     ]
+    },
+    "escoriosi": {
+     "foglia e tralcio": [
+      [
+       3
+      ],
+      [
+       5
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia": [
+      [
+       1
+      ]
+     ],
+     "grappolo": [
+      [
+       3
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       2
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "12628": {
+   "nome": "TREBBIANO TOSCANO",
+   "colore": "BLANC",
+   "origine": "ITALY",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=12628",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       7
+      ]
+     ]
+    },
+    "marciume_nero": {
+     "foglia e grappolo": [
+      [
+       1
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       5
+      ],
+      [
+       5
+      ]
+     ]
+    },
+    "peronospora": {
+     "foglia": [
+      [
+       1
+      ]
+     ]
+    },
+    "escoriosi": {
+     "foglia e tralcio": [
+      [
+       3
+      ],
+      [
+       5
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia": [
+      [
+       1
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       2
+      ],
+      [
+       3
+      ]
+     ]
+    }
+   }
+  },
+  "12963": {
+   "nome": "VERDICCHIO BIANCO",
+   "colore": "BLANC",
+   "origine": "ITALY",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=12963",
+   "valori": {
+    "oidio": {
+     "foglia": [
+      [
+       2
+      ]
+     ],
+     "grappolo": [
+      [
+       4
+      ]
+     ]
+    }
+   }
+  },
+  "12989": {
+   "nome": "VERMENTINO",
+   "colore": "BLANC",
+   "origine": "ITALY",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=12989",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       7
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       3
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia e grappolo": [
+      [
+       3
+      ]
+     ]
+    }
+   }
+  },
+  "13217": {
+   "nome": "WELSCHRIESLING",
+   "colore": "BLANC",
+   "origine": "ITALY",
+   "url": "https://www.vivc.de/index.php?r=passport%2Fview&id=13217",
+   "valori": {
+    "antracnosi": {
+     "foglia e tralcio": [
+      [
+       3
+      ]
+     ]
+    },
+    "botrite": {
+     "grappolo": [
+      [
+       3
+      ]
+     ]
+    },
+    "oidio": {
+     "foglia": [
+      [
+       1
+      ]
+     ],
+     "foglia e grappolo": [
+      [
+       3
+      ]
+     ]
+    }
+   }
+  }
+ }
+}

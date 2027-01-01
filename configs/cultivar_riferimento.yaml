@@ -1,0 +1,548 @@
+# Cultivar di riferimento delle colture diverse dall'olivo (le olive di riferimento sono nel file delle cultivar calabresi).
+# Stesse regole: ogni sensibilità ha almeno una fonte scritta in `fonti:` e si trascrive come la fonte la dice; dove le fonti
+# aperte tacciono l'app scrive «nessun dato». Non si deduce niente da altre cultivar.
+# La scelta delle cultivar è mia (le più diffuse e studiate per cui una fonte aperta dice qualcosa): non è una classifica ufficiale.
+# Le voci con `vivc:` (numero nel catalogo VIVC) prendono i gradi di resistenza da configs/cultivar_vivc.json (scripts/estrai_vivc.py).
+# ambito: «riferimento» per ogni voce, salvo dove è scritto «calabria» (cultivar consigliate dalle norme tecniche della Regione).
+
+fonti:
+  er_pero_suscettibilita: {titolo: "Tabella della suscettibilità alla maculatura bruna del pero (Regione Emilia-Romagna, Servizio fitosanitario, aggiornata il 13/11/2024)", url: "https://agricoltura.regione.emilia-romagna.it/fitosanitario/avversita/schede/avversita-per-nome/maculatura-bruna/suscettibilita"}
+  er_maculatura_pero: {titolo: "Scheda «Maculatura bruna» del pero (Regione Emilia-Romagna, Servizio fitosanitario; cita la Determina n. 2331 del 5/02/2026)", url: "https://agricoltura.regione.emilia-romagna.it/fitosanitario/avversita/schede/avversita-per-nome/maculatura-bruna"}
+  er_valsa_pero: {titolo: "Scheda «Cancro da Valsa» del pero (Regione Emilia-Romagna, Servizio fitosanitario)", url: "https://agricoltura.regione.emilia-romagna.it/fitosanitario/avversita/schede/avversita-per-nome/valsa-cancro-da-valsa-del-pero"}
+  er_oidio_melo: {titolo: "Scheda «Oidio del melo» (Regione Emilia-Romagna, Servizio fitosanitario)", url: "https://agricoltura.regione.emilia-romagna.it/fitosanitario/avversita/schede/avversita-per-nome/oidio-del-melo"}
+  er_marciume_amaro_melo: {titolo: "Scheda «Marciume amaro e maculatura fogliare da Glomerella» del melo (Regione Emilia-Romagna, Servizio fitosanitario)", url: "https://agricoltura.regione.emilia-romagna.it/fitosanitario/avversita/schede/avversita-per-nome/marciume-amaro-bitter-rot-e-maculatura-fogliare-glomerella-leaf-spot"}
+  er_antracnosi_fragola: {titolo: "Scheda «Antracnosi della fragola» (Regione Emilia-Romagna, Servizio fitosanitario)", url: "https://agricoltura.regione.emilia-romagna.it/fitosanitario/avversita/schede/avversita-per-nome/antracnosi-della-fragola"}
+  er_patata_nematode: {titolo: "Articolo sulle patate resistenti al nematode dorato (Curto G. e altri, rivista della Regione Emilia-Romagna, febbraio 2013)", url: "https://agricoltura.regione.emilia-romagna.it/fitosanitario/avversita/schede/avversita-per-nome/nematodi-a-cisti-della-patata/copy_of_nematodi-a-cisti-della-patata/patate-varieta-resistenti-al-201cnematode-dorato201d/@@download/file"}
+  allegato_c_2023: {titolo: "Disciplinare di produzione integrata 2023, Allegato C «Tecniche agronomiche» (Regione Calabria, DGR n. 84 del 3/3/2023, sezione agrumi)", url: "https://www.regione.calabria.it/wp-content/uploads/2023/06/Disciplinare-Tecniche-Agronomiche-2023-Regione-Calabria-Allegato-C.pdf"}
+  pmc_mal_secco_2021: {titolo: "Rassegna sul mal secco del limone (Catalano C. e altri, Plants 2021, 10(5), 1002; licenza CC BY 4.0)", url: "https://doi.org/10.3390/plants10051002"}
+  pmc_fhb_2021: {titolo: "Prova sulla fusariosi della spiga di 35 cultivar italiane di grano duro (Bentivenga e altri, Plants 2021, 10(1), 68; licenza CC BY 4.0)", url: "https://doi.org/10.3390/plants10010068"}
+
+colture:
+  fragola:
+    nome: Fragola
+    gruppo: Frutta
+    fattibilita: bassa
+    riconoscere: "Le cultivar di fragola si distinguono per forma, colore e consistenza del frutto e per il portamento della pianta, ma fra le cultivar commerciali le differenze sono piccole e cambiano con clima, concimazione e maturazione: da una foto non si riconoscono con sicurezza. Vale il cartellino del vivaio, perché le piantine certificate portano il nome della cultivar. Giudizio mio, non misurato."
+    serve: "Frutto intero e tagliato, foglia, cartellino del vivaio o documento di acquisto delle piantine."
+    fonti: []
+  frumento_duro:
+    nome: Grano duro
+    gruppo: Cereali
+    fattibilita: bassa
+    riconoscere: "Le cultivar di grano duro differiscono per altezza, epoca di spigatura, forma della spiga e della cariosside: sono caratteri che si misurano in campo, a confronto fra loro, non da una foto. Il nome della cultivar si legge sul cartellino o sul documento della semente certificata, che per le colture da pieno campo è obbligatoria. Giudizio mio, non misurato."
+    serve: "Cartellino o documento della semente, epoca di spigatura, altezza della pianta e spiga intera."
+    fonti: []
+
+cultivar:
+  # ---------------------------------------------------------------- VITE (gradi di resistenza letti dal VIVC)
+  - {nome: "Cabernet Sauvignon", coltura: vite, vivc: 1929}
+  - {nome: "Cabernet franc", coltura: vite, vivc: 1927}
+  - {nome: "Merlot", coltura: vite, vivc: 7657}
+  - {nome: "Pinot nero", coltura: vite, vivc: 9279}
+  - {nome: "Pinot grigio", coltura: vite, vivc: 9275}
+  - {nome: "Pinot bianco", coltura: vite, vivc: 9272}
+  - {nome: "Chardonnay", coltura: vite, vivc: 2455}
+  - {nome: "Sauvignon blanc", coltura: vite, vivc: 10790}
+  - {nome: "Syrah", coltura: vite, vivc: 11748}
+  - {nome: "Riesling renano", coltura: vite, vivc: 10077}
+  - {nome: "Riesling italico", sinonimi: [Welschriesling], coltura: vite, vivc: 13217}
+  - {nome: "Gewürztraminer", coltura: vite, vivc: 12609}
+  - {nome: "Müller-Thurgau", coltura: vite, vivc: 8141}
+  - {nome: "Sémillon", coltura: vite, vivc: 11480}
+  - {nome: "Chenin blanc", coltura: vite, vivc: 2527}
+  - {nome: "Chasselas", coltura: vite, vivc: 2473}
+  - {nome: "Gamay", coltura: vite, vivc: 4377}
+  - {nome: "Carignano", sinonimi: [Carignan], coltura: vite, vivc: 2098}
+  - {nome: "Cannonau", sinonimi: [Garnacha tinta, Grenache], coltura: vite, vivc: 4461}
+  - {nome: "Malbec", sinonimi: [Cot], coltura: vite, vivc: 2889}
+  - {nome: "Carmenère", coltura: vite, vivc: 2109}
+  - {nome: "Airén", coltura: vite, vivc: 157}
+  - {nome: "Alicante Henri Bouschet", coltura: vite, vivc: 304}
+  - {nome: "Sangiovese", coltura: vite, vivc: 10680}
+  - {nome: "Nebbiolo", coltura: vite, vivc: 8417}
+  - {nome: "Barbera", coltura: vite, vivc: 974}
+  - {nome: "Primitivo", sinonimi: [Zinfandel, Tribidrag], coltura: vite, vivc: 9703}
+  - {nome: "Aleatico", coltura: vite, vivc: 259}
+  - {nome: "Grignolino", coltura: vite, vivc: 5019}
+  - {nome: "Teroldego", coltura: vite, vivc: 12371}
+  - {nome: "Schiava grossa", sinonimi: [Trollinger], coltura: vite, vivc: 10823}
+  - {nome: "Trebbiano toscano", coltura: vite, vivc: 12628}
+  - {nome: "Verdicchio bianco", coltura: vite, vivc: 12963}
+  - {nome: "Vermentino", coltura: vite, vivc: 12989}
+  - {nome: "Friulano", sinonimi: [Tocai friulano], coltura: vite, vivc: 12543}
+  - {nome: "Moscato bianco", sinonimi: [Muscat à petits grains blancs], coltura: vite, vivc: 8193}
+  # Zibibbo: nel VIVC «ZIBIBBO» è sinonimo di «MUSCAT OF ALEXANDRIA» (n. 8241): la scheda dell'atlante (Pizzo) e i gradi del VIVC stanno su una sola scheda
+  - {nome: Zibibbo, sinonimi: ["Moscato d'Alessandria", Muscat of Alexandria], coltura: vite, ambito: calabria, atlante: 183, vivc: 8241, zone: [cz_kr_vv], fonti: [atlante]}
+  - {nome: "Moscato d'Amburgo", sinonimi: [Black Muscat], coltura: vite, vivc: 8226}
+  - {nome: "Sultanina", sinonimi: [Thompson Seedless], coltura: vite, vivc: 12051}
+  - {nome: "Cardinal", coltura: vite, vivc: 2091}
+  - {nome: "Italia", coltura: vite, vivc: 5582}
+
+  # ---------------------------------------------------------------- PERO (Servizio fitosanitario dell'Emilia-Romagna)
+  - nome: Abate Fetel
+    coltura: pero
+    fonti: [er_pero_suscettibilita, er_maculatura_pero, er_valsa_pero]
+    sens:
+      - {cosa: "Maculatura bruna (Stemphylium vesicarium)", tipo: malattia, livello: molto_alta, fonti: [er_pero_suscettibilita, er_maculatura_pero], nota: "nella tabella della Regione è fra le «molto suscettibili»; la scheda la elenca anche fra le varietà «particolarmente sensibili» (provvedimento del 2026)"}
+      - {cosa: "Cancro da Valsa", tipo: malattia, livello: alta, fonti: [er_valsa_pero], nota: "nei casi del 2002 in Emilia-Romagna «la varietà prevalentemente colpita è risultata Abate»"}
+  - nome: Conference
+    coltura: pero
+    fonti: [er_pero_suscettibilita, er_maculatura_pero]
+    sens:
+      - {cosa: "Maculatura bruna (Stemphylium vesicarium)", tipo: malattia, livello: molto_alta, fonti: [er_pero_suscettibilita, er_maculatura_pero], nota: "nella tabella della Regione è fra le «molto suscettibili»; la scheda la elenca anche fra le varietà «particolarmente sensibili» (provvedimento del 2026)"}
+  - nome: Passa Crassana
+    coltura: pero
+    fonti: [er_pero_suscettibilita, er_maculatura_pero]
+    sens:
+      - {cosa: "Maculatura bruna (Stemphylium vesicarium)", tipo: malattia, livello: molto_alta, fonti: [er_pero_suscettibilita, er_maculatura_pero], nota: "nella tabella della Regione è fra le «molto suscettibili»; la scheda la elenca anche fra le varietà «particolarmente sensibili» (provvedimento del 2026)"}
+  - nome: Decana del Comizio
+    coltura: pero
+    fonti: [er_pero_suscettibilita, er_maculatura_pero, er_valsa_pero]
+    sens:
+      - {cosa: "Maculatura bruna (Stemphylium vesicarium)", tipo: malattia, livello: molto_alta, fonti: [er_pero_suscettibilita, er_maculatura_pero], nota: "nella tabella della Regione è fra le «molto suscettibili»; la scheda la elenca anche fra le varietà «particolarmente sensibili» (provvedimento del 2026)"}
+      - {cosa: "Cancro da Valsa", tipo: malattia, livello: alta, fonti: [er_valsa_pero], nota: "nei casi del 2002 «William, Decana e Kaiser si sono dimostrate sensibili» (la scheda scrive «Decana»)"}
+  - nome: Kaiser
+    coltura: pero
+    fonti: [er_pero_suscettibilita, er_maculatura_pero, er_valsa_pero]
+    sens:
+      - {cosa: "Maculatura bruna (Stemphylium vesicarium)", tipo: malattia, livello: media, fonti: [er_pero_suscettibilita], discordante: true, nota: "nella tabella della Regione è fra le «mediamente suscettibili»"}
+      - {cosa: "Maculatura bruna (Stemphylium vesicarium)", tipo: malattia, livello: alta, fonti: [er_maculatura_pero], discordante: true, nota: "la scheda la elenca fra le varietà «particolarmente sensibili» (provvedimento del 2026)"}
+      - {cosa: "Cancro da Valsa", tipo: malattia, livello: alta, fonti: [er_valsa_pero], nota: "nei casi del 2002 «William, Decana e Kaiser si sono dimostrate sensibili»"}
+  - nome: Generale Leclerc
+    coltura: pero
+    fonti: [er_pero_suscettibilita]
+    sens:
+      - {cosa: "Maculatura bruna (Stemphylium vesicarium)", tipo: malattia, livello: media, fonti: [er_pero_suscettibilita], nota: "nella tabella della Regione è fra le «mediamente suscettibili» (la tabella scrive «Gen. Leclerc»)"}
+  - nome: Butirra d'Anjou
+    coltura: pero
+    fonti: [er_pero_suscettibilita]
+    sens:
+      - {cosa: "Maculatura bruna (Stemphylium vesicarium)", tipo: malattia, livello: media, fonti: [er_pero_suscettibilita], nota: "nella tabella della Regione è fra le «mediamente suscettibili»"}
+  - nome: Packham's Triumph
+    coltura: pero
+    fonti: [er_pero_suscettibilita]
+    sens:
+      - {cosa: "Maculatura bruna (Stemphylium vesicarium)", tipo: malattia, livello: media, fonti: [er_pero_suscettibilita], nota: "nella tabella della Regione è fra le «mediamente suscettibili» (la tabella scrive «Packams Triumph»)"}
+  - nome: William
+    sinonimi: [Williams, Bartlett]
+    coltura: pero
+    fonti: [er_pero_suscettibilita, er_valsa_pero]
+    sens:
+      - {cosa: "Maculatura bruna (Stemphylium vesicarium)", tipo: malattia, livello: molto_bassa, fonti: [er_pero_suscettibilita], nota: "nella tabella della Regione è fra le «non suscettibili»"}
+      - {cosa: "Cancro da Valsa", tipo: malattia, livello: alta, fonti: [er_valsa_pero], nota: "nei casi del 2002 «William, Decana e Kaiser si sono dimostrate sensibili»"}
+  - nome: Morettini
+    coltura: pero
+    fonti: [er_pero_suscettibilita]
+    sens:
+      - {cosa: "Maculatura bruna (Stemphylium vesicarium)", tipo: malattia, livello: molto_bassa, fonti: [er_pero_suscettibilita], nota: "nella tabella della Regione è fra le «non suscettibili»"}
+  - nome: Jules Guyot
+    coltura: pero
+    fonti: [er_pero_suscettibilita]
+    sens:
+      - {cosa: "Maculatura bruna (Stemphylium vesicarium)", tipo: malattia, livello: molto_bassa, fonti: [er_pero_suscettibilita], nota: "nella tabella della Regione è fra le «non suscettibili»"}
+  - nome: Butirra Hardy
+    coltura: pero
+    fonti: [er_pero_suscettibilita]
+    sens:
+      - {cosa: "Maculatura bruna (Stemphylium vesicarium)", tipo: malattia, livello: molto_bassa, fonti: [er_pero_suscettibilita], nota: "nella tabella della Regione è fra le «non suscettibili»"}
+  - nome: Santa Maria
+    coltura: pero
+    fonti: [er_pero_suscettibilita]
+    sens:
+      - {cosa: "Maculatura bruna (Stemphylium vesicarium)", tipo: malattia, livello: molto_bassa, fonti: [er_pero_suscettibilita], nota: "nella tabella della Regione è fra le «non suscettibili»"}
+  - nome: Spadona
+    coltura: pero
+    fonti: [er_pero_suscettibilita]
+    sens:
+      - {cosa: "Maculatura bruna (Stemphylium vesicarium)", tipo: malattia, livello: molto_bassa, fonti: [er_pero_suscettibilita], nota: "nella tabella della Regione è fra le «non suscettibili»"}
+  - nome: Max Red Bartlett
+    coltura: pero
+    fonti: [er_pero_suscettibilita]
+    sens:
+      - {cosa: "Maculatura bruna (Stemphylium vesicarium)", tipo: malattia, livello: molto_bassa, fonti: [er_pero_suscettibilita], nota: "nella tabella della Regione è fra le «non suscettibili» (la tabella scrive «Max red Bartlett»)"}
+
+  # ---------------------------------------------------------------- MELO (Servizio fitosanitario dell'Emilia-Romagna)
+  - nome: Granny Smith
+    coltura: melo
+    fonti: [er_oidio_melo, er_marciume_amaro_melo]
+    sens:
+      - {cosa: "Oidio (mal bianco)", tipo: malattia, livello: molto_alta, fonti: [er_oidio_melo], nota: "«altamente sensibili sono Granny Smith, Golden Delicious, Stayman Winesap Braeburn e Jonathan, fino alle nuove varietà, Fuji e Gala»"}
+      - {cosa: "Marciume amaro (Colletotrichum)", tipo: malattia, livello: molto_alta, fonti: [er_marciume_amaro_melo], nota: "«'Honeycrisp' è una cultivar altamente suscettibile alle infezioni di marciume amaro come anche 'Gala', 'Granny Smith' e 'Fuji'»; la scheda precisa che non c'è una vera resistenza in Malus domestica"}
+      - {cosa: "Maculatura fogliare da Glomerella (GLS)", tipo: malattia, livello: alta, fonti: [er_marciume_amaro_melo], nota: "fra le cultivar «sensibili a GLS»"}
+  - nome: Golden Delicious
+    coltura: melo
+    fonti: [er_oidio_melo, er_marciume_amaro_melo]
+    sens:
+      - {cosa: "Oidio (mal bianco)", tipo: malattia, livello: molto_alta, fonti: [er_oidio_melo], nota: "«altamente sensibili sono Granny Smith, Golden Delicious, Stayman Winesap Braeburn e Jonathan, fino alle nuove varietà, Fuji e Gala»"}
+      - {cosa: "Maculatura fogliare da Glomerella (GLS)", tipo: malattia, livello: alta, fonti: [er_marciume_amaro_melo], nota: "fra le cultivar «sensibili a GLS»; la scheda dice che la malattia fu segnalata per la prima volta su Golden Delicious (Stati Uniti, fine anni '60)"}
+  - nome: Gala
+    coltura: melo
+    fonti: [er_oidio_melo, er_marciume_amaro_melo]
+    sens:
+      - {cosa: "Oidio (mal bianco)", tipo: malattia, livello: molto_alta, fonti: [er_oidio_melo], nota: "«fino alle nuove varietà, Fuji e Gala» (elenco delle altamente sensibili)"}
+      - {cosa: "Marciume amaro (Colletotrichum)", tipo: malattia, livello: molto_alta, fonti: [er_marciume_amaro_melo], nota: "«'Honeycrisp' è una cultivar altamente suscettibile alle infezioni di marciume amaro come anche 'Gala', 'Granny Smith' e 'Fuji'»"}
+      - {cosa: "Maculatura fogliare da Glomerella (GLS)", tipo: malattia, livello: alta, fonti: [er_marciume_amaro_melo], nota: "fra le cultivar «sensibili a GLS»; la scheda dice che in Brasile la malattia fu osservata «inizialmente» su Golden Delicious e Gala"}
+  - nome: Fuji
+    coltura: melo
+    fonti: [er_oidio_melo, er_marciume_amaro_melo]
+    sens:
+      - {cosa: "Oidio (mal bianco)", tipo: malattia, livello: molto_alta, fonti: [er_oidio_melo], nota: "«fino alle nuove varietà, Fuji e Gala» (elenco delle altamente sensibili)"}
+      - {cosa: "Marciume amaro (Colletotrichum)", tipo: malattia, livello: molto_alta, fonti: [er_marciume_amaro_melo], nota: "«'Honeycrisp' è una cultivar altamente suscettibile alle infezioni di marciume amaro come anche 'Gala', 'Granny Smith' e 'Fuji'»"}
+  - nome: Stayman
+    sinonimi: [Stayman Winesap]
+    coltura: melo
+    fonti: [er_oidio_melo, er_marciume_amaro_melo]
+    sens:
+      - {cosa: "Oidio (mal bianco)", tipo: malattia, livello: molto_alta, fonti: [er_oidio_melo], nota: "«altamente sensibili sono Granny Smith, Golden Delicious, Stayman Winesap Braeburn e Jonathan»"}
+      - {cosa: "Marciume amaro (Colletotrichum)", tipo: malattia, livello: media, fonti: [er_marciume_amaro_melo], nota: "«'Stayman' e 'Jonagold' tendono a essere meno suscettibili» di Honeycrisp, Gala, Granny Smith e Fuji"}
+  - nome: Braeburn
+    coltura: melo
+    fonti: [er_oidio_melo]
+    sens:
+      - {cosa: "Oidio (mal bianco)", tipo: malattia, livello: molto_alta, fonti: [er_oidio_melo], discordante: true, nota: "la scheda la mette fra le «altamente sensibili»"}
+      - {cosa: "Oidio (mal bianco)", tipo: malattia, livello: bassa, fonti: [er_oidio_melo], discordante: true, nota: "la stessa scheda scrive anche «Braeburn e Delicious, sono considerate più tolleranti»: dice due cose opposte"}
+  - nome: Jonathan
+    coltura: melo
+    fonti: [er_oidio_melo]
+    sens:
+      - {cosa: "Oidio (mal bianco)", tipo: malattia, livello: molto_alta, fonti: [er_oidio_melo], nota: "«altamente sensibili sono Granny Smith, Golden Delicious, Stayman Winesap Braeburn e Jonathan»"}
+  - nome: Delicious
+    sinonimi: [Red Delicious]
+    coltura: melo
+    fonti: [er_oidio_melo]
+    sens:
+      - {cosa: "Oidio (mal bianco)", tipo: malattia, livello: bassa, fonti: [er_oidio_melo], nota: "«Braeburn e Delicious, sono considerate più tolleranti»"}
+  - nome: Honeycrisp
+    coltura: melo
+    fonti: [er_marciume_amaro_melo]
+    sens:
+      - {cosa: "Marciume amaro (Colletotrichum)", tipo: malattia, livello: molto_alta, fonti: [er_marciume_amaro_melo], nota: "«'Honeycrisp' è una cultivar altamente suscettibile alle infezioni di marciume amaro»"}
+  - nome: Jonagold
+    coltura: melo
+    fonti: [er_marciume_amaro_melo]
+    sens:
+      - {cosa: "Marciume amaro (Colletotrichum)", tipo: malattia, livello: media, fonti: [er_marciume_amaro_melo], nota: "«'Stayman' e 'Jonagold' tendono a essere meno suscettibili» di Honeycrisp, Gala, Granny Smith e Fuji"}
+  - nome: Pink Lady
+    coltura: melo
+    fonti: [er_marciume_amaro_melo]
+    sens:
+      - {cosa: "Maculatura fogliare da Glomerella (GLS)", tipo: malattia, livello: alta, fonti: [er_marciume_amaro_melo], nota: "fra le cultivar «sensibili a GLS»; il gruppo Pink Lady comprende Rosy Glow e Sekzie"}
+  - nome: Rosy Glow
+    coltura: melo
+    fonti: [er_marciume_amaro_melo]
+    sens:
+      - {cosa: "Maculatura fogliare da Glomerella (GLS)", tipo: malattia, livello: alta, fonti: [er_marciume_amaro_melo], nota: "fra le cultivar «sensibili a GLS»"}
+  - nome: Sekzie
+    coltura: melo
+    fonti: [er_marciume_amaro_melo]
+    sens:
+      - {cosa: "Ticchiolatura", tipo: malattia, livello: molto_bassa, fonti: [er_marciume_amaro_melo], nota: "la scheda la elenca «fra le cultivar resistenti alla ticchiolatura»"}
+      - {cosa: "Maculatura fogliare da Glomerella (GLS)", tipo: malattia, livello: alta, fonti: [er_marciume_amaro_melo], nota: "fra le cultivar «sensibili a GLS»"}
+  - nome: Esmeralda
+    coltura: melo
+    fonti: [er_marciume_amaro_melo]
+    sens:
+      - {cosa: "Ticchiolatura", tipo: malattia, livello: molto_bassa, fonti: [er_marciume_amaro_melo], nota: "la scheda la elenca «fra le cultivar resistenti alla ticchiolatura»"}
+      - {cosa: "Maculatura fogliare da Glomerella (GLS)", tipo: malattia, livello: alta, fonti: [er_marciume_amaro_melo], nota: "fra le cultivar «sensibili a GLS»"}
+  - nome: Story Inored
+    coltura: melo
+    fonti: [er_marciume_amaro_melo]
+    sens:
+      - {cosa: "Ticchiolatura", tipo: malattia, livello: molto_bassa, fonti: [er_marciume_amaro_melo], nota: "la scheda la elenca «fra le cultivar resistenti alla ticchiolatura»"}
+      - {cosa: "Maculatura fogliare da Glomerella (GLS)", tipo: malattia, livello: alta, fonti: [er_marciume_amaro_melo], nota: "fra le cultivar «sensibili a GLS»"}
+  - nome: Golden Orange
+    coltura: melo
+    fonti: [er_marciume_amaro_melo]
+    sens:
+      - {cosa: "Ticchiolatura", tipo: malattia, livello: molto_bassa, fonti: [er_marciume_amaro_melo], nota: "la scheda la elenca «fra le cultivar resistenti alla ticchiolatura»"}
+      - {cosa: "Maculatura fogliare da Glomerella (GLS)", tipo: malattia, livello: alta, fonti: [er_marciume_amaro_melo], nota: "fra le cultivar «sensibili a GLS»"}
+  - nome: Gemini
+    coltura: melo
+    fonti: [er_marciume_amaro_melo]
+    sens:
+      - {cosa: "Ticchiolatura", tipo: malattia, livello: molto_bassa, fonti: [er_marciume_amaro_melo], nota: "la scheda la elenca «fra le cultivar resistenti alla ticchiolatura»"}
+      - {cosa: "Maculatura fogliare da Glomerella (GLS)", tipo: malattia, livello: alta, fonti: [er_marciume_amaro_melo], nota: "fra le cultivar «sensibili a GLS»"}
+
+  # ---------------------------------------------------------------- FRAGOLA
+  - {nome: "Alba", coltura: fragola, fonti: [er_antracnosi_fragola], sens: [{cosa: "Antracnosi (Colletotrichum)", tipo: malattia, livello: alta, fonti: [er_antracnosi_fragola], nota: "«tra le cultivar attualmente più diffuse le più suscettibili alla malattia sono Alba, Antea, Arosa, Asia e Irma»"}]}
+  - {nome: "Antea", coltura: fragola, fonti: [er_antracnosi_fragola], sens: [{cosa: "Antracnosi (Colletotrichum)", tipo: malattia, livello: alta, fonti: [er_antracnosi_fragola], nota: "«tra le cultivar attualmente più diffuse le più suscettibili alla malattia sono Alba, Antea, Arosa, Asia e Irma»"}]}
+  - {nome: "Arosa", coltura: fragola, fonti: [er_antracnosi_fragola], sens: [{cosa: "Antracnosi (Colletotrichum)", tipo: malattia, livello: alta, fonti: [er_antracnosi_fragola], nota: "«tra le cultivar attualmente più diffuse le più suscettibili alla malattia sono Alba, Antea, Arosa, Asia e Irma»"}]}
+  - {nome: "Asia", coltura: fragola, fonti: [er_antracnosi_fragola], sens: [{cosa: "Antracnosi (Colletotrichum)", tipo: malattia, livello: alta, fonti: [er_antracnosi_fragola], nota: "«tra le cultivar attualmente più diffuse le più suscettibili alla malattia sono Alba, Antea, Arosa, Asia e Irma»"}]}
+  - {nome: "Irma", coltura: fragola, fonti: [er_antracnosi_fragola], sens: [{cosa: "Antracnosi (Colletotrichum)", tipo: malattia, livello: alta, fonti: [er_antracnosi_fragola], nota: "«tra le cultivar attualmente più diffuse le più suscettibili alla malattia sono Alba, Antea, Arosa, Asia e Irma»"}]}
+
+  # ---------------------------------------------------------------- PATATA (prova sul nematode dorato in Emilia-Romagna, 2013)
+  - {nome: "Liseta", coltura: patata, fonti: [er_patata_nematode], sens: [{cosa: "Nematode dorato (Globodera rostochiensis)", tipo: altro, livello: molto_bassa, fonti: [er_patata_nematode], nota: "prova in terreno infestato (Appennino modenese e bolognese): uova-larve nel terreno dal 3% all'8% della popolazione iniziale (dato riferito insieme a Liseta, Kuroda e Sultana)"}]}
+  - {nome: "Kuroda", coltura: patata, fonti: [er_patata_nematode], sens: [{cosa: "Nematode dorato (Globodera rostochiensis)", tipo: altro, livello: molto_bassa, fonti: [er_patata_nematode], nota: "prova in terreno infestato (Appennino modenese e bolognese): uova-larve nel terreno dal 3% all'8% della popolazione iniziale (dato riferito insieme a Liseta, Kuroda e Sultana)"}]}
+  - {nome: "Sultana", coltura: patata, fonti: [er_patata_nematode], sens: [{cosa: "Nematode dorato (Globodera rostochiensis)", tipo: altro, livello: molto_bassa, fonti: [er_patata_nematode], nota: "prova in terreno infestato (Appennino modenese e bolognese): uova-larve nel terreno dal 3% all'8% della popolazione iniziale (dato riferito insieme a Liseta, Kuroda e Sultana)"}]}
+  - {nome: "Daifla", coltura: patata, fonti: [er_patata_nematode], sens: [{cosa: "Nematode dorato (Globodera rostochiensis)", tipo: altro, livello: molto_bassa, fonti: [er_patata_nematode], nota: "prova in terreno infestato (Appennino modenese e bolognese): uova-larve nel terreno dall'11% al 19% della popolazione iniziale (dato riferito insieme a Daifla, Unidea, Bafana e Leandra)"}]}
+  - {nome: "Unidea", coltura: patata, fonti: [er_patata_nematode], sens: [{cosa: "Nematode dorato (Globodera rostochiensis)", tipo: altro, livello: molto_bassa, fonti: [er_patata_nematode], nota: "prova in terreno infestato (Appennino modenese e bolognese): uova-larve nel terreno dall'11% al 19% della popolazione iniziale (dato riferito insieme a Daifla, Unidea, Bafana e Leandra)"}]}
+  - {nome: "Bafana", coltura: patata, fonti: [er_patata_nematode], sens: [{cosa: "Nematode dorato (Globodera rostochiensis)", tipo: altro, livello: molto_bassa, fonti: [er_patata_nematode], nota: "prova in terreno infestato (Appennino modenese e bolognese): uova-larve nel terreno dall'11% al 19% della popolazione iniziale (dato riferito insieme a Daifla, Unidea, Bafana e Leandra)"}]}
+  - {nome: "Leandra", coltura: patata, fonti: [er_patata_nematode], sens: [{cosa: "Nematode dorato (Globodera rostochiensis)", tipo: altro, livello: molto_bassa, fonti: [er_patata_nematode], nota: "prova in terreno infestato (Appennino modenese e bolognese): uova-larve nel terreno dall'11% al 19% della popolazione iniziale (dato riferito insieme a Daifla, Unidea, Bafana e Leandra)"}]}
+  - {nome: "Laura", coltura: patata, fonti: [er_patata_nematode], sens: [{cosa: "Nematode dorato (Globodera rostochiensis)", tipo: altro, livello: bassa, fonti: [er_patata_nematode], nota: "prova in terreno infestato (Appennino modenese e bolognese): uova-larve nel terreno dal 27% al 38% della popolazione iniziale (dato riferito insieme a Laura, Bridget e alla selezione ISCI 96-25-101)"}]}
+  - {nome: "Bridget", coltura: patata, fonti: [er_patata_nematode], sens: [{cosa: "Nematode dorato (Globodera rostochiensis)", tipo: altro, livello: bassa, fonti: [er_patata_nematode], nota: "prova in terreno infestato (Appennino modenese e bolognese): uova-larve nel terreno dal 27% al 38% della popolazione iniziale (dato riferito insieme a Laura, Bridget e alla selezione ISCI 96-25-101)"}]}
+  - {nome: "Canberra", coltura: patata, fonti: [er_patata_nematode], sens: [{cosa: "Nematode dorato (Globodera rostochiensis)", tipo: altro, livello: bassa, fonti: [er_patata_nematode], nota: "«Canberra e Carrera hanno mostrato una buona efficacia» contro il nematode (senza percentuali: livello prudente)"}]}
+  - {nome: "Carrera", coltura: patata, fonti: [er_patata_nematode], sens: [{cosa: "Nematode dorato (Globodera rostochiensis)", tipo: altro, livello: bassa, fonti: [er_patata_nematode], nota: "«Canberra e Carrera hanno mostrato una buona efficacia» contro il nematode (senza percentuali: livello prudente)"}]}
+  - {nome: "Volare", coltura: patata, fonti: [er_patata_nematode], sens: [{cosa: "Nematode dorato (Globodera rostochiensis)", tipo: altro, livello: media, fonti: [er_patata_nematode], nota: "in campo ha ridotto il nematode meno delle altre: a fine coltura il 60% della popolazione iniziale; la scheda dice che ha «ridotto di poco l'infestazione»"}]}
+  - {nome: "Montecarlo", coltura: patata, fonti: [er_patata_nematode], sens: [{cosa: "Nematode dorato (Globodera rostochiensis)", tipo: altro, livello: alta, fonti: [er_patata_nematode], nota: "«in test eseguiti in serra hanno moltiplicato il nematode» (Leonardo e Montecarlo): non è resistente"}]}
+  - {nome: "Leonardo", coltura: patata, fonti: [er_patata_nematode], sens: [{cosa: "Nematode dorato (Globodera rostochiensis)", tipo: altro, livello: alta, fonti: [er_patata_nematode], nota: "«in test eseguiti in serra hanno moltiplicato il nematode» (Leonardo e Montecarlo): non è resistente"}]}
+
+  # ---------------------------------------------------------------- AGRUMI (norme tecniche della Calabria e rassegna sul mal secco)
+  - nome: Femminello Siracusano 2Kr
+    sinonimi: [Siracusano 2KR]
+    coltura: limone
+    ambito: calabria
+    dove: "Fra le varietà consigliate dalle norme di produzione integrata della Regione Calabria (Allegato C, 2023); la norma vale per tutta la regione."
+    fonti: [allegato_c_2023, pmc_mal_secco_2021]
+    sens:
+      - {cosa: "Mal secco (Plenodomus tracheiphilus)", tipo: malattia, livello: molto_alta, fonti: [pmc_mal_secco_2021], nota: "la rassegna lo descrive con «optimal fruit quality and high susceptibility to mal secco»"}
+      - {cosa: "Freddo (gelate sotto 0 °C)", tipo: clima, livello: alta, fonti: [allegato_c_2023], nota: "la norma dice che sotto 0 °C il danno varia con la varietà e che «più sensibili sono le varietà di limoni»"}
+  - nome: Interdonato
+    coltura: limone
+    ambito: calabria
+    dove: "Fra le varietà consigliate dalle norme di produzione integrata della Regione Calabria (Allegato C, 2023); la norma vale per tutta la regione."
+    fonti: [allegato_c_2023, pmc_mal_secco_2021]
+    sens:
+      - {cosa: "Mal secco (Plenodomus tracheiphilus)", tipo: malattia, livello: bassa, fonti: [pmc_mal_secco_2021], nota: "per gli incroci con Femminello Siracusano 2Kr la rassegna usa «three tolerant parents namely 'Interdonato' lemon» (più C. latipes e C. clementina)"}
+      - {cosa: "Freddo (gelate sotto 0 °C)", tipo: clima, livello: alta, fonti: [allegato_c_2023], nota: "la norma dice che sotto 0 °C il danno varia con la varietà e che «più sensibili sono le varietà di limoni»"}
+  - nome: Monachello
+    coltura: limone
+    fonti: [pmc_mal_secco_2021]
+    sens:
+      - {cosa: "Mal secco (Plenodomus tracheiphilus)", tipo: malattia, livello: bassa, fonti: [pmc_mal_secco_2021], nota: "la rassegna lo chiama «the tolerant Monachello»"}
+  - nome: Femminello Continella
+    coltura: limone
+    fonti: [pmc_mal_secco_2021]
+    sens:
+      - {cosa: "Mal secco (Plenodomus tracheiphilus)", tipo: malattia, livello: alta, fonti: [pmc_mal_secco_2021], nota: "la rassegna lo chiama «the susceptible lemon Femminello Continella»"}
+  - nome: Lisbon
+    coltura: limone
+    fonti: [pmc_mal_secco_2021]
+    sens:
+      - {cosa: "Stress biotici e freddo (la fonte non dice quali)", tipo: altro, livello: alta, fonti: [pmc_mal_secco_2021], nota: "la rassegna cita uno studio sui geni della resistenza a «biotic and cold stress» che confronta «'Adamopoulou' (tolerant) and 'Lisbon' (susceptible) lemon varieties»: non dice quale malattia e non parla di mal secco"}
+  - nome: Messina
+    coltura: limone
+    fonti: [pmc_mal_secco_2021]
+    sens:
+      - {cosa: "Mal secco (Plenodomus tracheiphilus)", tipo: malattia, livello: alta, fonti: [pmc_mal_secco_2021], nota: "in prove con la tossina del fungo la rassegna confronta «tolerant ('Murcott' tangor) and susceptible ('Messina' lemon) citrus genotypes»"}
+  - nome: Tarocco
+    coltura: arancio
+    fonti: [pmc_mal_secco_2021]
+    sens:
+      - {cosa: "Mal secco (Plenodomus tracheiphilus)", tipo: malattia, livello: bassa, fonti: [pmc_mal_secco_2021], nota: "la didascalia di una figura della rassegna scrive «The tolerant genotypes 'Tarocco' and 'Femminello-S'» (calli coltivati in laboratorio e inoculati con il fungo)"}
+  - nome: Valencia
+    coltura: arancio
+    fonti: [pmc_mal_secco_2021]
+    sens:
+      - {cosa: "Mal secco (Plenodomus tracheiphilus)", tipo: malattia, livello: bassa, fonti: [pmc_mal_secco_2021], nota: "la rassegna cita la «cold hardiness and mal secco tolerance of Valencia»"}
+      - {cosa: "Freddo", tipo: clima, livello: bassa, fonti: [pmc_mal_secco_2021], nota: "la rassegna cita la «cold hardiness» (resistenza al freddo) dell'arancio Valencia"}
+  - nome: Murcott
+    sinonimi: [tangor Murcott]
+    coltura: clementine
+    fonti: [pmc_mal_secco_2021]
+    sens:
+      - {cosa: "Mal secco (Plenodomus tracheiphilus)", tipo: malattia, livello: bassa, fonti: [pmc_mal_secco_2021], nota: "in prove con la tossina del fungo la rassegna lo chiama «tolerant ('Murcott' tangor)»"}
+
+  # ---------------------------------------------------------------- VARIETÀ CONSIGLIATE DALLE NORME DELLA CALABRIA (nessuna sensibilità scritta)
+  - {nome: "Caffin", coltura: clementine, ambito: calabria, caratteri: "Clementina o mandarino simile, varietà precoce (classificazione della norma).", fonti: [allegato_c_2023], dove: "Fra le varietà consigliate dalle norme di produzione integrata della Regione Calabria (Allegato C, 2023); la norma vale per tutta la regione."}
+  - {nome: "Clemenruby", coltura: clementine, ambito: calabria, caratteri: "Clementina o mandarino simile, varietà precoce (classificazione della norma).", fonti: [allegato_c_2023], dove: "Fra le varietà consigliate dalle norme di produzione integrata della Regione Calabria (Allegato C, 2023); la norma vale per tutta la regione."}
+  - {nome: "Prenules", coltura: clementine, ambito: calabria, caratteri: "Clementina o mandarino simile, varietà precoce (classificazione della norma).", fonti: [allegato_c_2023], dove: "Fra le varietà consigliate dalle norme di produzione integrata della Regione Calabria (Allegato C, 2023); la norma vale per tutta la regione."}
+  - {nome: "Spinoso VCR", coltura: clementine, ambito: calabria, caratteri: "Clementina o mandarino simile, varietà precoce (classificazione della norma).", fonti: [allegato_c_2023], dove: "Fra le varietà consigliate dalle norme di produzione integrata della Regione Calabria (Allegato C, 2023); la norma vale per tutta la regione."}
+  - {nome: "SRA 89", coltura: clementine, ambito: calabria, caratteri: "Clementina o mandarino simile, varietà precoce (classificazione della norma).", fonti: [allegato_c_2023], dove: "Fra le varietà consigliate dalle norme di produzione integrata della Regione Calabria (Allegato C, 2023); la norma vale per tutta la regione."}
+  - {nome: "Corsica 2", coltura: clementine, ambito: calabria, caratteri: "Clementina o mandarino simile, varietà precoce (classificazione della norma).", fonti: [allegato_c_2023], dove: "Fra le varietà consigliate dalle norme di produzione integrata della Regione Calabria (Allegato C, 2023); la norma vale per tutta la regione."}
+  - {nome: "Nour", coltura: clementine, ambito: calabria, caratteri: "Clementina o mandarino simile, varietà medio-tardiva (classificazione della norma).", fonti: [allegato_c_2023], dove: "Fra le varietà consigliate dalle norme di produzione integrata della Regione Calabria (Allegato C, 2023); la norma vale per tutta la regione."}
+  - {nome: "Mandalate", coltura: clementine, ambito: calabria, caratteri: "Clementina o mandarino simile, varietà medio-tardiva (classificazione della norma).", fonti: [allegato_c_2023], dove: "Fra le varietà consigliate dalle norme di produzione integrata della Regione Calabria (Allegato C, 2023); la norma vale per tutta la regione."}
+  - {nome: "Navelina VCR", coltura: arancio, ambito: calabria, caratteri: "Arancia a polpa bionda, varietà precoce (classificazione della norma).", fonti: [allegato_c_2023], dove: "Fra le varietà consigliate dalle norme di produzione integrata della Regione Calabria (Allegato C, 2023); la norma vale per tutta la regione."}
+  - {nome: "Navelina ISA 315", coltura: arancio, ambito: calabria, caratteri: "Arancia a polpa bionda, varietà precoce (classificazione della norma).", fonti: [allegato_c_2023], dove: "Fra le varietà consigliate dalle norme di produzione integrata della Regione Calabria (Allegato C, 2023); la norma vale per tutta la regione."}
+  - {nome: "Fukumoto", coltura: arancio, ambito: calabria, caratteri: "Arancia a polpa bionda, varietà precoce (classificazione della norma).", fonti: [allegato_c_2023], dove: "Fra le varietà consigliate dalle norme di produzione integrata della Regione Calabria (Allegato C, 2023); la norma vale per tutta la regione."}
+  - {nome: "Washington Navel", coltura: arancio, ambito: calabria, caratteri: "Arancia a polpa bionda, varietà medio-tardiva (classificazione della norma).", fonti: [allegato_c_2023], dove: "Fra le varietà consigliate dalle norme di produzione integrata della Regione Calabria (Allegato C, 2023); la norma vale per tutta la regione."}
+  - {nome: "Lane Late", coltura: arancio, ambito: calabria, caratteri: "Arancia a polpa bionda, varietà medio-tardiva (classificazione della norma).", fonti: [allegato_c_2023], dove: "Fra le varietà consigliate dalle norme di produzione integrata della Regione Calabria (Allegato C, 2023); la norma vale per tutta la regione."}
+  - {nome: "Navelate", coltura: arancio, ambito: calabria, caratteri: "Arancia a polpa bionda, varietà medio-tardiva (classificazione della norma).", fonti: [allegato_c_2023], dove: "Fra le varietà consigliate dalle norme di produzione integrata della Regione Calabria (Allegato C, 2023); la norma vale per tutta la regione."}
+  - {nome: "Chislett", coltura: arancio, ambito: calabria, caratteri: "Arancia a polpa bionda, varietà medio-tardiva (classificazione della norma).", fonti: [allegato_c_2023], dove: "Fra le varietà consigliate dalle norme di produzione integrata della Regione Calabria (Allegato C, 2023); la norma vale per tutta la regione."}
+  - {nome: "Powell", coltura: arancio, ambito: calabria, caratteri: "Arancia a polpa bionda, varietà medio-tardiva (classificazione della norma).", fonti: [allegato_c_2023], dove: "Fra le varietà consigliate dalle norme di produzione integrata della Regione Calabria (Allegato C, 2023); la norma vale per tutta la regione."}
+  - {nome: "Tarocco Gallo VCR", coltura: arancio, ambito: calabria, caratteri: "Arancia a polpa pigmentata (classificazione della norma).", fonti: [allegato_c_2023], dove: "Fra le varietà consigliate dalle norme di produzione integrata della Regione Calabria (Allegato C, 2023); la norma vale per tutta la regione."}
+  - {nome: "Tarocco Sciré", coltura: arancio, ambito: calabria, caratteri: "Arancia a polpa pigmentata (classificazione della norma).", fonti: [allegato_c_2023], dove: "Fra le varietà consigliate dalle norme di produzione integrata della Regione Calabria (Allegato C, 2023); la norma vale per tutta la regione."}
+  - {nome: "Tarocco nuc. 57-1E-1", coltura: arancio, ambito: calabria, caratteri: "Arancia a polpa pigmentata (classificazione della norma).", fonti: [allegato_c_2023], dove: "Fra le varietà consigliate dalle norme di produzione integrata della Regione Calabria (Allegato C, 2023); la norma vale per tutta la regione."}
+  - {nome: "Moro nuc. 58-8D-1", coltura: arancio, ambito: calabria, caratteri: "Arancia a polpa pigmentata (classificazione della norma).", fonti: [allegato_c_2023], dove: "Fra le varietà consigliate dalle norme di produzione integrata della Regione Calabria (Allegato C, 2023); la norma vale per tutta la regione."}
+  - {nome: "Tarocco meli", coltura: arancio, ambito: calabria, caratteri: "Arancia a polpa pigmentata (classificazione della norma).", fonti: [allegato_c_2023], dove: "Fra le varietà consigliate dalle norme di produzione integrata della Regione Calabria (Allegato C, 2023); la norma vale per tutta la regione."}
+  - {nome: "Cara Cara", coltura: arancio, ambito: calabria, caratteri: "Arancia a polpa pigmentata (classificazione della norma).", fonti: [allegato_c_2023], dove: "Fra le varietà consigliate dalle norme di produzione integrata della Regione Calabria (Allegato C, 2023); la norma vale per tutta la regione."}
+
+  # ---------------------------------------------------------------- GRANO DURO (35 cultivar italiane, infezione artificiale con Fusarium graminearum)
+  - nome: Arcangelo
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: molto_alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «very susceptible». Indice FHB 38,3% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%)."}
+  - nome: Bravo
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «from susceptible to moderately susceptible». Indice FHB 23,3% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%)."}
+  - nome: Campodoro
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «from susceptible to moderately susceptible». Indice FHB 21,3% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%)."}
+  - nome: Creso
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «from susceptible to moderately susceptible». Indice FHB 37,0% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%); a Reggio Calabria nel 2019-20 36,8%. La discussione la chiama «moderately susceptible»."}
+  - nome: Crispiero
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «from susceptible to moderately susceptible». Indice FHB 27,2% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%)."}
+  - nome: Daunia
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: molto_alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «very susceptible». Indice FHB 40,1% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%)."}
+  - nome: Duilio
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «from susceptible to moderately susceptible». Indice FHB 35,1% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%); a Reggio Calabria nel 2019-20 35,2%. La discussione la chiama «moderately susceptible»."}
+  - nome: Duprì
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: media, fonti: [pmc_fhb_2021], nota: "il riassunto dell'articolo le chiama le sole tre «moderately susceptible» (tutte le altre «susceptible or very susceptible»); la conclusione scrive «a very low FHB susceptibility in all three trials», senza arrivare a Sumai 3; fioritura medio-tardiva. Indice FHB 6,1% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%); a Reggio Calabria nel 2019-20 6,9%."}
+  - nome: Durango
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «from susceptible to moderately susceptible». Indice FHB 28,0% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%)."}
+  - nome: Dylan
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: media, fonti: [pmc_fhb_2021], discordante: true, nota: "il riassunto dell'articolo le chiama le sole tre «moderately susceptible» (tutte le altre «susceptible or very susceptible»); la conclusione scrive «a very low FHB susceptibility in all three trials», senza arrivare a Sumai 3; fioritura medio-tardiva. Indice FHB 10,5% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%); a Reggio Calabria nel 2019-20 9,5%."}
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: bassa, fonti: [pmc_fhb_2021], discordante: true, nota: "la discussione dell'articolo la classifica «tolerant to moderately tolerant» (il riassunto la chiama «moderately susceptible»)"}
+  - nome: Fortore
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «from susceptible to moderately susceptible». Indice FHB 32,4% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%); a Reggio Calabria nel 2019-20 34,0%."}
+  - nome: Gabbiano
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «from susceptible to moderately susceptible». Indice FHB 25,6% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%)."}
+  - nome: Grecale
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «from susceptible to moderately susceptible». Indice FHB 27,9% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%); a Reggio Calabria nel 2019-20 27,5%."}
+  - nome: Iride
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «from susceptible to moderately susceptible». Indice FHB 34,5% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%); a Reggio Calabria nel 2019-20 37,6%. La discussione la chiama «moderately susceptible»."}
+  - nome: Italo
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: molto_alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «very susceptible». Indice FHB 41,0% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%); a Reggio Calabria nel 2019-20 39,9%."}
+  - nome: Levante
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «from susceptible to moderately susceptible». Indice FHB 23,7% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%)."}
+  - nome: Meridiano
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: molto_alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «very susceptible». Indice FHB 40,8% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%); a Reggio Calabria nel 2019-20 38,0%."}
+  - nome: Nerone
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «from susceptible to moderately susceptible». Indice FHB 20,2% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%)."}
+  - nome: Nibbio
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: molto_alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «very susceptible». Indice FHB 41,2% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%)."}
+  - nome: Peleo
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «from susceptible to moderately susceptible». Indice FHB 33,4% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%)."}
+  - nome: Perseo
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «from susceptible to moderately susceptible». Indice FHB 33,9% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%)."}
+  - nome: Piceno
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «from susceptible to moderately susceptible». Indice FHB 25,3% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%)."}
+  - nome: Plinio
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: molto_alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «very susceptible». Indice FHB 46,9% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%)."}
+  - nome: Poggio
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «from susceptible to moderately susceptible». Indice FHB 28,7% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%)."}
+  - nome: Ramsete
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «from susceptible to moderately susceptible». Indice FHB 35,1% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%)."}
+  - nome: Romano
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «from susceptible to moderately susceptible». Indice FHB 19,5% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%)."}
+  - nome: Saadi
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: molto_alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «very susceptible». Indice FHB 42,5% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%); a Reggio Calabria nel 2019-20 41,5%."}
+  - nome: Saragolla
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: alta, fonti: [pmc_fhb_2021], discordante: true, nota: "la conclusione dell'articolo la mette fra le cultivar «from susceptible to moderately susceptible». Indice FHB 21,4% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%); a Reggio Calabria nel 2019-20 21,3%."}
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: bassa, fonti: [pmc_fhb_2021], discordante: true, nota: "la discussione dell'articolo la classifica «tolerant to moderately tolerant» (la conclusione la mette fra le «from susceptible to moderately susceptible»)"}
+  - nome: Simeto
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: alta, fonti: [pmc_fhb_2021], discordante: true, nota: "la conclusione dell'articolo la mette fra le cultivar «from susceptible to moderately susceptible». Indice FHB 27,8% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%); a Reggio Calabria nel 2019-20 27,8%."}
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: bassa, fonti: [pmc_fhb_2021], discordante: true, nota: "la discussione dell'articolo la classifica «tolerant to moderately tolerant» (la conclusione la mette fra le «from susceptible to moderately susceptible»)"}
+  - nome: Summa
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: molto_alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «very susceptible». Indice FHB 46,8% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%)."}
+  - nome: Tiziana
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: media, fonti: [pmc_fhb_2021], nota: "il riassunto dell'articolo le chiama le sole tre «moderately susceptible» (tutte le altre «susceptible or very susceptible»); la conclusione scrive «a very low FHB susceptibility in all three trials», senza arrivare a Sumai 3; fioritura medio-tardiva. Indice FHB 9,1% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%); a Reggio Calabria nel 2019-20 8,2%."}
+  - nome: Tresor
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «from susceptible to moderately susceptible». Indice FHB 29,1% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%); a Reggio Calabria nel 2019-20 33,1%."}
+  - nome: Ulisse
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: molto_alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «very susceptible». Indice FHB 42,0% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%)."}
+  - nome: Vettore
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: molto_alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «very susceptible». Indice FHB 40,0% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%); a Reggio Calabria nel 2019-20 37,6%. La stessa frase la elenca anche fra quelle «from susceptible to moderately susceptible»: l'articolo si contraddice; l'indice misurato è vicino a quello delle altre molto suscettibili."}
+  - nome: Virgilio
+    coltura: frumento_duro
+    fonti: [pmc_fhb_2021]
+    sens:
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: alta, fonti: [pmc_fhb_2021], discordante: true, nota: "la conclusione dell'articolo la mette fra le cultivar «from susceptible to moderately susceptible». Indice FHB 23,1% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%); a Reggio Calabria nel 2019-20 21,9%."}
+      - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: bassa, fonti: [pmc_fhb_2021], discordante: true, nota: "la discussione dell'articolo la classifica «tolerant to moderately tolerant» (la conclusione la mette fra le «from susceptible to moderately susceptible»)"}

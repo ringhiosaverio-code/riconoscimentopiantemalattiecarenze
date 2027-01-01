@@ -73,7 +73,7 @@ def main():
         raise SystemExit(f"pesi cambiati fuori dai lettori {a.teste}: {altri[:5]}" if altri else "il modello è uguale a quello pubblicato")
     fr = app / "data" / "readers.json"
     readers = aggiorna_misure(json.load(open(fr, encoding="utf-8")), json.load(open(a.misure, encoding="utf-8")))
-    fr.write_text(json.dumps(readers, ensure_ascii=False), encoding="utf-8")
+    fr.write_text(json.dumps(readers, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     if a.ipotesi:
         h = json.load(open(a.ipotesi, encoding="utf-8"))
         h.get("disease", {}).pop("colture_per_classe", None)

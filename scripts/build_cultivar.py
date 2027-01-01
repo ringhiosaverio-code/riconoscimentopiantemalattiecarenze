@@ -1,6 +1,8 @@
 """Sezione «Cultivar»: unisce le cultivar scelte a mano (configs/cultivar_calabria.yaml, ognuna con le sue fonti), le 228 varietà
 locali con foto dell'Atlante ARSSA (configs/cultivar_atlante_arssa.json, estratto con scripts/estrai_atlante_arssa.py) e le
-sensibilità dell'olivo riassunte da OleaDB (configs/cultivar_oleadb.json, estratto con scripts/estrai_oleadb.py)
+sensibilità dell'olivo riassunte da OleaDB (configs/cultivar_oleadb.json, estratto con scripts/estrai_oleadb.py),
+le cultivar di riferimento delle altre colture (configs/cultivar_riferimento.yaml) e i gradi di resistenza della vite
+letti dal VIVC (configs/cultivar_vivc.json, estratto con scripts/estrai_vivc.py)
 e scrive app/data/cultivar.json, che l'app legge (app/cultivar.js).
 
 Regole che lo script fa rispettare: niente sensibilità senza fonte, niente fonte che non sia elencata, niente foto mancante,
@@ -10,6 +12,7 @@ from __future__ import annotations
 
 import json
 import re
+import statistics
 import unicodedata
 from pathlib import Path
 
@@ -17,8 +20,10 @@ import yaml
 
 RADICE = Path(__file__).resolve().parents[1]
 CONFIG = RADICE / "configs" / "cultivar_calabria.yaml"
+CONFIG_RIF = RADICE / "configs" / "cultivar_riferimento.yaml"
 ATLANTE = RADICE / "configs" / "cultivar_atlante_arssa.json"
 OLEADB = RADICE / "configs" / "cultivar_oleadb.json"
+VIVC = RADICE / "configs" / "cultivar_vivc.json"
 FOTO = RADICE / "app" / "foto_cultivar"
 USCITA = RADICE / "app" / "data" / "cultivar.json"
 
@@ -39,7 +44,7 @@ LIVELLI = [
 TIPI = ("malattia", "insetto", "clima", "carenza", "altro")
 AMBITI = ("calabria", "riferimento")  # cultivar calabresi / cultivar di riferimento in Italia e nel mondo
 ZONE_AREE = {"cosenza": "cosenza", "catanzaro_vibo_crotone": "cz_kr_vv", "reggio": "reggio"}
-GRUPPI = ("Olivo", "Vite", "Agrumi", "Castagno", "Frutta", "Orto", "Altre")
+GRUPPI = ("Olivo", "Vite", "Agrumi", "Castagno", "Frutta", "Orto", "Cereali", "Altre")
 MESI = ("gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre")
 
 # colture dell'atlante: nome nella scheda -> chiave dell'app e gruppo
@@ -110,6 +115,21 @@ PAESI_IT = {"Italy": "Italia", "Spain": "Spagna", "Greece": "Grecia", "France": 
             "Tunisia": "Tunisia", "Algeria": "Algeria", "Croatia": "Croazia", "Turkey": "Turchia", "Syria": "Siria", "Lebanon": "Libano",
             "Egypt": "Egitto", "Libya": "Libia", "Jordan": "Giordania", "Israel": "Israele", "Slovenia": "Slovenia", "Cyprus": "Cipro",
             "Albania": "Albania", "Malta": "Malta", "Argentina": "Argentina", "Australia": "Australia"}
+
+# VIVC (vite): problema -> (come si chiama nell'app, tipo). Le righe del VIVC sono scelte in scripts/estrai_vivc.py.
+VIVC_PROBLEMI = {
+    "peronospora": ("Peronospora", "malattia"),
+    "oidio": ("Oidio (mal bianco)", "malattia"),
+    "botrite": ("Muffa grigia (botrite) del grappolo", "malattia"),
+    "marciume_nero": ("Marciume nero (black rot)", "malattia"),
+    "escoriosi": ("Escoriosi", "malattia"),
+    "antracnosi": ("Antracnosi", "malattia"),
+    "marciume_bianco": ("Marciume bianco", "malattia"),
+}
+COLORE_VIVC = {"NOIR": "nera", "BLANC": "bianca", "ROUGE": "rossa", "ROSE": "rosa", "GRIS": "grigia"}
+PAESI_VIVC = {"FRANCE": "Francia", "ITALY": "Italia", "GERMANY": "Germania", "SPAIN": "Spagna", "GREECE": "Grecia", "PORTUGAL": "Portogallo",
+              "UNITED STATES OF AMERICA": "Stati Uniti", "UNITED KINGDOM": "Regno Unito", "CENTRAL ASIA": "Asia centrale", "BALKAN": "Balcani",
+              "AUSTRIA": "Austria", "SWITZERLAND": "Svizzera", "ROMANIA": "Romania", "HUNGARY": "Ungheria", "CROATIA": "Croazia"}
 
 INSETTI = ("mosca", "cocciniglia", "cocciniglie", "afidi", "afide", "carpocapsa", "verme", "rodilegno", "tripidi", "minatrice", "psilla", "tignola")
 MALATTIE = ("ticchiolatura", "monilia", "bolla", "oidio", "occhio di pavone", "ruggine", "ruggini", "cancro", "inchiostro", "impallinatura",
@@ -367,8 +387,69 @@ def da_oleadb(o: dict, nome_oleadb: str) -> dict:
     return {"uso": uso, "dove": dove, "descrizione": desc}
 
 
-def costruisci() -> dict:
+def livello_oiv(m: float) -> str:
+    """Valore OIV da 1 a 9 (1 = resistenza molto bassa) -> livello di sensibilità. Nei casi di mezzo si sceglie il livello più cauto."""
+    return "molto_alta" if m <= 1.5 else "alta" if m <= 3.5 else "media" if m <= 6.5 else "bassa" if m <= 8.5 else "molto_bassa"
+
+
+def _num(x: float) -> str:
+    return str(int(x)) if x == int(x) else str(x).replace(".", ",")
+
+
+def sens_vivc(v: dict, fonte: str) -> list[dict]:
+    """Un livello per malattia dalle osservazioni del VIVC (una per colonna/istituto; «6|7» = intervallo di una sola fonte).
+    Vale la mediana di tutte le osservazioni (foglia, grappolo o tutti e due); se fra loro ci sono 4 o più punti di distanza, «variabile».
+    Le note riportano i valori per organo, così chi legge vede da dove viene il livello."""
+    out = []
+    for chiave, (cosa, tipo) in VIVC_PROBLEMI.items():
+        per_organo = v["valori"].get(chiave)
+        if not per_organo:
+            continue
+        medie = [sum(c) / len(c) for oss in per_organo.values() for c in oss]
+        m = statistics.median(medie)
+        divisi = max(medie) - min(medie) >= 4
+        parti = []
+        for organo, oss in per_organo.items():
+            testo = [f"{min(c)}-{max(c)}" if min(c) != max(c) else str(c[0]) for c in oss]
+            cont = {t: testo.count(t) for t in dict.fromkeys(sorted(testo))}
+            parti.append(f"{organo} " + ", ".join(t + (f" ×{n}" if n > 1 else "") for t, n in cont.items()))
+        nota = "VIVC, valore OIV (1 = resistenza molto bassa, 9 = molto alta): " + "; ".join(parti) + "." + (" Valori molto diversi fra loro." if divisi else "")
+        out.append({"cosa": cosa, "tipo": tipo, "livello": "variabile" if divisi else livello_oiv(m), "fonti": [fonte], "nota": nota, "n": len(medie)})
+    return out
+
+
+def da_vivc(v: dict, vid: str) -> dict:
+    """Riga di descrizione ricavata dal VIVC per le cultivar che non l'hanno scritta a mano."""
+    colore = COLORE_VIVC.get(v["colore"], v["colore"].lower())
+    paese = PAESI_VIVC.get(v["origine"], v["origine"].title()) if v["origine"] else ""
+    desc = f"Nel VIVC si chiama «{v['nome']}» (n. {vid}); uva {colore}" + (f", origine indicata: {paese}" if paese else "") + "."
+    if not v["valori"]:
+        desc += " Il VIVC non riporta gradi di resistenza per questa varietà."
+    return {"descrizione": desc}
+
+
+def carica_config() -> dict:
+    """Il file delle cultivar calabresi e olivo più quello delle cultivar di riferimento delle altre colture (fonti e colture non si ripetono)."""
     cfg = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
+    if CONFIG_RIF.exists():
+        rif = yaml.safe_load(CONFIG_RIF.read_text(encoding="utf-8"))
+        for chiave in ("fonti", "colture"):
+            doppie = set(cfg[chiave]) & set(rif.get(chiave, {}))
+            if doppie:
+                raise ValueError(f"{chiave} scritte in tutti e due i file: {sorted(doppie)}")
+            cfg[chiave] = cfg[chiave] | rif.get(chiave, {})
+        for c in rif["cultivar"]:
+            c.setdefault("ambito", "riferimento")
+            c.setdefault("zone", [])
+            c.setdefault("fonti", [])
+        cfg["cultivar"] = cfg["cultivar"] + rif["cultivar"]
+    return cfg
+
+
+def costruisci() -> dict:
+    cfg = carica_config()
+    vivc = json.loads(VIVC.read_text(encoding="utf-8"))["cultivar"] if VIVC.exists() else {}
+    fonti_vivc: dict[str, dict] = {}
     oleadb = json.loads(OLEADB.read_text(encoding="utf-8"))["cultivar"] if OLEADB.exists() else {}
     fonti_oleadb: dict[str, dict] = {}
     atlante = {r["pagina"]: da_atlante(r) for r in json.loads(ATLANTE.read_text(encoding="utf-8"))}
@@ -395,6 +476,18 @@ def costruisci() -> dict:
                     rec["descrizione"] = extra["descrizione"]
                 rec["sens"] = _unisci_oleadb(rec["sens"], nuove)
                 rec["fonti"] = list(dict.fromkeys(rec["fonti"] + [fid]))
+        if c.get("vivc"):
+            vid = str(c["vivc"])
+            v = vivc.get(vid)
+            if v is None:
+                raise ValueError(f"{rec['id']}: il numero VIVC {vid} manca in {VIVC.name} (python scripts/estrai_vivc.py --da-yaml)")
+            fid = f"vivc_{vid}"
+            fonti_vivc[fid] = {"titolo": f"VIVC (Vitis International Variety Catalogue, JKI Geilweilerhof): «{v['nome']}» (n. {vid}), gradi di resistenza",
+                               "url": f"https://www.vivc.de/index.php?r=passport%2Fdegreeresist&id={vid}"}
+            if not rec["descrizione"]:
+                rec["descrizione"] = da_vivc(v, vid)["descrizione"]
+            rec["sens"] = _unisci_oleadb(rec["sens"], sens_vivc(v, fid))
+            rec["fonti"] = list(dict.fromkeys(rec["fonti"] + [fid]))
         if c.get("atlante"):
             a = atlante[c["atlante"]]
             usate.add(c["atlante"])
@@ -419,7 +512,7 @@ def costruisci() -> dict:
         if k not in colture:
             colture[k] = {"nome": nome, "gruppo": gruppo or "Altre", "fattibilita": "media", "riconoscere": RICONOSCERE_ATLANTE,
                           "serve": SERVE_ATLANTE, "fonti": ["atlante"]}
-    fonti = {k: dict(v) for k, v in cfg["fonti"].items()} | fonti_oleadb
+    fonti = {k: dict(v) for k, v in cfg["fonti"].items()} | fonti_oleadb | fonti_vivc
     cultivar.sort(key=lambda r: (GRUPPI.index(colture[r["coltura"]]["gruppo"]), norm(colture[r["coltura"]]["nome"]), norm(r["nome"]), r["id"]))
     for k, v in colture.items():
         v["n"] = sum(1 for r in cultivar if r["coltura"] == k)

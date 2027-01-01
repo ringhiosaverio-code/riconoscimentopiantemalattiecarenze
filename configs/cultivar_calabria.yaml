@@ -99,7 +99,7 @@ colture:
     serve: "Riccio, castagna intera e aperta, epoca di caduta, comune."
     fonti: [castagne]
   patata:
-    nome: Patata della Sila
+    nome: Patata
     gruppo: Orto
     fattibilita: media
     riconoscere: "I tuberi differiscono per colore di buccia e polpa (Désirée: buccia rossa e polpa gialla; Majestic: buccia gialla e polpa bianca) ma diverse cultivar gialle si somigliano. Meglio il cartellino del seme certificato. Giudizio mio, non misurato."
