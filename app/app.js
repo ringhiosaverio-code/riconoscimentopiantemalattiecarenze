@@ -3043,8 +3043,9 @@
   function renderSchemi() {
     var box = $('co-schemi'), forn = null;
     if (!lezOk()) { box.hidden = true; return; }
-    box.innerHTML = Lezioni.htmlHub(DATA.lezioni, lezViste());
+    box.innerHTML = Lezioni.htmlHub(DATA.lezioni, lezViste(), { mese: new Date().getMonth() + 1 });
     collegaLezioni(box, null);
+    if (window.LezioniRete) LezioniRete.collegaSalva(box, [], DATA.lezioni);
     var cerca = function () {
       $('lz-risultati').innerHTML = Lezioni.htmlRisultati(DATA.lezioni, $('lz-cerca').value, forn, lezViste());
       collegaLezioni($('lz-risultati'), null);

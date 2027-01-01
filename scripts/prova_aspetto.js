@@ -99,13 +99,16 @@ const vai = async (p, t) => { const g = GRUPPO[t]; if (g && await p.$eval('#sub-
   ok(await p.$eval('#tab-quiz', e => !e.hidden) && await p.$eval('#q-text', e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight; }), 'da un pulsante dell\'app («Vai al quiz») si arriva alla domanda, non dove eri rimasto');
   await vai(p, 'corsi'); await p.waitForTimeout(200);
   await p.evaluate(() => document.querySelectorAll('#lz-gruppi details').forEach(d => { d.open = true; }));
-  await p.click('#co-schemi .lz-item >> nth=0'); await p.waitForSelector('#lz-anim svg');
+  await p.click('#co-schemi .lz-item >> nth=0'); await p.waitForSelector('#lz-anim .lz-carta');
+  ok(await p.$eval('#lz-anim .lz-scena > svg', e => getComputedStyle(e).display === 'none'), 'la lezione si apre con la scheda introduttiva');
+  await p.click('#lz-anim .lz-succ'); await p.waitForSelector('#lz-anim .lz-scena > svg');
+  ok(await p.$eval('#lz-anim .lz-strato', e => e.hidden), 'al primo passo compare il disegno animato');
   ok(await p.$eval('#co-salta', e => e.hidden), 'dentro una lezione i salti rapidi non ci sono');
   await p.click('#lz-back'); await p.waitForTimeout(200);
   ok(await p.$eval('#co-salta', e => !e.hidden), 'tornando all\'elenco i salti rapidi ricompaiono');
   // foto reali di campo: in una lezione con le foto (l'olivo in Calabria) ognuna ha il credito, si carica e si apre grande
   await p.evaluate(() => document.querySelectorAll('#lz-gruppi details').forEach(d => { d.open = true; }));
-  await p.click('#co-schemi .lz-item[data-lz="cal_olivo"]'); await p.waitForSelector('#lz-anim svg');
+  await p.click('#co-schemi .lz-item[data-lz="cal_olivo"]'); await p.waitForSelector('#lz-anim .lz');
   await p.evaluate(() => { document.querySelectorAll('details.lz-foto').forEach(d => { d.open = true; }); document.querySelectorAll('.lz-fig img').forEach(i => { i.loading = 'eager'; }); });
   await p.waitForTimeout(1200);
   ok(await p.$$eval('.lz-fig', f => f.length >= 20 && f.every(x => { const c = x.querySelector('figcaption .cr'); return c && c.textContent.trim().length > 5; })), 'lezione con foto di campo: ogni foto ha il credito');

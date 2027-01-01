@@ -45,13 +45,14 @@
 .lz-svg .tardi{animation:lz-tardi 3.2s ease both}
 @keyframes lz-tardi{0%,50%{opacity:0}100%{opacity:1}}
 @media (prefers-reduced-motion: reduce){
+  .lz-vivo img{animation:none}
   .lz-svg *{animation:none!important;transition:none!important}
   .lz-svg .mv.on{transform:translate(var(--dx,0),var(--dy,0))}
   .lz-svg .glow{opacity:.5}
 }
 /* la pagina della lezione */
 .lz{border:1px solid var(--line);border-radius:var(--r,18px);overflow:hidden;background:var(--card);margin:10px 0;box-shadow:var(--shadow)}
-.lz-scena{background:var(--tint);padding:6px 8px}
+.lz-scena{position:relative;background:var(--tint);padding:6px 8px;min-height:clamp(200px,60vw,340px);display:flex;flex-direction:column;justify-content:center}
 @supports (background:color-mix(in srgb,red 10%,white)){.lz-scena{background:linear-gradient(180deg,var(--tint),color-mix(in srgb,var(--tint) 55%,var(--card)))}}
 .lz-scena svg{display:block;width:100%;height:auto;max-height:62vh}
 .lz-barra{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 8px 0;flex-wrap:wrap}
@@ -59,11 +60,80 @@
 .lz-prec,.lz-succ{width:46px;padding:8px 0!important}
 .lz-dots{order:5;flex:1 1 100%;display:flex;justify-content:center}
 .lz-play{min-width:120px}
-.lz-dot{flex:0 0 auto;position:relative;width:30px;min-width:30px;height:44px;min-height:44px;padding:0;background:transparent;border:0;border-radius:8px}
+.lz-barra .lz-dot{flex:0 0 auto;position:relative;width:30px;min-width:30px;height:44px;min-height:44px;padding:0;background:transparent;border:0;border-radius:8px}
 .lz-dot::before{content:"";position:absolute;left:8px;top:16px;width:14px;height:14px;border-radius:50%;border:2px solid var(--head);background:transparent;box-sizing:border-box}
 .lz-dot[aria-current="step"]::before{background:var(--green);border-color:var(--green-d)}
 .lz-dot.fatto::before{background:var(--head);opacity:.55}
 .lz-did{margin:4px 14px 14px;padding:6px 0 6px 12px;border-left:4px solid var(--green)}
+/* il lettore: introduzione, foto e riassunto al posto del disegno; frase letta illuminata; parole difficili da toccare */
+.lz-strato{position:relative;overflow:auto;height:clamp(200px,60vw,340px);-webkit-overflow-scrolling:touch}
+.lz-carta{background:var(--card);border-radius:14px;padding:10px 14px;min-height:100%;box-sizing:border-box}
+.lz-carta-k{margin:0;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lz-carta-t{margin:2px 0 6px;font-size:1.02rem;font-weight:800;line-height:1.25;color:var(--head)}
+.lz-carta-b{margin:0 0 6px;font-weight:600}
+.lz-carta ul{margin:4px 0;padding-left:18px}
+.lz-carta li{margin:4px 0;line-height:1.35}
+.lz-vivo{margin:0;height:100%;display:flex;flex-direction:column;background:var(--card);border-radius:14px;overflow:hidden}
+.lz-vivo img{flex:1;min-height:0;width:100%;object-fit:contain;background:#0b1324;cursor:pointer;animation:lz-entra .5s ease both}
+.lz-vivo figcaption{padding:5px 10px 7px;font-size:.85rem;line-height:1.3}
+.lz-vivo figcaption strong{color:var(--head)}
+.lz-vivo .cr{font-size:.66rem;color:var(--muted);overflow-wrap:anywhere}
+.lz-fr{border-radius:5px;transition:background-color .25s}
+.lz-fr.ora{background:rgba(246,201,40,.32);box-shadow:0 0 0 3px rgba(246,201,40,.32)}
+.lz-gl{display:inline;min-height:0;padding:0;margin:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;text-decoration:underline dotted;text-underline-offset:3px;text-decoration-color:var(--green);cursor:pointer}
+.lz-gl-def{margin:6px 0 0;padding:6px 10px;border-radius:10px;background:var(--tint)}
+.lz-mini{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.lz-mini-b{display:flex;align-items:center;gap:8px;min-height:56px;padding:4px 10px 4px 4px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);font-size:.8rem;font-weight:600;text-align:left;max-width:100%}
+.lz-mini-b img{width:64px;height:48px;object-fit:cover;border-radius:8px}
+.lz-tempo{flex:1 1 100%;height:4px;margin:-8px -8px 0;background:var(--line);overflow:hidden}
+.lz-tempo span{display:block;height:100%;width:0;background:var(--green);transition:width .3s linear}
+.lz-opz{order:6;flex:1 1 100%;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.lz-opz button{min-height:36px;padding:4px 12px;font-size:.82rem}
+.lz-intero{width:46px;padding:8px 0!important;display:grid;place-items:center}
+.lz-intero svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.lz-al-quiz{min-height:44px}
+/* schermo intero: disegno grande a sinistra, comandi e testo a destra; col telefono in verticale si gira da solo */
+body.lz-blocca{overflow:hidden}
+.lz-schermo{position:fixed;left:0;top:0;right:0;bottom:0;z-index:1000;background:var(--card)}
+.lz.lz-pieno{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;z-index:1000;margin:0;border:0;border-radius:0;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,34%,400px);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"scena barra" "scena did";background:var(--card);color:var(--fg)}
+@media (orientation:portrait){.lz.lz-pieno{width:100vh;width:100dvh;height:100vw;transform-origin:top left;transform:translateX(100vw) rotate(90deg)}}
+.lz-pieno .lz-scena{grid-area:scena;min-height:0;height:100%;box-sizing:border-box;align-items:stretch;padding:6px}
+.lz-pieno .lz-scena svg{width:100%;height:100%;max-height:100%}
+.lz-pieno .lz-strato{height:100%}
+.lz-pieno .lz-carta{font-size:1.08rem}
+.lz-pieno .lz-barra{grid-area:barra;gap:6px;padding:8px 6px 0;align-content:flex-start}
+.lz-pieno .lz-tempo{margin:-8px -6px 0}
+.lz-pieno .lz-did{grid-area:did;min-height:0;overflow:auto;margin:4px 8px 8px}
+.lz-pieno .lz-barra button{min-height:42px}
+.lz-pieno .lz-prec,.lz-pieno .lz-succ,.lz-pieno .lz-intero{width:42px;min-width:42px}
+.lz-pieno .lz-play{min-width:92px;padding:6px 10px}
+.lz-pieno .lz-dots{flex-wrap:wrap}
+.lz-pieno .lz-barra .lz-dot{width:26px;min-width:26px;height:34px;min-height:34px;padding:0}
+.lz-pieno .lz-dot::before{left:6px;top:10px}
+.lz-pieno .lz-mini{display:none}
+/* barra per saltare alle parti della lezione, azioni (invia, salva), questo mese in Calabria, foto nelle domande */
+.lz-indietro{margin:0 0 4px}
+.lz-indietro button{min-height:38px;padding:4px 12px;font-size:.9rem}
+h2.lz-titolo{margin:4px 0;font-size:1.2rem;line-height:1.25}
+.lz-salta{position:sticky;top:8px;z-index:5;display:flex;gap:4px;margin:8px 0;padding:4px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.lz-salta button{flex:1 1 auto;min-width:0;min-height:40px;padding:6px 4px;border-radius:12px;border:0;background:transparent;color:var(--head);font-size:.88rem;font-weight:700}
+.lz-salta button:active{background:var(--tint)}
+#lz-anim,#lz-testo,#lz-sez-foto,#lz-sez-prod,#lz-quiz{scroll-margin-top:124px}
+.lz-azioni{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.lz-invia-d{border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;background:var(--card)}
+.lz-invia-d>summary{min-height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;font-weight:700;color:var(--head);cursor:pointer}
+.lz-invia-d .lz-invia{margin:0;border:0;padding:0 12px 10px}
+.lz-invia-d .lz-invia h3{display:none}
+.lz-salva{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.lz-salva:empty{display:none}
+.lz-salva-b{min-height:44px}
+.lz-mese{border:1px solid var(--line);border-left:4px solid #c2410c;border-radius:14px;padding:6px 12px 8px;margin:10px 0;background:var(--card)}
+.lz-mese h3{margin:4px 0;color:var(--head);font-size:1.02rem}
+.lz-mese ul{margin:4px 0;padding-left:18px}
+.lz-mese li{margin:6px 0}
+.lz-qf{margin:6px 0;max-width:360px}
+.lz-qf img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;cursor:zoom-in}
+.lz-qf figcaption{font-size:.66rem;overflow-wrap:anywhere}
 .lz-did h3{margin:4px 0 2px;color:var(--head);font-size:1.02rem}
 .lz-did p{margin:2px 0}
 .lz-voce{font-size:.82rem}
@@ -94,7 +164,7 @@
 /* i sette gruppi sono riquadri con icona; quello aperto occupa tutta la larghezza e mostra i suoi schemi */
 #lz-gruppi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .lz-gruppo{--g:#3f7a1f;border:1px solid var(--line);border-radius:var(--r-s,14px);padding:0;margin:0;background:var(--card);overflow:hidden;transition:border-color .2s,box-shadow .2s}
-.lz-gruppo[data-g="malattie"]{--g:#c0562a}.lz-gruppo[data-g="insetti"]{--g:#b0344b}.lz-gruppo[data-g="prodotti"]{--g:#0b5cad}.lz-gruppo[data-g="rame"]{--g:#b8732f}.lz-gruppo[data-g="principi"]{--g:#6b4bb8}.lz-gruppo[data-g="nutrienti"]{--g:#2f8a57}.lz-gruppo[data-g="calabria"]{--g:#c2410c}
+.lz-gruppo[data-g="malattie"]{--g:#c0562a}.lz-gruppo[data-g="insetti"]{--g:#b0344b}.lz-gruppo[data-g="prodotti"]{--g:#0b5cad}.lz-gruppo[data-g="rame"]{--g:#b8732f}.lz-gruppo[data-g="principi"]{--g:#6b4bb8}.lz-gruppo[data-g="nutrienti"]{--g:#2f8a57}.lz-gruppo[data-g="calabria"]{--g:#c2410c}.lz-gruppo[data-g="leguminose"]{--g:#5e8c1a}.lz-gruppo[data-g="foraggere"]{--g:#8a7a12}
 .lz-gruppo>summary{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:122px;padding:14px 12px;cursor:pointer;list-style:none}
 .lz-gruppo>summary::before{display:none}
 .lz-gruppo>summary::after{content:"";position:absolute;right:14px;top:18px;width:.5em;height:.5em;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);transition:transform .22s ease;opacity:.7}
@@ -150,7 +220,7 @@ body.cd-blocca{overflow:hidden}
 .lz-fig figcaption .muted{display:block}
 .lz-fig figcaption .cr{font-size:.66rem;overflow-wrap:anywhere}
 .lz-fig figcaption a{color:inherit}
-.lz-zoom{position:fixed;top:0;right:0;bottom:0;left:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;background:rgba(8,16,30,.94);color:#fff;cursor:zoom-out}
+.lz-zoom{position:fixed;top:0;right:0;bottom:0;left:0;z-index:1001;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;background:rgba(8,16,30,.94);color:#fff;cursor:zoom-out}
 .lz-zoom img{max-width:100%;max-height:72vh;object-fit:contain;border-radius:8px}
 .lz-zoom-c{max-width:640px;font-size:.85rem;line-height:1.35;text-align:center}
 .lz-zoom-c strong{display:block;color:#fff}

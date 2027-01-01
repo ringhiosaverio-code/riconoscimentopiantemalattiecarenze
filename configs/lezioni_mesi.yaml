@@ -1,0 +1,23 @@
+# «Questo mese in Calabria» (cima delle video-lezioni): solo ciò che le lezioni sulla Calabria (e le loro fonti) scrivono per
+# quei mesi. mesi = 1-12; lezione = da dove viene (tasto «guarda la lezione»). I numeri scritti qui devono esserci nel testo
+# di quella lezione (tests/test_lezioni.py).
+mesi:
+  - {mesi: [1, 2], lezione: cal_olivo, testo: "Olivo: nelle zone e varietà suscettibili, un trattamento contro l'occhio di pavone prima del risveglio vegetativo (Disciplinare 2026)."}
+  - {mesi: [2, 3], lezione: cal_drupacee, testo: "Pesco: a fine inverno, in modo preventivo prima della pioggia che segue l'apertura delle gemme, intervento contro bolla e corineo."}
+  - {mesi: [2, 3], lezione: cal_vite, testo: "Vite: si pota dopo il periodo più freddo, proteggendo le ferite e disinfettando gli attrezzi (mal dell'esca)."}
+  - {mesi: [3, 4], lezione: cal_olivo, testo: "Olivo: ripresa e mignolatura. Xylella: monitoraggio dei vettori da metà marzo."}
+  - {mesi: [4], lezione: cal_vite, testo: "Vite: a Cirò primo volo della tignoletta nella prima settimana di aprile; la prima generazione non si tratta."}
+  - {mesi: [4, 5], lezione: cal_olivo, testo: "Xylella, comuni delimitati: lavorazione superficiale del terreno dal 1 aprile al 30 maggio (obbligatoria)."}
+  - {mesi: [5, 6], lezione: cal_olivo, testo: "Olivo in fiore: trattamenti sospesi. Tripide pericoloso se coincide con l'allegagione, verso fine maggio; oziorrinco sul tronco a maggio-giugno."}
+  - {mesi: [6], lezione: cal_vite, testo: "Vite: oidio presto nel Lametino (primi di giugno). Secondo volo della tignoletta dopo il 15-20 giugno: 5 larve ogni 100 grappoli è la soglia."}
+  - {mesi: [6], lezione: cal_agrumi, testo: "Agrumi: prime larve di minatrice serpentina a inizio giugno; ragnetto rosso in aumento (nel 2024 da inizio giugno)."}
+  - {mesi: [7], lezione: cal_vite, testo: "Vite: terzo volo della tignoletta dalla terza decade di luglio; oidio a luglio nel Cosentino sui vitigni sensibili."}
+  - {mesi: [7, 8], lezione: cal_pomodoro, testo: "Pomodoro: peronospora e alternaria rischiano di più dopo l'allegagione, tra fine luglio e inizio agosto."}
+  - {mesi: [7, 8], lezione: cal_agrumi, testo: "Agrumi: i rami colpiti da mal secco si tolgono a luglio-agosto e si distruggono; ragnetto rosso forte con il caldo secco."}
+  - {mesi: [7, 8], lezione: cal_olivo, testo: "Olivo: cocciniglia alla massima schiusura delle uova, orientativamente a luglio-agosto."}
+  - {mesi: [8, 9], lezione: cal_agrumi, testo: "Agrumi: da fine agosto le trappole attract and kill contro la mosca mediterranea."}
+  - {mesi: [9], lezione: cal_olivo, testo: "Olivo: occhio di pavone, eventuale terzo trattamento a settembre se la diagnosi precoce è positiva; oziorrinco a settembre-ottobre."}
+  - {mesi: [10], lezione: cal_olivo, testo: "Mosca delle olive: controllare le trappole (nel 2026, 20-27 ottobre, critica in diverse aree). Soglia da olio 4-5% di infestazione attiva."}
+  - {mesi: [10, 11], lezione: cal_agrumi, testo: "Agrumi: ragno rosso (Panonychus) a fine ottobre e novembre (2024); allupatura da metà novembre (così nel 2024)."}
+  - {mesi: [11, 12], lezione: cal_drupacee, testo: "Pesco e albicocco: alla caduta delle foglie il primo intervento contro bolla e corineo."}
+  - {mesi: [10, 11, 12], lezione: cal_olivo, testo: "Olivo: invaiatura e raccolta. Rogna: potare con tempo asciutto, niente ferite in autunno."}

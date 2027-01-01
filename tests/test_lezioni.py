@@ -43,7 +43,7 @@ def test_i_dati_sono_aggiornati_rispetto_alle_fonti():
     """lezioni.json è quello che esce da scripts/lezioni.py con i file di configurazione e con il catalogo di oggi: dopo
     ogni cambio di testi, di catalogo o di scene va ricostruito (python scripts/lezioni.py)."""
     b = costruttore()
-    atteso = b.costruisci(*b.carica(), b.passi_scene() if shutil.which("node") else None, **b.dati_foto())
+    atteso = b.costruisci(*b.carica(), b.passi_scene() if shutil.which("node") else None, **b.dati_extra())
     assert json.loads(json.dumps(atteso, ensure_ascii=False)) == dati()
 
 
@@ -520,7 +520,7 @@ def test_la_scheda_corsi_ha_gli_schemi_animati():
     for pezzo in ("lezioni.json", "Lezioni.htmlHub", "Lezioni.apriPagina", "Lezioni.htmlCollegate", "Lezioni.linkProdotto",
                   "Lezioni.ferma", "plantcare-lezioni-viste", "Lezioni.htmlPerCapitolo", "Lezioni.htmlPerClasse", "Lezioni.linkClasse"):
         assert pezzo in app, pezzo
-    for f in ("lezioni.js", "lezioni_scene.js", "lezioni.css", "data/lezioni.json") + extra:
+    for f in ("lezioni.js", "lezioni_rete.js", "lezioni_scene.js", "lezioni.css", "data/lezioni.json") + extra:
         assert f"./app/{f}" in sw, f
     assert re.search(r"const CACHE = 'plantcare-app-v\d+'", sw)
 
@@ -651,3 +651,94 @@ def test_il_css_ha_lo_stile_delle_foto():
     css = (APP / "lezioni.css").read_text(encoding="utf-8")
     for classe in (".lz-fg", ".lz-fig", ".lz-fase", ".lz-zoom"):
         assert classe in css, classe
+
+
+# --------------------------------------------------------------------------- lettore, voce, quiz con foto, «questo mese»
+def test_la_voce_registrata_sta_nel_repository_e_non_nel_sito():
+    """Ogni voce nominata nei dati è un file di voce/ con la dimensione giusta; l'indirizzo è quello di un commit preciso."""
+    d = dati()
+    voci = [(l, k, v) for l in d["lezioni"] for k, v in l.get("voce", {}).items()]
+    if voci:
+        assert re.fullmatch(r"https://raw\.githubusercontent\.com/[\w.-]+/[\w.-]+/[0-9a-f]{40}/voce/", d["voce_base"])
+        voci.append((None, "dal", d["voce_comune"]["dal"]))
+    for l, k, v in voci:
+        f = ROOT / "voce" / v["f"]
+        assert f.is_file() and f.stat().st_size == v["b"], v["f"]
+        assert v["t"][0] == 0 and v["t"] == sorted(v["t"]) and v["t"][-1] < v["d"], v["f"]
+        if k.isdigit():
+            testo = l["passi"][int(k) - 1]["testo"]
+            assert v["s"][0] == 0 and len(v["s"]) == len(v["t"]) - 1 and v["s"][-1] < len(testo), v["f"]
+    assert "voce" in yaml.safe_load((ROOT / "_config.yml").read_text(encoding="utf-8"))["exclude"]
+
+
+def test_da_leggere_scrive_unita_sigle_e_intervalli_per_intero():
+    spec = importlib.util.spec_from_file_location("lezioni_voce", ROOT / "scripts" / "lezioni_voce.py")
+    v = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(v)
+    assert v.da_leggere("Dose di 10-30 kg/ha a 20 °C") == "Dose di da 10 a 30 chili per ettaro a 20 gradi".replace("di da", "di")
+    assert v.da_leggere("il 2,5% di 10.800 piante") == "il 2,5 per cento di 10800 piante"
+    assert "FRAC" not in v.da_leggere("FRAC 3 e IRAC 4A") and "4 a" in v.da_leggere("IRAC 4A")
+    assert v.inizi_frasi("Primo. Con T. erytreae si vede. Fine") == [0, 7, 32]
+
+
+def test_questo_mese_dice_solo_cose_scritte_nelle_lezioni_calabria():
+    d = dati()
+    per = {l["id"]: l for l in d["lezioni"]}
+    assert d["mesi"]
+    mesi = set()
+    for x in d["mesi"]:
+        l = per[x["lezione"]]
+        assert l["gruppo"] == "calabria" and x["mesi"] and all(1 <= m <= 12 for m in x["mesi"]), x
+        mesi |= set(x["mesi"])
+        testo = " ".join([l["breve"]] + [p["testo"] + " " + p["titolo"] for p in l["passi"]] + l["semplice"] + l["ricorda"])
+        for n in re.findall(r"\d+", x["testo"]):
+            assert n in testo, (x["testo"], n)
+    assert mesi == set(range(1, 13)), "ogni mese ha almeno una cosa"
+
+
+def test_quiz_con_le_foto_della_lezione():
+    d = dati()
+    con = [l for l in d["lezioni"] if l.get("quiz_foto")]
+    assert len(con) >= 50
+    for l in con:
+        foto = {v["img"] for g in l["foto"] for v in g["voci"]}
+        for q in l["quiz_foto"]:
+            assert q["img"] in foto and q["c"] and q["perche"].strip(), l["id"]
+            assert len(set(q["opzioni"])) == 3 and 0 <= q["giusta"] < 3, (l["id"], q["opzioni"])
+        for p in l["passi"]:
+            assert set(p.get("vedi", [])) <= foto, l["id"]
+
+
+def test_le_foto_di_inaturalist_non_dicono_la_pianta_ospite():
+    for l in dati()["lezioni"]:
+        for g in l.get("foto", []):
+            if g["tipo"] == "esempi":
+                for v in g["voci"]:
+                    assert not (" su " in v["e"] and "iNaturalist" in v["c"]), (l["id"], v["e"])
+                    assert "_" not in v["e"], v["e"]
+
+
+@node
+def test_il_lettore_ha_introduzione_foto_dal_vivo_e_riassunto():
+    r = js("(function(){var l=D.lezioni.filter(function(x){return x.id==='afidi'})[0];var d=L.diapositive(l);"
+           "return {t:d.map(function(x){return x.tipo}), n:l.passi.length, h:L.htmlLezione(l,D,{}), "
+           "g:L.marcaParole('La linfa e la melata dei germogli',D.parole), m:L.htmlMese(D,12), "
+           "f:L.frasiPasso('Uno. Due.',{s:[0,5]})}})()")
+    assert r["t"] == ["intro"] + ["passo"] * r["n"] + ["foto", "riassunto"]
+    for pezzo in ('class="lz-salta"', 'data-vai="lz-quiz"', 'id="lz-invia-d"', 'id="lz-salva"', 'id="lz-sez-foto"', 'class="lz-qf"'):
+        assert pezzo in r["h"], pezzo
+    assert 'class="lz-gl"' in r["g"]
+    assert "Questo mese in Calabria" in r["m"] and "dicembre" in r["m"] and "data-lz=" in r["m"]
+    assert r["f"] == ["Uno.", "Due."]
+
+
+@node
+def test_salva_per_la_campagna_prende_voce_e_foto_senza_doppioni():
+    codice = (f"const R=require({json.dumps(str(APP / 'lezioni_rete.js'))});"
+              "const l={id:'x',voce:{i:{f:'x-i.m4a',b:1000}},foto:[{voci:[{img:'quiz/a.webp'}]}],quiz_foto:[{img:'quiz/a.webp'}],peso_foto:500};"
+              "const d={voce_base:'https://esempio.it/voce/',voce_comune:{dal:{f:'dal.m4a'}}};"
+              "console.log(JSON.stringify([R.fileDi([l],d), R.peso([l]), R.testoMB(2450000)]))")
+    out = json.loads(subprocess.run(["node", "-e", codice], capture_output=True, text=True, check=True).stdout)
+    assert out == [["https://esempio.it/voce/x-i.m4a", "app/quiz/a.webp", "https://esempio.it/voce/dal.m4a"], 1500, "2,5 MB"]
+    rete = (APP / "lezioni_rete.js").read_text(encoding="utf-8")
+    assert not re.search(r"https?://", rete), "l'unico indirizzo esterno è quello della voce, scritto nei dati"

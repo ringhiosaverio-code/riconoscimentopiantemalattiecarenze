@@ -18,6 +18,8 @@ import json
 import re
 import shutil
 import subprocess
+import sys
+import zlib
 from pathlib import Path
 
 import yaml
@@ -25,6 +27,10 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "app"
 CFG = ROOT / "configs"
+sys.path.insert(0, str(ROOT / "scripts"))
+import lezioni_voce  # noqa: E402
+
+REPO_RAW = "https://raw.githubusercontent.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze"
 FILE_LEZIONI = ("lezioni_piante.yaml", "lezioni_malattie.yaml", "lezioni_insetti.yaml", "lezioni_prodotti.yaml",
                 "lezioni_rame.yaml", "lezioni_principi.yaml", "lezioni_nutrienti.yaml", "lezioni_calabria.yaml")
 FORNITORI = ("gowan", "mormino", "aifar")
@@ -208,6 +214,8 @@ ORDINE_VISTE = ["uova", "larva", "ninfa", "pupa", "adulto", "colonia", "danno", 
 PRIORITA_VISTE = ["adulto", "larva", "ninfa", "danno", "colonia", "foglia", "frutto", "fiore", "ramo o tronco", "tronco",
                   "piantina", "pupa", "uova", "pianta intera", "radice o tubero", "radice o colletto", ""]
 FOTO_PER_LEZIONE = 12
+NOMI_PIANTE = {"solanum_lycopersicum": "pomodoro", "solanum_tuberosum": "patata", "capsicum_annuum": "peperone",
+               "citrus_limon": "limone", "citrus_sinensis": "arancio", "zea_mays": "mais", "punica_granatum": "melograno"}
 
 
 def carica_esempi():
@@ -270,8 +278,10 @@ def galleria_esempi(lezione_id, esempi, corsi, escludi=()):
             if sum(1 for x in voci if x["g"] == esempi["nomi"].get(k, k)) >= quante:
                 break
             e = VISTA_NOME.get(v, v.capitalize())
-            if testa in ("pest", "disease") and len(f) > 2 and f[2]:
-                e += " su " + f[2]
+            # «su pomodoro» solo se lo dice la fonte: nelle foto di iNaturalist la pianta registrata è la coltura della
+            # specie, non quella fotografata (un afide del pomodoro può stare su un fiore ornamentale)
+            if testa in ("pest", "disease") and len(f) > 2 and f[2] and "iNaturalist" not in c:
+                e += " su " + NOMI_PIANTE.get(f[2], f[2])
             o = esempi["info"].get(f[0], {}).get("o", "")
             voci.append({"img": "quiz/" + f[0], "e": e, "g": esempi["nomi"].get(k, k), "m": None, "l": "", "c": credito_foto(c),
                          "o": o if str(o).startswith("http") else ""})
@@ -282,7 +292,106 @@ def galleria_esempi(lezione_id, esempi, corsi, escludi=()):
             "voci": voci}
 
 
-def costruisci(comuni, lezioni, coll, cat, altri, corsi, scene=None, usi=None, foto=None, esempi=None, note=None):
+# ---------------------------------------------------------------- voce registrata (scripts/lezioni_voce.py)
+def voce_lezione(lz, indice):
+    """Le diapositive della lezione che hanno la voce con il testo di oggi, già pubblicata («p», lezioni_voce.py --segna):
+    le altre si leggono con la voce del telefono."""
+    out, fatte = {}, indice.get("lezioni", {}).get(lz["id"], {})
+    for k, pezzi in lezioni_voce.pezzi_lezione(lz).items():
+        v = fatte.get(k)
+        if v and v.get("p") and v["f"] == lezioni_voce.nome_file(lz["id"], k, pezzi, indice.get("voce", lezioni_voce.VOCE)):
+            out[k] = {"f": v["f"], "t": v["t"], "d": v["d"], "b": v["b"]}
+            if k.isdigit():
+                out[k]["s"] = lezioni_voce.inizi_frasi(lz["passi"][int(k) - 1]["testo"])
+    return out
+
+
+# ---------------------------------------------------------------- foto «dal vivo» accanto ai passi
+# parole dei titoli dei passi che indicano una cosa da vedere nelle foto (stadio, organo, fase)
+COSE = {"uovo": "uovo|uova", "larva": "larva|larve|neanide|neanidi|ninfa|ninfe", "pupa": "pupa|pupe|pupario|pupari|crisalide|bozzolo",
+        "adulto": "adulto|adulti|adulta|adulte", "foglia": "foglia|foglie|fogliare|fogliari", "ramo": "ramo|rami|rametto|rametti",
+        "tronco": "tronco|fusto", "radice": "radice|radici|colletto", "frutto": "frutto|frutti|frutticini|bacca|bacche|drupe",
+        "fiore": "fiore|fiori|fioritura", "germoglio": "germoglio|germogli|germogliamento", "grappolo": "grappolo|grappoli|acini|acino",
+        "allegagione": "allegagione", "invaiatura": "invaiatura", "raccolta": "raccolta", "riposo": "riposo|inverno",
+        "puntura": "puntura|punture", "melata": "melata|fumaggine", "ragnatela": "ragnatele|ragnatela", "mina": "mine|mina",
+        "galla": "galle|galla|tumori", "muffa": "muffa", "cancro": "cancro|cancri"}
+
+
+def cose_di(testo):
+    t = testo.lower()
+    return {k for k, rx in COSE.items() if re.search(rf"\b(?:{rx})\b", t)}
+
+
+def foto_dei_passi(lz, gall):
+    """Per ogni passo, fino a due foto della lezione che mostrano quello che dice il titolo (stesso stadio, organo o fase).
+    Solo dal titolo: il testo nomina molte cose di passaggio. Ogni foto si usa una volta sola."""
+    voci = [v for g in gall if g["tipo"] != "esempi" for v in g["voci"]] + [v for g in gall if g["tipo"] == "esempi" for v in g["voci"]]
+    usate, out = set(), []
+    for p in lz["passi"]:
+        cose = cose_di(p["titolo"])
+        scelte = [v for v in voci if v["img"] not in usate and cose & cose_di(v["e"])] if cose else []
+        scelte.sort(key=lambda v: -len(cose & cose_di(v["e"])))  # stabile: prima stadi e fasi, poi gli esempi
+        out.append([v["img"] for v in scelte[:2]])
+        usate.update(out[-1])
+    return out
+
+
+# ---------------------------------------------------------------- domande con le foto vere
+NOMI_NON_A_OCCHIO = {"tripidi"}  # specie che dalla foto non si distinguono
+STADI_NOMI = ["Uovo (o la puntura dove è deposto)", "Larva, neanide o ninfa", "Pupa", "Adulto", "Il danno sulla pianta"]
+
+
+def scegli_da(chiave, n, elementi):
+    """n elementi diversi, sempre gli stessi per la stessa chiave (così il file non cambia a ogni costruzione)."""
+    return sorted(elementi, key=lambda x: zlib.crc32(f"{chiave}|{x}".encode()))[:n]
+
+
+def spiega_foto(v):
+    """«Carenza di azoto — foglia.»: la risposta dopo la domanda (come nomeFoto in app/lezioni.js)."""
+    g, e = v.get("g"), v["e"]
+    return (f"{g} — {e.lower()}" if g and g.lower() not in e.lower() else e).rstrip(".") + "."
+
+
+def quiz_con_foto(lz, gall):
+    """Fino a due domande sulle foto: lo stadio dell'insetto, la fase della coltura o il nome di quello che si vede."""
+    domande = []
+    stadi = [v for g in gall if g["tipo"] == "stadi" for v in g["voci"]
+             if ordine_stadio(v["e"]) < 4 and not re.search(r"parassitoid|predat|utile|formica", v["e"].lower())]
+    fasi = [v for g in gall if g["tipo"] == "fasi" for v in g["voci"] if v.get("g")]
+    esempi = [v for g in gall if g["tipo"] == "esempi" for v in g["voci"] if v.get("g")]
+    if stadi:
+        per_stadio = {}
+        for v in stadi:
+            per_stadio.setdefault(ordine_stadio(v["e"]), v)
+        for n in scegli_da(lz["id"], 2, list(per_stadio)):
+            v = per_stadio[n]
+            opz = scegli_da(v["img"], 2, [i for i in range(5) if i != n])
+            domande.append({"img": v["img"], "c": v["c"], "domanda": "Che cosa si vede in questa foto?",
+                            "opzioni": [STADI_NOMI[n]] + [STADI_NOMI[i] for i in opz], "giusta": 0, "perche": spiega_foto(v)})
+    nomi = list(dict.fromkeys(v["g"] for v in fasi))
+    if not domande and len(nomi) >= 3:
+        for g in scegli_da(lz["id"], 2, nomi):
+            v = next(x for x in fasi if x["g"] == g)
+            domande.append({"img": v["img"], "c": v["c"], "domanda": "In che momento dell'anno è la coltura?",
+                            "opzioni": [g] + scegli_da(v["img"], 2, [x for x in nomi if x != g]), "giusta": 0, "perche": spiega_foto(v)})
+    nomi = list(dict.fromkeys(v["g"] for v in esempi))
+    if len(domande) < 2 and len(nomi) >= 3 and lz["id"] not in NOMI_NON_A_OCCHIO:
+        for g in scegli_da(lz["id"], 2 - len(domande), nomi):
+            v = next(x for x in esempi if x["g"] == g)
+            domande.append({"img": v["img"], "c": v["c"], "domanda": "Di che cosa si tratta?",
+                            "opzioni": [g] + scegli_da(v["img"], 2, [x for x in nomi if x != g]), "giusta": 0, "perche": spiega_foto(v)})
+    return domande
+
+
+def ruota(v, n):
+    """Mette la risposta giusta al posto n (senza cambiare l'ordine circolare delle opzioni)."""
+    k = len(v["opzioni"])
+    giro = (n % k - v["giusta"]) % k
+    v["opzioni"] = v["opzioni"][-giro:] + v["opzioni"][:-giro] if giro else v["opzioni"]
+    v["giusta"] = n % k
+
+
+def costruisci(comuni, lezioni, coll, cat, altri, corsi, scene=None, usi=None, foto=None, esempi=None, note=None, voce=None, mesi=None):
     ids = [lz["id"] for lz in lezioni]
     assert len(ids) == len(set(ids)), "id di lezione ripetuti"
     gruppi = [g["id"] for g in comuni["gruppi"]]
@@ -307,7 +416,7 @@ def costruisci(comuni, lezioni, coll, cat, altri, corsi, scene=None, usi=None, f
                 if lz["id"] not in per_id[pid]["lezioni"]:
                     per_id[pid]["lezioni"].append(lz["id"])
     per_corso = {c: list(ls) for c, ls in coll["corsi_collegati"].items()}
-    out = []
+    out, n_quiz = [], 0
     bilancia_risposte(lezioni)
     for lz in lezioni:
         assert lz["gruppo"] in gruppi, (lz["id"], lz["gruppo"])
@@ -319,7 +428,7 @@ def costruisci(comuni, lezioni, coll, cat, altri, corsi, scene=None, usi=None, f
             per_corso.setdefault(c, [])
             if lz["id"] not in per_corso[c]:
                 per_corso[c].append(lz["id"])
-        voce = {**{k: v for k, v in lz.items() if k not in ("numeri_fonti", "colture_prodotti")}, "chiavi": list(lz.get("chiavi", [])), "capitoli": capitoli, "schede": schede, "classi": classi,
+        scheda = {**{k: v for k, v in lz.items() if k not in ("numeri_fonti", "colture_prodotti")}, "chiavi": list(lz.get("chiavi", [])), "capitoli": capitoli, "schede": schede, "classi": classi,
                 "prodotti": [p["id"] for p in prodotti if lz["id"] in p["lezioni"]]}
         gall = foto_lezione((foto or {}).get(lz["id"], []))
         usate = {v["o"].rsplit("/", 1)[-1] for g in gall for v in g["voci"]}
@@ -327,10 +436,24 @@ def costruisci(comuni, lezioni, coll, cat, altri, corsi, scene=None, usi=None, f
         if ge:
             gall.append(ge)
         if gall:
-            voce["foto"] = gall
+            scheda["foto"] = gall
+            scheda["passi"] = [{**p, "vedi": imgs} if imgs else p for p, imgs in zip(lz["passi"], foto_dei_passi(lz, gall))]
+            domande = quiz_con_foto(lz, gall)
+            for d in domande:
+                ruota(d, n_quiz)
+                n_quiz += 1
+            if domande:
+                scheda["quiz_foto"] = domande
         elif note and lz["id"] in note:  # nessuna foto aperta verificata: la lezione lo dice
-            voce["foto_nota"] = note[lz["id"]]
-        out.append(voce)
+            scheda["foto_nota"] = note[lz["id"]]
+        if voce:
+            v = voce_lezione(lz, voce)
+            if v:
+                scheda["voce"] = v
+        imgs = {x["img"] for g in gall for x in g["voci"]} | {q["img"] for q in scheda.get("quiz_foto", [])}
+        if imgs:
+            scheda["peso_foto"] = sum((APP / i).stat().st_size for i in imgs if (APP / i).is_file())
+        out.append(scheda)
     for c, ls in per_corso.items():
         assert set(ls) <= set(ids), (c, set(ls) - set(ids))
     for lz in out:
@@ -343,7 +466,11 @@ def costruisci(comuni, lezioni, coll, cat, altri, corsi, scene=None, usi=None, f
             per_classe.setdefault(k, []).append(lz)
     per_classe = {k: [lz["id"] for lz in sorted(ls, key=lambda z: (k not in z["schede"], len(z["classi"])))]
                   for k, ls in sorted(per_classe.items())}
+    dal = (voce or {}).get("comune", {}).get("dal", {})
     return {"versione": comuni["versione"], "avvertenza": " ".join(comuni["avvertenza"].split()),
+            "voce_base": f"{REPO_RAW}/{voce['commit']}/voce/" if voce and voce.get("commit") else "",
+            "voce_comune": {"dal": {k: dal[k] for k in ("f", "t", "d", "b")}} if dal.get("p") else {},
+            "mesi": mesi or [],
             "gruppi": comuni["gruppi"], "parole": comuni["parole"], "lezioni": out, "per_classe": per_classe,
             "prodotti": prodotti, "corsi": per_corso,
             "fornitori": {k: NOME_FORNITORE[k] for k in FORNITORI}}
@@ -404,8 +531,13 @@ def dati_foto():
     return {"foto": foto_di_campo(), "esempi": carica_esempi(), "note": note_senza_foto()}
 
 
+def dati_extra():
+    """Foto, voce registrata e «questo mese in Calabria»: il resto di quello che serve a costruisci()."""
+    return {**dati_foto(), "voce": lezioni_voce.carica_indice(), "mesi": leggi_yaml("lezioni_mesi.yaml")["mesi"]}
+
+
 def main():
-    d = costruisci(*carica(), passi_scene(), **dati_foto())
+    d = costruisci(*carica(), passi_scene(), **dati_extra())
     json.dump(d, open(APP / "data" / "lezioni.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"{len(d['lezioni'])} lezioni, {len(d['prodotti'])} prodotti")
     for lz in d["lezioni"]:
