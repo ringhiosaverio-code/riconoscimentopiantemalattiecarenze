@@ -16,6 +16,12 @@ fonti:
   allegato_c_2023: {titolo: "Disciplinare di produzione integrata 2023, Allegato C «Tecniche agronomiche» (Regione Calabria, DGR n. 84 del 3/3/2023, sezione agrumi)", url: "https://www.regione.calabria.it/wp-content/uploads/2023/06/Disciplinare-Tecniche-Agronomiche-2023-Regione-Calabria-Allegato-C.pdf"}
   pmc_mal_secco_2021: {titolo: "Rassegna sul mal secco del limone (Catalano C. e altri, Plants 2021, 10(5), 1002; licenza CC BY 4.0)", url: "https://doi.org/10.3390/plants10051002"}
   pmc_fhb_2021: {titolo: "Prova sulla fusariosi della spiga di 35 cultivar italiane di grano duro (Bentivenga e altri, Plants 2021, 10(1), 68; licenza CC BY 4.0)", url: "https://doi.org/10.3390/plants10010068"}
+  er_sharka_2014: {titolo: "Articolo «Sharka delle drupacee: test sulle nuove cultivar» (Fontana F. e Babini A.R., rivista «Agricoltura» della Regione Emilia-Romagna, ottobre 2014)", url: "https://agricoltura.regione.emilia-romagna.it/fitosanitario/pubblicazioni/articoli/sharka-delle-drupacee-test-sulle-nuove-cultivar"}
+  er_sharka_2011: {titolo: "Articolo «Sharka: valutazioni della tolleranza varietale» (Fontana F. e Babini A.R., rivista «Agricoltura» della Regione Emilia-Romagna, marzo 2011)", url: "https://agricoltura.regione.emilia-romagna.it/fitosanitario/pubblicazioni/articoli/file/sharka-valutazioni-della-tolleranza-varietale"}
+  pmc_monilia_pesco_2020: {titolo: "Prova sulla monilia dei frutti di pesco (Obi V.I. e altri, Plants 2020, 9(5), 589; licenza CC BY 4.0)", url: "https://doi.org/10.3390/plants9050589"}
+  pmc_cancro_ciliegio_2022: {titolo: "Prova sul cancro batterico del ciliegio (Hulin M.T. e altri, Plant Pathology 2022; licenza CC BY 4.0)", url: "https://doi.org/10.1111/ppa.13513"}
+  pmc_bing_santina_2025: {titolo: "Prova su due cultivar di ciliegio e Pseudomonas syringae pv. syringae (Carreras C. e altri, Plants 2025, 14(1), 87; licenza CC BY 4.0)", url: "https://doi.org/10.3390/plants14010087"}
+  er_lista_frumento_2019: {titolo: "Allegato «Lista varietale raccomandata» alla norma tecnica 2019 del frumento tenero e duro (Regione Emilia-Romagna, produzione integrata)", url: "https://agricoltura.regione.emilia-romagna.it/produzioni-agroalimentari/temi/bio-agro-climambiente/agricoltura-integrata/Collezione-dpi/dpi_2020/norme/erbacee/NTAFrumentoteneroeduro2019.pdf"}
 
 colture:
   fragola:
@@ -30,6 +36,34 @@ colture:
     gruppo: Cereali
     fattibilita: bassa
     riconoscere: "Le cultivar di grano duro differiscono per altezza, epoca di spigatura, forma della spiga e della cariosside: sono caratteri che si misurano in campo, a confronto fra loro, non da una foto. Il nome della cultivar si legge sul cartellino o sul documento della semente certificata, che per le colture da pieno campo è obbligatoria. Giudizio mio, non misurato."
+    serve: "Cartellino o documento della semente, epoca di spigatura, altezza della pianta e spiga intera."
+    fonti: []
+  albicocco:
+    nome: Albicocco
+    gruppo: Frutta
+    fattibilita: bassa
+    riconoscere: "Le cultivar di albicocco si distinguono per forma, colore e sapore del frutto, epoca di maturazione e portamento dell'albero, ma da una foto di campo sono facili da confondere fra loro. Vale il cartellino del vivaio, perché le piante certificate portano il nome della cultivar. Giudizio mio, non misurato."
+    serve: "Frutto intero e tagliato, foglia, cartellino del vivaio o documento di acquisto delle piante."
+    fonti: []
+  pesco:
+    nome: Pesco e nettarine
+    gruppo: Frutta
+    fattibilita: bassa
+    riconoscere: "Le cultivar di pesco e di nettarina si distinguono per tipo di frutto (pesca, nettarina, percoca, platicarpa), colore della polpa, epoca di maturazione e fiore, ma da una foto di campo sono facili da confondere fra loro. Vale il cartellino del vivaio, perché le piante certificate portano il nome della cultivar. Giudizio mio, non misurato."
+    serve: "Frutto intero e tagliato, foglia, fiore, cartellino del vivaio o documento di acquisto delle piante."
+    fonti: []
+  ciliegio:
+    nome: Ciliegio
+    gruppo: Frutta
+    fattibilita: bassa
+    riconoscere: "Le cultivar di ciliegio si distinguono per colore, forma e consistenza del frutto e per l'epoca di maturazione, ma da una foto di campo sono facili da confondere fra loro. Vale il cartellino del vivaio, perché le piante certificate portano il nome della cultivar. Giudizio mio, non misurato."
+    serve: "Frutto intero, foglia, cartellino del vivaio o documento di acquisto delle piante."
+    fonti: []
+  frumento_tenero:
+    nome: Grano tenero
+    gruppo: Cereali
+    fattibilita: bassa
+    riconoscere: "Le cultivar di grano tenero differiscono per altezza, epoca di spigatura, presenza o assenza delle reste e forma della spiga: sono caratteri che si misurano in campo, a confronto fra loro, non da una foto. Il nome della cultivar si legge sul cartellino o sul documento della semente. Giudizio mio, non misurato."
     serve: "Cartellino o documento della semente, epoca di spigatura, altezza della pianta e spiga intera."
     fonti: []
 
@@ -414,10 +448,13 @@ cultivar:
       - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: alta, fonti: [pmc_fhb_2021], nota: "la conclusione dell'articolo la mette fra le cultivar «from susceptible to moderately susceptible». Indice FHB 28,0% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%)."}
   - nome: Dylan
     coltura: frumento_duro
-    fonti: [pmc_fhb_2021]
+    fonti: [pmc_fhb_2021, er_lista_frumento_2019]
     sens:
       - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: media, fonti: [pmc_fhb_2021], discordante: true, nota: "il riassunto dell'articolo le chiama le sole tre «moderately susceptible» (tutte le altre «susceptible or very susceptible»); la conclusione scrive «a very low FHB susceptibility in all three trials», senza arrivare a Sumai 3; fioritura medio-tardiva. Indice FHB 10,5% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%); a Reggio Calabria nel 2019-20 9,5%."}
       - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: bassa, fonti: [pmc_fhb_2021], discordante: true, nota: "la discussione dell'articolo la classifica «tolerant to moderately tolerant» (il riassunto la chiama «moderately susceptible»)"}
+      - {cosa: "Septoriosi", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «poco suscettibile alla septoriosi e alla ruggine bruna»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+      - {cosa: "Ruggine bruna", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «poco suscettibile alla septoriosi e alla ruggine bruna»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+      - {cosa: "Bianconatura", tipo: altro, livello: media, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «Moderatamente suscettibile alla bianconatura»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
   - nome: Fortore
     coltura: frumento_duro
     fonti: [pmc_fhb_2021]
@@ -546,3 +583,657 @@ cultivar:
     sens:
       - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: alta, fonti: [pmc_fhb_2021], discordante: true, nota: "la conclusione dell'articolo la mette fra le cultivar «from susceptible to moderately susceptible». Indice FHB 23,1% nella prova del 2009 con infezione artificiale di Fusarium graminearum (riferimenti: Gamenya, grano tenero «very susceptible», 54,5%; Sumai 3, grano tenero resistente, 0,7%); a Reggio Calabria nel 2019-20 21,9%."}
       - {cosa: "Fusariosi della spiga (Fusarium graminearum)", tipo: malattia, livello: bassa, fonti: [pmc_fhb_2021], discordante: true, nota: "la discussione dell'articolo la classifica «tolerant to moderately tolerant» (la conclusione la mette fra le «from susceptible to moderately susceptible»)"}
+  # ---------------------------------------------------------------- ALBICOCCO (sharka: articoli della Regione Emilia-Romagna 2011 e 2014)
+  - nome: "Sweet Red"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: molto_alta, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è nel gruppo delle cultivar molto sensibili, con «sintomi su tutti gli organi»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Carmen Top"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: molto_alta, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è nel gruppo delle cultivar molto sensibili, con «sintomi su tutti gli organi»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Orange Rubis"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: molto_alta, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è nel gruppo delle cultivar molto sensibili, con «sintomi su tutti gli organi»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Sweet Cot"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: molto_alta, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è nel gruppo delle cultivar molto sensibili, con «sintomi su tutti gli organi»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Perle Cot"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: molto_alta, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è nel gruppo delle cultivar molto sensibili, con «sintomi su tutti gli organi»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Pieve"
+    coltura: albicocco
+    fonti: [er_sharka_2014, er_sharka_2011]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: molto_alta, fonti: [er_sharka_2014, er_sharka_2011], nota: "nella tabella 1 dell'articolo del 2014 è nel gruppo delle cultivar molto sensibili, con «sintomi su tutti gli organi»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena); nella tabella del 2011 era fra le molto sensibili"}
+  - nome: "Incomparabile de Malissard"
+    coltura: albicocco
+    sinonimi: ["Incomparable de Malissard"]
+    fonti: [er_sharka_2014, er_sharka_2011]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: molto_alta, fonti: [er_sharka_2014, er_sharka_2011], nota: "nella tabella 1 dell'articolo del 2014 è nel gruppo delle cultivar molto sensibili, con «sintomi su tutti gli organi»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena); nella tabella del 2011 era fra le molto sensibili"}
+  - nome: "Luna"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: molto_alta, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è nel gruppo delle cultivar molto sensibili, con «sintomi su tutti gli organi»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Faralia"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: molto_alta, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è nel gruppo delle cultivar molto sensibili, con «sintomi su tutti gli organi»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Farclo"
+    coltura: albicocco
+    fonti: [er_sharka_2014, er_sharka_2011]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: molto_alta, fonti: [er_sharka_2014, er_sharka_2011], nota: "nella tabella 1 dell'articolo del 2014 è nel gruppo delle cultivar molto sensibili, con «sintomi su tutti gli organi»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena); nella tabella del 2011 era fra le molto sensibili"}
+  - nome: "Farbaly"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: molto_alta, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è nel gruppo delle cultivar molto sensibili, con «sintomi su tutti gli organi»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Margottina"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: molto_alta, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è nel gruppo delle cultivar molto sensibili, con «sintomi su tutti gli organi»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Silver Cot"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: molto_alta, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è nel gruppo delle cultivar molto sensibili, con «sintomi su tutti gli organi»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Pinkcot"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: molto_alta, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è nel gruppo delle cultivar molto sensibili, con «sintomi su tutti gli organi»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Vitillo"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: molto_alta, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è nel gruppo delle cultivar molto sensibili, con «sintomi su tutti gli organi»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Bergeron"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: molto_alta, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è nel gruppo delle cultivar molto sensibili, con «sintomi su tutti gli organi»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Orange Red"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: molto_alta, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è nel gruppo delle cultivar molto sensibili, con «sintomi su tutti gli organi»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Portici"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: molto_alta, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è nel gruppo delle cultivar molto sensibili, con «sintomi su tutti gli organi»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Kioto"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: molto_alta, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è nel gruppo delle cultivar molto sensibili, con «sintomi su tutti gli organi»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Robada"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: molto_alta, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è nel gruppo delle cultivar molto sensibili, con «sintomi su tutti gli organi»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Piera"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: molto_alta, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è nel gruppo delle cultivar molto sensibili, con «sintomi su tutti gli organi»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Bella d'Imola"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: molto_alta, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è nel gruppo delle cultivar molto sensibili, con «sintomi su tutti gli organi»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Solaria"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: molto_alta, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è nel gruppo delle cultivar molto sensibili, con «sintomi su tutti gli organi»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Palummella"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: molto_alta, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è nel gruppo delle cultivar molto sensibili, con «sintomi su tutti gli organi»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Marietta"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: molto_alta, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è nel gruppo delle cultivar molto sensibili, con «sintomi su tutti gli organi»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Big Red"
+    coltura: albicocco
+    fonti: [er_sharka_2014, er_sharka_2011]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: media, fonti: [er_sharka_2014], discordante: true, nota: "nella tabella 1 dell'articolo del 2014 è nel gruppo delle cultivar mediamente sensibili, con «sintomi su tutti gli organi»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: bassa, fonti: [er_sharka_2011], discordante: true, nota: "nella tabella del 2011 era fra le poco sensibili (sintomi sulle foglie «classe 1», nessun sintomo su fiori e frutti); l'articolo del 2014 la mette fra le mediamente sensibili"}
+  - nome: "Goldrich"
+    coltura: albicocco
+    fonti: [er_sharka_2014, er_sharka_2011]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: bassa, fonti: [er_sharka_2014, er_sharka_2011], nota: "nella tabella 1 dell'articolo del 2014 è fra le cultivar poco sensibili: «hanno mostrato i sintomi della malattia solo dopo diversi anni di latenza con bassa intensità»; nel 2011 non aveva mostrato sintomi su fiori, foglie e frutti (tabella 1 del 2011)"}
+  - nome: "Bora"
+    coltura: albicocco
+    fonti: [er_sharka_2014, er_sharka_2011]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: bassa, fonti: [er_sharka_2014, er_sharka_2011], nota: "nella tabella 1 dell'articolo del 2014 è fra le cultivar poco sensibili: «hanno mostrato i sintomi della malattia solo dopo diversi anni di latenza con bassa intensità»; nel 2011 non aveva mostrato sintomi su fiori, foglie e frutti (tabella 1 del 2011)"}
+  - nome: "Petra"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: bassa, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è fra le cultivar poco sensibili: «hanno mostrato i sintomi della malattia solo dopo diversi anni di latenza con bassa intensità»"}
+  - nome: "Harval"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: bassa, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è fra le cultivar parzialmente resistenti (nessun sintomo su nessun organo): «non hanno manifestato sintomi su nessun organo e potrebbero quindi possedere qualche carattere di resistenza al PPV»"}
+  - nome: "Pisana"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: bassa, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è fra le cultivar parzialmente resistenti (nessun sintomo su nessun organo): «non hanno manifestato sintomi su nessun organo e potrebbero quindi possedere qualche carattere di resistenza al PPV»"}
+  - nome: "Aurora"
+    coltura: albicocco
+    fonti: [er_sharka_2014, er_sharka_2011]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: bassa, fonti: [er_sharka_2014, er_sharka_2011], nota: "nella tabella 1 dell'articolo del 2014 è fra le cultivar parzialmente resistenti (nessun sintomo su nessun organo): «non hanno manifestato sintomi su nessun organo e potrebbero quindi possedere qualche carattere di resistenza al PPV»; nella tabella ha l'asterisco «sintomi su polloni» (i polloni radicali mostrano i sintomi); nel 2011 stessa situazione (tabella 1 del 2011: «no (+++ polloni)» sulle foglie)"}
+  - nome: "Spring Blush"
+    coltura: albicocco
+    fonti: [er_sharka_2014, er_sharka_2011]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: bassa, fonti: [er_sharka_2014, er_sharka_2011], nota: "nella tabella 1 dell'articolo del 2014 è fra le cultivar parzialmente resistenti (nessun sintomo su nessun organo): «non hanno manifestato sintomi su nessun organo e potrebbero quindi possedere qualche carattere di resistenza al PPV»; nella tabella ha l'asterisco «sintomi su polloni» (i polloni radicali mostrano i sintomi); nel 2011 era fra le molto tolleranti e/o parzialmente resistenti (tabella 1 del 2011)"}
+  - nome: "Flavor Cot"
+    coltura: albicocco
+    sinonimi: ["Flavorcot"]
+    fonti: [er_sharka_2014, er_sharka_2011]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: bassa, fonti: [er_sharka_2014, er_sharka_2011], nota: "nella tabella 1 dell'articolo del 2014 è fra le cultivar parzialmente resistenti (nessun sintomo su nessun organo): «non hanno manifestato sintomi su nessun organo e potrebbero quindi possedere qualche carattere di resistenza al PPV»; nella tabella ha l'asterisco «sintomi su polloni» (i polloni radicali mostrano i sintomi); nel 2011 era fra le molto tolleranti e/o parzialmente resistenti (tabella 1 del 2011)"}
+  - nome: "Jador"
+    coltura: albicocco
+    sinonimi: ["Jadore"]
+    fonti: [er_sharka_2014, er_sharka_2011]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: bassa, fonti: [er_sharka_2014, er_sharka_2011], nota: "nella tabella 1 dell'articolo del 2014 è fra le cultivar parzialmente resistenti (nessun sintomo su nessun organo): «non hanno manifestato sintomi su nessun organo e potrebbero quindi possedere qualche carattere di resistenza al PPV»; nella tabella ha l'asterisco «sintomi su polloni» (i polloni radicali mostrano i sintomi); nel 2011 stessa situazione (tabella 1 del 2011: «no (+++ polloni)» sulle foglie)"}
+  - nome: "Wonder Cot"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: bassa, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è fra le cultivar parzialmente resistenti (nessun sintomo su nessun organo): «non hanno manifestato sintomi su nessun organo e potrebbero quindi possedere qualche carattere di resistenza al PPV»; «hanno avuto un periodo di osservazione più limitato (tre anni)» e «necessitano di ulteriori osservazioni»"}
+  - nome: "Lily Cot"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: bassa, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è fra le cultivar parzialmente resistenti (nessun sintomo su nessun organo): «non hanno manifestato sintomi su nessun organo e potrebbero quindi possedere qualche carattere di resistenza al PPV»; «hanno avuto un periodo di osservazione più limitato (tre anni)» e «necessitano di ulteriori osservazioni»"}
+  - nome: "Flopria"
+    coltura: albicocco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: bassa, fonti: [er_sharka_2014], nota: "nella tabella 1 dell'articolo del 2014 è fra le cultivar parzialmente resistenti (nessun sintomo su nessun organo): «non hanno manifestato sintomi su nessun organo e potrebbero quindi possedere qualche carattere di resistenza al PPV»; nella tabella ha l'asterisco «sintomi su polloni» (i polloni radicali mostrano i sintomi); «hanno avuto un periodo di osservazione più limitato (tre anni)» e «necessitano di ulteriori osservazioni»"}
+  # ---------------------------------------------------------------- PESCO E NETTARINE (sharka: articoli della Regione Emilia-Romagna; monilia: Plants 2020)
+  - nome: "Redhaven"
+    coltura: pesco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Suncrest"
+    coltura: pesco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Maycrest"
+    coltura: pesco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Springcrest"
+    coltura: pesco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Royal Glory"
+    coltura: pesco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Fayette"
+    coltura: pesco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "July Flame"
+    coltura: pesco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Rich May"
+    coltura: pesco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Andross"
+    coltura: pesco
+    fonti: [er_sharka_2014, pmc_monilia_pesco_2020]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+      - {cosa: "Monilia dei frutti (Monilinia laxa)", tipo: malattia, livello: bassa, fonti: [pmc_monilia_pesco_2020], nota: "nella conclusione dell'articolo è fra le più tolleranti: «with “Andross” and “Baby Gold 9” the more tolerant but not significantly different from “Tebana” and “Miraflores”»; ha la minore gravità delle lesioni («“Andross” being the more tolerant cultivar»); prova di laboratorio su frutti di otto cultivar inoculati con Monilinia laxa (20 frutti per cultivar, Spagna)"}
+  - nome: "Tardibelle"
+    coltura: pesco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Red Moon"
+    coltura: pesco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Sanguinella"
+    coltura: pesco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Royal Summer"
+    coltura: pesco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Bella di Cesena"
+    coltura: pesco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Buco Incavato"
+    coltura: pesco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Pesca Carota"
+    coltura: pesco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Percoca di Romagna"
+    coltura: pesco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Big Top"
+    coltura: pesco
+    fonti: [er_sharka_2014, pmc_monilia_pesco_2020]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+      - {cosa: "Monilia dei frutti (Monilinia laxa)", tipo: malattia, livello: alta, fonti: [pmc_monilia_pesco_2020], nota: "nella conclusione dell'articolo è fra le meno tolleranti: «“Crown Princess”, “Big Top”, “Calante”, and “Calanda Tardío” were the less tolerant peach cultivars»; prova di laboratorio su frutti di otto cultivar inoculati con Monilinia laxa (20 frutti per cultivar, Spagna)"}
+  - nome: "Stark Red Gold"
+    coltura: pesco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Alitop"
+    coltura: pesco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Max 7"
+    coltura: pesco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Venus"
+    coltura: pesco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Orion"
+    coltura: pesco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Silver Star"
+    coltura: pesco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Rita Star"
+    coltura: pesco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Honey Royale"
+    coltura: pesco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Honey Glo"
+    coltura: pesco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+  - nome: "Dialona"
+    coltura: pesco
+    fonti: [er_sharka_2014, er_sharka_2011]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014, er_sharka_2011], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena); nel 2011 era nel gruppo delle cultivar molto sensibili (tabella 2 del 2011)"}
+  - nome: "Zee Lady"
+    coltura: pesco
+    fonti: [er_sharka_2014, er_sharka_2011]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014, er_sharka_2011], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena); nel 2011 era nel gruppo delle cultivar molto sensibili (tabella 2 del 2011)"}
+  - nome: "Kevina"
+    coltura: pesco
+    fonti: [er_sharka_2014, er_sharka_2011]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014, er_sharka_2011], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena); nel 2011 era nel gruppo delle cultivar molto sensibili (tabella 2 del 2011)"}
+  - nome: "Zee Diamond"
+    coltura: pesco
+    fonti: [er_sharka_2014, er_sharka_2011]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014, er_sharka_2011], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena); nel 2011 era nel gruppo delle cultivar molto sensibili (tabella 2 del 2011)"}
+  - nome: "Royal Pride"
+    coltura: pesco
+    fonti: [er_sharka_2014, er_sharka_2011]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014, er_sharka_2011], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena); nel 2011 era nel gruppo delle cultivar molto sensibili (tabella 2 del 2011)"}
+  - nome: "New Top"
+    coltura: pesco
+    fonti: [er_sharka_2014, er_sharka_2011]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014, er_sharka_2011], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena); nel 2011 era nel gruppo delle cultivar molto sensibili (tabella 2 del 2011)"}
+  - nome: "Romagna Bright"
+    coltura: pesco
+    fonti: [er_sharka_2014, er_sharka_2011]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014, er_sharka_2011], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena); nel 2011 era nel gruppo delle cultivar molto sensibili (tabella 2 del 2011)"}
+  - nome: "Nectaperle"
+    coltura: pesco
+    fonti: [er_sharka_2014, er_sharka_2011]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014, er_sharka_2011], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena); nel 2011 era nel gruppo delle cultivar molto sensibili (tabella 2 del 2011)"}
+  - nome: "Romagna Flat"
+    coltura: pesco
+    fonti: [er_sharka_2014, er_sharka_2011]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014, er_sharka_2011], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena); nel 2011 era nel gruppo delle cultivar molto sensibili (tabella 2 del 2011)"}
+  - nome: "Romagna Giant"
+    coltura: pesco
+    fonti: [er_sharka_2014, er_sharka_2011]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014, er_sharka_2011], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena); nel 2011 era nel gruppo delle cultivar molto sensibili (tabella 2 del 2011)"}
+  - nome: "Summer Lady"
+    coltura: pesco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: bassa, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar mediamente tolleranti: «hanno manifestato sintomi a carico di fiori e foglie ma nessun sintomo sui frutti e possono quindi essere considerati mediamente tolleranti (positivi al test Elisa)»"}
+  - nome: "Fiamma"
+    coltura: pesco
+    fonti: [er_sharka_2014]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: bassa, fonti: [er_sharka_2014], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar mediamente tolleranti: «hanno manifestato sintomi a carico di fiori e foglie ma nessun sintomo sui frutti e possono quindi essere considerati mediamente tolleranti (positivi al test Elisa)»"}
+  - nome: "Alipersiè"
+    coltura: pesco
+    fonti: [er_sharka_2014, er_sharka_2011]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: bassa, fonti: [er_sharka_2014, er_sharka_2011], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar mediamente tolleranti: «hanno manifestato sintomi a carico di fiori e foglie ma nessun sintomo sui frutti e possono quindi essere considerati mediamente tolleranti (positivi al test Elisa)»; nel 2011 era nel gruppo delle cultivar poco sensibili (tabella 2 del 2011), senza sintomi sui frutti"}
+  - nome: "Plagold 10"
+    coltura: pesco
+    fonti: [er_sharka_2014, er_sharka_2011]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: bassa, fonti: [er_sharka_2014, er_sharka_2011], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar mediamente tolleranti: «hanno manifestato sintomi a carico di fiori e foglie ma nessun sintomo sui frutti e possono quindi essere considerati mediamente tolleranti (positivi al test Elisa)»; nel 2011 era nel gruppo delle cultivar poco sensibili (tabella 2 del 2011), senza sintomi sui frutti"}
+  - nome: "Tastired"
+    coltura: pesco
+    fonti: [er_sharka_2014, er_sharka_2011]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: bassa, fonti: [er_sharka_2014, er_sharka_2011], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar mediamente tolleranti: «hanno manifestato sintomi a carico di fiori e foglie ma nessun sintomo sui frutti e possono quindi essere considerati mediamente tolleranti (positivi al test Elisa)»; nel 2011 era nel gruppo delle cultivar poco sensibili (tabella 2 del 2011), senza sintomi sui frutti"}
+  - nome: "UFO 3"
+    coltura: pesco
+    fonti: [er_sharka_2014, er_sharka_2011]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: bassa, fonti: [er_sharka_2014, er_sharka_2011], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar mediamente tolleranti: «hanno manifestato sintomi a carico di fiori e foglie ma nessun sintomo sui frutti e possono quindi essere considerati mediamente tolleranti (positivi al test Elisa)»; nel 2011 la tabella la metteva fra le molto sensibili per i sintomi su fiori e foglie, ma senza sintomi sui frutti"}
+  - nome: "Ghiaccio"
+    coltura: pesco
+    fonti: [er_sharka_2014, er_sharka_2011]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: bassa, fonti: [er_sharka_2014, er_sharka_2011], nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar altamente tolleranti: «continuano a non manifestare sintomi a carico di alcun organo e potrebbero potenzialmente possedere qualche gene di resistenza al PPV (cv altamente tolleranti nonostante la positività al test Elisa)»; nel 2011 era fra le molto tolleranti (tabella 2 del 2011, innesto del 2009)"}
+  - nome: "Plawhite 5"
+    coltura: pesco
+    fonti: [er_sharka_2011]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: bassa, fonti: [er_sharka_2011], nota: "nella tabella 2 dell'articolo del 2011 è nel gruppo delle cultivar poco sensibili, senza sintomi sui frutti"}
+  - nome: "Royal Lee"
+    coltura: pesco
+    fonti: [er_sharka_2014, er_sharka_2011]
+    sens:
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: alta, fonti: [er_sharka_2014], discordante: true, nota: "nella tabella 2 dell'articolo del 2014 è fra le cultivar sensibili al PPV, con «sintomi su tutti gli organi»; la maggior parte delle cultivar di pesco e nettarine «è risultata sensibile al PPV e ha mostrato i sintomi dopo 1-2 anni dall’inoculazione»; prova in screen-house con inoculazione artificiale del virus (Unità operativa Martorano 5, Cesena)"}
+      - {cosa: "Sharka (Plum pox virus)", tipo: malattia, livello: bassa, fonti: [er_sharka_2011], discordante: true, nota: "nella tabella 2 dell'articolo del 2011 era nel gruppo delle cultivar poco sensibili, senza sintomi sui frutti; l'articolo del 2014 la mette fra le sensibili"}
+  - nome: "Baby Gold 9"
+    coltura: pesco
+    fonti: [pmc_monilia_pesco_2020]
+    sens:
+      - {cosa: "Monilia dei frutti (Monilinia laxa)", tipo: malattia, livello: bassa, fonti: [pmc_monilia_pesco_2020], nota: "nella conclusione dell'articolo è fra le più tolleranti: «with “Andross” and “Baby Gold 9” the more tolerant but not significantly different from “Tebana” and “Miraflores”»; prova di laboratorio su frutti di otto cultivar inoculati con Monilinia laxa (20 frutti per cultivar, Spagna)"}
+  - nome: "Tebana"
+    coltura: pesco
+    fonti: [pmc_monilia_pesco_2020]
+    sens:
+      - {cosa: "Monilia dei frutti (Monilinia laxa)", tipo: malattia, livello: media, fonti: [pmc_monilia_pesco_2020], nota: "la conclusione dell'articolo la dice «not significantly different from» Andross e Baby Gold 9, le più tolleranti, ma senza metterla fra le più tolleranti; prova di laboratorio su frutti di otto cultivar inoculati con Monilinia laxa (20 frutti per cultivar, Spagna)"}
+  - nome: "Miraflores"
+    coltura: pesco
+    fonti: [pmc_monilia_pesco_2020]
+    sens:
+      - {cosa: "Monilia dei frutti (Monilinia laxa)", tipo: malattia, livello: media, fonti: [pmc_monilia_pesco_2020], nota: "la conclusione dell'articolo la dice «not significantly different from» Andross e Baby Gold 9, le più tolleranti, ma senza metterla fra le più tolleranti; prova di laboratorio su frutti di otto cultivar inoculati con Monilinia laxa (20 frutti per cultivar, Spagna)"}
+  - nome: "Crown Princess"
+    coltura: pesco
+    fonti: [pmc_monilia_pesco_2020]
+    sens:
+      - {cosa: "Monilia dei frutti (Monilinia laxa)", tipo: malattia, livello: alta, fonti: [pmc_monilia_pesco_2020], nota: "nella conclusione dell'articolo è fra le meno tolleranti: «“Crown Princess”, “Big Top”, “Calante”, and “Calanda Tardío” were the less tolerant peach cultivars»; prova di laboratorio su frutti di otto cultivar inoculati con Monilinia laxa (20 frutti per cultivar, Spagna)"}
+  - nome: "Calante"
+    coltura: pesco
+    fonti: [pmc_monilia_pesco_2020]
+    sens:
+      - {cosa: "Monilia dei frutti (Monilinia laxa)", tipo: malattia, livello: alta, fonti: [pmc_monilia_pesco_2020], nota: "nella conclusione dell'articolo è fra le meno tolleranti: «“Crown Princess”, “Big Top”, “Calante”, and “Calanda Tardío” were the less tolerant peach cultivars»; è la più sensibile delle otto («“Calante” the more susceptible»); prova di laboratorio su frutti di otto cultivar inoculati con Monilinia laxa (20 frutti per cultivar, Spagna)"}
+  - nome: "Calanda Tardío"
+    coltura: pesco
+    fonti: [pmc_monilia_pesco_2020]
+    sens:
+      - {cosa: "Monilia dei frutti (Monilinia laxa)", tipo: malattia, livello: alta, fonti: [pmc_monilia_pesco_2020], nota: "nella conclusione dell'articolo è fra le meno tolleranti: «“Crown Princess”, “Big Top”, “Calante”, and “Calanda Tardío” were the less tolerant peach cultivars»; prova di laboratorio su frutti di otto cultivar inoculati con Monilinia laxa (20 frutti per cultivar, Spagna)"}
+  # ---------------------------------------------------------------- CILIEGIO (cancro batterico: Plants 2025 e Plant Pathology 2022)
+  - nome: "Bing"
+    coltura: ciliegio
+    fonti: [pmc_bing_santina_2025]
+    sens:
+      - {cosa: "Cancro batterico (Pseudomonas syringae)", tipo: malattia, livello: alta, fonti: [pmc_bing_santina_2025], nota: "l'articolo le chiama «respectively more and less susceptible to P. syringae pv. syringae according to field observations» (Bing più sensibile, Santina meno): è un confronto fra due cultivar, non una scala"}
+  - nome: "Santina"
+    coltura: ciliegio
+    fonti: [pmc_bing_santina_2025]
+    sens:
+      - {cosa: "Cancro batterico (Pseudomonas syringae)", tipo: malattia, livello: bassa, fonti: [pmc_bing_santina_2025], nota: "l'articolo le chiama «respectively more and less susceptible to P. syringae pv. syringae according to field observations» (Bing più sensibile, Santina meno): è un confronto fra due cultivar, non una scala"}
+  - nome: "Merton Glory"
+    coltura: ciliegio
+    fonti: [pmc_cancro_ciliegio_2022]
+    sens:
+      - {cosa: "Cancro batterico (Pseudomonas syringae)", tipo: malattia, livello: bassa, fonti: [pmc_cancro_ciliegio_2022], nota: "l'articolo scrive che «cultivars such as Merton Glory and Colney showed partial resistance to all three of the major canker pathogens»; prova con inoculazione di Pseudomonas syringae su germogli tagliati (autori del NIAB East Malling, Regno Unito)"}
+  - nome: "Colney"
+    coltura: ciliegio
+    fonti: [pmc_cancro_ciliegio_2022]
+    sens:
+      - {cosa: "Cancro batterico (Pseudomonas syringae)", tipo: malattia, livello: bassa, fonti: [pmc_cancro_ciliegio_2022], nota: "l'articolo scrive che «cultivars such as Merton Glory and Colney showed partial resistance to all three of the major canker pathogens»; prova con inoculazione di Pseudomonas syringae su germogli tagliati (autori del NIAB East Malling, Regno Unito)"}
+  - nome: "Sweetheart"
+    coltura: ciliegio
+    fonti: [pmc_cancro_ciliegio_2022]
+    sens:
+      - {cosa: "Cancro batterico (Pseudomonas syringae)", tipo: malattia, livello: alta, fonti: [pmc_cancro_ciliegio_2022], nota: "l'articolo la descrive «susceptible» fra tre cultivar «ranging from partially resistant to susceptible and highly susceptible, (Colney, Sweetheart and Van, respectively)»; prova con inoculazione di Pseudomonas syringae su germogli tagliati (autori del NIAB East Malling, Regno Unito)"}
+  - nome: "Van"
+    coltura: ciliegio
+    fonti: [pmc_cancro_ciliegio_2022]
+    sens:
+      - {cosa: "Cancro batterico (Pseudomonas syringae)", tipo: malattia, livello: molto_alta, fonti: [pmc_cancro_ciliegio_2022], nota: "l'articolo la mette fra «the most susceptible varieties such as Van and Roundel» e la descrive «highly susceptible»; prova con inoculazione di Pseudomonas syringae su germogli tagliati (autori del NIAB East Malling, Regno Unito)"}
+  - nome: "Roundel"
+    coltura: ciliegio
+    fonti: [pmc_cancro_ciliegio_2022]
+    sens:
+      - {cosa: "Cancro batterico (Pseudomonas syringae)", tipo: malattia, livello: molto_alta, fonti: [pmc_cancro_ciliegio_2022], nota: "l'articolo la mette fra «the most susceptible varieties such as Van and Roundel»; prova con inoculazione di Pseudomonas syringae su germogli tagliati (autori del NIAB East Malling, Regno Unito)"}
+  - nome: "Penny"
+    coltura: ciliegio
+    fonti: [pmc_cancro_ciliegio_2022]
+    sens:
+      - {cosa: "Cancro batterico (Pseudomonas syringae)", tipo: malattia, livello: alta, fonti: [pmc_cancro_ciliegio_2022], nota: "l'articolo la usa come riferimento sensibile: «compared to the susceptible sweet cherry Penny»; prova con inoculazione di Pseudomonas syringae su germogli tagliati (autori del NIAB East Malling, Regno Unito)"}
+  # ---------------------------------------------------------------- GRANO TENERO (lista varietale raccomandata dell'Emilia-Romagna, 2019)
+  - nome: "Ambrogio"
+    coltura: frumento_tenero
+    fonti: [er_lista_frumento_2019]
+    sens:
+      - {cosa: "Oidio (mal bianco)", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «tollerante all’oidio e alla ruggine bruna»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+      - {cosa: "Ruggine bruna", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «tollerante all’oidio e alla ruggine bruna»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+  - nome: "Bologna"
+    coltura: frumento_tenero
+    fonti: [er_lista_frumento_2019]
+    sens:
+      - {cosa: "Septoriosi", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «Poco suscettibile alla septoriosi»; aggiunge che «negli anni di prova non ha fatto registrare la presenza di altre malattie fungine, salvo tracce di oidio»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+  - nome: "Giorgione"
+    coltura: frumento_tenero
+    fonti: [er_lista_frumento_2019]
+    sens:
+      - {cosa: "Oidio (mal bianco)", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «poco suscettibile a oidio e ruggine gialla»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+      - {cosa: "Ruggine gialla", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «poco suscettibile a oidio e ruggine gialla»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+  - nome: "Rebelde"
+    coltura: frumento_tenero
+    fonti: [er_lista_frumento_2019]
+    sens:
+      - {cosa: "Septoriosi", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «tollerante a septoriosi»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+      - {cosa: "Ruggini (bruna e gialla)", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «moderatamente resistente alle ruggini»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+  - nome: "Aquilante"
+    coltura: frumento_tenero
+    fonti: [er_lista_frumento_2019]
+    sens:
+      - {cosa: "Septoriosi", tipo: malattia, livello: media, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «moderatamente suscettibile alla septoriosi e alla fusariosi della spiga»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+      - {cosa: "Fusariosi della spiga", tipo: malattia, livello: media, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «moderatamente suscettibile alla septoriosi e alla fusariosi della spiga»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+  - nome: "Blasco"
+    coltura: frumento_tenero
+    fonti: [er_lista_frumento_2019]
+    sens:
+      - {cosa: "Septoriosi", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «Poco suscettibile alla septoriosi»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+  - nome: "Nogal"
+    coltura: frumento_tenero
+    fonti: [er_lista_frumento_2019]
+    sens:
+      - {cosa: "Septoriosi", tipo: malattia, livello: molto_bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «resistente a septoria e ruggini»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+      - {cosa: "Ruggini (bruna e gialla)", tipo: malattia, livello: molto_bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «resistente a septoria e ruggini»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+  - nome: "Altamira"
+    coltura: frumento_tenero
+    fonti: [er_lista_frumento_2019]
+    sens:
+      - {cosa: "Principali malattie fungine (in generale)", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «poco suscettibile alle principali malattie fungine»; non dice quali; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+  - nome: "Arezzo"
+    coltura: frumento_tenero
+    fonti: [er_lista_frumento_2019]
+    sens:
+      - {cosa: "Ruggine gialla", tipo: malattia, livello: molto_bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «resistente alla ruggine gialla»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+  - nome: "Basmati"
+    coltura: frumento_tenero
+    fonti: [er_lista_frumento_2019]
+    sens:
+      - {cosa: "Principali malattie fungine (in generale)", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «Poco sensibile alle principali malattie fungine»; non dice quali; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+  - nome: "Bellini"
+    coltura: frumento_tenero
+    fonti: [er_lista_frumento_2019]
+    sens:
+      - {cosa: "Oidio (mal bianco)", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «Poco sensibile all'allettamento, all'oidio e alla ruggine bruna»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+      - {cosa: "Ruggine bruna", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «Poco sensibile all'allettamento, all'oidio e alla ruggine bruna»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+      - {cosa: "Allettamento", tipo: altro, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «Poco sensibile all'allettamento, all'oidio e alla ruggine bruna»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+  - nome: "Forblanc"
+    coltura: frumento_tenero
+    fonti: [er_lista_frumento_2019]
+    sens:
+      - {cosa: "Allettamento", tipo: altro, livello: molto_bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «è resistente all’allettamento e poco suscettibile a oidio e ruggini»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+      - {cosa: "Oidio (mal bianco)", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «è resistente all’allettamento e poco suscettibile a oidio e ruggini»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+      - {cosa: "Ruggini (bruna e gialla)", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «è resistente all’allettamento e poco suscettibile a oidio e ruggini»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+  - nome: "Palesio"
+    coltura: frumento_tenero
+    fonti: [er_lista_frumento_2019]
+    sens:
+      - {cosa: "Ruggini (bruna e gialla)", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «poco sensibile alle ruggini»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+  - nome: "PR22R58"
+    coltura: frumento_tenero
+    fonti: [er_lista_frumento_2019]
+    sens:
+      - {cosa: "Oidio (mal bianco)", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «poco suscettibile a oidio e ruggini»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+      - {cosa: "Ruggini (bruna e gialla)", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «poco suscettibile a oidio e ruggini»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+  - nome: "Solehio"
+    coltura: frumento_tenero
+    fonti: [er_lista_frumento_2019]
+    sens:
+      - {cosa: "Principali malattie fungine (in generale)", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «è poco suscettibile alle principali malattie fungine»; non dice quali; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+  - nome: "Addict"
+    coltura: frumento_tenero
+    fonti: [er_lista_frumento_2019]
+    sens:
+      - {cosa: "Allettamento", tipo: altro, livello: molto_bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «ottima resistenza all'allettamento»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+      - {cosa: "Oidio (mal bianco)", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «poco suscettibile a oidio e ruggine bruna»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+      - {cosa: "Ruggine bruna", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «poco suscettibile a oidio e ruggine bruna»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+  - nome: "Artdeco"
+    coltura: frumento_tenero
+    fonti: [er_lista_frumento_2019]
+    sens:
+      - {cosa: "Septoriosi", tipo: malattia, livello: media, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «mediamente sensibile alla septoriosi»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+  - nome: "Artico"
+    coltura: frumento_tenero
+    fonti: [er_lista_frumento_2019]
+    sens:
+      - {cosa: "Principali malattie fungine (in generale)", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «poco suscettibile alle principali malattie»; non dice quali; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+  - nome: "Ethic"
+    coltura: frumento_tenero
+    fonti: [er_lista_frumento_2019]
+    sens:
+      - {cosa: "Allettamento", tipo: altro, livello: molto_bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «resistente all'allettamento»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+      - {cosa: "Oidio (mal bianco)", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «Poco suscettibile a oidio e ruggine bruna»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+      - {cosa: "Ruggine bruna", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «Poco suscettibile a oidio e ruggine bruna»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+  # ---------------------------------------------------------------- GRANO DURO (lista varietale raccomandata dell'Emilia-Romagna, 2019)
+  - nome: "Marco Aurelio"
+    coltura: frumento_duro
+    fonti: [er_lista_frumento_2019]
+    sens:
+      - {cosa: "Principali malattie fungine (in generale)", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «è poco sensibile alle principali malattie fungine»; non dice quali; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+  - nome: "Biensur"
+    coltura: frumento_duro
+    fonti: [er_lista_frumento_2019]
+    sens:
+      - {cosa: "Oidio (mal bianco)", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «poco suscettibile a oidio e ruggine bruna e moderatamente suscettibile alla septoria»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+      - {cosa: "Ruggine bruna", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «poco suscettibile a oidio e ruggine bruna e moderatamente suscettibile alla septoria»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+      - {cosa: "Septoriosi", tipo: malattia, livello: media, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «poco suscettibile a oidio e ruggine bruna e moderatamente suscettibile alla septoria»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+  - nome: "Marakas"
+    coltura: frumento_duro
+    fonti: [er_lista_frumento_2019]
+    sens:
+      - {cosa: "Oidio (mal bianco)", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «poco sensibile all’oidio e alla ruggine gialla»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+      - {cosa: "Ruggine gialla", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «poco sensibile all’oidio e alla ruggine gialla»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+  - nome: "Monastir"
+    coltura: frumento_duro
+    fonti: [er_lista_frumento_2019]
+    sens:
+      - {cosa: "Fusariosi della spiga", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «Poco sensibile a fusariosi e septoria»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+      - {cosa: "Septoriosi", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «Poco sensibile a fusariosi e septoria»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+      - {cosa: "Ruggini (bruna e gialla)", tipo: malattia, livello: molto_bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «resistente a ruggini»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+  - nome: "Odisseo"
+    coltura: frumento_duro
+    fonti: [er_lista_frumento_2019]
+    sens:
+      - {cosa: "Ruggini (bruna e gialla)", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «Ha buona resitenza a ruggine e septoria» (così scritto nella lista); descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+      - {cosa: "Septoriosi", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «Ha buona resitenza a ruggine e septoria» (così scritto nella lista); descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+  - nome: "Serafo Nick"
+    coltura: frumento_duro
+    fonti: [er_lista_frumento_2019]
+    sens:
+      - {cosa: "Fusariosi della spiga", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «Poco sensibile alle fusariosi»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+      - {cosa: "Septoriosi", tipo: malattia, livello: molto_bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «è molto tollerante a septoria e ruggini»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+      - {cosa: "Ruggini (bruna e gialla)", tipo: malattia, livello: molto_bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «è molto tollerante a septoria e ruggini»; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}
+  - nome: "Tirex"
+    coltura: frumento_duro
+    fonti: [er_lista_frumento_2019]
+    sens:
+      - {cosa: "Principali malattie fungine (in generale)", tipo: malattia, livello: bassa, fonti: [er_lista_frumento_2019], nota: "la lista la descrive «risulta poco suscettibile alle principali malattie fungine»; non dice quali; descrizione della lista varietale raccomandata dalla Regione Emilia-Romagna (2019)"}

@@ -208,10 +208,10 @@ def test_filtri_dell_elenco():
         return json.loads(subprocess.run(["node"], input=script, capture_output=True, text=True, check=True).stdout)
 
     tutte = cerca()
-    assert len(tutte) == 557
-    assert len(cerca(ambito="riferimento")) == 187 and len(cerca(ambito="calabria")) == 370
-    assert {i.split("-")[0] for i in cerca(ambito="riferimento")} == {"olivo", "vite", "pero", "melo", "fragola", "patata", "frumento_duro", "limone", "arancio", "clementine"}
-    assert len(cerca(ambito="riferimento", coltura="vite")) == 40 and len(cerca(ambito="riferimento", coltura="frumento_duro")) == 35
+    assert len(tutte) == 681
+    assert len(cerca(ambito="riferimento")) == 311 and len(cerca(ambito="calabria")) == 370
+    assert {i.split("-")[0] for i in cerca(ambito="riferimento")} == {"olivo", "vite", "pero", "melo", "fragola", "patata", "frumento_duro", "limone", "arancio", "clementine", "albicocco", "pesco", "ciliegio", "frumento_tenero"}
+    assert len(cerca(ambito="riferimento", coltura="vite")) == 40 and len(cerca(ambito="riferimento", coltura="frumento_duro")) == 42
     assert "vite-cabernet-sauvignon" in cerca(ambito="riferimento", coltura="vite") and "vite-cabernet-sauvignon" not in cerca(ambito="calabria")
     assert "pero-abate-fetel" in cerca(cerca="maculatura bruna") and "melo-granny-smith" in cerca(cerca="oidio", coltura="melo")
     assert "olivo-frantoio" in cerca(ambito="riferimento", coltura="olivo") and "olivo-frantoio" not in cerca(ambito="calabria")
@@ -232,7 +232,7 @@ def test_filtri_dell_elenco():
 def test_le_cultivar_di_riferimento_dell_olivo_vengono_da_oleadb():
     d = dati()
     rif = [r for r in d["cultivar"] if r["ambito"] == "riferimento" and r["coltura"] == "olivo"]
-    assert len(rif) == 54 and d["conteggi"]["di_riferimento"] == 187
+    assert len(rif) == 54 and d["conteggi"]["di_riferimento"] == 311
     for r in rif:
         assert r["zone"] == [] and r["foto"] == [], r["id"]
         assert any(f.startswith("oleadb_") for f in r["fonti"]), r["id"]
@@ -399,8 +399,9 @@ def test_gli_agrumi_consigliati_dalla_calabria_e_il_mal_secco_della_rassegna():
 
 def test_il_grano_duro_dello_studio_sulla_fusariosi_della_spiga():
     d = dati()
-    grano = [r for r in d["cultivar"] if r["coltura"] == "frumento_duro"]
-    assert len(grano) == 35 and all(r["ambito"] == "riferimento" and r["fonti"] == ["pmc_fhb_2021"] for r in grano)
+    grano = [r for r in d["cultivar"] if r["coltura"] == "frumento_duro" and "pmc_fhb_2021" in r["fonti"]]
+    assert len(grano) == 35 and all(r["ambito"] == "riferimento" for r in grano)
+    assert all(r["fonti"] == ["pmc_fhb_2021"] for r in grano if r["nome"] != "Dylan"), "solo Dylan ha anche la lista dell'Emilia-Romagna"
     assert "CC BY 4.0" in d["fonti"]["pmc_fhb_2021"]["titolo"] and d["fonti"]["pmc_fhb_2021"]["url"] == "https://doi.org/10.3390/plants10010068"
     liv = {r["nome"]: r["sens"][0]["livello"] for r in grano}
     assert {n for n, l in liv.items() if l == "molto_alta"} == {"Plinio", "Summa", "Arcangelo", "Daunia", "Italo", "Meridiano", "Nibbio", "Saadi", "Ulisse", "Vettore"}
@@ -410,10 +411,10 @@ def test_il_grano_duro_dello_studio_sulla_fusariosi_della_spiga():
     assert "46,9%" in note["Plinio"] and "6,1%" in note["Duprì"] and "a Reggio Calabria nel 2019-20 6,9%" in note["Duprì"]
     assert sum(1 for n in note.values() if "Reggio Calabria" in n) == 16
     for n in ("Saragolla", "Simeto", "Virgilio", "Dylan"):
-        ss = [s for r in grano if r["nome"] == n for s in r["sens"]]
+        ss = [s for r in grano if r["nome"] == n for s in r["sens"] if s["fonti"] == ["pmc_fhb_2021"]]
         assert len(ss) == 2 and all(s["discordante"] for s in ss) and "tolerant to moderately tolerant" in ss[1]["nota"], f"{n}: l'articolo la descrive in due modi e lo si dice"
         assert ss[1]["livello"] == "bassa"
-    assert len([r for r in grano if len(r["sens"]) == 2]) == 4
+    assert len([r for r in grano if len([s for s in r["sens"] if s["fonti"] == ["pmc_fhb_2021"]]) == 2]) == 4
     assert "Gamenya" in note["Plinio"] and "Sumai 3" in note["Plinio"], "si dice con che cosa è confrontato l'indice"
     assert "very susceptible" in note["Plinio"] and "Vettore" in grano[-2]["nome"] + grano[-1]["nome"] + " Vettore"
     vet = next(r for r in grano if r["nome"] == "Vettore")["sens"][0]
@@ -422,8 +423,9 @@ def test_il_grano_duro_dello_studio_sulla_fusariosi_della_spiga():
 
 def test_le_colture_nuove_hanno_il_giudizio_sul_riconoscimento():
     d = dati()
-    assert "Cereali" in d["gruppi"]
-    for k, nome in (("fragola", "Fragola"), ("frumento_duro", "Grano duro")):
+    assert "Cereali" in d["gruppi"] and "Frutta" in d["gruppi"]
+    for k, nome in (("fragola", "Fragola"), ("frumento_duro", "Grano duro"), ("albicocco", "Albicocco"), ("pesco", "Pesco e nettarine"),
+                    ("ciliegio", "Ciliegio"), ("frumento_tenero", "Grano tenero")):
         c = d["colture"][k]
         assert c["nome"] == nome and c["fattibilita"] == "bassa" and "Giudizio mio, non misurato" in c["riconoscere"] and c["serve"], k
         assert c["n"] == sum(1 for r in d["cultivar"] if r["coltura"] == k)
@@ -439,3 +441,60 @@ def test_le_cultivar_di_riferimento_sono_una_mia_scelta_e_lo_dicono():
     assert "cultivar di riferimento, non legata a una zona della Calabria" in js
     y = (ROOT / "configs" / "cultivar_riferimento.yaml").read_text(encoding="utf-8")
     assert "La scelta delle cultivar è mia" in y
+
+
+def _voci(nome, coltura, cosa):
+    return [s for r in dati()["cultivar"] if r["nome"] == nome and r["coltura"] == coltura for s in r["sens"] if s["cosa"].startswith(cosa)]
+
+
+def test_sharka_di_albicocco_e_pesco_dalle_tabelle_della_regione_emilia_romagna():
+    d = dati()
+    sharka = [(r, s) for r in d["cultivar"] if r["coltura"] in ("albicocco", "pesco") for s in r["sens"] if s["cosa"].startswith("Sharka")]
+    assert len(sharka) == 86 and not [1 for r, s in sharka if s["livello"] == "molto_bassa"], "tollerante non vuol dire resistente: le piante tolleranti si infettano lo stesso"
+    assert all(s["fonti"] and set(s["fonti"]) <= {"er_sharka_2014", "er_sharka_2011"} and s["nota"] for r, s in sharka), "ogni voce ha la sua tabella e la sua nota"
+    for nome in ("Pieve", "Farclo", "Incomparabile de Malissard"):
+        assert [s["livello"] for s in _voci(nome, "albicocco", "Sharka")] == ["molto_alta"], nome
+    for nome in ("Goldrich", "Bora", "Petra"):
+        assert [s["livello"] for s in _voci(nome, "albicocco", "Sharka")] == ["bassa"], nome
+    # due tabelle che non concordano: due voci, segnate come discordanti
+    for coltura, nome, a, b in (("albicocco", "Big Red", "media", "bassa"), ("pesco", "Royal Lee", "alta", "bassa")):
+        ss = _voci(nome, coltura, "Sharka")
+        assert sorted(s["livello"] for s in ss) == sorted([a, b]) and all(s.get("discordante") for s in ss), nome
+        assert {tuple(s["fonti"]) for s in ss} == {("er_sharka_2014",), ("er_sharka_2011",)}
+    assert {r["nome"] for r, s in sharka if s.get("discordante")} == {"Big Red", "Royal Lee"}
+    ghiaccio = _voci("Ghiaccio", "pesco", "Sharka")
+    assert len(ghiaccio) == 1 and ghiaccio[0]["livello"] == "bassa" and set(ghiaccio[0]["fonti"]) == {"er_sharka_2014", "er_sharka_2011"}
+    ufo = _voci("UFO 3", "pesco", "Sharka")
+    assert len(ufo) == 1 and ufo[0]["livello"] == "bassa" and "2011" in ufo[0]["nota"]
+    assert "CC BY" not in d["fonti"]["er_sharka_2014"]["titolo"] and d["fonti"]["er_sharka_2014"]["url"].startswith("https://agricoltura.regione.emilia-romagna.it/")
+
+
+def test_monilia_del_pesco_e_cancro_batterico_del_ciliegio():
+    d = dati()
+    assert [s["livello"] for s in _voci("Andross", "pesco", "Sharka")] == ["alta"], "la stessa cultivar ha sharka e monilia nello stesso blocco"
+    assert [s["livello"] for s in _voci("Andross", "pesco", "Monilia")] == ["bassa"]
+    monilia = {r["nome"]: s["livello"] for r in d["cultivar"] if r["coltura"] == "pesco" for s in r["sens"] if s["cosa"].startswith("Monilia")}
+    assert monilia == {"Andross": "bassa", "Baby Gold 9": "bassa", "Tebana": "media", "Miraflores": "media",
+                       "Crown Princess": "alta", "Big Top": "alta", "Calante": "alta", "Calanda Tardío": "alta"}
+    assert "CC BY" in d["fonti"]["pmc_monilia_pesco_2020"]["titolo"] and "Spagna" in " ".join(s["nota"] for s in _voci("Andross", "pesco", "Monilia"))
+    ciliegie = {r["nome"]: s["livello"] for r in d["cultivar"] if r["coltura"] == "ciliegio" for s in r["sens"] if s["cosa"].startswith("Cancro batterico")}
+    assert ciliegie == {"Bing": "alta", "Santina": "bassa", "Merton Glory": "bassa", "Colney": "bassa",
+                        "Sweetheart": "alta", "Penny": "alta", "Van": "molto_alta", "Roundel": "molto_alta"}
+    assert "NIAB East Malling" in _voci("Van", "ciliegio", "Cancro batterico")[0]["nota"]
+    assert "confronto" in _voci("Bing", "ciliegio", "Cancro batterico")[0]["nota"], "Bing e Santina sono un confronto tra due, non una classifica"
+    assert all(r["ambito"] == "riferimento" for r in d["cultivar"] if r["coltura"] in ("frumento_tenero", "ciliegio") and r["sens"] and r["fonti"][0].startswith(("pmc_", "er_")))
+
+
+def test_la_lista_varietale_del_grano_dell_emilia_romagna():
+    d = dati()
+    lista = "er_lista_frumento_2019"
+    assert d["colture"]["frumento_tenero"]["n"] == 19 and all(lista in r["fonti"] for r in d["cultivar"] if r["coltura"] == "frumento_tenero")
+    nuovi = sorted(r["nome"] for r in d["cultivar"] if r["coltura"] == "frumento_duro" and lista in r["fonti"] and "pmc_fhb_2021" not in r["fonti"])
+    assert nuovi == ["Biensur", "Marakas", "Marco Aurelio", "Monastir", "Odisseo", "Serafo Nick", "Tirex"]
+    dylan = [s for s in _voci("Dylan", "frumento_duro", "") if s["fonti"] == [lista]]
+    assert sorted(s["cosa"] for s in dylan) == ["Bianconatura", "Ruggine bruna", "Septoriosi"]
+    assert {s["cosa"]: s["livello"] for s in dylan} == {"Bianconatura": "media", "Ruggine bruna": "bassa", "Septoriosi": "bassa"}
+    assert all("(così scritto nella lista)" in s["nota"] for s in _voci("Odisseo", "frumento_duro", "")), "il testo della lista ha un errore di battitura e lo si dice"
+    generiche = [s for r in d["cultivar"] if r["coltura"] in ("frumento_tenero", "frumento_duro") for s in r["sens"] if "non dice quali" in s["nota"]]
+    assert len(generiche) == 6 and all(s["livello"] in ("bassa", "media", "molto_bassa") for s in generiche)
+    assert "2019" in d["fonti"][lista]["titolo"]
