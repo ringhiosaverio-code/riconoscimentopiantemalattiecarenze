@@ -285,7 +285,7 @@ def cmd_scarica(a):
                         sys.exit(f"{p['id']}: la foto {pid} non è tra le candidate: rifai `cerca` e `scegli`")
                     voci.append({"posto": p["id"], "pid": pid, "oid": f["oid"], "u": f["u"], "img": nome_foto(f["oid"], pid),
                                  "e": p["etichetta"], "g": p.get("gruppo", ""), "m": f["mese"], "l": f["luogo"],
-                                 "c": f["credit"], "lic": f["lic"]})
+                                 "c": f["credit"], "lic": f["lic"], **({"n": p["nome"]} if p.get("nome") else {})})
             for v in voci:
                 dst = DST / v["img"]
                 if not dst.exists():

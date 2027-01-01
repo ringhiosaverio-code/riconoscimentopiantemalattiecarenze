@@ -1,8 +1,9 @@
 # Parti comuni delle video-lezioni (scripts/lezioni.py): versione, avvertenza, gruppi dell'elenco e glossario.
 # Le lezioni stanno nei file per gruppo: configs/lezioni_piante.yaml, lezioni_malattie.yaml, lezioni_insetti.yaml,
-# lezioni_prodotti.yaml, lezioni_rame.yaml, lezioni_principi.yaml, lezioni_nutrienti.yaml, lezioni_calabria.yaml. I collegamenti con i corsi e con i prodotti sono in configs/lezioni_collegamenti.yaml.
+# lezioni_prodotti.yaml, lezioni_rame.yaml, lezioni_principi.yaml, lezioni_nutrienti.yaml, lezioni_calabria.yaml,
+# lezioni_leguminose.yaml, lezioni_foraggere.yaml. I collegamenti con i corsi e con i prodotti sono in configs/lezioni_collegamenti.yaml.
 
-versione: "2026-12-27"
+versione: "2027-01-01"
 
 avvertenza: >-
   Schemi semplificati per capire. Dosi, epoche, intervalli di sicurezza, colture e limiti di impiego dei prodotti sono
@@ -16,6 +17,12 @@ gruppi:
   - id: piante
     titolo: "Le piante e le colture"
     breve: "Com'è fatta una pianta, come passa l'anno ogni coltura e come si legge una foglia: cosa guardare e quando."
+  - id: leguminose
+    titolo: "Le leguminose: da granella e da foraggio"
+    breve: "Come usano l'azoto dell'aria e, una per una, le leguminose da fieno, da pascolo e da granella: semina, taglio, usi e rischi per gli animali."
+  - id: foraggere
+    titolo: "Prati, erbai e pascoli per gli animali"
+    breve: "Loiessa, festuche, cereali, mais, sorgo e altre foraggere; fieno e insilato; gonfiore, nitrati, muffe ed erbe velenose."
   - id: malattie
     titolo: "Le malattie delle piante"
     breve: "Funghi, peronospore, batteri e virus: come nascono, come si diffondono e come si riconoscono, una alla volta."
@@ -109,3 +116,23 @@ parole:
   fisiopatia: "danno che non è causato da un microbo o da un insetto ma dalla pianta stessa, per clima, nutrizione o squilibri"
   zona delimitata: "area in cui, per un organismo nocivo da quarantena, la legge impone misure speciali (controlli, divieti, eradicazione)"
   attract and kill: "esca con attrattivo e insetticida: l'insetto arriva, tocca o mangia e muore, senza trattare tutta la chioma"
+  # parole di prati, erbai e allevamento
+  foraggio: "erba, fieno o altra pianta che si dà da mangiare agli animali"
+  erbaio: "coltura da foraggio di breve durata, di solito una stagione"
+  miscuglio: "semi di piante diverse seminati insieme"
+  sfalcio: "il taglio dell'erba"
+  ricaccio: "l'erba che ricresce dopo il taglio o il pascolo"
+  sovescio: "coltura interrata nel terreno per arricchirlo"
+  granella: "i semi raccolti per essere usati"
+  fittone: "radice principale grossa che scende dritta in profondità"
+  noduli: "piccole palline sulle radici delle leguminose, dove stanno i rizobi"
+  rizobi: "batteri utili che nei noduli trasformano l'azoto dell'aria"
+  rumine: "la prima grande parte dello stomaco di mucche, pecore e capre, dove i microbi fanno fermentare l'erba"
+  meteorismo: "il gonfiore da gas nel rumine che l'animale non riesce a eruttare"
+  insilato: "foraggio verde conservato chiuso, senza aria, che fermenta e diventa acido"
+  maturazione cerosa: "il chicco si schiaccia con l'unghia ed è pastoso, come cera"
+  panello: "quello che resta dei semi dopo aver spremuto l'olio"
+  durrina: "sostanza del sorgo che nell'animale può liberare cianuro"
+  alcaloidi: "sostanze di difesa delle piante, spesso amare e velenose"
+  tannini: "sostanze delle piante che legano le proteine"
+  micotossine: "veleni prodotti da alcune muffe"

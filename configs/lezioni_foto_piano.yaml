@@ -9,6 +9,7 @@
 #   qualita   research (default: identificazione confermata dalla comunità) | any (per i sintomi, che non sono organismi)
 #   gruppo    titoletto sotto cui la foto compare nella galleria (la fase della coltura)
 #   etichetta cosa mostra la foto (scritta dopo averla vista)
+#   nome      nome breve per la domanda «di che cosa si tratta?» (senza mettere un titoletto sopra la foto)
 # Le fasi della coltura hanno i nomi dei corsi dell'app («L'anno nell'oliveto», «nell'agrumeto», «nell'orto»).
 # Per quello che le foto dicono: solo osservazioni verificate dalla comunità di iNaturalist e viste a una a una.
 
@@ -299,3 +300,264 @@ tripidi:
       nota: "Si vedono meglio battendo un fiore su un foglio chiaro e con la lente."
       posti:
         - {id: tri_fiore, taxon: Frankliniella occidentalis, qualita: "needs_id,research", cerca: flower, etichetta: "Tripide dentro un fiore"}
+
+  # ------------------------------------------------------------- leguminose, prati ed erbai
+
+leg_azoto:
+  gallerie:
+    - id: piante
+      titolo: "Leguminose e radici"
+      tipo: esempi
+      posti:
+        - {id: az_noduli, nome: Noduli radicali, taxon: Rhizobium, etichetta: Noduli sulle radici di una leguminosa, qualita: any}
+        - {id: az_fava, nome: Fava, taxon: Vicia faba, etichetta: Fava in fiore, feno: fiore}
+
+leg_medica:
+  gallerie:
+    - id: piante
+      titolo: "La medica in campo"
+      tipo: esempi
+      posti:
+        - {id: med_fiore, nome: Erba medica, taxon: Medicago sativa, etichetta: Erba medica in fiore, feno: fiore}
+        - {id: med_frutto, nome: Erba medica, taxon: Medicago sativa, etichetta: Baccelli a spirale della medica, feno: frutto}
+        - {id: med_fitonomo, nome: Fitonomo, taxon: Hypera postica, etichetta: 'Fitonomo, un insetto della medica'}
+
+leg_sulla:
+  gallerie:
+    - id: piante
+      titolo: "La sulla"
+      tipo: esempi
+      posti:
+        - {id: sul_fiore, taxon: Sulla coronaria, etichetta: Sulla in fiore, feno: fiore}
+        - {id: sul_frutto, taxon: Sulla coronaria, etichetta: Un sulleto in fiore, feno: frutto}
+
+leg_trifogli_annuali:
+  gallerie:
+    - id: piante
+      titolo: "I tre trifogli annuali"
+      tipo: esempi
+      posti:
+        - {id: tri_aless, nome: Trifoglio alessandrino, taxon: Trifolium alexandrinum, etichetta: Trifoglio alessandrino, qualita: any}
+        - {id: tri_incar, nome: Trifoglio incarnato, taxon: Trifolium incarnatum, etichetta: Trifoglio incarnato in fiore, feno: fiore}
+        - {id: tri_sott, nome: Trifoglio sotterraneo, taxon: Trifolium subterraneum, etichetta: Trifoglio sotterraneo}
+
+leg_trifogli_prato:
+  gallerie:
+    - id: piante
+      titolo: "Violetto e ladino"
+      tipo: esempi
+      posti:
+        - {id: tri_viol, taxon: Trifolium pratense, etichetta: Trifoglio violetto in fiore, feno: fiore}
+        - {id: tri_lad, taxon: Trifolium repens, etichetta: Trifoglio bianco (ladino) in fiore, feno: fiore}
+
+leg_lupinella_ginestrino:
+  gallerie:
+    - id: piante
+      titolo: "Lupinella e ginestrino"
+      tipo: esempi
+      posti:
+        - {id: lup_fiore, taxon: Onobrychis viciifolia, etichetta: Lupinella in fiore, feno: fiore}
+        - {id: gin_fiore, taxon: Lotus corniculatus, etichetta: Ginestrino in fiore, feno: fiore}
+        - {id: gin_frutto, taxon: Lotus corniculatus, etichetta: Baccelli del ginestrino, feno: frutto}
+
+leg_vecce:
+  gallerie:
+    - id: piante
+      titolo: "Le vecce"
+      tipo: esempi
+      posti:
+        - {id: vec_com, taxon: Vicia sativa, etichetta: Veccia comune in fiore, feno: fiore}
+        - {id: vec_vil, taxon: Vicia villosa, etichetta: Veccia villosa in fiore, feno: fiore}
+
+leg_fava:
+  gallerie:
+    - id: piante
+      titolo: "La fava"
+      tipo: esempi
+      posti:
+        - {id: fav_fiore, taxon: Vicia faba, etichetta: Fiori della fava, feno: fiore}
+        - {id: fav_frutto, taxon: Vicia faba, etichetta: Baccelli di fava, feno: frutto}
+        - {id: fav_orob, taxon: Orobanche crenata, etichetta: 'Orobanche, la parassita della fava'}
+
+leg_pisello:
+  gallerie:
+    - id: piante
+      titolo: "Il pisello"
+      tipo: esempi
+      posti:
+        - {id: pis_fiore, taxon: Pisum sativum, etichetta: Pisello in fiore, feno: fiore}
+        - {id: pis_frutto, taxon: Pisum sativum, etichetta: Baccelli di pisello, feno: frutto}
+        - {id: pis_tonchio, taxon: Bruchus pisorum, etichetta: Tonchio del pisello}
+
+leg_cece:
+  gallerie:
+    - id: piante
+      titolo: "Il cece"
+      tipo: esempi
+      posti:
+        - {id: cec_pianta, taxon: Cicer arietinum, etichetta: Pianta di cece, qualita: any}
+        - {id: cec_frutto, taxon: Cicer arietinum, etichetta: Baccelli di cece, qualita: any, feno: frutto}
+
+leg_lenticchia:
+  gallerie:
+    - id: piante
+      titolo: "La lenticchia"
+      tipo: esempi
+      posti:
+        - {id: len_pianta, taxon: Vicia lens, etichetta: Pianta di lenticchia, qualita: any}
+        - {id: len_fiore, taxon: Vicia lens, etichetta: Lenticchia in fiore, qualita: any}
+
+leg_fagiolo:
+  gallerie:
+    - id: piante
+      titolo: "Il fagiolo"
+      tipo: esempi
+      posti:
+        - {id: fag_fiore, taxon: Phaseolus vulgaris, etichetta: Fagiolo in fiore, qualita: any, feno: fiore}
+        - {id: fag_frutto, taxon: Phaseolus vulgaris, etichetta: Baccelli di fagiolo, qualita: any, feno: frutto}
+
+leg_lupino:
+  gallerie:
+    - id: piante
+      titolo: "I lupini"
+      tipo: esempi
+      posti:
+        - {id: lpn_bianco, taxon: Lupinus albus, etichetta: Lupino bianco, feno: fiore}
+        - {id: lpn_giallo, taxon: Lupinus luteus, etichetta: Lupino giallo, feno: fiore}
+        - {id: lpn_frutto, taxon: Lupinus albus, etichetta: Baccelli del lupino bianco, qualita: any, feno: frutto}
+
+leg_soia:
+  gallerie:
+    - id: piante
+      titolo: "La soia"
+      tipo: esempi
+      posti:
+        - {id: soi_pianta, taxon: Glycine max, etichetta: Pianta di soia, qualita: any}
+        - {id: soi_frutto, taxon: Glycine max, etichetta: Baccelli di soia, qualita: any, feno: frutto}
+
+leg_minori:
+  gallerie:
+    - id: piante
+      titolo: "Le quattro"
+      tipo: esempi
+      posti:
+        - {id: min_cicer, nome: Cicerchia, taxon: Lathyrus sativus, etichetta: Cicerchia in fiore, qualita: any}
+        - {id: min_arac, nome: Arachide, taxon: Arachis hypogaea, etichetta: Arachide, qualita: any}
+        - {id: min_fieno, nome: Fieno greco, taxon: Trigonella foenum-graecum, etichetta: Fieno greco, qualita: any}
+        - {id: min_carr, nome: Carrubo, taxon: Ceratonia siliqua, etichetta: Carrube sull'albero, feno: frutto}
+
+leg_nemici:
+  gallerie:
+    - id: nemici
+      titolo: "I nemici dal vivo"
+      tipo: esempi
+      posti:
+        - {id: nem_orob, nome: Orobanche, taxon: Orobanche crenata, etichetta: Orobanche fiorita nel campo, feno: fiore}
+        - {id: nem_cusc, nome: Cuscuta, taxon: Cuscuta campestris, etichetta: Cuscuta che avvolge le piante}
+        - {id: nem_tonchio, nome: Tonchio, taxon: Bruchus rufimanus, etichetta: Tonchio della fava}
+        - {id: nem_afide, nome: Afidi, taxon: Aphis craccivora, etichetta: Afide nero delle leguminose}
+
+for_loiessa:
+  gallerie:
+    - id: piante
+      titolo: "I due loietti"
+      tipo: esempi
+      posti:
+        - {id: loi_ital, taxon: Lolium multiflorum, etichetta: Loiessa (loietto italico) in spiga}
+        - {id: loi_ingl, taxon: Lolium perenne, etichetta: Loietto inglese in spiga, feno: fiore}
+
+for_graminacee:
+  gallerie:
+    - id: piante
+      titolo: "Le graminacee da prato"
+      tipo: esempi
+      posti:
+        - {id: gra_arund, nome: Festuca arundinacea, taxon: Lolium arundinaceum, etichetta: Festuca arundinacea}
+        - {id: gra_prat, nome: Festuca dei prati, taxon: Lolium pratense, etichetta: Festuca dei prati}
+        - {id: gra_mazz, nome: Erba mazzolina, taxon: Dactylis glomerata, etichetta: Erba mazzolina}
+        - {id: gra_coda, nome: Coda di topo, taxon: Phleum pratense, etichetta: Coda di topo}
+        - {id: gra_gram, nome: Gramigna, taxon: Cynodon dactylon, etichetta: Gramigna}
+
+for_cereali:
+  gallerie:
+    - id: piante
+      titolo: "I cereali"
+      tipo: esempi
+      posti:
+        - {id: cer_avena, nome: Avena, taxon: Avena sativa, etichetta: Avena, qualita: any}
+        - {id: cer_orzo, nome: Orzo, taxon: Hordeum vulgare, etichetta: Orzo, qualita: any}
+        - {id: cer_tritic, nome: Triticale, taxon: Triticosecale, etichetta: Triticale, qualita: any}
+        - {id: cer_segale, nome: Segale, taxon: Secale cereale, etichetta: Segale}
+        - {id: cer_clav, nome: Segale cornuta, taxon: Claviceps purpurea, etichetta: 'Segale cornuta: gli sclerozi scuri sulla spiga'}
+
+for_mais:
+  gallerie:
+    - id: piante
+      titolo: "Il mais"
+      tipo: esempi
+      posti:
+        - {id: mais_pianta, taxon: Zea mays, etichetta: Mais in campo, qualita: any}
+        - {id: mais_spiga, taxon: Zea mays, etichetta: Spiga di mais, qualita: any, feno: frutto}
+
+for_sorgo:
+  gallerie:
+    - id: piante
+      titolo: "Sorgo, miglio e panìco"
+      tipo: esempi
+      posti:
+        - {id: sor_colt, nome: Sorgo, taxon: Sorghum bicolor, etichetta: Sorgo in campo, qualita: any}
+        - {id: sor_selv, nome: Sorgo selvatico, taxon: Sorghum halepense, etichetta: Sorgo selvatico (Sorghum halepense), feno: fiore}
+        - {id: sor_miglio, nome: Miglio, taxon: Panicum miliaceum, etichetta: Miglio}
+        - {id: sor_panico, nome: Panìco, taxon: Setaria italica, etichetta: Panìco, qualita: any}
+
+for_altri:
+  gallerie:
+    - id: piante
+      titolo: "Le altre foraggere"
+      tipo: esempi
+      posti:
+        - {id: alt_colza, nome: Colza, taxon: Brassica napus, etichetta: Colza in fiore, feno: fiore}
+        - {id: alt_cavolo, nome: Cavolo, taxon: Brassica oleracea, etichetta: 'Cavolo, pianta giovane', qualita: any}
+        - {id: alt_bietola, nome: Bietola, taxon: Beta vulgaris, etichetta: 'Bietola selvatica: stessa specie di quella coltivata', qualita: any}
+        - {id: alt_cicoria, nome: Cicoria, taxon: Cichorium intybus, etichetta: Cicoria in fiore, feno: fiore}
+
+for_muffe:
+  gallerie:
+    - id: muffe
+      titolo: "Muffe dal vivo"
+      tipo: esempi
+      posti:
+        - {id: muf_asp, taxon: Aspergillus flavus, etichetta: 'Muffa Aspergillus: sulla spiga e da vicino', qualita: any}
+        - {id: muf_asp2, taxon: Aspergillus, etichetta: Muffa Aspergillus, qualita: any, cerca: maize}
+
+for_velenose:
+  gallerie:
+    - id: velenose
+      titolo: "Riconoscerle dal vivo"
+      tipo: esempi
+      posti:
+        - {id: vel_ferula, nome: Ferula, taxon: Ferula communis, etichetta: Ferula in fiore, feno: fiore}
+        - {id: vel_ferula_f, nome: Ferula, taxon: Ferula communis, etichetta: 'Ferula: le foglie prima della fioritura', mesi: [12, 1, 2, 3]}
+        - {id: vel_colch, nome: Colchico, taxon: Colchicum autumnale, etichetta: 'Colchico: i fiori d''autunno', mesi: [9, 10]}
+        - {id: vel_colch_f, nome: Colchico, taxon: Colchicum autumnale, etichetta: 'Colchico: le foglie di primavera', mesi: [4, 5]}
+        - {id: vel_cicuta, nome: Cicuta, taxon: Conium maculatum, etichetta: 'Cicuta: la pianta in fiore'}
+        - {id: vel_cicuta_f, nome: Cicuta, taxon: Conium maculatum, etichetta: 'Cicuta: le foglie'}
+        - {id: vel_senecio, nome: Senecio, taxon: Jacobaea vulgaris, etichetta: Senecio in fiore, feno: fiore}
+        - {id: vel_oleandro, nome: Oleandro, taxon: Nerium oleander, etichetta: Oleandro, feno: fiore}
+        - {id: vel_felce, nome: Felce aquilina, taxon: Pteridium aquilinum, etichetta: Felce aquilina}
+
+for_prati:
+  gallerie:
+    - {da: leg_trifogli_annuali/piante, titolo: "Erbai di trifoglio"}
+    - {da: for_loiessa/piante, titolo: "I loietti"}
+    - {da: leg_medica/piante, titolo: "Un prato di medica"}
+
+for_conserva:
+  gallerie:
+    - {da: leg_medica/piante, titolo: "Erba da fieno: la medica"}
+    - {da: for_mais/piante, titolo: "Mais da insilare"}
+
+for_rischi:
+  gallerie:
+    - {da: leg_trifogli_prato/piante, titolo: "Erbe che gonfiano"}
+    - {da: for_sorgo/piante, titolo: "Sorgo: attenzione alla durrina"}

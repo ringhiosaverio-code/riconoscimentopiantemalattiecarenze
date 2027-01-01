@@ -1,0 +1,641 @@
+# Video-lezioni sulle leguminose, da granella e da foraggio (disegni in app/lezioni_disegni_foraggi.js).
+# Regola di questo gruppo: ogni numero (dosi di seme, epoche, rese, temperature, percentuali) viene da una pagina o da un
+# articolo citato nelle «fonti» e compare nei «numeri_fonti» della lezione, con la frase da cui è preso.
+lezioni:
+  # ----------------------------------------------------------------------------------------------- l'azoto
+  - id: leg_azoto
+    gruppo: leguminose
+    scena: leg_azoto
+    titolo: "Leguminose e azoto: i noduli delle radici"
+    breve: "Cosa hanno in comune fava, cece, trifogli ed erba medica, come usano l'azoto dell'aria e cosa resta nel terreno per la coltura che segue."
+    chiavi: [leguminose, legumi, azoto, noduli, rizobio, rizobi, fissazione, azotofissazione, inoculo, sovescio, rotazione, fertilità, radici, leghemoglobina, precessione]
+    schede: []
+    passi:
+      - {titolo: "Una grande famiglia", testo: "Fava, pisello, cece, lenticchia, lupino, soia, erba medica, sulla, trifogli e veccia sono tutte leguminose. Molte danno granella ricca di proteine (il lupino oltre il 35%, la soia circa il 40%) oppure foraggio per gli animali."}
+      - {titolo: "I noduli: la casa dei batteri", testo: "Sulle radici le leguminose formano dei noduli dove vivono batteri chiamati rizobi. La pianta riconosce i segnali dei batteri (i fattori Nod), li lascia entrare con un filamento di infezione e fa crescere il nodulo intorno a loro."}
+      - {titolo: "Dentro il nodulo sono rosa", testo: "I batteri prendono l'azoto dell'aria e lo trasformano in azoto che la pianta usa. Serve poco ossigeno: la leghemoglobina, che colora i noduli di rosso-rosa, tiene basso l'ossigeno. In cambio la pianta nutre i batteri con i suoi zuccheri."}
+      - {titolo: "Quanto azoto si fissa", testo: "Le medie mondiali raccolte in una rassegna sono circa 130 kg di azoto per ettaro per il lupino e 148 per la fava. Per il trifoglio sotterraneo agraria.org indica da 100 a 200 kg/ha all'anno. Terreno, acqua e annata cambiano molto il risultato."}
+      - {titolo: "Cosa resta per chi viene dopo", testo: "Dopo un erbaio annuale di leguminose o dopo l'erba medica, il primo cereale recupera circa il 17-25% dell'azoto della leguminosa, il secondo solo l'1-4%. La leguminosa aiuta, ma non sostituisce da sola la concimazione."}
+      - {titolo: "In pratica", testo: "Dove quella leguminosa non è mai stata coltivata i rizobi adatti possono mancare: si inocula il seme (agraria.org lo indica per la sulla). Nelle prove analizzate la fava ha sempre lasciato un bilancio di azoto positivo, la soia solo nel 17-20% dei casi."}
+    semplice:
+      - "Sulle radici delle leguminose ci sono piccoli noduli con batteri che prendono l'azoto dall'aria."
+      - "Una parte di quell'azoto resta nel terreno e aiuta la coltura che viene dopo."
+    ricorda:
+      - "Un nodulo che lavora è rosa o rosso dentro."
+      - "Il primo cereale dopo un erbaio di leguminose recupera circa il 17-25% del loro azoto, il secondo l'1-4%."
+      - "Terreno nuovo per quella leguminosa: controllare l'inoculo del rizobio."
+    attenzione:
+      - "I chili di azoto sono medie di prove fatte in ambienti diversi: nel tuo campo possono essere molto di più o di meno."
+      - "Il piano di concimazione resta quello dell'azienda e, dove serve, del Disciplinare."
+    verifica:
+      - domanda: "Dove vivono i batteri che prendono l'azoto dall'aria?"
+        opzioni: ["Nei noduli sulle radici", "Dentro le foglie", "Nei semi secchi"]
+        giusta: 0
+        perche: "I rizobi stanno nei noduli delle radici, dove la leghemoglobina tiene basso l'ossigeno."
+      - domanda: "In un terreno dove quella leguminosa non c'è mai stata, cosa può mancare?"
+        opzioni: ["I rizobi adatti: si inocula il seme", "Le api impollinatrici", "L'azoto nell'aria"]
+        giusta: 0
+        perche: "L'azoto nell'aria c'è sempre: possono mancare i batteri giusti, per questo per la sulla si indica l'inoculo."
+      - domanda: "Dopo un erbaio di leguminose, quanto del loro azoto recupera il primo cereale?"
+        opzioni: ["Circa il 17-25%", "Tutto", "Niente"]
+        giusta: 0
+        perche: "Il primo cereale ne recupera circa il 17-25%, il secondo solo l'1-4%."
+    fonti:
+      - {titolo: "Ladha e altri, 2022: fissazione biologica dell'azoto nei sistemi con cereali (Field Crops Research, accesso aperto)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9133800/"}
+      - {titolo: "Signorelli e altri, 2020: l'ossido nitrico nella fissazione dell'azoto delle leguminose (Frontiers in Plant Science)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7286274/"}
+      - {titolo: "Agraria.org, Trifoglio sotterraneo (azoto fissato)", url: "https://www.agraria.org/coltivazionierbacee/trifogliosotterraneo.htm"}
+      - {titolo: "Agraria.org, Sulla (rizobio e inoculo)", url: "https://www.agraria.org/coltivazionierbacee/sulla.htm"}
+      - {titolo: "Agraria.org, Lupino (proteine della granella)", url: "https://www.agraria.org/coltivazionierbacee/lupino.htm"}
+      - {titolo: "Agraria.org, Soia (proteine della granella)", url: "https://www.agraria.org/coltivazionierbacee/soia.htm"}
+    numeri_fonti:
+      - "Agraria lupino: granella con proteine oltre il 35%; agraria soia: proteine 40%"
+      - "PMC9133800: medie mondiali lupino 130 kg N ha-1, fava 148 kg N ha-1"
+      - "Agraria trifoglio sotterraneo: fissazione 100-200 kg/ha/anno di azoto"
+      - "PMC9133800: primo cereale dopo leguminosa da foraggio annuale o medica 17%-25% dell'azoto, secondo 1%-4%; nel disegno 1° e 2° cereale e N2 = azoto dell'aria"
+      - "PMC9133800: fava, tutti i raccolti con bilancio positivo; soia, bilancio positivo solo nel 17-20% delle prove"
+
+  # ----------------------------------------------------------------------------------------------- erba medica
+  - id: leg_medica
+    gruppo: leguminose
+    scena: leg_medica
+    titolo: "Erba medica: semina, tagli e meteorismo"
+    breve: "Il prato di leguminosa più coltivato: quanto dura, quando si semina e si taglia, come si usa e perché al pascolo va con prudenza."
+    chiavi: [erba medica, medica, Medicago sativa, erbaio, prato, foraggio, fieno, pascolo, meteorismo, sfalcio, taglio, cuscuta, fitonomo, apion]
+    schede: []
+    passi:
+      - {titolo: "Com'è e quanto dura", testo: "È una leguminosa poliennale con radice a fittone. In ambienti adatti dura 10-15 anni, in coltura di solito 3-4. Vuole terreni di medio impasto o argillosi ben strutturati; resiste molto alla siccità, teme i ristagni e non tollera l'acidità."}
+      - {titolo: "Quando e quanto seminare", testo: "Si semina a fine inverno (febbraio-marzo) senza irrigazione, quando il terreno è a 5-6 °C, oppure a fine estate con 1-2 irrigazioni di aiuto. La dose non supera i 15-20 kg/ha di seme."}
+      - {titolo: "Quando si taglia", testo: "Si taglia a fioritura iniziata da qualche giorno. Il numero dei tagli dipende dall'acqua: 2 in clima arido, 4-5 in irriguo o in ambienti freschi; nelle oasi subtropicali anche 10-12."}
+      - {titolo: "Come si usa", testo: "Dà fieno ed erba verde; l'insilato è poco diffuso; il pascolo va fatto con prudenza. Il seme è una produzione in più, circa 200-300 kg/ha."}
+      - {titolo: "Attenzione al meteorismo", testo: "L'erba giovane e fresca può gonfiare il rumine dei ruminanti, anche in modo mortale: il gas resta chiuso nella schiuma e l'animale non riesce a espellerlo. Per questo la medica si pascola con prudenza."}
+      - {titolo: "I nemici della medica", testo: "Tra gli insetti: apion, fitonomo e la cecidomia dei fiori. Tra i funghi: la maculatura (Pseudopeziza), l'antracnosi, la rizoctonia, la fusariosi e la verticilliosi. Fra le piante parassite c'è la cuscuta."}
+    semplice:
+      - "La medica resta in campo qualche anno, ha radici profonde e regge la siccità."
+      - "Si taglia quando comincia a fiorire; al pascolo, attenzione al gonfiore degli animali."
+    ricorda:
+      - "Semina: febbraio-marzo, oppure fine estate con irrigazione; non oltre 15-20 kg/ha."
+      - "Taglio a inizio fioritura: 2 tagli all'asciutto, 4-5 con acqua."
+      - "Erba giovane di medica al pascolo: rischio di meteorismo."
+    attenzione:
+      - "Epoche e dosi vengono dalla scheda di agraria.org: sono indicative e cambiano con zona, varietà e annata."
+      - "Un animale gonfio sul fianco sinistro, agitato o che respira male è un'urgenza: chiamare subito il veterinario."
+    verifica:
+      - domanda: "Quando si taglia di solito l'erba medica?"
+        opzioni: ["A fioritura iniziata da qualche giorno", "Quando i semi sono maturi", "Appena nata"]
+        giusta: 0
+        perche: "Si taglia a inizio fioritura, quando produzione e qualità sono buone insieme."
+      - domanda: "Perché il pascolo di medica giovane è rischioso?"
+        opzioni: ["Può far gonfiare il rumine (meteorismo)", "Contiene troppo poco azoto", "È sempre secca"]
+        giusta: 0
+        perche: "Il gas resta intrappolato in una schiuma stabile che l'animale non riesce a espellere."
+    fonti:
+      - {titolo: "Agraria.org, Erba medica", url: "https://www.agraria.org/coltivazionierbacee/erbamedica.htm"}
+      - {titolo: "Azad e altri, 2019: bovini gonfi e non gonfi al pascolo di medica (Scientific Reports, accesso aperto)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6414552/"}
+      - {titolo: "Underwood e altri: biologia e malattie dei ruminanti (il gonfiore si vede sul fianco sinistro)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7149867/"}
+    numeri_fonti:
+      - "Agraria erba medica: dura 10-15 anni in ambienti adatti, in coltura di norma 3-4 anni"
+      - "Agraria erba medica: semina a fine inverno (febbraio-marzo) a 5-6 °C, o fine estate con 1-2 irrigazioni; non oltre 15-20 kg/ha"
+      - "Agraria erba medica: 2 tagli in clima arido, 4-5 in irriguo o fresco, fino a 10-12 nelle oasi subtropicali; seme 200-300 kg/ha"
+
+  # ----------------------------------------------------------------------------------------------- sulla
+  - id: leg_sulla
+    gruppo: leguminose
+    scena: leg_sulla
+    titolo: "Sulla: il foraggio delle argille del Sud"
+    breve: "Radice potente, regge il secco e le argille difficili: come si semina, quando si taglia e perché gonfia poco."
+    chiavi: [sulla, Sulla coronaria, Hedysarum coronarium, argille, calanchi, foraggio, fieno, pascolo, insilato, Sud, tannini, rizobio, inoculo]
+    schede: []
+    passi:
+      - {titolo: "Radici per le argille difficili", testo: "La sulla ha un fittone robusto, efficace sulle argille calcaree o sodiche e sui calanchi. Resiste bene alla siccità ma non al freddo: muore a 6-8 °C sotto zero."}
+      - {titolo: "La semina", testo: "La semina tradizionale è in autunno con 80-100 kg/ha di seme vestito, o in primavera con 20-25 kg/ha di seme nudo. Oggi si semina a fine estate con seme nudo sulle stoppie di frumento. Su terreno nuovo serve l'inoculo del suo rizobio."}
+      - {titolo: "Primo taglio e ricacci", testo: "Il primo taglio si fa in aprile-maggio; i ricacci sono modesti e si possono pascolare. Al secondo anno si fa un taglio e poi si pascola."}
+      - {titolo: "Fieno, insilato, pascolo", testo: "Si usa come fieno, insilato o pascolo. Il fieno è difficile da fare perché l'erba è grossolana: le produzioni medie sono 4-5 tonnellate di fieno per ettaro."}
+      - {titolo: "Tannini: un aiuto per gli animali", testo: "La sulla contiene una quantità moderata di tannini condensati: è un foraggio che aiuta contro il meteorismo e contro i vermi dell'intestino. In agnelli al pascolo sulla ha rafforzato le difese contro i vermi dello stomaco."}
+    semplice:
+      - "La sulla cresce dove altre fanno fatica: argille pesanti e secche, ma senza gelo forte."
+      - "Dà fieno o pascolo e, grazie ai tannini, gonfia meno gli animali."
+    ricorda:
+      - "Primo taglio in aprile-maggio, poi ricacci da pascolare."
+      - "Semina moderna: fine estate, seme nudo su stoppie di frumento."
+      - "Terreno dove non c'è mai stata: inoculare il seme."
+    attenzione:
+      - "Dosi di seme diverse per seme vestito e seme nudo: controllare cosa si sta seminando."
+      - "Gonfia poco non vuol dire mai: l'animale va sempre sorvegliato quando cambia foraggio."
+    verifica:
+      - domanda: "Che cosa non sopporta la sulla?"
+        opzioni: ["Il freddo intenso", "La siccità", "Le argille calcaree"]
+        giusta: 0
+        perche: "Muore a 6-8 °C sotto zero; regge invece siccità e argille difficili."
+      - domanda: "In un terreno dove non è mai stata coltivata, cosa si fa?"
+        opzioni: ["Si inocula il seme con il suo rizobio", "Si raddoppia l'azoto", "Si semina solo in estate"]
+        giusta: 0
+        perche: "La sulla ha bisogno del suo rizobio specifico per formare i noduli."
+    fonti:
+      - {titolo: "Agraria.org, Sulla", url: "https://www.agraria.org/coltivazionierbacee/sulla.htm"}
+      - {titolo: "Rossi e altri, 2023: la sulla e la siccità nelle prime fasi (Plants, accesso aperto)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10574800/"}
+    numeri_fonti:
+      - "Agraria sulla: muore a 6-8 °C sotto zero"
+      - "Agraria sulla: autunno 80-100 kg/ha di seme vestito, primavera 20-25 kg/ha di seme nudo"
+      - "Agraria sulla: primo taglio aprile-maggio; al secondo anno un taglio poi pascolo (2° anno)"
+      - "Agraria sulla: fieno, medie di 4-5 t/ha"
+
+  # ----------------------------------------------------------------------------------------------- trifogli annuali
+  - id: leg_trifogli_annuali
+    gruppo: leguminose
+    scena: leg_trifogli_annuali
+    titolo: "Trifogli annuali: alessandrino, incarnato, sotterraneo"
+    breve: "I tre trifogli che durano un anno: quale vuole caldo, quale regge il freddo e quale si risemina da solo al pascolo."
+    chiavi: [trifoglio, trifogli, alessandrino, incarnato, sotterraneo, Trifolium alexandrinum, Trifolium incarnatum, Trifolium subterraneum, erbaio, pascolo, Miskawi, autoriseminante]
+    schede: []
+    passi:
+      - {titolo: "Tre trifogli che durano un anno", testo: "Alessandrino, incarnato e sotterraneo vivono un anno, ma sono diversi: il primo vuole caldo, il secondo regge bene il freddo, il terzo si risemina da solo e si pascola."}
+      - {titolo: "Alessandrino: caldo e ricacci", testo: "Non sopporta il gelo (sotto 0 °C) ma regge fino a 40 °C, su terreni neutri o alcalini. Al Sud fa il ciclo autunno-primavera. I tagli cambiano con il tipo: Fahl 1, Saidi 2-3, Kadrawi 2-3, Miskawi 3-4, il più diffuso in Italia."}
+      - {titolo: "Incarnato: resiste al freddo", testo: "Si semina ai primi di ottobre con 25-35 kg/ha o più, a file di 18-20 cm, più spesso insieme a loiessa o cereali. Dà un buon erbaio, 25-30 tonnellate per ettaro di verde, e al Sud pascolo d'inverno."}
+      - {titolo: "Sotterraneo: si risemina da solo", testo: "Interra i semi e ricompare in autunno. Ama i terreni acidi e il clima mediterraneo con estati secche e inverni miti. In Italia occupa circa 15000 ettari, l'80% in Sardegna. Si semina in autunno a spaglio con 25-35 kg/ha."}
+      - {titolo: "Al pascolo, senza danni", testo: "Il sotterraneo si pascola in modo continuo e deciso, meglio con le pecore, ma non prima di 3-4 settimane dal riattecchimento d'autunno. Le varietà ricche di formononetina possono ridurre la fertilità degli animali."}
+    semplice:
+      - "Alessandrino per il caldo, incarnato per il freddo, sotterraneo per il pascolo che si rinnova da solo."
+    ricorda:
+      - "Alessandrino: il tipo Miskawi dà 3-4 tagli ed è il più usato in Italia."
+      - "Incarnato tagliato tardi: i peli del calice possono disturbare gli animali."
+      - "Sotterraneo: terreni acidi, pascolo dopo 3-4 settimane dalla rinascita d'autunno."
+    attenzione:
+      - "Dosi ed epoche vengono dalle schede di agraria.org: sono indicative."
+      - "Per il sotterraneo l'azoto è sconsigliato; il fosforo si dà, secondo agraria.org, con 40-60 kg/ha di anidride fosforica."
+    verifica:
+      - domanda: "Quale trifoglio si risemina da solo e si pascola?"
+        opzioni: ["Il sotterraneo", "L'alessandrino", "L'incarnato"]
+        giusta: 0
+        perche: "Il trifoglio sotterraneo interra i semi e ricompare in autunno: è fatto per il pascolo."
+      - domanda: "Quale non sopporta temperature sotto zero?"
+        opzioni: ["L'alessandrino", "L'incarnato", "Il sotterraneo nei nostri inverni miti"]
+        giusta: 0
+        perche: "L'alessandrino non tollera temperature sotto 0 °C, mentre regge fino a 40 °C."
+      - domanda: "Cosa può succedere se l'incarnato è tagliato troppo tardi?"
+        opzioni: ["I peli del calice possono dare disturbi agli animali", "Diventa velenoso per le api", "Non fa più seme"]
+        giusta: 0
+        perche: "I peli ispidi del calice, se il taglio è tardivo, possono disturbare gli animali."
+    fonti:
+      - {titolo: "Agraria.org, Trifoglio alessandrino", url: "https://www.agraria.org/coltivazionierbacee/trifoglioalessandrino.htm"}
+      - {titolo: "Agraria.org, Trifoglio incarnato", url: "https://www.agraria.org/coltivazionierbacee/trifoglioincarnato.htm"}
+      - {titolo: "Agraria.org, Trifoglio sotterraneo", url: "https://www.agraria.org/coltivazionierbacee/trifogliosotterraneo.htm"}
+    numeri_fonti:
+      - "Agraria alessandrino: non tollera sotto 0 °C, resiste fino a 40 °C; tagli Fahl 1, Saidi 2-3, Kadrawi 2-3, Miskawi 3-4"
+      - "Agraria incarnato: semina ai primi di ottobre con 25-35 o più kg/ha, file 18-20 cm; erbaio 25-30 t/ha di verde"
+      - "Agraria sotterraneo: circa 15.000 ha in Italia (15000), 80% in Sardegna; semina autunnale a spaglio 25-35 kg/ha; pascolo dopo 3-4 settimane; P2O5 40-60 kg/ha"
+
+  # ----------------------------------------------------------------------------------------------- violetto e ladino
+  - id: leg_trifogli_prato
+    gruppo: leguminose
+    scena: leg_trifogli_prato
+    titolo: "Trifoglio violetto e ladino: i trifogli da prato"
+    breve: "Due trifogli che durano più anni: il violetto per prati di 2 anni al Sud, il ladino dove c'è acqua."
+    chiavi: [trifoglio violetto, trifoglio pratense, trifoglio bianco, ladino, ladinaio, Trifolium pratense, Trifolium repens, prato, fieno, irrigazione, bulatura]
+    schede: []
+    passi:
+      - {titolo: "Due trifogli da prato", testo: "Il violetto (pratense) e il bianco (di cui il ladino è la forma più grande) restano in campo più anni. Il primo si falcia, il secondo vuole molta acqua e dà tanti tagli."}
+      - {titolo: "Violetto: com'è e cosa vuole", testo: "Nel Sud Europa dura 2 anni, al Nord 4-5. Vuole terreni di medio impasto freschi, pH meglio tra 6 e 7. Regge il freddo più della medica, non i climi caldi e secchi. Torna sullo stesso campo dopo almeno 5 anni."}
+      - {titolo: "Violetto: semina e sfalci", testo: "Si semina di solito in febbraio-marzo con 30-35 kg/ha. Nel secondo anno dà due sfalci (metà maggio e fine giugno), a volte un terzo piccolo, tagliando a inizio fioritura: 5-6 tonnellate di fieno per ettaro con il 17-18% di proteine."}
+      - {titolo: "Ladino: acqua prima di tutto", testo: "Il ladinaio dura in genere 4 anni. Vuole climi temperato-umidi e terreni leggeri e ben provvisti di calce, con irrigazione indispensabile. Si semina in primavera nel frumento con 5-6 kg/ha di seme."}
+      - {titolo: "Ladino: tanti tagli", testo: "Dà 4-6 tagli l'anno e 10-12 tonnellate per ettaro di fieno, con punte di 12-15, con il 18-19% di proteine. Si usa anche al pascolo nei prati-pascoli."}
+    semplice:
+      - "Violetto per un prato di breve durata, ladino per i prati irrigui con tanti tagli."
+    ricorda:
+      - "Violetto: al Sud dura 2 anni; sfalci a metà maggio e fine giugno."
+      - "Ladino: senza acqua non produce; fino a 4-6 tagli."
+    attenzione:
+      - "Anche i trifogli giovani al pascolo possono gonfiare i ruminanti: entrare con prudenza."
+      - "Il primo anno del violetto si pascolano solo le stoppie, con prudenza."
+    verifica:
+      - domanda: "Di che cosa ha assolutamente bisogno il ladino?"
+        opzioni: ["Acqua: l'irrigazione", "Terreni secchi e acidi", "Molto caldo senza pioggia"]
+        giusta: 0
+        perche: "Per agraria.org l'irrigazione del ladinaio è assolutamente necessaria."
+      - domanda: "Quanto dura di solito il trifoglio violetto nel Sud Europa?"
+        opzioni: ["2 anni", "10 anni", "Un solo mese"]
+        giusta: 0
+        perche: "Al Sud dura 2 anni, al Nord 4-5."
+    fonti:
+      - {titolo: "Agraria.org, Trifoglio pratense", url: "https://www.agraria.org/coltivazionierbacee/trifogliopratense.htm"}
+      - {titolo: "Agraria.org, Trifoglio bianco e ladino", url: "https://www.agraria.org/coltivazionierbacee/trifogliobianco.htm"}
+    numeri_fonti:
+      - "Agraria trifoglio pratense: 2 anni nel Sud Europa, 4-5 nel Nord; pH 5-7,5, ottimo 6-7; rotazione di almeno 5 anni; semina febbraio-marzo 30-35 kg/ha"
+      - "Agraria trifoglio pratense: nel 2° anno due sfalci (metà maggio e fine giugno), talora un terzo; fieno 5-6 t/ha, protidi 17-18%"
+      - "Agraria trifoglio bianco: ladinaio 4 anni; semina in bulatura 5-6 kg/ha; 4-6 tagli; fieno 10-12 t/ha con punte 12-15; protidi 18-19%"
+
+  # ----------------------------------------------------------------------------------------------- lupinella e ginestrino
+  - id: leg_lupinella_ginestrino
+    gruppo: leguminose
+    scena: leg_lupinella_ginestrino
+    titolo: "Lupinella e ginestrino: foraggi che non gonfiano"
+    breve: "Due leguminose per terreni difficili, con i tannini che proteggono dal meteorismo: semina, tagli e usi."
+    chiavi: [lupinella, ginestrino, Onobrychis viciifolia, Lotus corniculatus, foraggio, fieno, pascolo, miscuglio, tannini, meteorismo, terreni magri, HCN]
+    schede: []
+    passi:
+      - {titolo: "Per i terreni difficili", testo: "La lupinella e il ginestrino sono leguminose da foraggio adatte dove la medica fa fatica. Tutte e due hanno un vantaggio per i ruminanti: non danno (o danno poco) meteorismo."}
+      - {titolo: "Lupinella: terreni magri", testo: "La lupinella si adatta a terreni magri, sciolti, calcarei e sassosi e resiste bene a freddo e siccità. In coltura resta 2-3 anni."}
+      - {titolo: "Lupinella: semina e raccolta", testo: "Al Sud si semina in autunno con 120 kg/ha di seme vestito, al Centro a marzo con 60 kg/ha di seme nudo. Si fa fieno all'inizio della fioritura; quasi tutto il raccolto viene dal primo taglio: 4-5 tonnellate di fieno per ettaro."}
+      - {titolo: "Ginestrino: perenne e adattabile", testo: "Il ginestrino è perenne (in prato puro 2-4 anni), regge sia l'umido sia il secco, con pH ottimale circa 6,5. Si semina con 12-15 kg/ha su terreno nudo, 15-20 in un cereale."}
+      - {titolo: "Ginestrino: tagli e usi", testo: "Il primo anno dà 1-2 tagli, poi 3-4: circa 6-7 tonnellate di sostanza secca per ettaro in montagna e 10-11 in pianura irrigua. Si affiena, si insila, si pascola e sta bene nei miscugli."}
+      - {titolo: "Contro il gonfiore, con i limiti", testo: "Aggiungere lupinella alla medica, al 10-12% della razione sulla sostanza secca, riduce il meteorismo ma non lo azzera: in una prova, con medica e lupinella, solo 5 manzi su 11 non si sono gonfiati; sulla sola medica si sono gonfiati 11 su 12."}
+    semplice:
+      - "Lupinella per terreni magri e secchi, ginestrino per situazioni varie; entrambi gonfiano poco."
+    ricorda:
+      - "Lupinella: quasi tutta la produzione nel primo taglio."
+      - "Ginestrino: non dà meteorismo; alcune piante possono liberare acido cianidrico, ma non sono noti avvelenamenti."
+    attenzione:
+      - "Con la medica, la lupinella riduce il rischio ma non lo toglie: sorvegliare gli animali."
+    verifica:
+      - domanda: "Perché la lupinella aiuta contro il meteorismo?"
+        opzioni: ["Ha tannini condensati che frenano la schiuma nel rumine", "Contiene antibiotici", "È fatta solo di acqua"]
+        giusta: 0
+        perche: "I tannini condensati legano le proteine e impediscono la schiuma che intrappola il gas."
+      - domanda: "Quando si taglia la lupinella da fieno?"
+        opzioni: ["All'inizio della fioritura", "Dopo la maturazione del seme", "In pieno inverno"]
+        giusta: 0
+        perche: "Il fieno si taglia all'inizio della fioritura; il ricaccio è scarso."
+    fonti:
+      - {titolo: "Agraria.org, Lupinella", url: "https://www.agraria.org/coltivazionierbacee/lupinella.htm"}
+      - {titolo: "Agraria.org, Ginestrino", url: "https://www.agraria.org/coltivazionierbacee/ginestrino.htm"}
+      - {titolo: "Azad e altri, 2019: bovini gonfi e non gonfi al pascolo di medica (Scientific Reports, accesso aperto)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6414552/"}
+    numeri_fonti:
+      - "Agraria lupinella: 2-3 anni; Sud autunno 120 kg/ha di seme vestito, Centro marzo 60 kg/ha di seme nudo; fieno 4-5 t/ha"
+      - "Agraria ginestrino: prato in purezza 2-4 anni; pH circa 6,5; 12-15 kg/ha su terreno nudo, 15-20 bulato"
+      - "Agraria ginestrino: 1° anno 1 o 2 tagli (1-2), poi 3-4 sfalci; 6-7 t/ha di s.s. in montagna, 10-11 in pianura irrigua; 2-3 t/ha di s.s. per taglio"
+      - "PMC6414552: lupinella al 10-12% della sostanza secca riduce l'incidenza; tabella 1: con medica e lupinella 5 manzi su 11 senza gonfiore, sulla sola medica 11 su 12 gonfi"
+
+  # ----------------------------------------------------------------------------------------------- vecce
+  - id: leg_vecce
+    gruppo: leguminose
+    scena: leg_vecce
+    titolo: "Vecce: erbai insieme alle graminacee"
+    breve: "Veccia comune e veccia villosa: dove crescono, perché si seminano con avena o loiessa e cosa lasciano nel terreno."
+    chiavi: [veccia, vecce, Vicia sativa, Vicia villosa, erbaio, consociazione, avena, loiessa, fieno, azoto]
+    schede: []
+    passi:
+      - {titolo: "La veccia comune", testo: "La veccia comune (Vicia sativa) è adatta soprattutto al Sud d'Italia; al Nord può morire per le basse temperature."}
+      - {titolo: "La veccia villosa", testo: "La veccia villosa (Vicia villosa) resiste di più al freddo, cresce più distesa a terra e si adatta sia ai terreni sabbiosi sia a quelli argillosi."}
+      - {titolo: "Insieme alle graminacee", testo: "La veccia si semina spesso in miscuglio con graminacee come loiessa o avena: si ottiene un erbaio di buona qualità che si può affienare."}
+      - {titolo: "Cosa lascia nel terreno", testo: "È una leguminosa: dopo un erbaio annuale di leguminose il primo cereale recupera circa il 17-25% del loro azoto. È un buon motivo per metterla prima di un cereale."}
+    semplice:
+      - "La veccia cresce bene insieme ad avena e loiessa: fieno più ricco e terreno aiutato."
+    ricorda:
+      - "Veccia comune per il Sud, villosa dove fa più freddo."
+    attenzione:
+      - "Le schede consultate non danno dosi di semina per le vecce: chiederle al fornitore del seme o al tecnico."
+    verifica:
+      - domanda: "Quale veccia resiste di più al freddo?"
+        opzioni: ["La veccia villosa", "La veccia comune", "Sono uguali"]
+        giusta: 0
+        perche: "La villosa è più resistente al freddo e ha portamento prostrato."
+      - domanda: "Con chi si semina spesso la veccia per l'erbaio?"
+        opzioni: ["Con loiessa o avena", "Con la soia", "Da sola sempre, per legge"]
+        giusta: 0
+        perche: "In consociazione con graminacee dà un foraggio di buona qualità che si può affienare."
+    fonti:
+      - {titolo: "Agraria.org, Foraggere minori (veccia comune e villosa)", url: "https://www.agraria.org/coltivazionierbacee/foraggereminori.htm"}
+      - {titolo: "Ladha e altri, 2022: azoto lasciato dalle leguminose ai cereali (Field Crops Research)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9133800/"}
+    numeri_fonti:
+      - "PMC9133800: primo cereale dopo leguminosa da foraggio annuale 17%-25% dell'azoto"
+
+  # ----------------------------------------------------------------------------------------------- fava
+  - id: leg_fava
+    gruppo: leguminose
+    scena: leg_fava
+    titolo: "Fava, favetta e favino"
+    breve: "Tre tipi della stessa specie per orto, granella, erbaio e sovescio: semina, freddo e caldo, raccolta e nemici."
+    chiavi: [fava, favetta, favino, Vicia faba, erbaio, sovescio, granella, concentrati, orobanche, afide nero, tonchio, ruggine, antracnosi]
+    schede: []
+    passi:
+      - {titolo: "Tre tipi, usi diversi", testo: "La fava grossa si coltiva per baccelli e semi; il favino serve per erbai, sovesci e mangimi; la favetta è una via di mezzo. Amano terreni pesanti, argillosi, con pH subalcalino."}
+      - {titolo: "Quando e quanta seminarne", testo: "Al Centro si semina in ottobre-novembre, al Sud nella seconda decade di novembre; in primavera il prima possibile. Piante per metro quadro: 12-15 per la fava grossa, 25-35 per la favetta, 40-60 per il favino."}
+      - {titolo: "Freddo e caldo", testo: "Nelle prime fasi una gelata a -6 °C è fatale (il favino resiste fino a -15 °C). Con più di 25 °C in fioritura i fiori cadono e i baccelli diminuiscono."}
+      - {titolo: "La raccolta", testo: "I semi secchi si raccolgono a pianta secca, in media 2-3 tonnellate per ettaro; i semi freschi per l'industria rendono bene 5-6 tonnellate. I baccelli da orto si colgono a mano."}
+      - {titolo: "I nemici", testo: "Afide nero, tonchio, antracnosi, ruggine, virus del mosaico e l'orobanche, una pianta parassita delle radici. Contro l'orobanche aiuta seminare circa 3 settimane più tardi e non tornare spesso con la fava nello stesso campo."}
+    semplice:
+      - "Stessa pianta, tre taglie: fava grossa da mangiare, favino per animali e sovescio."
+    ricorda:
+      - "Al Sud si semina nella seconda decade di novembre."
+      - "Gelo nelle prime fasi e caldo in fioritura fanno i danni maggiori."
+      - "Orobanche: semina più tardi e rotazioni lunghe."
+    attenzione:
+      - "Chi ha il favismo (carenza dell'enzima G6PD) non deve mangiare fave: può avere una crisi dei globuli rossi. Per i dubbi decide il medico."
+    verifica:
+      - domanda: "Quale tipo si usa di più per erbai e sovescio?"
+        opzioni: ["Il favino", "La fava grossa", "Nessuno"]
+        giusta: 0
+        perche: "Agraria.org indica il favino per erbai, sovesci e concentrati."
+      - domanda: "Cosa succede se in fioritura fa oltre 25 °C?"
+        opzioni: ["I fiori cadono (colatura)", "La pianta fa più baccelli", "Non cambia nulla"]
+        giusta: 0
+        perche: "Il caldo in fioritura provoca la colatura dei fiori."
+    fonti:
+      - {titolo: "Agraria.org, Fava", url: "https://www.agraria.org/coltivazionierbacee/fava.htm"}
+      - {titolo: "Chachalis e altri, 2025: l'orobanche nelle colture mediterranee (BioTech, accesso aperto)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12190798/"}
+      - {titolo: "Favismo: segni clinici alle diverse età, 2023 (accesso aperto)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9864644/"}
+    numeri_fonti:
+      - "PMC9864644: il favismo è una malattia emolitica da fave in chi ha carenza di glucosio-6-fosfato deidrogenasi (G6PD)"
+      - "Agraria fava: Centro ottobre-novembre, Sud seconda decade di novembre; 12-15, 25-35, 40-60 piante/m2"
+      - "Agraria fava: gelate di -6 °C fatali nelle prime fasi (favino fino a -15 °C); oltre 25 °C in fioritura colatura"
+      - "Agraria fava: semi secchi 2-3 t/ha; semi freschi industria 5-6 t/ha"
+      - "PMC12190798: ritardare la semina di circa 3 settimane riduce l'infestazione"
+
+  # ----------------------------------------------------------------------------------------------- pisello
+  - id: leg_pisello
+    gruppo: leguminose
+    scena: leg_pisello
+    titolo: "Pisello: granella, industria ed erbaio"
+    breve: "Una leguminosa da clima fresco: semina, terreno, raccolta per granella o per l'industria e malattie da controllare."
+    chiavi: [pisello, Pisum sativum, proteico, granella, erbaio, industria, afidi, peronospora, antracnosi, tonchio, rotazione]
+    schede: []
+    passi:
+      - {titolo: "Ama il fresco", testo: "Il pisello è microtermo: teme caldo, siccità e ristagni. Vuole terreni sciolti e caldi, pH 6,5-7,5. Allo stadio di 4-5 foglie tollera il freddo fino a -8 °C."}
+      - {titolo: "La semina", testo: "Al Centro-Nord si semina in febbraio, appena il terreno raggiunge 5-6 °C; con varietà resistenti anche in autunno (ottobre al Nord, novembre al Centro-Sud). Si usano da 150 a oltre 250 kg/ha di seme, profondità 50-70 mm."}
+      - {titolo: "La raccolta", testo: "La granella secca si raccoglie con la mietitrebbia e rende 3,5-4 tonnellate per ettaro; i semi freschi per l'industria si colgono a 110 gradi tenderometrici, con rese di 4-4,5 tonnellate."}
+      - {titolo: "Usi e rotazione", testo: "La granella serve per l'alimentazione umana e degli animali, l'industria la mette in scatola o la surgela, e la pianta può fare erbaio. Lo stesso campo va lasciato senza pisello per almeno 4-5 anni."}
+      - {titolo: "I nemici", testo: "Peronospora, antracnosi e fusariosi; afidi verde e nero, che portano anche virus; il tonchio del seme. Rotazione, seme sano e controlli sono le prime difese."}
+    semplice:
+      - "Il pisello vuole fresco e terreno che non trattiene l'acqua."
+    ricorda:
+      - "Semina primaverile quando il terreno è a 5-6 °C; autunnale con varietà resistenti."
+      - "Rotazione di almeno 4-5 anni."
+    attenzione:
+      - "La resistenza al freddo dipende dallo stadio: a 4-5 foglie è la migliore indicata."
+    verifica:
+      - domanda: "Quale terreno preferisce il pisello?"
+        opzioni: ["Sciolto, senza ristagni, pH 6,5-7,5", "Pesante e allagato", "Molto salino"]
+        giusta: 0
+        perche: "Il pisello teme i ristagni e vuole terreni sciolti con pH 6,5-7,5."
+      - domanda: "Ogni quanto può tornare il pisello sullo stesso campo?"
+        opzioni: ["Dopo almeno 4-5 anni", "Ogni anno", "Dopo un mese"]
+        giusta: 0
+        perche: "Agraria.org indica una rotazione di almeno 4-5 anni."
+    fonti:
+      - {titolo: "Agraria.org, Pisello", url: "https://www.agraria.org/coltivazionierbacee/pisello.htm"}
+    numeri_fonti:
+      - "Agraria pisello: terreni pH 6,5-7,5; freddo fino a -8 °C solo a 4-5 foglie"
+      - "Agraria pisello: Centro-Nord febbraio a 5-6 °C; autunnale ottobre al Nord, novembre al Centro-Sud; 150-250 kg/ha e oltre; profondità 50-70 mm; file 0,18-0,25 m (18-25 cm)"
+      - "Agraria pisello: granella secca 3,5-4 t/ha; industria a 110 gradi tenderometrici, 4-4,5 t/ha; rotazione di almeno 4-5 anni"
+
+  # ----------------------------------------------------------------------------------------------- cece
+  - id: leg_cece
+    gruppo: leguminose
+    scena: leg_cece
+    titolo: "Cece: il legume che regge il secco"
+    breve: "Poco esigente d'acqua ma sensibile alla rabbia: quando seminarlo, come si raccoglie e da cosa difenderlo."
+    chiavi: [cece, ceci, Cicer arietinum, granella, rabbia, antracnosi, Ascochyta, Helicoverpa, minatrice, tonchio, orobanche, siccità]
+    schede: []
+    passi:
+      - {titolo: "Resiste al secco", testo: "Il cece è adatto ai climi semiaridi: resiste alla siccità ma non all'umidità. Preferisce terreni di medio impasto o leggeri e profondi e tollera poco la salinità."}
+      - {titolo: "Quando si semina", testo: "Nel Mediterraneo a fine inverno (marzo); le varietà resistenti al freddo permettono ottobre-novembre al Centro-Sud. Si usano 100-180 kg/ha di seme (tipo Tabuli), a file distanti 35-40 cm."}
+      - {titolo: "La raccolta", testo: "Tradizionalmente le piante si estirpano a mano, si seccano in mazzetti e si sgranano, tra luglio e agosto. Una buona coltura supera le 3 tonnellate per ettaro; con la semina autunnale circa 4. La paglia è poco gradita agli animali."}
+      - {titolo: "La rabbia e le altre malattie", testo: "La malattia più grave è la rabbia o antracnosi (Ascochyta rabiei). Ci sono poi la ruggine e gli avvizzimenti dovuti a funghi del terreno come Fusarium e Verticillium."}
+      - {titolo: "Insetti e piante parassite", testo: "La nottua Helicoverpa armigera buca i baccelli, la minatrice Liriomyza scava le foglie, il tonchio attacca i semi in magazzino; in campo può esserci anche l'orobanche."}
+    semplice:
+      - "Il cece vuole terreno sano e poca acqua in eccesso: la rabbia è il pericolo più grande."
+    ricorda:
+      - "Semina a marzo, o in autunno al Centro-Sud con varietà resistenti al freddo."
+      - "Ascochyta: controllare le macchie sulle foglie, sui fusti e sui baccelli, soprattutto con piogge."
+    attenzione:
+      - "Per le malattie contano soprattutto seme sano e rotazione; per i trattamenti valgono etichetta e Disciplinare."
+    verifica:
+      - domanda: "Qual è la malattia più grave del cece?"
+        opzioni: ["La rabbia (Ascochyta rabiei)", "La fumaggine", "Il mal bianco dell'olivo"]
+        giusta: 0
+        perche: "La rabbia o antracnosi da Ascochyta rabiei è la più grave."
+      - domanda: "Con che clima il cece va in difficoltà?"
+        opzioni: ["Con molta umidità", "Con la siccità", "Con il caldo secco"]
+        giusta: 0
+        perche: "Resiste alla siccità, non all'umidità."
+    fonti:
+      - {titolo: "Agraria.org, Cece", url: "https://www.agraria.org/coltivazionierbacee/cece.htm"}
+    numeri_fonti:
+      - "Agraria cece: marzo; ottobre-novembre al Centro-Sud; 100-180 kg/ha (Tabuli); file 0,35-0,40 m (35-40 cm)"
+      - "Agraria cece: raccolta luglio-agosto; oltre 3 t/ha, circa 4 con semina autunnale"
+
+  # ----------------------------------------------------------------------------------------------- lenticchia
+  - id: leg_lenticchia
+    gruppo: leguminose
+    scena: leg_lenticchia
+    titolo: "Lenticchia: poca acqua e paglia buona"
+    breve: "Per terreni e climi difficili: semina, dosi, raccolta e perché le sue paglie piacciono agli animali."
+    chiavi: [lenticchia, lenticchie, Lens culinaris, Lens esculenta, granella, paglia, semiarido, sitona, Etiella, tonchio, orobanche]
+    schede: []
+    passi:
+      - {titolo: "Per il clima asciutto", testo: "La lenticchia ama il clima semiarido temperato, con 250-350 mm di pioggia, e terreni di fertilità media o bassa. Non va bene su terreni molto fertili, umidi, salini o calcarei."}
+      - {titolo: "La semina", testo: "Nelle zone basse si semina in novembre, in altura in marzo-aprile: 300-400 semi germinabili per metro quadro, file di 15-25 cm. Servono 60-80 kg/ha di seme piccolo o 120-160 di seme grosso."}
+      - {titolo: "La raccolta", testo: "Le piante si tagliano o si estirpano, si seccano in campo e poi si sgranano. Una buona produzione è di 1,5-2 tonnellate per ettaro di semi."}
+      - {titolo: "Semi per noi, paglia per loro", testo: "La granella è un alimento per le persone; le paglie che restano dopo la sgranatura sono molto apprezzate come foraggio per gli animali."}
+      - {titolo: "I nemici", testo: "Marciumi delle radici, ruggine, sitona e afidi; la farfallina Etiella che attacca i legumi; i tonchi nel seme; l'orobanche, meno grave che sulla fava."}
+    semplice:
+      - "Poca acqua, terreni poveri ma sani: la lenticchia si accontenta, e la paglia è un buon foraggio."
+    ricorda:
+      - "Semina in novembre in basso, marzo-aprile in altura."
+      - "Fosforo: circa 30 kg/ha di anidride fosforica."
+    attenzione:
+      - "Terreni troppo ricchi o umidi fanno crescere male la coltura."
+    verifica:
+      - domanda: "Di cosa è fatto il foraggio che resta dopo la lenticchia?"
+        opzioni: ["Le paglie, molto apprezzate", "I semi marci", "Non resta niente di utile"]
+        giusta: 0
+        perche: "I residui pagliosi sono molto apprezzati come foraggio."
+      - domanda: "Quale terreno non va bene per la lenticchia?"
+        opzioni: ["Molto fertile e umido", "Di fertilità bassa", "Di fertilità media"]
+        giusta: 0
+        perche: "È poco adatta ai terreni molto fertili, umidi, salini o calcarei."
+    fonti:
+      - {titolo: "Agraria.org, Lenticchia", url: "https://www.agraria.org/coltivazionierbacee/lenticchia.htm"}
+    numeri_fonti:
+      - "Agraria lenticchia: 250-350 mm di pioggia; novembre in basso, marzo-aprile in altura; 300-400 semi germinabili/m2; file 0,15-0,25 m (15-25 cm)"
+      - "Agraria lenticchia: 60-80 kg/ha seme piccolo, 120-160 kg/ha seme grosso; 30 kg/ha di P2O5; produzione 1,5-2 t/ha"
+
+  # ----------------------------------------------------------------------------------------------- fagiolo
+  - id: leg_fagiolo
+    gruppo: leguminose
+    scena: leg_fagiolo
+    titolo: "Fagiolo: granella e fagiolini"
+    breve: "Una leguminosa dell'estate, sensibile a freddo, secco e sale: semina, raccolta, malattie e insetti."
+    chiavi: [fagiolo, fagiolini, Phaseolus vulgaris, granella, baccelli, antracnosi, ruggine, batteriosi, mosaico, afidi, ragnetto rosso, tonchio]
+    schede: []
+    passi:
+      - {titolo: "Terreno fresco e acqua", testo: "Il fagiolo vuole terreno sciolto, fresco, fertile e non troppo calcareo. Muore a 1-2 °C, teme siccità, crosta del terreno e salinità: di solito serve l'irrigazione."}
+      - {titolo: "La semina", testo: "Si semina da aprile a fine luglio o inizio agosto; il seme germina da 13-14 °C. Per la granella secca l'ultima semina, con varietà precoci, è a metà giugno. Dose 100-200 kg/ha."}
+      - {titolo: "Granella o fagiolini", testo: "La granella secca si raccoglie estirpando le piante quando i baccelli sono secchi, poi si sgrana: 2-2,5 tonnellate per ettaro sono una buona produzione. I fagiolini si colgono a mano, poco alla volta."}
+      - {titolo: "Le malattie", testo: "L'antracnosi è molto grave; poi il mosaico comune (un virus), la ruggine, la muffa grigia e la batteriosi ad alone."}
+      - {titolo: "Gli insetti", testo: "Afidi, ragnetto rosso e tonchio sono i parassiti da controllare. Il tonchio può passare dal campo al magazzino."}
+    semplice:
+      - "Fagiolo: caldo moderato, terreno fresco e mai secco."
+    ricorda:
+      - "Semina da aprile a inizio agosto, con almeno 13-14 °C."
+      - "Irrigazione quasi sempre necessaria."
+    attenzione:
+      - "Con l'acqua salata il fagiolo soffre molto."
+    verifica:
+      - domanda: "Quale malattia del fagiolo è indicata come molto grave?"
+        opzioni: ["L'antracnosi", "La fumaggine", "La bolla"]
+        giusta: 0
+        perche: "L'antracnosi è la più grave fra le malattie elencate."
+      - domanda: "Da che temperatura germina il fagiolo?"
+        opzioni: ["Da 13-14 °C", "Già sotto zero", "Solo con caldo torrido"]
+        giusta: 0
+        perche: "La germinazione parte da 13-14 °C."
+    fonti:
+      - {titolo: "Agraria.org, Fagiolo", url: "https://www.agraria.org/coltivazionierbacee/fagiolo.htm"}
+    numeri_fonti:
+      - "Agraria fagiolo: muore a 1-2 °C; semina da aprile a fine luglio-inizio agosto; germina da 13-14 °C; 100-200 kg/ha"
+      - "Agraria fagiolo: granella secca 2-2,5 t/ha"
+
+  # ----------------------------------------------------------------------------------------------- lupino
+  - id: leg_lupino
+    gruppo: leguminose
+    scena: leg_lupino
+    titolo: "Lupino: tante proteine, attenzione agli alcaloidi"
+    breve: "Per terreni subacidi e sciolti: semina e raccolta, le varietà dolci e perché il lupino amaro va lavato."
+    chiavi: [lupino, lupini, Lupinus albus, Lupinus luteus, Lupinus angustifolius, proteine, alcaloidi, lupino dolce, granella, terreni acidi]
+    schede: []
+    passi:
+      - {titolo: "Quale lupino", testo: "Ci sono lupino bianco, giallo e a foglie strette; in Italia il bianco è indicato come l'unico adatto. Vuole terreni subacidi, sciolti e ben drenati, come quelli vulcanici; solo il bianco resiste al gelo."}
+      - {titolo: "Il pH giusto", testo: "Il lupino teme il calcare: il bianco arriva fino a pH 7,2, il giallo vuole terreni più acidi, tra 4,8 e 6."}
+      - {titolo: "La semina", testo: "Si semina in ottobre-novembre, a file di 25-35 cm, 20-30 piante per metro quadro, con 100-150 kg/ha di seme e 60-80 kg/ha di anidride fosforica."}
+      - {titolo: "La raccolta", testo: "Matura in giugno-luglio. I baccelli si aprono facilmente e questo complica la mietitrebbiatura; si attendono 2,5-3,5 tonnellate per ettaro di granella."}
+      - {titolo: "Proteine e alcaloidi", testo: "La granella ha oltre il 35% di proteine, ma contiene alcaloidi amari o velenosi: si tolgono con un lungo lavaggio. Esistono varietà dolci, a basso contenuto di alcaloidi."}
+      - {titolo: "I nemici", testo: "Marciumi delle radici causati da Fusarium, Rhizoctonia e Pythium, e malattie da virus. È una coltura che migliora il terreno per chi viene dopo."}
+    semplice:
+      - "Lupino: tanta proteina, ma quello amaro non va dato senza averlo lavato."
+    ricorda:
+      - "Terreni subacidi e sciolti: il calcare non va bene."
+      - "Granella amara: lavaggio lungo prima di usarla; meglio le varietà dolci."
+    attenzione:
+      - "Non dare lupini amari non trattati agli animali o alle persone: gli alcaloidi possono essere velenosi."
+    verifica:
+      - domanda: "Che cosa bisogna fare con i lupini amari prima di usarli?"
+        opzioni: ["Un lungo lavaggio per togliere gli alcaloidi", "Niente", "Solo essiccarli al sole"]
+        giusta: 0
+        perche: "Gli alcaloidi amari o velenosi si eliminano con un lavaggio prolungato."
+      - domanda: "Che terreno preferisce il lupino?"
+        opzioni: ["Subacido, sciolto, ben drenato", "Molto calcareo", "Allagato"]
+        giusta: 0
+        perche: "Il lupino vuole terreni subacidi e ben drenati."
+    fonti:
+      - {titolo: "Agraria.org, Lupino", url: "https://www.agraria.org/coltivazionierbacee/lupino.htm"}
+    numeri_fonti:
+      - "Agraria lupino: L. albus fino a pH 7,2; L. luteus 4,8-6; ottobre-novembre; file 0,25-0,35 m (25-35 cm); 20-30 piante/m2; 100-150 kg/ha; P2O5 60-80 kg/ha"
+      - "Agraria lupino: maturazione giugno-luglio; 2,5-3,5 t/ha; proteine oltre 35%"
+
+  # ----------------------------------------------------------------------------------------------- soia
+  - id: leg_soia
+    gruppo: leguminose
+    scena: leg_soia
+    titolo: "Soia: proteine e olio"
+    breve: "Leguminosa estiva per granella: semina, acqua, raccolta e i principali nemici."
+    chiavi: [soia, Glycine max, granella, olio, proteine, intercalare, cimice, ragnetto, nematode, peronospora, irrigazione]
+    schede: []
+    passi:
+      - {titolo: "Proteine e olio", testo: "La soia è una leguminosa annuale estiva: il seme ha circa il 40% di proteine e il 18-20% di olio. Non ha esigenze particolari, ma non va bene su terreni troppo umidi o troppo sciolti; pH intorno a 6,5."}
+      - {titolo: "La semina", testo: "Si semina in primavera-estate; come seconda coltura entro metà giugno. File di 40-45 cm, 30-35 piante per metro quadro con le varietà tardive e circa 40 nel secondo raccolto."}
+      - {titolo: "L'acqua", testo: "L'irrigazione è necessaria, salvo estati molto piovose. La soia consuma circa la metà dell'acqua del mais e tollera una salinità moderata."}
+      - {titolo: "La raccolta", testo: "Si raccoglie quando le foglie sono quasi tutte cadute e steli e semi sono bruni: in settembre, o in ottobre avanzato se intercalare. Rese di 35-45 quintali per ettaro, umidità 12-14%."}
+      - {titolo: "I nemici", testo: "Cimice verde, ragnetto rosso e il nematode Heterodera glycines; funghi come Peronospora, Septoria e Phytophthora; batteri e virus del mosaico. Contano anche grandine e allettamento."}
+    semplice:
+      - "La soia vuole caldo e acqua: dà molte proteine e anche olio."
+    ricorda:
+      - "Seconda semina entro metà giugno."
+      - "Raccolta a pianta quasi senza foglie, umidità 12-14%."
+    attenzione:
+      - "La scheda non indica la dose di seme in kg/ha: si calcola dalle piante per metro quadro e dal peso dei semi."
+    verifica:
+      - domanda: "Quanto consuma d'acqua la soia rispetto al mais?"
+        opzioni: ["Circa la metà", "Il doppio", "Lo stesso, sempre"]
+        giusta: 0
+        perche: "Consuma la metà dell'acqua del mais."
+      - domanda: "Quando si raccoglie la soia?"
+        opzioni: ["Quando è quasi defogliata e bruna", "Quando è in fiore", "Appena nata"]
+        giusta: 0
+        perche: "La raccolta si fa a pianta quasi defogliata, con steli e semi bruni."
+    fonti:
+      - {titolo: "Agraria.org, Soia", url: "https://www.agraria.org/coltivazionierbacee/soia.htm"}
+    numeri_fonti:
+      - "Agraria soia: proteine 40%, olio 18-20%, pH 6,5; semina intercalare entro metà giugno; file 40-45 cm; 30-35 piante/m2, circa 40 nel secondo raccolto"
+      - "Agraria soia: settembre, ottobre avanzato se intercalare; 35-45 q/ha; umidità 12-14%"
+
+  # ----------------------------------------------------------------------------------------------- minori
+  - id: leg_minori
+    gruppo: leguminose
+    scena: leg_minori
+    titolo: "Cicerchia, arachide, fieno greco e carrubo"
+    breve: "Quattro leguminose meno diffuse ma importanti per gli animali o per l'uomo, con le cautele da conoscere."
+    chiavi: [cicerchia, latirismo, Lathyrus sativus, arachide, arachidi, fieno greco, trigonella, carrubo, carrube, panello, aflatossine, ocratossina, leguminose minori]
+    schede: []
+    passi:
+      - {titolo: "Cicerchia: terreni poveri", testo: "La cicerchia si semina per lo più in autunno, a file di 40-50 cm con 100-120 kg/ha, e si raccoglie in giugno-luglio: 2-2,5 tonnellate per ettaro. Va bene su terreni magri e sassosi senza ristagni; fa anche da erbaio."}
+      - {titolo: "Cicerchia: il latirismo", testo: "Mangiata in grande quantità, da persone o animali, la cicerchia può dare una sindrome dei nervi con convulsioni e paralisi. Va usata in modo moderato e mai come unico alimento."}
+      - {titolo: "Arachide: olio e panello", testo: "Si semina in aprile-maggio in terreni sciolti e sabbiosi, pH 5-6; dà 20-30 quintali di legumi per ettaro e semi con fino al 50% di olio. Il panello va agli animali; il seme conservato male può contenere aflatossine."}
+      - {titolo: "Fieno greco: attenzione alle muffe", testo: "È un foraggio che non gonfia e chiede poca acqua. In Sicilia però fieno greco contaminato da ocratossina A ha intossicato 90 ruminanti in 5 aziende, con segni nervosi e molte morti. Controllare sempre le muffe."}
+      - {titolo: "Carrubo: il baccello dolce", testo: "Foglie, baccelli e semi del carrubo sono usati da sempre per gli animali. Il baccello maturo è dolce (32-38% di saccarosio), con 3-4% di proteine, molta fibra (27-50%) e tannini (16-20%)."}
+    semplice:
+      - "Quattro piante utili, ognuna con la sua cautela: cicerchia con moderazione, arachide e fieno greco senza muffe."
+    ricorda:
+      - "Cicerchia: troppa fa male ai nervi (latirismo)."
+      - "Semi e fieni ammuffiti non si danno agli animali."
+    attenzione:
+      - "Animali con tremori, barcollamento o segni nervosi dopo un cambio di alimento: fermare la razione e chiamare il veterinario."
+    verifica:
+      - domanda: "Cosa può provocare la cicerchia mangiata in grande quantità?"
+        opzioni: ["Disturbi dei nervi (latirismo)", "Un aumento del latte", "Niente"]
+        giusta: 0
+        perche: "Convulsioni e paralisi sono i segni indicati per un consumo elevato."
+      - domanda: "Perché il fieno greco del caso siciliano era pericoloso?"
+        opzioni: ["Era contaminato da ocratossina A, una tossina di muffe", "Era troppo secco", "Aveva troppi tannini"]
+        giusta: 0
+        perche: "La tossina ocratossina A, prodotta da muffe, ha intossicato ruminanti di 5 aziende."
+    fonti:
+      - {titolo: "Agraria.org, Cicerchia", url: "https://www.agraria.org/coltivazionierbacee/cicerchia.htm"}
+      - {titolo: "Agraria.org, Arachide", url: "https://www.agraria.org/coltivazionierbacee/arachide.htm"}
+      - {titolo: "Zeng e altri, 2024: il fieno greco nell'alimentazione dei ruminanti (PeerJ, accesso aperto)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10838068/"}
+      - {titolo: "Rizzo e altri, 2025: intossicazione da ocratossina A con fieno greco in Sicilia (Toxins)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11946147/"}
+      - {titolo: "Ikram e altri, 2023: il carrubo, composizione e usi (Food Science and Nutrition)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10345664/"}
+    numeri_fonti:
+      - "Agraria cicerchia: file 0,40-0,50 m (40-50 cm), 100-120 kg/ha, raccolta giugno-luglio, 2-2,5 t/ha"
+      - "Agraria arachide: aprile-maggio; pH 5-6; 20-30 q/ha di legumi; olio fino al 50%"
+      - "PMC11946147: ocratossina A nel fieno greco, 90 ruminanti intossicati in 5 aziende della Sicilia nord-occidentale"
+      - "PMC10345664: saccarosio 32-38%, proteine 3-4%, fibra 27-50%, tannini 16-20% nei baccelli maturi"
+
+  # ----------------------------------------------------------------------------------------------- nemici comuni
+  - id: leg_nemici
+    gruppo: leguminose
+    scena: leg_nemici
+    titolo: "I nemici comuni: orobanche, cuscuta e tonchi"
+    breve: "Le piante che rubano alle leguminose, i coleotteri dei semi e gli afidi: come si riconoscono e cosa fare."
+    chiavi: [orobanche, succiamele, cuscuta, tonchio, tonchi, bruco dei semi, afidi, virosi, parassite, rotazione, seme pulito, magazzino]
+    schede: []
+    passi:
+      - {titolo: "Orobanche: ruba dalle radici", testo: "L'orobanche è una pianta parassita che si attacca alle radici di fava, lenticchia, trifogli e medica. Si vede solo quando emerge, a danno ormai fatto, e i suoi semi restano vivi a lungo nel terreno."}
+      - {titolo: "Orobanche: cosa aiuta", testo: "Rotazioni lunghe (la coltura che la ospita torna al massimo ogni 5 colture, meglio ogni 9), semina più tardiva (per la fava circa 3 settimane) e, dove ci sono, varietà resistenti."}
+      - {titolo: "Cuscuta: i fili parassiti", testo: "La cuscuta ha fusti sottili senza foglie che avvolgono la pianta e le succhiano acqua e nutrimento. Una pianta può fare fino a 16000 semi, vitali 15 anni e più; arriva spesso insieme al seme, soprattutto di erba medica."}
+      - {titolo: "Tonchi e afidi", testo: "I tonchi sono piccoli coleotteri che attaccano i semi di fava, pisello, lenticchia, cece e cicerchia, anche in magazzino. Gli afidi succhiano e possono trasmettere virus."}
+      - {titolo: "Le difese che contano", testo: "Seme pulito, rotazioni lunghe, controlli in campo e in magazzino. La cuscuta si taglia vicino alla pianta prima che faccia i semi; i diserbanti si usano solo secondo l'etichetta."}
+    semplice:
+      - "Orobanche e cuscuta sono piante che vivono alle spalle delle colture: meglio non farle arrivare."
+    ricorda:
+      - "Cuscuta: tagliare prima che fiorisca e faccia seme."
+      - "Orobanche: rotazioni lunghe e semina più tardiva."
+    attenzione:
+      - "Per tonchi e afidi i trattamenti si scelgono con etichetta e Disciplinare, rispettando i tempi di carenza."
+    verifica:
+      - domanda: "Come arriva spesso la cuscuta in un campo?"
+        opzioni: ["Con il seme contaminato, per esempio di erba medica", "Con la pioggia acida", "Con le api"]
+        giusta: 0
+        perche: "Si diffonde con il seme delle colture, con le macchine e con l'acqua di irrigazione."
+      - domanda: "Perché l'orobanche è difficile da combattere?"
+        opzioni: ["Si vede tardi e i suoi semi durano a lungo nel terreno", "Muore con la prima pioggia", "Vive solo nei magazzini"]
+        giusta: 0
+        perche: "Agisce sotto terra: quando emerge il danno è già fatto."
+    fonti:
+      - {titolo: "Chachalis e altri, 2025: l'orobanche nelle colture mediterranee (BioTech, accesso aperto)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12190798/"}
+      - {titolo: "Zagorchev e altri, 2025: metodi di controllo della cuscuta (Plants, accesso aperto)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12348958/"}
+      - {titolo: "Agraria.org, Fava (tonchio e afide)", url: "https://www.agraria.org/coltivazionierbacee/fava.htm"}
+      - {titolo: "Agraria.org, Lenticchia (tonchi)", url: "https://www.agraria.org/coltivazionierbacee/lenticchia.htm"}
+      - {titolo: "Agraria.org, Cece (tonchio in magazzino)", url: "https://www.agraria.org/coltivazionierbacee/cece.htm"}
+    numeri_fonti:
+      - "PMC12190798: rotazione di almeno cinque colture, meglio nove (5, 9); semina della fava ritardata di circa 3 settimane"
+      - "PMC12348958: fino a 16.000 semi (16000) da una sola pianta; vitali 15 anni o più"

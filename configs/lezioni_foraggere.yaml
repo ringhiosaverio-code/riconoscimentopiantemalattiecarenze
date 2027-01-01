@@ -1,0 +1,445 @@
+# Video-lezioni su prati, erbai e pascoli per gli animali (disegni in app/lezioni_disegni_foraggi.js).
+# Regola di questo gruppo: ogni numero (dosi di seme, epoche, rese, temperature, limiti) viene da una pagina o da un
+# articolo citato nelle «fonti» e compare nei «numeri_fonti» della lezione, con la frase da cui è preso.
+lezioni:
+  # ----------------------------------------------------------------------------------------------- le forme
+  - id: for_prati
+    gruppo: foraggere
+    scena: for_prati
+    titolo: "Prato, erbaio, pascolo e miscugli"
+    breve: "Le parole del foraggio: quanto dura un prato, cos'è un erbaio, quando si sfalcia o si pascola e perché si mescolano le specie."
+    chiavi: [prato, erbaio, pascolo, prato permanente, prato avvicendato, miscuglio, foraggio, sfalcio, graminacee, leguminose, zootecnia]
+    schede: []
+    passi:
+      - {titolo: "Prato permanente", testo: "Un prato permanente è un terreno tenuto a erbe da foraggio, seminate o spontanee, per 5 anni o più senza entrare nella rotazione: è la definizione usata dalla politica agricola europea."}
+      - {titolo: "Prato nella rotazione", testo: "Il prato avvicendato sta nel campo per qualche anno e poi lascia il posto a un'altra coltura: per esempio la lupinella 2-3 anni, il ginestrino 2-4, la medica e il loietto inglese in genere 3-4."}
+      - {titolo: "Erbaio: breve e veloce", testo: "L'erbaio è una coltura da foraggio di breve durata, di solito una stagione, che si raccoglie tutta: per esempio di loiessa, di trifoglio incarnato (25-30 tonnellate di verde per ettaro), di panìco o di sorgo."}
+      - {titolo: "Sfalcio o pascolo", testo: "Con lo sfalcio si taglia l'erba e la si porta in stalla: verde, a fieno o insilata. Con il pascolo la raccolgono gli animali. Loietto inglese e gramigna reggono bene il pascolo; la medica va pascolata con prudenza."}
+      - {titolo: "I miscugli", testo: "Graminacee e leguminose si seminano spesso insieme. La mazzolina va con medica, trifogli, lupinella e sulla. La loiessa invece tende a prevalere sulle leguminose: nel miscuglio va limitata."}
+    semplice:
+      - "Prato dura anni, erbaio una stagione, pascolo è quando mangiano direttamente gli animali."
+    ricorda:
+      - "Prato permanente: 5 anni o più fuori dalla rotazione."
+      - "Nei miscugli, attenzione alla loiessa: prende troppo spazio."
+    attenzione:
+      - "Per contributi e registri valgono le definizioni delle norme in vigore: chiedere al proprio centro di assistenza agricola."
+    verifica:
+      - domanda: "Cosa distingue un erbaio da un prato?"
+        opzioni: ["L'erbaio è di breve durata, di solito una stagione", "L'erbaio dura decenni", "Nel prato non ci sono mai leguminose"]
+        giusta: 0
+        perche: "L'erbaio si semina e si raccoglie in breve tempo, il prato resta più anni."
+      - domanda: "Perché si limita la loiessa nei miscugli?"
+        opzioni: ["Perché tende a prevalere sulle leguminose", "Perché non cresce mai", "Perché è velenosa"]
+        giusta: 0
+        perche: "La loiessa si insedia in fretta e toglie spazio alle leguminose."
+    fonti:
+      - {titolo: "Fahl e altri, 2026: usi del suolo agricolo in Europa (definizione di prato permanente)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13369923/"}
+      - {titolo: "Agraria.org, Loietto italico", url: "https://www.agraria.org/coltivazionierbacee/loiettoitalico.htm"}
+      - {titolo: "Agraria.org, Loietto inglese", url: "https://www.agraria.org/coltivazionierbacee/loiettoinglese.htm"}
+      - {titolo: "Agraria.org, Erba mazzolina", url: "https://www.agraria.org/coltivazionierbacee/erbamazzolina.htm"}
+      - {titolo: "Agraria.org, Gramigna", url: "https://www.agraria.org/coltivazionierbacee/gramigna.htm"}
+      - {titolo: "Agraria.org, Trifoglio incarnato", url: "https://www.agraria.org/coltivazionierbacee/trifoglioincarnato.htm"}
+      - {titolo: "Agraria.org, Miglio e panìco", url: "https://www.agraria.org/coltivazionierbacee/migliopanico.htm"}
+    numeri_fonti:
+      - "PMC13369923: permanent grassland, erbe da foraggio per 5 anni o più fuori dalla rotazione"
+      - "Agraria: lupinella 2-3 anni; ginestrino 2-4 anni; erba medica di norma 3-4 anni; loietto inglese 3-4 anni"
+      - "Agraria trifoglio incarnato: erbaio 25-30 t/ha di verde"
+
+  # ----------------------------------------------------------------------------------------------- loiessa e loietto
+  - id: for_loiessa
+    gruppo: foraggere
+    scena: for_loiessa
+    titolo: "Loiessa e loietto inglese"
+    breve: "I due loietti più seminati: uno per erbai veloci, l'altro per il pascolo, con pregi e limiti."
+    chiavi: [loiessa, loietto, loietto italico, loietto inglese, Lolium multiflorum, Lolium perenne, erbaio, pascolo, graminacee]
+    schede: []
+    passi:
+      - {titolo: "Due loietti", testo: "La loiessa o loietto italico (Lolium multiflorum) è annua o biennale ed è fatta per erbai e prati brevi. Il loietto inglese (Lolium perenne) dura di più ed è il loietto da pascolo."}
+      - {titolo: "La loiessa: svelta", testo: "Si insedia in fretta, produce presto e ricaccia più volte; è alta 40-100 cm. Resiste poco al freddo e nei miscugli tende a prevalere sulle leguminose, quindi va limitata."}
+      - {titolo: "Il loietto inglese", testo: "In coltura dura 3-4 anni, di più con irrigazione, concime e tagli frequenti. È ottimo per il pascolo e si accompagna bene al trifoglio bianco; un pascolo troppo insistito fa però prevalere gli steli."}
+      - {titolo: "Terreno e clima", testo: "Il loietto inglese preferisce terreni freschi, sopporta anche l'acqua in eccesso ma soffre la siccità; nelle zone mediterranee miti resta verde anche d'inverno."}
+    semplice:
+      - "Loiessa per tagliare presto, loietto inglese per far pascolare."
+    ricorda:
+      - "Loiessa: 40-100 cm, annua o biennale, teme il freddo."
+      - "Loietto inglese: 3-4 anni, ottimo al pascolo."
+    attenzione:
+      - "La loiessa può accumulare nitrati dopo forti concimazioni e siccità: nel dubbio far analizzare il foraggio."
+    verifica:
+      - domanda: "Quale loietto dura di più e si pascola meglio?"
+        opzioni: ["Il loietto inglese", "La loiessa", "Nessuno dei due"]
+        giusta: 0
+        perche: "Il loietto inglese dura 3-4 anni ed è ottimo per il pascolo."
+      - domanda: "Cosa fa la loiessa nei miscugli?"
+        opzioni: ["Tende a prevalere sulle leguminose", "Sparisce subito", "Fissa azoto dall'aria"]
+        giusta: 0
+        perche: "Si insedia in fretta e va limitata per non soffocare le leguminose."
+    fonti:
+      - {titolo: "Agraria.org, Loietto italico (loiessa)", url: "https://www.agraria.org/coltivazionierbacee/loiettoitalico.htm"}
+      - {titolo: "Agraria.org, Loietto inglese", url: "https://www.agraria.org/coltivazionierbacee/loiettoinglese.htm"}
+      - {titolo: "Varga e Puschner, 2012: avvelenamenti dei bovini, fra cui i nitrati (accesso aperto)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6065581/"}
+    numeri_fonti:
+      - "Agraria loietto italico: alta 40-100 cm, annua o biennale"
+      - "Agraria loietto inglese: 3-4 anni in coltura"
+
+  # ----------------------------------------------------------------------------------------------- altre graminacee
+  - id: for_graminacee
+    gruppo: foraggere
+    scena: for_graminacee
+    titolo: "Festuche, mazzolina, coda di topo e gramigna"
+    breve: "Le altre graminacee da prato e da pascolo: quale clima vogliono, quanto durano e come si usano."
+    chiavi: [festuca, festuca arundinacea, festuca dei prati, erba mazzolina, Dactylis, coda di topo, fleolo, Phleum, gramigna, Cynodon, graminacee, prato]
+    schede: []
+    passi:
+      - {titolo: "Graminacee che restano", testo: "Festuca, erba mazzolina, coda di topo e gramigna sono graminacee che restano in campo più anni: ognuna ha il suo clima e il suo modo di essere usata."}
+      - {titolo: "Festuca arundinacea", testo: "Regge freddo, siccità e terreni di ogni tipo, anche umidi; dà buone rese per 6-10 anni ed è alta 80-170 cm. Parte lentamente: il primo anno produce quasi nulla."}
+      - {titolo: "Tagliare in tempo le festuche", testo: "L'arundinacea è più adatta allo sfalcio che al pascolo; dopo la spigatura il bestiame spesso la rifiuta. La festuca dei prati vive 5-8 anni, è più gradita e ama climi freschi, anche di montagna."}
+      - {titolo: "Erba mazzolina", testo: "Dura 5-8 anni, resiste bene al freddo e discretamente al secco, non ama terreni molto acidi o con ristagni. Va usata presto perché dopo la spigatura peggiora in fretta; le ruggini sono temibili."}
+      - {titolo: "Coda di topo (fleolo)", testo: "È per climi freddi e montani, dura 5-8 anni e non regge la siccità lunga. Gli animali la mangiano volentieri ma ha poche proteine; si accompagna al trifoglio bianco e ibrido."}
+      - {titolo: "Gramigna: estiva e forte", testo: "Cresce bene a 35-37 °C con oltre 500 mm di pioggia l'anno, regge siccità e fuoco ed è adatta al pascolo continuo. Selvatica è un'infestante temibile. Per seminarla servono almeno 10 kg/ha."}
+    semplice:
+      - "Festuca per tutti i terreni, mazzolina da tagliare presto, coda di topo per il freddo, gramigna per il caldo."
+    ricorda:
+      - "Festuca arundinacea: dopo la spiga il bestiame spesso la rifiuta."
+      - "Mazzolina: tagliare presto."
+    attenzione:
+      - "Attenzione alla gramigna vicino alle colture: può diventare un'infestante difficile."
+    verifica:
+      - domanda: "Quale graminacea ama i climi caldi e il pascolo continuo?"
+        opzioni: ["La gramigna", "La coda di topo", "La festuca dei prati"]
+        giusta: 0
+        perche: "La gramigna è estiva, con ottimo a 35-37 °C, adatta al pascolo continuo."
+      - domanda: "Perché la festuca arundinacea va tagliata in tempo?"
+        opzioni: ["Dopo la spigatura il bestiame spesso la rifiuta", "Dopo la spigatura muore la pianta", "Perché diventa una leguminosa"]
+        giusta: 0
+        perche: "Oltre la spigatura il foraggio è poco gradito."
+    fonti:
+      - {titolo: "Agraria.org, Festuca arundinacea", url: "https://www.agraria.org/coltivazionierbacee/festucaarundinacea.htm"}
+      - {titolo: "Agraria.org, Festuca dei prati", url: "https://www.agraria.org/coltivazionierbacee/festucadeiprati.htm"}
+      - {titolo: "Agraria.org, Erba mazzolina", url: "https://www.agraria.org/coltivazionierbacee/erbamazzolina.htm"}
+      - {titolo: "Agraria.org, Coda di topo", url: "https://www.agraria.org/coltivazionierbacee/codaditopo.htm"}
+      - {titolo: "Agraria.org, Gramigna", url: "https://www.agraria.org/coltivazionierbacee/gramigna.htm"}
+    numeri_fonti:
+      - "Agraria festuca arundinacea: buone rese per 6-10 anni; alta 80-170 cm; primo anno (1°) quasi improduttivo"
+      - "Agraria festuca dei prati e coda di topo: 5-8 anni; erba mazzolina: longevità 5-8 anni"
+      - "Agraria gramigna: ottimo 35-37 °C; piovosità oltre 500 mm; almeno 10 kg/ha di seme"
+
+  # ----------------------------------------------------------------------------------------------- cereali
+  - id: for_cereali
+    gruppo: foraggere
+    scena: for_cereali
+    titolo: "Avena, orzo, triticale e segale"
+    breve: "I cereali a paglia come foraggio: quando si seminano, dove vanno bene e la segale cornuta da temere."
+    chiavi: [avena, orzo, triticale, segale, segale cornuta, Claviceps, erbaio, cereali, foraggio, maturazione cerosa]
+    schede: []
+    passi:
+      - {titolo: "Cereali per gli animali", testo: "Avena, orzo e triticale si coltivano per la granella e anche come foraggio, in genere in erbai d'autunno e inverno; la segale si coltiva soprattutto per la granella."}
+      - {titolo: "Avena: l'erbaio classico", testo: "È una foraggera molto importante come erbaio. Si semina in ottobre o in marzo-aprile (nei climi caldi e asciutti in autunno), con 120-150 kg/ha. Teme il freddo: -10 °C uccidono le primaverili, -14 °C le autunnali."}
+      - {titolo: "Orzo: terreni difficili", testo: "Al Centro-Sud di norma si semina in autunno. In terreni magri e sciolti, ma ben drenati, produce più del frumento e sopporta meglio il sale; resiste meno al freddo."}
+      - {titolo: "Triticale", testo: "Per gli animali si raccoglie a maturazione cerosa, anche al posto del mais, e si può pascolare perché ricaccia bene. Si semina con 100-200 kg/ha, file di 20-30 cm, a circa 5 cm di profondità."}
+      - {titolo: "Segale e segale cornuta", testo: "La segale regge molto il freddo, anche su terreni acidi, sabbiosi e magri. Attenzione al fungo della segale cornuta: forma sclerozi scuri con alcaloidi tossici (limite di legge citato: 1 per mille)."}
+    semplice:
+      - "Avena per l'erbaio, orzo per i terreni poveri, triticale per l'insilato, segale per il freddo."
+    ricorda:
+      - "Avena: teme il gelo più degli altri."
+      - "Granella o foraggio con sclerozi neri di segale cornuta: non va dato."
+    attenzione:
+      - "I cereali possono avere ruggini, oidio, carbone e virus trasmessi dagli afidi: controllare il campo."
+    verifica:
+      - domanda: "Quale cereale regge meglio il freddo?"
+        opzioni: ["La segale", "L'avena primaverile", "Il mais"]
+        giusta: 0
+        perche: "La segale ha un'ottima resistenza al freddo; l'avena è pochissimo resistente."
+      - domanda: "Che cos'è la segale cornuta?"
+        opzioni: ["Un fungo che forma sclerozi con alcaloidi tossici", "Una varietà di segale più alta", "Un insetto delle spighe"]
+        giusta: 0
+        perche: "Claviceps purpurea forma sclerozi scuri con alcaloidi tossici."
+    fonti:
+      - {titolo: "Agraria.org, Avena", url: "https://www.agraria.org/coltivazionierbacee/avena.htm"}
+      - {titolo: "Agraria.org, Orzo", url: "https://www.agraria.org/coltivazionierbacee/orzo.htm"}
+      - {titolo: "Agraria.org, Triticale", url: "https://www.agraria.org/coltivazionierbacee/triticale.htm"}
+      - {titolo: "Agraria.org, Segale", url: "https://www.agraria.org/coltivazionierbacee/segale.htm"}
+    numeri_fonti:
+      - "Agraria avena: autunno ottobre, primavera marzo-aprile; 120-150 kg/ha; -10 °C uccidono le primaverili, -14 °C le autunnali"
+      - "Agraria triticale: 100-200 kg/ha, file 20-30 cm, profondità circa 5 cm"
+      - "Agraria segale: limite di legge per la segale cornuta 1 per mille di sclerozi"
+
+  # ----------------------------------------------------------------------------------------------- mais
+  - id: for_mais
+    gruppo: foraggere
+    scena: for_mais
+    titolo: "Mais da trinciato e da insilato"
+    breve: "Il mais per la stalla: semina, momento del taglio per insilare e attenzione alle muffe."
+    chiavi: [mais, granturco, granturchino, trinciato, insilato, silomais, erbaio, maturazione cerosa, aflatossine, Zea mays]
+    schede: []
+    passi:
+      - {titolo: "Il mais vuole caldo", testo: "Si semina quando il terreno è stabilmente sui 12 °C; sotto 10 °C non germina, l'ideale è 22-24 °C e oltre 32-33 °C in fioritura si hanno danni. Dalla nascita alla maturazione passano da 90 a 145 giorni."}
+      - {titolo: "Quando si semina", testo: "Come prima coltura di solito ad aprile; dopo un erbaio a fine maggio, dopo orzo o pisello a inizio giugno, dopo il frumento ai primi di luglio. La dose indicativa è di 15-24 kg/ha di seme."}
+      - {titolo: "Il taglio per insilare", testo: "Il momento giusto è la maturazione cerosa: spiga con 32-35% di umidità (granella con 40-45% di acqua). Per il granturchino da foraggio, tagliato alla fioritura, si seminano 30-50 piante per metro quadro."}
+      - {titolo: "La granella si conserva secca", testo: "Si immagazzina con non più del 13% di acqua: se è più umida si scalda e ammuffisce, e il fungo Aspergillus può produrre aflatossine, tossine molto pericolose."}
+      - {titolo: "Caldo e siccità: attenzione", testo: "Con estati calde e asciutte il mais sofferente accumula più facilmente aflatossina B1, che nel latte diventa M1: le partite vanno controllate prima di usarle."}
+    semplice:
+      - "Mais: semina con il terreno caldo, taglio a granella cerosa, attenzione alle muffe."
+    ricorda:
+      - "Trinciato a maturazione cerosa."
+      - "Granella: non oltre il 13% di acqua in magazzino."
+    attenzione:
+      - "Dopo un'estate calda e secca, chiedere le analisi delle aflatossine."
+    verifica:
+      - domanda: "Quando si taglia il mais da insilare?"
+        opzioni: ["A maturazione cerosa", "Appena germinato", "Dopo che è secco come la paglia"]
+        giusta: 0
+        perche: "La maturazione cerosa è il momento ottimale per l'insilamento."
+      - domanda: "Quale temperatura minima del terreno serve per seminarlo?"
+        opzioni: ["Circa 12 °C stabili", "Sotto zero", "Almeno 35 °C"]
+        giusta: 0
+        perche: "Bisogna aspettare che il terreno sia stabilmente sui 12 °C."
+    fonti:
+      - {titolo: "Agraria.org, Mais", url: "https://www.agraria.org/coltivazionierbacee/mais.htm"}
+      - {titolo: "Ferrari e altri, 2023: aflatossine nel latte e nei mangimi del Nord Italia (Toxins, accesso aperto)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10057617/"}
+    numeri_fonti:
+      - "Agraria mais: terreno stabilmente su almeno 12 °C; non germina sotto 10 °C; ottimo 22-24 °C; dannose oltre 32-33 °C in fioritura; ciclo 90-145 giorni"
+      - "Agraria mais: aprile, fine maggio, inizio giugno, primi di luglio; 15-24 kg/ha"
+      - "Agraria mais: maturazione cerosa, umidità della spiga 32-35%, granella 40-45% di acqua; granturchino 30-50 piante per m2; magazzino non più del 13% d'acqua"
+      - "PMC10057617: aflatossina B1 nel mais, M1 nel latte"
+
+  # ----------------------------------------------------------------------------------------------- sorgo, miglio, panìco
+  - id: for_sorgo
+    gruppo: foraggere
+    scena: for_sorgo
+    titolo: "Sorgo, miglio e panìco"
+    breve: "Gli erbai estivi che chiedono meno acqua del mais, e il rischio della durrina nel sorgo giovane."
+    chiavi: [sorgo, miglio, panico, panìco, Sorghum, Panicum, Setaria, erbaio estivo, durrina, cianuro, siccità]
+    schede: []
+    passi:
+      - {titolo: "Sorgo: pianta cammello", testo: "Chiede meno acqua del mais: in terreni profondi bastano circa 120-150 mm di pioggia tra giugno e agosto. Al Sud però senza acqua non produce: serve un'irrigazione di soccorso di 150-200 mm. Va bene con pH 5,5-8,5."}
+      - {titolo: "Semina e raccolta", testo: "Si semina da fine aprile (al Sud) a metà maggio (al Centro), con il terreno a 14 °C, 10-15 kg/ha a file di 40-50 cm. Si taglia da giovane oppure a maturazione lattea o cerosa."}
+      - {titolo: "Durrina: rischio cianuro", testo: "Le piante giovani contengono durrina, che libera cianuro; cala con la maturità. Nel 2022 nel Nord-Ovest 66 vacche di 5 aziende sono morte dopo sorgo coltivato o selvatico: affanno, animali a terra, convulsioni."}
+      - {titolo: "Miglio e panìco", testo: "Ciclo breve, circa 3-4 mesi: erbai estivi da seminare a fine primavera, 5-6 kg/ha di miglio e 6-8 kg/ha di panìco. Il panìco rende 100-250 quintali per ettaro, da dare verde o in silo."}
+      - {titolo: "Caldo sì, ristagni no", testo: "Resistono bene a siccità e caldo ma sono sensibili al freddo e ai ristagni; vanno bene come colture di secondo raccolto su terreni leggeri e sabbiosi."}
+    semplice:
+      - "Per l'estate calda: sorgo, miglio e panìco. Il sorgo giovane può essere velenoso."
+    ricorda:
+      - "Sorgo giovane: rischio cianuro; cala con la maturità."
+      - "Panìco: erbaio estivo da verde o insilato."
+    attenzione:
+      - "Animale con respiro affannoso o a terra dopo aver mangiato sorgo: urgenza, chiamare il veterinario."
+    verifica:
+      - domanda: "Che cosa contengono le piante giovani di sorgo?"
+        opzioni: ["Durrina, che libera cianuro", "Troppo calcio", "Caffeina"]
+        giusta: 0
+        perche: "La durrina è un glucoside cianogenetico, più alto nelle piante giovani."
+      - domanda: "Cosa temono miglio e panìco?"
+        opzioni: ["Freddo e ristagni d'acqua", "Caldo estivo", "Terreni leggeri"]
+        giusta: 0
+        perche: "Resistono al caldo, ma non al freddo né ai ristagni."
+    fonti:
+      - {titolo: "Agraria.org, Sorgo", url: "https://www.agraria.org/coltivazionierbacee/sorgo.htm"}
+      - {titolo: "Agraria.org, Miglio e panìco", url: "https://www.agraria.org/coltivazionierbacee/migliopanico.htm"}
+      - {titolo: "Giantin e altri, 2024: avvelenamento da cianuro in bovini con sorgo nel Nord-Ovest (Animals, accesso aperto)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10930883/"}
+    numeri_fonti:
+      - "Agraria sorgo: 120-150 mm di pioggia giugno-agosto; soccorso 150-200 mm al Sud; pH 5,5-8,5; fine aprile al Sud, metà maggio al Centro; 14 °C; 10-15 kg/ha; file 0,40-0,50 m (40-50 cm)"
+      - "PMC10930883: agosto 2022, 5 aziende del Nord-Ovest, 66 vacche morte"
+      - "Agraria miglio e panìco: ciclo 3-4 mesi; 5-6 kg/ha di miglio, 6-8 kg/ha di panìco; 100-250 quintali per ettaro"
+
+  # ----------------------------------------------------------------------------------------------- colza, cavolo, bietola, cicoria
+  - id: for_altri
+    gruppo: foraggere
+    scena: for_altri
+    titolo: "Colza, cavolo, bietola e cicoria"
+    breve: "Altre piante che finiscono in stalla o al pascolo, e le cautele da conoscere (glucosinolati, nitrati)."
+    chiavi: [colza, cavolo, bietola, barbabietola, cicoria, erbaio, pascolo, glucosinolati, panello, polpe, Brassica]
+    schede: []
+    passi:
+      - {titolo: "Non solo prati e cereali", testo: "Negli erbai, nei pascoli e in stalla entrano anche colza, cavolo, bietola e cicoria: ognuna con il suo uso e con qualche cautela da conoscere."}
+      - {titolo: "Colza da erbaio", testo: "Si semina in estate-autunno: al Nord in settembre, al Sud fino a novembre, 70-80 piante per metro quadro a file di 25-35 cm, in terreni freschi e profondi con pH intorno a 6,5."}
+      - {titolo: "Il panello di colza", testo: "Il panello si dà solo mescolato ad altri mangimi, perché i glucosinolati sono tossici; le varietà chiamate doppio zero ne hanno pochi."}
+      - {titolo: "Cavolo e bietola", testo: "Il cavolo da foraggio serve al bestiame soprattutto nei Paesi del Nord. Della bietola si usano come foraggio foglie e colletti, e nell'alimentazione animale le polpe fresche o secche."}
+      - {titolo: "Cicoria nel pascolo", testo: "Al pascolo gli animali rendono con la cicoria quanto con le leguminose e più che con le graminacee; servono almeno 600 mm di pioggia. Nella seconda estate va a seme e peggiora; può accumulare nitrati."}
+    semplice:
+      - "Quattro piante in più per gli animali, ognuna da usare con misura."
+    ricorda:
+      - "Panello di colza: sempre mescolato, meglio da varietà doppio zero."
+    attenzione:
+      - "La cicoria può accumulare nitrati, anche se raramente diventa tossica: nel dubbio far analizzare."
+    verifica:
+      - domanda: "Perché il panello di colza si mescola con altri mangimi?"
+        opzioni: ["Per la tossicità dei glucosinolati", "Perché è troppo dolce", "Perché è fatto di sola acqua"]
+        giusta: 0
+        perche: "I glucosinolati sono tossici: le varietà doppio zero ne hanno meno."
+      - domanda: "Cosa succede alla cicoria nella seconda estate?"
+        opzioni: ["Va a seme e la qualità cala", "Diventa una leguminosa", "Smette di bere"]
+        giusta: 0
+        perche: "Salendo a seme il foraggio peggiora."
+    fonti:
+      - {titolo: "Agraria.org, Colza", url: "https://www.agraria.org/coltivazionierbacee/colza.htm"}
+      - {titolo: "Agraria.org, Cavoli", url: "https://www.agraria.org/coltivazionierbacee/cavoli.htm"}
+      - {titolo: "Agraria.org, Barbabietola (foglie, colletti e polpe per gli animali)", url: "https://www.agraria.org/coltivazionierbacee/barbabietoladazucchero.htm"}
+      - {titolo: "Nwafor e altri, 2017: la cicoria come alimento per il bestiame (accesso aperto)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5745685/"}
+    numeri_fonti:
+      - "Agraria colza: Nord settembre, Sud fino a novembre; 70-80 piante/m2; file 25-35 cm; pH intorno a 6,5; doppio zero (00)"
+      - "PMC5745685: almeno 600 mm di pioggia; a seme nella seconda estate"
+
+  # ----------------------------------------------------------------------------------------------- conservazione
+  - id: for_conserva
+    gruppo: foraggere
+    scena: for_conserva
+    titolo: "Fieno e insilato: come non perdere"
+    breve: "Perché il fieno si rovina con la pioggia, quando imballare e come funziona l'insilato senza aria."
+    chiavi: [fieno, fienagione, insilato, fieno-silo, trinciato, rotoballa, essiccazione, umidità, fermentazione, muffe, conservazione]
+    schede: []
+    passi:
+      - {titolo: "Il fieno: asciugare in fretta", testo: "Dopo il taglio l'erba perde acqua, ma la pianta continua a respirare e a consumare sostanze: più a lungo resta umida, più nutrimento si perde."}
+      - {titolo: "La pioggia costa", testo: "In prove sull'erba medica la pioggia ha allungato l'essiccazione di 3-4 giorni. L'acqua che dilava e le foglie che si staccano portano via proteine."}
+      - {titolo: "Quando imballare", testo: "In una prova su un fieno di graminacea, imballare al 15% di umidità invece che al 20% ha ridotto le perdite. Il fieno troppo umido si scalda e le proteine diventano meno utilizzabili."}
+      - {titolo: "L'insilato: senza aria", testo: "Erba e mais verdi si conservano chiusi senza aria: l'ossigeno rimasto lo consuma la pianta che respira, poi i batteri lattici fermentano e portano il pH sotto 5, frenando muffe e guasti."}
+      - {titolo: "Fieno-silo e trinciato", testo: "Il fieno-silo si insila con il 40-60% di umidità; il mais si trincia a maturazione cerosa. Chiudere presto e bene: è l'aria che fa partire i guasti."}
+    semplice:
+      - "Fieno: asciutto in fretta e senza pioggia. Insilato: ben chiuso, senza aria."
+    ricorda:
+      - "Fieno umido si scalda e perde valore."
+      - "Insilato: senza ossigeno e pH sotto 5."
+    attenzione:
+      - "Fieno caldo, o alimenti con muffe: non vanno dati senza controllo."
+    verifica:
+      - domanda: "Cosa conserva l'insilato?"
+        opzioni: ["La mancanza di aria e l'acidità dei batteri lattici", "Il sale aggiunto sempre", "Il sole"]
+        giusta: 0
+        perche: "Senza ossigeno i batteri lattici acidificano e il pH sotto 5 frena muffe e guasti."
+      - domanda: "Perché il fieno troppo umido non va imballato?"
+        opzioni: ["Si scalda e perde valore", "Diventa più proteico", "Pesa meno"]
+        giusta: 0
+        perche: "Respirazione e microbi lo scaldano e le proteine si usano peggio."
+    fonti:
+      - {titolo: "Hou e altri, 2026: umidità, calore e qualità del fieno (Frontiers in Plant Science, accesso aperto)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13865628/"}
+      - {titolo: "Tuovinen e altri, 2025: i microbi nell'insilato (Microorganisms, accesso aperto)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12565874/"}
+      - {titolo: "Agraria.org, Mais (trinciato a maturazione cerosa)", url: "https://www.agraria.org/coltivazionierbacee/mais.htm"}
+    numeri_fonti:
+      - "PMC13865628: la pioggia ha allungato l'essiccazione della medica di 3-4 giorni; imballo al 15% invece che al 20% di umidità ha ridotto le perdite"
+      - "PMC12565874: pH sotto 5; haylage 40-60% di umidità"
+
+  # ----------------------------------------------------------------------------------------------- rischi
+  - id: for_rischi
+    gruppo: foraggere
+    scena: for_rischi
+    titolo: "Rischi nel foraggio: gonfiore, cianuro, nitrati"
+    breve: "I pericoli più frequenti nell'alimentazione con erbe e fieni: come succedono, i segni e cosa fare."
+    chiavi: [meteorismo, gonfiore, timpanismo, durrina, cianuro, nitrati, alcaloidi, latirismo, fertilità, fitoestrogeni, sicurezza, ruminanti]
+    schede: []
+    passi:
+      - {titolo: "Meteorismo: gas in trappola", testo: "L'erba giovane di medica e trifogli può formare nel rumine una schiuma stabile che trattiene il gas: l'animale non riesce a eruttarlo e si gonfia sul fianco sinistro. Può morirne."}
+      - {titolo: "Come ridurre il gonfiore", testo: "Limitare gli alimenti che gonfiano, unire la lupinella (10-12% della razione) o usare foraggi che non gonfiano, come il ginestrino. Col veterinario si possono usare prodotti antischiuma come il poloxalene."}
+      - {titolo: "Sorgo giovane: cianuro", testo: "Il sorgo giovane può liberare cianuro nel rumine: respiro affannoso, animali a terra, convulsioni e sangue molto rosso. Si dà quando è più maturo, perché la durrina cala."}
+      - {titolo: "Nitrati: dove si accumulano", testo: "Fieno di avena, mais, loiessa e sorgo possono accumularne dopo forti concimazioni, siccità, diserbi o giorni freddi e coperti, soprattutto nei 15 cm bassi del fusto. Oltre l'1% della sostanza secca sono pericolosi."}
+      - {titolo: "Nitrati: segni e prevenzione", testo: "I segni arrivano in 30 minuti - 2 ore dal pasto e la morte può venire in 6-24 ore. L'obiettivo è stare sotto lo 0,3% della sostanza secca: analizzare il foraggio sospetto e introdurlo a poco a poco."}
+      - {titolo: "Altri pericoli", testo: "Lupini amari (alcaloidi), cicerchia in grandi quantità (latirismo), trifogli sotterranei ricchi di formononetina (fertilità ridotta) e incarnato tagliato tardi (peli del calice)."}
+    semplice:
+      - "Cambiare foraggio piano piano e guardare gli animali dopo il pasto."
+    ricorda:
+      - "Gonfio a sinistra o respiro affannoso: urgenza."
+      - "Foraggi stressati (siccità, freddo): far analizzare i nitrati."
+    attenzione:
+      - "Queste sono indicazioni per capire: dosi, cure e diagnosi spettano al veterinario."
+    verifica:
+      - domanda: "Dove si accumulano di più i nitrati nel fusto?"
+        opzioni: ["Nei 15 cm più bassi", "Nei fiori", "Solo nei semi"]
+        giusta: 0
+        perche: "La parte bassa dello stelo è la più ricca di nitrati."
+      - domanda: "Perché si gonfia un ruminante su erba giovane di medica?"
+        opzioni: ["Il gas resta chiuso in una schiuma nel rumine", "Beve troppo", "Mangia troppa paglia"]
+        giusta: 0
+        perche: "La schiuma stabile intrappola i gas della fermentazione."
+    fonti:
+      - {titolo: "Azad e altri, 2019: meteorismo dei bovini al pascolo di medica (Scientific Reports, accesso aperto)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6414552/"}
+      - {titolo: "Underwood e altri: biologia e malattie dei ruminanti (gonfiore e segni)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7149867/"}
+      - {titolo: "Giantin e altri, 2024: cianuro da sorgo nei bovini (Animals, accesso aperto)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10930883/"}
+      - {titolo: "Varga e Puschner, 2012: avvelenamenti dei bovini, fra cui i nitrati (accesso aperto)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6065581/"}
+      - {titolo: "Agraria.org, Lupino", url: "https://www.agraria.org/coltivazionierbacee/lupino.htm"}
+      - {titolo: "Agraria.org, Cicerchia", url: "https://www.agraria.org/coltivazionierbacee/cicerchia.htm"}
+      - {titolo: "Agraria.org, Trifoglio sotterraneo", url: "https://www.agraria.org/coltivazionierbacee/trifogliosotterraneo.htm"}
+      - {titolo: "Agraria.org, Trifoglio incarnato", url: "https://www.agraria.org/coltivazionierbacee/trifoglioincarnato.htm"}
+    numeri_fonti:
+      - "PMC6414552: lupinella al 10-12% della sostanza secca riduce il meteorismo"
+      - "PMC6065581: nitrati nei 15 cm bassi del fusto; tossicità acuta probabile oltre 1% di sostanza secca; obiettivo sotto 0,3%; segni da 30 minuti a 2 ore, morte in 6-24 ore"
+
+  # ----------------------------------------------------------------------------------------------- muffe
+  - id: for_muffe
+    gruppo: foraggere
+    scena: for_muffe
+    titolo: "Muffe e aflatossine: dal campo al latte"
+    breve: "Come le tossine delle muffe passano dal mangime al latte, quali sono i limiti e come si previene."
+    chiavi: [aflatossine, aflatossina, M1, B1, micotossine, muffe, Aspergillus, latte, mais, mangimi, limiti di legge, ocratossina]
+    schede: []
+    passi:
+      - {titolo: "Le muffe fanno tossine", testo: "Alcune muffe producono micotossine. Le più controllate sono le aflatossine: la B1 si forma soprattutto sul mais sofferente per caldo e siccità."}
+      - {titolo: "Dalla mangiatoia al latte", testo: "La vacca mangia la B1 e nel latte compare la M1: passa circa l'1-2% nelle vacche che fanno meno di 30 litri al giorno e fino al 6% in quelle molto produttive."}
+      - {titolo: "I limiti di legge", testo: "Nel latte la M1 non deve superare 50 nanogrammi per litro. Nelle materie prime per mangimi la B1 ha un limite di 0,02 milligrammi per chilo, e 0,005 nei mangimi per gli animali da latte."}
+      - {titolo: "Quanto spesso succede", testo: "Nel Nord Italia, su 95882 campioni di latte raccolti dal 2013 al 2021, lo 0,7% superava il limite e lo 0,4% era tra 40 e 50 nanogrammi per litro."}
+      - {titolo: "Prevenire", testo: "Granella secca (non oltre il 13% di acqua), insilati chiusi bene, analisi delle materie prime, soprattutto dopo estati calde, e mai alimenti ammuffiti in mangiatoia."}
+    semplice:
+      - "La muffa sul mangime può finire nel latte: prevenire e controllare."
+    ricorda:
+      - "Limite nel latte: 50 nanogrammi per litro di M1."
+      - "Estati calde e secche: controllare il mais."
+    attenzione:
+      - "I limiti di legge cambiano: per l'azienda valgono le norme in vigore e le richieste del caseificio."
+    verifica:
+      - domanda: "Che cosa compare nel latte se la vacca mangia aflatossina B1?"
+        opzioni: ["L'aflatossina M1", "La durrina", "L'azoto"]
+        giusta: 0
+        perche: "La B1 ingerita viene trasformata in M1 che passa nel latte."
+      - domanda: "Quando il mais è più a rischio di aflatossine?"
+        opzioni: ["Con estati calde e siccitose", "Con inverni freddi", "Con piogge leggere in autunno"]
+        giusta: 0
+        perche: "Lo stress da caldo e siccità favorisce la contaminazione."
+    fonti:
+      - {titolo: "Ferrari e altri, 2023: aflatossine nel latte e nei mangimi del Nord Italia (Toxins, accesso aperto)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10057617/"}
+      - {titolo: "Rehorska e altri, 2026: micotossine e limiti europei nei mangimi (Insects, accesso aperto)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13512986/"}
+      - {titolo: "Agraria.org, Mais (conservazione della granella)", url: "https://www.agraria.org/coltivazionierbacee/mais.htm"}
+    numeri_fonti:
+      - "PMC10057617: passaggio B1-M1 circa 1-2% sotto 30 litri al giorno, fino al 6% nelle vacche molto produttive; limite M1 50 ng/L"
+      - "PMC10057617: 95.882 campioni (95882) 2013-2021, 0,7% oltre il limite, 0,4% tra 40 e 50 ng/L"
+      - "PMC13512986: direttiva 2002/32, B1 0,02 mg/kg nei mangimi, 0,005 mg/kg per ruminanti da latte"
+      - "Agraria mais: granella non oltre il 13% di acqua"
+
+  # ----------------------------------------------------------------------------------------------- piante velenose
+  - id: for_velenose
+    gruppo: foraggere
+    scena: for_velenose
+    titolo: "Erbe velenose nei prati e nel fieno"
+    breve: "Le piante da riconoscere prima di sfalciare o far pascolare: ferula, colchico, cicuta, senecio, oleandro e felce."
+    chiavi: [piante velenose, tossiche, ferula, colchico, cicuta, senecio, oleandro, felce, fieno, pascolo, avvelenamento, Ferula communis, Conium, Colchicum]
+    schede: []
+    passi:
+      - {titolo: "Ferula: sangue che non coagula", testo: "La ferula (Ferula communis) contiene cumarine, come il ferulenolo, che impediscono la coagulazione: emorragie anche mortali in capre, pecore, bovini e cavalli. Solo alcuni tipi della pianta sono velenosi."}
+      - {titolo: "Colchico: anche da secco", testo: "Foglie di primavera e fiori d'autunno del colchico restano velenosi nel fieno e nell'insilato. Circa 48 ore dopo il pasto: bava, difficoltà a deglutire, coliche, diarrea."}
+      - {titolo: "Cicuta", testo: "La cicuta (Conium maculatum) ha piccole macchie violacee sul fusto. Dà nervosismo, tremori, barcollamento, poi abbattimento e animali a terra; nei bovini può causare malformazioni ai vitelli."}
+      - {titolo: "Senecio: il fegato", testo: "Il senecio danneggia il fegato e i segni compaiono dopo settimane o mesi. Le sue tossine restano nel fieno; l'insilamento le riduce di circa il 90%, ma il rischio resta."}
+      - {titolo: "Oleandro: bastano poche foglie", testo: "Tutta la pianta è velenosa, fresca o secca: 5-10 foglie bastano per una vacca adulta e la morte può venire in 2-8 ore. Attenzione a potature e sfalci vicino alle stalle."}
+      - {titolo: "Felce aquilina", testo: "Mangiata per circa 3 mesi provoca nei bovini sangue nelle urine e nei cavalli una carenza di tiamina (la vitamina B1)."}
+    semplice:
+      - "Prima di sfalciare o far pascolare, guardare il prato: alcune piante uccidono anche da secche."
+    ricorda:
+      - "Colchico, senecio e oleandro restano velenosi nel fieno."
+      - "Segni strani dopo un cambio di fieno: toglierlo e chiamare il veterinario."
+    attenzione:
+      - "Il riconoscimento delle piante velenose va confermato da un esperto: una foto non basta per una diagnosi."
+    verifica:
+      - domanda: "Quale pianta resta velenosa nel fieno e dà segni dopo circa 48 ore?"
+        opzioni: ["Il colchico", "La cicoria", "Il loietto"]
+        giusta: 0
+        perche: "La colchicina resiste all'essiccazione e i segni arrivano dopo circa 48 ore."
+      - domanda: "Quante foglie di oleandro possono bastare per una vacca adulta?"
+        opzioni: ["5-10 foglie", "Serve un cespuglio intero", "Sono velenosi solo i fiori"]
+        giusta: 0
+        perche: "Bastano 5-10 foglie: è velenoso fresco e secco."
+    fonti:
+      - {titolo: "Akaberi e altri, 2015: la ferula, usi e tossicità (accesso aperto)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4764105/"}
+      - {titolo: "Cortinovis e Caloni, 2015: piante con alcaloidi velenose per bovini e cavalli in Europa (Toxins)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4690134/"}
+      - {titolo: "Varga e Puschner, 2012: avvelenamenti dei bovini, oleandro e senecio (accesso aperto)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6065581/"}
+      - {titolo: "Barmettler e altri, 2025: colchico nel fieno in una stalla svizzera (accesso aperto)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12679959/"}
+      - {titolo: "Kato-Noguchi e altri, 2026: la felce aquilina, tossicità (Plants, accesso aperto)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12899388/"}
+    numeri_fonti:
+      - "PMC4690134: segni del colchico circa 48 ore dopo il pasto"
+      - "PMC6065581: senecio, l'insilamento riduce circa il 90% degli alcaloidi; oleandro 5-10 foglie per una vacca adulta, morte in 2-8 ore"
+      - "PMC12899388: segni dopo 3 mesi di felce; tiamina (vitamina B1)"

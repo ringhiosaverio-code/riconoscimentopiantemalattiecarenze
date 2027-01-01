@@ -1788,5 +1788,1262 @@
     }
    ]
   }
+ ],
+ "leg_azoto": [
+  {
+   "id": "piante",
+   "titolo": "Leguminose e radici",
+   "tipo": "esempi",
+   "nota": "",
+   "voci": [
+    {
+     "posto": "az_noduli",
+     "pid": 594788052,
+     "oid": 328258302,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/594788052/square.jpg",
+     "img": "lc5a27f67.webp",
+     "e": "Noduli sulle radici di una leguminosa",
+     "g": "",
+     "m": 11,
+     "l": "estero",
+     "c": "(c) Sam Kieschnick, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY",
+     "n": "Noduli radicali"
+    },
+    {
+     "posto": "az_fava",
+     "pid": 276626760,
+     "oid": 160092240,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/276626760/square.jpeg",
+     "img": "l8d1b1aa6.webp",
+     "e": "Fava in fiore",
+     "g": "",
+     "m": 5,
+     "l": "Italia",
+     "c": "no rights reserved, iNaturalist",
+     "lic": "CC0",
+     "n": "Fava"
+    }
+   ]
+  }
+ ],
+ "leg_medica": [
+  {
+   "id": "piante",
+   "titolo": "La medica in campo",
+   "tipo": "esempi",
+   "nota": "",
+   "voci": [
+    {
+     "posto": "med_fiore",
+     "pid": 131874753,
+     "oid": 80457861,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/131874753/square.jpeg",
+     "img": "l5b2b477f.webp",
+     "e": "Erba medica in fiore",
+     "g": "",
+     "m": 5,
+     "l": "Italia",
+     "c": "no rights reserved, iNaturalist",
+     "lic": "CC0",
+     "n": "Erba medica"
+    },
+    {
+     "posto": "med_frutto",
+     "pid": 321184223,
+     "oid": 184044894,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/321184223/square.jpeg",
+     "img": "l6bf5907e.webp",
+     "e": "Baccelli a spirale della medica",
+     "g": "",
+     "m": 9,
+     "l": "Italia",
+     "c": "(c) Daniel Cahen, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY",
+     "n": "Erba medica"
+    },
+    {
+     "posto": "med_fitonomo",
+     "pid": 8523561,
+     "oid": 6716401,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/8523561/square.jpeg",
+     "img": "l33145685.webp",
+     "e": "Fitonomo, un insetto della medica",
+     "g": "",
+     "m": 5,
+     "l": "Italia",
+     "c": "(c) Luca Fornasari, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY",
+     "n": "Fitonomo"
+    }
+   ]
+  }
+ ],
+ "leg_sulla": [
+  {
+   "id": "piante",
+   "titolo": "La sulla",
+   "tipo": "esempi",
+   "nota": "",
+   "voci": [
+    {
+     "posto": "sul_fiore",
+     "pid": 489148767,
+     "oid": 271258690,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/489148767/square.jpg",
+     "img": "lb841e08e.webp",
+     "e": "Sulla in fiore",
+     "g": "",
+     "m": 4,
+     "l": "Calabria",
+     "c": "(c) Deb Peak, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC"
+    },
+    {
+     "posto": "sul_frutto",
+     "pid": 289938398,
+     "oid": 167373229,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/289938398/square.jpeg",
+     "img": "led86024b.webp",
+     "e": "Un sulleto in fiore",
+     "g": "",
+     "m": 6,
+     "l": "Italia",
+     "c": "(c) Francesco Santoro, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY"
+    }
+   ]
+  }
+ ],
+ "leg_trifogli_annuali": [
+  {
+   "id": "piante",
+   "titolo": "I tre trifogli annuali",
+   "tipo": "esempi",
+   "nota": "",
+   "voci": [
+    {
+     "posto": "tri_aless",
+     "pid": 661449642,
+     "oid": 362405271,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/661449642/square.jpg",
+     "img": "l4ffd32f0.webp",
+     "e": "Trifoglio alessandrino",
+     "g": "",
+     "m": 5,
+     "l": "Italia",
+     "c": "(c) Francesco Santoro, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY",
+     "n": "Trifoglio alessandrino"
+    },
+    {
+     "posto": "tri_incar",
+     "pid": 132380504,
+     "oid": 80752993,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/132380504/square.jpeg",
+     "img": "lb7a43d85.webp",
+     "e": "Trifoglio incarnato in fiore",
+     "g": "",
+     "m": 5,
+     "l": "Italia",
+     "c": "no rights reserved, iNaturalist",
+     "lic": "CC0",
+     "n": "Trifoglio incarnato"
+    },
+    {
+     "posto": "tri_sott",
+     "pid": 628445478,
+     "oid": 344886853,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/628445478/square.jpg",
+     "img": "le4a70fb5.webp",
+     "e": "Trifoglio sotterraneo",
+     "g": "",
+     "m": 3,
+     "l": "Calabria",
+     "c": "(c) Gabriele La Grasta, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC",
+     "n": "Trifoglio sotterraneo"
+    }
+   ]
+  }
+ ],
+ "leg_trifogli_prato": [
+  {
+   "id": "piante",
+   "titolo": "Violetto e ladino",
+   "tipo": "esempi",
+   "nota": "",
+   "voci": [
+    {
+     "posto": "tri_viol",
+     "pid": 37901578,
+     "oid": 24511036,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/37901578/square.jpeg",
+     "img": "lb9fa680b.webp",
+     "e": "Trifoglio violetto in fiore",
+     "g": "",
+     "m": 5,
+     "l": "Italia",
+     "c": "(c) Gianni Del Bufalo bygdb, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY"
+    },
+    {
+     "posto": "tri_lad",
+     "pid": 420776378,
+     "oid": 236511314,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/420776378/square.jpeg",
+     "img": "l1a81ac13.webp",
+     "e": "Trifoglio bianco (ladino) in fiore",
+     "g": "",
+     "m": 8,
+     "l": "Italia",
+     "c": "(c) Andrea Gobetti, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY"
+    }
+   ]
+  }
+ ],
+ "leg_lupinella_ginestrino": [
+  {
+   "id": "piante",
+   "titolo": "Lupinella e ginestrino",
+   "tipo": "esempi",
+   "nota": "",
+   "voci": [
+    {
+     "posto": "lup_fiore",
+     "pid": 76692379,
+     "oid": 48337290,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/76692379/square.jpg",
+     "img": "l66534335.webp",
+     "e": "Lupinella in fiore",
+     "g": "",
+     "m": 6,
+     "l": "Italia",
+     "c": "(c) pavlaki1968, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY"
+    },
+    {
+     "posto": "gin_fiore",
+     "pid": 201946513,
+     "oid": 119462622,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/201946513/square.jpeg",
+     "img": "l9e6a0e43.webp",
+     "e": "Ginestrino in fiore",
+     "g": "",
+     "m": 5,
+     "l": "Italia",
+     "c": "(c) Francesco Santoro, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY"
+    },
+    {
+     "posto": "gin_frutto",
+     "pid": 551532037,
+     "oid": 305894365,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/551532037/square.jpg",
+     "img": "lf97f9cef.webp",
+     "e": "Baccelli del ginestrino",
+     "g": "",
+     "m": 8,
+     "l": "Italia",
+     "c": "(c) Mirko Tomasi, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC"
+    }
+   ]
+  }
+ ],
+ "leg_vecce": [
+  {
+   "id": "piante",
+   "titolo": "Le vecce",
+   "tipo": "esempi",
+   "nota": "",
+   "voci": [
+    {
+     "posto": "vec_com",
+     "pid": 266169948,
+     "oid": 154064776,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/266169948/square.jpeg",
+     "img": "l70e4828a.webp",
+     "e": "Veccia comune in fiore",
+     "g": "",
+     "m": 4,
+     "l": "Calabria",
+     "c": "no rights reserved, iNaturalist",
+     "lic": "CC0"
+    },
+    {
+     "posto": "vec_vil",
+     "pid": 93783179,
+     "oid": 58729601,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/93783179/square.jpeg",
+     "img": "l915f1a9c.webp",
+     "e": "Veccia villosa in fiore",
+     "g": "",
+     "m": 8,
+     "l": "Italia",
+     "c": "(c) Joey Bom, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY"
+    }
+   ]
+  }
+ ],
+ "leg_fava": [
+  {
+   "id": "piante",
+   "titolo": "La fava",
+   "tipo": "esempi",
+   "nota": "",
+   "voci": [
+    {
+     "posto": "fav_fiore",
+     "pid": 271034481,
+     "oid": 156724207,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/271034481/square.jpeg",
+     "img": "l5e0ed4e4.webp",
+     "e": "Fiori della fava",
+     "g": "",
+     "m": 4,
+     "l": "Italia",
+     "c": "(c) Alin, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY"
+    },
+    {
+     "posto": "fav_frutto",
+     "pid": 541981361,
+     "oid": 300791836,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/541981361/square.jpg",
+     "img": "la94f66b5.webp",
+     "e": "Baccelli di fava",
+     "g": "",
+     "m": 7,
+     "l": "estero",
+     "c": "(c) Patrick Hacker, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY"
+    },
+    {
+     "posto": "fav_orob",
+     "pid": 546495075,
+     "oid": 303355813,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/546495075/square.jpg",
+     "img": "l38dabd22.webp",
+     "e": "Orobanche, la parassita della fava",
+     "g": "",
+     "m": 5,
+     "l": "Calabria",
+     "c": "(c) Lorenzo Cecchi, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC"
+    }
+   ]
+  }
+ ],
+ "leg_pisello": [
+  {
+   "id": "piante",
+   "titolo": "Il pisello",
+   "tipo": "esempi",
+   "nota": "",
+   "voci": [
+    {
+     "posto": "pis_fiore",
+     "pid": 265960221,
+     "oid": 153951581,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/265960221/square.jpeg",
+     "img": "la040ec0b.webp",
+     "e": "Pisello in fiore",
+     "g": "",
+     "m": 4,
+     "l": "Italia",
+     "c": "(c) Francesco Santoro, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY"
+    },
+    {
+     "posto": "pis_frutto",
+     "pid": 541981678,
+     "oid": 300791845,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/541981678/square.jpg",
+     "img": "l2239a235.webp",
+     "e": "Baccelli di pisello",
+     "g": "",
+     "m": 7,
+     "l": "estero",
+     "c": "(c) Patrick Hacker, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY"
+    },
+    {
+     "posto": "pis_tonchio",
+     "pid": 275922752,
+     "oid": 159696336,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/275922752/square.jpg",
+     "img": "l8752525f.webp",
+     "e": "Tonchio del pisello",
+     "g": "",
+     "m": 5,
+     "l": "Italia",
+     "c": "(c) Davide, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC"
+    }
+   ]
+  }
+ ],
+ "leg_cece": [
+  {
+   "id": "piante",
+   "titolo": "Il cece",
+   "tipo": "esempi",
+   "nota": "",
+   "voci": [
+    {
+     "posto": "cec_pianta",
+     "pid": 690324706,
+     "oid": 377500270,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/690324706/square.jpg",
+     "img": "lc2ff2756.webp",
+     "e": "Pianta di cece",
+     "g": "",
+     "m": 7,
+     "l": "Calabria",
+     "c": "(c) Gabriele La Grasta, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC"
+    },
+    {
+     "posto": "cec_pianta",
+     "pid": 286528956,
+     "oid": 165521762,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/286528956/square.jpeg",
+     "img": "l7fbaf099.webp",
+     "e": "Pianta di cece",
+     "g": "",
+     "m": 6,
+     "l": "Italia",
+     "c": "(c) fabio1960, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC"
+    },
+    {
+     "posto": "cec_frutto",
+     "pid": 189256138,
+     "oid": 112063568,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/189256138/square.jpeg",
+     "img": "l12701b2f.webp",
+     "e": "Baccelli di cece",
+     "g": "",
+     "m": 4,
+     "l": "estero",
+     "c": "(c) שמואל, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC"
+    }
+   ]
+  }
+ ],
+ "leg_lenticchia": [
+  {
+   "id": "piante",
+   "titolo": "La lenticchia",
+   "tipo": "esempi",
+   "nota": "",
+   "voci": [
+    {
+     "posto": "len_pianta",
+     "pid": 277557845,
+     "oid": 160616737,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/277557845/square.jpeg",
+     "img": "l2b5c6c9e.webp",
+     "e": "Pianta di lenticchia",
+     "g": "",
+     "m": 5,
+     "l": "Italia",
+     "c": "(c) lucapassalacqua, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC"
+    },
+    {
+     "posto": "len_fiore",
+     "pid": 617304312,
+     "oid": 339349601,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/617304312/square.jpg",
+     "img": "lff9a8c07.webp",
+     "e": "Lenticchia in fiore",
+     "g": "",
+     "m": 6,
+     "l": "Italia",
+     "c": "(c) Lorenzo Cecchi, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC"
+    }
+   ]
+  }
+ ],
+ "leg_fagiolo": [
+  {
+   "id": "piante",
+   "titolo": "Il fagiolo",
+   "tipo": "esempi",
+   "nota": "",
+   "voci": [
+    {
+     "posto": "fag_fiore",
+     "pid": 204927840,
+     "oid": 121120516,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/204927840/square.jpg",
+     "img": "l7058a615.webp",
+     "e": "Fagiolo in fiore",
+     "g": "",
+     "m": 6,
+     "l": "estero",
+     "c": "no rights reserved, iNaturalist",
+     "lic": "CC0"
+    },
+    {
+     "posto": "fag_frutto",
+     "pid": 152470904,
+     "oid": 92117914,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/152470904/square.jpeg",
+     "img": "lae934dbe.webp",
+     "e": "Baccelli di fagiolo",
+     "g": "",
+     "m": 8,
+     "l": "estero",
+     "c": "(c) Sandra Cellina, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY"
+    }
+   ]
+  }
+ ],
+ "leg_lupino": [
+  {
+   "id": "piante",
+   "titolo": "I lupini",
+   "tipo": "esempi",
+   "nota": "",
+   "voci": [
+    {
+     "posto": "lpn_bianco",
+     "pid": 270874357,
+     "oid": 156637207,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/270874357/square.jpg",
+     "img": "ld3da59a2.webp",
+     "e": "Lupino bianco",
+     "g": "",
+     "m": 3,
+     "l": "Italia",
+     "c": "(c) Mario Bassini, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY"
+    },
+    {
+     "posto": "lpn_giallo",
+     "pid": 484149631,
+     "oid": 269280629,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/484149631/square.jpeg",
+     "img": "l3836d2a2.webp",
+     "e": "Lupino giallo",
+     "g": "",
+     "m": 3,
+     "l": "estero",
+     "c": "(c) Paulo Galvão, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY"
+    },
+    {
+     "posto": "lpn_frutto",
+     "pid": 81932954,
+     "oid": 51568312,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/81932954/square.jpeg",
+     "img": "l7e4589aa.webp",
+     "e": "Baccelli del lupino bianco",
+     "g": "",
+     "m": 6,
+     "l": "estero",
+     "c": "(c) Σάββας Ζαφειρίου (Savvas Zafeiriou), some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC"
+    }
+   ]
+  }
+ ],
+ "leg_soia": [
+  {
+   "id": "piante",
+   "titolo": "La soia",
+   "tipo": "esempi",
+   "nota": "",
+   "voci": [
+    {
+     "posto": "soi_pianta",
+     "pid": 425528575,
+     "oid": 238970422,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/425528575/square.jpeg",
+     "img": "lecd9dac2.webp",
+     "e": "Pianta di soia",
+     "g": "",
+     "m": 8,
+     "l": "Italia",
+     "c": "(c) Sarah, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC"
+    },
+    {
+     "posto": "soi_frutto",
+     "pid": 760131697,
+     "oid": 413043695,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/760131697/square.jpg",
+     "img": "l0f0420bd.webp",
+     "e": "Baccelli di soia",
+     "g": "",
+     "m": 11,
+     "l": "Italia",
+     "c": "(c) Piero Tedeschi, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC"
+    }
+   ]
+  }
+ ],
+ "leg_minori": [
+  {
+   "id": "piante",
+   "titolo": "Le quattro",
+   "tipo": "esempi",
+   "nota": "",
+   "voci": [
+    {
+     "posto": "min_cicer",
+     "pid": 576928492,
+     "oid": 319174868,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/576928492/square.jpg",
+     "img": "lb07122d5.webp",
+     "e": "Cicerchia in fiore",
+     "g": "",
+     "m": 6,
+     "l": "estero",
+     "c": "(c) zebedeugalinha, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY",
+     "n": "Cicerchia"
+    },
+    {
+     "posto": "min_arac",
+     "pid": 230782177,
+     "oid": 135199939,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/230782177/square.jpg",
+     "img": "lfee5eadb.webp",
+     "e": "Arachide",
+     "g": "",
+     "m": 9,
+     "l": "estero",
+     "c": "(c) drchancey, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC",
+     "n": "Arachide"
+    },
+    {
+     "posto": "min_fieno",
+     "pid": 624218253,
+     "oid": 342753388,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/624218253/square.jpg",
+     "img": "l6589e393.webp",
+     "e": "Fieno greco",
+     "g": "",
+     "m": 3,
+     "l": "Italia",
+     "c": "(c) sarachiarello, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC",
+     "n": "Fieno greco"
+    },
+    {
+     "posto": "min_carr",
+     "pid": 380163079,
+     "oid": 215047137,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/380163079/square.jpeg",
+     "img": "lb4513cbb.webp",
+     "e": "Carrube sull'albero",
+     "g": "",
+     "m": 5,
+     "l": "Italia",
+     "c": "(c) Ladislav Čoček, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY",
+     "n": "Carrubo"
+    }
+   ]
+  }
+ ],
+ "leg_nemici": [
+  {
+   "id": "nemici",
+   "titolo": "I nemici dal vivo",
+   "tipo": "esempi",
+   "nota": "",
+   "voci": [
+    {
+     "posto": "nem_orob",
+     "pid": 606672250,
+     "oid": 334111573,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/606672250/square.jpg",
+     "img": "ldd9f4101.webp",
+     "e": "Orobanche fiorita nel campo",
+     "g": "",
+     "m": 4,
+     "l": "Italia",
+     "c": "(c) gwynmwilliams, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY",
+     "n": "Orobanche"
+    },
+    {
+     "posto": "nem_cusc",
+     "pid": 577229699,
+     "oid": 319331473,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/577229699/square.jpg",
+     "img": "lfb6aef9c.webp",
+     "e": "Cuscuta che avvolge le piante",
+     "g": "",
+     "m": 10,
+     "l": "Calabria",
+     "c": "(c) Gabriele La Grasta, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC",
+     "n": "Cuscuta"
+    },
+    {
+     "posto": "nem_tonchio",
+     "pid": 185963163,
+     "oid": 110255483,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/185963163/square.jpg",
+     "img": "l88693f03.webp",
+     "e": "Tonchio della fava",
+     "g": "",
+     "m": 4,
+     "l": "estero",
+     "c": "(c) Dutza K., some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY",
+     "n": "Tonchio"
+    },
+    {
+     "posto": "nem_afide",
+     "pid": 43139519,
+     "oid": 27708265,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/43139519/square.jpg",
+     "img": "le5e56560.webp",
+     "e": "Afide nero delle leguminose",
+     "g": "",
+     "m": 6,
+     "l": "estero",
+     "c": "(c) Вячеслав Юсупов, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY",
+     "n": "Afidi"
+    }
+   ]
+  }
+ ],
+ "for_loiessa": [
+  {
+   "id": "piante",
+   "titolo": "I due loietti",
+   "tipo": "esempi",
+   "nota": "",
+   "voci": [
+    {
+     "posto": "loi_ital",
+     "pid": 294920864,
+     "oid": 170068063,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/294920864/square.jpeg",
+     "img": "lab6a95a2.webp",
+     "e": "Loiessa (loietto italico) in spiga",
+     "g": "",
+     "m": 6,
+     "l": "Italia",
+     "c": "(c) Bernhard Hildebrand, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY"
+    },
+    {
+     "posto": "loi_ingl",
+     "pid": 138583772,
+     "oid": 84325977,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/138583772/square.jpeg",
+     "img": "l7283a7aa.webp",
+     "e": "Loietto inglese in spiga",
+     "g": "",
+     "m": 6,
+     "l": "Italia",
+     "c": "(c) Guglielmo Vacirca, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC"
+    }
+   ]
+  }
+ ],
+ "for_graminacee": [
+  {
+   "id": "piante",
+   "titolo": "Le graminacee da prato",
+   "tipo": "esempi",
+   "nota": "",
+   "voci": [
+    {
+     "posto": "gra_arund",
+     "pid": 66943367,
+     "oid": 42169860,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/66943367/square.jpeg",
+     "img": "lbe9f3b2b.webp",
+     "e": "Festuca arundinacea",
+     "g": "",
+     "m": 6,
+     "l": "Italia",
+     "c": "(c) lucapassalacqua, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC",
+     "n": "Festuca arundinacea"
+    },
+    {
+     "posto": "gra_prat",
+     "pid": 139471453,
+     "oid": 84830036,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/139471453/square.jpeg",
+     "img": "l5218bcc3.webp",
+     "e": "Festuca dei prati",
+     "g": "",
+     "m": 6,
+     "l": "Italia",
+     "c": "(c) Giovanni Perico, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC",
+     "n": "Festuca dei prati"
+    },
+    {
+     "posto": "gra_mazz",
+     "pid": 674547974,
+     "oid": 369289639,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/674547974/square.jpg",
+     "img": "l49e5986c.webp",
+     "e": "Erba mazzolina",
+     "g": "",
+     "m": 5,
+     "l": "Calabria",
+     "c": "(c) Gabriele La Grasta, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC",
+     "n": "Erba mazzolina"
+    },
+    {
+     "posto": "gra_coda",
+     "pid": 213115993,
+     "oid": 125659936,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/213115993/square.jpeg",
+     "img": "l98ede577.webp",
+     "e": "Coda di topo",
+     "g": "",
+     "m": 7,
+     "l": "Italia",
+     "c": "(c) Giovanni Perico, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC",
+     "n": "Coda di topo"
+    },
+    {
+     "posto": "gra_gram",
+     "pid": 572629109,
+     "oid": 316917277,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/572629109/square.jpg",
+     "img": "l9407f060.webp",
+     "e": "Gramigna",
+     "g": "",
+     "m": 9,
+     "l": "Calabria",
+     "c": "(c) Gabriele La Grasta, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC",
+     "n": "Gramigna"
+    }
+   ]
+  }
+ ],
+ "for_cereali": [
+  {
+   "id": "piante",
+   "titolo": "I cereali",
+   "tipo": "esempi",
+   "nota": "",
+   "voci": [
+    {
+     "posto": "cer_avena",
+     "pid": 325702323,
+     "oid": 186378364,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/325702323/square.jpeg",
+     "img": "l0e1bd6e9.webp",
+     "e": "Avena",
+     "g": "",
+     "m": 10,
+     "l": "Italia",
+     "c": "(c) Giovanni Perico, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC",
+     "n": "Avena"
+    },
+    {
+     "posto": "cer_orzo",
+     "pid": 665575064,
+     "oid": 364580118,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/665575064/square.jpg",
+     "img": "lc98cc8f3.webp",
+     "e": "Orzo",
+     "g": "",
+     "m": 5,
+     "l": "Italia",
+     "c": "(c) Andrea Albani, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY",
+     "n": "Orzo"
+    },
+    {
+     "posto": "cer_tritic",
+     "pid": 172368150,
+     "oid": 103039672,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/172368150/square.jpg",
+     "img": "lb071cd1c.webp",
+     "e": "Triticale",
+     "g": "",
+     "m": 6,
+     "l": "estero",
+     "c": "(c) Sergey Mayorov, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC",
+     "n": "Triticale"
+    },
+    {
+     "posto": "cer_segale",
+     "pid": 689725601,
+     "oid": 377190241,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/689725601/square.jpg",
+     "img": "l3315ee24.webp",
+     "e": "Segale",
+     "g": "",
+     "m": 7,
+     "l": "estero",
+     "c": "no rights reserved, iNaturalist",
+     "lic": "CC0",
+     "n": "Segale"
+    },
+    {
+     "posto": "cer_clav",
+     "pid": 46296541,
+     "oid": 29658921,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/46296541/square.jpeg",
+     "img": "l854c7831.webp",
+     "e": "Segale cornuta: gli sclerozi scuri sulla spiga",
+     "g": "",
+     "m": 7,
+     "l": "Italia",
+     "c": "no rights reserved, iNaturalist",
+     "lic": "CC0",
+     "n": "Segale cornuta"
+    }
+   ]
+  }
+ ],
+ "for_mais": [
+  {
+   "id": "piante",
+   "titolo": "Il mais",
+   "tipo": "esempi",
+   "nota": "",
+   "voci": [
+    {
+     "posto": "mais_pianta",
+     "pid": 88567268,
+     "oid": 55613168,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/88567268/square.jpeg",
+     "img": "ld885ab01.webp",
+     "e": "Mais in campo",
+     "g": "",
+     "m": 8,
+     "l": "Italia",
+     "c": "(c) valentinabrambi, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC"
+    },
+    {
+     "posto": "mais_spiga",
+     "pid": 50637091,
+     "oid": 32295350,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/50637091/square.jpeg",
+     "img": "le6d82ef3.webp",
+     "e": "Spiga di mais",
+     "g": "",
+     "m": 9,
+     "l": "Italia",
+     "c": "(c) Maria Rita Gelso, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC"
+    }
+   ]
+  }
+ ],
+ "for_sorgo": [
+  {
+   "id": "piante",
+   "titolo": "Sorgo, miglio e panìco",
+   "tipo": "esempi",
+   "nota": "",
+   "voci": [
+    {
+     "posto": "sor_colt",
+     "pid": 557046902,
+     "oid": 308743187,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/557046902/square.jpg",
+     "img": "l77202c92.webp",
+     "e": "Sorgo in campo",
+     "g": "",
+     "m": 8,
+     "l": "Italia",
+     "c": "(c) adtll, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC",
+     "n": "Sorgo"
+    },
+    {
+     "posto": "sor_selv",
+     "pid": 54778105,
+     "oid": 34779159,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/54778105/square.jpg",
+     "img": "l825cf4f5.webp",
+     "e": "Sorgo selvatico (Sorghum halepense)",
+     "g": "",
+     "m": 10,
+     "l": "Calabria",
+     "c": "(c) Tony Iwane, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC",
+     "n": "Sorgo selvatico"
+    },
+    {
+     "posto": "sor_miglio",
+     "pid": 585364053,
+     "oid": 323503090,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/585364053/square.jpg",
+     "img": "lfacc8183.webp",
+     "e": "Miglio",
+     "g": "",
+     "m": 10,
+     "l": "Italia",
+     "c": "(c) Alex Press, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY",
+     "n": "Miglio"
+    }
+   ]
+  }
+ ],
+ "for_altri": [
+  {
+   "id": "piante",
+   "titolo": "Le altre foraggere",
+   "tipo": "esempi",
+   "nota": "",
+   "voci": [
+    {
+     "posto": "alt_colza",
+     "pid": 639077637,
+     "oid": 350273613,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/639077637/square.jpg",
+     "img": "l4e374914.webp",
+     "e": "Colza in fiore",
+     "g": "",
+     "m": 5,
+     "l": "Italia",
+     "c": "(c) Francesco, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC",
+     "n": "Colza"
+    },
+    {
+     "posto": "alt_cavolo",
+     "pid": 764310398,
+     "oid": 415110011,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/764310398/square.jpg",
+     "img": "lb20129b2.webp",
+     "e": "Cavolo, pianta giovane",
+     "g": "",
+     "m": 11,
+     "l": "Calabria",
+     "c": "(c) Benedetta Andiloro, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC",
+     "n": "Cavolo"
+    },
+    {
+     "posto": "alt_bietola",
+     "pid": 89964934,
+     "oid": 56453330,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/89964934/square.jpg",
+     "img": "l754860fe.webp",
+     "e": "Bietola selvatica: stessa specie di quella coltivata",
+     "g": "",
+     "m": 8,
+     "l": "Calabria",
+     "c": "(c) frahome, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC",
+     "n": "Bietola"
+    },
+    {
+     "posto": "alt_cicoria",
+     "pid": 131872714,
+     "oid": 80456537,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/131872714/square.jpeg",
+     "img": "l2e7d745f.webp",
+     "e": "Cicoria in fiore",
+     "g": "",
+     "m": 5,
+     "l": "Italia",
+     "c": "no rights reserved, iNaturalist",
+     "lic": "CC0",
+     "n": "Cicoria"
+    }
+   ]
+  }
+ ],
+ "for_muffe": [
+  {
+   "id": "muffe",
+   "titolo": "Muffe dal vivo",
+   "tipo": "esempi",
+   "nota": "",
+   "voci": [
+    {
+     "posto": "muf_asp",
+     "pid": 240664954,
+     "oid": 140582527,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/240664954/square.jpg",
+     "img": "l641027a2.webp",
+     "e": "Muffa Aspergillus: sulla spiga e da vicino",
+     "g": "",
+     "m": 10,
+     "l": "estero",
+     "c": "(c) Annie Weissman, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY"
+    },
+    {
+     "posto": "muf_asp",
+     "pid": 663699050,
+     "oid": 363583349,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/663699050/square.jpg",
+     "img": "l90ec5d6f.webp",
+     "e": "Muffa Aspergillus: sulla spiga e da vicino",
+     "g": "",
+     "m": 5,
+     "l": "estero",
+     "c": "(c) campbellfmh, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC"
+    }
+   ]
+  }
+ ],
+ "for_velenose": [
+  {
+   "id": "velenose",
+   "titolo": "Riconoscerle dal vivo",
+   "tipo": "esempi",
+   "nota": "",
+   "voci": [
+    {
+     "posto": "vel_ferula",
+     "pid": 348229723,
+     "oid": 197679531,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/348229723/square.jpeg",
+     "img": "l951516ed.webp",
+     "e": "Ferula in fiore",
+     "g": "",
+     "m": 5,
+     "l": "Italia",
+     "c": "(c) Gabriele Pradelli, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY",
+     "n": "Ferula"
+    },
+    {
+     "posto": "vel_ferula_f",
+     "pid": 258509414,
+     "oid": 149969466,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/258509414/square.jpeg",
+     "img": "l779e2968.webp",
+     "e": "Ferula: le foglie prima della fioritura",
+     "g": "",
+     "m": 3,
+     "l": "Calabria",
+     "c": "(c) seldona, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC",
+     "n": "Ferula"
+    },
+    {
+     "posto": "vel_colch",
+     "pid": 623269383,
+     "oid": 342277123,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/623269383/square.jpg",
+     "img": "l7ce74be0.webp",
+     "e": "Colchico: i fiori d'autunno",
+     "g": "",
+     "m": 9,
+     "l": "Italia",
+     "c": "(c) Drepanostoma, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY",
+     "n": "Colchico"
+    },
+    {
+     "posto": "vel_colch_f",
+     "pid": 362319469,
+     "oid": 204949752,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/362319469/square.jpeg",
+     "img": "lf898cbc1.webp",
+     "e": "Colchico: le foglie di primavera",
+     "g": "",
+     "m": 4,
+     "l": "Italia",
+     "c": "(c) Gabriele La Grasta, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC",
+     "n": "Colchico"
+    },
+    {
+     "posto": "vel_cicuta",
+     "pid": 705149886,
+     "oid": 385183380,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/705149886/square.jpg",
+     "img": "l810c915a.webp",
+     "e": "Cicuta: la pianta in fiore",
+     "g": "",
+     "m": 6,
+     "l": "Italia",
+     "c": "(c) fmunoz, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY",
+     "n": "Cicuta"
+    },
+    {
+     "posto": "vel_cicuta_f",
+     "pid": 497622920,
+     "oid": 277135318,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/497622920/square.jpeg",
+     "img": "l93a64067.webp",
+     "e": "Cicuta: le foglie",
+     "g": "",
+     "m": 4,
+     "l": "Italia",
+     "c": "(c) Zeke Marshall, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY",
+     "n": "Cicuta"
+    },
+    {
+     "posto": "vel_senecio",
+     "pid": 534828972,
+     "oid": 296991891,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/534828972/square.jpg",
+     "img": "leb88055c.webp",
+     "e": "Senecio in fiore",
+     "g": "",
+     "m": 7,
+     "l": "Italia",
+     "c": "(c) Mirko Tomasi, some rights reserved (CC BY-NC), iNaturalist",
+     "lic": "CC BY-NC",
+     "n": "Senecio"
+    },
+    {
+     "posto": "vel_oleandro",
+     "pid": 571833052,
+     "oid": 316497031,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/571833052/square.jpg",
+     "img": "l6b73cf0a.webp",
+     "e": "Oleandro",
+     "g": "",
+     "m": 9,
+     "l": "Italia",
+     "c": "(c) Marco Zaccaria Di Fraia, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY",
+     "n": "Oleandro"
+    },
+    {
+     "posto": "vel_felce",
+     "pid": 147797364,
+     "oid": 89496925,
+     "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/147797364/square.jpg",
+     "img": "l0ba8eb8d.webp",
+     "e": "Felce aquilina",
+     "g": "",
+     "m": 7,
+     "l": "Calabria",
+     "c": "(c) Luca Fornasari, some rights reserved (CC BY), iNaturalist",
+     "lic": "CC BY",
+     "n": "Felce aquilina"
+    }
+   ]
+  }
  ]
 }

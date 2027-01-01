@@ -208,6 +208,178 @@ cal_vite:
   lob_adulto:
   - 619212008
   - 2643995
+for_altri:
+  alt_bietola:
+  - 89964934
+  alt_cavolo:
+  - 764310398
+  alt_cicoria:
+  - 131872714
+  alt_colza:
+  - 639077637
+for_cereali:
+  cer_avena:
+  - 325702323
+  cer_clav:
+  - 46296541
+  cer_orzo:
+  - 665575064
+  cer_segale:
+  - 689725601
+  cer_tritic:
+  - 172368150
+for_graminacee:
+  gra_arund:
+  - 66943367
+  gra_coda:
+  - 213115993
+  gra_gram:
+  - 572629109
+  gra_mazz:
+  - 674547974
+  gra_prat:
+  - 139471453
+for_loiessa:
+  loi_ingl:
+  - 138583772
+  loi_ital:
+  - 294920864
+for_mais:
+  mais_pianta:
+  - 88567268
+  mais_spiga:
+  - 50637091
+for_muffe:
+  muf_asp:
+  - 240664954
+  - 663699050
+for_sorgo:
+  sor_colt:
+  - 557046902
+  sor_miglio:
+  - 585364053
+  sor_selv:
+  - 54778105
+for_velenose:
+  vel_cicuta:
+  - 705149886
+  vel_cicuta_f:
+  - 497622920
+  vel_colch:
+  - 623269383
+  vel_colch_f:
+  - 362319469
+  vel_felce:
+  - 147797364
+  vel_ferula:
+  - 348229723
+  vel_ferula_f:
+  - 258509414
+  vel_oleandro:
+  - 571833052
+  vel_senecio:
+  - 534828972
+leg_azoto:
+  az_fava:
+  - 276626760
+  az_noduli:
+  - 594788052
+leg_cece:
+  cec_frutto:
+  - 189256138
+  cec_pianta:
+  - 690324706
+  - 286528956
+leg_fagiolo:
+  fag_fiore:
+  - 204927840
+  fag_frutto:
+  - 152470904
+leg_fava:
+  fav_fiore:
+  - 271034481
+  fav_frutto:
+  - 541981361
+  fav_orob:
+  - 546495075
+leg_lenticchia:
+  len_fiore:
+  - 617304312
+  len_pianta:
+  - 277557845
+leg_lupinella_ginestrino:
+  gin_fiore:
+  - 201946513
+  gin_frutto:
+  - 551532037
+  lup_fiore:
+  - 76692379
+leg_lupino:
+  lpn_bianco:
+  - 270874357
+  lpn_frutto:
+  - 81932954
+  lpn_giallo:
+  - 484149631
+leg_medica:
+  med_fiore:
+  - 131874753
+  med_fitonomo:
+  - 8523561
+  med_frutto:
+  - 321184223
+leg_minori:
+  min_arac:
+  - 230782177
+  min_carr:
+  - 380163079
+  min_cicer:
+  - 576928492
+  min_fieno:
+  - 624218253
+leg_nemici:
+  nem_afide:
+  - 43139519
+  nem_cusc:
+  - 577229699
+  nem_orob:
+  - 606672250
+  nem_tonchio:
+  - 185963163
+leg_pisello:
+  pis_fiore:
+  - 265960221
+  pis_frutto:
+  - 541981678
+  pis_tonchio:
+  - 275922752
+leg_soia:
+  soi_frutto:
+  - 760131697
+  soi_pianta:
+  - 425528575
+leg_sulla:
+  sul_fiore:
+  - 489148767
+  sul_frutto:
+  - 289938398
+leg_trifogli_annuali:
+  tri_aless:
+  - 661449642
+  tri_incar:
+  - 132380504
+  tri_sott:
+  - 628445478
+leg_trifogli_prato:
+  tri_lad:
+  - 420776378
+  tri_viol:
+  - 37901578
+leg_vecce:
+  vec_com:
+  - 266169948
+  vec_vil:
+  - 93783179
 nematodi:
   nem_galle:
   - 105283801

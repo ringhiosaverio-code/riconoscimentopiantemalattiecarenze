@@ -32,7 +32,8 @@ import lezioni_voce  # noqa: E402
 
 REPO_RAW = "https://raw.githubusercontent.com/ringhiosaverio-code/riconoscimentopiantemalattiecarenze"
 FILE_LEZIONI = ("lezioni_piante.yaml", "lezioni_malattie.yaml", "lezioni_insetti.yaml", "lezioni_prodotti.yaml",
-                "lezioni_rame.yaml", "lezioni_principi.yaml", "lezioni_nutrienti.yaml", "lezioni_calabria.yaml")
+                "lezioni_rame.yaml", "lezioni_principi.yaml", "lezioni_nutrienti.yaml", "lezioni_calabria.yaml",
+                "lezioni_leguminose.yaml", "lezioni_foraggere.yaml")
 FORNITORI = ("gowan", "mormino", "aifar")
 NOME_FORNITORE = {"gowan": "Gowan", "mormino": "Mormino", "aifar": "AIFAR"}
 CARENZE = {"carenza_di_ferro": "ferro", "carenza_di_magnesio": "magnesio", "carenza_di_zinco": "zinco",
@@ -197,7 +198,7 @@ def foto_lezione(gallerie):
     out = []
     for g in gallerie:
         voci = [{"img": "foto_lezioni/" + v["img"], "e": v["e"], "g": v.get("g", ""), "m": v.get("m"),
-                 "l": "fuori Italia" if v.get("l") == "estero" else v.get("l", ""), "c": credito_foto(v["c"]), "o": v.get("o") or f"https://www.inaturalist.org/observations/{v['oid']}"} for v in g["voci"]]
+                 "l": "fuori Italia" if v.get("l") == "estero" else v.get("l", ""), "c": credito_foto(v["c"]), "o": v.get("o") or f"https://www.inaturalist.org/observations/{v['oid']}", **({"n": v["n"]} if v.get("n") else {})} for v in g["voci"]]
         if voci:
             out.append({"id": g["id"], "titolo": g["titolo"], "tipo": g["tipo"], "nota": g.get("nota", ""), "voci": voci})
     return out
@@ -358,7 +359,7 @@ def quiz_con_foto(lz, gall):
     stadi = [v for g in gall if g["tipo"] == "stadi" for v in g["voci"]
              if ordine_stadio(v["e"]) < 4 and not re.search(r"parassitoid|predat|utile|formica", v["e"].lower())]
     fasi = [v for g in gall if g["tipo"] == "fasi" for v in g["voci"] if v.get("g")]
-    esempi = [v for g in gall if g["tipo"] == "esempi" for v in g["voci"] if v.get("g")]
+    esempi = [v for g in gall if g["tipo"] == "esempi" for v in g["voci"] if v.get("n") or v.get("g")]  # «n»: il nome per la domanda, senza titoletto
     if stadi:
         per_stadio = {}
         for v in stadi:
@@ -374,10 +375,10 @@ def quiz_con_foto(lz, gall):
             v = next(x for x in fasi if x["g"] == g)
             domande.append({"img": v["img"], "c": v["c"], "domanda": "In che momento dell'anno è la coltura?",
                             "opzioni": [g] + scegli_da(v["img"], 2, [x for x in nomi if x != g]), "giusta": 0, "perche": spiega_foto(v)})
-    nomi = list(dict.fromkeys(v["g"] for v in esempi))
+    nomi = list(dict.fromkeys(v.get("n") or v["g"] for v in esempi))
     if len(domande) < 2 and len(nomi) >= 3 and lz["id"] not in NOMI_NON_A_OCCHIO:
         for g in scegli_da(lz["id"], 2 - len(domande), nomi):
-            v = next(x for x in esempi if x["g"] == g)
+            v = next(x for x in esempi if (x.get("n") or x["g"]) == g)
             domande.append({"img": v["img"], "c": v["c"], "domanda": "Di che cosa si tratta?",
                             "opzioni": [g] + scegli_da(v["img"], 2, [x for x in nomi if x != g]), "giusta": 0, "perche": spiega_foto(v)})
     return domande

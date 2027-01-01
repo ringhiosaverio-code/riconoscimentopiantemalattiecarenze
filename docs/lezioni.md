@@ -1,14 +1,15 @@
 # Video-lezioni (schemi animati)
 
 Dentro la scheda **Corsi** dell'app c'è la sezione **Video-lezioni**: lezioni a passi, disegnate e animate, che spiegano
-in parole semplici le **piante e le colture**, le **malattie**, gli **insetti e gli acari** e come agiscono i **prodotti**
-(Gowan, Mormino, AIFAR) sulla pianta, sul fungo o sull'insetto. Funzionano anche senza rete, non pesano (sono disegni
-vettoriali, non video) e, se il telefono ha una voce italiana, possono essere lette ad alta voce.
+in parole semplici le **piante e le colture**, le **leguminose**, i **prati e gli erbai per gli animali**, le **malattie**,
+gli **insetti e gli acari** e come agiscono i **prodotti** (Gowan, Mormino, AIFAR) sulla pianta, sul fungo o sull'insetto.
+I disegni sono vettoriali (pesano pochissimo, non sono video) e il testo può essere letto da una voce italiana naturale.
 
 ## Dove si trovano nell'app
 
-- **Corsi → Video-lezioni**: otto gruppi che si aprono con un tocco («La Calabria: colture, periodi e zone», «Le piante e le colture», «Le malattie delle piante»,
-  «Gli insetti e gli acari», «Come agiscono i prodotti», «Il rame, sale per sale e prodotto per prodotto», «I principi attivi uno per uno», «I nutrienti e i concimi»; ogni gruppo dice quante lezioni ha e quante ne hai già viste), più la
+- **Corsi → Video-lezioni** (in cima alla pagina, con «Questo mese in Calabria»): dieci gruppi che si aprono con un tocco («La Calabria: colture, periodi e zone», «Le piante e le colture»,
+  «Le leguminose: da granella e da foraggio», «Prati, erbai e pascoli per gli animali», «Le malattie delle piante», «Gli insetti e gli acari», «Come agiscono i prodotti»,
+  «Il rame, sale per sale e prodotto per prodotto», «I principi attivi uno per uno», «I nutrienti e i concimi»; ogni gruppo dice quante lezioni ha e quante ne hai già viste), più la
   **ricerca**: una malattia, un insetto, una coltura, un prodotto, una sostanza o un codice (`peronospora vite`, `afidi`,
   `scudex`, `eddha`, `frac 3`, `irac 3a`), con i pulsanti Gowan / Mormino / AIFAR. Prima compaiono le lezioni, poi i prodotti; tra le lezioni vengono prima quelle dove la parola cercata sta nel titolo o nel riassunto, poi nei titoli dei passi, infine nelle parole chiave.
 - **Dentro ogni capitolo di un corso** (per esempio «Oidi (mal bianco)» nel corso Funghi): il pulsante «▶ Video-lezione» di
@@ -22,11 +23,20 @@ vettoriali, non video) e, se il telefono ha una voce italiana, possono essere le
 
 ## Com'è fatta una lezione
 
-Ogni lezione ha da 4 a 6 passi. Per ogni passo: un disegno che cambia (e si anima), un titolo e un testo breve. In più:
-«In parole semplici», «Da ricordare», «Attenzione», tutti i passi scritti (per chi non vuole l'animazione), i prodotti che
-lavorano così, le foto reali di campo (vedi sotto), le parole utili (glossario), 2 domande di verifica con la spiegazione della risposta giusta, le fonti.
+La lezione si apre con un riquadro «In parole semplici», poi 4-6 passi, le foto «Dal vivo» e il riassunto «Da ricordare».
+Per ogni passo: un disegno che cambia (e si anima), un titolo e un testo breve; le parole difficili si toccano per leggere la
+spiegazione. Il disegno si può aprire a **schermo intero** (anche in orizzontale). Una barra in alto salta alle parti della pagina:
+«Attenzione», tutti i passi scritti, i prodotti, le foto reali di campo (vedi sotto), le parole utili, il quiz (domande di testo e,
+dove ci sono abbastanza foto, «cosa si vede in questa foto»), le fonti.
 I comandi sono ‹ ▶ › (indietro, avvia/pausa, avanti), i puntini dei passi e la tastiera (frecce). Con
 «riduci animazioni» attivo nel telefono le animazioni si fermano e si vedono i disegni finali di ogni passo.
+
+## La voce
+
+La voce è generata al computer con un modello aperto (Supertonic 3, voce F3) da `scripts/lezioni_voce.py`, frase per frase, così il
+testo si illumina mentre si ascolta. I file audio stanno nella cartella `voce/` del repository (fuori dal sito, per il limite di
+1 GB) e l'app li scarica da GitHub quando servono. **«Salva per la campagna»** scarica prima foto e voce di una lezione (o di un
+gruppo) per usarle senza rete. Se un file manca o non c'è rete, l'app usa la voce italiana del telefono, quando c'è.
 
 ## Foto reali di campo
 
@@ -48,7 +58,7 @@ Le foto vengono da tre fonti:
   Su una macchina nuova `scarica` riscarica le foto che mancano. Una galleria può rimandare a quella di un'altra lezione (`da: lezione/galleria`: «L'anno nell'oliveto» usa le foto della lezione
   sull'olivo in Calabria, e così per agrumi e orto). Un posto con `qualita: any` (osservazioni non ancora confermate dalla comunità, solo per sintomi) va dichiarato nella nota della galleria.
   Non si lancia più di una `scarica` per volta: tutte scrivono `configs/lezioni_foto.json`.
-  Oggi: 120 foto (circa 3 MB, circa 25 KB l'una) per olivo, agrumi, pomodoro, vite, drupacee, frutteto, tripidi, insetti utili e nematodi.
+  Le foto nuove sono usate per le lezioni sulla Calabria, «L'anno…», insetti utili e nematodi, leguminose, prati ed erbai (circa 25 KB l'una).
 - **Figure di articoli ad accesso aperto ed EPPO** (`configs/lezioni_foto_fonti.yaml`, `scripts/lezioni_foto_fonti.py`) per gli stadi e i sintomi
   che su iNaturalist non ci sono: uovo, larva, pupa e danni della tignoletta, malattie del legno della vite, mal secco, Xylella, puntura e pupari
   della mosca delle olive (oliveto di Mirto, Calabria), pupa della mosca mediterranea, uovo di Tuta, danni dei tripidi e del ragnetto rosso.
@@ -67,7 +77,7 @@ le foto nuove stanno in `app/foto_lezioni/` e non in `app/quiz/` (che `scripts/b
 ## Da dove vengono i dati
 
 ```
-configs/lezioni_comuni.yaml        gli otto gruppi, il glossario (le parole utili) e l'avvertenza
+configs/lezioni_comuni.yaml        i dieci gruppi, il glossario (le parole utili) e l'avvertenza
 configs/lezioni_piante.yaml        lezioni su piante, colture e carenze (gruppo «piante»)
 configs/lezioni_malattie.yaml      lezioni sulle malattie (gruppo «malattie»)
 configs/lezioni_insetti.yaml       lezioni su insetti e acari (gruppo «insetti»)
@@ -78,6 +88,8 @@ configs/lezioni_nutrienti.yaml      5 lezioni sui nutrienti, con i concimi Gowan
 configs/lezioni_calabria.yaml      le lezioni sulla Calabria (gruppo «calabria»): le otto aree dei bollettini ARSAC e le colture per zona e per mese; ogni numero ha il suo
                                    «numeri_fonti» e il suo documento ARSAC; «colture_prodotti» lega la lezione ai prodotti Gowan (impieghi in etichetta su quelle colture),
                                    Mormino (dosi per quei gruppi di colture) e ai concimi nominati a mano
+configs/lezioni_leguminose.yaml    16 lezioni sulle leguminose da granella e da foraggio (gruppo «leguminose»), con i «numeri_fonti»
+configs/lezioni_foraggere.yaml     11 lezioni su prati, erbai, fieno e insilato, rischi per gli animali ed erbe velenose (gruppo «foraggere»)
 configs/lezioni_collegamenti.yaml  quali lezioni vanno in quale corso e quali regole legano un prodotto a una lezione
 configs/corsi.yaml / app/data/corsi.json   i capitoli e le schede dei corsi a cui si collegano le lezioni
 app/data/catalogo.json             prodotti Gowan (composizione, codici FRAC/IRAC, azione, frasi di etichetta)
@@ -90,6 +102,9 @@ app/lezioni_scene_calabria.js      i pezzi per le lezioni sulla Calabria: schema
 app/lezioni_scene_piante.js, _malattie.js, _insetti.js, _rame.js, _principi.js   le scene dei gruppi (nel rame: un solo disegno a sei passi per ogni sale o prodotto;
                                    nei principi: passi di base uguali per tutti, L.* = il prodotto, dove va, quando agisce, etichetta, limiti, e T.* = il disegno del
                                    bersaglio, uno per famiglia: DMI, ammine, actina, ecc.); lo stesso file ha le scene dello zolfo e dei nutrienti
+app/lezioni_disegni_foraggi.js     per leguminose e foraggere: un riquadro per passo, descritto con pochi dati (piante, calendario, tabella, numeri, animali…)
+app/lezioni_scene_foraggi.js       i disegni di piante e icone e i tipi di riquadro che li trasformano in scene
+app/lezioni_rete.js                voce registrata e «Salva per la campagna»
 app/lezioni.js                     il motore (comandi, voce, ricerca, pagine, collegamenti ai corsi)
 app/lezioni.css                    colori (variabili --sc-*, tema chiaro e scuro), animazioni, comandi, riquadri dei gruppi con la loro icona
 app/aspetto.css                    strato grafico comune a tutta l'app (vedi README: «aspetto»)
@@ -111,17 +126,18 @@ La ricostruzione di `lezioni.json` avviene da sola insieme al catalogo quando gi
 
 ## Le lezioni di oggi
 
-107 lezioni in otto gruppi (l'elenco si rifà con `python scripts/lezioni.py`; i titoli sono quelli dell'app):
+134 lezioni in dieci gruppi (l'elenco si rifà con `python scripts/lezioni.py`; i titoli sono quelli dell'app):
 
-- **La Calabria: colture, periodi e zone** (8): La Calabria a zone: dove sono le colture e perché cambiano i calendari; Agrumi in Calabria: periodi, zone e lotta; Pomodoro da industria in Calabria: periodi, zone e lotta; Olivo in Calabria: periodi, zone e lotta; Vite in Calabria: periodi, zone e lotta; Pesco, albicocco, ciliegio e susino in Calabria; La lotta in Calabria: controlla, decidi, scegli il mezzo; Gowan, Mormino e AIFAR: cosa c'è per le colture calabresi
+- **La Calabria: colture, periodi e zone** (8): La Calabria a zone: dove sono le colture e perché cambiano i calendari; Agrumi in Calabria: periodi, zone e lotta; Pomodoro da industria in Calabria: periodi, zone e lotta; Olivo in Calabria: periodi, zone e lotta; Vite in Calabria: periodi, zone e lotta; Pesco, albicocco, ciliegio e susino in Calabria; La lotta in Calabria: controlla, decidi, scegli il mezzo; Gowan, Mormino e AIFAR: cosa c'è per le colture calabresi.
 - **Le piante e le colture** (15): Carenze: foglie vecchie o foglie giovani?; Gli organi della pianta: acqua, zuccheri e dove guardare; La scala BBCH: il numero che dice a che punto è la pianta; Riconoscere la coltura: dalla forma alla foglia, al fiore; Riconoscere gli agrumi: il picciolo, la foglia e il profumo; Riconoscere le orticole: la famiglia dalla foglia; Riconoscere i fruttiferi: drupacee, pomacee e gli altri; Carenze a confronto: come si distinguono dalla foglia; L'anno nell'oliveto: cosa guardare fase per fase; L'anno nell'agrumeto: cosa guardare fase per fase; L'anno nel vigneto: cosa guardare fase per fase; L'anno nell'orto e in serra: cosa guardare fase per fase; L'anno nel frutteto: cosa guardare fase per fase; Quando non è una malattia: sole, vento e pianta sana; Mais, soia e banano: tre colture da riconoscere dalla foglia.
+- **Le leguminose: da granella e da foraggio** (16): Leguminose e azoto: i noduli delle radici; Erba medica: semina, tagli e meteorismo; Sulla: il foraggio delle argille del Sud; Trifogli annuali: alessandrino, incarnato, sotterraneo; Trifoglio violetto e ladino: i trifogli da prato; Lupinella e ginestrino: foraggi che non gonfiano; Vecce: erbai insieme alle graminacee; Fava, favetta e favino; Pisello: granella, industria ed erbaio; Cece: il legume che regge il secco; Lenticchia: poca acqua e paglia buona; Fagiolo: granella e fagiolini; Lupino: tante proteine, attenzione agli alcaloidi; Soia: proteine e olio; Cicerchia, arachide, fieno greco e carrubo; I nemici comuni: orobanche, cuscuta e tonchi.
+- **Prati, erbai e pascoli per gli animali** (11): Prato, erbaio, pascolo e miscugli; Loiessa e loietto inglese; Festuche, mazzolina, coda di topo e gramigna; Avena, orzo, triticale e segale; Mais da trinciato e da insilato; Sorgo, miglio e panìco; Colza, cavolo, bietola e cicoria; Fieno e insilato: come non perdere; Rischi nel foraggio: gonfiore, cianuro, nitrati; Muffe e aflatossine: dal campo al latte; Erbe velenose nei prati e nel fieno.
 - **Le malattie delle piante** (16): Il ciclo di una malattia: perché la macchia è solo l'ultimo passo; I virus delle piante: come arrivano e perché non si curano; Fungo, batterio o virus? Come si riconosce chi fa ammalare la pianta; Peronospore: la muffa che vuole acqua (esempio: la vite); Oidi (mal bianco): la polvere che sta sopra la foglia (esempio: la vite); Ticchiolatura di melo e pero: le spore salgono dalle foglie cadute; Occhio di pavone dell'olivo: la malattia che aspetta nelle foglie; Muffa grigia e monilia: i marciumi di fiori e frutti; Batteri delle piante: ferite, cancri e rogne; Fumaggine: il fungo nero che vive sulla melata; Ruggini: pustole arancio che vivono solo su piante vive; Xylella: un batterio nei vasi dell'olivo e l'insetto che lo porta; Mal secco degli agrumi: il fungo che sale nei vasi del limone; Gommosi e marciume del colletto degli agrumi (Phytophthora); Nematodi galligeni: i vermi che fanno le galle sulle radici; Altre malattie da funghi: l'esempio della patata.
 - **Gli insetti e gli acari** (22): Gli stadi degli insetti: dove fanno danno e come si riconoscono; Afidi: colonie che succhiano la linfa, lasciano melata e portano virus; Cocciniglie: scudetti, cera e il «crawler» che cammina; Aleurodidi (mosche bianche): sotto la foglia, melata e virus; Tripidi: minuscoli insetti che raschiano fiori, foglie e frutti; Cicaline e sputacchine: saltano e portano malattie dei vasi; Cimici: pungono frutti e semi; Minatrici: la larva che vive dentro la foglia; Mosche della frutta: la larva è dentro il frutto; Tignole e tortrici: la larva che entra nel frutto; Nottue e altri bruchi: rodono di notte; Coleotteri: elitre, rostri e larve nel terreno; Ragnetti rossi: gli acari che svuotano le foglie; Eriofidi: gli acari invisibili e i loro danni; Insetti e acari utili: i nemici naturali; Monitoraggio: contare per decidere; Leggere il danno quando l'insetto non si vede; Psille: le piccole cicale dalle ninfe piatte (cotonello, pero, agrumi); Rodilegno: le larve grandi che scavano gallerie nel legno; Mosche delle radici, cecidomie, tentredini e cinipidi: le larve nascoste; Lumache, forbicine e formiche: chi rode di notte e chi protegge gli afidi; Altri acari: il tarsonemide e i danni da acari che si vedono in foto.
 - **Come agiscono i prodotti** (13): Rame, zolfo e folpet: lo scudo sulla foglia; Dove va il prodotto: contatto, translaminare, sistemico; Prima, durante o dopo l'infezione: quando agisce un prodotto; Contro i funghi veri: la membrana e la punta della ifa; Contro la peronospora: tre bersagli e un partner multisito; Svegliare le difese: elicitori e fosfonati; Alleati viventi: Pythium oligandrum e Trichoderma; Insetticidi che colpiscono i nervi: piretroidi e carbammati; Bt: l'insetticida che va mangiato; Acaricidi: togliere l'energia e fermare la crescita; Il ferro e i chelati: perché la clorosi ferrica vuole il chelato giusto; Coadiuvanti: bagnare, attaccare, niente schiuma; Alternare i gruppi: come si evita la resistenza.
-- **I principi attivi uno per uno** (21): Tetraconazolo (Domark 125 Plus, Galileo): come ferma il fungo; Penconazolo (Scudex): preventivo, curativo e bloccante; Tebuconazolo (Viver Elite WG): sopra e dentro la foglia; Spiroxamina (Pronto): quattro enzimi, un solo oidio; Metrafenone (Nabucco): l'antioidico che deforma le ife; Zoxamide (Zoxium 240 SC, Reboot): ferma la divisione delle cellule; Cimoxanil (Sarmox 45 DG, Reboot): translaminare, con un bersaglio da chiarire; Reboot (cimoxanil + zoxamide): due meccanismi in un solo prodotto; Fenilammidi (Kasko Met, Fantic F NC WG): bloccano l'RNA dei ribosomi; Amisulbrom (Genkotsu): blocca la respirazione dell'oomicete al sito Qi; Fosfonato di potassio (Cuneb): sistemico che agisce due volte; COS-OGA (Ibisco): l'allarme che accende le difese; Pythium oligandrum (Polyversum): il micoparassita; Trichoderma (Remedier): due ceppi che tolgono spazio ai funghi; Bt kurstaki (Astrel WDG): la tossina che buca l'intestino delle larve; Piretroidi (Botto, Dorotrin, Glorial, Forza): il canale del sodio; Formetanato (Dicarzol 50 SP): l'enzima che spegne il segnale nervoso; METI (Magister Ultra, Sanmite): togliere l'energia agli acari; Exitiazox (Tenor SC): fermare la crescita di uova e larve di acaro; Mago (coadiuvante): meno tensione superficiale, goccia più distesa; Zolfo (Stella Scorrevole, Zolfo spruzzabile, Liquizol M/Platinum, Sulfurene): il fungicida più antico, in quattro forme
-- **Il rame, sale per sale e prodotto per prodotto** (7): Rame: idrossido, ossicloruro, tribasico e poltiglia a confronto; Cosa fa il rame al fungo e al batterio; Airone e Grifon: come difendono la pianta e perché; Rame ossicloruro: Cuproram, Iperion, Cuprin; Rame idrossido: Assoram Elite; Rame solfato tribasico: Basiram, Hattrick, Electis; Poltiglia bordolese: Bussola WG
-- **I nutrienti e i concimi** (5): Ferro: la clorosi ferrica, sulle foglie o al terreno; Calcio: perché ai frutti ne arriva poco; Magnesio: clorofilla ed enzimi, e perché manca; Boro e microelementi: poco, ma il margine è stretto; Azoto e potassio: la foglia e il frutto
-
+- **Il rame, sale per sale e prodotto per prodotto** (7): Rame: idrossido, ossicloruro, tribasico e poltiglia a confronto; Cosa fa il rame al fungo e al batterio; Airone e Grifon: come difendono la pianta e perché; Rame ossicloruro: Cuproram, Iperion, Cuprin; Rame idrossido: Assoram Elite; Rame solfato tribasico: Basiram, Hattrick, Electis; Poltiglia bordolese: Bussola WG.
+- **I principi attivi uno per uno** (21): Tetraconazolo (Domark 125 Plus, Galileo): come ferma il fungo; Penconazolo (Scudex): preventivo, curativo e bloccante; Tebuconazolo (Viver Elite WG): sopra e dentro la foglia; Spiroxamina (Pronto): quattro enzimi, un solo oidio; Metrafenone (Nabucco): l'antioidico che deforma le ife; Zoxamide (Zoxium 240 SC, Reboot): ferma la divisione delle cellule; Cimoxanil (Sarmox 45 DG, Reboot): translaminare, con un bersaglio da chiarire; Reboot (cimoxanil + zoxamide): due meccanismi in un solo prodotto; Fenilammidi (Kasko Met, Fantic F NC WG): bloccano l'RNA dei ribosomi; Amisulbrom (Genkotsu): blocca la respirazione dell'oomicete al sito Qi; Fosfonato di potassio (Cuneb): sistemico che agisce due volte; COS-OGA (Ibisco): l'allarme che accende le difese; Pythium oligandrum (Polyversum): tre modi di difendere; Trichoderma (Remedier): occupare il posto dei funghi dannosi; Bt kurstaki (Astrel WDG): dal granulo all'intestino della larva; Piretroidi (Botto, Dorotrin, Glorial, Forza): il canale del sodio; Formetanato (Dicarzol 50 SP): l'enzima che spegne il segnale nervoso; METI (Magister Ultra, Sanmite): togliere l'energia agli acari; Exitiazox (Tenor SC): fermare la crescita di uova e larve di acaro; Mago (coadiuvante): meno tensione superficiale, goccia più distesa; Zolfo: lo scudo contro l'oidio, in quattro forme.
+- **I nutrienti e i concimi** (5): Ferro: la clorosi ferrica, sulle foglie o al terreno; Calcio: perché ai frutti ne arriva poco; Magnesio: clorofilla ed enzimi, e perché manca; Boro e microelementi: poco, ma il margine è stretto; Azoto e potassio: la foglia e il frutto.
 
 ## Regole sui contenuti
 
@@ -141,6 +157,8 @@ La ricostruzione di `lezioni.json` avviene da sola insieme al catalogo quando gi
 - Nelle lezioni del gruppo «calabria» **ogni numero** (ettari, date, soglie, giorni caldi, numeri delle aree), sia nel testo sia nel disegno, deve essere in `numeri_fonti` con la frase del documento
   da cui viene (bilanci fitosanitari ARSAC 2024-2025, brochure e bollettini ARSAC) o con il calcolo che lo ha prodotto; i periodi che nessun documento scrive sono disegnati in chiaro e chiamati «indicativi».
   I prodotti legati a una lezione per coltura nascono dai dati (impieghi in etichetta, dosi Mormino): un test controlla che nessuno compaia per una coltura che la sua scheda non nomina.
+- Nelle lezioni dei gruppi «leguminose» e «foraggere» vale la stessa regola dei numeri (testo e disegno), con pagine di
+  agraria.org e articoli ad accesso aperto come fonti.
 - Si usano i **colori** dei fornitori (blu e verde Gowan), non i loro loghi.
 - Un test impedisce di mettere nei testi indirizzi e-mail, immagini o richieste di rete.
 
@@ -196,5 +214,5 @@ che nessun testo esca dal disegno o si sovrapponga a un altro.
 
 - Sono schemi semplificati per capire, non protocolli: la scelta del prodotto e della dose spetta a chi legge l'etichetta
   e il Disciplinare, e all'agronomo.
-- La voce usa quella del telefono: se non c'è una voce italiana il pulsante non compare. Il video per i clienti non ha voce.
+- La voce generata può sbagliare la pronuncia di qualche nome; il video per i clienti non ha voce.
 - Un prodotto nuovo del catalogo che non rientra in nessuna regola resta senza lezione: lo dicono la riga «prodotti senza lezione» della ricostruzione e il test, così qualcuno aggiunge la regola in `configs/lezioni_collegamenti.yaml`.

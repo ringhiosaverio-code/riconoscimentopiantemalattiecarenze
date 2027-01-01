@@ -74,7 +74,7 @@ const vai = async (p, t) => { const g = GRUPPO[t]; if (g && await p.$eval('#sub-
   // ---- scheda Corsi: salti rapidi, riquadri dei gruppi, posizione ricordata
   await vai(p, 'corsi'); await p.waitForSelector('#lz-gruppi .lz-gruppo');
   ok(await p.$eval('#co-salta', e => !e.hidden && e.querySelectorAll('button').length === 3), 'Corsi: tre salti rapidi nell\'elenco');
-  ok(await p.$$eval('#lz-gruppi .lz-gruppo', g => g.length === 8 && g.every(x => x.querySelector('summary .lz-ico svg'))), 'Corsi: otto gruppi, ognuno con la sua icona');
+  ok(await p.$$eval('#lz-gruppi .lz-gruppo', g => g.length === 10 && g.every(x => x.querySelector('summary .lz-ico svg'))), 'Corsi: dieci gruppi, ognuno con la sua icona');
   const larg = await p.$$eval('#lz-gruppi .lz-gruppo', g => g.map(x => Math.round(x.getBoundingClientRect().width)));
   ok(larg.every(w => w === larg[0]) && larg[0] < 200, 'Corsi: i gruppi chiusi sono riquadri affiancati (' + larg[0] + ' px)');
   await p.click('#lz-gruppi .lz-gruppo[data-g="principi"] > summary');

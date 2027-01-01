@@ -51,7 +51,7 @@ def test_ogni_lezione_ha_testi_passi_domande_e_fonti():
     d = dati()
     ids = [l["id"] for l in d["lezioni"]]
     assert len(ids) == len(set(ids)) and len(ids) >= 15
-    assert {l["gruppo"] for l in d["lezioni"]} == {"piante", "malattie", "insetti", "prodotti", "rame", "principi", "nutrienti", "calabria"}
+    assert {l["gruppo"] for l in d["lezioni"]} == {"piante", "malattie", "insetti", "prodotti", "rame", "principi", "nutrienti", "calabria", "leguminose", "foraggere"}
     gruppi = {g["id"] for g in d["gruppi"]}
     for l in d["lezioni"]:
         assert l["gruppo"] in gruppi, l["id"]
@@ -184,8 +184,8 @@ def _testi_del_disegno(svg):
     return " ".join(x for x in re.findall(r"<text[^>]*>([^<]*)</text>", svg) if not re.fullmatch(r"\d", x.strip()))
 
 
-def test_i_numeri_delle_lezioni_sulla_calabria_vengono_dalle_fonti():
-    """Nel gruppo «calabria» ogni numero scritto nel testo della lezione e nei suoi disegni (ettari, date, soglie, giorni caldi,
+def test_i_numeri_delle_lezioni_sulla_calabria_e_sui_foraggi_vengono_dalle_fonti():
+    """Nei gruppi «calabria», «leguminose» e «foraggere» ogni numero scritto nel testo della lezione e nei suoi disegni (ettari, date, soglie, giorni caldi,
     numeri delle aree) deve comparire nei «numeri_fonti» della lezione, dove sta la frase del documento citato da cui viene o
     il calcolo con cui è ottenuto: una cifra sbagliata o inventata non passa."""
     d = dati()
@@ -196,7 +196,7 @@ def test_i_numeri_delle_lezioni_sulla_calabria_vengono_dalle_fonti():
         capture_output=True, text=True, check=True).stdout) if shutil.which("node") else {}
     n = 0
     for l in d["lezioni"]:
-        if l["gruppo"] != "calabria":
+        if l["gruppo"] not in ("calabria", "leguminose", "foraggere"):
             continue
         n += 1
         fonti = yaml_l[l["id"]].get("numeri_fonti", [])
@@ -209,7 +209,7 @@ def test_i_numeri_delle_lezioni_sulla_calabria_vengono_dalle_fonti():
         if scene:
             for x in _numeri(_testi_del_disegno(scene[l["scena"]])):
                 assert x in pool, (l["id"], x, "numero del disegno che non è nei numeri_fonti")
-    assert n >= 2
+    assert n >= 29
 
 
 def test_i_prodotti_delle_lezioni_per_coltura_vengono_dalle_etichette_e_dalle_schede():
@@ -511,7 +511,7 @@ def test_la_scheda_corsi_ha_gli_schemi_animati():
     app = (APP / "app.js").read_text(encoding="utf-8")
     sw = (ROOT / "sw.js").read_text(encoding="utf-8")
     assert "repeat(4,1fr)" in html  # quattro voci in basso: gli schemi stanno dentro «Corsi», sotto «Impara»
-    extra = ("lezioni_scene_pezzi.js", "lezioni_scene_piante.js", "lezioni_scene_malattie.js", "lezioni_scene_insetti.js", "lezioni_scene_rame.js", "lezioni_scene_principi.js", "lezioni_scene_calabria.js")
+    extra = ("lezioni_scene_pezzi.js", "lezioni_scene_piante.js", "lezioni_scene_malattie.js", "lezioni_scene_insetti.js", "lezioni_scene_rame.js", "lezioni_scene_principi.js", "lezioni_scene_calabria.js", "lezioni_disegni_foraggi.js", "lezioni_scene_foraggi.js")
     for pezzo in ('id="co-schemi"', 'id="co-lezione"', "app/lezioni.css", "app/lezioni_scene.js", "app/lezioni.js") + tuple("app/" + e for e in extra):
         assert pezzo in html, pezzo
     # prima le scene di base, poi quelle dei gruppi, poi il motore, poi l'app
@@ -537,7 +537,7 @@ def test_i_collegamenti_dell_app_non_si_perdono_tra_le_schede():
 def test_nessuna_richiesta_esterna_dagli_schemi():
     """Gli schemi funzionano senza rete: nessun indirizzo esterno caricato dal motore, dalle scene o dal foglio di stile
     (le fonti sono solo link su cui toccare, scritti nei dati)."""
-    for f in ("lezioni.js", "lezioni_scene.js", "lezioni_scene_pezzi.js", "lezioni_scene_piante.js", "lezioni_scene_malattie.js", "lezioni_scene_insetti.js", "lezioni_scene_rame.js", "lezioni_scene_principi.js", "lezioni_scene_calabria.js", "lezioni.css"):
+    for f in ("lezioni.js", "lezioni_scene.js", "lezioni_scene_pezzi.js", "lezioni_scene_piante.js", "lezioni_scene_malattie.js", "lezioni_scene_insetti.js", "lezioni_scene_rame.js", "lezioni_scene_principi.js", "lezioni_scene_calabria.js", "lezioni_disegni_foraggi.js", "lezioni_scene_foraggi.js", "lezioni.css"):
         t = (APP / f).read_text(encoding="utf-8")
         assert not re.search(r"https?://(?!www\.w3\.org/2000/svg)", t), f
         assert "fetch(" not in t and "XMLHttpRequest" not in t, f
@@ -548,7 +548,7 @@ def test_nessuna_richiesta_esterna_dagli_schemi():
 # con la nota di configs/lezioni_foto_piano.yaml. Ogni altra lezione ha almeno due foto.
 SENZA_FOTO = {"gommosi"}
 FOTO_DIR = APP / "foto_lezioni"
-TETTO_FOTO_LEZIONI = 3_500_000  # byte: lo spazio del sito è quasi finito (tests/test_sito.py), le foto nuove stanno qui dentro
+TETTO_FOTO_LEZIONI = 7_000_000  # byte: lo spazio del sito è contato (tests/test_sito.py), le foto delle lezioni stanno qui dentro
 
 
 def tutte_le_foto():
