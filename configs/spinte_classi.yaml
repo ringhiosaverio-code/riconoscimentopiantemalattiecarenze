@@ -5,3 +5,14 @@ disease:
   # La fumaggine era la classe più sottostimata: le piante sane del Sud avevano una spinta "sana" (§43) e le foto di
   # fumaggine di campo sono poche. Sulla validazione la precisione cresce fino a 1,25 e resta uguale fino a 2,5; si prende 2.
   "agml_lemon:Sooty Mould": 2.0
+  # Classi spente (giro BM, 1/1/2027): imparate solo da foto che non mostrano il sintomo (raccolta «lemon leaf disease»
+  # controllata a vista, configs/correzioni_etichette.yaml). La spinta -30 le toglie dalle risposte senza cambiare il file
+  # del modello; si riaccendono quando ci saranno foto di campo verificate.
+  "agml_lemon:Bacterial Blight": -30.0
+  "agml_lemon:Curl Virus": -30.0
+  "agml_lemon:Spider Mites": -30.0
+  "citrus_anthracnose": -30.0
+# Calibrazione di un lettore dopo le spinte (app/domande.js, tempera): con i pesi del giro BM le risposte erano un po'
+# caute (errore di calibrazione sulle prove 3,2% contro 2,4%); T scelta sulla validazione, sulle prove torna 2,4%.
+temperatura:
+  disease: 0.95

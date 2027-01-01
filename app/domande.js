@@ -211,7 +211,16 @@
     return q;
   }
 
-  var api = { spingi: spingi, incerto: incerto, secondaCausa: secondaCausa, domandaRiquadri: domandaRiquadri,
+  // calibrazione (readers.json: <lettore>.temperatura): p elevata a 1/T e rinormalizzata; T sotto 1 rende le risposte un po'
+  // più decise. Si sceglie sulla validazione (configs/spinte_classi.yaml).
+  function tempera(p, T) {
+    if (!T || T === 1) return p;
+    var q = Array.prototype.map.call(p, function (v) { return Math.pow(v, 1 / T); });
+    var tot = q.reduce(function (a, b) { return a + b; }, 0);
+    return tot > 0 ? q.map(function (v) { return v / tot; }) : p;
+  }
+
+  var api = { spingi: spingi, tempera: tempera, incerto: incerto, secondaCausa: secondaCausa, domandaRiquadri: domandaRiquadri,
               domandaInsettiRiquadri: domandaInsettiRiquadri, domandaDecisiva: domandaDecisiva, domandaColtura: domandaColtura,
               applicaColtura: applicaColtura, indizioMelata: indizioMelata, applicaMelata: applicaMelata,
               applicaTrasferimenti: applicaTrasferimenti, colturaEMalattia: colturaEMalattia };

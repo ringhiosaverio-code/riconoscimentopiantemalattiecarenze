@@ -1337,18 +1337,25 @@ def aggiorna_colonie(path: Path | None = None) -> int:
 
 
 def applica_correzioni(path: Path | None = None) -> tuple[int, int]:
-    """Applica al manifest le etichette corrette a vista (configs/correzioni_etichette.yaml), solo alle foto di
-    train: nuova classe della malattia oppure foto tolta. Restituisce (corrette, tolte)."""
+    """Applica al manifest le etichette corrette a vista (configs/correzioni_etichette.yaml): nuova classe oppure
+    foto tolta. Le voci foto per foto valgono solo per le foto di train (con "tutte: true" anche per quelle di prova);
+    le "regole" (una classe di una raccolta intera) valgono per tutte le foto, e le voci per foto hanno la precedenza.
+    Restituisce (corrette, tolte)."""
     import yaml
     from plantcare.data.pipeline import MANIFEST_COLUMNS
     path = path or DATA / "processed" / "manifest_v2.csv"
     cfg = yaml.safe_load(open(ROOT / "configs" / "correzioni_etichette.yaml", encoding="utf-8")) or {}
-    corr = cfg.get("correzioni") or {}
+    corr, regole = cfg.get("correzioni") or {}, cfg.get("regole") or []
     rows, corrette, tolte = [], 0, 0
     for r in csv.DictReader(open(path, encoding="utf-8")):
         c = corr.get(r["path"])
+        if c is None:
+            c = next((g for g in regole if g["fonte"] in "/" + r["path"]
+                      and r.get(g.get("testa", "disease")) == g["da"]), None)
+            if c is not None:
+                c = {**c, "tutte": True}
         campo = (c or {}).get("testa", "disease")  # lettore a cui si riferisce la correzione (malattie o insetti)
-        if c and r["split"] == "train" and r.get(campo) == c.get("da"):
+        if c and (c.get("tutte") or r["split"] == "train") and r.get(campo) == c.get("da"):
             if c.get("a") is None:
                 tolte += 1
                 continue

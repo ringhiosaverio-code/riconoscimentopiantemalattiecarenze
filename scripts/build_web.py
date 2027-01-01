@@ -437,7 +437,11 @@ def main() -> None:
         org = label_map.get("da_considerare_organi") or {}
         readers["disease"]["da_considerare"] = {k: [{"name": tax.diseases[v]["common"], "card": kb.disease_card(v), "organi": org.get(v)} for v in vs if v in tax.diseases]
                                                 for k, vs in (label_map.get("da_considerare") or {}).items()}
-    for h, sp in (load_yaml(ROOT / "configs" / "spinte_classi.yaml") or {}).items():  # spinte a priori su singole classi
+    aggiustamenti = load_yaml(ROOT / "configs" / "spinte_classi.yaml") or {}
+    for h, t in (aggiustamenti.get("temperatura") or {}).items():  # calibrazione di un lettore
+        if h in readers:
+            readers[h]["temperatura"] = float(t)
+    for h, sp in aggiustamenti.items():  # spinte a priori su singole classi
         if h in readers:
             etichette = {c["label"] for c in readers[h]["classes"]}
             assert set(sp) <= etichette, f"spinte di classi assenti dal lettore {h}: {sorted(set(sp) - etichette)}"

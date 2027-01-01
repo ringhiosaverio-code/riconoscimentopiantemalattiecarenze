@@ -244,16 +244,41 @@ def test_spinta_pubblicata_coincide_con_la_configurazione():
     import yaml
     conf = yaml.safe_load(open(APP.parent / "configs" / "spinte_classi.yaml", encoding="utf-8"))
     R = json.load(open(APP / "data" / "readers.json", encoding="utf-8"))
+    for lettore, t in conf.pop("temperatura").items():
+        assert R[lettore]["temperatura"] == t and 0.8 <= t <= 1.2
     for lettore, spinte in conf.items():
         etichette = {c["label"] for c in R[lettore]["classes"]}
         assert set(spinte) <= etichette
         assert R[lettore]["spinte"] == {k: float(v) for k, v in spinte.items()}
-        assert all(0 < v <= 4 for v in spinte.values())  # spinte più grandi di 4 alzano i falsi allarmi (§71)
+        # spinte più grandi di 4 alzano i falsi allarmi (§71); -30 spegne una classe imparata da foto sbagliate (§74)
+        assert all(0 < v <= 4 or v == -30 for v in spinte.values())
     assert R["disease"]["spinte"]["agml_lemon:Sooty Mould"] == 2.0
+
+
+def test_le_classi_spente_non_escono_piu():
+    R = json.load(open(APP / "data" / "readers.json", encoding="utf-8"))
+    etichette = [c["label"] for c in R["disease"]["classes"]]
+    spente = [k for k, v in R["disease"]["spinte"].items() if v < 0]
+    assert sorted(spente) == ["agml_lemon:Bacterial Blight", "agml_lemon:Curl Virus", "agml_lemon:Spider Mites", "citrus_anthracnose"]
+    p = [0.0] * len(etichette)
+    p[etichette.index("citrus_anthracnose")], p[etichette.index("healthy")] = 0.99, 0.01
+    q = js(f"Q.spingi({json.dumps(R['disease']['spinte'])}, {json.dumps(etichette)}, {json.dumps(p)})")
+    assert q[etichette.index("healthy")] > 0.999999 and q[etichette.index("citrus_anthracnose")] < 1e-9
+
+
+def test_la_temperatura_rende_piu_decise_le_risposte_senza_cambiare_l_ordine():
+    p = [0.1, 0.2, 0.3, 0.4]
+    q = js(f"Q.tempera({json.dumps(p)}, 0.95)")
+    assert sum(q) == pytest.approx(1.0)
+    assert q == sorted(q) and q[3] > p[3] and q[0] < p[0]
+    assert js(f"Q.tempera({json.dumps(p)}, 1)") == p and js(f"Q.tempera({json.dumps(p)}, null)") == p
 
 
 def test_l_app_applica_la_spinta_alla_lettura_principale():
     s = (APP / "app.js").read_text(encoding="utf-8")
     assert "Domande.spingi(DATA.readers.disease.spinte" in s
-    # la lettura a riquadri (soglie proprie) resta senza spinta: le misure valgono per la foto intera
-    assert s.count("Domande.spingi(") == 1
+    assert "Domande.tempera(res.disease, DATA.readers.disease.temperatura)" in s
+    # la lettura a riquadri (soglie proprie) resta senza spinta positiva: le misure valgono per la foto intera; le classi
+    # spente invece non escono nemmeno dai riquadri
+    assert s.count("Domande.spingi(") == 2 and "if (sp[k] < 0) spente[k] = sp[k];" in s
+    assert "disease: senzaSpente('disease'," in s

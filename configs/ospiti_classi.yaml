@@ -29,7 +29,7 @@ ospiti:
   "agml_lemon:Spider Mites": [citrus_limon, citrus_reticulata, citrus_sinensis]
   "agml_tom2024:alternaria-d": [cichorium_spp, eruca_vesicaria, foeniculum_vulgare]
   "agml_tom2024:bacterial-floundering-d": [solanum_lycopersicum, solanum_melongena, capsicum_annuum, solanum_tuberosum]
-  "agml_tom2024:caterpillar-p": [solanum_lycopersicum, solanum_melongena, capsicum_annuum, solanum_tuberosum, cucumis_melo, citrullus_lanatus, lactuca_sativa, cichorium_spp, eruca_vesicaria, foeniculum_vulgare, brassica_oleracea_italica, phaseolus_vulgaris, pisum_sativum, fragaria_ananassa, cynara_cardunculus]
+  "agml_tom2024:caterpillar-p": [solanum_lycopersicum, solanum_melongena, capsicum_annuum, solanum_tuberosum, cucumis_melo, citrullus_lanatus, lactuca_sativa, cichorium_spp, eruca_vesicaria, foeniculum_vulgare, brassica_oleracea_italica, phaseolus_vulgaris, pisum_sativum, fragaria_ananassa, cynara_cardunculus, citrus_limon, citrus_reticulata, citrus_sinensis]
   "agml_tom2024:fusarium-d": [cucumis_melo, citrullus_lanatus, asparagus_officinalis, eruca_vesicaria]
   "agml_tom2024:helicoverpa-armigera-p": [solanum_lycopersicum, capsicum_annuum, solanum_melongena]
   "agml_tom2024:sunburn-d": [cucumis_melo, cucumis_sativus, cucurbita_pepo, citrullus_lanatus, capsicum_annuum, solanum_melongena, malus_domestica, vitis_vinifera]

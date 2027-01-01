@@ -2913,6 +2913,41 @@ il calcolo si accorcia molto.
 `pest_bl2a.pt`) e si rifanno con `scripts/aggiorna_pubblicati.py` più l'elenco BH. **Le foto nuove non bastano:** le classi deboli sono limitate dall'encoder (le specie sorelle hanno caratteristiche quasi identiche),
 non dal numero di foto; la leva che ha mosso di più è riaddestrare gli ultimi blocchi di BioCLIP 2 (+2 punti sulle 30 classi, strada 3), che richiede una GPU o il Mac per rifare tutti i lettori (giro BE, da riprendere con più foto e più classi).
 
+## 74. Giro BM: il limone corretto foto per foto, lettori delle malattie e delle carenze riaddestrati (01/01/2027)
+
+**Problema.** La raccolta «lemon leaf disease» (AgML, 1.354 foto) e quella più grande da cui deriva (`limone_bd`, Mendeley) erano nell'addestramento con classi che non mostrano il sintomo dichiarato.
+Guardate a vista (la raccolta AgML foto per foto, `limone_bd` a campioni): *Bacterial Blight*, *Spider Mites* e *Curl Virus* sono inaffidabili (foglie sane, ingiallite o rosicchiate); «Deficiency Leaf», che il modello imparava come disturbo nutrizionale,
+sono foglie **rosicchiate da insetti**; «Anthracnose» è cancro batterico; ci sono mine nella classe del virus e tra le sane, fumaggini pulite e cancri che non lo sono.
+Effetto nell'app: una foglia di limone rosicchiata era «disturbo nutrizionale» per il lettore delle malattie e «sintomi di carenza» (con almeno il 60%) per quello delle carenze, in tutte le 193 foto provate.
+
+**Cosa è cambiato.**
+1. Etichette corrette in `configs/correzioni_etichette.yaml` (147 voci foto per foto e 8 `regole` sulle due raccolte, lette da `src/plantcare/data/importers.py`).
+2. Classi spente: *Bacterial Blight*, *Curl Virus*, *Spider Mites* del limone e antracnosi degli agrumi (spinta −30 in `configs/spinte_classi.yaml`): senza foto affidabili l'app non le propone, neanche dai riquadri.
+3. Lettori delle malattie e delle carenze riaggiornati a partire da quelli pubblicati (`scripts/riaddestra_limone.py`): sulle altre foto imitano sé stessi, sulle foto di limone ricontrollate imparano l'etichetta giusta,
+   le foglie rosicchiate diventano danno da insetti (la classe dei bruchi, ora «Rosure da insetti (bruchi, oziorrinco, cavallette)», estesa agli agrumi; sugli agrumi l'app propone oziorrinco, nottua mediterranea e chiocciola,
+   `colture:` in `configs/danni_insetti.yaml`) e «nessun disturbo nutrizionale».
+4. Calibrazione: temperatura 0,95 sul lettore delle malattie (`temperatura` in `configs/spinte_classi.yaml`, `Domande.tempera`), scelta sulla validazione.
+
+**Misure** (foto di prova; modello quantizzato come nel browser):
+
+| | prima (v33 + spinta) | giro BM |
+|---|---|---|
+| limone, foto ricontrollate (72) | 84,7 | 100 |
+| foglie di limone rosicchiate (38): lette come danno da insetti | 0 | 38 |
+| foglie rosicchiate (38): date per carenza | 38 | 0 |
+| prova (tutte le fonti di campo) | 89,36 | 89,36 |
+| falsi allarmi sulle sane / malattie date per sane | 54 / 35 | 56 / 36 |
+| errore di calibrazione (ECE) | 2,38 | 2,25 |
+| fumaggine / fumaggine altre | 83,3 / 80,0 | 91,7 / 84,0 |
+| agrumi, olivo, vite, pomodoro, casi | 106/117, 39/39, 75/80, 29/30, 27/36 | 108/117, 39/39, 74/80, 29/30, 28/36 |
+| carenze: altre foto, carenze vere | 99,78 · 11/11 | 99,78 · 11/11 |
+| ipotesi (PlantDoc e PlantWild): copertura 95 / 99 | 94,59 / 98,53 | 94,59 / 98,53 (al 99: 6,2 ipotesi in media invece di 6,8) |
+
+Nell'app, in Chromium: foglia rosicchiata → «Danno da insetti o acari: rosure da insetti» e difesa dell'oziorrinco degli agrumi; foglia sana → «pianta sana»; cancro → «da confermare» (quarantena).
+
+**Limiti.** Le rosure sono state insegnate solo con foglie di limone su fondo bianco: in campo vanno verificate con foto vere, e non sono state insegnate su olivo o altre colture.
+Le quattro classi spente tornano solo con foto di campo controllate. In `limone_bd` restano dubbie *black spot* (classe da quarantena degli agrumi) e melanosi: non toccate, possono dare un falso allarme.
+
 ## Regole per accettare un nuovo modello
 
 Un nuovo modello sostituisce quello pubblicato solo se:

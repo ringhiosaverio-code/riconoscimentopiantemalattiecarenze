@@ -186,3 +186,21 @@ def test_sinonimi_malattie_puntano_a_classi_del_lettore():
     sin = yaml.safe_load(open(root / "configs" / "sinonimi_malattie.yaml", encoding="utf-8"))
     classi = {c["label"] for c in json.load(open(root / "app" / "data" / "readers.json", encoding="utf-8"))["disease"]["classes"]}
     assert set(sin.values()) <= classi and not set(sin) & set(sin.values())
+
+
+def test_correzioni_del_limone_valgono_per_la_raccolta_e_la_foto_ha_la_precedenza(tmp_path):
+    import csv
+    from plantcare.data.importers import applica_correzioni
+    mina = "external/images/agml_lemon/val/000103.jpg"  # arricciata con una mina visibile: non un virus
+    m = tmp_path / "m.csv"
+    _manifest(m, [
+        {"path": "external/images/agml_lemon/test/x.jpg", "split": "test", "disease": "agml_lemon:Spider Mites"},
+        {"path": "external/images/aperti/limone_bd/y.jpg", "split": "train", "disease": "citrus_anthracnose"},
+        {"path": "external/images/agml_lemon/val/z.jpg", "split": "val", "disease": "citrus_anthracnose"},
+        {"path": "external/images/aperti/limone_bd/k.jpg", "split": "train", "disease": "agml_lemon:Citrus Canker"},
+        {"path": mina, "split": "train", "disease": "agml_lemon:Curl Virus"},
+    ])
+    assert applica_correzioni(m) == (2, 2)  # corrette: z (cancro) e la mina; tolte: x e y
+    assert {r["path"]: r["disease"] for r in csv.DictReader(open(m, encoding="utf-8"))} == {
+        "external/images/agml_lemon/val/z.jpg": "agml_lemon:Citrus Canker",
+        "external/images/aperti/limone_bd/k.jpg": "agml_lemon:Citrus Canker", mina: "agml_citrusuat:Citrus_leafminer"}

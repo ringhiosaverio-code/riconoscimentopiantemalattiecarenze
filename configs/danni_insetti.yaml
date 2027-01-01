@@ -3,6 +3,7 @@
 #       vettore = la malattia (virus, batterio, fitoplasma) è trasmessa da questi insetti: la difesa
 #                 passa dal controllo del vettore;
 #       melata  = la fumaggine cresce sulla melata di insetti che succhiano la linfa.
+# colture (facoltativo): per quella coltura l'elenco degli insetti è questo, al posto di quello generale.
 # L'app mostra gli insetti collegati, la probabilità che dà loro il lettore degli insetti e la difesa
 # dell'insetto più probabile per la coltura. Fonti: Disciplinare di difesa integrata della Calabria,
 # schede EPPO, bollettini ARSAC, dispense di patologia ed entomologia (configs/sources.yaml).
@@ -28,7 +29,7 @@ collegamenti:
   agml_tom2024:helicoverpa-armigera-p:
     {tipo: danno, insetti: ["inat:helicoverpa_armigera"], nota: "Fori profondi nei frutti e nelle bacche: larva della nottua gialla del pomodoro."}
   agml_tom2024:caterpillar-p:
-    {tipo: danno, insetti: ["inat:helicoverpa_armigera", "inat:spodoptera_littoralis", "inat:spodoptera_exigua", "inat:phthorimaea_absoluta"], nota: "Erosioni e fori di bruchi: nottue o tignola."}
+    {tipo: danno, insetti: ["inat:helicoverpa_armigera", "inat:spodoptera_littoralis", "inat:spodoptera_exigua", "inat:phthorimaea_absoluta", "inat:otiorhynchus_cribricollis", "inat:cornu_aspersum"], colture: {citrus_limon: &rosure_agrumi ["inat:otiorhynchus_cribricollis", "inat:spodoptera_littoralis", "inat:cornu_aspersum"], citrus_reticulata: *rosure_agrumi, citrus_sinensis: *rosure_agrumi}, nota: "Foglie rosicchiate o bucate. Bruchi (nottue, tortrici): cerca larve ed escrementi. Oziorrinco: mezzelune sul margine, mangia di notte, il Bacillus thuringiensis non lo colpisce. Chiocciole: scia lucida."}
   agml_tom2024:spodoptera-frugiperda-p:
     {tipo: danno, insetti: ["inat:spodoptera_littoralis", "inat:spodoptera_exigua"], nota: "Erosioni fogliari di larve di nottue (Spodoptera)."}
   agml_ccmt:zea_mays:fall armyworm:

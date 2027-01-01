@@ -5793,6 +5793,154 @@ correzioni:
 # Foto tolte per errore nel sesto controllo (guardate in miniatura) e rimesse nel settimo, guardate a grandezza
 # piena: la riga era già stata cancellata dal manifest, si riprende da quello del giro W2
 # (plantcare.data.importers.ripristina_foto, passo "ripristina" del giro X).
+  # Limone (1 gennaio 2027): raccolta «lemon leaf disease» di Project-AgML controllata foto per foto.
+  external/images/agml_lemon/val/000103.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000106.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000112.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000117.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000121.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000126.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000133.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000138.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000141.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000143.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000146.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000148.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000149.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000150.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/test/000152.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000153.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000156.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000158.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000159.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000160.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000161.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000162.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000163.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000164.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000165.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000166.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000168.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000171.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000174.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000175.jpg: {da: "agml_lemon:Curl Virus", a: "agml_citrusuat:Citrus_leafminer", tutte: true}
+  external/images/agml_lemon/train/000001.jpg: {da: "citrus_anthracnose", a: null, tutte: true}
+  external/images/agml_lemon/val/000008.jpg: {da: "citrus_anthracnose", a: null, tutte: true}
+  external/images/agml_lemon/train/000011.jpg: {da: "citrus_anthracnose", a: null, tutte: true}
+  external/images/agml_lemon/train/000015.jpg: {da: "citrus_anthracnose", a: null, tutte: true}
+  external/images/agml_lemon/val/000017.jpg: {da: "citrus_anthracnose", a: null, tutte: true}
+  external/images/agml_lemon/train/000035.jpg: {da: "citrus_anthracnose", a: null, tutte: true}
+  external/images/agml_lemon/train/000042.jpg: {da: "citrus_anthracnose", a: null, tutte: true}
+  external/images/agml_lemon/train/000053.jpg: {da: "citrus_anthracnose", a: null, tutte: true}
+  external/images/agml_lemon/train/000071.jpg: {da: "citrus_anthracnose", a: null, tutte: true}
+  external/images/agml_lemon/train/000074.jpg: {da: "citrus_anthracnose", a: null, tutte: true}
+  external/images/agml_lemon/train/000086.jpg: {da: "citrus_anthracnose", a: null, tutte: true}
+  external/images/agml_lemon/train/000726.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000728.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000734.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000736.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/test/000737.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/val/000742.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000754.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/test/000760.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000761.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000765.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000767.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000769.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000770.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000772.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000774.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000776.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000777.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000779.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000782.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000785.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000786.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000788.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000791.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000792.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000799.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000800.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000803.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000807.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000809.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000811.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000816.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000823.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000835.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/test/000836.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000837.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/val/000844.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000847.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000848.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000851.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000863.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000866.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000867.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000869.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/test/000870.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000871.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000872.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000873.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000874.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000876.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000878.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000881.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000883.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000884.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000886.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000887.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/test/000888.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000889.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/val/000891.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000893.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000894.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000895.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000898.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000899.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000900.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/000901.jpg: {da: "agml_lemon:Citrus Canker", a: null, tutte: true}
+  external/images/agml_lemon/train/001100.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/test/001106.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001108.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001112.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/test/001118.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/test/001123.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/val/001124.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001130.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/val/001131.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001134.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001135.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001138.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001142.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001143.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001146.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001154.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001155.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001158.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001166.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001169.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001174.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001175.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001184.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001185.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001187.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001190.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001199.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001203.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001211.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001217.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001218.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/test/001226.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001236.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001237.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001240.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001244.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/test/001246.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/001248.jpg: {da: "agml_lemon:Sooty Mould", a: null, tutte: true}
+  external/images/agml_lemon/train/000453.jpg: {da: "healthy", a: null, tutte: true}
+  external/images/agml_lemon/train/000464.jpg: {da: "healthy", a: null, tutte: true}
+  external/images/agml_lemon/train/000466.jpg: {da: "healthy", a: null, tutte: true}
 ripristinate:
   - external/images/inat_calabria/ramularia_grevilleana/231493002.jpg
   - external/images/inat_calabria/ramularia_grevilleana/84876833.jpg
@@ -5805,3 +5953,15 @@ ripristinate:
   - external/images/inat_calabria/venturia_oleaginea/412097147.jpg
   - external/images/inat_calabria/taphrina_pruni/366804874.jpg
   - external/images/danni/carpocapsa_tortrici/bw5359291.jpg
+
+# Limone (1 gennaio 2027): classi di una raccolta che a vista non mostrano il sintomo dichiarato. Valgono per tutte le
+# foto della raccolta, anche di prova; le voci qui sopra, foto per foto, hanno la precedenza.
+regole:
+- {fonte: /agml_lemon/, da: "agml_lemon:Bacterial Blight", a: null}  # croste e incrostazioni, nessuna batteriosi riconoscibile
+- {fonte: /agml_lemon/, da: "agml_lemon:Curl Virus", a: null}  # nessun virus: arricciamento da minatrice o senza causa
+- {fonte: /agml_lemon/, da: "agml_lemon:Spider Mites", a: null}  # poche foglie ripetute con tele o necrosi, nessun danno da ragnetto
+- {fonte: /agml_lemon/, da: disturbo_nutrizionale, a: null}  # «Deficiency Leaf»: tutte foglie rosicchiate da insetti
+- {fonte: /agml_lemon/, da: citrus_anthracnose, a: "agml_lemon:Citrus Canker"}  # pustole con alone giallo: cancro batterico
+- {fonte: /limone_bd/, da: "agml_lemon:Bacterial Blight", a: null}  # foglie ingiallite o secche
+- {fonte: /limone_bd/, da: "agml_lemon:Spider Mites", a: null}  # foglie sane o con mine di minatrice
+- {fonte: /limone_bd/, da: citrus_anthracnose, a: null}  # foglie rosicchiate o minate

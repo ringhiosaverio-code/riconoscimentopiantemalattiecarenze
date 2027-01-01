@@ -575,7 +575,10 @@
 "trifolium_spp",
 "valerianella_locusta",
 "vicia_sativa",
-"vigna_unguiculata"
+"vigna_unguiculata",
+"citrus_limon",
+"citrus_reticulata",
+"citrus_sinensis"
 ],
 "agml_tom2024:curvulariosis-d": [
 "zea_mays"

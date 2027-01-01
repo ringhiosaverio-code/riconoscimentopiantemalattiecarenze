@@ -22,4 +22,5 @@ def test_collegamenti_classi_esistenti():
         assert d in dis or d in names, d
         assert e["tipo"] in ("danno", "vettore", "melata"), d
         assert all(i in pest for i in e["insetti"]), d
+        assert all(i in pest for elenco in e.get("colture", {}).values() for i in elenco), d
         assert e.get("nota")

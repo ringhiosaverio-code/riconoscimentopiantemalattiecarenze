@@ -614,6 +614,12 @@
     }
     return out;
   }
+  // le classi spente (spinta negativa in readers.json: imparate da foto sbagliate) non escono nemmeno dai riquadri
+  function senzaSpente(hd, p) {
+    var sp = DATA.readers[hd].spinte || {}, spente = {};
+    Object.keys(sp).forEach(function (k) { if (sp[k] < 0) spente[k] = sp[k]; });
+    return window.Domande ? Domande.spingi(spente, DATA.readers[hd].classes.map(function (c) { return c.label; }), p) : p;
+  }
   function leggiRiquadri(sess, source, w, h) {
     var t0 = performance.now(), out = [];
     return zoneMalattia(w, h).reduce(function (pr, z) {
@@ -621,7 +627,7 @@
         return sess.run({ image: toTensor(source, w, h, z, true) }).then(function (outs) {
           if (!outs.disease) return;
           // anche gli insetti del riquadro (stessa lettura, nessun calcolo in più): domanda sugli insetti visti
-          out.push({ nome: z.nome, disease: Array.prototype.slice.call(outs.disease.data),
+          out.push({ nome: z.nome, disease: senzaSpente('disease', Array.prototype.slice.call(outs.disease.data)),
                      pest: outs.pest ? Array.prototype.slice.call(outs.pest.data) : null });
         });
       });
@@ -769,6 +775,7 @@
         // classi che il lettore delle malattie sottostima (la fumaggine): spinta a priori scelta sulla validazione (readers.json, docs §71)
         if (res.disease && window.Domande && DATA.readers.disease.spinte)
           res.disease = Domande.spingi(DATA.readers.disease.spinte, DATA.readers.disease.classes.map(function (c) { return c.label; }), res.disease);
+        if (res.disease && window.Domande) res.disease = Domande.tempera(res.disease, DATA.readers.disease.temperatura);  // calibrazione
         res.nViste = viste.length;
         if (window.ColtureNuove) ColtureNuove.estendi(res);  // colture aggiunte dopo il modello, dall'impronta BioCLIP 2
         res.mini = miniatura(source, w, h);
@@ -1430,6 +1437,8 @@
   // Danni da insetti e acari, malattie trasmesse da vettori e fumaggine (configs/danni_insetti.yaml):
   // dal sintomo riconosciuto all'insetto che lo causa, con la difesa contro l'insetto.
   var LINK_TITLE = { danno: 'Danno causato da', vettore: 'Malattia trasmessa da', melata: 'Cresce sulla melata di' };
+  // insetti di un collegamento: per certe colture l'elenco è diverso (danni_insetti.yaml, «colture»)
+  function insettiPer(e, crop) { return (crop && e.colture && e.colture[crop]) || e.insetti; }
   function pestIndex() {
     var R = DATA.readers.pest, ix = {};
     if (R) R.classes.forEach(function (c, i) { ix[c.label] = i; });
@@ -1444,7 +1453,7 @@
       if (!e || x[0] < 0.15 || seen[c.label]) return;
       seen[c.label] = 1;
       // insetti collegati, ordinati per la probabilità del lettore degli insetti
-      var ins = e.insetti.filter(function (l) { return l in ix; }).map(function (l) {
+      var ins = insettiPer(e, crop || plantGuess).filter(function (l) { return l in ix; }).map(function (l) {
         return { label: l, name: P.classes[ix[l]].name, p: res.pest ? res.pest[ix[l]] : 0 };
       }).sort(function (a, b) { return b.p - a.p; });
       h += '<div class="reader"><h3>' + esc(c.name) + ' (' + pct(x[0]) + '): ' + esc(LINK_TITLE[e.tipo] || 'Collegato a') + '</h3>';
@@ -1491,7 +1500,7 @@
     top(disease, 3).forEach(function (x) {
       var c = D.classes[x[1]], e = L[c.label];
       if (best || !e || e.tipo !== 'danno' || x[0] < 0.3) return;
-      var ins = e.insetti.filter(function (l) { return l in ix; }).map(function (l) {
+      var ins = insettiPer(e, crop).filter(function (l) { return l in ix; }).map(function (l) {
         var pc = P.classes[ix[l]], ospite = !crop || !pc.ospiti || !pc.ospiti.length || pc.ospiti.indexOf(crop) >= 0;
         return { label: l, name: pc.name, p: (probs ? probs[ix[l]] : 0) + 1e-3, ospite: ospite };
       }).sort(function (a, b) { return (b.ospite ? 1 : 0) - (a.ospite ? 1 : 0) || b.p - a.p; });
