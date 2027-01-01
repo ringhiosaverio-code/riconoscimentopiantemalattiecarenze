@@ -1,0 +1,4849 @@
+{
+ "cultivar": {
+  "AGLANDAU": {
+   "aree": 61,
+   "autoctona_in": [
+    "Aix (France)",
+    "Alpes-de-Haute-Provence (France)",
+    "Aramon (France)",
+    "Aude (France)",
+    "Basses-Alpes (France)",
+    "Bouches-du-Rhône (France)",
+    "Eygalières (France)",
+    "France (France)",
+    "Gard (France)",
+    "Hérault (France)",
+    "Languedoc (France)",
+    "Manosque (France)"
+   ],
+   "id": 94,
+   "origine": {
+    "Bouches-du-Rhône": 3,
+    "Vaucluse": 1
+   },
+   "paesi": 5,
+   "pubblicazioni": 68,
+   "scopo": {
+    "Double-purpose": 4,
+    "Oil": 9
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "Low": 1,
+     "Medium": 3
+    },
+    "Cold": {
+     "High": 1,
+     "Low": 12
+    },
+    "Drought": {
+     "High": 4,
+     "Low": 1
+    },
+    "Prays oleae": {
+     "High": 1,
+     "Medium": 1
+    },
+    "Pseudomonas syringae": {
+     "Low": 2
+    },
+    "Saissetia oleae": {
+     "High": 4,
+     "Medium": 2
+    },
+    "Sooty moulds": {
+     "High": 3
+    },
+    "Spilocaea oleaginea": {
+     "High": 2,
+     "Medium": 1
+    },
+    "Verticillium dahliae": {
+     "Low": 2
+    },
+    "Wind": {
+     "Medium": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/94/aglandau"
+  },
+  "AGRISTIGNA": {
+   "aree": 3,
+   "autoctona_in": [
+    "Calabria (Italy)",
+    "Cosenza (Italy)",
+    "Grosseto (Italy)"
+   ],
+   "id": 1163,
+   "origine": {},
+   "paesi": 1,
+   "pubblicazioni": 4,
+   "scopo": {
+    "Double-purpose": 1
+   },
+   "stress": {},
+   "url": "https://www.oleadb.it/scheda/cultivars/1163/agristigna"
+  },
+  "ARBEQUINA": {
+   "aree": 117,
+   "autoctona_in": [
+    "Albacete (Spain)",
+    "Almeria (Spain)",
+    "Andalucía (Spain)",
+    "Aragón (Spain)",
+    "Avila (Spain)",
+    "Barcelona (Spain)",
+    "Butte County (United States)",
+    "Cataluña (Spain)",
+    "Córdoba (Spain)",
+    "Cuenca (Spain)",
+    "Gerona (Spain)",
+    "Granada (Spain)"
+   ],
+   "id": 23,
+   "origine": {
+    "Arbeca-(Lérida)": 2,
+    "Lérida": 1
+   },
+   "paesi": 26,
+   "pubblicazioni": 172,
+   "scopo": {
+    "Oil": 17
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 7,
+     "Medium": 4
+    },
+    "Camarosporium dalmaticum": {
+     "Medium": 1
+    },
+    "Cold": {
+     "High": 1,
+     "Low": 19
+    },
+    "Drought": {
+     "Low": 4,
+     "Medium": 1
+    },
+    "Gloeosporium olivarum": {
+     "High": 1,
+     "Medium": 1
+    },
+    "Iron chlorosis": {
+     "High": 7
+    },
+    "Lime soil": {
+     "High": 1
+    },
+    "Meloidogyne arenaria": {
+     "High": 2
+    },
+    "Meloidogyne incognita": {
+     "High": 2
+    },
+    "Meloidogyne javanica": {
+     "High": 2
+    },
+    "Mycocentrospora cladosporioides": {
+     "Medium": 1
+    },
+    "Pratylenchus penetrans": {
+     "High": 2
+    },
+    "Pratylenchus vulnus": {
+     "High": 2
+    },
+    "Pseudomonas syringae": {
+     "Low": 2,
+     "Medium": 6
+    },
+    "Saissetia oleae": {
+     "High": 3,
+     "Low": 1
+    },
+    "Salinity": {
+     "Low": 11
+    },
+    "Spilocaea oleaginea": {
+     "High": 8,
+     "Low": 1,
+     "Medium": 8
+    },
+    "Verticillium dahliae": {
+     "High": 6,
+     "Low": 2,
+     "Medium": 3
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/23/arbequina"
+  },
+  "ARBOSANA": {
+   "aree": 18,
+   "autoctona_in": [
+    "Barcelona (Spain)",
+    "Butte County (United States)",
+    "Spain (Spain)"
+   ],
+   "id": 375,
+   "origine": {},
+   "paesi": 8,
+   "pubblicazioni": 18,
+   "scopo": {
+    "Oil": 1
+   },
+   "stress": {
+    "Cold": {
+     "High": 1,
+     "Low": 1,
+     "Medium": 1
+    },
+    "Drought": {
+     "High": 1,
+     "Low": 1
+    },
+    "Gloeosporium olivarum": {
+     "Medium": 1
+    },
+    "Pseudomonas syringae": {
+     "High": 2
+    },
+    "Spilocaea oleaginea": {
+     "High": 1,
+     "Low": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/375/arbosana"
+  },
+  "ASCOLANA TENERA": {
+   "aree": 161,
+   "autoctona_in": [
+    "Ancona (Italy)",
+    "Arezzo (Italy)",
+    "Ascoli Piceno (Italy)",
+    "Avellino (Italy)",
+    "Bari (Italy)",
+    "Campobasso (Italy)",
+    "Chieti (Italy)",
+    "Cosenza (Italy)",
+    "Emilia-Romagna (Italy)",
+    "Enna (Italy)",
+    "Firenze (Italy)",
+    "Foggia (Italy)"
+   ],
+   "id": 40,
+   "origine": {
+    "Ascoli-Piceno": 2
+   },
+   "paesi": 36,
+   "pubblicazioni": 333,
+   "scopo": {
+    "Double-purpose": 3,
+    "Table": 41
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 25,
+     "Medium": 1
+    },
+    "Camarosporium dalmaticum": {
+     "High": 1
+    },
+    "Cold": {
+     "High": 1,
+     "Low": 41,
+     "Medium": 15
+    },
+    "Drought": {
+     "Medium": 4
+    },
+    "Fomes fulvus": {
+     "Low": 3,
+     "Medium": 2
+    },
+    "Gloeosporium olivae": {
+     "Medium": 2
+    },
+    "Gloeosporium olivarum": {
+     "High": 2
+    },
+    "Iron chlorosis": {
+     "Low": 2
+    },
+    "Meloidogyne arenaria": {
+     "Low": 3
+    },
+    "Meloidogyne hapla": {
+     "Low": 3
+    },
+    "Meloidogyne incognita": {
+     "High": 2,
+     "Medium": 2
+    },
+    "Meloidogyne javanica": {
+     "High": 3,
+     "Medium": 1
+    },
+    "Parlatoria oleae": {
+     "Medium": 2
+    },
+    "Pratylenchus vulnus": {
+     "High": 2
+    },
+    "Prays oleae": {
+     "High": 7
+    },
+    "Pseudomonas syringae": {
+     "High": 1,
+     "Low": 23,
+     "Medium": 10
+    },
+    "Saissetia oleae": {
+     "High": 2
+    },
+    "Sooty moulds": {
+     "Low": 2
+    },
+    "Spilocaea oleaginea": {
+     "High": 7,
+     "Low": 21,
+     "Medium": 15
+    },
+    "Stictis panizzei": {
+     "High": 1
+    },
+    "Tylenchulus semipenetrans": {
+     "High": 2
+    },
+    "Verticillium dahliae": {
+     "High": 7,
+     "Medium": 2
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/40/ascolana-tenera"
+  },
+  "BARNEA": {
+   "aree": 37,
+   "autoctona_in": [
+    "Arbel (Israel)",
+    "Bet-Dagan (Israel)",
+    "Coastal plain (Israel)",
+    "Galilee (Israel)",
+    "Israel (Israel)",
+    "Lahish (Israel)",
+    "Negeve Desert (Israel)",
+    "Samaria (Israel)",
+    "Sde - Eliyahu (Israel)"
+   ],
+   "id": 38,
+   "origine": {
+    "Kadesh-oasis": 1
+   },
+   "paesi": 14,
+   "pubblicazioni": 54,
+   "scopo": {
+    "Double-purpose": 4,
+    "Oil": 2
+   },
+   "stress": {
+    "Cold": {
+     "High": 2
+    },
+    "Gloeosporium olivarum": {
+     "High": 1
+    },
+    "Pseudomonas syringae": {
+     "High": 2
+    },
+    "Saissetia oleae": {
+     "High": 1
+    },
+    "Salinity": {
+     "Low": 1
+    },
+    "Sooty moulds": {
+     "High": 1
+    },
+    "Spilocaea oleaginea": {
+     "Low": 4
+    },
+    "Wind": {
+     "High": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/38/barnea"
+  },
+  "BIANCOLILLA": {
+   "aree": 58,
+   "autoctona_in": [
+    "Caltanissetta (Italy)",
+    "Catania (Italy)",
+    "Cosenza (Italy)",
+    "Enna (Italy)",
+    "Italia (Italy)",
+    "Messina (Italy)",
+    "Palermo (Italy)",
+    "Pantelleria (Italy)",
+    "Ragusa (Italy)",
+    "Reggio Calabria (Italy)",
+    "REGGIO CALABRIA (Italy)",
+    "Sicilia (Italy)"
+   ],
+   "id": 143,
+   "origine": {
+    "Caltanissetta": 1,
+    "Catania": 1,
+    "Enna": 1,
+    "Sicilia": 3
+   },
+   "paesi": 11,
+   "pubblicazioni": 113,
+   "scopo": {
+    "Double-purpose": 3,
+    "Oil": 9,
+    "Table": 2
+   },
+   "stress": {
+    "Armillariella mellea": {
+     "Low": 1
+    },
+    "Bactrocera oleae": {
+     "High": 6,
+     "Medium": 1
+    },
+    "Cold": {
+     "Low": 7,
+     "Medium": 1
+    },
+    "Drought": {
+     "High": 1,
+     "Low": 2
+    },
+    "Euphyllura olivina": {
+     "High": 2
+    },
+    "Fomes fulvus": {
+     "Low": 1
+    },
+    "Mycocentrospora cladosporioides": {
+     "Medium": 2
+    },
+    "Pseudomonas syringae": {
+     "High": 8,
+     "Low": 2,
+     "Medium": 1
+    },
+    "Spilocaea oleaginea": {
+     "High": 3,
+     "Low": 2,
+     "Medium": 5
+    },
+    "Wind": {
+     "High": 2
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/143/biancolilla"
+  },
+  "BORGESE": {
+   "aree": 2,
+   "autoctona_in": [
+    "Calabria (Italy)",
+    "Crotone (Italy)"
+   ],
+   "id": 525,
+   "origine": {},
+   "paesi": 1,
+   "pubblicazioni": 12,
+   "scopo": {
+    "Double-purpose": 3,
+    "Oil": 2
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 1,
+     "Medium": 1
+    },
+    "Cold": {
+     "High": 1,
+     "Low": 1
+    },
+    "Gloeosporium olivae": {
+     "High": 1
+    },
+    "Pseudomonas syringae": {
+     "High": 3
+    },
+    "Spilocaea oleaginea": {
+     "High": 1,
+     "Low": 1,
+     "Medium": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/525/borgese"
+  },
+  "BOSANA": {
+   "aree": 24,
+   "autoctona_in": [
+    "Cagliari (Italy)",
+    "Nuoro (Italy)",
+    "Oristano (Italy)",
+    "Sardegna (Italy)",
+    "Sassari (Italy)"
+   ],
+   "id": 18,
+   "origine": {},
+   "paesi": 8,
+   "pubblicazioni": 108,
+   "scopo": {
+    "Double-purpose": 2,
+    "Oil": 8
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "Low": 1,
+     "Medium": 4
+    },
+    "Cold": {
+     "High": 2,
+     "Low": 3,
+     "Medium": 3
+    },
+    "Drought": {
+     "Medium": 1
+    },
+    "Mycocentrospora cladosporioides": {
+     "Medium": 1
+    },
+    "Prays oleae": {
+     "Low": 2,
+     "Medium": 1
+    },
+    "Pseudomonas syringae": {
+     "High": 1,
+     "Low": 4
+    },
+    "Spilocaea oleaginea": {
+     "High": 6,
+     "Medium": 1
+    },
+    "Verticillium dahliae": {
+     "High": 2
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/18/bosana"
+  },
+  "BOUTEILLAN": {
+   "aree": 32,
+   "autoctona_in": [
+    "Aix (France)",
+    "Aups (France)",
+    "Bouches-du-Rhône (France)",
+    "Cotignac (France)",
+    "France (France)",
+    "Gard (France)",
+    "Hérault (France)",
+    "Marseille (France)",
+    "Salernes (France)",
+    "Var (France)"
+   ],
+   "id": 10,
+   "origine": {
+    "Aups-(Var)": 1
+   },
+   "paesi": 5,
+   "pubblicazioni": 63,
+   "scopo": {
+    "Double-purpose": 5,
+    "Oil": 5
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 2
+    },
+    "Cold": {
+     "High": 1,
+     "Low": 9
+    },
+    "Drought": {
+     "Low": 1,
+     "Medium": 2
+    },
+    "Prays oleae": {
+     "High": 2
+    },
+    "Saissetia oleae": {
+     "High": 3
+    },
+    "Salinity": {
+     "High": 1
+    },
+    "Spilocaea oleaginea": {
+     "Medium": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/10/bouteillan"
+  },
+  "CAILLETIER": {
+   "aree": 40,
+   "autoctona_in": [
+    "Alpes-Maritimes (France)",
+    "Antibes (France)",
+    "Corse (France)",
+    "Draguignan (France)",
+    "Fayence (France)",
+    "France (France)",
+    "Fréjus (France)",
+    "Frejus (France)",
+    "Grasse (France)",
+    "Hyères (France)",
+    "Nice (France)",
+    "Provence (France)"
+   ],
+   "id": 84,
+   "origine": {
+    "Alpes-Maritimes": 1
+   },
+   "paesi": 4,
+   "pubblicazioni": 53,
+   "scopo": {
+    "Double-purpose": 9
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 5,
+     "Medium": 1
+    },
+    "Cold": {
+     "High": 3,
+     "Low": 1,
+     "Medium": 2
+    },
+    "Drought": {
+     "Low": 1
+    },
+    "Pseudomonas syringae": {
+     "High": 1,
+     "Low": 1
+    },
+    "Saissetia oleae": {
+     "High": 3
+    },
+    "Sooty moulds": {
+     "High": 2
+    },
+    "Spilocaea oleaginea": {
+     "High": 2
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/84/cailletier"
+  },
+  "CARBONCELLA": {
+   "aree": 58,
+   "autoctona_in": [
+    "Abruzzo (Italy)",
+    "Ancona (Italy)",
+    "Ascoli Piceno (Italy)",
+    "Chieti (Italy)",
+    "Emilia-Romagna (Italy)",
+    "Forli (Italy)",
+    "Forlì (Italy)",
+    "Frosinone (Italy)",
+    "L'Aquila (Italy)",
+    "Latina (Italy)",
+    "Lazio (Italy)",
+    "Macerata (Italy)"
+   ],
+   "id": 100,
+   "origine": {
+    "Ascoli-Piceno": 2,
+    "Lucca": 1
+   },
+   "paesi": 5,
+   "pubblicazioni": 154,
+   "scopo": {
+    "Oil": 31
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 1,
+     "Medium": 5
+    },
+    "Cold": {
+     "High": 15,
+     "Low": 9,
+     "Medium": 10
+    },
+    "Drought": {
+     "Low": 11
+    },
+    "Fomes fulvus": {
+     "High": 2,
+     "Low": 2
+    },
+    "Mycocentrospora cladosporioides": {
+     "Low": 1
+    },
+    "Pseudomonas syringae": {
+     "High": 5,
+     "Low": 1,
+     "Medium": 8
+    },
+    "Spilocaea oleaginea": {
+     "High": 26,
+     "Low": 4,
+     "Medium": 1
+    },
+    "Wind": {
+     "Low": 4
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/100/carboncella"
+  },
+  "CAROLEA": {
+   "aree": 66,
+   "autoctona_in": [
+    "Avellino (Italy)",
+    "Basilicata (Italy)",
+    "Calabria (Italy)",
+    "Campobasso (Italy)",
+    "Catanzaro (Italy)",
+    "Cosenza (Italy)",
+    "Crotone (Italy)",
+    "Firenze (Italy)",
+    "Livorno (Italy)",
+    "Perugia (Italy)",
+    "Reggio Calabria (Italy)",
+    "Salerno (Italy)"
+   ],
+   "id": 6,
+   "origine": {
+    "Catanzaro": 1
+   },
+   "paesi": 13,
+   "pubblicazioni": 187,
+   "scopo": {
+    "Double-purpose": 22,
+    "Oil": 7
+   },
+   "stress": {
+    "Armillariella mellea": {
+     "Low": 1
+    },
+    "Bactrocera oleae": {
+     "High": 22
+    },
+    "Cold": {
+     "Low": 20,
+     "Medium": 3
+    },
+    "Drought": {
+     "Low": 9
+    },
+    "Mycocentrospora cladosporioides": {
+     "High": 2
+    },
+    "Prays oleae": {
+     "High": 4
+    },
+    "Pseudomonas syringae": {
+     "Low": 8,
+     "Medium": 3
+    },
+    "Salinity": {
+     "Low": 2,
+     "Medium": 1
+    },
+    "Sooty moulds": {
+     "High": 4
+    },
+    "Spilocaea oleaginea": {
+     "High": 26,
+     "Low": 1
+    },
+    "Verticillium dahliae": {
+     "High": 3,
+     "Medium": 5
+    },
+    "Wind": {
+     "High": 1
+    },
+    "Zeuzera pyrina": {
+     "High": 4
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/6/carolea"
+  },
+  "CASALIVA": {
+   "aree": 30,
+   "autoctona_in": [
+    "Brescia (Italy)",
+    "Lombardia (Italy)",
+    "Pordenone (Italy)",
+    "Trento (Italy)",
+    "Treviso (Italy)",
+    "Veneto (Italy)",
+    "Verona (Italy)",
+    "Vicenza (Italy)"
+   ],
+   "id": 101,
+   "origine": {
+    "Brescia-(lago-di-Garda)": 2
+   },
+   "paesi": 6,
+   "pubblicazioni": 91,
+   "scopo": {
+    "Oil": 13
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 3,
+     "Medium": 3
+    },
+    "Cold": {
+     "High": 13,
+     "Low": 1,
+     "Medium": 5
+    },
+    "Drought": {
+     "High": 3
+    },
+    "Prays oleae": {
+     "High": 1
+    },
+    "Pseudomonas syringae": {
+     "High": 12,
+     "Low": 1,
+     "Medium": 1
+    },
+    "Spilocaea oleaginea": {
+     "High": 5,
+     "Medium": 2
+    },
+    "Wind": {
+     "High": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/101/casaliva"
+  },
+  "CELLINA DI NARDO'": {
+   "aree": 45,
+   "autoctona_in": [
+    "Bari (Italy)",
+    "Brindisi (Italy)",
+    "Lecce (Italy)",
+    "Matera (Italy)",
+    "Puglia (Italy)",
+    "Salento (Taranto, Lecce, Brindisi)",
+    "Taranto (Italy)"
+   ],
+   "id": 19,
+   "origine": {
+    "Lecce": 1,
+    "Nardò-(Lecce)": 1
+   },
+   "paesi": 6,
+   "pubblicazioni": 138,
+   "scopo": {
+    "Double-purpose": 1,
+    "Oil": 21,
+    "Table": 1
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "Low": 21
+    },
+    "Camarosporium dalmaticum": {
+     "Medium": 1
+    },
+    "Cold": {
+     "High": 1,
+     "Low": 13,
+     "Medium": 1
+    },
+    "Drought": {
+     "Low": 2
+    },
+    "Fomes fulvus": {
+     "Low": 4
+    },
+    "Prays oleae": {
+     "Low": 2
+    },
+    "Pseudomonas syringae": {
+     "High": 4,
+     "Low": 7
+    },
+    "Saissetia oleae": {
+     "Medium": 6
+    },
+    "Sooty moulds": {
+     "Low": 4
+    },
+    "Spilocaea oleaginea": {
+     "High": 1,
+     "Low": 16,
+     "Medium": 1
+    },
+    "Stictis panizzei": {
+     "High": 8,
+     "Low": 8,
+     "Medium": 1
+    },
+    "Verticillium dahliae": {
+     "High": 2
+    },
+    "Wind": {
+     "Low": 3
+    },
+    "Xylella fastidiosa": {
+     "High": 2
+    },
+    "Zeuzera pyrina": {
+     "High": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/19/cellina-di-nardo"
+  },
+  "CHÉTOUI": {
+   "aree": 37,
+   "autoctona_in": [
+    "Ariana (Tunisia)",
+    "Bizerte (Tunisia)",
+    "Borj El Amri (Tunisia)",
+    "Gafsa (Tunisia)",
+    "Grombalia (Tunisia)",
+    "Jendouba (Tunisia)",
+    "Le Kef (Tunisia)",
+    "Mahdia (Tunisia)",
+    "Mateur (Tunisia)",
+    "Monastir (Tunisia)",
+    "Nabeul (Tunisia)",
+    "North Tunisia (Tunisia)"
+   ],
+   "id": 223,
+   "origine": {},
+   "paesi": 5,
+   "pubblicazioni": 68,
+   "scopo": {
+    "Double-purpose": 3,
+    "Oil": 16
+   },
+   "stress": {
+    "Cold": {
+     "Low": 5
+    },
+    "Drought": {
+     "High": 1,
+     "Low": 3
+    },
+    "Pseudomonas syringae": {
+     "High": 4,
+     "Medium": 1
+    },
+    "Salinity": {
+     "High": 3,
+     "Low": 6
+    },
+    "Spilocaea oleaginea": {
+     "High": 4
+    },
+    "Verticillium dahliae": {
+     "Low": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/223/chetoui"
+  },
+  "CICIARELLO": {
+   "aree": 13,
+   "autoctona_in": [
+    "Calabria (Italy)",
+    "Catanzaro (Italy)",
+    "Reggio Calabria (Italy)"
+   ],
+   "id": 536,
+   "origine": {},
+   "paesi": 2,
+   "pubblicazioni": 35,
+   "scopo": {
+    "Oil": 6
+   },
+   "stress": {
+    "Armillariella mellea": {
+     "Medium": 2
+    },
+    "Bactrocera oleae": {
+     "High": 4,
+     "Low": 4
+    },
+    "Cold": {
+     "High": 10
+    },
+    "Drought": {
+     "Low": 10
+    },
+    "Pseudomonas syringae": {
+     "Low": 1
+    },
+    "Spilocaea oleaginea": {
+     "Low": 5,
+     "Medium": 4
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/536/ciciarello"
+  },
+  "CIMA DI MELFI": {
+   "aree": 10,
+   "autoctona_in": [
+    "Bari (Italy)",
+    "Basilicata (Italy)",
+    "Bolzano (Italy)",
+    "Brindisi (Italy)",
+    "Campobasso (Italy)",
+    "Potenza (Italy)",
+    "Puglia (Italy)",
+    "Taranto (Italy)"
+   ],
+   "id": 324,
+   "origine": {},
+   "paesi": 1,
+   "pubblicazioni": 40,
+   "scopo": {
+    "Oil": 8
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 3,
+     "Low": 1,
+     "Medium": 1
+    },
+    "Camarosporium dalmaticum": {
+     "Medium": 1
+    },
+    "Cold": {
+     "Low": 2
+    },
+    "Prays oleae": {
+     "High": 1
+    },
+    "Pseudomonas syringae": {
+     "Low": 2,
+     "Medium": 2
+    },
+    "Spilocaea oleaginea": {
+     "Medium": 3
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/324/cima-di-melfi"
+  },
+  "COBRANÇOSA": {
+   "aree": 13,
+   "autoctona_in": [
+    "Alentejo (Portugal)",
+    "Braganca (Portugal)",
+    "Freixo de Espada à Cinta (Portugal)",
+    "Mirandela (Portugal)",
+    "Portugal (Portugal)",
+    "S. Míguel de Avigados (Portugal)",
+    "Trás-os-Montes (Portugal)",
+    "Vila Flor (Portugal)",
+    "Vila Real (Portugal)"
+   ],
+   "id": 26,
+   "origine": {
+    "Trás-os-Montes": 2
+   },
+   "paesi": 1,
+   "pubblicazioni": 44,
+   "scopo": {
+    "Oil": 5
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 1
+    },
+    "Cold": {
+     "Low": 3
+    },
+    "Drought": {
+     "High": 2
+    },
+    "Gloeosporium olivarum": {
+     "High": 2
+    },
+    "Iron chlorosis": {
+     "Low": 2
+    },
+    "Lime soil": {
+     "Low": 1
+    },
+    "Pseudomonas syringae": {
+     "High": 1,
+     "Low": 1,
+     "Medium": 1
+    },
+    "Salinity": {
+     "High": 6
+    },
+    "Verticillium dahliae": {
+     "Low": 1,
+     "Medium": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/26/cobrancosa"
+  },
+  "CORATINA": {
+   "aree": 119,
+   "autoctona_in": [
+    "Avellino (Italy)",
+    "Bari (Italy)",
+    "Basilicata (Italy)",
+    "Brindisi (Italy)",
+    "Calabria (Italy)",
+    "Campania (Italy)",
+    "Campobasso (Italy)",
+    "Catanzaro (Italy)",
+    "Cosenza (Italy)",
+    "Firenze (Italy)",
+    "Foggia (Italy)",
+    "Grosseto (Italy)"
+   ],
+   "id": 16,
+   "origine": {
+    "Bari": 2,
+    "Corato-(Bari)": 1
+   },
+   "paesi": 28,
+   "pubblicazioni": 295,
+   "scopo": {
+    "Double-purpose": 2,
+    "Oil": 16,
+    "Table": 1
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 10,
+     "Medium": 7
+    },
+    "Cold": {
+     "High": 4,
+     "Low": 30,
+     "Medium": 9
+    },
+    "Drought": {
+     "High": 1,
+     "Low": 3,
+     "Medium": 6
+    },
+    "Fomes fulvus": {
+     "High": 4,
+     "Medium": 3
+    },
+    "Gloeosporium olivarum": {
+     "Medium": 1
+    },
+    "Meloidogyne incognita": {
+     "Low": 2
+    },
+    "Meloidogyne javanica": {
+     "Low": 1
+    },
+    "Mycocentrospora cladosporioides": {
+     "Medium": 1
+    },
+    "Phytophthora Spp.": {
+     "Medium": 1
+    },
+    "Prays oleae": {
+     "High": 3,
+     "Low": 4,
+     "Medium": 2
+    },
+    "Pseudomonas syringae": {
+     "High": 6,
+     "Low": 5,
+     "Medium": 8
+    },
+    "Saissetia oleae": {
+     "High": 2
+    },
+    "Salinity": {
+     "Low": 2,
+     "Medium": 3
+    },
+    "Sooty moulds": {
+     "High": 5
+    },
+    "Spilocaea oleaginea": {
+     "High": 13,
+     "Low": 9,
+     "Medium": 3
+    },
+    "Verticillium dahliae": {
+     "High": 1,
+     "Medium": 6
+    },
+    "Wind": {
+     "High": 2,
+     "Low": 1
+    },
+    "Zeuzera pyrina": {
+     "High": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/16/coratina"
+  },
+  "CORDOVIL DE SERPA": {
+   "aree": 21,
+   "autoctona_in": [
+    "Alentejo (Portugal)",
+    "Algarve (Portugal)",
+    "Beja (Portugal)",
+    "Castelo de Vide (Portugal)",
+    "Cuba (Portugal)",
+    "Elvas (Portugal)",
+    "Evora (Portugal)",
+    "Moura (Portugal)",
+    "Portugal (Portugal)",
+    "Serpa (Portugal)"
+   ],
+   "id": 689,
+   "origine": {},
+   "paesi": 4,
+   "pubblicazioni": 48,
+   "scopo": {
+    "Double-purpose": 2,
+    "Oil": 5,
+    "Table": 1
+   },
+   "stress": {
+    "Aceria oleae": {
+     "Low": 1
+    },
+    "Bactrocera oleae": {
+     "Low": 1,
+     "Medium": 1
+    },
+    "Cold": {
+     "High": 2,
+     "Low": 4
+    },
+    "Drought": {
+     "High": 2
+    },
+    "Lime soil": {
+     "Low": 2
+    },
+    "Pseudomonas syringae": {
+     "High": 3
+    },
+    "Salinity": {
+     "High": 2
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/689/cordovil-de-serpa"
+  },
+  "CORNICABRA": {
+   "aree": 75,
+   "autoctona_in": [
+    "Albacete (Spain)",
+    "Alicante (Spain)",
+    "Almeria (Spain)",
+    "Aragón (Spain)",
+    "Avila (Spain)",
+    "Badajoz (Spain)",
+    "Cáceres (Spain)",
+    "Castellón (Spain)",
+    "Ciudad Real (Spain)",
+    "Córdoba (Spain)",
+    "Cuenca (Spain)",
+    "Gerona (Spain)"
+   ],
+   "id": 46,
+   "origine": {},
+   "paesi": 11,
+   "pubblicazioni": 103,
+   "scopo": {
+    "Double-purpose": 1,
+    "Oil": 13
+   },
+   "stress": {
+    "Aceria oleae": {
+     "Low": 1
+    },
+    "Bactrocera oleae": {
+     "High": 11
+    },
+    "Cold": {
+     "High": 2,
+     "Low": 13
+    },
+    "Drought": {
+     "Low": 3
+    },
+    "Gloeosporium olivarum": {
+     "High": 1
+    },
+    "Iron chlorosis": {
+     "Low": 1
+    },
+    "Meloidogyne arenaria": {
+     "High": 1
+    },
+    "Meloidogyne incognita": {
+     "High": 1
+    },
+    "Meloidogyne javanica": {
+     "High": 1
+    },
+    "Mycocentrospora cladosporioides": {
+     "High": 1
+    },
+    "Pratylenchus penetrans": {
+     "High": 1
+    },
+    "Pratylenchus vulnus": {
+     "High": 1
+    },
+    "Pseudomonas syringae": {
+     "High": 17,
+     "Low": 1
+    },
+    "Spilocaea oleaginea": {
+     "High": 8,
+     "Medium": 2
+    },
+    "Verticillium dahliae": {
+     "High": 5
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/46/cornicabra"
+  },
+  "CORNIOLA": {
+   "aree": 27,
+   "autoctona_in": [
+    "Bari (Italy)",
+    "Basilicata (Italy)",
+    "Brindisi (Italy)",
+    "Calabria (Italy)",
+    "Cosenza (Italy)",
+    "Friuli-Venezia Giulia (Italy)",
+    "Latina (Italy)",
+    "Lazio (Italy)",
+    "Lecce (Italy)",
+    "Marche (Italy)",
+    "Pesaro-Urbino (Italy)",
+    "Puglia (Italy)"
+   ],
+   "id": 103,
+   "origine": {},
+   "paesi": 2,
+   "pubblicazioni": 42,
+   "scopo": {
+    "Oil": 3
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 2,
+     "Low": 1,
+     "Medium": 1
+    },
+    "Cold": {
+     "Low": 4
+    },
+    "Drought": {
+     "Low": 4
+    },
+    "Spilocaea oleaginea": {
+     "High": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/103/corniola"
+  },
+  "CORREGGIOLO": {
+   "aree": 63,
+   "autoctona_in": [
+    "Arezzo (Italy)",
+    "Emilia-Romagna (Italy)",
+    "Firenze (Italy)",
+    "Forlì (Italy)",
+    "Forli (Italy)",
+    "Grosseto (Italy)",
+    "Livorno (Italy)",
+    "Lucca (Italy)",
+    "Marche (Italy)",
+    "Perugia (Italy)",
+    "Pisa (Italy)",
+    "Pistoia (Italy)"
+   ],
+   "id": 134,
+   "origine": {
+    "Firenze": 1
+   },
+   "paesi": 10,
+   "pubblicazioni": 150,
+   "scopo": {
+    "Double-purpose": 1,
+    "Oil": 9
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 4,
+     "Medium": 2
+    },
+    "Cold": {
+     "High": 11,
+     "Medium": 5
+    },
+    "Drought": {
+     "High": 5,
+     "Low": 1
+    },
+    "Fomes fulvus": {
+     "Medium": 1
+    },
+    "Gloeosporium olivae": {
+     "High": 2
+    },
+    "Pseudomonas syringae": {
+     "High": 9,
+     "Low": 1
+    },
+    "Spilocaea oleaginea": {
+     "High": 4,
+     "Low": 1,
+     "Medium": 5
+    },
+    "Verticillium dahliae": {
+     "High": 3
+    },
+    "Wind": {
+     "High": 5
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/134/correggiolo"
+  },
+  "DOLCE AGOGIA": {
+   "aree": 35,
+   "autoctona_in": [
+    "Perugia (Italy)",
+    "Siena (Italy)",
+    "Terni (Italy)",
+    "Umbria (Italy)"
+   ],
+   "id": 145,
+   "origine": {},
+   "paesi": 7,
+   "pubblicazioni": 93,
+   "scopo": {
+    "Double-purpose": 1,
+    "Oil": 11
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 6,
+     "Medium": 2
+    },
+    "Camarosporium dalmaticum": {
+     "Medium": 1
+    },
+    "Cold": {
+     "High": 2,
+     "Low": 16,
+     "Medium": 3
+    },
+    "Drought": {
+     "High": 4,
+     "Medium": 3
+    },
+    "Gloeosporium olivae": {
+     "High": 1
+    },
+    "Prays oleae": {
+     "High": 2
+    },
+    "Pseudomonas syringae": {
+     "Low": 9,
+     "Medium": 6
+    },
+    "Spilocaea oleaginea": {
+     "Low": 13,
+     "Medium": 7
+    },
+    "Verticillium dahliae": {
+     "Low": 1
+    },
+    "Wind": {
+     "High": 2
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/145/dolce-agogia"
+  },
+  "DOLCE DI CERCHIARA": {
+   "aree": 2,
+   "autoctona_in": [
+    "Calabria (Italy)",
+    "Cosenza (Italy)"
+   ],
+   "id": 13577,
+   "origine": {},
+   "paesi": 1,
+   "pubblicazioni": 4,
+   "scopo": {
+    "Oil": 1
+   },
+   "stress": {},
+   "url": "https://www.oleadb.it/scheda/cultivars/13577/dolce-di-cerchiara"
+  },
+  "DOLCE DI ROSSANO": {
+   "aree": 14,
+   "autoctona_in": [
+    "Calabria (Italy)",
+    "Catanzaro (Italy)",
+    "Cosenza (Italy)"
+   ],
+   "id": 607,
+   "origine": {
+    "Rossano-(Cosenza)": 1
+   },
+   "paesi": 1,
+   "pubblicazioni": 56,
+   "scopo": {
+    "Double-purpose": 1,
+    "Oil": 5
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 9,
+     "Medium": 2
+    },
+    "Camarosporium dalmaticum": {
+     "Medium": 1
+    },
+    "Cold": {
+     "Low": 1
+    },
+    "Fomes fulvus": {
+     "High": 4
+    },
+    "Pseudomonas syringae": {
+     "High": 1,
+     "Low": 2
+    },
+    "Spilocaea oleaginea": {
+     "High": 10
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/607/dolce-di-rossano"
+  },
+  "EMPELTRE": {
+   "aree": 72,
+   "autoctona_in": [
+    "Alava (Spain)",
+    "Albacete (Spain)",
+    "Aragón (Spain)",
+    "Argentina (Argentina)",
+    "Baleares (Spain)",
+    "Barcelona (Spain)",
+    "Castellón (Spain)",
+    "Cuenca (Spain)",
+    "Gerona (Spain)",
+    "Huesca (Spain)",
+    "La Rioja (Spain)",
+    "Logroño (Spain)"
+   ],
+   "id": 79,
+   "origine": {},
+   "paesi": 12,
+   "pubblicazioni": 99,
+   "scopo": {
+    "Double-purpose": 5,
+    "Oil": 12
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 4,
+     "Medium": 6
+    },
+    "Cold": {
+     "High": 10,
+     "Low": 5,
+     "Medium": 1
+    },
+    "Drought": {
+     "High": 1,
+     "Medium": 1
+    },
+    "Gloeosporium olivarum": {
+     "Low": 1,
+     "Medium": 2
+    },
+    "Mycocentrospora cladosporioides": {
+     "Medium": 1
+    },
+    "Pseudomonas syringae": {
+     "High": 2,
+     "Low": 1,
+     "Medium": 10
+    },
+    "Saissetia oleae": {
+     "High": 1
+    },
+    "Spilocaea oleaginea": {
+     "High": 7,
+     "Medium": 3
+    },
+    "Verticillium dahliae": {
+     "High": 1,
+     "Low": 4,
+     "Medium": 3
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/79/empeltre"
+  },
+  "FARGA": {
+   "aree": 26,
+   "autoctona_in": [
+    "Albacete (Spain)",
+    "Badajoz (Spain)",
+    "Baleares (Spain)",
+    "Castellón (Spain)",
+    "Cataluña (Spain)",
+    "Cuenca (Spain)",
+    "Guadalajara (Spain)",
+    "Lérida (Spain)",
+    "Spain (Spain)",
+    "Tarragona (Spain)",
+    "Teruel (Spain)",
+    "Valencia (Spain)"
+   ],
+   "id": 127,
+   "origine": {},
+   "paesi": 4,
+   "pubblicazioni": 60,
+   "scopo": {
+    "Oil": 10
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 6
+    },
+    "Cold": {
+     "High": 5,
+     "Low": 5
+    },
+    "Pseudomonas syringae": {
+     "High": 4,
+     "Low": 5
+    },
+    "Spilocaea oleaginea": {
+     "High": 7,
+     "Low": 3
+    },
+    "Verticillium dahliae": {
+     "High": 2
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/127/farga"
+  },
+  "FRANGIVENTO": {
+   "aree": 43,
+   "autoctona_in": [
+    "Bari (Italy)",
+    "Campania (Italy)",
+    "Lecce (Italy)",
+    "Livorno (Italy)",
+    "Matera (Italy)",
+    "Puglia (Italy)",
+    "Ragusa (Italy)",
+    "Reggio Calabria (Italy)",
+    "Sardegna (Italy)",
+    "Siracusa (Italy)",
+    "Taranto (Italy)",
+    "Teramo (Italy)"
+   ],
+   "id": 14,
+   "origine": {
+    "Taranto": 1
+   },
+   "paesi": 13,
+   "pubblicazioni": 70,
+   "scopo": {
+    "Oil": 8,
+    "Ornamental": 1
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 1,
+     "Medium": 2
+    },
+    "Cold": {
+     "High": 1
+    },
+    "Palpita unionalis": {
+     "High": 1
+    },
+    "Pseudomonas syringae": {
+     "Low": 1,
+     "Medium": 1
+    },
+    "Sooty moulds": {
+     "High": 1
+    },
+    "Spilocaea oleaginea": {
+     "Low": 6,
+     "Medium": 1
+    },
+    "Verticillium dahliae": {
+     "Low": 5,
+     "Medium": 4
+    },
+    "Wind": {
+     "High": 1,
+     "Low": 3
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/14/frangivento"
+  },
+  "FRANTOIO": {
+   "aree": 340,
+   "autoctona_in": [
+    "Abruzzo (Italy)",
+    "Agrigento (Italy)",
+    "Ancona (Italy)",
+    "Arezzo (Italy)",
+    "Ascoli Piceno (Italy)",
+    "Avellino (Italy)",
+    "Bari (Italy)",
+    "Basilicata (Italy)",
+    "Benevento (Italy)",
+    "Bolzano (Italy)",
+    "Brescia (Italy)",
+    "Brindisi (Italy)"
+   ],
+   "id": 3,
+   "origine": {
+    "Firenze": 1,
+    "Hills-near-Florence-(Italy)": 1,
+    "Pisa": 1
+   },
+   "paesi": 55,
+   "pubblicazioni": 549,
+   "scopo": {
+    "Oil": 52
+   },
+   "stress": {
+    "Armillariella mellea": {
+     "High": 2
+    },
+    "Bactrocera oleae": {
+     "High": 12,
+     "Medium": 9
+    },
+    "Camarosporium dalmaticum": {
+     "Low": 1
+    },
+    "Cold": {
+     "High": 37,
+     "Low": 9,
+     "Medium": 36
+    },
+    "Drought": {
+     "High": 7,
+     "Low": 3,
+     "Medium": 5
+    },
+    "Fomes fulvus": {
+     "High": 1
+    },
+    "Gloeosporium olivarum": {
+     "Low": 1,
+     "Medium": 3
+    },
+    "Meloidogyne incognita": {
+     "High": 1
+    },
+    "Mycocentrospora cladosporioides": {
+     "High": 3,
+     "Medium": 1
+    },
+    "Palpita unionalis": {
+     "Medium": 1
+    },
+    "Phloeotribus scarabaeoides": {
+     "High": 1
+    },
+    "Pratylenchus vulnus": {
+     "High": 1
+    },
+    "Prays oleae": {
+     "High": 1,
+     "Medium": 2
+    },
+    "Pseudomonas syringae": {
+     "High": 47,
+     "Medium": 1
+    },
+    "Rosellinia necatrix": {
+     "High": 1
+    },
+    "Saissetia oleae": {
+     "High": 2
+    },
+    "Salinity": {
+     "High": 2,
+     "Low": 8,
+     "Medium": 1
+    },
+    "Spilocaea oleaginea": {
+     "High": 49,
+     "Low": 9,
+     "Medium": 13
+    },
+    "Tylenchulus semipenetrans": {
+     "High": 1
+    },
+    "Verticillium dahliae": {
+     "Low": 7,
+     "Medium": 6
+    },
+    "Wind": {
+     "High": 6,
+     "Low": 2,
+     "Medium": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/3/frantoio"
+  },
+  "GALEGA VULGAR": {
+   "aree": 35,
+   "autoctona_in": [
+    "Alentejo (Portugal)",
+    "Beira (Portugal)",
+    "Elvas (Portugal)",
+    "Evora (Portugal)",
+    "Lisboa (Portugal)",
+    "Moura (Portugal)",
+    "Oeste (Portugal)",
+    "Portalegre (Portugal)",
+    "Portugal (Portugal)",
+    "Reguengos de Monsaraz (Portugal)",
+    "Ribatejo (Portugal)",
+    "Trás-os-Montes (Portugal)"
+   ],
+   "id": 254,
+   "origine": {
+    "Portugal": 1,
+    "Ribatejo (Portugal)": 1
+   },
+   "paesi": 5,
+   "pubblicazioni": 93,
+   "scopo": {
+    "Double-purpose": 3,
+    "Oil": 9
+   },
+   "stress": {
+    "Aceria oleae": {
+     "Low": 1
+    },
+    "Bactrocera oleae": {
+     "High": 7,
+     "Low": 1
+    },
+    "Cold": {
+     "High": 5,
+     "Low": 1
+    },
+    "Drought": {
+     "Low": 5
+    },
+    "Gloeosporium olivarum": {
+     "High": 8
+    },
+    "Iron chlorosis": {
+     "High": 1
+    },
+    "Lime soil": {
+     "High": 2
+    },
+    "Prays oleae": {
+     "High": 1
+    },
+    "Pseudomonas syringae": {
+     "High": 4,
+     "Low": 1,
+     "Medium": 1
+    },
+    "Saissetia oleae": {
+     "Low": 1
+    },
+    "Salinity": {
+     "High": 5
+    },
+    "Sooty moulds": {
+     "Low": 1
+    },
+    "Spilocaea oleaginea": {
+     "Low": 2
+    },
+    "Stictis panizzei": {
+     "High": 1
+    },
+    "Verticillium dahliae": {
+     "Low": 4
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/254/galega-vulgar"
+  },
+  "GENTILE DI CHIETI": {
+   "aree": 8,
+   "autoctona_in": [
+    "Abruzzo (Italy)",
+    "Chieti (Italy)",
+    "Pescara (Italy)",
+    "Teramo (Italy)"
+   ],
+   "id": 398,
+   "origine": {},
+   "paesi": 1,
+   "pubblicazioni": 64,
+   "scopo": {
+    "Oil": 11
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "Low": 3,
+     "Medium": 3
+    },
+    "Cold": {
+     "High": 2,
+     "Low": 10,
+     "Medium": 1
+    },
+    "Fomes fulvus": {
+     "High": 1
+    },
+    "Prays oleae": {
+     "Medium": 2
+    },
+    "Pseudomonas syringae": {
+     "High": 2,
+     "Low": 3,
+     "Medium": 1
+    },
+    "Spilocaea oleaginea": {
+     "High": 8,
+     "Low": 2
+    },
+    "Verticillium dahliae": {
+     "High": 1
+    },
+    "Wind": {
+     "Low": 2
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/398/gentile-di-chieti"
+  },
+  "GIARRAFFA": {
+   "aree": 40,
+   "autoctona_in": [
+    "Agrigento (Italy)",
+    "Bari (Italy)",
+    "Brescia (Italy)",
+    "Caltanissetta (Italy)",
+    "Enna (Italy)",
+    "Grosseto (Italy)",
+    "Palermo (Italy)",
+    "Puglia (Italy)",
+    "Ragusa (Italy)",
+    "Sardegna (Italy)",
+    "Sicilia (Italy)",
+    "Trapani (Italy)"
+   ],
+   "id": 306,
+   "origine": {},
+   "paesi": 7,
+   "pubblicazioni": 107,
+   "scopo": {
+    "Double-purpose": 2,
+    "Table": 13
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 8
+    },
+    "Cold": {
+     "High": 2,
+     "Low": 2,
+     "Medium": 2
+    },
+    "Drought": {
+     "High": 6
+    },
+    "Euphyllura olivina": {
+     "High": 2
+    },
+    "Mycocentrospora cladosporioides": {
+     "High": 2,
+     "Medium": 1
+    },
+    "Pseudomonas syringae": {
+     "High": 11,
+     "Low": 1
+    },
+    "Sooty moulds": {
+     "High": 1
+    },
+    "Spilocaea oleaginea": {
+     "High": 11,
+     "Medium": 2
+    },
+    "Verticillium dahliae": {
+     "Medium": 2
+    },
+    "Wind": {
+     "Medium": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/306/giarraffa"
+  },
+  "GORDAL SEVILLANA": {
+   "aree": 168,
+   "autoctona_in": [
+    "Agrigento (Italy)",
+    "Albacete (Spain)",
+    "Alicante (Spain)",
+    "Almeria (Spain)",
+    "Avila (Spain)",
+    "Badajoz (Spain)",
+    "Barcelona (Spain)",
+    "Cáceres (Spain)",
+    "Càdiz (Spain)",
+    "Cadiz (Spain)",
+    "Cádiz (Spain)",
+    "Castellón (Spain)"
+   ],
+   "id": 64,
+   "origine": {
+    "Sevilla": 1
+   },
+   "paesi": 32,
+   "pubblicazioni": 241,
+   "scopo": {
+    "Double-purpose": 3,
+    "Table": 37
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 3,
+     "Low": 1,
+     "Medium": 7
+    },
+    "Camarosporium dalmaticum": {
+     "High": 2
+    },
+    "Cold": {
+     "High": 8,
+     "Low": 8,
+     "Medium": 12
+    },
+    "Drought": {
+     "High": 9,
+     "Medium": 1
+    },
+    "Gloeosporium olivarum": {
+     "High": 3
+    },
+    "Meloidogyne arenaria": {
+     "High": 1
+    },
+    "Meloidogyne incognita": {
+     "High": 1
+    },
+    "Meloidogyne javanica": {
+     "High": 4
+    },
+    "Mycocentrospora cladosporioides": {
+     "Low": 1
+    },
+    "Pratylenchus penetrans": {
+     "High": 1
+    },
+    "Pratylenchus vulnus": {
+     "High": 1
+    },
+    "Pseudomonas syringae": {
+     "High": 16,
+     "Low": 6,
+     "Medium": 11
+    },
+    "Saissetia oleae": {
+     "High": 12
+    },
+    "Salinity": {
+     "Medium": 2
+    },
+    "Sooty moulds": {
+     "High": 2
+    },
+    "Sphaeropsis dalmatica": {
+     "High": 2
+    },
+    "Spilocaea oleaginea": {
+     "High": 5,
+     "Low": 16,
+     "Medium": 6
+    },
+    "Verticillium dahliae": {
+     "High": 4,
+     "Low": 3,
+     "Medium": 1
+    },
+    "Zeuzera pyrina": {
+     "High": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/64/gordal-sevillana"
+  },
+  "GROSSA DI CASSANO": {
+   "aree": 11,
+   "autoctona_in": [
+    "Calabria (Italy)",
+    "Cosenza (Italy)",
+    "Messina (Italy)",
+    "Reggio Calabria (Italy)",
+    "Sicilia (Italy)"
+   ],
+   "id": 341,
+   "origine": {
+    "Cassano-(Cosenza)": 1
+   },
+   "paesi": 2,
+   "pubblicazioni": 81,
+   "scopo": {
+    "Double-purpose": 11,
+    "Oil": 3
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 9,
+     "Low": 1,
+     "Medium": 1
+    },
+    "Cold": {
+     "High": 5
+    },
+    "Drought": {
+     "Medium": 2
+    },
+    "Pseudomonas syringae": {
+     "Low": 4,
+     "Medium": 1
+    },
+    "Salinity": {
+     "Low": 1
+    },
+    "Spilocaea oleaginea": {
+     "High": 2,
+     "Low": 8,
+     "Medium": 1
+    },
+    "Verticillium dahliae": {
+     "High": 4,
+     "Low": 1
+    },
+    "Wind": {
+     "High": 3,
+     "Low": 2
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/341/grossa-di-cassano"
+  },
+  "GROSSA DI GERACE": {
+   "aree": 14,
+   "autoctona_in": [
+    "Calabria (Italy)",
+    "Catanzaro (Italy)",
+    "Cosenza (Italy)",
+    "Reggio Calabria (Italy)"
+   ],
+   "id": 545,
+   "origine": {
+    "Gerace-(Reggio Calabria)": 2,
+    "Reggio-Calabria": 2
+   },
+   "paesi": 1,
+   "pubblicazioni": 62,
+   "scopo": {
+    "Double-purpose": 7,
+    "Oil": 5
+   },
+   "stress": {
+    "Armillariella mellea": {
+     "Low": 3,
+     "Medium": 1
+    },
+    "Bactrocera oleae": {
+     "High": 3,
+     "Low": 1,
+     "Medium": 4
+    },
+    "Cold": {
+     "High": 3,
+     "Medium": 1
+    },
+    "Drought": {
+     "Low": 4
+    },
+    "Pseudomonas syringae": {
+     "Low": 4
+    },
+    "Spilocaea oleaginea": {
+     "High": 2,
+     "Low": 5,
+     "Medium": 2
+    },
+    "Wind": {
+     "High": 3,
+     "Low": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/545/grossa-di-gerace"
+  },
+  "HOJIBLANCA": {
+   "aree": 47,
+   "autoctona_in": [
+    "Badajoz (Spain)",
+    "Cádiz (Spain)",
+    "Córdoba (Spain)",
+    "Granada (Spain)",
+    "Jaén (Spain)",
+    "Madrid (Spain)",
+    "Málaga (Spain)",
+    "Sevilla (Spain)",
+    "Valencia (Spain)"
+   ],
+   "id": 163,
+   "origine": {},
+   "paesi": 12,
+   "pubblicazioni": 122,
+   "scopo": {
+    "Double-purpose": 17,
+    "Oil": 2,
+    "Table": 3
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 11,
+     "Medium": 2
+    },
+    "Camarosporium dalmaticum": {
+     "Medium": 1
+    },
+    "Cold": {
+     "High": 5,
+     "Low": 4,
+     "Medium": 7
+    },
+    "Drought": {
+     "Low": 6,
+     "Medium": 1
+    },
+    "Gloeosporium olivarum": {
+     "High": 5
+    },
+    "Iron chlorosis": {
+     "Low": 3,
+     "Medium": 1
+    },
+    "Lime soil": {
+     "Low": 3
+    },
+    "Meloidogyne arenaria": {
+     "High": 1
+    },
+    "Meloidogyne incognita": {
+     "High": 1
+    },
+    "Meloidogyne javanica": {
+     "High": 1
+    },
+    "Pratylenchus penetrans": {
+     "High": 1
+    },
+    "Pratylenchus vulnus": {
+     "High": 1
+    },
+    "Pseudomonas syringae": {
+     "High": 17,
+     "Medium": 1
+    },
+    "Saissetia oleae": {
+     "High": 3
+    },
+    "Salinity": {
+     "Medium": 2
+    },
+    "Spilocaea oleaginea": {
+     "High": 14,
+     "Medium": 1
+    },
+    "Verticillium dahliae": {
+     "High": 8
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/163/hojiblanca"
+  },
+  "ITRANA": {
+   "aree": 60,
+   "autoctona_in": [
+    "Avellino (Italy)",
+    "Campania (Italy)",
+    "Campobasso (Italy)",
+    "Caserta (Italy)",
+    "Cosenza (Italy)",
+    "Foggia (Italy)",
+    "Frosinone (Italy)",
+    "Isernia (Italy)",
+    "Latina (Italy)",
+    "Lazio (Italy)",
+    "Napoli (Italy)",
+    "Puglia (Italy)"
+   ],
+   "id": 20,
+   "origine": {
+    "Latina": 3
+   },
+   "paesi": 10,
+   "pubblicazioni": 153,
+   "scopo": {
+    "Double-purpose": 21,
+    "Oil": 5
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 5,
+     "Medium": 4
+    },
+    "Cold": {
+     "High": 3,
+     "Low": 13,
+     "Medium": 4
+    },
+    "Drought": {
+     "Medium": 1
+    },
+    "Fomes fulvus": {
+     "High": 1
+    },
+    "Gloeosporium olivarum": {
+     "High": 1
+    },
+    "Mycocentrospora cladosporioides": {
+     "Medium": 1
+    },
+    "Pseudomonas syringae": {
+     "Low": 2,
+     "Medium": 3
+    },
+    "Saissetia oleae": {
+     "High": 1
+    },
+    "Sphaeropsis dalmatica": {
+     "High": 1
+    },
+    "Spilocaea oleaginea": {
+     "High": 2,
+     "Low": 6,
+     "Medium": 1
+    },
+    "Wind": {
+     "High": 1,
+     "Low": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/20/itrana"
+  },
+  "KALAMATA": {
+   "aree": 74,
+   "autoctona_in": [
+    "Agrínion (Greece)",
+    "Aitolokón (Greece)",
+    "Greece (Greece)",
+    "Kalámai (Greece)",
+    "Kríti (Greece)",
+    "Lakonia (Greece)",
+    "Lamia (Greece)",
+    "Messíni (Greece)",
+    "Messini (Greece)",
+    "Pátrai (Greece)",
+    "Pelopónnisos (Greece)",
+    "Spárti (Greece)"
+   ],
+   "id": 54,
+   "origine": {
+    "Lakonia (Greece)": 1,
+    "Messini (Greece)": 1
+   },
+   "paesi": 19,
+   "pubblicazioni": 131,
+   "scopo": {
+    "Double-purpose": 7,
+    "Table": 15
+   },
+   "stress": {
+    "Aspidiotus hederae": {
+     "High": 1
+    },
+    "Bactrocera oleae": {
+     "High": 1,
+     "Low": 7,
+     "Medium": 6
+    },
+    "Camarosporium dalmaticum": {
+     "Medium": 1
+    },
+    "Cold": {
+     "High": 4,
+     "Low": 2,
+     "Medium": 1
+    },
+    "Prays oleae": {
+     "High": 1
+    },
+    "Pseudomonas syringae": {
+     "Low": 2
+    },
+    "Saissetia oleae": {
+     "High": 1
+    },
+    "Salinity": {
+     "Low": 5
+    },
+    "Spilocaea oleaginea": {
+     "High": 1,
+     "Low": 1,
+     "Medium": 1
+    },
+    "Verticillium dahliae": {
+     "Low": 9,
+     "Medium": 1
+    },
+    "Wind": {
+     "High": 3
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/54/kalamata"
+  },
+  "KORONEIKI": {
+   "aree": 69,
+   "autoctona_in": [
+    "Aegean Islands (Greece)",
+    "Butte County (United States)",
+    "Greece (Greece)",
+    "Icaría (Greece)",
+    "Kefallinía (Greece)",
+    "Khánia (Greece)",
+    "Kolymvari (Greece)",
+    "Korani (Greece)",
+    "Kríti (Greece)",
+    "Lakonia (Greece)",
+    "Messíni (Greece)",
+    "Mílos (Greece)"
+   ],
+   "id": 55,
+   "origine": {},
+   "paesi": 22,
+   "pubblicazioni": 126,
+   "scopo": {
+    "Oil": 16
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 3,
+     "Medium": 2
+    },
+    "Camarosporium dalmaticum": {
+     "Medium": 1
+    },
+    "Cold": {
+     "High": 4
+    },
+    "Drought": {
+     "Low": 2,
+     "Medium": 4
+    },
+    "Euphyllura olivina": {
+     "High": 1
+    },
+    "Gloeosporium olivarum": {
+     "Low": 1
+    },
+    "Pseudomonas syringae": {
+     "High": 5,
+     "Low": 2,
+     "Medium": 2
+    },
+    "Salinity": {
+     "High": 1,
+     "Medium": 5
+    },
+    "Spilocaea oleaginea": {
+     "Low": 5
+    },
+    "Wind": {
+     "Low": 2
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/55/koroneiki"
+  },
+  "LECCINO": {
+   "aree": 249,
+   "autoctona_in": [
+    "Abruzzo (Italy)",
+    "Agrigento (Italy)",
+    "Ancona (Italy)",
+    "Arezzo (Italy)",
+    "Ascoli Piceno (Italy)",
+    "Avellino (Italy)",
+    "Bari (Italy)",
+    "Basilicata (Italy)",
+    "Benevento (Italy)",
+    "Bolzano (Italy)",
+    "Brescia (Italy)",
+    "Brindisi (Italy)"
+   ],
+   "id": 45,
+   "origine": {
+    "Hills-near-Pistoia-(Italy)": 2
+   },
+   "paesi": 47,
+   "pubblicazioni": 536,
+   "scopo": {
+    "Double-purpose": 6,
+    "Oil": 46,
+    "Table": 2
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 11,
+     "Medium": 11
+    },
+    "Cold": {
+     "High": 3,
+     "Low": 74,
+     "Medium": 16
+    },
+    "Drought": {
+     "High": 7,
+     "Low": 2,
+     "Medium": 4
+    },
+    "Fomes fulvus": {
+     "Low": 6,
+     "Medium": 3
+    },
+    "Gloeosporium olivae": {
+     "Low": 2
+    },
+    "Iron chlorosis": {
+     "High": 1
+    },
+    "Meloidogyne incognita": {
+     "High": 1,
+     "Medium": 1
+    },
+    "Meloidogyne javanica": {
+     "Low": 2
+    },
+    "Mycocentrospora cladosporioides": {
+     "Low": 3,
+     "Medium": 1
+    },
+    "Palpita unionalis": {
+     "Medium": 1
+    },
+    "Phloeotribus scarabaeoides": {
+     "High": 1
+    },
+    "Pratylenchus vulnus": {
+     "High": 1
+    },
+    "Prays oleae": {
+     "Medium": 2
+    },
+    "Pseudomonas syringae": {
+     "High": 2,
+     "Low": 26,
+     "Medium": 9
+    },
+    "Saissetia oleae": {
+     "High": 2
+    },
+    "Salinity": {
+     "High": 10
+    },
+    "Sooty moulds": {
+     "High": 8
+    },
+    "Spilocaea oleaginea": {
+     "High": 2,
+     "Low": 73,
+     "Medium": 6
+    },
+    "Tylenchulus semipenetrans": {
+     "High": 1
+    },
+    "Verticillium dahliae": {
+     "High": 6,
+     "Medium": 2
+    },
+    "Wind": {
+     "Low": 8,
+     "Medium": 2
+    },
+    "Xylella fastidiosa": {
+     "Low": 2
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/45/leccino"
+  },
+  "LECCIO DEL CORNO": {
+   "aree": 28,
+   "autoctona_in": [
+    "Avellino (Italy)",
+    "Campobasso (Italy)",
+    "Firenze (Italy)",
+    "Forlì (Italy)",
+    "Marche (Italy)",
+    "Pesaro-Urbino (Italy)",
+    "Teramo (Italy)",
+    "Torino (Italy)",
+    "Toscana (Italy)",
+    "Trieste (Italy)",
+    "Veneto (Italy)",
+    "Verona (Italy)"
+   ],
+   "id": 250,
+   "origine": {
+    "Firenze": 1
+   },
+   "paesi": 13,
+   "pubblicazioni": 88,
+   "scopo": {
+    "Double-purpose": 1,
+    "Oil": 13
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "Medium": 1
+    },
+    "Cold": {
+     "High": 1,
+     "Low": 13,
+     "Medium": 5
+    },
+    "Pseudomonas syringae": {
+     "Low": 1
+    },
+    "Spilocaea oleaginea": {
+     "Low": 18
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/250/leccio-del-corno"
+  },
+  "LECHIN DE SEVILLA": {
+   "aree": 31,
+   "autoctona_in": [
+    "Alicante (Spain)",
+    "Almeria (Spain)",
+    "Badajoz (Spain)",
+    "Cádiz (Spain)",
+    "Córdoba (Spain)",
+    "Granada (Spain)",
+    "Huelva (Spain)",
+    "Huesca (Spain)",
+    "Jáen (Spain)",
+    "Malaga (Spain)",
+    "Málaga (Spain)",
+    "Murcia (Spain)"
+   ],
+   "id": 24,
+   "origine": {},
+   "paesi": 4,
+   "pubblicazioni": 91,
+   "scopo": {
+    "Oil": 12
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "Low": 10,
+     "Medium": 2
+    },
+    "Cold": {
+     "High": 6,
+     "Low": 6,
+     "Medium": 2
+    },
+    "Drought": {
+     "Low": 6
+    },
+    "Gloeosporium olivarum": {
+     "High": 1
+    },
+    "Iron chlorosis": {
+     "High": 1,
+     "Low": 2,
+     "Medium": 1
+    },
+    "Lime soil": {
+     "Low": 2
+    },
+    "Liothrips oleae": {
+     "Medium": 1
+    },
+    "Mycocentrospora cladosporioides": {
+     "High": 1
+    },
+    "Pseudomonas syringae": {
+     "High": 11,
+     "Medium": 2
+    },
+    "Saissetia oleae": {
+     "High": 2
+    },
+    "Salinity": {
+     "Low": 7,
+     "Medium": 1
+    },
+    "Spilocaea oleaginea": {
+     "Low": 16,
+     "Medium": 2
+    },
+    "Verticillium dahliae": {
+     "Low": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/24/lechin-de-sevilla"
+  },
+  "LUCQUES": {
+   "aree": 45,
+   "autoctona_in": [
+    "Aniane (France)",
+    "Aude (France)",
+    "Basses-Alpes (France)",
+    "Béziers (France)",
+    "Bouches-du-Rhône (France)",
+    "Clermont-l'Hérault (France)",
+    "Digne (France)",
+    "France (France)",
+    "Gard (France)",
+    "Gigeau (France)",
+    "Hérault (France)",
+    "Languedoc (France)"
+   ],
+   "id": 42,
+   "origine": {
+    "Aniane-(Hérault)": 1,
+    "Hérault": 1,
+    "Lucca(?)-(Italy)": 1
+   },
+   "paesi": 10,
+   "pubblicazioni": 85,
+   "scopo": {
+    "Oil": 1,
+    "Table": 13
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 10,
+     "Medium": 1
+    },
+    "Camarosporium dalmaticum": {
+     "Medium": 1
+    },
+    "Cold": {
+     "High": 1,
+     "Low": 14,
+     "Medium": 6
+    },
+    "Drought": {
+     "High": 1
+    },
+    "Saissetia oleae": {
+     "High": 8
+    },
+    "Sooty moulds": {
+     "High": 5
+    },
+    "Spilocaea oleaginea": {
+     "High": 5,
+     "Medium": 1
+    },
+    "Verticillium dahliae": {
+     "High": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/42/lucques"
+  },
+  "MAFRA": {
+   "aree": 6,
+   "autoctona_in": [
+    "Calabria (Italy)",
+    "Catanzaro (Italy)",
+    "Cosenza (Italy)",
+    "Palermo (Italy)"
+   ],
+   "id": 551,
+   "origine": {},
+   "paesi": 1,
+   "pubblicazioni": 14,
+   "scopo": {
+    "Double-purpose": 1,
+    "Oil": 2
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 1
+    },
+    "Fomes fulvus": {
+     "Low": 1
+    },
+    "Pseudomonas syringae": {
+     "Low": 1
+    },
+    "Spilocaea oleaginea": {
+     "Low": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/551/mafra"
+  },
+  "MANAKI": {
+   "aree": 5,
+   "autoctona_in": [
+    "Argos (Greece)",
+    "Kórinthos (Greece)",
+    "Kríti (Greece)",
+    "Pelopónnisos (Greece)"
+   ],
+   "id": 31,
+   "origine": {},
+   "paesi": 2,
+   "pubblicazioni": 6,
+   "scopo": {
+    "Double-purpose": 1,
+    "Oil": 3
+   },
+   "stress": {},
+   "url": "https://www.oleadb.it/scheda/cultivars/31/manaki"
+  },
+  "MANZANILLA DE SEVILLA": {
+   "aree": 192,
+   "autoctona_in": [
+    "Aragón (Spain)",
+    "Badajoz (Spain)",
+    "Caceres (Spain)",
+    "Cáceres (Spain)",
+    "Cádiz (Spain)",
+    "California (Spain)",
+    "Ciudad Real (Spain)",
+    "Córdoba (Spain)",
+    "Cordoba (Spain)",
+    "Granada (Spain)",
+    "Huelva (Spain)",
+    "Huesca (Spain)"
+   ],
+   "id": 43,
+   "origine": {
+    "Andalucia": 1,
+    "Sevilla": 1,
+    "Spain": 4
+   },
+   "paesi": 43,
+   "pubblicazioni": 291,
+   "scopo": {
+    "Double-purpose": 7,
+    "Table": 31
+   },
+   "stress": {
+    "Aceria oleae": {
+     "Low": 1
+    },
+    "Armillariella mellea": {
+     "High": 3
+    },
+    "Aspidiotus hederae": {
+     "High": 1
+    },
+    "Bactrocera oleae": {
+     "High": 10,
+     "Medium": 4
+    },
+    "Camarosporium dalmaticum": {
+     "Medium": 1
+    },
+    "Cold": {
+     "High": 12,
+     "Low": 10,
+     "Medium": 8
+    },
+    "Drought": {
+     "Medium": 1
+    },
+    "Fomes fulvus": {
+     "Medium": 1
+    },
+    "Gloeosporium olivarum": {
+     "High": 4
+    },
+    "Iron chlorosis": {
+     "High": 4,
+     "Low": 1,
+     "Medium": 2
+    },
+    "Lime soil": {
+     "High": 1
+    },
+    "Meloidogyne arenaria": {
+     "High": 1,
+     "Low": 3
+    },
+    "Meloidogyne hapla": {
+     "Low": 3
+    },
+    "Meloidogyne incognita": {
+     "High": 5
+    },
+    "Meloidogyne javanica": {
+     "Medium": 4
+    },
+    "Mycocentrospora cladosporioides": {
+     "High": 1,
+     "Medium": 1
+    },
+    "Parlatoria oleae": {
+     "High": 1
+    },
+    "Pratylenchus penetrans": {
+     "High": 1
+    },
+    "Pratylenchus vulnus": {
+     "High": 4
+    },
+    "Prays oleae": {
+     "High": 4
+    },
+    "Pseudomonas syringae": {
+     "High": 25,
+     "Low": 2,
+     "Medium": 6
+    },
+    "Saissetia oleae": {
+     "High": 7,
+     "Low": 1,
+     "Medium": 3
+    },
+    "Salinity": {
+     "Medium": 5
+    },
+    "Sooty moulds": {
+     "High": 5
+    },
+    "Sphaeropsis dalmatica": {
+     "Medium": 3
+    },
+    "Spilocaea oleaginea": {
+     "High": 32,
+     "Low": 4,
+     "Medium": 10
+    },
+    "Tylenchulus semipenetrans": {
+     "High": 1,
+     "Low": 1
+    },
+    "Verticillium dahliae": {
+     "High": 14,
+     "Low": 3,
+     "Medium": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/43/manzanilla-de-sevilla"
+  },
+  "MASTOIDIS": {
+   "aree": 22,
+   "autoctona_in": [
+    "Attiki (Greece)",
+    "Greece (Greece)",
+    "Kérkira (Greece)",
+    "Khania (Greece)",
+    "Kríti (Greece)",
+    "Lakonia (Greece)",
+    "Messíni (Greece)",
+    "Pelopónnisos (Greece)"
+   ],
+   "id": 241,
+   "origine": {
+    "Central-Region": 1,
+    "Pelopónnisos": 3
+   },
+   "paesi": 3,
+   "pubblicazioni": 38,
+   "scopo": {
+    "Double-purpose": 2,
+    "Oil": 12
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 1
+    },
+    "Cold": {
+     "Low": 6
+    },
+    "Drought": {
+     "Low": 2
+    },
+    "Prays oleae": {
+     "High": 1
+    },
+    "Pseudomonas syringae": {
+     "Low": 1
+    },
+    "Salinity": {
+     "High": 1,
+     "Medium": 4
+    },
+    "Spilocaea oleaginea": {
+     "High": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/241/mastoidis"
+  },
+  "MAURINO": {
+   "aree": 58,
+   "autoctona_in": [
+    "Ancona (Italy)",
+    "Arezzo (Italy)",
+    "Avellino (Italy)",
+    "Brescia (Italy)",
+    "Emilia-Romagna (Italy)",
+    "Firenze (Italy)",
+    "Frosinone (Italy)",
+    "Grosseto (Italy)",
+    "La Spezia (Italy)",
+    "Latina (Italy)",
+    "Livorno (Italy)",
+    "Lombardia (Italy)"
+   ],
+   "id": 106,
+   "origine": {
+    "Lucca": 3
+   },
+   "paesi": 14,
+   "pubblicazioni": 179,
+   "scopo": {
+    "Oil": 18
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 3,
+     "Medium": 4
+    },
+    "Cold": {
+     "High": 3,
+     "Low": 11,
+     "Medium": 13
+    },
+    "Drought": {
+     "Low": 1
+    },
+    "Fomes fulvus": {
+     "Low": 1
+    },
+    "Palpita unionalis": {
+     "High": 1
+    },
+    "Prays oleae": {
+     "Medium": 1
+    },
+    "Pseudomonas syringae": {
+     "High": 3,
+     "Low": 4,
+     "Medium": 10
+    },
+    "Salinity": {
+     "Low": 2,
+     "Medium": 5
+    },
+    "Spilocaea oleaginea": {
+     "High": 1,
+     "Low": 18,
+     "Medium": 13
+    },
+    "Wind": {
+     "Low": 2,
+     "Medium": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/106/maurino"
+  },
+  "MESKI": {
+   "aree": 35,
+   "autoctona_in": [
+    "Ariana (Tunisia)",
+    "Beja (Tunisia)",
+    "Béja (Tunisia)",
+    "Bizerte (Tunisia)",
+    "Borj El Amri (Tunisia)",
+    "Enfida (Tunisia)",
+    "Jendouba (Tunisia)",
+    "Kasserine (Tunisia)",
+    "Mornag (Tunisia)",
+    "Nabeul (Tunisia)",
+    "North Tunisia (Tunisia)",
+    "Sfax (Tunisia)"
+   ],
+   "id": 35,
+   "origine": {
+    "Tébourba": 1
+   },
+   "paesi": 4,
+   "pubblicazioni": 69,
+   "scopo": {
+    "Double-purpose": 1,
+    "Table": 20
+   },
+   "stress": {
+    "Cold": {
+     "High": 2
+    },
+    "Drought": {
+     "High": 3,
+     "Low": 1
+    },
+    "Iron chlorosis": {
+     "High": 2
+    },
+    "Lime soil": {
+     "High": 2
+    },
+    "Pseudomonas syringae": {
+     "Medium": 2
+    },
+    "Salinity": {
+     "High": 3,
+     "Low": 3
+    },
+    "Spilocaea oleaginea": {
+     "High": 6,
+     "Low": 1
+    },
+    "Verticillium dahliae": {
+     "High": 1,
+     "Low": 2,
+     "Medium": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/35/meski"
+  },
+  "MORAIOLO": {
+   "aree": 246,
+   "autoctona_in": [
+    "Abruzzo (Italy)",
+    "Ancona (Italy)",
+    "Arezzo (Italy)",
+    "Ascoli Piceno (Italy)",
+    "Avellino (Italy)",
+    "Benevento (Italy)",
+    "Bolzano (Italy)",
+    "Brescia (Italy)",
+    "Brindisi (Italy)",
+    "Chieti (Italy)",
+    "Emilia-Romagna (Italy)",
+    "Firenze (Italy)"
+   ],
+   "id": 131,
+   "origine": {
+    "Hills-near-Florence-(Italy)": 2,
+    "Toscana-(Italy)": 3
+   },
+   "paesi": 30,
+   "pubblicazioni": 376,
+   "scopo": {
+    "Oil": 58
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 3,
+     "Low": 4,
+     "Medium": 8
+    },
+    "Camarosporium dalmaticum": {
+     "Medium": 1
+    },
+    "Cold": {
+     "High": 49,
+     "Low": 12,
+     "Medium": 13
+    },
+    "Drought": {
+     "Low": 13,
+     "Medium": 13
+    },
+    "Fomes fulvus": {
+     "High": 5,
+     "Low": 5,
+     "Medium": 1
+    },
+    "Gloeosporium olivae": {
+     "High": 1
+    },
+    "Gloeosporium olivarum": {
+     "High": 1
+    },
+    "Meloidogyne incognita": {
+     "Medium": 2
+    },
+    "Meloidogyne javanica": {
+     "Medium": 1
+    },
+    "Mycocentrospora cladosporioides": {
+     "High": 1,
+     "Low": 1,
+     "Medium": 1
+    },
+    "Phloeotribus scarabaeoides": {
+     "High": 1
+    },
+    "Pratylenchus vulnus": {
+     "High": 1
+    },
+    "Prays oleae": {
+     "High": 1,
+     "Medium": 2
+    },
+    "Pseudomonas syringae": {
+     "High": 16,
+     "Low": 4,
+     "Medium": 9
+    },
+    "Saissetia oleae": {
+     "Medium": 1
+    },
+    "Salinity": {
+     "Low": 2,
+     "Medium": 4
+    },
+    "Sooty moulds": {
+     "High": 6
+    },
+    "Spilocaea oleaginea": {
+     "High": 49,
+     "Low": 2,
+     "Medium": 8
+    },
+    "Stictis panizzei": {
+     "Medium": 1
+    },
+    "Tylenchulus semipenetrans": {
+     "High": 1
+    },
+    "Verticillium dahliae": {
+     "High": 4,
+     "Low": 1
+    },
+    "Wind": {
+     "Low": 17,
+     "Medium": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/131/moraiolo"
+  },
+  "MORESCA": {
+   "aree": 44,
+   "autoctona_in": [
+    "Agrigento (Italy)",
+    "Caltanissetta (Italy)",
+    "Catania (Italy)",
+    "Enna (Italy)",
+    "Messina (Italy)",
+    "Ragusa (Italy)",
+    "Reggio Calabria (Italy)",
+    "Sicilia (Italy)",
+    "Siracusa (Italy)"
+   ],
+   "id": 288,
+   "origine": {},
+   "paesi": 1,
+   "pubblicazioni": 91,
+   "scopo": {
+    "Double-purpose": 11,
+    "Table": 1
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 11,
+     "Low": 1,
+     "Medium": 5
+    },
+    "Cold": {
+     "High": 2,
+     "Low": 2,
+     "Medium": 3
+    },
+    "Drought": {
+     "Low": 1
+    },
+    "Euphyllura olivina": {
+     "High": 1
+    },
+    "Fomes fulvus": {
+     "High": 1
+    },
+    "Mycocentrospora cladosporioides": {
+     "Low": 2
+    },
+    "Pseudomonas syringae": {
+     "High": 12,
+     "Medium": 1
+    },
+    "Saissetia oleae": {
+     "High": 1,
+     "Medium": 1
+    },
+    "Spilocaea oleaginea": {
+     "High": 11,
+     "Medium": 6
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/288/moresca"
+  },
+  "NABALI BALADI": {
+   "aree": 63,
+   "autoctona_in": [
+    "Ajloun (Jordan)",
+    "Al-Fayyum (Egypt)",
+    "Al-Jizah (Egypt)",
+    "Al-Mafraq (Jordan)",
+    "Alexandria (Egypt)",
+    "Amman (Jordan)",
+    "Az Zarqa (Jordan)",
+    "Balaqa (Jordan)",
+    "Gaza Strip and West Bank (Palestine)",
+    "Giza (Egypt)",
+    "Irdid (Jordan)",
+    "Jenin (Palestine)"
+   ],
+   "id": 287,
+   "origine": {
+    "Jordan": 1,
+    "West-Bank": 3
+   },
+   "paesi": 14,
+   "pubblicazioni": 59,
+   "scopo": {
+    "Double-purpose": 9,
+    "Oil": 5,
+    "Table": 1
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 2,
+     "Medium": 1
+    },
+    "Cold": {
+     "High": 1,
+     "Low": 2,
+     "Medium": 1
+    },
+    "Drought": {
+     "Low": 5,
+     "Medium": 1
+    },
+    "Salinity": {
+     "High": 1,
+     "Medium": 2
+    },
+    "Spilocaea oleaginea": {
+     "High": 3
+    },
+    "Verticillium dahliae": {
+     "High": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/287/nabali-baladi"
+  },
+  "NOCELLARA DEL BELICE": {
+   "aree": 62,
+   "autoctona_in": [
+    "Agrigento (Italy)",
+    "Bari (Italy)",
+    "Basilicata (Italy)",
+    "Caltanissetta (Italy)",
+    "Cosenza (Italy)",
+    "Enna (Italy)",
+    "Livorno (Italy)",
+    "Matera (Italy)",
+    "Messina (Italy)",
+    "Nuoro (Italy)",
+    "Palermo (Italy)",
+    "Pisa (Italy)"
+   ],
+   "id": 178,
+   "origine": {},
+   "paesi": 10,
+   "pubblicazioni": 178,
+   "scopo": {
+    "Double-purpose": 9,
+    "Table": 16
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 4,
+     "Medium": 15
+    },
+    "Cold": {
+     "High": 2,
+     "Low": 1,
+     "Medium": 4
+    },
+    "Drought": {
+     "High": 4,
+     "Medium": 3
+    },
+    "Fomes fulvus": {
+     "High": 2
+    },
+    "Mycocentrospora cladosporioides": {
+     "High": 3,
+     "Low": 1,
+     "Medium": 1
+    },
+    "Prays oleae": {
+     "High": 1,
+     "Medium": 1
+    },
+    "Pseudomonas syringae": {
+     "High": 14,
+     "Low": 2,
+     "Medium": 1
+    },
+    "Salinity": {
+     "High": 3
+    },
+    "Spilocaea oleaginea": {
+     "High": 16,
+     "Low": 1,
+     "Medium": 6
+    },
+    "Verticillium dahliae": {
+     "High": 15,
+     "Low": 1,
+     "Medium": 2
+    },
+    "Wind": {
+     "High": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/178/nocellara-del-belice"
+  },
+  "NOCELLARA ETNEA": {
+   "aree": 59,
+   "autoctona_in": [
+    "Bari (Italy)",
+    "Cagliari (Italy)",
+    "Campobasso (Italy)",
+    "Catania (Italy)",
+    "Enna (Italy)",
+    "Foggia (Italy)",
+    "Grosseto (Italy)",
+    "Lecce (Italy)",
+    "Matera (Italy)",
+    "Messina (Italy)",
+    "Nuoro (Italy)",
+    "Oristano (Italy)"
+   ],
+   "id": 242,
+   "origine": {},
+   "paesi": 5,
+   "pubblicazioni": 134,
+   "scopo": {
+    "Double-purpose": 4,
+    "Table": 15
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 1,
+     "Low": 6,
+     "Medium": 11
+    },
+    "Cold": {
+     "High": 3,
+     "Low": 3,
+     "Medium": 3
+    },
+    "Drought": {
+     "Low": 3
+    },
+    "Euphyllura olivina": {
+     "High": 1
+    },
+    "Fomes fulvus": {
+     "High": 2
+    },
+    "Mycocentrospora cladosporioides": {
+     "Low": 1,
+     "Medium": 1
+    },
+    "Palpita unionalis": {
+     "High": 1
+    },
+    "Pseudomonas syringae": {
+     "Low": 15,
+     "Medium": 4
+    },
+    "Salinity": {
+     "Medium": 1
+    },
+    "Sooty moulds": {
+     "Low": 6
+    },
+    "Spilocaea oleaginea": {
+     "High": 13,
+     "Low": 4,
+     "Medium": 5
+    },
+    "Verticillium dahliae": {
+     "High": 4
+    },
+    "Wind": {
+     "Low": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/242/nocellara-etnea"
+  },
+  "NOCELLARA MESSINESE": {
+   "aree": 20,
+   "autoctona_in": [
+    "Agrigento (Italy)",
+    "Calabria (Italy)",
+    "Catanzaro (Italy)",
+    "Enna (Italy)",
+    "Messina (Italy)",
+    "Reggio Calabria (Italy)",
+    "Sicilia (Italy)",
+    "Siracusa (Italy)"
+   ],
+   "id": 283,
+   "origine": {},
+   "paesi": 5,
+   "pubblicazioni": 68,
+   "scopo": {
+    "Double-purpose": 6,
+    "Table": 1
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 2,
+     "Low": 2,
+     "Medium": 3
+    },
+    "Cold": {
+     "High": 1,
+     "Medium": 1
+    },
+    "Drought": {
+     "High": 1
+    },
+    "Mycocentrospora cladosporioides": {
+     "Medium": 1
+    },
+    "Pseudomonas syringae": {
+     "Low": 3
+    },
+    "Salinity": {
+     "High": 1
+    },
+    "Spilocaea oleaginea": {
+     "High": 2,
+     "Low": 1,
+     "Medium": 2
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/283/nocellara-messinese"
+  },
+  "NOSTRANA": {
+   "aree": 5,
+   "autoctona_in": [
+    "Calabria (Italy)",
+    "Catanzaro (Italy)",
+    "Cosenza (Italy)"
+   ],
+   "id": 615,
+   "origine": {},
+   "paesi": 1,
+   "pubblicazioni": 17,
+   "scopo": {
+    "Double-purpose": 1,
+    "Oil": 2
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 1
+    },
+    "Pseudomonas syringae": {
+     "Low": 1
+    },
+    "Spilocaea oleaginea": {
+     "High": 3
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/615/nostrana"
+  },
+  "OGLIAROLA BARESE": {
+   "aree": 31,
+   "autoctona_in": [
+    "Bari (Italy)",
+    "Basilicata (Italy)",
+    "Brindisi (Italy)",
+    "Foggia (Italy)",
+    "Lecce (Italy)",
+    "Matera (Italy)",
+    "Potenza (Italy)",
+    "Puglia (Italy)",
+    "Taranto (Italy)"
+   ],
+   "id": 342,
+   "origine": {
+    "Bitonto-(Bari)": 1
+   },
+   "paesi": 2,
+   "pubblicazioni": 113,
+   "scopo": {
+    "Oil": 14
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 21,
+     "Medium": 5
+    },
+    "Camarosporium dalmaticum": {
+     "Medium": 1
+    },
+    "Cold": {
+     "High": 6,
+     "Low": 1,
+     "Medium": 8
+    },
+    "Drought": {
+     "Low": 1
+    },
+    "Fomes fulvus": {
+     "High": 6
+    },
+    "Meloidogyne incognita": {
+     "Medium": 1
+    },
+    "Prays oleae": {
+     "High": 10
+    },
+    "Pseudomonas syringae": {
+     "High": 17,
+     "Medium": 1
+    },
+    "Sooty moulds": {
+     "High": 1
+    },
+    "Spilocaea oleaginea": {
+     "High": 5,
+     "Low": 3,
+     "Medium": 12
+    },
+    "Wind": {
+     "High": 4
+    },
+    "Zeuzera pyrina": {
+     "High": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/342/ogliarola-barese"
+  },
+  "OLIVASTRA SEGGIANESE": {
+   "aree": 13,
+   "autoctona_in": [
+    "Arezzo (Italy)",
+    "Grosseto (Italy)",
+    "Livorno (Italy)",
+    "Siena (Italy)",
+    "Toscana (Italy)"
+   ],
+   "id": 465,
+   "origine": {
+    "Grosseto": 2,
+    "Siena": 1
+   },
+   "paesi": 2,
+   "pubblicazioni": 65,
+   "scopo": {
+    "Oil": 14
+   },
+   "stress": {
+    "Cold": {
+     "Low": 9
+    },
+    "Drought": {
+     "Low": 2
+    },
+    "Pseudomonas syringae": {
+     "Low": 1,
+     "Medium": 2
+    },
+    "Sooty moulds": {
+     "High": 1
+    },
+    "Spilocaea oleaginea": {
+     "High": 1,
+     "Low": 1,
+     "Medium": 2
+    },
+    "Verticillium dahliae": {
+     "High": 2
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/465/olivastra-seggianese"
+  },
+  "OTTOBRATICA": {
+   "aree": 43,
+   "autoctona_in": [
+    "Calabria (Italy)",
+    "Catanzaro (Italy)",
+    "Cosenza (Italy)",
+    "Livorno (Italy)",
+    "Messina (Italy)",
+    "Perugia (Italy)",
+    "Potenza (Italy)",
+    "Reggio Calabria (Italy)",
+    "Sicilia (Italy)"
+   ],
+   "id": 248,
+   "origine": {
+    "Messina": 2,
+    "ReggioCalabria": 1
+   },
+   "paesi": 5,
+   "pubblicazioni": 108,
+   "scopo": {
+    "Double-purpose": 1,
+    "Oil": 10
+   },
+   "stress": {
+    "Armillariella mellea": {
+     "Medium": 4
+    },
+    "Bactrocera oleae": {
+     "High": 3,
+     "Low": 5,
+     "Medium": 7
+    },
+    "Cold": {
+     "High": 5,
+     "Low": 3,
+     "Medium": 6
+    },
+    "Drought": {
+     "High": 1,
+     "Low": 3
+    },
+    "Gloeosporium olivae": {
+     "High": 3
+    },
+    "Gloeosporium olivarum": {
+     "High": 1
+    },
+    "Pseudomonas syringae": {
+     "Low": 3,
+     "Medium": 1
+    },
+    "Spilocaea oleaginea": {
+     "High": 1,
+     "Low": 17,
+     "Medium": 1
+    },
+    "Verticillium dahliae": {
+     "High": 1
+    },
+    "Wind": {
+     "High": 1,
+     "Low": 7
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/248/ottobratica"
+  },
+  "PENDOLINO": {
+   "aree": 128,
+   "autoctona_in": [
+    "Ancona (Italy)",
+    "Arezzo (Italy)",
+    "Avellino (Italy)",
+    "Basilicata (Italy)",
+    "Bolzano (Italy)",
+    "Brescia (Italy)",
+    "Campobasso (Italy)",
+    "Chieti (Italy)",
+    "Cosenza (Italy)",
+    "Emilia-Romagna (Italy)",
+    "Firenze (Italy)",
+    "Frosinone (Italy)"
+   ],
+   "id": 15,
+   "origine": {
+    "Firenze": 1,
+    "Livorno": 1,
+    "Pistoia": 1,
+    "Toscana-(Italy)": 1
+   },
+   "paesi": 27,
+   "pubblicazioni": 205,
+   "scopo": {
+    "Oil": 13
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 1,
+     "Medium": 6
+    },
+    "Cold": {
+     "High": 11,
+     "Low": 4,
+     "Medium": 12
+    },
+    "Mycocentrospora cladosporioides": {
+     "Medium": 1
+    },
+    "Phloeotribus scarabaeoides": {
+     "High": 5
+    },
+    "Prays oleae": {
+     "Medium": 1
+    },
+    "Pseudomonas syringae": {
+     "High": 11,
+     "Low": 2,
+     "Medium": 5
+    },
+    "Sooty moulds": {
+     "High": 5
+    },
+    "Spilocaea oleaginea": {
+     "High": 10,
+     "Low": 5,
+     "Medium": 9
+    },
+    "Stictis panizzei": {
+     "Medium": 1
+    },
+    "Verticillium dahliae": {
+     "High": 3
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/15/pendolino"
+  },
+  "PENNULARA": {
+   "aree": 4,
+   "autoctona_in": [
+    "Calabria (Italy)",
+    "Crotone (Italy)"
+   ],
+   "id": 595,
+   "origine": {},
+   "paesi": 1,
+   "pubblicazioni": 7,
+   "scopo": {
+    "Double-purpose": 1,
+    "Oil": 2
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 1
+    },
+    "Cold": {
+     "Low": 1
+    },
+    "Drought": {
+     "Low": 1
+    },
+    "Pseudomonas syringae": {
+     "Medium": 1
+    },
+    "Spilocaea oleaginea": {
+     "Medium": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/595/pennulara"
+  },
+  "PERANZANA": {
+   "aree": 17,
+   "autoctona_in": [
+    "Bari (Italy)",
+    "Foggia (Italy)",
+    "Italia (Italy)",
+    "Lecce (Italy)",
+    "Puglia (Italy)",
+    "Taranto (Italy)"
+   ],
+   "id": 132,
+   "origine": {
+    "Foggia": 2
+   },
+   "paesi": 4,
+   "pubblicazioni": 102,
+   "scopo": {
+    "Double-purpose": 11,
+    "Oil": 2,
+    "Table": 2
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 1,
+     "Low": 3,
+     "Medium": 7
+    },
+    "Cold": {
+     "High": 2,
+     "Low": 9,
+     "Medium": 3
+    },
+    "Drought": {
+     "High": 1
+    },
+    "Pseudomonas syringae": {
+     "Low": 1,
+     "Medium": 2
+    },
+    "Spilocaea oleaginea": {
+     "Medium": 2
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/132/peranzana"
+  },
+  "PICHOLINE": {
+   "aree": 132,
+   "autoctona_in": [
+    "Ardèche (France)",
+    "Argilliers (France)",
+    "Arles (France)",
+    "Aubenas (France)",
+    "Aude (France)",
+    "Balagne (France)",
+    "Beaucaire (France)",
+    "Béziers (France)",
+    "Bouches-du-Rhône (France)",
+    "Cabrières (France)",
+    "Castillon du Gard (France)",
+    "Collias (France)"
+   ],
+   "id": 48,
+   "origine": {
+    "Collias-(Gard)": 1,
+    "Gard": 6
+   },
+   "paesi": 22,
+   "pubblicazioni": 216,
+   "scopo": {
+    "Double-purpose": 24,
+    "Table": 3
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 2,
+     "Low": 1,
+     "Medium": 7
+    },
+    "Cold": {
+     "High": 7,
+     "Low": 3,
+     "Medium": 7
+    },
+    "Drought": {
+     "Medium": 2
+    },
+    "Gloeosporium olivarum": {
+     "High": 1
+    },
+    "Liothrips oleae": {
+     "High": 2,
+     "Low": 1
+    },
+    "Mycocentrospora cladosporioides": {
+     "Low": 1
+    },
+    "Palpita unionalis": {
+     "High": 1
+    },
+    "Pseudomonas syringae": {
+     "High": 4,
+     "Medium": 1
+    },
+    "Saissetia oleae": {
+     "Low": 1
+    },
+    "Sooty moulds": {
+     "High": 1
+    },
+    "Spilocaea oleaginea": {
+     "Low": 10,
+     "Medium": 3
+    },
+    "Verticillium dahliae": {
+     "Medium": 2
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/48/picholine"
+  },
+  "PICHOLINE MAROCAINE": {
+   "aree": 36,
+   "autoctona_in": [
+    "Agadir (Morocco)",
+    "Beni Mellal (Morocco)",
+    "Chefchaouen (Morocco)",
+    "Cordoba (Spain)",
+    "Fès (Morocco)",
+    "Fez (Morocco)",
+    "Marrakech (Morocco)",
+    "Meknès (Morocco)",
+    "Meknes (Morocco)",
+    "Menara (Morocco)",
+    "Morocco (Morocco)",
+    "Moulay Idriss Zerhoun (Morocco)"
+   ],
+   "id": 160,
+   "origine": {},
+   "paesi": 6,
+   "pubblicazioni": 67,
+   "scopo": {
+    "Double-purpose": 10,
+    "Oil": 2
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 1
+    },
+    "Cold": {
+     "High": 2,
+     "Low": 1
+    },
+    "Drought": {
+     "Low": 2
+    },
+    "Phloeotribus scarabaeoides": {
+     "High": 1
+    },
+    "Pseudomonas syringae": {
+     "High": 1,
+     "Low": 2,
+     "Medium": 1
+    },
+    "Spilocaea oleaginea": {
+     "High": 11,
+     "Low": 1
+    },
+    "Verticillium dahliae": {
+     "High": 2
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/160/picholine-marocaine"
+  },
+  "PICUAL": {
+   "aree": 141,
+   "autoctona_in": [
+    "Albacete (Spain)",
+    "Alicante (Spain)",
+    "Almeria (Spain)",
+    "Badajoz (Spain)",
+    "Buaraba (Queensland)",
+    "Cádiz (Spain)",
+    "Càdiz (Spain)",
+    "Castellón (Spain)",
+    "Ciudad Real (Spain)",
+    "Córdoba (Spain)",
+    "Cordoba (Spain)",
+    "Granada (Spain)"
+   ],
+   "id": 82,
+   "origine": {},
+   "paesi": 28,
+   "pubblicazioni": 214,
+   "scopo": {
+    "Double-purpose": 3,
+    "Oil": 23
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 13,
+     "Medium": 2
+    },
+    "Camarosporium dalmaticum": {
+     "Medium": 1
+    },
+    "Cold": {
+     "High": 3,
+     "Low": 13,
+     "Medium": 6
+    },
+    "Drought": {
+     "High": 8
+    },
+    "Fomes fulvus": {
+     "High": 1
+    },
+    "Gloeosporium olivae": {
+     "Low": 2,
+     "Medium": 2
+    },
+    "Iron chlorosis": {
+     "Medium": 2
+    },
+    "Lime soil": {
+     "High": 2
+    },
+    "Meloidogyne arenaria": {
+     "High": 1
+    },
+    "Meloidogyne incognita": {
+     "High": 1
+    },
+    "Meloidogyne javanica": {
+     "High": 1
+    },
+    "Mycocentrospora cladosporioides": {
+     "High": 1,
+     "Medium": 1
+    },
+    "Pratylenchus penetrans": {
+     "High": 1
+    },
+    "Pratylenchus vulnus": {
+     "High": 1
+    },
+    "Prays oleae": {
+     "High": 5
+    },
+    "Pseudomonas syringae": {
+     "High": 3,
+     "Low": 7,
+     "Medium": 10
+    },
+    "Saissetia oleae": {
+     "High": 4
+    },
+    "Salinity": {
+     "Low": 9,
+     "Medium": 3
+    },
+    "Spilocaea oleaginea": {
+     "High": 20,
+     "Low": 3
+    },
+    "Verticillium dahliae": {
+     "High": 13,
+     "Medium": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/82/picual"
+  },
+  "PICUDO": {
+   "aree": 56,
+   "autoctona_in": [
+    "Alava (Spain)",
+    "Avila (Spain)",
+    "Badajoz (Spain)",
+    "Caceres (Spain)",
+    "Cadiz (Spain)",
+    "Ciudad Real (Spain)",
+    "Córdoba (Spain)",
+    "Granada (Spain)",
+    "Jaén (Spain)",
+    "Logroño (Spain)",
+    "Madrid (Spain)",
+    "Málaga (Spain)"
+   ],
+   "id": 70,
+   "origine": {},
+   "paesi": 5,
+   "pubblicazioni": 64,
+   "scopo": {
+    "Oil": 9
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 2
+    },
+    "Cold": {
+     "Low": 2,
+     "Medium": 5
+    },
+    "Drought": {
+     "High": 1,
+     "Low": 1
+    },
+    "Gloeosporium olivarum": {
+     "High": 3
+    },
+    "Pseudomonas syringae": {
+     "High": 10
+    },
+    "Salinity": {
+     "Medium": 2
+    },
+    "Spilocaea oleaginea": {
+     "High": 9,
+     "Low": 1
+    },
+    "Verticillium dahliae": {
+     "High": 2
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/70/picudo"
+  },
+  "ROSCIOLA": {
+   "aree": 45,
+   "autoctona_in": [
+    "Abruzzo (Italy)",
+    "Ancona (Italy)",
+    "Arezzo (Italy)",
+    "Ascoli Piceno (Italy)",
+    "Avellino (Italy)",
+    "Chieti (Italy)",
+    "Firenze (Italy)",
+    "Frosinone (Italy)",
+    "Latina (Italy)",
+    "Lazio (Italy)",
+    "Livorno (Italy)",
+    "Lucca (Italy)"
+   ],
+   "id": 114,
+   "origine": {
+    "Abruzzo": 1,
+    "Ascoli-Piceno": 2,
+    "Lazio": 1,
+    "Marche": 2
+   },
+   "paesi": 9,
+   "pubblicazioni": 127,
+   "scopo": {
+    "Oil": 23
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 2,
+     "Low": 4,
+     "Medium": 3
+    },
+    "Cold": {
+     "High": 8,
+     "Low": 11,
+     "Medium": 2
+    },
+    "Drought": {
+     "Low": 3
+    },
+    "Mycocentrospora cladosporioides": {
+     "High": 3
+    },
+    "Pseudomonas syringae": {
+     "High": 6,
+     "Low": 1,
+     "Medium": 2
+    },
+    "Salinity": {
+     "High": 1
+    },
+    "Spilocaea oleaginea": {
+     "High": 9,
+     "Low": 8,
+     "Medium": 1
+    },
+    "Stictis panizzei": {
+     "Medium": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/114/rosciola"
+  },
+  "SANTA CATERINA": {
+   "aree": 72,
+   "autoctona_in": [
+    "Bari (Italy)",
+    "Basilicata (Italy)",
+    "Cosenza (Italy)",
+    "Enna (Italy)",
+    "Firenze (Italy)",
+    "Grosseto (Italy)",
+    "Imperia (Italy)",
+    "Latina (Italy)",
+    "Lecce (Italy)",
+    "Livorno (Italy)",
+    "Lucca (Italy)",
+    "Molise (Italy)"
+   ],
+   "id": 156,
+   "origine": {
+    "Firenze": 4,
+    "Lucca": 1
+   },
+   "paesi": 20,
+   "pubblicazioni": 154,
+   "scopo": {
+    "Table": 28
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "Medium": 7
+    },
+    "Cold": {
+     "Low": 14,
+     "Medium": 7
+    },
+    "Drought": {
+     "Low": 1
+    },
+    "Pseudomonas syringae": {
+     "High": 2,
+     "Low": 2,
+     "Medium": 1
+    },
+    "Saissetia oleae": {
+     "Medium": 1
+    },
+    "Spilocaea oleaginea": {
+     "High": 12,
+     "Low": 2,
+     "Medium": 6
+    },
+    "Verticillium dahliae": {
+     "High": 1
+    },
+    "Wind": {
+     "High": 1,
+     "Low": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/156/santa-caterina"
+  },
+  "SANTOMAURO": {
+   "aree": 3,
+   "autoctona_in": [
+    "Calabria (Italy)",
+    "Cosenza (Italy)"
+   ],
+   "id": 634,
+   "origine": {},
+   "paesi": 1,
+   "pubblicazioni": 12,
+   "scopo": {
+    "Oil": 3
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 3
+    },
+    "Sooty moulds": {
+     "Low": 1
+    },
+    "Spilocaea oleaginea": {
+     "High": 2,
+     "Medium": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/634/santomauro"
+  },
+  "SINOPOLESE": {
+   "aree": 29,
+   "autoctona_in": [
+    "Calabria (Italy)",
+    "Catanzaro (Italy)",
+    "Cosenza (Italy)",
+    "Messina (Italy)",
+    "Reggio Calabria (Italy)",
+    "Sicilia (Italy)"
+   ],
+   "id": 157,
+   "origine": {
+    "ReggioCalabria": 1
+   },
+   "paesi": 3,
+   "pubblicazioni": 71,
+   "scopo": {
+    "Oil": 14
+   },
+   "stress": {
+    "Armillariella mellea": {
+     "High": 4
+    },
+    "Bactrocera oleae": {
+     "High": 11,
+     "Medium": 1
+    },
+    "Cold": {
+     "High": 3,
+     "Low": 14
+    },
+    "Drought": {
+     "Low": 6
+    },
+    "Fomes fulvus": {
+     "High": 1
+    },
+    "Gloeosporium olivae": {
+     "Medium": 3
+    },
+    "Pseudomonas syringae": {
+     "Low": 2
+    },
+    "Spilocaea oleaginea": {
+     "High": 10
+    },
+    "Wind": {
+     "High": 1,
+     "Low": 2
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/157/sinopolese"
+  },
+  "SPEZZANESE": {
+   "aree": 1,
+   "autoctona_in": [
+    "Calabria (Italy)"
+   ],
+   "id": 519,
+   "origine": {},
+   "paesi": 1,
+   "pubblicazioni": 1,
+   "scopo": {
+    "Oil": 1
+   },
+   "stress": {},
+   "url": "https://www.oleadb.it/scheda/cultivars/519/spezzanese"
+  },
+  "TAGGIASCA": {
+   "aree": 26,
+   "autoctona_in": [
+    "Genova (Italy)",
+    "Imperia (Italy)",
+    "La Spezia (Italy)",
+    "Liguria (Italy)",
+    "Piemonte (Italy)",
+    "Savona (Italy)"
+   ],
+   "id": 158,
+   "origine": {
+    "Imperia": 4
+   },
+   "paesi": 5,
+   "pubblicazioni": 101,
+   "scopo": {
+    "Oil": 17
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 6,
+     "Medium": 1
+    },
+    "Cold": {
+     "High": 21,
+     "Low": 1,
+     "Medium": 3
+    },
+    "Drought": {
+     "High": 9,
+     "Medium": 4
+    },
+    "Fomes fulvus": {
+     "High": 1
+    },
+    "Meloidogyne incognita": {
+     "High": 1
+    },
+    "Pratylenchus vulnus": {
+     "High": 1
+    },
+    "Pseudomonas syringae": {
+     "High": 12
+    },
+    "Spilocaea oleaginea": {
+     "High": 8,
+     "Low": 2,
+     "Medium": 1
+    },
+    "Tylenchulus semipenetrans": {
+     "High": 1
+    },
+    "Wind": {
+     "High": 2
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/158/taggiasca"
+  },
+  "TANCHE": {
+   "aree": 19,
+   "autoctona_in": [
+    "Alpes-de-Haute-Provence (France)",
+    "Ardèche (France)",
+    "Basses-Alpes (France)",
+    "Bouches-du-Rhône (France)",
+    "Carpentras (France)",
+    "Corse (France)",
+    "Drôme (France)",
+    "France (France)",
+    "Nyons (France)",
+    "Orange (France)",
+    "Vaison (France)",
+    "Var (France)"
+   ],
+   "id": 4,
+   "origine": {
+    "Nyons-(Drôme)": 2
+   },
+   "paesi": 3,
+   "pubblicazioni": 59,
+   "scopo": {
+    "Double-purpose": 16
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 4,
+     "Medium": 2
+    },
+    "Cold": {
+     "High": 1,
+     "Low": 12,
+     "Medium": 2
+    },
+    "Drought": {
+     "Medium": 1
+    },
+    "Pseudomonas syringae": {
+     "Low": 2
+    },
+    "Saissetia oleae": {
+     "Low": 1
+    },
+    "Spilocaea oleaginea": {
+     "High": 12
+    },
+    "Verticillium dahliae": {
+     "High": 4
+    },
+    "Wind": {
+     "High": 2
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/4/tanche"
+  },
+  "TONDA DI FILADELFIA": {
+   "aree": 2,
+   "autoctona_in": [
+    "Calabria (Italy)",
+    "Catanzaro (Italy)"
+   ],
+   "id": 578,
+   "origine": {},
+   "paesi": 1,
+   "pubblicazioni": 5,
+   "scopo": {
+    "Oil": 4
+   },
+   "stress": {},
+   "url": "https://www.oleadb.it/scheda/cultivars/578/tonda-di-filadelfia"
+  },
+  "TONDA DI FILOGASO": {
+   "aree": 2,
+   "autoctona_in": [
+    "Calabria (Italy)",
+    "Vibo Valentia (Italy)"
+   ],
+   "id": 640,
+   "origine": {},
+   "paesi": 1,
+   "pubblicazioni": 4,
+   "scopo": {
+    "Oil": 3
+   },
+   "stress": {},
+   "url": "https://www.oleadb.it/scheda/cultivars/640/tonda-di-filogaso"
+  },
+  "TONDA DI STRONGOLI": {
+   "aree": 8,
+   "autoctona_in": [
+    "Calabria (Italy)",
+    "Catanzaro (Italy)",
+    "Crotone (Italy)",
+    "Reggio Calabria (Italy)"
+   ],
+   "id": 580,
+   "origine": {
+    "Crotone": 1
+   },
+   "paesi": 1,
+   "pubblicazioni": 30,
+   "scopo": {
+    "Double-purpose": 7,
+    "Oil": 2,
+    "Table": 1
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 4,
+     "Medium": 3
+    },
+    "Camarosporium dalmaticum": {
+     "Medium": 1
+    },
+    "Cold": {
+     "High": 2
+    },
+    "Drought": {
+     "Low": 5
+    },
+    "Gloeosporium olivarum": {
+     "High": 1
+    },
+    "Pseudomonas syringae": {
+     "High": 6
+    },
+    "Spilocaea oleaginea": {
+     "High": 2,
+     "Low": 2
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/580/tonda-di-strongoli"
+  },
+  "TONDA IBLEA": {
+   "aree": 39,
+   "autoctona_in": [
+    "Agrigento (Italy)",
+    "Caltanissetta (Italy)",
+    "Catania (Italy)",
+    "Enna (Italy)",
+    "Messina (Italy)",
+    "Ragusa (Italy)",
+    "Sicilia (Italy)",
+    "Siracusa (Italy)",
+    "Taranto (Italy)",
+    "Trapani (Italy)"
+   ],
+   "id": 176,
+   "origine": {},
+   "paesi": 4,
+   "pubblicazioni": 113,
+   "scopo": {
+    "Double-purpose": 5,
+    "Oil": 1,
+    "Table": 13
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "Medium": 8
+    },
+    "Cold": {
+     "Medium": 3
+    },
+    "Drought": {
+     "Low": 1
+    },
+    "Euphyllura olivina": {
+     "Low": 1
+    },
+    "Fomes fulvus": {
+     "High": 2
+    },
+    "Gloeosporium olivarum": {
+     "High": 1
+    },
+    "Mycocentrospora cladosporioides": {
+     "Low": 1,
+     "Medium": 2
+    },
+    "Pseudomonas syringae": {
+     "Medium": 11
+    },
+    "Saissetia oleae": {
+     "High": 1
+    },
+    "Sooty moulds": {
+     "High": 1
+    },
+    "Spilocaea oleaginea": {
+     "High": 1,
+     "Medium": 11
+    },
+    "Verticillium dahliae": {
+     "High": 4
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/176/tonda-iblea"
+  },
+  "TONDINA": {
+   "aree": 16,
+   "autoctona_in": [
+    "Calabria (Italy)",
+    "Catanzaro (Italy)",
+    "Cosenza (Italy)",
+    "Reggio Calabria (Italy)"
+   ],
+   "id": 126,
+   "origine": {
+    "Cosenza": 1
+   },
+   "paesi": 1,
+   "pubblicazioni": 58,
+   "scopo": {
+    "Double-purpose": 2,
+    "Oil": 2
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "High": 5,
+     "Low": 2,
+     "Medium": 1
+    },
+    "Cold": {
+     "Low": 2,
+     "Medium": 1
+    },
+    "Drought": {
+     "Low": 4,
+     "Medium": 1
+    },
+    "Fomes fulvus": {
+     "High": 1
+    },
+    "Pseudomonas syringae": {
+     "High": 6,
+     "Low": 1,
+     "Medium": 2
+    },
+    "Saissetia oleae": {
+     "High": 1
+    },
+    "Sooty moulds": {
+     "High": 2,
+     "Low": 1
+    },
+    "Spilocaea oleaginea": {
+     "High": 2,
+     "Low": 6,
+     "Medium": 2
+    },
+    "Verticillium dahliae": {
+     "Low": 1
+    },
+    "Wind": {
+     "Low": 1
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/126/tondina"
+  },
+  "VERDIAL DE HUÉVAR": {
+   "aree": 14,
+   "autoctona_in": [
+    "Badajoz (Spain)",
+    "Cadiz (Spain)",
+    "Cádiz (Spain)",
+    "Córdoba (Spain)",
+    "Huelva (Spain)",
+    "Sevilla (Spain)"
+   ],
+   "id": 251,
+   "origine": {},
+   "paesi": 4,
+   "pubblicazioni": 48,
+   "scopo": {
+    "Double-purpose": 2,
+    "Oil": 8
+   },
+   "stress": {
+    "Bactrocera oleae": {
+     "Low": 2,
+     "Medium": 5
+    },
+    "Cold": {
+     "Low": 6,
+     "Medium": 3
+    },
+    "Drought": {
+     "Low": 11
+    },
+    "Gloeosporium olivarum": {
+     "High": 1
+    },
+    "Pseudomonas syringae": {
+     "Low": 6,
+     "Medium": 4
+    },
+    "Saissetia oleae": {
+     "High": 4
+    },
+    "Sooty moulds": {
+     "High": 2
+    },
+    "Spilocaea oleaginea": {
+     "High": 11
+    },
+    "Verticillium dahliae": {
+     "High": 6
+    }
+   },
+   "url": "https://www.oleadb.it/scheda/cultivars/251/verdial-de-huevar"
+  },
+  "VRAJA": {
+   "aree": 1,
+   "autoctona_in": [
+    "Calabria (Italy)"
+   ],
+   "id": 13581,
+   "origine": {},
+   "paesi": 1,
+   "pubblicazioni": 1,
+   "scopo": {
+    "Double-purpose": 1
+   },
+   "stress": {},
+   "url": "https://www.oleadb.it/scheda/cultivars/13581/vraja"
+  },
+  "ZINZIFARICA": {
+   "aree": 4,
+   "autoctona_in": [
+    "Calabria (Italy)",
+    "Reggio Calabria (Italy)"
+   ],
+   "id": 589,
+   "origine": {},
+   "paesi": 1,
+   "pubblicazioni": 5,
+   "scopo": {
+    "Oil": 3
+   },
+   "stress": {},
+   "url": "https://www.oleadb.it/scheda/cultivars/589/zinzifarica"
+  }
+ },
+ "fonte": "OleaDB – Olive Germplasm Database (G. Bartolini, CNR-IBE, Sesto Fiorentino), https://www.oleadb.it",
+ "letto_il": "2027-01-01",
+ "non_trovate": [
+  "ROGGIANELLA",
+  "TOMBARELLO",
+  "GALATRESE",
+  "RAGGIA",
+  "CIPRESSINO",
+  "CIMA DI BITONTO",
+  "SAURO",
+  "CHEMLALI",
+  "CHETOUI",
+  "KALAMON",
+  "SOURI",
+  "PICHOLINE DU LANGUEDOC",
+  "COBRANCOSA",
+  "CORDOVIL",
+  "VERDIAL DE HUEVAR",
+  "ZAITI",
+  "NABALI"
+ ]
+}

@@ -105,8 +105,9 @@ def test_zone_valide_e_nessuna_zona_inventata():
 
 def test_dove_le_fonti_tacciono_non_si_inventano_sensibilita():
     v = per_id()
-    for i in ("olivo-dolce-di-rossano", "olivo-sinopolese", "olivo-grossa-di-cassano", "bergamotto-fantastico", "clementine-nules", "patata-agria",
-              "cipolla-mezza-campana-medio-precoce", "vite-greco-nero", "vite-marsigliana-nera", "peperoncino-rodeo"):
+    for i in ("olivo-vraja", "olivo-spezzanese", "olivo-dolce-di-cerchiara", "olivo-tonda-di-filadelfia", "olivo-agristigna",
+              "bergamotto-fantastico", "clementine-nules", "patata-agria", "cipolla-mezza-campana-medio-precoce", "vite-greco-nero",
+              "vite-marsigliana-nera", "peperoncino-rodeo"):
         assert v[i]["sens"] == [], i
 
 
@@ -114,11 +115,11 @@ def test_le_sensibilita_dell_olivo_sono_quelle_delle_fonti():
     v = per_id()
     car = {s["cosa"]: s for s in v["olivo-carolea"]["sens"]}
     assert car["Occhio di pavone (cicloconio)"]["livello"] == "molto_alta" and car["Mosca dell'olivo"]["livello"] == "molto_alta"
-    assert [s["livello"] for s in v["olivo-grossa-di-gerace"]["sens"]] == ["alta"]
+    assert any(s["cosa"].startswith("Tripide") and s["livello"] == "alta" and s["fonti"] == ["tripide"] for s in v["olivo-grossa-di-gerace"]["sens"])
     for i in ("olivo-borgese", "olivo-ciciarello", "olivo-ottobratica", "olivo-tonda-di-filogaso"):
         assert any(s["livello"] == "molto_bassa" and "Verticillium" in s["cosa"] for s in v[i]["sens"]), i
     for i in ("olivo-pennulara", "olivo-zinzifarica"):
-        assert [s["livello"] for s in v[i]["sens"]] == ["media"], i
+        assert any(s["livello"] == "media" and not any(f.startswith("oleadb") for f in s["fonti"]) for s in v[i]["sens"]), i
 
 
 def test_la_tondina_ha_due_fonti_discordanti_e_lo_dice():
@@ -173,7 +174,9 @@ def test_il_yaml_e_il_json_dicono_gli_stessi_nomi():
     nomi = {(c["coltura"], c["nome"]) for c in y["cultivar"]}
     d = dati()
     dentro = {(r["coltura"], r["nome"]) for r in d["cultivar"]}
-    assert nomi <= dentro and len(y["cultivar"]) == 121
+    assert nomi <= dentro
+    assert len([c for c in y["cultivar"] if c.get("ambito", "calabria") == "calabria"]) == 121
+    assert len(y["cultivar"]) == len(dati()["cultivar"]) - 225, "121 scritte a mano + 54 di riferimento + 225 dell'atlante"
 
 
 def test_la_sezione_e_collegata_alla_pagina_e_al_service_worker():
@@ -195,14 +198,18 @@ def test_le_foto_delle_cultivar_non_entrano_in_invia_al_cliente():
 @node
 def test_filtri_dell_elenco():
     def cerca(**f):
-        base = {"coltura": "", "zona": "", "mese": "", "cerca": "", "foto": False, "sens": False}
+        base = {"ambito": "", "coltura": "", "zona": "", "mese": "", "cerca": "", "foto": False, "sens": False}
         base.update(f)
         script = (f"const C = require({json.dumps(str(APP / 'cultivar.js'))}); const d = require({json.dumps(str(APP / 'data' / 'cultivar.json'))});"
                   f"console.log(JSON.stringify(C.filtra(d, {json.dumps(base)}).map(r => r.id)));")
         return json.loads(subprocess.run(["node"], input=script, capture_output=True, text=True, check=True).stdout)
 
     tutte = cerca()
-    assert len(tutte) == 346
+    assert len(tutte) == 400
+    assert len(cerca(ambito="riferimento")) == 54 and len(cerca(ambito="calabria")) == 346
+    assert all(i.startswith("olivo-") for i in cerca(ambito="riferimento"))
+    assert "olivo-frantoio" in cerca(ambito="riferimento", coltura="olivo") and "olivo-frantoio" not in cerca(ambito="calabria")
+    assert "olivo-frantoio" not in cerca(zona="reggio"), "le cultivar di riferimento non hanno una zona calabrese"
     assert set(cerca(cerca="peronospora")) >= {"vite-nerello", "vite-gaglioppo", "vite-mantonico-bianco"}
     assert "vite-nerello" in cerca(cerca="PERONOSPORA", coltura="vite", zona="reggio")
     assert "vite-nerello" not in cerca(coltura="vite", zona="cosenza")
@@ -213,3 +220,50 @@ def test_filtri_dell_elenco():
     assert ottobre_reggio and all(10 in per_id()[i]["mesi"] and "reggio" in per_id()[i]["zone"] for i in ottobre_reggio)
     assert cerca(cerca="mosca dell'olivo") and "olivo-carolea" in cerca(cerca="mosca dell'olivo")
     assert cerca(cerca="zzzzqq") == []
+
+
+def test_le_cultivar_di_riferimento_dell_olivo_vengono_da_oleadb():
+    d = dati()
+    rif = [r for r in d["cultivar"] if r["ambito"] == "riferimento"]
+    assert len(rif) == d["conteggi"]["di_riferimento"] == 54
+    for r in rif:
+        assert r["zone"] == [] and r["foto"] == [] and r["coltura"] == "olivo", r["id"]
+        assert any(f.startswith("oleadb_") for f in r["fonti"]), r["id"]
+        assert r["sens"], r["id"]
+    for r in d["cultivar"]:
+        assert r["ambito"] in ("calabria", "riferimento")
+    assert {r["nome"] for r in rif} >= {"Frantoio", "Leccino", "Moraiolo", "Coratina", "Nocellara del Belice", "Picual", "Arbequina", "Koroneiki"}
+
+
+def test_oleadb_si_legge_alta_uguale_piu_sensibile_e_si_scrive_quante_pubblicazioni():
+    v = per_id()
+    lec = {s["cosa"]: s for s in v["olivo-leccino"]["sens"]}
+    assert lec["Occhio di pavone (cicloconio)"]["livello"] == "bassa" and lec["Freddo"]["livello"] == "bassa"
+    assert lec["Verticillosi (Verticillium dahliae)"]["livello"] == "alta"
+    assert "81 pubblicazioni" in lec["Occhio di pavone (cicloconio)"]["nota"] and "73 «bassa»" in lec["Occhio di pavone (cicloconio)"]["nota"]
+    assert lec["Mosca dell'olivo"]["livello"] == "variabile" and "Pareri divisi" in lec["Mosca dell'olivo"]["nota"]
+    cel = {s["cosa"]: s for s in v["olivo-cellina-di-nardo"]["sens"]}
+    assert cel["Xylella fastidiosa"]["livello"] == "alta" and cel["Mosca dell'olivo"]["livello"] == "bassa"
+    car = {s["cosa"]: s for s in v["olivo-carolea"]["sens"]}
+    assert car["Mosca dell'olivo"]["livello"] == "molto_alta" and "oleadb_6" in car["Mosca dell'olivo"]["fonti"], "stessa lettura delle fonti scritte a mano"
+
+
+def test_la_fonte_oleadb_e_citata_per_ogni_cultivar_e_il_collegamento_e_alla_sua_scheda():
+    d = dati()
+    for r in d["cultivar"]:
+        for f in r["fonti"]:
+            assert f in d["fonti"], (r["id"], f)
+            if f.startswith("oleadb_"):
+                assert d["fonti"][f]["url"].startswith("https://www.oleadb.it/scheda/cultivars/") and "OleaDB" in d["fonti"][f]["titolo"]
+    # OleaDB non dichiara una licenza: si tengono solo conteggi aggregati, mai le tabelle o i testi delle pubblicazioni
+    testo = json.dumps(d, ensure_ascii=False)
+    assert "Scientific Parameters Table" not in testo and "Paper" not in testo
+
+
+def test_oleadb_e_un_dato_aggregato_per_cultivar():
+    o = json.loads((ROOT / "configs" / "cultivar_oleadb.json").read_text(encoding="utf-8"))
+    assert len(o["cultivar"]) >= 80
+    for nome, r in o["cultivar"].items():
+        assert set(r) >= {"id", "url", "pubblicazioni", "stress"}, nome
+        for desc, liv in r["stress"].items():
+            assert set(liv) <= {"High", "Medium", "Low"} and all(isinstance(n, int) and n > 0 for n in liv.values()), (nome, desc)

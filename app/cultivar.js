@@ -9,7 +9,7 @@
   var FATT = { bassa: ['molto difficile', 'cv-f-bassa'], media: ['possibile con aiuto', 'cv-f-media'], alta: ['abbastanza facile', 'cv-f-alta'] };
   var TIPO = { malattia: 'malattia', insetto: 'insetto', clima: 'clima', carenza: 'carenza', altro: 'altro' };
   var PASSO = 30;
-  var ctx = null, D = null, liv = {}, ordine = {}, st = { coltura: '', zona: '', mese: '', cerca: '', foto: false, sens: false, n: PASSO }, visibili = [];
+  var ctx = null, D = null, liv = {}, ordine = {}, st = { ambito: '', coltura: '', zona: '', mese: '', cerca: '', foto: false, sens: false, n: PASSO }, visibili = [];
 
   function esc(s) { return ctx.esc(s); }
   function norm(s) { return String(s || '').replace(/\u2019/g, "'").normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim(); }
@@ -30,7 +30,9 @@
 
   // ------------------------------------------------------------------ sensibilità
   function ordinate(r) {
-    return r.sens.slice().sort(function (a, b) { return ordine[a.livello] - ordine[b.livello]; });
+    // a parità di livello: prima quanto è scritto nelle fonti regionali e di ricerca, poi i problemi con più pubblicazioni (OleaDB)
+    function peso(x) { return (x.fonti.some(function (f) { return f.indexOf('oleadb_') !== 0; }) ? 1000 : 0) + (x.n || 0); }
+    return r.sens.slice().sort(function (a, b) { return (ordine[a.livello] - ordine[b.livello]) || (peso(b) - peso(a)); });
   }
   function chip(s, lungo) {
     var l = liv[s.livello];
@@ -75,7 +77,7 @@
   }
 
   function voce(r) {
-    var c = cv(r), zone = r.zone.length ? r.zone.map(function (z) { return ZONA_BREVE[z] || z; }).join(' · ') : 'zona non indicata';
+    var c = cv(r), zone = r.zone.length ? r.zone.map(function (z) { return ZONA_BREVE[z] || z; }).join(' · ') : (r.ambito === 'riferimento' ? 'di riferimento' : 'zona non indicata');
     var mini = r.mini ? '<img class="cv-mini" src="app/foto_cultivar/' + esc(r.mini) + '" alt="" loading="lazy" decoding="async" width="56" height="56">'
       : '<span class="cv-mini cv-lettera" aria-hidden="true">' + esc(r.nome.replace(/^'/, '').charAt(0).toUpperCase()) + '</span>';
     return '<details class="cv-item" data-id="' + esc(r.id) + '"><summary>' + mini + '<span class="cv-tit"><b>' + esc(r.nome) + '</b>' +
@@ -110,6 +112,7 @@
 
   // ------------------------------------------------------------------ filtri e elenco
   function passa(r, parole, f) {
+    if (f.ambito && r.ambito !== f.ambito) return false;
     if (f.coltura && r.coltura !== f.coltura) return false;
     if (f.zona && r.zone.indexOf(f.zona) < 0) return false;
     if (f.mese && r.mesi.indexOf(Number(f.mese)) < 0) return false;
@@ -118,7 +121,7 @@
     for (var i = 0; i < parole.length; i++) if (r._k.indexOf(parole[i]) < 0) return false;
     return true;
   }
-  // le cultivar che passano i filtri (coltura, zona, mese di raccolta, solo foto, solo con sensibilità, testo libero)
+  // le cultivar che passano i filtri (ambito, coltura, zona, mese di raccolta, solo foto, solo con sensibilità, testo libero)
   function filtra(dati, f) {
     prepara(dati);
     var parole = norm(f.cerca).split(' ').filter(Boolean);
@@ -137,7 +140,7 @@
     visibili = filtra(D, st);
     var lista = $('cv-lista'), n = Math.min(st.n, visibili.length);
     lista.innerHTML = visibili.slice(0, n).map(voce).join('') || '<p class="muted">Nessuna cultivar con questi filtri. Togli un filtro: molte cultivar non hanno la zona o il mese scritti nelle fonti.</p>';
-    var senzaZona = st.zona ? D.cultivar.filter(function (r) { return !r.zone.length && (!st.coltura || r.coltura === st.coltura); }).length : 0;
+    var senzaZona = st.zona ? D.cultivar.filter(function (r) { return !r.zone.length && r.ambito === 'calabria' && (!st.coltura || r.coltura === st.coltura); }).length : 0;
     $('cv-conta').textContent = 'Mostro ' + n + ' di ' + visibili.length + ' cultivar' + (senzaZona ? ' (altre ' + senzaZona + ' non hanno la zona scritta nelle fonti e non compaiono con questo filtro)' : '') + '.';
     $('cv-altre').hidden = n >= visibili.length;
     $('cv-altre').textContent = 'Mostra altre ' + Math.min(PASSO, visibili.length - n);
@@ -152,6 +155,9 @@
       h.push('<optgroup label="' + esc(g) + '">' + ks.map(function (k) { return '<option value="' + esc(k) + '">' + esc(D.colture[k].nome) + ' (' + D.colture[k].n + ')</option>'; }).join('') + '</optgroup>');
     });
     $('cv-coltura').innerHTML = h.join('');
+    var nRif = D.conteggi.di_riferimento || 0;
+    $('cv-ambito').innerHTML = '<option value="">Tutte (' + tot + ')</option><option value="calabria">Della Calabria (' + (tot - nRif) + ')</option>' +
+      '<option value="riferimento">Di riferimento in Italia e nel mondo (' + nRif + ')</option>';
     $('cv-zona').innerHTML = '<option value="">Tutta la Calabria</option>' + Object.keys(D.zone).map(function (z) {
       return '<option value="' + esc(z) + '">' + esc(D.zone[z].nome) + ' (' + D.cultivar.filter(function (r) { return r.zone.indexOf(z) >= 0; }).length + ')</option>';
     }).join('');
@@ -162,9 +168,10 @@
     ctx = opt;
     prepara(opt.dati);
     var c = D.conteggi;
-    opt.el.innerHTML = '<section class="card cv-card"><h2>Cultivar della Calabria</h2>' +
-      '<p class="muted">' + c.cultivar + ' cultivar e varietà locali: dove si coltivano e a cosa sono sensibili (malattie, insetti, clima), solo da fonti scritte. Dove nessuna fonte lo dice c\'è scritto «nessun dato». ' + c.con_foto + ' hanno le foto dell\'atlante.</p>' +
+    opt.el.innerHTML = '<section class="card cv-card"><h2>Cultivar</h2>' +
+      '<p class="muted">' + c.cultivar + ' cultivar: quelle della Calabria (per zona) e quelle di riferimento che si studiano in agraria. Per ognuna, a cosa è sensibile (malattie, insetti, clima, carenze), solo da fonti scritte: dove nessuna fonte lo dice c\'è scritto «nessun dato». ' + c.con_foto + ' hanno le foto dell\'atlante.</p>' +
       '<div class="cv-filtri">' +
+      '<label>Quali cultivar<select id="cv-ambito"></select></label>' +
       '<label>Coltura<select id="cv-coltura"></select></label>' +
       '<label>Zona<select id="cv-zona"></select></label>' +
       '<label>Si raccoglie a<select id="cv-mese"></select></label>' +
@@ -173,8 +180,9 @@
       '<label class="cv-spunta"><input type="checkbox" id="cv-sens"> Solo con sensibilità scritte</label></div>' +
       '<div id="cv-riconosci"></div><p class="muted cv-conta" id="cv-conta" aria-live="polite"></p>' +
       '<div id="cv-lista"></div><button type="button" class="secondary" id="cv-altre">Mostra altre</button>' +
-      '<p class="muted small cv-fine">Le zone sono quelle dell\'atlante (Cosentino; Catanzarese, Vibonese e Crotonese; Reggino). Il mese vale per le cultivar che hanno l\'epoca di raccolta scritta. Le foto sono dell\'atlante ARSSA (oggi ARSAC), riprodotte citando la fonte, e non vanno in «Invia al cliente».</p></section>';
+      '<p class="muted small cv-fine">Le zone valgono per le cultivar calabresi e sono quelle dell\'atlante (Cosentino; Catanzarese, Vibonese e Crotonese; Reggino): le cultivar di riferimento non hanno una zona. Il mese vale per le cultivar che hanno l\'epoca di raccolta scritta. Le foto sono dell\'atlante ARSSA (oggi ARSAC), riprodotte citando la fonte, e non vanno in «Invia al cliente».</p></section>';
     opzioni();
+    $('cv-ambito').addEventListener('change', function () { st.ambito = this.value; cambiato(); });
     $('cv-coltura').addEventListener('change', function () { st.coltura = this.value; cambiato(); });
     $('cv-zona').addEventListener('change', function () { st.zona = this.value; cambiato(); });
     $('cv-mese').addEventListener('change', function () { st.mese = this.value; cambiato(); });

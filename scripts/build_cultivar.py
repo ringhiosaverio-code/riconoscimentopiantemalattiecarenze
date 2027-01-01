@@ -1,5 +1,6 @@
-"""Sezione «Cultivar»: unisce le cultivar scelte a mano (configs/cultivar_calabria.yaml, ognuna con le sue fonti) e le 228 varietà
-locali con foto dell'Atlante ARSSA (configs/cultivar_atlante_arssa.json, estratto con scripts/estrai_atlante_arssa.py)
+"""Sezione «Cultivar»: unisce le cultivar scelte a mano (configs/cultivar_calabria.yaml, ognuna con le sue fonti), le 228 varietà
+locali con foto dell'Atlante ARSSA (configs/cultivar_atlante_arssa.json, estratto con scripts/estrai_atlante_arssa.py) e le
+sensibilità dell'olivo riassunte da OleaDB (configs/cultivar_oleadb.json, estratto con scripts/estrai_oleadb.py)
 e scrive app/data/cultivar.json, che l'app legge (app/cultivar.js).
 
 Regole che lo script fa rispettare: niente sensibilità senza fonte, niente fonte che non sia elencata, niente foto mancante,
@@ -17,6 +18,7 @@ import yaml
 RADICE = Path(__file__).resolve().parents[1]
 CONFIG = RADICE / "configs" / "cultivar_calabria.yaml"
 ATLANTE = RADICE / "configs" / "cultivar_atlante_arssa.json"
+OLEADB = RADICE / "configs" / "cultivar_oleadb.json"
 FOTO = RADICE / "app" / "foto_cultivar"
 USCITA = RADICE / "app" / "data" / "cultivar.json"
 
@@ -35,6 +37,7 @@ LIVELLI = [
     ("nessuna_segnalata", "Nessuna sensibilità segnalata", "verde"),
 ]
 TIPI = ("malattia", "insetto", "clima", "carenza", "altro")
+AMBITI = ("calabria", "riferimento")  # cultivar calabresi / cultivar di riferimento in Italia e nel mondo
 ZONE_AREE = {"cosenza": "cosenza", "catanzaro_vibo_crotone": "cz_kr_vv", "reggio": "reggio"}
 GRUPPI = ("Olivo", "Vite", "Agrumi", "Castagno", "Frutta", "Orto", "Altre")
 MESI = ("gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre")
@@ -54,6 +57,59 @@ RICONOSCERE_ATLANTE = (
     "a volte varietà diverse, e la stessa varietà ha nomi diversi da paese a paese. Giudizio mio dalle schede, non misurato."
 )
 SERVE_ATLANTE = "Frutto intero e tagliato, foglie vicino a un righello, epoca di maturazione, zona e nome locale."
+
+# OleaDB: descrittore -> (come si chiama nell'app, tipo). I nomi in italiano sono gli stessi delle schede scritte a mano,
+# così le due fonti si uniscono sulla stessa riga.
+OLEADB_STRESS = {
+    "Bactrocera oleae": ("Mosca dell'olivo", "insetto"),
+    "Prays oleae": ("Tignola dell'olivo", "insetto"),
+    "Saissetia oleae": ("Cocciniglia mezzo grano di pepe", "insetto"),
+    "Zeuzera pyrina": ("Rodilegno giallo", "insetto"),
+    "Palpita unionalis": ("Margaronia dell'olivo", "insetto"),
+    "Euphyllura olivina": ("Psilla dell'olivo", "insetto"),
+    "Liothrips oleae": ("Tripide dell'olivo", "insetto"),
+    "Phloeotribus scarabaeoides": ("Fleotribo (scolitide) dell'olivo", "insetto"),
+    "Parlatoria oleae": ("Cocciniglia parlatoria", "insetto"),
+    "Aspidiotus hederae": ("Cocciniglia dell'edera", "insetto"),
+    "Aceria oleae": ("Acaro eriofide dell'olivo", "insetto"),
+    "Meloidogyne incognita": ("Nematode galligeno (Meloidogyne incognita)", "altro"),
+    "Meloidogyne javanica": ("Nematode galligeno (Meloidogyne javanica)", "altro"),
+    "Meloidogyne arenaria": ("Nematode galligeno (Meloidogyne arenaria)", "altro"),
+    "Meloidogyne hapla": ("Nematode galligeno (Meloidogyne hapla)", "altro"),
+    "Pratylenchus vulnus": ("Nematode delle lesioni radicali (Pratylenchus vulnus)", "altro"),
+    "Pratylenchus penetrans": ("Nematode delle lesioni radicali (Pratylenchus penetrans)", "altro"),
+    "Tylenchulus semipenetrans": ("Nematode degli agrumi (Tylenchulus semipenetrans)", "altro"),
+    "Spilocaea oleaginea": ("Occhio di pavone (cicloconio)", "malattia"),
+    "Pseudomonas syringae": ("Rogna dell'olivo", "malattia"),
+    "Verticillium dahliae": ("Verticillosi (Verticillium dahliae)", "malattia"),
+    "Xylella fastidiosa": ("Xylella fastidiosa", "malattia"),
+    "Gloeosporium olivarum": ("Lebbra (antracnosi, Gloeosporium)", "malattia"),
+    "Gloeosporium olivae": ("Lebbra (antracnosi, Gloeosporium)", "malattia"),
+    "Sooty moulds": ("Fumaggine", "malattia"),
+    "Mycocentrospora cladosporioides": ("Cercosporiosi", "malattia"),
+    "Armillariella mellea": ("Marciume radicale da Armillaria", "malattia"),
+    "Rosellinia necatrix": ("Marciume radicale da Rosellinia", "malattia"),
+    "Phytophthora Spp.": ("Marciumi radicali da Phytophthora", "malattia"),
+    "Fomes fulvus": ("Carie del legno (Fomes fulvus)", "malattia"),
+    "Camarosporium dalmaticum": ("Marciume dei frutti (Sphaeropsis, Camarosporium)", "malattia"),
+    "Sphaeropsis dalmatica": ("Marciume dei frutti (Sphaeropsis, Camarosporium)", "malattia"),
+    "Cold": ("Freddo", "clima"),
+    "Drought": ("Siccità", "clima"),
+    "High temperature": ("Temperature elevate", "clima"),
+    "Wind": ("Vento", "clima"),
+    "Salinity": ("Salinità", "altro"),
+    "Iron chlorosis": ("Clorosi ferrica", "carenza"),
+    "Calcareous soils": ("Terreni calcarei", "altro"),
+    "Lime soil": ("Terreni calcarei", "altro"),
+    "Acidic soils": ("Terreni acidi", "altro"),
+}
+LIV_OLEADB = {"High": "alta", "Medium": "media", "Low": "bassa"}
+FAMIGLIA = {"molto_alta": "alta", "alta": "alta", "media": "media", "bassa": "bassa", "molto_bassa": "bassa"}
+SCOPO_OLEADB = {"Oil": "olio", "Table": "da mensa", "Double-purpose": "olio e da mensa (doppia attitudine)", "Ornamental": "ornamentale"}
+PAESI_IT = {"Italy": "Italia", "Spain": "Spagna", "Greece": "Grecia", "France": "Francia", "Portugal": "Portogallo", "Morocco": "Marocco",
+            "Tunisia": "Tunisia", "Algeria": "Algeria", "Croatia": "Croazia", "Turkey": "Turchia", "Syria": "Siria", "Lebanon": "Libano",
+            "Egypt": "Egitto", "Libya": "Libia", "Jordan": "Giordania", "Israel": "Israele", "Slovenia": "Slovenia", "Cyprus": "Cipro",
+            "Albania": "Albania", "Malta": "Malta", "Argentina": "Argentina", "Australia": "Australia"}
 
 INSETTI = ("mosca", "cocciniglia", "cocciniglie", "afidi", "afide", "carpocapsa", "verme", "rodilegno", "tripidi", "minatrice", "psilla", "tignola")
 MALATTIE = ("ticchiolatura", "monilia", "bolla", "oidio", "occhio di pavone", "ruggine", "ruggini", "cancro", "inchiostro", "impallinatura",
@@ -214,6 +270,7 @@ def da_atlante(r: dict) -> dict:
         "descrizione": "", "caratteri": carat, "mesi": mesi, "sens": sens_atlante(r), "fonti": ["atlante"],
         "giudizio": maiuscola(pulito(r.get("giudizio", ""))), "note": maiuscola(pulito(r.get("note", ""))),
         "foto": [f"atl/{f}" for f in r.get("foto", [])], "mini": f"atl/{r['miniatura']}" if r.get("miniatura") else "", "atlante": r["pagina"],
+        "ambito": "calabria",
     }
 
 
@@ -225,8 +282,95 @@ def _unisci_sens(curate: list[dict], atlante: list[dict]) -> list[dict]:
     return [dict(s) for s in curate] + resto
 
 
+# ------------------------------------------------------------------ OleaDB
+def _it_paese(a: str) -> str:
+    """«Calabria (Italy)» -> «Calabria (Italia)»."""
+    m = re.match(r"^(.*)\s\(([^)]+)\)$", a)
+    return f"{m.group(1)} ({PAESI_IT.get(m.group(2), m.group(2))})" if m else a
+
+
+def _it_origine(a: str) -> str:
+    """«Hills-near-Pistoia-(Italy)» -> «colline presso Pistoia (Italia)»; «ReggioCalabria» -> «Reggio Calabria»."""
+    a = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", a).replace("-", " ").strip()
+    a = re.sub(r"\s+\(", " (", a)
+    a = re.sub(r"^Hills near ", "colline presso ", a)
+    a = a.replace("Florence", "Firenze")
+    return _it_paese(a)
+
+
+def sens_oleadb(o: dict, fonte: str) -> list[dict]:
+    """Un livello per problema, dalle segnalazioni che OleaDB riporta pubblicazione per pubblicazione (High, Medium, Low).
+    Vale il livello detto da almeno il 60% delle pubblicazioni; se sono divise, «variabile». Il numero di pubblicazioni è
+    sempre scritto: spesso si ripetono fra loro (stesso catalogo), quindi non sono prove indipendenti."""
+    accumulo: dict[str, dict] = {}
+    for d, cnt in o["stress"].items():
+        if d not in OLEADB_STRESS:
+            continue
+        cosa, tipo = OLEADB_STRESS[d]
+        a = accumulo.setdefault(cosa, {"tipo": tipo, "cnt": {"High": 0, "Medium": 0, "Low": 0}})
+        for lv, n in cnt.items():
+            a["cnt"][lv] += n
+    out = []
+    for cosa, a in accumulo.items():
+        n = sum(a["cnt"].values())
+        if not n:
+            continue
+        cima = max(a["cnt"], key=lambda k: (a["cnt"][k], k == "High"))
+        livello = LIV_OLEADB[cima] if a["cnt"][cima] / n >= 0.6 else "variabile"
+        parti = ", ".join(f"{a['cnt'][k]} «{LIV_OLEADB[k]}»" for k in ("High", "Medium", "Low") if a["cnt"][k])
+        quante = "1 pubblicazione" if n == 1 else f"{n} pubblicazioni"
+        nota = f"OleaDB riporta {quante} sulla sensibilità: {parti}." + (" Pareri divisi." if livello == "variabile" else "")
+        out.append({"cosa": cosa, "tipo": a["tipo"], "livello": livello, "fonti": [fonte], "nota": nota, "n": n})
+    return out
+
+
+def _unisci_oleadb(curate: list[dict], nuove: list[dict]) -> list[dict]:
+    """Le voci scritte a mano restano. Se OleaDB dice lo stesso (stessa fascia di livello) la sua fonte si aggiunge alla voce;
+    se dice il contrario (alta contro bassa) restano tutte e due segnate «fonti discordanti»; negli altri casi le righe si affiancano."""
+    out = [dict(s, fonti=list(s["fonti"])) for s in curate]
+    for o in nuove:
+        g = next((s for s in out if norm(s["cosa"]) == norm(o["cosa"]) and s["fonti"][0] != o["fonti"][0]), None)
+        if g is None:
+            out.append(o)
+            continue
+        fo, fg = FAMIGLIA.get(o["livello"]), FAMIGLIA.get(g["livello"])
+        if g["livello"] == "segnalata":  # il problema era solo segnalato: OleaDB dà il grado
+            g["livello"] = o["livello"]
+            g["n"] = o.get("n", 0)
+            g["fonti"] += o["fonti"]
+            g["nota"] = " · ".join(x for x in (g.get("nota", ""), o["nota"]) if x)
+        elif fo and fo == fg:
+            g["fonti"] += o["fonti"]
+            g["nota"] = " · ".join(x for x in (g.get("nota", ""), o["nota"]) if x)
+            g["n"] = o.get("n", 0)
+        elif {fo, fg} == {"alta", "bassa"}:
+            g["discordante"] = o["discordante"] = True
+            out.append(o)
+        else:
+            out.append(o)
+    return out
+
+
+def da_oleadb(o: dict, nome_oleadb: str) -> dict:
+    """Dati di scheda (uso, dove, descrizione) ricavati da OleaDB per le cultivar che non li hanno scritti a mano."""
+    uso = ""
+    if o["scopo"]:
+        tot = sum(o["scopo"].values())
+        prima = max(o["scopo"], key=o["scopo"].get)
+        uso = (SCOPO_OLEADB.get(prima, prima) if o["scopo"][prima] / tot >= 0.6
+               else "le pubblicazioni non concordano: " + ", ".join(f"{SCOPO_OLEADB.get(k, k)} ({n})" for k, n in o["scopo"].items()))
+    dove = ""
+    if o["origine"]:
+        dove = "Origine indicata in OleaDB: " + "; ".join(_it_origine(a) for a in o["origine"]) + "."
+    desc = (f"OleaDB la registra in {o['paesi']} paesi ({o['aree']} aree di coltivazione) e la cita in {o['pubblicazioni']} pubblicazioni."
+            if o["paesi"] else f"OleaDB la cita in {o['pubblicazioni']} pubblicazioni.")
+    return {"uso": uso, "dove": dove, "descrizione": desc}
+
+
 def costruisci() -> dict:
     cfg = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
+    oleadb = json.loads(OLEADB.read_text(encoding="utf-8"))["cultivar"] if OLEADB.exists() else {}
+    fonti_oleadb: dict[str, dict] = {}
     atlante = {r["pagina"]: da_atlante(r) for r in json.loads(ATLANTE.read_text(encoding="utf-8"))}
     usate: set[int] = set()
     cultivar: list[dict] = []
@@ -234,7 +378,23 @@ def costruisci() -> dict:
         rec = {"id": f"{c['coltura']}-{slug(c['nome'])}", "nome": c["nome"], "sinonimi": list(c.get("sinonimi", [])), "coltura": c["coltura"],
                "specie": "", "zone": list(c["zone"]), "dove": c.get("dove", ""), "uso": c.get("uso", ""), "descrizione": c.get("caratteri", ""),
                "caratteri": [], "mesi": [], "sens": [dict(s, fonti=list(s["fonti"])) for s in c.get("sens", [])], "fonti": list(c["fonti"]),
-               "giudizio": "", "note": "", "foto": [], "mini": "", "atlante": 0}
+               "giudizio": "", "note": "", "foto": [], "mini": "", "atlante": 0, "ambito": c.get("ambito", "calabria")}
+        if c.get("oleadb"):
+            o = oleadb.get(c["oleadb"].upper())
+            if o is None:
+                raise ValueError(f"{rec['id']}: «{c['oleadb']}» manca in {OLEADB.name} (python scripts/estrai_oleadb.py --da-yaml)")
+            fid = f"oleadb_{o['id']}"
+            extra = da_oleadb(o, c["oleadb"])
+            nuove = sens_oleadb(o, fid)
+            if nuove or extra["uso"] or rec["ambito"] == "riferimento":
+                fonti_oleadb[fid] = {"titolo": f"OleaDB (G. Bartolini, CNR-IBE): scheda «{c['oleadb'].title()}»", "url": o["url"]}
+                for k in ("uso", "dove"):
+                    if not rec[k]:
+                        rec[k] = extra[k]
+                if not rec["descrizione"]:
+                    rec["descrizione"] = extra["descrizione"]
+                rec["sens"] = _unisci_oleadb(rec["sens"], nuove)
+                rec["fonti"] = list(dict.fromkeys(rec["fonti"] + [fid]))
         if c.get("atlante"):
             a = atlante[c["atlante"]]
             usate.add(c["atlante"])
@@ -259,7 +419,7 @@ def costruisci() -> dict:
         if k not in colture:
             colture[k] = {"nome": nome, "gruppo": gruppo or "Altre", "fattibilita": "media", "riconoscere": RICONOSCERE_ATLANTE,
                           "serve": SERVE_ATLANTE, "fonti": ["atlante"]}
-    fonti = {k: dict(v) for k, v in cfg["fonti"].items()}
+    fonti = {k: dict(v) for k, v in cfg["fonti"].items()} | fonti_oleadb
     cultivar.sort(key=lambda r: (GRUPPI.index(colture[r["coltura"]]["gruppo"]), norm(colture[r["coltura"]]["nome"]), norm(r["nome"]), r["id"]))
     for k, v in colture.items():
         v["n"] = sum(1 for r in cultivar if r["coltura"] == k)
@@ -269,7 +429,8 @@ def costruisci() -> dict:
         "livelli": [{"id": i, "etichetta": e, "tono": t} for i, e, t in LIVELLI],
         "gruppi": [g for g in GRUPPI if any(v["gruppo"] == g for v in colture.values())],
         "fonti": fonti, "colture": colture, "cultivar": cultivar,
-        "conteggi": {"cultivar": len(cultivar), "con_foto": sum(1 for r in cultivar if r["foto"]),
+        "conteggi": {"cultivar": len(cultivar), "di_riferimento": sum(1 for r in cultivar if r["ambito"] == "riferimento"),
+                     "con_foto": sum(1 for r in cultivar if r["foto"]),
                      "con_sensibilita": sum(1 for r in cultivar if r["sens"]), "foto": sum(len(r["foto"]) for r in cultivar)},
     }
     verifica(d)
@@ -295,6 +456,8 @@ def verifica(d: dict) -> None:
             raise ValueError(f"{r['id']}: nome o coltura non validi")
         if any(z not in d["zone"] for z in r["zone"]):
             raise ValueError(f"{r['id']}: zona sconosciuta")
+        if r["ambito"] not in AMBITI:
+            raise ValueError(f"{r['id']}: ambito non valido")
         if not r["fonti"] or any(f not in d["fonti"] for f in r["fonti"]):
             raise ValueError(f"{r['id']}: fonti mancanti o sconosciute")
         for s in r["sens"]:

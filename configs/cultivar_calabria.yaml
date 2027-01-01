@@ -124,6 +124,7 @@ cultivar:
   # ---------------------------------------------------------------- OLIVO
   - nome: Carolea
     coltura: olivo
+    oleadb: CAROLEA
     zone: [cosenza, cz_kr_vv]
     dove: "Lametino e Catanzarese (DOP Lametia: almeno il 90%), Crotonese (DOP Alto Crotonese: almeno il 70%), valle del Crati (DOP Bruzio, menzione Valle Crati: almeno il 50%); prevale nell'area di Lamezia."
     uso: "Olio; duplice attitudine (olio e tavola) nell'area litoranea nord-orientale del Catanzarese"
@@ -136,6 +137,7 @@ cultivar:
   - nome: Dolce di Rossano
     sinonimi: [Rossanese]
     coltura: olivo
+    oleadb: DOLCE DI ROSSANO
     zone: [cosenza, cz_kr_vv]
     dove: "Colline joniche presilane (DOP Bruzio: almeno il 70%), valle del Crati (fino al 20%); presente anche nella DOP Alto Crotonese."
     caratteri: "Pianta di grandi dimensioni: nei vecchi impianti servono potature di riforma."
@@ -144,6 +146,7 @@ cultivar:
   - nome: Sinopolese
     sinonimi: [Chianota, Coccitana]
     coltura: olivo
+    oleadb: SINOPOLESE
     zone: [reggio]
     dove: "Tirreno reggino (con l'Ottobratica)."
     caratteri: "Pianta di grandi dimensioni: nei vecchi impianti servono potature di riforma."
@@ -152,6 +155,7 @@ cultivar:
   - nome: Grossa di Gerace
     sinonimi: [Mammolese, Geracitana, Dolce]
     coltura: olivo
+    oleadb: GROSSA DI GERACE
     zone: [reggio]
     dove: "Locride (area di Gerace e Locri)."
     fonti: [igp_olio, bollettino_area8, tripide]
@@ -160,6 +164,7 @@ cultivar:
   - nome: Tondina
     sinonimi: [Roggianella]
     coltura: olivo
+    oleadb: TONDINA
     zone: [cosenza]
     dove: "Fascia prepollinica (DOP Bruzio: almeno il 50%), Sibaritide e valle del Crati (fino al 30%); coltivata in pochi comuni."
     fonti: [igp_olio, opuscolo, piano_olivo, roggianella, foods2021]
@@ -171,6 +176,7 @@ cultivar:
   - nome: Ottobratica
     sinonimi: [Dedarico, Perciasacchi]
     coltura: olivo
+    oleadb: OTTOBRATICA
     zone: [reggio]
     dove: "Tirreno reggino, piana di Gioia Tauro."
     caratteri: "Pianta di grandi dimensioni: nei vecchi impianti servono potature di riforma. Esistono cloni (Calipa, Cannavà) con olio un po' diverso dalla varietà principale."
@@ -181,18 +187,21 @@ cultivar:
   - nome: Grossa di Cassano
     sinonimi: [Cassanese]
     coltura: olivo
+    oleadb: GROSSA DI CASSANO
     zone: [cosenza]
     dove: "Sibaritide (DOP Bruzio: almeno il 70%) e fascia prepollinica (fino al 20%)."
     fonti: [igp_olio, opuscolo]
     sens: []
   - nome: Tonda di Strongoli
     coltura: olivo
+    oleadb: TONDA DI STRONGOLI
     zone: [cz_kr_vv]
     dove: "Crotonese (Strongoli); presente nella DOP Alto Crotonese."
     fonti: [igp_olio, opuscolo]
     sens: []
   - nome: Borgese
     coltura: olivo
+    oleadb: BORGESE
     zone: [cz_kr_vv]
     dove: "Litorale nord-orientale del Catanzarese (con la Carolea, duplice attitudine); presente nella DOP Alto Crotonese."
     uso: "Duplice attitudine (olio e tavola)"
@@ -201,6 +210,7 @@ cultivar:
       - {cosa: "Verticillosi (Verticillium dahliae)", tipo: malattia, livello: molto_bassa, fonti: [verticillium], nota: "classe «resistente» su 77 cultivar"}
   - nome: Ciciarello
     coltura: olivo
+    oleadb: CICIARELLO
     zone: []
     dove: "Zona d'origine non indicata dalle fonti (è stata provata nella piana di Gioia Tauro)."
     fonti: [igp_olio, foods2021]
@@ -208,6 +218,7 @@ cultivar:
       - {cosa: "Verticillosi (Verticillium dahliae)", tipo: malattia, livello: molto_bassa, fonti: [verticillium], nota: "classe «resistente» su 77 cultivar"}
   - nome: Tonda di Filogaso
     coltura: olivo
+    oleadb: TONDA DI FILOGASO
     zone: []
     dove: "Zona d'origine non indicata dalle fonti (il nome richiama Filogaso, VV; è stata provata nella piana di Gioia Tauro)."
     fonti: [igp_olio, foods2021]
@@ -216,6 +227,7 @@ cultivar:
   - nome: Pennulara
     sinonimi: [Pennula]
     coltura: olivo
+    oleadb: PENNULARA
     zone: [cz_kr_vv]
     dove: "Alto Crotonese (area di Caccuri; DOP Alto Crotonese)."
     fonti: [igp_olio, bollettino_area5, opuscolo]
@@ -223,22 +235,23 @@ cultivar:
       - {cosa: "Verticillosi (Verticillium dahliae)", tipo: malattia, livello: media, fonti: [verticillium], nota: "classe «moderatamente suscettibile», con decorso più lieve"}
   - nome: Zinzifarica
     coltura: olivo
+    oleadb: ZINZIFARICA
     zone: []
     dove: "Zona d'origine non indicata dalle fonti."
     fonti: [igp_olio]
     sens:
       - {cosa: "Verticillosi (Verticillium dahliae)", tipo: malattia, livello: media, fonti: [verticillium], nota: "classe «moderatamente suscettibile», decorso intermedio"}
-  - {nome: Nostrana, coltura: olivo, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
-  - {nome: Spezzanese, coltura: olivo, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
-  - {nome: Santomauro, coltura: olivo, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
-  - {nome: Dolce di Cerchiara, coltura: olivo, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
+  - {nome: Nostrana, coltura: olivo, oleadb: NOSTRANA, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
+  - {nome: Spezzanese, coltura: olivo, oleadb: SPEZZANESE, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
+  - {nome: Santomauro, coltura: olivo, oleadb: SANTOMAURO, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
+  - {nome: Dolce di Cerchiara, coltura: olivo, oleadb: DOLCE DI CERCHIARA, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
   - {nome: Tombarello, coltura: olivo, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
   - {nome: Galatrese, coltura: olivo, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
-  - {nome: Tonda di Filadelfia, coltura: olivo, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
-  - {nome: Mafra, coltura: olivo, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
-  - {nome: Vraja, coltura: olivo, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
-  - {nome: Agristigna, coltura: olivo, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
-  - {nome: Corniola, coltura: olivo, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
+  - {nome: Tonda di Filadelfia, coltura: olivo, oleadb: TONDA DI FILADELFIA, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
+  - {nome: Mafra, coltura: olivo, oleadb: MAFRA, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
+  - {nome: Vraja, coltura: olivo, oleadb: VRAJA, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
+  - {nome: Agristigna, coltura: olivo, oleadb: AGRISTIGNA, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
+  - {nome: Corniola, coltura: olivo, oleadb: CORNIOLA, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
 
   # ---------------------------------------------------------------- VITE (ARSAC, 14 vitigni)
   - nome: Castiglione
@@ -593,3 +606,59 @@ cultivar:
   - {nome: Valeriana, coltura: castagno, zone: [cosenza], dove: "Aree castanicole del Cosentino.", fonti: [castagne], sens: []}
   - {nome: Vallanara, coltura: castagno, zone: [cz_kr_vv], dove: "Aree castanicole del Catanzarese.", fonti: [castagne], sens: []}
   - {nome: Veva (o «du Vevu»), coltura: castagno, zone: [cz_kr_vv], dove: "Aree castanicole del Catanzarese.", fonti: [castagne], sens: []}
+
+  # ---------------------------------------------------------------- OLIVO: cultivar di riferimento (OleaDB, almeno 50 pubblicazioni)
+  - {nome: "Frantoio", coltura: olivo, ambito: riferimento, oleadb: "FRANTOIO", zone: [], fonti: [], sens: []}
+  - {nome: "Leccino", coltura: olivo, ambito: riferimento, oleadb: "LECCINO", zone: [], fonti: [], sens: []}
+  - {nome: "Moraiolo", coltura: olivo, ambito: riferimento, oleadb: "MORAIOLO", zone: [], fonti: [], sens: []}
+  - {nome: "Ascolana tenera", coltura: olivo, ambito: riferimento, oleadb: "ASCOLANA TENERA", zone: [], fonti: [], sens: []}
+  - {nome: "Coratina", coltura: olivo, ambito: riferimento, oleadb: "CORATINA", zone: [], fonti: [], sens: []}
+  - {nome: "Manzanilla de Sevilla", coltura: olivo, ambito: riferimento, oleadb: "MANZANILLA DE SEVILLA", zone: [], fonti: [], sens: []}
+  - {nome: "Gordal sevillana", coltura: olivo, ambito: riferimento, oleadb: "GORDAL SEVILLANA", zone: [], fonti: [], sens: []}
+  - {nome: "Picual", coltura: olivo, ambito: riferimento, oleadb: "PICUAL", zone: [], fonti: [], sens: []}
+  - {nome: "Pendolino", coltura: olivo, ambito: riferimento, oleadb: "PENDOLINO", zone: [], fonti: [], sens: []}
+  - {nome: "Maurino", coltura: olivo, ambito: riferimento, oleadb: "MAURINO", zone: [], fonti: [], sens: []}
+  - {nome: "Nocellara del Belice", coltura: olivo, ambito: riferimento, oleadb: "NOCELLARA DEL BELICE", zone: [], fonti: [], sens: []}
+  - {nome: "Arbequina", coltura: olivo, ambito: riferimento, oleadb: "ARBEQUINA", zone: [], fonti: [], sens: []}
+  - {nome: "Santa Caterina", coltura: olivo, ambito: riferimento, oleadb: "SANTA CATERINA", zone: [], fonti: [], sens: []}
+  - {nome: "Carboncella", coltura: olivo, ambito: riferimento, oleadb: "CARBONCELLA", zone: [], fonti: [], sens: []}
+  - {nome: "Itrana", coltura: olivo, ambito: riferimento, oleadb: "ITRANA", zone: [], fonti: [], sens: []}
+  - {nome: "Correggiolo", coltura: olivo, ambito: riferimento, oleadb: "CORREGGIOLO", zone: [], fonti: [], sens: []}
+  - {nome: "Cellina di Nardò", coltura: olivo, ambito: riferimento, oleadb: "CELLINA DI NARDO'", zone: [], fonti: [], sens: []}
+  - {nome: "Nocellara Etnea", coltura: olivo, ambito: riferimento, oleadb: "NOCELLARA ETNEA", zone: [], fonti: [], sens: []}
+  - {nome: "Rosciola", coltura: olivo, ambito: riferimento, oleadb: "ROSCIOLA", zone: [], fonti: [], sens: []}
+  - {nome: "Koroneiki", coltura: olivo, ambito: riferimento, oleadb: "KORONEIKI", zone: [], fonti: [], sens: []}
+  - {nome: "Hojiblanca", coltura: olivo, ambito: riferimento, oleadb: "HOJIBLANCA", zone: [], fonti: [], sens: []}
+  - {nome: "Biancolilla", coltura: olivo, ambito: riferimento, oleadb: "BIANCOLILLA", zone: [], fonti: [], sens: []}
+  - {nome: "Tonda Iblea", coltura: olivo, ambito: riferimento, oleadb: "TONDA IBLEA", zone: [], fonti: [], sens: []}
+  - {nome: "Ogliarola barese", coltura: olivo, ambito: riferimento, oleadb: "OGLIAROLA BARESE", zone: [], fonti: [], sens: []}
+  - {nome: "Bosana", coltura: olivo, ambito: riferimento, oleadb: "BOSANA", zone: [], fonti: [], sens: []}
+  - {nome: "Giarraffa", coltura: olivo, ambito: riferimento, oleadb: "GIARRAFFA", zone: [], fonti: [], sens: []}
+  - {nome: "Cornicabra", coltura: olivo, ambito: riferimento, oleadb: "CORNICABRA", zone: [], fonti: [], sens: []}
+  - {nome: "Peranzana", coltura: olivo, ambito: riferimento, oleadb: "PERANZANA", zone: [], fonti: [], sens: []}
+  - {nome: "Taggiasca", coltura: olivo, ambito: riferimento, oleadb: "TAGGIASCA", zone: [], fonti: [], sens: []}
+  - {nome: "Empeltre", coltura: olivo, ambito: riferimento, oleadb: "EMPELTRE", zone: [], fonti: [], sens: []}
+  - {nome: "Dolce Agogia", coltura: olivo, ambito: riferimento, oleadb: "DOLCE AGOGIA", zone: [], fonti: [], sens: []}
+  - {nome: "Galega vulgar", coltura: olivo, ambito: riferimento, oleadb: "GALEGA VULGAR", zone: [], fonti: [], sens: []}
+  - {nome: "Casaliva", coltura: olivo, ambito: riferimento, oleadb: "CASALIVA", zone: [], fonti: [], sens: []}
+  - {nome: "Lechín de Sevilla", coltura: olivo, ambito: riferimento, oleadb: "LECHIN DE SEVILLA", zone: [], fonti: [], sens: []}
+  - {nome: "Moresca", coltura: olivo, ambito: riferimento, oleadb: "MORESCA", zone: [], fonti: [], sens: []}
+  - {nome: "Leccio del Corno", coltura: olivo, ambito: riferimento, oleadb: "LECCIO DEL CORNO", zone: [], fonti: [], sens: []}
+  - {nome: "Lucques", coltura: olivo, ambito: riferimento, oleadb: "LUCQUES", zone: [], fonti: [], sens: []}
+  - {nome: "Frangivento", coltura: olivo, ambito: riferimento, oleadb: "FRANGIVENTO", zone: [], fonti: [], sens: []}
+  - {nome: "Meski", coltura: olivo, ambito: riferimento, oleadb: "MESKI", zone: [], fonti: [], sens: []}
+  - {nome: "Nocellara messinese", coltura: olivo, ambito: riferimento, oleadb: "NOCELLARA MESSINESE", zone: [], fonti: [], sens: []}
+  - {nome: "Aglandau", coltura: olivo, ambito: riferimento, oleadb: "AGLANDAU", zone: [], fonti: [], sens: []}
+  - {nome: "Picholine marocaine", coltura: olivo, ambito: riferimento, oleadb: "PICHOLINE MAROCAINE", zone: [], fonti: [], sens: []}
+  - {nome: "Olivastra seggianese", coltura: olivo, ambito: riferimento, oleadb: "OLIVASTRA SEGGIANESE", zone: [], fonti: [], sens: []}
+  - {nome: "Picudo", coltura: olivo, ambito: riferimento, oleadb: "PICUDO", zone: [], fonti: [], sens: []}
+  - {nome: "Gentile di Chieti", coltura: olivo, ambito: riferimento, oleadb: "GENTILE DI CHIETI", zone: [], fonti: [], sens: []}
+  - {nome: "Bouteillan", coltura: olivo, ambito: riferimento, oleadb: "BOUTEILLAN", zone: [], fonti: [], sens: []}
+  - {nome: "Farga", coltura: olivo, ambito: riferimento, oleadb: "FARGA", zone: [], fonti: [], sens: []}
+  - {nome: "Tanche", coltura: olivo, ambito: riferimento, oleadb: "TANCHE", zone: [], fonti: [], sens: []}
+  - {nome: "Barnea", coltura: olivo, ambito: riferimento, oleadb: "BARNEA", zone: [], fonti: [], sens: []}
+  - {nome: "Cailletier", coltura: olivo, ambito: riferimento, oleadb: "CAILLETIER", zone: [], fonti: [], sens: []}
+  - {nome: "Kalamata (Kalamon)", coltura: olivo, ambito: riferimento, oleadb: "KALAMATA", zone: [], fonti: [], sens: []}
+  - {nome: "Picholine", coltura: olivo, ambito: riferimento, oleadb: "PICHOLINE", zone: [], fonti: [], sens: []}
+  - {nome: "Chétoui", coltura: olivo, ambito: riferimento, oleadb: "CHÉTOUI", zone: [], fonti: [], sens: []}
+  - {nome: "Nabali Baladi", coltura: olivo, ambito: riferimento, oleadb: "NABALI BALADI", zone: [], fonti: [], sens: []}
