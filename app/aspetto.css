@@ -134,3 +134,29 @@ details.altre-dom{margin-top:8px}
 .avviso-nuova{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:8px 0;padding:10px 14px;border-radius:12px;background:#e8f1fb;color:#003468;border:1px solid #b6d0ee}
 .avviso-nuova button{flex:none;min-height:40px;padding:8px 16px}
 #modello-riprova{margin:6px 0 10px}
+
+/* Calendario del mese (app/calendario_mese.js) */
+.cal-mese{display:flex;align-items:center;gap:10px}
+.cal-mese h2{flex:1;margin:0;text-align:center;font-size:1.35rem}
+.cal-mese button{flex:0 0 auto;min-width:48px;font-size:1.4rem;line-height:1;padding:8px 12px}
+.cal-testa>h2:first-child{padding-left:0}
+.cal-testa>h2:first-child::before{display:none}
+.cal-ora{display:block;font-size:.78rem;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.cal-gruppi{margin:8px -16px -6px}
+.cal-gruppi button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.cal-n{font-size:.8rem;font-weight:700;background:var(--tint);color:var(--head);border-radius:10px;padding:1px 8px;vertical-align:middle}
+.cal-lista{list-style:none;margin:0;padding:0}
+.cal-lista li{padding:10px 0;border-top:1px solid var(--line)}
+.cal-lista li:first-child{border-top:0}
+.cal-chip{display:inline-block;font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:4px;vertical-align:middle;background:var(--tint);color:var(--head);border-left:3px solid var(--green)}
+.cg-olivo{border-left-color:#7a8b2a}.cg-agrumi{border-left-color:#e8890c}.cg-vite{border-left-color:#7b2d6e}.cg-frutta{border-left-color:#c0392b}.cg-orto{border-left-color:#2e8b57}.cg-campo{border-left-color:#b8860b}
+.cal-dove{font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 5px;vertical-align:middle}
+.cal-fonti{color:var(--muted)}
+details.cal-v{border-top:1px solid var(--line);padding:4px 0}
+details.cal-v:first-of-type{border-top:0}
+details.cal-v>summary{padding:8px 0}
+.cal-coltura{display:block;font-size:.82rem;color:var(--muted);margin-left:1.9em}
+.cal-corpo{padding:0 0 8px}
+.cal-corpo p{margin:8px 0}
+/* cinque voci in basso anche sugli schermi stretti */
+@media (max-width:360px){.tabs{padding-left:0;padding-right:0}.tabs button{font-size:.75rem;letter-spacing:-.02em}.tabs button::after{width:56px;margin-left:-28px}}

@@ -74,32 +74,34 @@ def test_ogni_gruppo_di_video_lezioni_ha_la_sua_icona():
             assert f'.lz-gruppo[data-g="{g}"]' in LCSS, g
 
 
-# ---- navigazione a due livelli: quattro voci in basso, selettore a segmenti dentro Difesa e Impara ----
+# ---- navigazione a due livelli: cinque voci in basso, selettore a segmenti dentro Calendario, Difesa e Impara ----
 def _blocco(html, aperto, chiuso):
     i = html.index(aperto)
     return html[i:html.index(chiuso, i)]
 
 
-def test_barra_in_basso_ha_quattro_voci_e_i_gruppi_hanno_il_loro_selettore():
+def test_barra_in_basso_ha_cinque_voci_e_i_gruppi_hanno_il_loro_selettore():
     barra = _blocco(INDEX, '<nav class="tabs"', "</nav>")
-    assert re.findall(r'<button[^>]* id="([^"]+)"', barra) == ["t-reader", "g-difesa", "g-impara", "t-info"]
-    assert "repeat(4,1fr)" in INDEX
-    # i due selettori stanno dentro la pagina, nascosti all'inizio, con i pulsanti di prima (stessi id: il resto dell'app non cambia)
+    assert re.findall(r'<button[^>]* id="([^"]+)"', barra) == ["t-reader", "g-calendario", "g-difesa", "g-impara", "t-info"]
+    assert "repeat(5,1fr)" in INDEX
+    # i selettori stanno dentro la pagina, nascosti all'inizio, con i pulsanti di prima (stessi id: il resto dell'app non cambia)
     dif = _blocco(INDEX, '<nav class="sub" id="sub-difesa"', "</nav>")
     imp = _blocco(INDEX, '<nav class="sub" id="sub-impara"', "</nav>")
-    assert " hidden" in dif.split(">", 1)[0] and " hidden" in imp.split(">", 1)[0]
-    assert re.findall(r'id="(t-[a-z]+)"', dif) == ["t-consigli", "t-calendario", "t-tank"]
+    cal = _blocco(INDEX, '<nav class="sub" id="sub-calendario"', "</nav>")
+    assert all(" hidden" in x.split(">", 1)[0] for x in (dif, imp, cal))
+    assert re.findall(r'id="(t-[a-z]+)"', cal) == ["t-mese", "t-calendario"]
+    assert re.findall(r'id="(t-[a-z]+)"', dif) == ["t-consigli", "t-tank"]
     assert re.findall(r'id="(t-[a-z]+)"', imp) == ["t-corsi", "t-quiz"]
-    # le sette schede ci sono ancora tutte, con il loro pannello
-    for t in ["reader", "consigli", "calendario", "tank", "quiz", "corsi", "info"]:
+    # le otto schede ci sono ancora tutte, con il loro pannello
+    for t in ["reader", "consigli", "mese", "calendario", "tank", "quiz", "corsi", "info"]:
         assert f'id="t-{t}"' in INDEX and f'id="tab-{t}"' in INDEX, t
 
 
 def test_la_navigazione_a_gruppi_e_nel_codice():
     js = (APP / "app.js").read_text(encoding="utf-8")
     gruppo = re.search(r"var GRUPPO = \{(.*?)\};", js).group(1)
-    assert dict(re.findall(r"(\w+):\s*'(\w+)'", gruppo)) == {"consigli": "difesa", "calendario": "difesa", "tank": "difesa", "corsi": "impara", "quiz": "impara"}
-    assert re.search(r"var GRUPPI = \{\s*difesa:\s*'consigli',\s*impara:\s*'corsi'\s*\}", js)  # la voce del gruppo riapre l'ultima scheda vista
+    assert dict(re.findall(r"(\w+):\s*'(\w+)'", gruppo)) == {"consigli": "difesa", "mese": "calendario", "calendario": "calendario", "tank": "difesa", "corsi": "impara", "quiz": "impara"}
+    assert re.search(r"var GRUPPI = \{\s*calendario:\s*'mese',\s*difesa:\s*'consigli',\s*impara:\s*'corsi'\s*\}", js)  # la voce del gruppo riapre l'ultima scheda vista
     assert "$('g-' + g)" in js and "$('sub-' + k)" in js
     # nel foglio di stile: il selettore resta in cima mentre si scorre e il segmento acceso si vede
     assert re.search(r"\.sub\{[^}]*position:sticky", CSS)

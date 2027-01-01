@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PlantCare</title>
-<meta name="description" content="Riconoscimento di colture, malattie e carenze dalla foto, nel browser. Consigli di difesa, calendario, botte e quiz.">
+<meta name="description" content="Riconoscimento di colture, malattie e carenze dalla foto, nel browser. Calendario del mese in Calabria, consigli di difesa, botte e quiz.">
 <meta name="theme-color" content="#0f2747" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#003468">
 <link rel="manifest" href="manifest.webmanifest">
@@ -57,7 +57,7 @@ label>select,label>input{margin-top:4px;font-weight:400}
 video,img.preview{width:100%;max-height:360px;object-fit:cover;border-radius:12px;background:#000;display:block;margin-top:8px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .row>*{flex:1}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(4,1fr);background:var(--nav);border-top:1px solid var(--line);padding:4px max(4px,env(safe-area-inset-left)) calc(4px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px rgba(0,30,60,.08)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(5,1fr);background:var(--nav);border-top:1px solid var(--line);padding:4px max(4px,env(safe-area-inset-left)) calc(4px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px rgba(0,30,60,.08)}
 .tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;color:var(--muted);border:0;border-radius:12px;padding:6px 0 4px;min-height:58px;font-size:.78rem;min-width:0;font-weight:650;position:relative}
 .tabs button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tabs button[aria-selected="true"]{color:var(--head)}
@@ -170,7 +170,7 @@ details.lez ul.testo li{margin:3px 0}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .topbar{background:#0f2747}:root:not([data-theme="light"]) .steps li::before,:root:not([data-theme="light"]) .num{background:var(--green);color:#0b1422}:root:not([data-theme="light"]) .pick-card{border-color:var(--green)}}
 :root[data-theme="dark"] .topbar{background:#0f2747}:root[data-theme="dark"] .steps li::before,:root[data-theme="dark"] .num{background:var(--green);color:#0b1422}:root[data-theme="dark"] .pick-card{border-color:var(--green)}
 </style>
-<link rel="stylesheet" href="app/aspetto.css?v=20261231a">
+<link rel="stylesheet" href="app/aspetto.css?v=20270101b">
 </head>
 <body>
 <header class="topbar">
@@ -182,6 +182,7 @@ details.lez ul.testo li{margin:3px 0}
 
 <nav class="tabs" role="tablist" aria-label="Sezioni dell'app">
 <button type="button" role="tab" id="t-reader" aria-selected="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Diagnosi</span></button>
+<button type="button" role="tab" id="g-calendario" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span>Calendario</span></button>
 <button type="button" role="tab" id="g-difesa" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.2c0 4.4-2.9 7.9-7 9.8-4.1-1.9-7-5.4-7-9.8V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg><span>Difesa</span></button>
 <button type="button" role="tab" id="g-impara" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5C5.7 5.3 9 5.3 12 7c3-1.7 6.3-1.7 9-.5V19c-2.7-1.2-6-1.2-9 .5-3-1.7-6.3-1.7-9-.5z"/><path d="M12 7v12.5"/></svg><span>Impara</span></button>
 <button type="button" role="tab" id="t-info" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span>Info</span></button>
@@ -189,7 +190,8 @@ details.lez ul.testo li{margin:3px 0}
 
 <main>
 <div id="nuova-versione" class="avviso-nuova" role="status" hidden><span>È pronta una versione nuova dell'app.</span> <button type="button" id="nuova-versione-vai">Aggiorna</button></div>
-<nav class="sub" id="sub-difesa" role="tablist" aria-label="Difesa" hidden><button type="button" role="tab" id="t-consigli" aria-selected="false">Consigli</button><button type="button" role="tab" id="t-calendario" aria-selected="false">Calendario</button><button type="button" role="tab" id="t-tank" aria-selected="false">Botte</button></nav>
+<nav class="sub" id="sub-difesa" role="tablist" aria-label="Difesa" hidden><button type="button" role="tab" id="t-consigli" aria-selected="false">Consigli</button><button type="button" role="tab" id="t-tank" aria-selected="false">Botte</button></nav>
+<nav class="sub" id="sub-calendario" role="tablist" aria-label="Calendario" hidden><button type="button" role="tab" id="t-mese" aria-selected="false">Mese per mese</button><button type="button" role="tab" id="t-calendario" aria-selected="false">Piano trattamenti</button></nav>
 <nav class="sub" id="sub-impara" role="tablist" aria-label="Impara" hidden><button type="button" role="tab" id="t-corsi" aria-selected="false">Corsi e lezioni</button><button type="button" role="tab" id="t-quiz" aria-selected="false">Quiz</button></nav>
 <div id="tab-reader">
 <section class="card">
@@ -283,7 +285,7 @@ details.lez ul.testo li{margin:3px 0}
 
 <div id="tab-calendario" hidden>
 <section class="card">
-<h2>Calendario dei trattamenti</h2>
+<h2>Piano dei trattamenti</h2>
 <p class="muted intro">Le date dei trattamenti, con etichette, Disciplinare della Calabria, tempi di carenza e rame massimo rispettati. L'etichetta prevale sempre.</p>
 <p class="muted small" id="kl-status">Caricamento del catalogo…</p>
 <div class="row">
@@ -327,6 +329,10 @@ details.lez ul.testo li{margin:3px 0}
 <div class="row"><button type="button" id="kl-go" disabled>Prepara il calendario</button></div>
 </section>
 <div id="kl-out" aria-live="polite"></div>
+</div>
+
+<div id="tab-mese" hidden>
+<div id="cm-box"><p class="muted" id="cm-status">Caricamento del calendario…</p></div>
 </div>
 
 <div id="tab-quiz" hidden>
@@ -418,6 +424,7 @@ details.lez ul.testo li{margin:3px 0}
 <script src="app/lezioni_rete.js?v=20261231d"></script>
 <script src="app/lezioni.js?v=20261231d"></script>
 <script src="app/condividi.js?v=20261230a"></script>
-<script src="app/app.js?v=20261231d"></script>
+<script src="app/calendario_mese.js?v=20270101b"></script>
+<script src="app/app.js?v=20270101b"></script>
 </body>
 </html>

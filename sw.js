@@ -3,15 +3,15 @@
 // rete prima, così si ha la versione nuova; se la rete è lenta (più di 4 secondi) o manca si usa la copia nel telefono.
 // I modelli (app/model, app/secondo) li gestisce l'app nelle sue cache e non passano di qui. Le foto del quiz e delle lezioni si
 // salvano man mano che si vedono.
-const CACHE = 'plantcare-app-v86';
+const CACHE = 'plantcare-app-v87';
 const BASE = [
   './', './index.html', './manifest.webmanifest', './app/icona-192.png', './app/icona-512.png',
-  './app/guardia.js', './app/motore-comune.js', './app/motore.js', './app/motore-lavoro.js', './app/app.js', './app/consigli.js', './app/calendario.js', './app/sprayer.js', './app/domande.js', './app/colture_nuove.js', './app/secondo.js', './app/corsi.js', './app/lezioni.js', './app/lezioni_rete.js', './app/lezioni_scene.js', './app/lezioni_scene_pezzi.js', './app/lezioni_scene_piante.js', './app/lezioni_scene_malattie.js', './app/lezioni_scene_insetti.js', './app/lezioni_scene_rame.js', './app/lezioni_scene_principi.js', './app/lezioni_scene_calabria.js', './app/lezioni_disegni_foraggi.js', './app/lezioni_scene_foraggi.js', './app/condividi.js', './app/lib/mp4-muxer.js', './app/lezioni.css', './app/aspetto.css',
+  './app/guardia.js', './app/motore-comune.js', './app/motore.js', './app/motore-lavoro.js', './app/app.js', './app/consigli.js', './app/calendario.js', './app/calendario_mese.js', './app/sprayer.js', './app/domande.js', './app/colture_nuove.js', './app/secondo.js', './app/corsi.js', './app/lezioni.js', './app/lezioni_rete.js', './app/lezioni_scene.js', './app/lezioni_scene_pezzi.js', './app/lezioni_scene_piante.js', './app/lezioni_scene_malattie.js', './app/lezioni_scene_insetti.js', './app/lezioni_scene_rame.js', './app/lezioni_scene_principi.js', './app/lezioni_scene_calabria.js', './app/lezioni_disegni_foraggi.js', './app/lezioni_scene_foraggi.js', './app/condividi.js', './app/lib/mp4-muxer.js', './app/lezioni.css', './app/aspetto.css',
   './app/ort/ort.wasm.min.js', './app/ort/ort-wasm-simd-threaded.mjs', './app/ort/ort-wasm-simd-threaded.wasm',
   './app/data/readers.json', './app/data/organs.json', './app/data/mixing_rules.json', './app/data/sources.json',
   './app/data/quiz.json', './app/data/causes.json', './app/data/quiz_tips.json', './app/data/difesa.json',
   './app/data/catalogo.json', './app/data/carenze.json', './app/data/danni_insetti.json', './app/data/hypotheses.json',
-  './app/data/lab.json', './app/data/note_legno.json', './app/data/valutazione.json', './app/data/chiave_sintomi.json', './app/data/stagioni.json', './app/data/dal_nome.json', './app/data/colture_nuove.json', './app/data/secondo.json', './app/data/corsi.json', './app/data/lezioni.json'
+  './app/data/lab.json', './app/data/note_legno.json', './app/data/valutazione.json', './app/data/chiave_sintomi.json', './app/data/stagioni.json', './app/data/dal_nome.json', './app/data/colture_nuove.json', './app/data/secondo.json', './app/data/corsi.json', './app/data/lezioni.json', './app/data/calendario.json'
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(BASE.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => null)))).then(() => self.skipWaiting()));

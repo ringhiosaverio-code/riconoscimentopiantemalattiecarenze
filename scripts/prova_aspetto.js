@@ -11,8 +11,8 @@ const srv = http.createServer((q, r) => {
   r.setHeader('Content-Type', T[path.extname(f)] || 'application/octet-stream'); fs.createReadStream(f).pipe(r);
 });
 const ok = (c, m) => { console.log((c ? '  ok   ' : '  MALE ') + m); if (!c) process.exitCode = 1; };
-// quattro voci in basso (Diagnosi, Difesa, Impara, Info); Consigli, Calendario e Botte stanno sotto Difesa, Corsi e Quiz sotto Impara
-const GRUPPO = { consigli: 'difesa', calendario: 'difesa', tank: 'difesa', corsi: 'impara', quiz: 'impara' };
+// cinque voci in basso (Diagnosi, Calendario, Difesa, Impara, Info); Mese e Piano stanno sotto Calendario, Consigli e Botte sotto Difesa, Corsi e Quiz sotto Impara
+const GRUPPO = { consigli: 'difesa', mese: 'calendario', calendario: 'calendario', tank: 'difesa', corsi: 'impara', quiz: 'impara' };
 const vai = async (p, t) => { const g = GRUPPO[t]; if (g && await p.$eval('#sub-' + g, e => e.hidden)) await p.click('#g-' + g); await p.click('#t-' + t); };
 (async () => {
   await new Promise(k => srv.listen(0, k));
@@ -22,8 +22,8 @@ const vai = async (p, t) => { const g = GRUPPO[t]; if (g && await p.$eval('#sub-
 
   // ---- schede, barra in basso e menu in attesa
   let p = await nuova();
-  const TABS = ['reader', 'consigli', 'calendario', 'tank', 'quiz', 'corsi', 'info'];
-  ok(await p.$$eval('.tabs button', b => b.length === 4), 'barra in basso: quattro voci, non sette');
+  const TABS = ['reader', 'consigli', 'mese', 'calendario', 'tank', 'quiz', 'corsi', 'info'];
+  ok(await p.$$eval('.tabs button', b => b.length === 5), 'barra in basso: cinque voci, non otto');
   ok(await p.$$eval('.tabs button span', s => s.every(x => parseFloat(getComputedStyle(x).fontSize) >= 12)), 'barra in basso: etichette di almeno 12 px');
   for (const t of TABS) {
     await vai(p, t);
@@ -32,11 +32,12 @@ const vai = async (p, t) => { const g = GRUPPO[t]; if (g && await p.$eval('#sub-
     // in basso è accesa la voce giusta (la scheda stessa, o il suo gruppo) e si vede il selettore a segmenti solo dentro un gruppo
     ok(await p.$eval(g ? '#g-' + g : '#t-' + t, e => e.getAttribute('aria-selected')) === 'true', '  e in basso è accesa la voce ' + (g ? 'del gruppo ' + g : t));
     ok(await p.$$eval('.tabs button[aria-selected="true"]', b => b.length === 1), '  una sola voce accesa in basso');
-    ok(await p.$eval('#sub-difesa', e => !e.hidden) === (g === 'difesa') && await p.$eval('#sub-impara', e => !e.hidden) === (g === 'impara'), '  selettore a segmenti solo nel gruppo giusto');
+    for (const s of ['calendario', 'difesa', 'impara']) ok(await p.$eval('#sub-' + s, e => !e.hidden) === (g === s), '  selettore «' + s + '» solo nel suo gruppo');
   }
   // la voce del gruppo riporta all'ultima scheda aperta del gruppo
-  await vai(p, 'calendario'); await p.click('#t-reader'); await p.click('#g-difesa');
-  ok(await p.$eval('#tab-calendario', e => !e.hidden), 'Difesa: dalla barra si torna all\'ultima scheda aperta del gruppo (Calendario)');
+  await vai(p, 'tank'); await p.click('#t-reader'); await p.click('#g-difesa');
+  ok(await p.$eval('#tab-tank', e => !e.hidden), 'Difesa: dalla barra si torna all\'ultima scheda aperta del gruppo (Botte)');
+  await vai(p, 'consigli');
   await vai(p, 'quiz'); await p.click('#t-info'); await p.click('#g-impara');
   ok(await p.$eval('#tab-quiz', e => !e.hidden), 'Impara: dalla barra si torna all\'ultima scheda aperta del gruppo (Quiz)');
   await p.click('#t-reader'); await p.waitForTimeout(500);  // il tempo dell'animazione
@@ -46,7 +47,7 @@ const vai = async (p, t) => { const g = GRUPPO[t]; if (g && await p.$eval('#sub-
   // selettore a segmenti: il segmento acceso si distingue e il selettore resta in cima mentre si scorre
   await vai(p, 'consigli'); await p.waitForTimeout(450);  // il tempo della transizione del colore
   const seg = await p.$$eval('#sub-difesa button', b => b.map(x => getComputedStyle(x).backgroundColor));
-  ok(seg[0] !== seg[1] && seg[1] === seg[2], 'selettore a segmenti: solo la scheda aperta ha lo sfondo pieno (' + seg.join(' | ') + ')');
+  ok(seg[0] !== seg[1] && seg.length === 2, 'selettore a segmenti: solo la scheda aperta ha lo sfondo pieno (' + seg.join(' | ') + ')');
   ok(await p.$eval('#sub-difesa', e => getComputedStyle(e).position) === 'sticky', 'selettore a segmenti: resta in cima mentre si scorre');
   ok(/gradient/.test(await p.$eval('.topbar', e => getComputedStyle(e).backgroundImage)), 'testata con sfumatura');
   ok(await p.$eval('.tabs', e => /blur/.test(getComputedStyle(e).backdropFilter || getComputedStyle(e).webkitBackdropFilter || '')), 'barra in basso con vetro sfocato');

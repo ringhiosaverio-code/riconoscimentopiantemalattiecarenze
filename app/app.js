@@ -120,6 +120,17 @@
     }
   }
   function openCalendario(crop, adv, fase) { klPending = { c: crop, a: adv, f: fase }; showTab('calendario'); }
+  // ------------------------------------------------------------------ calendario mese per mese (app/calendario_mese.js)
+  var meseReady = null;
+  function initMese() {
+    if (meseReady || !window.CalendarioMese) return;  // montato una volta: resta il mese scelto e dove eri
+    var niente = function () { return null; };
+    meseReady = Promise.all([getJSON('calendario.json'), catReady.catch(niente), ready.catch(niente)]).then(function (a) {
+      CalendarioMese.monta({ el: $('cm-box'), dati: a[0], esc: esc, catalogo: function () { return DATA.cat; }, gowan: gowanPerRiga, altri: altriPerRiga,
+        consigli: openConsigli, piano: function (c, id) { openCalendario(c, id, null); } });
+    });
+    meseReady.catch(function () { meseReady = null; $('cm-box').innerHTML = '<p class="muted">Calendario non disponibile: ricarica la pagina.</p>'; });
+  }
   function klKind() {
     var dif = $('kl-kind').value === 'difesa';
     $('kl-difesa').hidden = !dif; $('kl-carenza').hidden = dif; $('kl-more').hidden = !dif;
@@ -235,10 +246,10 @@
   }
 
   // ------------------------------------------------------------------ schede
-  var TABS = ['reader', 'consigli', 'calendario', 'quiz', 'corsi', 'tank', 'info'], tabAttiva = 'reader';
-  // quattro voci in basso (Diagnosi, Difesa, Impara, Info); Difesa e Impara hanno un selettore a segmenti con le loro schede
-  var GRUPPO = { consigli: 'difesa', calendario: 'difesa', tank: 'difesa', corsi: 'impara', quiz: 'impara' };
-  var GRUPPI = { difesa: 'consigli', impara: 'corsi' };  // la scheda a cui porta la voce in basso: l'ultima aperta del gruppo
+  var TABS = ['reader', 'consigli', 'mese', 'calendario', 'quiz', 'corsi', 'tank', 'info'], tabAttiva = 'reader';
+  // cinque voci in basso (Diagnosi, Calendario, Difesa, Impara, Info); Calendario, Difesa e Impara hanno un selettore a segmenti
+  var GRUPPO = { consigli: 'difesa', mese: 'calendario', calendario: 'calendario', tank: 'difesa', corsi: 'impara', quiz: 'impara' };
+  var GRUPPI = { calendario: 'mese', difesa: 'consigli', impara: 'corsi' };  // la scheda a cui porta la voce in basso: l'ultima aperta del gruppo
   var posizioni = {};  // dove eri in ogni scheda: tornando dalla barra in basso si riparte da lì
   function showTab(name, ricorda) {
     posizioni[tabAttiva] = window.pageYOffset || 0;
@@ -256,6 +267,7 @@
     });
     if (name === 'tank') ready.then(initTank);
     if (name === 'consigli') catReady.then(initConsigli, function () { $('cs-status').textContent = 'Catalogo non disponibile: ricarica la pagina.'; });
+    if (name === 'mese') initMese();
     if (name === 'calendario') catReady.then(initCalendario, function () { $('kl-status').textContent = 'Catalogo non disponibile: ricarica la pagina.'; });
     if (name === 'corsi') initCorsi();
     var y = ricorda && posizioni[name] ? posizioni[name] : 0;
@@ -1836,7 +1848,7 @@
       tono = 'malato';
       c5 = '<strong>' + esc(d0.nome) + '</strong> è la causa più probabile (' + pct(d0.p) + ').' + (d0.causa === 'virus' || d0.causa === 'batterio' ? ' Per virus e batteri la conferma è di laboratorio.' : '');
       c6 = d0.causa === 'virus' ? 'nessun prodotto cura i virus: elimina le piante colpite, controlla i vettori, usa materiale sano.' :
-        d0.causa === 'nutrizionale' ? 'correggi la nutrizione dopo l\'analisi (scheda «Calendario», carenze).' :
+        d0.causa === 'nutrizionale' ? 'correggi la nutrizione dopo l\'analisi (Calendario › Piano trattamenti, carenze).' :
         d0.causa === 'abiotico' ? 'nessun trattamento contro un agente: rimuovi la causa (irrigazione, protezione, dosi corrette).' :
         'segui la difesa qui sotto (norme e prodotti) e prepara la ricetta nella scheda «Consigli», tenendo conto della fase e del meteo.';
       if (d0.card && /segnal|quarantena|regolamentat/i.test((d0.card.symptoms || '') + ' ' + (d0.card.name || ''))) c6 = '<strong>segnala subito il sospetto al Servizio fitosanitario regionale</strong> (organismo regolamentato); poi ' + c6;
@@ -3410,7 +3422,7 @@
       cat.fonti.ue && cat.fonti.ue.url ? '<a href="' + esc(cat.fonti.ue.url) + '" target="_blank" rel="noopener">EU Pesticides Database</a>' : null,
       esc(cat.fonti.gowan.fonte) + ' (' + esc(cat.fonti.gowan.consultato) + ')', srcLinksIds(['dir_2009_128_ce', 'frac_code_list', 'irac_moa'])].filter(Boolean).join(' · ') + '</p>';
     h += '<p class="muted">' + esc(cat.regole.avvertenza) + '</p></section>';
-    h += '<p><button type="button" class="secondary" id="cs-cal">Prepara il calendario dei trattamenti</button></p>';
+    h += '<p><button type="button" class="secondary" id="cs-cal">Prepara il piano dei trattamenti</button></p>';
     $('cs-out').innerHTML = h;
     if ($('cs-cal')) $('cs-cal').addEventListener('click', function () { openCalendario(q.coltura, q.avversita, q.fase); });
     $('cs-out').scrollIntoView({ behavior: 'smooth', block: 'start' });
