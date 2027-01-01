@@ -85,7 +85,7 @@ Tutte le foto sono state controllate: il modello dell'app le ha lette una per un
 - disegni, viste al microscopio ed esemplari da collezione su fondo uniforme (circa 180);
 - pianta, specie o sintomo sbagliati (circa 310): oidio delle cucurbitacee fotografato su tarassaco, Xylella su querce americane, ruggine del susino sull'anemone (l'ospite alternativo), virus del mosaico del cetriolo su viole e piante ornamentali, specie di IP102 con l'etichetta sbagliata;
 - doppioni;
-- etichette inaffidabili del dataset Project-AgML «lemon leaf disease» (235 foto): foglie rosicchiate date per carenze, lesioni tipo cancro date per antracnosi, foglie secche.
+- etichette inaffidabili del dataset Project-AgML «lemon leaf disease» (233 foto): foglie rosicchiate date per carenze, lesioni tipo cancro date per antracnosi, foglie secche.
 
 Al loro posto ci sono foto sull'ospite giusto, scelte da Bugwood ed EPPO in base alla pianta indicata nella scheda e guardate a vista: Xylella su olivo in Puglia, oidio su cucurbitacee, oidio di Leveillula su pomodoro e peperone, ruggine del susino su Prunus, virus del mosaico del cetriolo su ortaggi. Alle foto dell'EPPO si taglia la striscia in basso con il nome scientifico, che dava la risposta. Una foto di IP102 tolta non viene sostituita con un'altra mai guardata: la specie resta con meno foto.
 
