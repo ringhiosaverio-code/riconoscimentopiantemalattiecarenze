@@ -66,7 +66,9 @@ La scheda **Quiz** dell'app mostra una foto a caso e cinque risposte (quattro ne
 - La risposta corretta resta sul server fino alla risposta, e l'immagine viene servita senza esporre il percorso del file.
 - Dopo la risposta compare la spiegazione dalla scheda: agente, sintomi, organi colpiti, avviso di laboratorio. Se la risposta è sbagliata, l'app spiega perché: come distinguere le malattie simili (`configs/quiz_tips.yaml`), causa diversa, sintomi a confronto.
 
-Nell'app del browser il quiz ha circa 9.600 foto, con **il Sud Italia e la Calabria in primo piano**. Escluse le domande di ripasso:
+Nell'app del browser il quiz va a **giri da 10 domande**: la foto (toccata si ingrandisce), le risposte e «Avanti» stanno in una schermata di telefono; dopo un errore compaiono affiancate la foto scelta e quella giusta, come distinguerle e la video-lezione. Gli errori tornano nel «Ripasso di oggi» dopo 1, 3 e 7 giorni (`app/quiz_giri.js`), e «Foto sbagliata?» nasconde la foto sul telefono e prepara l'elenco da mandare. Si può scegliere anche una sola coltura (olivo, agrumi, vite, frutta, orto, campo).
+
+Nell'app del browser il quiz ha circa 9.300 foto, con **il Sud Italia e la Calabria in primo piano**. Escluse le domande di ripasso:
 - 7 domande su 10 riguardano colture tipiche del Sud e della Calabria (olivo, agrumi, vite, pomodoro, peperone, melanzana, cipolla di Tropea, fico, fico d'India, melograno, kiwi, fragola), con le loro malattie e i loro insetti, e le specie scelte per la Calabria da iNaturalist ed EPPO;
 - 2 su 10 riguardano le altre colture e avversità del Disciplinare calabrese;
 - 1 su 10 riguarda il resto.
@@ -77,12 +79,13 @@ In ogni gruppo si sceglie prima la specie e poi la foto, così compaiono tutte l
 - per le specie del Sud con poche foto su iNaturalist (tripide dell'olivo, cicalina africana della vite, mal secco, antracnosi della vite, fumaggine, psilla del pero e altre) foto di Bugwood (CC BY-NC 3.0 US), dell'EPPO (uso didattico) e figure di articoli ad accesso aperto CC BY 4.0, verificate a vista (`scripts/import_quiz_extra.py`);
 - per gli insetti di IP102 (Wu et al. 2019, **solo per uso accademico**, indicato sotto ogni foto) fino a 20 foto per quelli citati nel Disciplinare e 6 per gli altri.
 
-Tutte le foto sono state controllate: il modello dell'app le ha lette una per una e quelle dubbie (risposta giusta poco probabile, oppure un'altra specie molto probabile) sono state guardate a vista, come tutte le foto di IP102 rimaste. Ne sono state tolte circa 1.300 (`configs/quiz_esclusi.yaml`, con il motivo per ciascuna):
+Tutte le foto sono state controllate: il modello dell'app le ha lette una per una e quelle dubbie (risposta giusta poco probabile, oppure un'altra specie molto probabile) sono state guardate a vista, come tutte le foto di IP102 rimaste. Ne sono state tolte circa 1.500 (`configs/quiz_esclusi.yaml`, con il motivo per ciascuna):
 - scritte, marchi e figure composte (circa 440), soprattutto nelle foto di IP102 prese dal web;
 - sintomo o soggetto non visibile: piante lontane, paesaggi, foglie senza segni (circa 340);
 - disegni, viste al microscopio ed esemplari da collezione su fondo uniforme (circa 180);
 - pianta, specie o sintomo sbagliati (circa 310): oidio delle cucurbitacee fotografato su tarassaco, Xylella su querce americane, ruggine del susino sull'anemone (l'ospite alternativo), virus del mosaico del cetriolo su viole e piante ornamentali, specie di IP102 con l'etichetta sbagliata;
-- doppioni.
+- doppioni;
+- etichette inaffidabili del dataset Project-AgML «lemon leaf disease» (235 foto): foglie rosicchiate date per carenze, lesioni tipo cancro date per antracnosi, foglie secche.
 
 Al loro posto ci sono foto sull'ospite giusto, scelte da Bugwood ed EPPO in base alla pianta indicata nella scheda e guardate a vista: Xylella su olivo in Puglia, oidio su cucurbitacee, oidio di Leveillula su pomodoro e peperone, ruggine del susino su Prunus, virus del mosaico del cetriolo su ortaggi. Alle foto dell'EPPO si taglia la striscia in basso con il nome scientifico, che dava la risposta. Una foto di IP102 tolta non viene sostituita con un'altra mai guardata: la specie resta con meno foto.
 
@@ -91,6 +94,8 @@ Le risposte sbagliate tornano più spesso (4 domande su 10 sono di ripasso) finc
 Nella versione con server il quiz è attivo quando ci sono le immagini e il manifest (`data/processed/manifest_v2.csv`, oppure `PLANTCARE_QUIZ_MANIFEST` e `PLANTCARE_QUIZ_DATA`).
 
 ## Corsi
+
+In cima alla scheda **Corsi e lezioni** ci sono «Continua da dove eri» (l'ultima lezione o l'ultimo corso) e «Prima della visita» (`app/visita.js`): si sceglie la coltura e compaiono le avversità del mese dal calendario con i prodotti registrati e ammessi dal Disciplinare, quelle in arrivo il mese dopo, lavori, semine e raccolte, le video-lezioni e 5 domande.
 
 La scheda **Corsi** dell'app raccoglie le foto del quiz in 14 corsi di riconoscimento, ciascuno diviso in lezioni brevi: una lezione introduttiva su come si guarda (cosa controllare, con quale lente, in che stagione), poi i gruppi di specie con una foto d'esempio, cosa guardare e l'autore della foto, e alla fine le coppie che si confondono di più e come si distinguono.
 
@@ -195,7 +200,7 @@ con il riepilogo, che una persona controlla prima di pubblicare.
 
 `index.html` e la cartella `app/` sono l'app statica pubblicata su GitHub Pages:
 - lettori di coltura, malattia, carenze e insetti con ONNX Runtime Web (modello quantizzato a 8 bit per canale, circa 480 MB, accuratezza uguale al modello pieno sulle foto di test; malattie e insetti usano anche BioCLIP 2, e ogni lettore è la media calibrata di 2 lettori distillati da un insieme più grande, vedi docs/miglioramento.md);
-- quiz con circa 9.600 foto controllate a vista da PlantDoc, Project-AgML (CC BY o MIT), iNaturalist (CC0, CC BY, CC BY-NC, con autore) e IP102 (solo uso accademico), Sud Italia e Calabria in primo piano;
+- quiz con circa 9.300 foto controllate a vista da PlantDoc, Project-AgML (CC BY o MIT), iNaturalist (CC0, CC BY, CC BY-NC, con autore) e IP102 (solo uso accademico), Sud Italia e Calabria in primo piano;
 - consigli di difesa con i prodotti Gowan e botte con il catalogo: regole e calcolatore verificati dai test (`tests/test_consigli.py`, `tests/test_sprayer.py`, `tests/test_webapp.py`);
 - il lettore degli insetti è addestrato anche su IP102, concesso solo per uso accademico;
 - aspetto: `app/aspetto.css` è lo strato grafico comune (angoli e ombre morbide, testata compatta, barra in basso con pastiglia sulla voce attiva, entrata dolce delle schede, tema scuro, «riduci movimento»); non carica caratteri né immagini da fuori e sta nella cache offline. **Navigazione a due livelli**: in basso ci sono cinque voci (Diagnosi, Calendario, Difesa, Impara, Info); dentro Calendario un selettore a segmenti passa fra Mese per mese e Piano trattamenti, dentro Difesa fra Consigli e Botte, dentro Impara fra Corsi e lezioni e Quiz; la voce in basso riporta all'ultima scheda aperta del gruppo. **Diagnosi**: un solo gesto (scatta o scegli dalla galleria); coltura e parte colpita, le istruzioni e la fotocamera dell'app stanno in riquadri ripiegati. **Risultato**: prima l'esito e «Cosa fare», poi i pulsanti («Scatta un'altra foto» se è incerto, «Prodotti e dosi», «Prepara la botte», «Condividi»); il «perché», le altre foto e domande, le norme, il referto e i dettagli tecnici dei lettori sono ripiegati, e Condividi li include comunque nel testo. Nelle schede Consigli e Calendario i menu che aspettano una scelta dicono quale («Prima scegli la coltura»), le condizioni facoltative sono ripiegate; la scheda Corsi ha i salti rapidi e i gruppi di video-lezioni come riquadri con icona; tornando a una scheda dal selettore si riparte da dove eri. Si prova con `tests/test_aspetto.py` e, con Playwright, con `scripts/prova_aspetto.js` (navigazione, schede, tema scuro, schermo largo) e `scripts/prova_risultato.js` (diagnosi vera con il modello: ordine dell'esito, pulsanti, parti ripiegate, Condividi);

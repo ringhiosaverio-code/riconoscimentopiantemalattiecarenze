@@ -135,5 +135,8 @@
     disegna();
   }
 
-  window.CalendarioMese = { monta: monta, delMese: delMese, MESI: MESI };
+  // da un'altra scheda: il mese in corso per quella coltura
+  function scegli(g) { mese = inCorso(); gruppo = g; ricorda(g); if (ctx) disegna(); }
+
+  window.CalendarioMese = { monta: monta, delMese: delMese, scegli: scegli, MESI: MESI };
 })();

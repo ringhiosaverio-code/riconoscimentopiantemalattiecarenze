@@ -170,7 +170,7 @@ details.lez ul.testo li{margin:3px 0}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .topbar{background:#0f2747}:root:not([data-theme="light"]) .steps li::before,:root:not([data-theme="light"]) .num{background:var(--green);color:#0b1422}:root:not([data-theme="light"]) .pick-card{border-color:var(--green)}}
 :root[data-theme="dark"] .topbar{background:#0f2747}:root[data-theme="dark"] .steps li::before,:root[data-theme="dark"] .num{background:var(--green);color:#0b1422}:root[data-theme="dark"] .pick-card{border-color:var(--green)}
 </style>
-<link rel="stylesheet" href="app/aspetto.css?v=20270101c">
+<link rel="stylesheet" href="app/aspetto.css?v=20270101d">
 </head>
 <body>
 <header class="topbar">
@@ -341,7 +341,7 @@ details.lez ul.testo li{margin:3px 0}
 <p class="muted intro">Giri da 10 foto, cinque risposte e una sola giusta: le sbagliate sono quelle che più si confondono con la giusta.</p>
 <div id="q-ripasso" hidden></div>
 <label for="q-cat"><strong>Categoria</strong></label>
-<select id="q-cat"><option value="any">Tutte (Sud Italia e Calabria in primo piano)</option><option value="cal">Solo Sud Italia e Calabria: colture, insetti e malattie del Disciplinare calabrese</option><option value="plant">Colture</option><option value="disease">Malattie e danni</option><option value="deficiency">Carenze</option><option value="pest">Insetti e acari</option><option value="organ">Frutti e altre parti della pianta</option></select>
+<select id="q-cat"><option value="any">Tutte (Sud Italia e Calabria in primo piano)</option><option value="cal">Solo Sud Italia e Calabria: colture, insetti e malattie del Disciplinare calabrese</option><option value="plant">Colture</option><option value="disease">Malattie e danni</option><option value="deficiency">Carenze</option><option value="pest">Insetti e acari</option><option value="organ">Frutti e altre parti della pianta</option><optgroup label="Solo una coltura"><option value="gruppo:olivo">Olivo</option><option value="gruppo:agrumi">Agrumi</option><option value="gruppo:vite">Vite</option><option value="gruppo:frutta">Frutta</option><option value="gruppo:orto">Orto</option><option value="gruppo:campo">Campo e foraggi</option></optgroup></select>
 <div class="row"><button type="button" id="q-new">Inizia un giro di 10</button></div>
 <div id="q-box" hidden>
 <p class="muted small q-passo"><span id="q-passo"></span> <span id="q-score"></span></p>
@@ -358,6 +358,13 @@ details.lez ul.testo li{margin:3px 0}
 
 <div id="tab-corsi" hidden>
 <nav class="salta" id="co-salta" aria-label="Vai a"><button type="button" data-vai="co-schemi">Video-lezioni</button><button type="button" data-vai="co-lista">Tutti i corsi</button><button type="button" data-vai="co-cons">Consigliati</button></nav>
+<section class="card" id="co-prima">
+<div id="co-continua"></div>
+<h2>Prima della visita</h2>
+<p class="muted intro">Scegli la coltura: cosa controllare questo mese in Calabria, i prodotti, le video-lezioni e 5 domande.</p>
+<div class="salta cal-gruppi" id="co-visita-gruppi" role="group" aria-label="Coltura"></div>
+<div id="co-visita" aria-live="polite"></div>
+</section>
 <section class="card" id="co-schemi"></section>
 <section class="card" id="co-cons">
 <h2>Corsi di riconoscimento</h2>
@@ -425,10 +432,11 @@ details.lez ul.testo li{margin:3px 0}
 <script src="app/lezioni_disegni_foraggi.js?v=20270101a"></script>
 <script src="app/lezioni_scene_foraggi.js?v=20270101a"></script>
 <script src="app/lezioni_rete.js?v=20261231d"></script>
-<script src="app/lezioni.js?v=20261231d"></script>
+<script src="app/lezioni.js?v=20270101d"></script>
 <script src="app/condividi.js?v=20261230a"></script>
-<script src="app/calendario_mese.js?v=20270101b"></script>
+<script src="app/calendario_mese.js?v=20270101d"></script>
+<script src="app/visita.js?v=20270101d"></script>
 <script src="app/quiz_giri.js?v=20270101c"></script>
-<script src="app/app.js?v=20270101c"></script>
+<script src="app/app.js?v=20270101d"></script>
 </body>
 </html>

@@ -125,11 +125,16 @@
   function initMese() {
     if (meseReady || !window.CalendarioMese) return;  // montato una volta: resta il mese scelto e dove eri
     var niente = function () { return null; };
-    meseReady = Promise.all([getJSON('calendario.json'), catReady.catch(niente), ready.catch(niente)]).then(function (a) {
+    meseReady = Promise.all([calendario(), catReady.catch(niente), ready.catch(niente)]).then(function (a) {
       CalendarioMese.monta({ el: $('cm-box'), dati: a[0], esc: esc, catalogo: function () { return DATA.cat; }, gowan: gowanPerRiga, altri: altriPerRiga,
         consigli: openConsigli, piano: function (c, id) { openCalendario(c, id, null); } });
     });
     meseReady.catch(function () { meseReady = null; $('cm-box').innerHTML = '<p class="muted">Calendario non disponibile: ricarica la pagina.</p>'; });
+  }
+  var calReady = null;
+  function calendario() {
+    if (!calReady) { calReady = getJSON('calendario.json'); calReady.catch(function () { calReady = null; }); }
+    return calReady;
   }
   function klKind() {
     var dif = $('kl-kind').value === 'difesa';
@@ -2710,9 +2715,9 @@
       });
     }
   }
-  function iniziaGiro(soloRipasso) {
+  function iniziaGiro(soloRipasso, quante) {
     var chiavi = soloRipasso ? QuizGiri.scadute(leggi(RIP_KEY, {}), oggi()).slice(0, QuizGiri.DOMANDE) : null;
-    giro = { n: chiavi ? chiavi.length : QuizGiri.DOMANDE, ok: 0, tot: 0, errori: [], ripasso: chiavi, finito: false };
+    giro = { n: chiavi ? chiavi.length : quante || QuizGiri.DOMANDE, ok: 0, tot: 0, errori: [], ripasso: chiavi, finito: false };
     $('q-new').textContent = 'Ricomincia il giro';
     $('tab-quiz').classList.add('in-giro');
     $('q-fine').hidden = true;
@@ -2796,6 +2801,7 @@
       } else {
         var pool = buone.filter(function (q) {
           if (corso) return Corsi.contiene(corso, q);
+          if (cat.indexOf('gruppo:') === 0) return Visita.nelGruppo(q, cat.slice(7));
           if (cat === 'organ') return q.organ && q.organ !== 'leaf';
           if (cat === 'cal') return q.cal || q.sud;
           return cat === 'any' || q.head === cat;
@@ -3179,7 +3185,7 @@
   });
   // le tre viste della scheda Corsi: elenco (con gli schemi), un corso, una lezione animata
   function vistaCorsi(v) {
-    $('co-cons').hidden = $('co-lista').hidden = $('co-schemi').hidden = v !== 'lista';
+    $('co-cons').hidden = $('co-lista').hidden = $('co-schemi').hidden = $('co-prima').hidden = v !== 'lista';
     $('co-corso').hidden = v !== 'corso'; $('co-lezione').hidden = v !== 'lezione';
     $('co-salta').hidden = v !== 'lista';
     if (v !== 'lezione' && window.Lezioni) Lezioni.ferma();
@@ -3211,6 +3217,7 @@
   }
   function renderLezione() {
     var l = Lezioni.lezioneDa(DATA.lezioni, lzAperta.id), da = lzAperta.da && corsoDa(lzAperta.da), tab = !da && lzAperta.tab;
+    scrivi(ULT_KEY, { t: 'lezione', id: l.id });
     vistaCorsi('lezione');
     Lezioni.apriPagina($('co-lezione'), l, DATA.lezioni, { indietro: da ? (lzAperta.dove && lzAperta.dove.k ? 'Torna alla scheda «' + nomeK(lzAperta.dove.k) + '»' : 'Torna al corso «' + da.titolo + '»') : (tab ? 'Indietro' : 'Tutti i corsi'), alFinale: lezSegna });
     $('lz-back').addEventListener('click', function () {
@@ -3267,9 +3274,55 @@
       });
     });
   }
+  // ------------------------------------------------------------------ «Continua da dove eri» e «Prima della visita»
+  var ULT_KEY = 'plantcare-ultima', visG = null;  // la coltura scelta vale finché l'app resta aperta
+  function renderPrima() {
+    if (!window.Visita) { $('co-prima').hidden = true; return; }
+    var c = Visita.continua(leggi(ULT_KEY, null), DATA.lezioni, lezViste(), DATA.corsi && DATA.corsi.corsi), box = $('co-continua');
+    box.innerHTML = c ? '<button type="button" class="vis-continua"' + (c.lz ? ' data-lz="' + esc(c.lz) + '"' : '') + '><span>' + esc(c.testo) + '</span><strong>&#9654; ' + esc(c.titolo) + '</strong></button>' : '';
+    if (c && c.lz) collegaLezioni(box, null);
+    else if (c) box.querySelector('button').addEventListener('click', function () { apriCorso(c.corso, c.lez); });
+    $('co-visita-gruppi').innerHTML = Visita.GRUPPI.map(function (g) {
+      return '<button type="button" data-g="' + g[0] + '" aria-pressed="' + (g[0] === visG) + '">' + g[1] + '</button>';
+    }).join('');
+    Array.prototype.forEach.call($('co-visita-gruppi').children, function (b) {
+      b.addEventListener('click', function () {
+        var g = b.getAttribute('data-g'); visG = visG === g ? null : g;  // un secondo tocco richiude
+        Array.prototype.forEach.call($('co-visita-gruppi').children, function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-g') === visG)); });
+        disegnaVisita();
+      });
+    });
+    disegnaVisita();
+  }
+  // i prodotti per una voce del calendario: Gowan nell'ordine dei «Consigli», gli altri fornitori dal Disciplinare
+  function prodottiVisita(v) {
+    var out = { gowan: [], altri: [] };
+    if (!DATA.cat) return out;
+    try {
+      out.gowan = Consigli.ordina(CS, { coltura: v.coltura, avversita: v.id, disciplinare: true, ambito: 'campo' }).scelti
+        .slice(0, 4).map(function (s) { var p = DATA.cat.prodotti[s.p]; return { nome: p.nome, pagina: p.pagina }; });
+    } catch (e) { /* avversità senza usi nel catalogo */ }
+    var visti = {};
+    v.r.forEach(function (i) {
+      altriPerRiga(DATA.cat.righe[i]).forEach(function (a) { if (!visti[a.nome] && out.altri.length < 3) { visti[a.nome] = 1; out.altri.push(a); } });
+    });
+    return out;
+  }
+  function disegnaVisita() {
+    var box = $('co-visita'), g = visG;
+    if (!g) { box.innerHTML = ''; return; }
+    var niente = function () { return null; };
+    Promise.all([calendario(), catReady.catch(niente), ready.catch(niente), lezReady.catch(niente)]).then(function (a) {
+      if (g !== visG) return;  // nel frattempo si è scelta un'altra coltura
+      box.innerHTML = Visita.html({ cal: a[0], m: new Date().getMonth() + 1, g: g, lezioni: DATA.lezioni, prodotti: DATA.cat ? prodottiVisita : null });
+      collegaLezioni(box, null);
+      box.querySelector('[data-q]').addEventListener('click', function () { $('q-cat').value = 'gruppo:' + g; showTab('quiz'); iniziaGiro(false, 5); });
+      box.querySelector('[data-cal]').addEventListener('click', function () { CalendarioMese.scegli(g); showTab('mese'); });
+    }, function () { box.innerHTML = '<p class="muted">Non riesco a caricare il calendario: riprova.</p>'; });
+  }
   function renderCorsi() {
     var C = DATA.corsi.corsi, st = storicoCorsi(), n = Corsi.risposte(st), cons = Corsi.consigliati(C, st, 3), h;
-    vistaCorsi('lista'); renderSchemi();
+    vistaCorsi('lista'); renderSchemi(); renderPrima();
     if (!n) h = '<p>Non hai ancora risposto al quiz. Fai qualche domanda: qui compariranno i corsi da seguire in base alle risposte sbagliate.</p>' +
       '<div class="row"><button type="button" id="co-vai">Vai al quiz</button></div>';
     else if (!cons.length) h = '<p class="ok"><strong>Niente da ripassare.</strong> Su ' + n + ' risposte al quiz hai già rimediato a tutti gli errori. Prova un\'altra categoria del quiz o segui un corso qui sotto.</p>';
@@ -3287,6 +3340,7 @@
     if ($('co-reset')) $('co-reset').addEventListener('click', function () { storicoCorsiSave({}); renderCorsi(); });
   }
   function renderCorso(id, lezione) {
+    scrivi(ULT_KEY, { t: 'corso', id: id, lez: lezione });
     if (coAperto) coAperto.scheda = null;
     var c = corsoDa(id), st = storicoCorsi(), s = Corsi.stato(c, st), info = DATA.corsi.classi, ko = {};
     s.daRipassare.forEach(function (k) { ko[k] = true; });

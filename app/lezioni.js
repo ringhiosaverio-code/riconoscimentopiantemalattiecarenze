@@ -143,8 +143,8 @@
       '<p class="muted small">Si guardano come un video, con la voce (artificiale), e finiscono con le domande.</p><div id="lz-gruppi">';
     dati.gruppi.forEach(function (g) {
       var ls = dati.lezioni.filter(function (l) { return l.gruppo === g.id; }), nv = ls.filter(function (l) { return viste && viste[l.id]; }).length;
-      h += '<details class="lz-gruppo" data-g="' + esc(g.id) + '"><summary>' + icona(g.id) + '<strong>' + esc(g.titolo) + '</strong> <span class="muted small">' + ls.length + (ls.length === 1 ? ' schema' : ' schemi') +
-        (nv ? ' · ' + nv + (nv === 1 ? ' visto' : ' visti') : '') + '</span></summary><p class="muted small">' + esc(g.breve) + '</p>' +
+      h += '<details class="lz-gruppo" data-g="' + esc(g.id) + '"><summary>' + icona(g.id) + '<strong>' + esc(g.titolo) + '</strong> <span class="muted small">' + ls.length + (ls.length === 1 ? ' lezione' : ' lezioni') +
+        (nv ? ' · ' + nv + (nv === 1 ? ' vista' : ' viste') : '') + '</span></summary><p class="muted small">' + esc(g.breve) + '</p>' +
         (g.id === 'calabria' ? '<div class="lz-salva" data-gruppo="' + esc(g.id) + '"></div>' : '') +
         ls.map(function (l) { return voceLezione(l, viste); }).join('') + '</details>';
     });
@@ -160,7 +160,7 @@
       return l && !(l.capitoli || []).some(function (c) { return c[0] === corsoId; });
     });
     if (!ls.length) return '';
-    return '<h3 style="margin-top:14px">Schemi animati collegati</h3><p class="muted small">Per capire il perché di quello che si vede in questo corso.</p>' +
+    return '<h3 style="margin-top:14px">Video-lezioni collegate</h3><p class="muted small">Per capire il perché di quello che si vede in questo corso.</p>' +
       ls.map(function (l) { return voceLezione(l, viste); }).join('');
   }
   // dentro un capitolo del corso: i pulsanti delle video-lezioni di quel capitolo
