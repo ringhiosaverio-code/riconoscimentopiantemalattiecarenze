@@ -11,6 +11,7 @@
 <link rel="apple-touch-icon" href="app/icona-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="app/lezioni.css?v=20261231d">
+<link rel="stylesheet" href="app/cultivar.css?v=20270101a">
 <style>
 /* Colori del marchio Gowan: blu #003468 e verde #6eb43f (dal logo di Gowan Italia). Il verde chiaro non regge il
    testo bianco: si usa come sfondo con testo blu, o nella versione scura #3f7a1f per testo e pulsanti "giusto". */
@@ -192,7 +193,7 @@ details.lez ul.testo li{margin:3px 0}
 <div id="nuova-versione" class="avviso-nuova" role="status" hidden><span>È pronta una versione nuova dell'app.</span> <button type="button" id="nuova-versione-vai">Aggiorna</button></div>
 <nav class="sub" id="sub-difesa" role="tablist" aria-label="Difesa" hidden><button type="button" role="tab" id="t-consigli" aria-selected="false">Consigli</button><button type="button" role="tab" id="t-tank" aria-selected="false">Botte</button></nav>
 <nav class="sub" id="sub-calendario" role="tablist" aria-label="Calendario" hidden><button type="button" role="tab" id="t-mese" aria-selected="false">Mese per mese</button><button type="button" role="tab" id="t-calendario" aria-selected="false">Piano trattamenti</button></nav>
-<nav class="sub" id="sub-impara" role="tablist" aria-label="Impara" hidden><button type="button" role="tab" id="t-corsi" aria-selected="false">Corsi e lezioni</button><button type="button" role="tab" id="t-quiz" aria-selected="false">Quiz</button></nav>
+<nav class="sub" id="sub-impara" role="tablist" aria-label="Impara" hidden><button type="button" role="tab" id="t-corsi" aria-selected="false">Corsi e lezioni</button><button type="button" role="tab" id="t-quiz" aria-selected="false">Quiz</button><button type="button" role="tab" id="t-cultivar" aria-selected="false">Cultivar</button></nav>
 <div id="tab-reader">
 <section class="card">
 <h2>Fotografa la pianta</h2>
@@ -376,6 +377,10 @@ details.lez ul.testo li{margin:3px 0}
 <section class="card" id="co-lezione" hidden></section>
 </div>
 
+<div id="tab-cultivar" hidden>
+<div id="cv-box"><p class="muted" id="cv-status">Caricamento delle cultivar…</p></div>
+</div>
+
 <div id="tab-tank" hidden>
 <section class="card">
 <h2>Prepara la botte</h2>
@@ -437,6 +442,7 @@ details.lez ul.testo li{margin:3px 0}
 <script src="app/calendario_mese.js?v=20270101d"></script>
 <script src="app/visita.js?v=20270101d"></script>
 <script src="app/quiz_giri.js?v=20270101c"></script>
-<script src="app/app.js?v=20270101e"></script>
+<script src="app/cultivar.js?v=20270101a"></script>
+<script src="app/app.js?v=20270101f"></script>
 </body>
 </html>

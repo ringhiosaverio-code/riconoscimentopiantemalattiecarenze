@@ -91,16 +91,16 @@ def test_barra_in_basso_ha_cinque_voci_e_i_gruppi_hanno_il_loro_selettore():
     assert all(" hidden" in x.split(">", 1)[0] for x in (dif, imp, cal))
     assert re.findall(r'id="(t-[a-z]+)"', cal) == ["t-mese", "t-calendario"]
     assert re.findall(r'id="(t-[a-z]+)"', dif) == ["t-consigli", "t-tank"]
-    assert re.findall(r'id="(t-[a-z]+)"', imp) == ["t-corsi", "t-quiz"]
-    # le otto schede ci sono ancora tutte, con il loro pannello
-    for t in ["reader", "consigli", "mese", "calendario", "tank", "quiz", "corsi", "info"]:
+    assert re.findall(r'id="(t-[a-z]+)"', imp) == ["t-corsi", "t-quiz", "t-cultivar"]
+    # le nove schede ci sono ancora tutte, con il loro pannello (Cultivar sta sotto Impara)
+    for t in ["reader", "consigli", "mese", "calendario", "tank", "quiz", "corsi", "cultivar", "info"]:
         assert f'id="t-{t}"' in INDEX and f'id="tab-{t}"' in INDEX, t
 
 
 def test_la_navigazione_a_gruppi_e_nel_codice():
     js = (APP / "app.js").read_text(encoding="utf-8")
     gruppo = re.search(r"var GRUPPO = \{(.*?)\};", js).group(1)
-    assert dict(re.findall(r"(\w+):\s*'(\w+)'", gruppo)) == {"consigli": "difesa", "mese": "calendario", "calendario": "calendario", "tank": "difesa", "corsi": "impara", "quiz": "impara"}
+    assert dict(re.findall(r"(\w+):\s*'(\w+)'", gruppo)) == {"consigli": "difesa", "mese": "calendario", "calendario": "calendario", "tank": "difesa", "corsi": "impara", "quiz": "impara", "cultivar": "impara"}
     assert re.search(r"var GRUPPI = \{\s*calendario:\s*'mese',\s*difesa:\s*'consigli',\s*impara:\s*'corsi'\s*\}", js)  # la voce del gruppo riapre l'ultima scheda vista
     assert "$('g-' + g)" in js and "$('sub-' + k)" in js
     # nel foglio di stile: il selettore resta in cima mentre si scorre e il segmento acceso si vede

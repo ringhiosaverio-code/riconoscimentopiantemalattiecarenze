@@ -1,0 +1,595 @@
+# Cultivar delle colture calabresi: dove si coltivano e a cosa sono sensibili.
+# Regola: ogni sensibilità (malattia, insetto, clima, altro) ha almeno una fonte scritta in `fonti:` e si trascrive come la fonte la dice.
+# Dove nessuna fonte aperta parla di una cultivar, l'app scrive «non documentato»: non si deduce niente da altre cultivar.
+# Le 228 varietà locali con foto dell'Atlante ARSSA sono in configs/cultivar_atlante_arssa.json (scripts/estrai_atlante_arssa.py).
+# Si compila con scripts/build_cultivar.py  ->  app/data/cultivar.json
+#
+# livello: molto_alta | alta | media | bassa | molto_bassa | variabile | segnalata | nessuna_segnalata
+#   (sensibilità della cultivar: «molto_bassa» = resistente; «segnalata» = la fonte cita il problema senza dare un grado)
+# tipo: malattia | insetto | clima | carenza | altro
+# atlante: numero di pagina della scheda dell'Atlante ARSSA da unire (foto e caratteri); le sensibilità qui sotto si aggiungono a quelle dell'atlante.
+
+zone:
+  cosenza: {nome: "Cosentino", dettaglio: "provincia di Cosenza"}
+  cz_kr_vv: {nome: "Catanzarese, Vibonese e Crotonese", dettaglio: "province di Catanzaro, Vibo Valentia e Crotone"}
+  reggio: {nome: "Reggino", dettaglio: "provincia di Reggio Calabria"}
+
+fonti:
+  vitigni: {titolo: "ARSAC, I vitigni calabresi (schede da «Calabria Vino e Territorio»)", url: "https://www.arsacweb.it/i-vitigni-calabresi/"}
+  doc_vino: {titolo: "ARSAC, I vini DOP, DOC e IGT in Calabria", url: "https://www.arsacweb.it/i-vino-dop-doc-in-calabria/"}
+  igp_olio: {titolo: "ARSAC, Olio extravergine di oliva IGP «Olio di Calabria»", url: "https://www.arsacweb.it/olio-extravergine-di-oliva-igp-olio-di-calabria/"}
+  opuscolo: {titolo: "ARSAC, Opuscolo DOP, IGP e PAT della Calabria (2023)", url: "https://www.arsacweb.it/wp-content/uploads/2023/09/Opuscolo-DOP-IGP-PAT_web.pdf"}
+  piano_olivo: {titolo: "Regione Calabria, Linee strategiche per il rilancio del settore olivicolo-oleario (2025)", url: "https://www.regione.calabria.it/wp-content/uploads/2025/09/Linee-Strategiche-per-il-rilancio-del-settore-olivicolo-oleario-della-Regione-Calabria.pdf"}
+  verticillium: {titolo: "Vizzarri V. e altri, Comparative Assessment of Verticillium dahliae Tolerance in 77 Olive Cultivars, Crops 2026, 6(1), 9 (CREA Rende e Università Mediterranea)", url: "https://doi.org/10.3390/crops6010009"}
+  tripide: {titolo: "ARSAC, Tripide dell'olivo: osservazioni pluriennali nella Locride (Centri di divulgazione agricola)", url: "https://www.arsacweb.it/tripide-dellolivo-primi-risultati-di-osservazioni-pluriennali-ed-indagini-nella-locride-da-parte-dei-centri-di-divulgazione-agricola-arsac/"}
+  roggianella: {titolo: "ARSAC CSD Gioia Tauro (Spirlì, Zangari), Lotta biologica della Bactrocera oleae sull'ulivo cv Roggianella", url: "https://www.arsacweb.it/wp-content/uploads/2025/04/ARSAC-Lotta-biologica-della-Bactrocera-oleae-Rossi-sull_ulivo-cv-Roggianella-Spirli-Zangari-.pdf"}
+  agronotizie_mosca: {titolo: "AgroNotizie, Mosca dell'olivo: l'elenco delle cultivar più resistenti (23 gennaio 2024; elenco ricavato dalla banca dati OleaDB, fonte secondaria)", url: "https://agronotizie.imagelinenetwork.com/difesa-e-diserbo/2024/01/23/mosca-dell-olivo-ecco-l-elenco-delle-cultivar-piu-resistenti/80835"}
+  arsac_bollettini: {titolo: "ARSAC, bollettini agrometeorologici e fitosanitari 2026", url: "https://www.arsacweb.it/bollettini-agrometereologici-colturali-agrumi-olivo-vite-limone-peperone/"}
+  bollettino_area5: {titolo: "ARSAC, Bollettino Area 5 Crotonese (7 settembre 2021)", url: "https://www.arsacweb.it/wp-content/uploads/2021/09/21_09_07-Area-5-arsac.pdf"}
+  bollettino_area7: {titolo: "ARSAC, Bollettino Area 7 Tirreno reggino (8 settembre 2021)", url: "https://www.arsacweb.it/wp-content/uploads/2021/09/21_09_07-Area-7-arsac.pdf"}
+  bollettino_area8: {titolo: "ARSAC, Bollettino Area 8 Locride (18 maggio 2021)", url: "https://www.arsacweb.it/wp-content/uploads/2021/05/21_05_18-Area-8-arsac.pdf"}
+  foods2021: {titolo: "Piscopo A. e altri, Characterization of Olive Oils Obtained from Minor Accessions in Calabria, Foods 2021, 10(2), 305", url: "https://doi.org/10.3390/foods10020305"}
+  mal_secco_2025: {titolo: "Catalano C. e altri, Xylem morphology influences lemon susceptibility to mal secco disease, Plant Biology 2025, 27(7), 1414-1419", url: "https://doi.org/10.1111/plb.70096"}
+  mal_secco_2020: {titolo: "Russo R. e altri, Identification of Field Tolerance and Resistance to Mal Secco Disease in a Citrus Germplasm Collection in Sicily, Agronomy 2020, 10(11), 1806", url: "https://doi.org/10.3390/agronomy10111806"}
+  bergamotto_dop: {titolo: "ARSAC, Bergamotto di Reggio Calabria DOP", url: "https://www.arsacweb.it/bergamotto-di-reggio-calabria-dop/"}
+  amirante: {titolo: "P. Amirante, Macchine ed impianti per la coltivazione della pianta del bergamotto", url: "https://www.researchgate.net/publication/352413454_MACCHINE_ED_IMPIANTI_PER_LA_COLTIVAZIONE_DELLA_PIANTA_DEL_BERGAMOTTO"}
+  clementina_igp: {titolo: "ARSAC, Clementine di Calabria IGP", url: "https://www.arsacweb.it/clementina-di-calabria-igp/"}
+  limone_rocca: {titolo: "ARSAC, Limone di Rocca Imperiale IGP", url: "https://www.arsacweb.it/limone-di-rocca-imperiale-igp/"}
+  cedro_dop: {titolo: "ARSAC, Cedro di Santa Maria del Cedro DOP", url: "https://www.arsacweb.it/cedro-di-santa-maria-del-cedro-dop/"}
+  cedro_opuscolo: {titolo: "ARSAC, Il cedro (opuscolo)", url: "https://www.arsacweb.it/wp-content/uploads/2023/09/3-Cedro_ARSAC.pdf"}
+  fichi_cosenza: {titolo: "ARSAC, Fichi di Cosenza DOP", url: "https://www.arsacweb.it/fichi-di-cosenza-dop/"}
+  patata_sila: {titolo: "ARSAC, Patata della Sila IGP", url: "https://www.arsacweb.it/patata-della-sila-i-g-p/"}
+  peperoncino: {titolo: "ARSAC, Peperoncino di Calabria IGP", url: "https://www.arsacweb.it/peperoncino-di-calabria-igp/"}
+  cipolla_tropea: {titolo: "ARSAC, Cipolla rossa di Tropea Calabria IGP", url: "https://www.arsacweb.it/i-g-p-cipolla-rossa-di-tropea-calabria/"}
+  cipolla_opuscolo: {titolo: "ARSAC, La cipolla di Tropea (opuscolo)", url: "https://www.arsacweb.it/wp-content/uploads/2015/11/10-Cipolla-Tropea.pdf"}
+  castagne: {titolo: "ARSAC, Le castagne calabresi (schede tecniche; testi di V. Scalzo, CDA n. 23 di Decollatura)", url: "https://www.arsacweb.it/le-castagne-calabresi/"}
+  atlante: {titolo: "ARSSA (oggi ARSAC), Varietà locali di fruttiferi in Calabria: Atlante della Biodiversità (Progetto interregionale Biodiversità)", url: "https://www.arsacweb.it/wp-content/uploads/2016/10/Atlante-della-Biodiversit%C3%A0_arsac-1.pdf"}
+  olivar: {titolo: "OliVaR: Improving Olive Variety Recognition using Deep Neural Networks (arXiv 2303.00431)", url: "https://arxiv.org/abs/2303.00431"}
+  vite_foglie: {titolo: "Grape Leaf Cultivar Identification in Complex Backgrounds with an Improved MobileNetV3-Small Model, Plants 2025, 14(23), 3581", url: "https://doi.org/10.3390/plants14233581"}
+
+# Come si riconosce la cultivar da una foto? fattibilita: bassa | media | alta (giudizio motivato, con le fonti dove esistono misure)
+colture:
+  olivo:
+    nome: Olivo
+    gruppo: Olivo
+    fattibilita: bassa
+    riconoscere: "Da una foto di campo è molto difficile: le foglie di cultivar diverse si somigliano e le olive cambiano con annata, carico e maturazione. Per gli esperti il carattere migliore è il nocciolo (endocarpo); la conferma sicura è l'analisi del DNA. Un modello ha superato l'86% su 131 varietà, ma con foto di noccioli in condizioni controllate: è un'altra cosa rispetto a un oliveto. Serve quindi la chiave guidata: zona, epoca di maturazione, forma e peso delle olive."
+    serve: "Foglia (pagina superiore e inferiore), ramo con olive, olive intere e tagliate, nocciolo; zona e epoca di maturazione."
+    fonti: [olivar]
+  vite:
+    nome: Vite
+    gruppo: Vite
+    fattibilita: media
+    riconoscere: "Più fattibile dell'olivo se le foto sono fatte bene: foglia adulta (sopra e sotto) e grappolo maturo su sfondo chiaro. In uno studio su 11 vitigni con foglie fotografate in condizioni difficili un modello ha raggiunto il 96,5%, ma su un insieme chiuso e noto di vitigni: per i 14 vitigni calabresi non esistono foto di prova. Con il colore della bacca, la maturazione e la zona si restringe a 2-4 candidati; per i vigneti vecchi misti serve il DNA."
+    serve: "Foglia adulta dal sopra e dal sotto, grappolo maturo, colore della bacca, epoca di vendemmia e zona."
+    fonti: [vite_foglie]
+  bergamotto:
+    nome: Bergamotto
+    gruppo: Agrumi
+    fattibilita: media
+    riconoscere: "Le tre cultivar (Femminello, Castagnaro, Fantastico) si distinguono per il frutto: piccolo e liscio, grosso e rugoso, a forma di pera. Senza frutti, da foglie e piante giovani non si distinguono. Giudizio mio dalle descrizioni, non misurato."
+    serve: "Frutto intero con scala (mano o righello) e pianta intera."
+    fonti: [amirante]
+  clementine:
+    nome: Clementine
+    gruppo: Agrumi
+    fattibilita: bassa
+    riconoscere: "Le cultivar di clementine (Comune, Fedele, Hernandina, Marisol, Nules, Spinosa, SRA 63, Tardiva) differiscono per epoca di maturazione e per caratteri fini (spine, semi, forma): da una foto non si distinguono. Il dato utile è il calendario di raccolta e il vivaista di provenienza. Giudizio mio, non misurato."
+    serve: "Epoca di maturazione, presenza di spine e semi, cartellino del vivaio."
+    fonti: [clementina_igp]
+  limone:
+    nome: Limone
+    gruppo: Agrumi
+    fattibilita: bassa
+    riconoscere: "I limoni coltivati derivano in gran parte da mutazioni gemmarie di un solo progenitore (ibrido fra arancio amaro e cedro): i cloni sono quasi identici e non si distinguono da una foto. Le fonti confrontano i cloni con analisi del DNA e osservazioni in campo."
+    serve: "Cartellino del vivaio e storia dell'impianto."
+    fonti: [mal_secco_2020]
+  cedro:
+    nome: Cedro
+    gruppo: Agrumi
+    fattibilita: media
+    riconoscere: "Le forme di cedro (liscia, riccia o bitorzoluta, limoniforme, policarpa, ethrog) si distinguono dal frutto: buccia liscia o rugosa, forma, numero di carpelli. Da foglie e rami no. Giudizio mio dalle descrizioni dell'opuscolo ARSAC, non misurato."
+    serve: "Frutto intero e tagliato."
+    fonti: [cedro_opuscolo]
+  castagno:
+    nome: Castagno
+    gruppo: Castagno
+    fattibilita: media
+    riconoscere: "Gli esperti distinguono le cultivar da riccio, castagna (forma, striature, cicatrice o «ilo», facilità di pelatura) ed epoca di maturazione; molti nomi sono locali e la stessa cultivar ha nomi diversi da paese a paese. Da una foto sola è incerto; con riccio, frutto aperto ed epoca si restringe. Giudizio mio dalle schede ARSAC, non misurato."
+    serve: "Riccio, castagna intera e aperta, epoca di caduta, comune."
+    fonti: [castagne]
+  patata:
+    nome: Patata della Sila
+    gruppo: Orto
+    fattibilita: media
+    riconoscere: "I tuberi differiscono per colore di buccia e polpa (Désirée: buccia rossa e polpa gialla; Majestic: buccia gialla e polpa bianca) ma diverse cultivar gialle si somigliano. Meglio il cartellino del seme certificato. Giudizio mio, non misurato."
+    serve: "Tuberi interi e tagliati, cartellino del seme."
+    fonti: [patata_sila]
+  cipolla:
+    nome: Cipolla rossa di Tropea
+    gruppo: Orto
+    fattibilita: alta
+    riconoscere: "I tre ecotipi si distinguono dalla forma del bulbo (tondo-piatta, mezza campana, allungata) e dall'epoca di raccolta. Giudizio mio dalla scheda ARSAC, non misurato."
+    serve: "Bulbo intero di profilo, epoca di raccolta."
+    fonti: [cipolla_opuscolo]
+  peperoncino:
+    nome: Peperoncino
+    gruppo: Orto
+    fattibilita: media
+    riconoscere: "Le cultivar si distinguono in gran parte dalla forma del frutto (corno di capra, ciliegia, sigaretta, tondo...), ma molte forme sono create da incroci recenti e i nomi locali cambiano. Giudizio mio, non misurato."
+    serve: "Frutto intero maturo con scala, seme e pianta."
+    fonti: [peperoncino]
+
+cultivar:
+  # ---------------------------------------------------------------- OLIVO
+  - nome: Carolea
+    coltura: olivo
+    zone: [cosenza, cz_kr_vv]
+    dove: "Lametino e Catanzarese (DOP Lametia: almeno il 90%), Crotonese (DOP Alto Crotonese: almeno il 70%), valle del Crati (DOP Bruzio, menzione Valle Crati: almeno il 50%); prevale nell'area di Lamezia."
+    uso: "Olio; duplice attitudine (olio e tavola) nell'area litoranea nord-orientale del Catanzarese"
+    caratteri: "Produttiva e con alta resa, ma alternante e vigorosa; entra in produzione generalmente tardi."
+    fonti: [igp_olio, opuscolo, piano_olivo]
+    sens:
+      - {cosa: "Occhio di pavone (cicloconio)", tipo: malattia, livello: molto_alta, fonti: [piano_olivo], nota: "«molto suscettibile al cicloconio e alla mosca» (area di Lamezia)"}
+      - {cosa: "Mosca dell'olivo", tipo: insetto, livello: molto_alta, fonti: [piano_olivo, agronotizie_mosca], nota: "stessa frase del piano regionale; l'elenco di AgroNotizie (da OleaDB) la mette fra le cultivar italiane più suscettibili alla mosca"}
+      - {cosa: "Cercosporiosi", tipo: malattia, livello: segnalata, fonti: [arsac_bollettini], nota: "bollettino ARSAC di luglio 2026: «su Carolea cercosporiosi e occhio di pavone anche critici»"}
+  - nome: Dolce di Rossano
+    sinonimi: [Rossanese]
+    coltura: olivo
+    zone: [cosenza, cz_kr_vv]
+    dove: "Colline joniche presilane (DOP Bruzio: almeno il 70%), valle del Crati (fino al 20%); presente anche nella DOP Alto Crotonese."
+    caratteri: "Pianta di grandi dimensioni: nei vecchi impianti servono potature di riforma."
+    fonti: [igp_olio, opuscolo, piano_olivo]
+    sens: []
+  - nome: Sinopolese
+    sinonimi: [Chianota, Coccitana]
+    coltura: olivo
+    zone: [reggio]
+    dove: "Tirreno reggino (con l'Ottobratica)."
+    caratteri: "Pianta di grandi dimensioni: nei vecchi impianti servono potature di riforma."
+    fonti: [igp_olio, bollettino_area7, piano_olivo]
+    sens: []
+  - nome: Grossa di Gerace
+    sinonimi: [Mammolese, Geracitana, Dolce]
+    coltura: olivo
+    zone: [reggio]
+    dove: "Locride (area di Gerace e Locri)."
+    fonti: [igp_olio, bollettino_area8, tripide]
+    sens:
+      - {cosa: "Tripide dell'olivo", tipo: insetto, livello: alta, fonti: [tripide], nota: "«tra le più suscettibili agli attacchi del tripide» nelle osservazioni pluriennali della Locride; meno suscettibili Coratina, Leccino e Frantoio"}
+  - nome: Tondina
+    sinonimi: [Roggianella]
+    coltura: olivo
+    zone: [cosenza]
+    dove: "Fascia prepollinica (DOP Bruzio: almeno il 50%), Sibaritide e valle del Crati (fino al 30%); coltivata in pochi comuni."
+    fonti: [igp_olio, opuscolo, piano_olivo, roggianella, foods2021]
+    sens:
+      - {cosa: "Rogna dell'olivo", tipo: malattia, livello: alta, fonti: [piano_olivo], nota: "«suscettibile a rogna: prestare attenzione durante potatura e raccolta meccanizzata»", discordante: true}
+      - {cosa: "Rogna dell'olivo", tipo: malattia, livello: molto_bassa, fonti: [roggianella], nota: "la stessa cultivar (come Roggianella) è descritta «molto resistente ai più comuni parassiti degli ulivi (occhio di pavone, rogna, mosca)»: le due fonti non concordano", discordante: true}
+      - {cosa: "Occhio di pavone (cicloconio)", tipo: malattia, livello: molto_bassa, fonti: [roggianella], nota: "descrizione generale della Roggianella, non una prova in campo"}
+      - {cosa: "Mosca dell'olivo", tipo: insetto, livello: molto_bassa, fonti: [roggianella], nota: "descrizione generale della Roggianella; la lotta biologica è stata provata su questa cultivar a Gioia Tauro"}
+  - nome: Ottobratica
+    sinonimi: [Dedarico, Perciasacchi]
+    coltura: olivo
+    zone: [reggio]
+    dove: "Tirreno reggino, piana di Gioia Tauro."
+    caratteri: "Pianta di grandi dimensioni: nei vecchi impianti servono potature di riforma. Esistono cloni (Calipa, Cannavà) con olio un po' diverso dalla varietà principale."
+    fonti: [igp_olio, bollettino_area7, piano_olivo, foods2021]
+    sens:
+      - {cosa: "Verticillosi (Verticillium dahliae)", tipo: malattia, livello: molto_bassa, fonti: [verticillium], nota: "classe «resistente» su 77 cultivar; dentro la classe ha un decorso dell'infezione più marcato"}
+      - {cosa: "Mosca dell'olivo", tipo: insetto, livello: bassa, fonti: [agronotizie_mosca], nota: "suscettibilità «medio-bassa» nell'elenco AgroNotizie (da OleaDB, fonte secondaria)"}
+  - nome: Grossa di Cassano
+    sinonimi: [Cassanese]
+    coltura: olivo
+    zone: [cosenza]
+    dove: "Sibaritide (DOP Bruzio: almeno il 70%) e fascia prepollinica (fino al 20%)."
+    fonti: [igp_olio, opuscolo]
+    sens: []
+  - nome: Tonda di Strongoli
+    coltura: olivo
+    zone: [cz_kr_vv]
+    dove: "Crotonese (Strongoli); presente nella DOP Alto Crotonese."
+    fonti: [igp_olio, opuscolo]
+    sens: []
+  - nome: Borgese
+    coltura: olivo
+    zone: [cz_kr_vv]
+    dove: "Litorale nord-orientale del Catanzarese (con la Carolea, duplice attitudine); presente nella DOP Alto Crotonese."
+    uso: "Duplice attitudine (olio e tavola)"
+    fonti: [igp_olio, opuscolo, piano_olivo]
+    sens:
+      - {cosa: "Verticillosi (Verticillium dahliae)", tipo: malattia, livello: molto_bassa, fonti: [verticillium], nota: "classe «resistente» su 77 cultivar"}
+  - nome: Ciciarello
+    coltura: olivo
+    zone: []
+    dove: "Zona d'origine non indicata dalle fonti (è stata provata nella piana di Gioia Tauro)."
+    fonti: [igp_olio, foods2021]
+    sens:
+      - {cosa: "Verticillosi (Verticillium dahliae)", tipo: malattia, livello: molto_bassa, fonti: [verticillium], nota: "classe «resistente» su 77 cultivar"}
+  - nome: Tonda di Filogaso
+    coltura: olivo
+    zone: []
+    dove: "Zona d'origine non indicata dalle fonti (il nome richiama Filogaso, VV; è stata provata nella piana di Gioia Tauro)."
+    fonti: [igp_olio, foods2021]
+    sens:
+      - {cosa: "Verticillosi (Verticillium dahliae)", tipo: malattia, livello: molto_bassa, fonti: [verticillium], nota: "classe «resistente» su 77 cultivar; dentro la classe ha un decorso dell'infezione più marcato"}
+  - nome: Pennulara
+    sinonimi: [Pennula]
+    coltura: olivo
+    zone: [cz_kr_vv]
+    dove: "Alto Crotonese (area di Caccuri; DOP Alto Crotonese)."
+    fonti: [igp_olio, bollettino_area5, opuscolo]
+    sens:
+      - {cosa: "Verticillosi (Verticillium dahliae)", tipo: malattia, livello: media, fonti: [verticillium], nota: "classe «moderatamente suscettibile», con decorso più lieve"}
+  - nome: Zinzifarica
+    coltura: olivo
+    zone: []
+    dove: "Zona d'origine non indicata dalle fonti."
+    fonti: [igp_olio]
+    sens:
+      - {cosa: "Verticillosi (Verticillium dahliae)", tipo: malattia, livello: media, fonti: [verticillium], nota: "classe «moderatamente suscettibile», decorso intermedio"}
+  - {nome: Nostrana, coltura: olivo, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
+  - {nome: Spezzanese, coltura: olivo, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
+  - {nome: Santomauro, coltura: olivo, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
+  - {nome: Dolce di Cerchiara, coltura: olivo, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
+  - {nome: Tombarello, coltura: olivo, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
+  - {nome: Galatrese, coltura: olivo, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
+  - {nome: Tonda di Filadelfia, coltura: olivo, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
+  - {nome: Mafra, coltura: olivo, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
+  - {nome: Vraja, coltura: olivo, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
+  - {nome: Agristigna, coltura: olivo, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
+  - {nome: Corniola, coltura: olivo, zone: [], dove: "Cultivar minore dell'IGP «Olio di Calabria»; zona non indicata dalle fonti.", fonti: [igp_olio], sens: []}
+
+  # ---------------------------------------------------------------- VITE (ARSAC, 14 vitigni)
+  - nome: Castiglione
+    coltura: vite
+    zone: [cosenza, cz_kr_vv, reggio]
+    dove: "Versante ionico e tirrenico della Calabria."
+    uso: "Uva nera da vino"
+    caratteri: "Matura tardi (prima decade di ottobre). Grappolo medio-grande, conico, con ali aderenti; acino medio o medio-grande, da ellissoidale a ovoide; buccia molto resistente, ben pruinosa, blu-nera sfumata di viola."
+    fonti: [vitigni]
+    sens:
+      - {cosa: "Malattie fungine principali", tipo: malattia, livello: bassa, fonti: [vitigni], nota: "«buona resistenza alle avversità climatiche e buona tolleranza alle principali malattie fungine»"}
+  - nome: Gaglioppo
+    coltura: vite
+    zone: [cosenza, cz_kr_vv, reggio]
+    dove: "Tutta la regione, soprattutto sul versante ionico; principale vitigno nero del Cirò."
+    uso: "Uva nera da vino (rossi, rosati, rossi da invecchiamento)"
+    caratteri: "Matura fra la terza decade di settembre e la prima di ottobre. Grappolo medio e lungo, conico con punta acuta, spesso con un'ala sviluppata; acino medio-piccolo, ellittico; buccia spessa, molto pruinosa, nero-blu o nero-violacea."
+    fonti: [vitigni]
+    sens:
+      - {cosa: "Gelate", tipo: clima, livello: bassa, fonti: [vitigni], nota: "«resiste alle gelate»"}
+      - {cosa: "Salinità del suolo", tipo: altro, livello: bassa, fonti: [vitigni], nota: "«resiste alla salinità del suolo»"}
+      - {cosa: "Siccità", tipo: clima, livello: alta, fonti: [vitigni], nota: "«poco alla siccità»"}
+      - {cosa: "Peronospora e oidio", tipo: malattia, livello: variabile, fonti: [vitigni], nota: "«tolleranza variabile alle malattie, in particolare a peronospora e oidio»"}
+  - nome: Greco nero
+    coltura: vite
+    zone: [cz_kr_vv]
+    dove: "Nome usato per varietà diverse a seconda della zona; diffuso soprattutto nelle province di Catanzaro e Crotone."
+    uso: "Uva nera da vino"
+    caratteri: "Maturazione media (metà settembre). Grappolo medio o grande, conico, corto; acino medio o piccolo, obovoide; buccia pruinosa, sottile ma consistente, nera con riflessi bluastri."
+    fonti: [vitigni]
+    sens: []
+  - nome: Magliocco dolce
+    sinonimi: [Arvino (Savuto), Lagrima (Esaro e Pollino), Guarnaccia nera (Verbicaro)]
+    coltura: vite
+    zone: [cosenza, cz_kr_vv]
+    dove: "Province di Cosenza e Catanzaro; nel Cosentino anche in purezza, nei vecchi vigneti del Crotonese e del Catanzarese mescolato ad altre varietà."
+    uso: "Uva nera da vino"
+    caratteri: "Matura tardi (prima e seconda decade di ottobre). Grappolo medio o medio-piccolo, piuttosto lungo, conico, in genere compatto; acino medio, ellissoidale corto; buccia molto spessa, ben pruinosa, blu-nera."
+    fonti: [vitigni]
+    sens:
+      - {cosa: "Avversità in generale", tipo: altro, livello: nessuna_segnalata, fonti: [vitigni], nota: "«rustico, senza particolari sensibilità alle avversità»; si adatta bene ai climi caldi e siccitosi"}
+  - nome: Magliocco canino
+    coltura: vite
+    zone: [cosenza, cz_kr_vv, reggio]
+    dove: "Versante tirrenico (Savuto e Lamezia); recuperato anche vicino a Scilla, dove si chiama Nocera."
+    uso: "Uva nera da vino"
+    caratteri: "Matura tardi (prima decade di ottobre). Grappolo medio o medio-grande, piuttosto lungo, conico composto, con ali molto sviluppate, spargolo; acino medio-piccolo, ellissoidale; buccia molto spessa, ben pruinosa, blu-nera."
+    fonti: [vitigni]
+    sens:
+      - {cosa: "Malattie", tipo: malattia, livello: nessuna_segnalata, fonti: [vitigni], nota: "«nessuna particolare sensibilità alle malattie»"}
+      - {cosa: "Siccità", tipo: clima, livello: alta, fonti: [vitigni], nota: "«resiste poco alla siccità»; i suoli non devono essere troppo asciutti"}
+  - nome: Marsigliana nera
+    coltura: vite
+    zone: [cosenza, cz_kr_vv]
+    dove: "Province di Catanzaro e Cosenza, soprattutto sul versante tirrenico intorno a Lamezia Terme, Pianopoli e San Pietro a Maida; entra in alta percentuale nella DOC Lamezia."
+    uso: "Uva nera da vino"
+    caratteri: "Si vendemmia di solito nelle prime due settimane di settembre. Grappolo medio-piccolo, conico-cilindrico, mediamente spargolo; acino medio-grande, sferico; buccia consistente, abbastanza pruinosa, blu-nera."
+    fonti: [vitigni]
+    sens: []
+  - nome: Nerello
+    sinonimi: [Carbonaru, Paesano, Nostrale]
+    coltura: vite
+    zone: [reggio]
+    dove: "Locride, soprattutto in collina e bassa montagna. In alcune zone il nome Nerello indica anche il Sangiovese."
+    uso: "Uva nera da vino"
+    caratteri: "Maturazione media (seconda decade di settembre). Grappolo medio-grande, allungato, conico con più ali ricadenti e punta acuta; acino medio, ellissoidale corto; buccia ben pruinosa, dal blu al rosso scuro violaceo."
+    fonti: [vitigni]
+    sens:
+      - {cosa: "Peronospora", tipo: malattia, livello: molto_alta, fonti: [vitigni], nota: "«molto sensibile alla peronospora»"}
+      - {cosa: "Muffa grigia e marciume acido", tipo: malattia, livello: segnalata, fonti: [vitigni], nota: "sensibile «in certe condizioni»"}
+      - {cosa: "Siccità", tipo: clima, livello: segnalata, fonti: [vitigni], nota: "sensibile «in certe condizioni»"}
+  - nome: Nocera
+    coltura: vite
+    zone: [cz_kr_vv, reggio]
+    dove: "Coltivazione raccomandata in tutte le province calabresi tranne Cosenza (e nelle province di Siracusa e Messina)."
+    uso: "Uva nera da vino"
+    caratteri: "Vendemmia fra la seconda e la terza settimana di settembre. Grappolo medio, piramidale, lungo, con un'ala; acino medio, ellissoidale od obovoide; buccia poco pruinosa, nero-bluastra."
+    fonti: [vitigni]
+    sens:
+      - {cosa: "Malattie fungine", tipo: malattia, livello: alta, fonti: [vitigni], nota: "«poco resistente a tutte le malattie fungine»"}
+  - nome: Prunesta
+    coltura: vite
+    zone: [reggio]
+    dove: "Costa tirrenica, in particolare provincia di Reggio Calabria."
+    uso: "Uva nera da vino (in genere con altre uve locali)"
+    caratteri: "Matura verso metà settembre. Grappolo medio, piramidale o conico, talvolta alato; acino grande, ellissoidale; buccia pruinosa, di medio spessore, blu-viola."
+    fonti: [vitigni]
+    sens:
+      - {cosa: "Malattie fungine", tipo: malattia, livello: molto_bassa, fonti: [vitigni], nota: "«ottima resistenza alle malattie fungine»"}
+  - nome: Greco bianco
+    coltura: vite
+    zone: [cz_kr_vv, reggio]
+    dove: "Costa ionica: Cirotano, Locride e Bivongese."
+    uso: "Uva bianca da vino"
+    caratteri: "Matura nella terza decade di settembre. Grappolo medio-grande e lungo, spargolo, conico, verde con sfumature rosate dal lato del sole; acino medio, ellissoidale corto; buccia molto spessa, dal verdastro al paglierino tendente all'ambra."
+    fonti: [vitigni]
+    sens:
+      - {cosa: "Siccità e avversità climatiche", tipo: clima, livello: bassa, fonti: [vitigni], nota: "«buona tolleranza alle avversità climatiche, alla siccità»"}
+      - {cosa: "Malattie principali", tipo: malattia, livello: bassa, fonti: [vitigni], nota: "«buona tolleranza … alle principali malattie»"}
+  - nome: Greco di Bianco
+    coltura: vite
+    zone: [reggio]
+    dove: "Locride, zona di Bianco (DOC Greco di Bianco). Corrisponde alla Malvasia di Lipari e alla Malvasia di Sardegna."
+    uso: "Uva bianca per vini passiti liquorosi"
+    caratteri: "Matura presto (seconda e terza decade di agosto). Grappolo grande, lungo, spargolo, conico allungato con una-tre piccole ali; acino medio-piccolo, ellissoidale, giallo paglierino, con sentori di moscato."
+    fonti: [vitigni, doc_vino]
+    sens:
+      - {cosa: "Freddo", tipo: clima, livello: molto_alta, fonti: [vitigni], nota: "«molto sensibile al freddo»"}
+      - {cosa: "Siccità", tipo: clima, livello: molto_alta, fonti: [vitigni], nota: "«molto sensibile … alla siccità»"}
+      - {cosa: "Oidio (mal bianco)", tipo: malattia, livello: segnalata, fonti: [vitigni], nota: "«soggetto a oidio»"}
+      - {cosa: "Tignole della vite", tipo: insetto, livello: segnalata, fonti: [vitigni], nota: "«soggetto a … tignole»"}
+  - nome: Guarnaccia bianca
+    coltura: vite
+    zone: [cosenza]
+    dove: "Qua e là in provincia di Cosenza, soprattutto intorno a Saracena (Moscato di Saracena)."
+    uso: "Uva bianca da vino"
+    caratteri: "Maturazione media (terza decade di settembre). Grappolo medio, talvolta allungato, conico con punta arrotondata; acino piccolo, sferoidale o ellissoidale corto; buccia molto spessa, grigio-verdastra o grigio-giallastra."
+    fonti: [vitigni]
+    sens: []
+  - nome: Mantonico bianco
+    coltura: vite
+    zone: [reggio]
+    dove: "Locride, lungo la costa ionica, in particolare intorno a Bianco e Casignana."
+    uso: "Uva bianca da vino (anche appassita)"
+    caratteri: "Matura tardi (prima decade di ottobre). Grappolo medio, conico, compatto, spesso con numerose ali brevi e raccolte; acino medio o medio-piccolo, ellissoidale lungo; buccia molto resistente, ben pruinosa, giallo-verde."
+    fonti: [vitigni]
+    sens:
+      - {cosa: "Freddo invernale", tipo: clima, livello: molto_bassa, fonti: [vitigni], nota: "«ottima resistenza al freddo invernale»"}
+      - {cosa: "Siccità estiva", tipo: clima, livello: molto_bassa, fonti: [vitigni], nota: "«ottima resistenza … alla siccità estiva»"}
+      - {cosa: "Peronospora e oidio", tipo: malattia, livello: media, fonti: [vitigni], nota: "«media tolleranza a peronospora e oidio»"}
+  - nome: Pecorello
+    coltura: vite
+    zone: [cosenza]
+    dove: "Soprattutto provincia di Cosenza, zona di Donnici."
+    uso: "Uva bianca da vino"
+    caratteri: "Maturazione media (fra la prima e la seconda decade di settembre). Grappolo medio-grande, lungo, conico, con numerose ali ben sviluppate e poco aperte; acino medio-piccolo, ellissoidale corto; buccia molto spessa, molto pruinosa, giallo-verdastra, giallo ambrata se ben esposta."
+    fonti: [vitigni]
+    sens:
+      - {cosa: "Avversità climatiche e malattie principali", tipo: malattia, livello: bassa, fonti: [vitigni], nota: "«buona tolleranza alle avversità climatiche e alle principali malattie»"}
+      - {cosa: "Siccità", tipo: clima, livello: molto_alta, fonti: [vitigni], nota: "«molto sensibile alla siccità»"}
+      - {cosa: "Salinità del suolo", tipo: altro, livello: molto_alta, fonti: [vitigni], nota: "«molto sensibile … alla salinità dei terreni»"}
+
+  # ---------------------------------------------------------------- AGRUMI
+  - nome: Femminello
+    coltura: bergamotto
+    zone: [reggio]
+    dove: "Fascia costiera da Villa San Giovanni a Gioiosa Ionica (area della DOP)."
+    caratteri: "Produttivo; frutti piccoli e lisci."
+    fonti: [bergamotto_dop, amirante]
+    sens: []
+  - nome: Castagnaro
+    coltura: bergamotto
+    zone: [reggio]
+    dove: "Fascia costiera da Villa San Giovanni a Gioiosa Ionica (area della DOP)."
+    caratteri: "Vigoroso; frutti grossi e rugosi."
+    fonti: [bergamotto_dop, amirante]
+    sens: []
+  - nome: Fantastico
+    coltura: bergamotto
+    zone: [reggio]
+    dove: "Fascia costiera da Villa San Giovanni a Gioiosa Ionica (area della DOP)."
+    caratteri: "Frutti a forma di pera."
+    fonti: [bergamotto_dop, amirante]
+    sens: []
+  - {nome: Comune, coltura: clementine, zone: [cosenza, cz_kr_vv, reggio], dove: "Area della IGP «Clementine di Calabria» (tutte e cinque le province).", fonti: [clementina_igp], sens: []}
+  - {nome: Fedele, coltura: clementine, zone: [cosenza, cz_kr_vv, reggio], dove: "Area della IGP «Clementine di Calabria» (tutte e cinque le province).", fonti: [clementina_igp], sens: []}
+  - {nome: Hernandina, coltura: clementine, zone: [cosenza, cz_kr_vv, reggio], dove: "Area della IGP «Clementine di Calabria» (tutte e cinque le province).", fonti: [clementina_igp], sens: []}
+  - {nome: Marisol, coltura: clementine, zone: [cosenza, cz_kr_vv, reggio], dove: "Area della IGP «Clementine di Calabria» (tutte e cinque le province).", fonti: [clementina_igp], sens: []}
+  - {nome: Nules, coltura: clementine, zone: [cosenza, cz_kr_vv, reggio], dove: "Area della IGP «Clementine di Calabria» (tutte e cinque le province).", fonti: [clementina_igp], sens: []}
+  - {nome: Spinosa, coltura: clementine, zone: [cosenza, cz_kr_vv, reggio], dove: "Area della IGP «Clementine di Calabria» (tutte e cinque le province).", fonti: [clementina_igp], sens: []}
+  - {nome: SRA 63, coltura: clementine, zone: [cosenza, cz_kr_vv, reggio], dove: "Area della IGP «Clementine di Calabria» (tutte e cinque le province).", fonti: [clementina_igp], sens: []}
+  - {nome: Tardiva, coltura: clementine, zone: [cosenza, cz_kr_vv, reggio], dove: "Area della IGP «Clementine di Calabria» (tutte e cinque le province).", fonti: [clementina_igp], sens: []}
+  - nome: Femminello comune
+    sinonimi: [Antico di Rocca Imperiale, Nostrano di Rocca Imperiale]
+    coltura: limone
+    zone: [cosenza]
+    dove: "Comune di Rocca Imperiale (Alto Ionio cosentino), area della IGP «Limone di Rocca Imperiale»; le raccolte si chiamano Primofiore, Maiolino e Verdello."
+    fonti: [limone_rocca, mal_secco_2025]
+    sens:
+      - {cosa: "Mal secco (Plenodomus tracheiphilus)", tipo: malattia, livello: alta, fonti: [mal_secco_2025, mal_secco_2020], nota: "il limone ‘Femminello’ è indicato fra i genotipi di cui la suscettibilità è «ben documentata dalle osservazioni in campo»; il limone in generale e il cedro sono le specie più suscettibili"}
+  - nome: Liscia di Diamante
+    coltura: cedro
+    zone: [cosenza]
+    dove: "Riviera dei Cedri, Alto Tirreno cosentino (18 comuni, DOP «Cedro di Santa Maria del Cedro»); circa il 90% degli impianti."
+    fonti: [cedro_dop, cedro_opuscolo, mal_secco_2025]
+    sens:
+      - {cosa: "Sbalzi termici", tipo: clima, livello: molto_alta, fonti: [cedro_opuscolo], nota: "il cedro è «molto sensibile agli sbalzi termici»"}
+      - {cosa: "Mal secco (Plenodomus tracheiphilus)", tipo: malattia, livello: alta, fonti: [mal_secco_2025, mal_secco_2020], nota: "la fonte indica il «Cedro di Calabria» (Citrus medica) fra i genotipi suscettibili senza dire la cultivar"}
+  - {nome: Riccia (Bitorzoluta), coltura: cedro, zone: [cosenza], dove: "Alto Tirreno cosentino.", fonti: [cedro_opuscolo], sens: []}
+  - {nome: Limoniforme, coltura: cedro, zone: [cosenza], dove: "Alto Tirreno cosentino.", fonti: [cedro_opuscolo], sens: []}
+  - {nome: Policarpa, coltura: cedro, zone: [cosenza], dove: "Alto Tirreno cosentino.", fonti: [cedro_opuscolo], sens: []}
+  - {nome: Ethrog, coltura: cedro, zone: [cosenza], dove: "Alto Tirreno cosentino.", fonti: [cedro_opuscolo], sens: []}
+
+  # ---------------------------------------------------------------- FICO (scheda dell'atlante + DOP)
+  - nome: Dottato
+    sinonimi: [Ottato, Uttato]
+    coltura: fico
+    atlante: 131
+    zone: [cosenza]
+    dove: "Valle del Crati e destra del Savuto fino a circa 800 m (DOP «Fichi di Cosenza»)."
+    fonti: [fichi_cosenza, atlante]
+    sens:
+      - {cosa: "Piogge e blastofaga", tipo: altro, livello: bassa, fonti: [fichi_cosenza], nota: "la pagina ARSAC scrive «resistente alle piogge e alla Blastofaga»"}
+
+  # ---------------------------------------------------------------- ORTO
+  - {nome: Agria, coltura: patata, zone: [cosenza, cz_kr_vv], dove: "Sila (13 comuni del Cosentino e 13 del Catanzarese, area della IGP).", fonti: [patata_sila], sens: []}
+  - {nome: Ditta, coltura: patata, zone: [cosenza, cz_kr_vv], dove: "Sila (area della IGP).", fonti: [patata_sila], sens: []}
+  - {nome: Marabel, coltura: patata, zone: [cosenza, cz_kr_vv], dove: "Sila (area della IGP).", fonti: [patata_sila], sens: []}
+  - {nome: Nicola, coltura: patata, zone: [cosenza, cz_kr_vv], dove: "Sila (area della IGP).", fonti: [patata_sila], sens: []}
+  - {nome: Majestic, coltura: patata, zone: [cosenza, cz_kr_vv], dove: "Sila (area della IGP).", caratteri: "Buccia gialla e polpa bianca.", fonti: [patata_sila], sens: []}
+  - {nome: Désirée, coltura: patata, zone: [cosenza, cz_kr_vv], dove: "Sila (area della IGP).", caratteri: "Buccia rossa e polpa gialla.", fonti: [patata_sila], sens: []}
+  - nome: Tondo Piatta (primaticcia)
+    coltura: cipolla
+    zone: [cosenza, cz_kr_vv]
+    dove: "Fascia tirrenica dei comuni della IGP (province di Cosenza, Catanzaro e Vibo Valentia)."
+    caratteri: "Ecotipo primaticcio: si raccoglie da metà aprile a metà maggio."
+    fonti: [cipolla_tropea, cipolla_opuscolo]
+    sens: []
+  - nome: Mezza Campana (medio precoce)
+    coltura: cipolla
+    zone: [cosenza, cz_kr_vv]
+    dove: "Fascia tirrenica dei comuni della IGP (province di Cosenza, Catanzaro e Vibo Valentia)."
+    caratteri: "Ecotipo medio precoce: si raccoglie da metà maggio a metà giugno."
+    fonti: [cipolla_tropea, cipolla_opuscolo]
+    sens: []
+  - nome: Allungata (tardiva)
+    coltura: cipolla
+    zone: [cosenza, cz_kr_vv]
+    dove: "Fascia tirrenica dei comuni della IGP (province di Cosenza, Catanzaro e Vibo Valentia)."
+    caratteri: "Ecotipo tardivo: si raccoglie da giugno a luglio."
+    fonti: [cipolla_tropea, cipolla_opuscolo]
+    sens: []
+  - {nome: Amando, coltura: peperoncino, zone: [cosenza, cz_kr_vv, reggio], dove: "Cultivar ammessa dall'IGP «Peperoncino di Calabria».", fonti: [peperoncino], sens: []}
+  - {nome: Barbarian, coltura: peperoncino, zone: [cosenza, cz_kr_vv, reggio], dove: "Cultivar ammessa dall'IGP «Peperoncino di Calabria».", fonti: [peperoncino], sens: []}
+  - {nome: Corno di Capra, coltura: peperoncino, zone: [cosenza, cz_kr_vv, reggio], dove: "Cultivar ammessa dall'IGP «Peperoncino di Calabria».", fonti: [peperoncino], sens: []}
+  - {nome: Cayenna, coltura: peperoncino, zone: [cosenza, cz_kr_vv, reggio], dove: "Cultivar ammessa dall'IGP «Peperoncino di Calabria».", fonti: [peperoncino], sens: []}
+  - {nome: Ciliegia, coltura: peperoncino, zone: [cosenza, cz_kr_vv, reggio], dove: "Cultivar ammessa dall'IGP «Peperoncino di Calabria».", fonti: [peperoncino], sens: []}
+  - {nome: Pinocchio, coltura: peperoncino, zone: [cosenza, cz_kr_vv, reggio], dove: "Cultivar ammessa dall'IGP «Peperoncino di Calabria».", fonti: [peperoncino], sens: []}
+  - {nome: Red Devil, coltura: peperoncino, zone: [cosenza, cz_kr_vv, reggio], dove: "Cultivar ammessa dall'IGP «Peperoncino di Calabria».", fonti: [peperoncino], sens: []}
+  - {nome: Rodeo, coltura: peperoncino, zone: [cosenza, cz_kr_vv, reggio], dove: "Cultivar ammessa dall'IGP «Peperoncino di Calabria».", fonti: [peperoncino], sens: []}
+  - {nome: Picaro, coltura: peperoncino, zone: [cosenza, cz_kr_vv, reggio], dove: "Cultivar ammessa dall'IGP «Peperoncino di Calabria».", fonti: [peperoncino], sens: []}
+  - {nome: Shakira, coltura: peperoncino, zone: [cosenza, cz_kr_vv, reggio], dove: "Cultivar ammessa dall'IGP «Peperoncino di Calabria».", fonti: [peperoncino], sens: []}
+  - {nome: Trottolino, coltura: peperoncino, zone: [cosenza, cz_kr_vv, reggio], dove: "Cultivar ammessa dall'IGP «Peperoncino di Calabria».", fonti: [peperoncino], sens: []}
+  - {nome: Amoroso, sinonimi: [Naso di Cane], coltura: peperoncino, zone: [cosenza, cz_kr_vv, reggio], dove: "Cultivar ammessa dall'IGP «Peperoncino di Calabria».", fonti: [peperoncino], sens: []}
+  - {nome: Vulcan, coltura: peperoncino, zone: [cosenza, cz_kr_vv, reggio], dove: "Cultivar ammessa dall'IGP «Peperoncino di Calabria».", fonti: [peperoncino], sens: []}
+  - {nome: Sigaretta, coltura: peperoncino, zone: [cosenza, cz_kr_vv, reggio], dove: "Cultivar ammessa dall'IGP «Peperoncino di Calabria».", fonti: [peperoncino], sens: []}
+  - {nome: Diavolicchio calabrese, coltura: peperoncino, zone: [cosenza, cz_kr_vv, reggio], dove: "Ecotipo ammesso dall'IGP «Peperoncino di Calabria».", fonti: [peperoncino], sens: []}
+  - {nome: Diavolicchio Diamante, coltura: peperoncino, zone: [cosenza, cz_kr_vv, reggio], dove: "Ecotipo ammesso dall'IGP «Peperoncino di Calabria».", fonti: [peperoncino], sens: []}
+  - {nome: Diavolicchio ceraso, coltura: peperoncino, zone: [cosenza, cz_kr_vv, reggio], dove: "Ecotipo ammesso dall'IGP «Peperoncino di Calabria».", fonti: [peperoncino], sens: []}
+  - {nome: Tondo calabrese, coltura: peperoncino, zone: [cosenza, cz_kr_vv, reggio], dove: "Ecotipo ammesso dall'IGP «Peperoncino di Calabria».", fonti: [peperoncino], sens: []}
+  - {nome: Tondo di Castrovillari, coltura: peperoncino, zone: [cosenza, cz_kr_vv, reggio], dove: "Ecotipo ammesso dall'IGP «Peperoncino di Calabria».", fonti: [peperoncino], sens: []}
+  - {nome: Tondo di Belmonte, coltura: peperoncino, zone: [cosenza, cz_kr_vv, reggio], dove: "Ecotipo ammesso dall'IGP «Peperoncino di Calabria».", fonti: [peperoncino], sens: []}
+  - {nome: A Mazzetti, coltura: peperoncino, zone: [cosenza, cz_kr_vv, reggio], dove: "Ecotipo ammesso dall'IGP «Peperoncino di Calabria».", fonti: [peperoncino], sens: []}
+  - {nome: A Pennula, coltura: peperoncino, zone: [cosenza, cz_kr_vv, reggio], dove: "Ecotipo ammesso dall'IGP «Peperoncino di Calabria».", fonti: [peperoncino], sens: []}
+
+  # ---------------------------------------------------------------- CASTAGNO (ARSAC: 34 schede; province dagli elenchi per provincia)
+  - {nome: Arturo, coltura: castagno, zone: [cosenza], dove: "Rogliano, Mendicino e Carolei (CS). Iscritta al Registro nazionale (decreto MIPAAF 25/02/2020).", caratteri: "Maturazione precoce; frutti di grossa pezzatura e di buon valore commerciale.", fonti: [castagne], sens: []}
+  - {nome: Giacchettara, coltura: castagno, zone: [cz_kr_vv], dove: "Province di Catanzaro e Vibo Valentia, in alcune zone. Iscritta al Registro nazionale.", fonti: [castagne], sens: []}
+  - nome: Mamma
+    coltura: castagno
+    zone: [cosenza, cz_kr_vv]
+    dove: "Area dei comuni di Sorbo San Basile, Cicala, San Pietro Apostolo, Serrastretta, Carlopoli, Panettieri e Bianchi (CZ); presente anche in provincia di Cosenza. Iscritta al Registro nazionale."
+    caratteri: "Pianta molto vigorosa e di alto fusto; frutto grosso (circa 15 g, 60-70 per kg), ovale, bruno con striature nere, episperma che si stacca con difficoltà; maturazione ai primi di ottobre."
+    fonti: [castagne]
+    sens:
+      - {cosa: "Avversità in generale", tipo: altro, livello: media, fonti: [castagne], nota: "scheda tecnica: «sensibilità alle avversità: media»"}
+  - nome: "'Nserta calabrese"
+    coltura: castagno
+    zone: [cosenza, cz_kr_vv, reggio]
+    dove: "È la cultivar più diffusa in Calabria (circa il 40% della produzione regionale): aree pre-silane di Cosenza, Catanzaro e Crotone, poco le Serre vibonesi e l'Aspromonte sotto 850 m. Iscritta al Registro nazionale."
+    caratteri: "Pianta mediamente vigorosa con chioma espansa; il punto d'innesto è spesso ingrossato; frutto medio (70-75 per kg), marrone scuro opaco con striature evidenti; maturazione nella terza decade di ottobre."
+    fonti: [castagne]
+    sens: []
+  - nome: Riggiola calabrese
+    coltura: castagno
+    zone: [cosenza, cz_kr_vv]
+    dove: "Province di Cosenza, Catanzaro e Crotone; circa il 10% del raccolto regionale. Iscritta al Registro nazionale."
+    caratteri: "Maturazione precoce (ultima settimana di settembre, prima di ottobre); frutto ovale di media pezzatura (12,5 g), marrone chiaro lucente, peloso vicino alla torcia; ottima per caldarroste e secca."
+    fonti: [castagne]
+    sens:
+      - {cosa: "Avversità in generale", tipo: altro, livello: media, fonti: [castagne], nota: "scheda tecnica: «sensibilità alle avversità: media»"}
+  - {nome: Carigliettara, coltura: castagno, zone: [cz_kr_vv], dove: "Aree castanicole del Catanzarese.", fonti: [castagne], sens: []}
+  - {nome: Carmelitana, coltura: castagno, zone: [cz_kr_vv], dove: "Aree castanicole del Catanzarese.", fonti: [castagne], sens: []}
+  - {nome: Corvise, coltura: castagno, zone: [cz_kr_vv], dove: "Aree castanicole del Catanzarese.", fonti: [castagne], sens: []}
+  - {nome: Curcia (o selvatica), coltura: castagno, zone: [cosenza, cz_kr_vv, reggio], dove: "Presente in tutte le cinque province.", fonti: [castagne], sens: []}
+  - {nome: Fidile, coltura: castagno, zone: [cz_kr_vv], dove: "Aree castanicole del Catanzarese.", fonti: [castagne], sens: []}
+  - {nome: Giosefatta, coltura: castagno, zone: [cz_kr_vv], dove: "Aree castanicole del Catanzarese.", fonti: [castagne], sens: []}
+  - {nome: Lucente, coltura: castagno, zone: [cz_kr_vv], dove: "Aree castanicole del Catanzarese.", fonti: [castagne], sens: []}
+  - nome: Milanese
+    coltura: castagno
+    zone: [cz_kr_vv]
+    dove: "Origine: Massiccio del Reventino (CZ)."
+    fonti: [castagne]
+    sens:
+      - {cosa: "Avversità in generale", tipo: altro, livello: media, fonti: [castagne], nota: "scheda tecnica: «sensibilità alle avversità: media»"}
+  - nome: Minuta di Mammola
+    coltura: castagno
+    atlante: 303
+    zone: [reggio]
+    dove: "Mammola, Martone, Cardeto e Delianuova (RC)."
+    fonti: [castagne, atlante]
+    sens:
+      - {cosa: "Mal dell'inchiostro e cancro del castagno", tipo: malattia, livello: alta, fonti: [castagne], nota: "scheda ARSAC online: «sensibilità alle avversità: elevata (mal dell'inchiostro; cancro del castagno)»; la scheda dell'atlante per la stessa cultivar dice «media»: le due fonti non concordano", discordante: true}
+  - {nome: Nicotera, coltura: castagno, zone: [cosenza, cz_kr_vv], dove: "Province di Cosenza e Catanzaro.", fonti: [castagne], sens: []}
+  - {nome: "'Nsalernitana (o Salernitana)", coltura: castagno, zone: [cz_kr_vv], dove: "Aree castanicole del Catanzarese.", fonti: [castagne], sens: []}
+  - nome: "'Nserta di Mammola"
+    coltura: castagno
+    atlante: 301
+    zone: [reggio]
+    dove: "Mammola, Martone, Cardeto e Delianuova (RC)."
+    fonti: [castagne, atlante]
+    sens:
+      - {cosa: "Mal dell'inchiostro e cancro del castagno", tipo: malattia, livello: alta, fonti: [castagne], nota: "scheda ARSAC online: «sensibilità alle avversità: elevata (mal dell'inchiostro; cancro del castagno)»; lo stesso giudizio c'è nella scheda dell'atlante"}
+  - nome: "'Nserta di Palermiti"
+    coltura: castagno
+    zone: [cz_kr_vv]
+    dove: "Origine: Preserre catanzaresi (Palermiti, CZ)."
+    fonti: [castagne]
+    sens:
+      - {cosa: "Avversità in generale", tipo: altro, livello: media, fonti: [castagne], nota: "scheda tecnica: «sensibilità alle avversità: media»"}
+  - nome: "'Nserta rossa"
+    coltura: castagno
+    zone: [cosenza]
+    dove: "Origine: valle del Savuto (CS)."
+    fonti: [castagne]
+    sens:
+      - {cosa: "Avversità in generale", tipo: altro, livello: media, fonti: [castagne], nota: "scheda tecnica: «sensibilità alle avversità: media»"}
+  - nome: "'Nserta tardiva"
+    coltura: castagno
+    zone: [cz_kr_vv]
+    dove: "Origine: valle del Crocchio (CZ)."
+    fonti: [castagne]
+    sens:
+      - {cosa: "Avversità in generale", tipo: altro, livello: media, fonti: [castagne], nota: "scheda tecnica: «sensibilità alle avversità: media»"}
+  - {nome: Palermitana, coltura: castagno, zone: [cosenza, cz_kr_vv], dove: "Province di Cosenza e Catanzaro.", fonti: [castagne], sens: []}
+  - {nome: Petraiellu, coltura: castagno, zone: [cz_kr_vv], dove: "Aree castanicole del Catanzarese.", fonti: [castagne], sens: []}
+  - {nome: Petraniara, coltura: castagno, zone: [cz_kr_vv], dove: "Aree castanicole del Catanzarese.", fonti: [castagne], sens: []}
+  - {nome: Petrise, coltura: castagno, zone: [cz_kr_vv], dove: "Aree castanicole del Catanzarese.", fonti: [castagne], sens: []}
+  - {nome: Pompa, coltura: castagno, zone: [cz_kr_vv], dove: "Aree castanicole del Catanzarese.", fonti: [castagne], sens: []}
+  - nome: Riggiola americana
+    coltura: castagno
+    zone: [cosenza]
+    dove: "Origine: valle del Savuto (CS)."
+    fonti: [castagne]
+    sens:
+      - {cosa: "Avversità in generale", tipo: altro, livello: bassa, fonti: [castagne], nota: "scheda tecnica: «sensibilità alle avversità: bassa»"}
+  - {nome: Rizzipuglia, coltura: castagno, zone: [cz_kr_vv], dove: "Aree castanicole del Catanzarese.", fonti: [castagne], sens: []}
+  - {nome: Rusellara, coltura: castagno, zone: [cz_kr_vv], dove: "Aree castanicole del Catanzarese.", fonti: [castagne], sens: []}
+  - {nome: Russa (o Rossa), coltura: castagno, zone: [cz_kr_vv], dove: "Aree castanicole del Catanzarese.", fonti: [castagne], sens: []}
+  - {nome: Ruvellise, coltura: castagno, zone: [cosenza], dove: "Aree castanicole del Cosentino.", fonti: [castagne], sens: []}
+  - {nome: Stefanocerra, coltura: castagno, zone: [cz_kr_vv], dove: "Aree castanicole del Catanzarese.", fonti: [castagne], sens: []}
+  - {nome: Valeriana, coltura: castagno, zone: [cosenza], dove: "Aree castanicole del Cosentino.", fonti: [castagne], sens: []}
+  - {nome: Vallanara, coltura: castagno, zone: [cz_kr_vv], dove: "Aree castanicole del Catanzarese.", fonti: [castagne], sens: []}
+  - {nome: Veva (o «du Vevu»), coltura: castagno, zone: [cz_kr_vv], dove: "Aree castanicole del Catanzarese.", fonti: [castagne], sens: []}

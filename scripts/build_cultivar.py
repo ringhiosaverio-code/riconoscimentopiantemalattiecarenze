@@ -1,0 +1,321 @@
+"""Sezione «Cultivar»: unisce le cultivar scelte a mano (configs/cultivar_calabria.yaml, ognuna con le sue fonti) e le 228 varietà
+locali con foto dell'Atlante ARSSA (configs/cultivar_atlante_arssa.json, estratto con scripts/estrai_atlante_arssa.py)
+e scrive app/data/cultivar.json, che l'app legge (app/cultivar.js).
+
+Regole che lo script fa rispettare: niente sensibilità senza fonte, niente fonte che non sia elencata, niente foto mancante,
+niente zona o livello inventati. Dove le fonti non dicono nulla resta «nessun dato»: non si copia da altre cultivar.
+"""
+from __future__ import annotations
+
+import json
+import re
+import unicodedata
+from pathlib import Path
+
+import yaml
+
+RADICE = Path(__file__).resolve().parents[1]
+CONFIG = RADICE / "configs" / "cultivar_calabria.yaml"
+ATLANTE = RADICE / "configs" / "cultivar_atlante_arssa.json"
+FOTO = RADICE / "app" / "foto_cultivar"
+USCITA = RADICE / "app" / "data" / "cultivar.json"
+
+CREDITO_FOTO = ("Foto: ARSSA (oggi ARSAC), «Varietà locali di fruttiferi in Calabria – Atlante della Biodiversità»; "
+                "riproduzione di schede e foto autorizzata dall'atlante citando la fonte.")
+
+# sensibilità della cultivar, dalla più alta alla più bassa (l'app mostra prima i problemi più gravi)
+LIVELLI = [
+    ("molto_alta", "Molto sensibile", "rosso"),
+    ("alta", "Sensibile", "rosso"),
+    ("media", "Sensibilità media", "giallo"),
+    ("variabile", "Tolleranza variabile", "giallo"),
+    ("segnalata", "Problema segnalato", "grigio"),
+    ("bassa", "Poco sensibile", "verde"),
+    ("molto_bassa", "Resistente", "verde"),
+    ("nessuna_segnalata", "Nessuna sensibilità segnalata", "verde"),
+]
+TIPI = ("malattia", "insetto", "clima", "carenza", "altro")
+ZONE_AREE = {"cosenza": "cosenza", "catanzaro_vibo_crotone": "cz_kr_vv", "reggio": "reggio"}
+GRUPPI = ("Olivo", "Vite", "Agrumi", "Castagno", "Frutta", "Orto", "Altre")
+MESI = ("gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre")
+
+# colture dell'atlante: nome nella scheda -> chiave dell'app e gruppo
+COLTURE_ATLANTE = {
+    "Olivo": ("olivo", None), "Vite": ("vite", None), "Castagno": ("castagno", None), "Limone": ("limone", None),
+    "Arancio": ("arancio", "Agrumi"), "Pero": ("pero", "Frutta"), "Melo": ("melo", "Frutta"), "Ciliegio": ("ciliegio", "Frutta"),
+    "Susino": ("susino", "Frutta"), "Fico": ("fico", "Frutta"), "Pesco": ("pesco", "Frutta"), "Gelso": ("gelso", "Frutta"),
+    "Fico d'India": ("fico_d_india", "Frutta"), "Sorbo": ("sorbo", "Frutta"), "Mandorlo": ("mandorlo", "Frutta"),
+    "Amarena e visciolo": ("amarena_visciolo", "Frutta"), "Melograno": ("melograno", "Frutta"), "Giuggiolo": ("giuggiolo", "Frutta"),
+    "Pero selvatico": ("pero_selvatico", "Frutta"), "Corbezzolo": ("corbezzolo", "Frutta"), "Gelsomino": ("gelsomino", "Altre"),
+}
+RICONOSCERE_ATLANTE = (
+    "L'atlante descrive ogni varietà con frutto intero e tagliato e foglie accanto a un righello. Con queste foto, la zona, l'epoca "
+    "di raccolta, la pezzatura e il sapore si restringe a poche varietà. Da una foto sola no: nella stessa zona lo stesso nome indica "
+    "a volte varietà diverse, e la stessa varietà ha nomi diversi da paese a paese. Giudizio mio dalle schede, non misurato."
+)
+SERVE_ATLANTE = "Frutto intero e tagliato, foglie vicino a un righello, epoca di maturazione, zona e nome locale."
+
+INSETTI = ("mosca", "cocciniglia", "cocciniglie", "afidi", "afide", "carpocapsa", "verme", "rodilegno", "tripidi", "minatrice", "psilla", "tignola")
+MALATTIE = ("ticchiolatura", "monilia", "bolla", "oidio", "occhio di pavone", "ruggine", "ruggini", "cancro", "inchiostro", "impallinatura",
+            "marciumi", "gommosi", "marciume")
+
+
+def norm(s: str) -> str:
+    s = unicodedata.normalize("NFKD", (s or "").replace("\u2019", "'"))
+    return re.sub(r"\s+", " ", "".join(c for c in s if not unicodedata.combining(c))).strip().lower()
+
+
+def slug(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", norm(s)).strip("-")
+
+
+def pulito(t: str) -> str:
+    """Testo di una scheda senza righe di sottolineatura, trattini di a capo e spazi doppi."""
+    t = re.sub(r"_{2,}", " ", t or "")
+    t = re.sub(r"(\w)- (\w)", r"\1\2", t)
+    return re.sub(r"\s+", " ", t).strip(" \t-–")
+
+
+def maiuscola(t: str) -> str:
+    return t[:1].upper() + t[1:] if t else t
+
+
+# ------------------------------------------------------------------ periodi (fioritura e raccolta)
+_DEC = r"(I{1,3}(?:-I{1,3})?)\s+decade\s+(?=[a-zà-ù])"
+
+
+def _data(t: str) -> str:
+    return re.sub(_DEC, r"\1 decade di ", pulito(t).rstrip(".,;"))
+
+
+def _mesi_in(t: str) -> list[int]:
+    t = norm(t)
+    return [i + 1 for i, m in sorted(enumerate(MESI), key=lambda x: (t.find(x[1]) if x[1] in t else 99)) if m in t]
+
+
+def periodo(testo: str) -> tuple[str, list[int]]:
+    """Da «Inizio II decade ottobre fine I decade novembre» a («II decade di ottobre – I decade di novembre», [10, 11])."""
+    t = pulito(re.sub(r"\((?:10% fiori aperti|inizio caduta petali)\)", " ", testo or "", flags=re.I))
+    if not re.search("|".join(MESI + ("primavera", "estate", "autunno", "inverno")), norm(t)):
+        return "", []
+    pezzi = re.split(r"(?i)\binizio\b", t)[1:] or [t]
+    righe, mesi = [], set()
+    for p in pezzi:
+        parti = re.split(r"(?i)\bfine\b", p, maxsplit=1)
+        a, b = pulito(parti[0]), pulito(parti[1]) if len(parti) > 1 else ""
+        extra = ""
+        m = re.search(r"(?i)\becotipo\b", b)
+        if m:
+            b, extra = pulito(b[:m.start()]), pulito(b[m.start():])
+        et = ""
+        m = re.match(r"\(([^)]*)\)\s*(.*)$", a)
+        if m:
+            et, a = m.group(1), pulito(m.group(2))
+        ma, mb = _mesi_in(a), _mesi_in(b)
+        if ma and mb:
+            i, j = ma[0], mb[-1]
+            mesi.update(range(i, j + 1) if j >= i else list(range(i, 13)) + list(range(1, j + 1)))
+        else:
+            mesi.update(ma or mb)
+        riga = _data(a) + (" – " + _data(b) if b else "")
+        if extra:
+            riga += "; " + extra[:1].lower() + _data(extra)[1:]
+        if et:
+            riga = et + ": " + riga
+        if pulito(riga):
+            righe.append(maiuscola(riga))
+    return "; ".join(righe), sorted(mesi)
+
+
+# ------------------------------------------------------------------ atlante
+def _elenco(lista: list[str], togli: tuple[str, ...] = ()) -> list[str]:
+    out = []
+    for v in lista:
+        v = pulito(v)
+        v = re.sub(r"^altro\s+", "", v)
+        if not v or v.lower() in togli or v.startswith(("è idoneo", "non è idoneo")):
+            continue
+        if v.startswith("Portinnesto"):
+            v = "portinnesto"
+        if v.startswith("sono presenti"):
+            continue
+        out.append(v.rstrip(",:"))
+    return list(dict.fromkeys(out))
+
+
+def dove_atlante(loc: str, comp: str) -> str:
+    loc, comp = pulito(loc), pulito(comp)
+    m = re.search(r"(?i)\bcomprensorio\b", comp)
+    if m:  # nel modulo «località» e «comprensorio» stanno su righe affiancate: il testo dopo «comprensorio» è il comprensorio
+        loc, comp = pulito(loc + " " + comp[:m.start()]), comp[m.end():]
+    comp = pulito(re.sub(r"(?i)\(se piante pi\S* diffuse\)", " ", comp))
+    loc = maiuscola(loc)
+    if loc and comp:
+        return f"{loc}; comprensorio: {comp}"
+    return loc or maiuscola(comp)
+
+
+def tipo_problema(p: str) -> str:
+    k = norm(p)
+    if any(x in k for x in INSETTI):
+        return "insetto"
+    if any(x in k for x in MALATTIE):
+        return "malattia"
+    return "altro"
+
+
+def sens_atlante(r: dict) -> list[dict]:
+    out = []
+    ordine = {"scarsa": 0, "media": 1, "elevata": 2}
+    sus = sorted((s for s in r.get("suscettibilita", []) if s in ordine), key=ordine.get)
+    if sus:
+        liv = {"scarsa": "bassa", "media": "media", "elevata": "alta"}[sus[-1]]
+        out.append({"cosa": "Malattie e fitofagi in generale", "tipo": "altro", "livello": liv, "fonti": ["atlante"],
+                    "nota": f"giudizio della scheda dell'atlante: suscettibilità «{sus[-1]}»"})
+    chiave = pulito(r.get("malattie_chiave", ""))
+    if chiave:
+        if norm(chiave) in ("assenti", "nessuna", "nessuno", "assente"):
+            out.append({"cosa": "Malattie e fitofagi principali", "tipo": "altro", "livello": "nessuna_segnalata", "fonti": ["atlante"],
+                        "nota": "la scheda scrive «assenti»"})
+        else:
+            for p in re.split(r"\s*[,;]\s*|\s+-\s+|\s+e\s+(?=[a-z])", chiave):
+                p = pulito(p)
+                if p:
+                    out.append({"cosa": maiuscola(p), "tipo": tipo_problema(p), "livello": "segnalata", "fonti": ["atlante"],
+                                "nota": "indicato come problema principale nella scheda dell'atlante"})
+    return out
+
+
+def da_atlante(r: dict) -> dict:
+    nome = maiuscola(pulito(r["nome"]).rstrip(".,"))
+    if not nome:
+        nome = f"{r['coltura']} ({pulito(r['localita'])}), scheda senza nome"
+    sin = [maiuscola(pulito(s)) for s in re.split(r"\s+-\s+|[;,/]", pulito(r.get("sinonimi", ""))) if pulito(s)]
+    carat = []
+    for et, k in (("Portamento", "portamento"), ("Vigoria", "vigoria"), ("Uso", "uso"), ("Produttività", "produttivita"),
+                  ("Pezzatura", "pezzatura"), ("Forma del frutto", "forma"), ("Sapore", "sapore")):
+        v = _elenco(r.get(k, []))
+        if v:
+            carat.append([et, ", ".join(v)])
+    for et, k in (("Buccia (colore di fondo)", "colore_buccia"), ("Sovracolore", "sovracolore"), ("Polpa", "colore_polpa")):
+        v = pulito(r.get(k, ""))
+        if v:
+            carat.append([et, maiuscola(v)])
+    fior, _ = periodo(r.get("fioritura", ""))
+    racc, mesi = periodo(r.get("raccolta", ""))
+    if fior:
+        carat.append(["Fioritura", fior])
+    if racc:
+        carat.append(["Raccolta", racc])
+    chiave, gruppo = COLTURE_ATLANTE[r["coltura"]]
+    return {
+        "id": f"atl-{r['pagina']}", "nome": nome, "sinonimi": sin, "coltura": chiave, "_gruppo": gruppo, "_nome_coltura": r["coltura"],
+        "specie": r["specie"], "zone": [ZONE_AREE[r["area"]]], "dove": dove_atlante(r["localita"], r["comprensorio"]),
+        "descrizione": "", "caratteri": carat, "mesi": mesi, "sens": sens_atlante(r), "fonti": ["atlante"],
+        "giudizio": maiuscola(pulito(r.get("giudizio", ""))), "note": maiuscola(pulito(r.get("note", ""))),
+        "foto": [f"atl/{f}" for f in r.get("foto", [])], "mini": f"atl/{r['miniatura']}" if r.get("miniatura") else "", "atlante": r["pagina"],
+    }
+
+
+# ------------------------------------------------------------------ unione
+def _unisci_sens(curate: list[dict], atlante: list[dict]) -> list[dict]:
+    """Le sensibilità scritte a mano hanno la precedenza: i «problemi segnalati» dell'atlante già coperti si tolgono."""
+    testi = [norm(s["cosa"]) for s in curate]
+    resto = [s for s in atlante if not (s["livello"] == "segnalata" and any(norm(s["cosa"]) in t for t in testi))]
+    return [dict(s) for s in curate] + resto
+
+
+def costruisci() -> dict:
+    cfg = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
+    atlante = {r["pagina"]: da_atlante(r) for r in json.loads(ATLANTE.read_text(encoding="utf-8"))}
+    usate: set[int] = set()
+    cultivar: list[dict] = []
+    for c in cfg["cultivar"]:
+        rec = {"id": f"{c['coltura']}-{slug(c['nome'])}", "nome": c["nome"], "sinonimi": list(c.get("sinonimi", [])), "coltura": c["coltura"],
+               "specie": "", "zone": list(c["zone"]), "dove": c.get("dove", ""), "uso": c.get("uso", ""), "descrizione": c.get("caratteri", ""),
+               "caratteri": [], "mesi": [], "sens": [dict(s, fonti=list(s["fonti"])) for s in c.get("sens", [])], "fonti": list(c["fonti"]),
+               "giudizio": "", "note": "", "foto": [], "mini": "", "atlante": 0}
+        if c.get("atlante"):
+            a = atlante[c["atlante"]]
+            usate.add(c["atlante"])
+            for k in ("specie", "caratteri", "mesi", "giudizio", "note", "foto", "mini", "atlante"):
+                rec[k] = a[k]
+            if a["dove"]:
+                rec["dove"] = (rec["dove"] + " " if rec["dove"] else "") + f"Località indicata nell'atlante: {a['dove']}."
+            rec["sens"] = _unisci_sens(rec["sens"], a["sens"])
+            rec["fonti"] = list(dict.fromkeys(rec["fonti"] + a["fonti"]))
+        cultivar.append(rec)
+    nomi_coltura: dict[str, tuple[str, str]] = {}
+    for a in atlante.values():
+        if a["atlante"] in usate:
+            continue
+        nomi_coltura.setdefault(a["coltura"], (a["_nome_coltura"], a["_gruppo"]))
+        cultivar.append({k: v for k, v in a.items() if not k.startswith("_")})
+    colture = {}
+    for k, v in cfg["colture"].items():
+        colture[k] = {"nome": v["nome"], "gruppo": v["gruppo"], "fattibilita": v["fattibilita"], "riconoscere": v["riconoscere"],
+                      "serve": v["serve"], "fonti": list(v.get("fonti", []))}
+    for k, (nome, gruppo) in nomi_coltura.items():
+        if k not in colture:
+            colture[k] = {"nome": nome, "gruppo": gruppo or "Altre", "fattibilita": "media", "riconoscere": RICONOSCERE_ATLANTE,
+                          "serve": SERVE_ATLANTE, "fonti": ["atlante"]}
+    fonti = {k: dict(v) for k, v in cfg["fonti"].items()}
+    cultivar.sort(key=lambda r: (GRUPPI.index(colture[r["coltura"]]["gruppo"]), norm(colture[r["coltura"]]["nome"]), norm(r["nome"]), r["id"]))
+    for k, v in colture.items():
+        v["n"] = sum(1 for r in cultivar if r["coltura"] == k)
+        v["n_foto"] = sum(1 for r in cultivar if r["foto"] and r["coltura"] == k)
+    d = {
+        "versione": 1, "zone": cfg["zone"], "credito_foto": CREDITO_FOTO,
+        "livelli": [{"id": i, "etichetta": e, "tono": t} for i, e, t in LIVELLI],
+        "gruppi": [g for g in GRUPPI if any(v["gruppo"] == g for v in colture.values())],
+        "fonti": fonti, "colture": colture, "cultivar": cultivar,
+        "conteggi": {"cultivar": len(cultivar), "con_foto": sum(1 for r in cultivar if r["foto"]),
+                     "con_sensibilita": sum(1 for r in cultivar if r["sens"]), "foto": sum(len(r["foto"]) for r in cultivar)},
+    }
+    verifica(d)
+    return d
+
+
+def verifica(d: dict) -> None:
+    ids, liv = set(), {i for i, _, _ in LIVELLI}
+    for k, v in d["colture"].items():
+        if v["gruppo"] not in GRUPPI or v["fattibilita"] not in ("bassa", "media", "alta"):
+            raise ValueError(f"coltura {k}: gruppo o fattibilità non validi")
+        for f in v["fonti"]:
+            if f not in d["fonti"]:
+                raise ValueError(f"coltura {k}: fonte sconosciuta {f}")
+    for f, v in d["fonti"].items():
+        if not v.get("titolo") or not str(v.get("url", "")).startswith("https://"):
+            raise ValueError(f"fonte {f}: titolo o indirizzo mancante")
+    for r in d["cultivar"]:
+        if r["id"] in ids:
+            raise ValueError(f"id doppio: {r['id']}")
+        ids.add(r["id"])
+        if not r["nome"].strip() or r["coltura"] not in d["colture"]:
+            raise ValueError(f"{r['id']}: nome o coltura non validi")
+        if any(z not in d["zone"] for z in r["zone"]):
+            raise ValueError(f"{r['id']}: zona sconosciuta")
+        if not r["fonti"] or any(f not in d["fonti"] for f in r["fonti"]):
+            raise ValueError(f"{r['id']}: fonti mancanti o sconosciute")
+        for s in r["sens"]:
+            if s["livello"] not in liv or s["tipo"] not in TIPI or not s["cosa"].strip():
+                raise ValueError(f"{r['id']}: sensibilità non valida {s}")
+            if not s["fonti"] or any(f not in d["fonti"] for f in s["fonti"]):
+                raise ValueError(f"{r['id']}: sensibilità senza fonte valida ({s['cosa']})")
+        for f in r["foto"] + ([r["mini"]] if r["mini"] else []):
+            if not (FOTO / f).is_file():
+                raise ValueError(f"{r['id']}: foto mancante {f}")
+        blob = json.dumps(r, ensure_ascii=False)
+        if "___" in blob:
+            raise ValueError(f"{r['id']}: resta una riga di sottolineatura")
+
+
+def main() -> None:
+    d = costruisci()
+    USCITA.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    c = d["conteggi"]
+    print(f"{c['cultivar']} cultivar, {c['con_foto']} con foto ({c['foto']} foto), {c['con_sensibilita']} con sensibilità -> {USCITA}")
+
+
+if __name__ == "__main__":
+    main()

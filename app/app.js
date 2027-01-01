@@ -131,6 +131,13 @@
     });
     meseReady.catch(function () { meseReady = null; $('cm-box').innerHTML = '<p class="muted">Calendario non disponibile: ricarica la pagina.</p>'; });
   }
+  // Impara › Cultivar: si monta una volta; i dati (app/data/cultivar.json) si scaricano solo alla prima apertura
+  var cvReady = null;
+  function initCultivar() {
+    if (cvReady || !window.Cultivar) return;
+    cvReady = getJSON('cultivar.json').then(function (d) { Cultivar.monta({ el: $('cv-box'), dati: d, esc: esc }); });
+    cvReady.catch(function () { cvReady = null; $('cv-box').innerHTML = '<p class="muted">Cultivar non disponibili: controlla la rete e riprova.</p>'; });
+  }
   var calReady = null;
   function calendario() {
     if (!calReady) { calReady = getJSON('calendario.json'); calReady.catch(function () { calReady = null; }); }
@@ -251,9 +258,9 @@
   }
 
   // ------------------------------------------------------------------ schede
-  var TABS = ['reader', 'consigli', 'mese', 'calendario', 'quiz', 'corsi', 'tank', 'info'], tabAttiva = 'reader';
+  var TABS = ['reader', 'consigli', 'mese', 'calendario', 'quiz', 'corsi', 'cultivar', 'tank', 'info'], tabAttiva = 'reader';
   // cinque voci in basso (Diagnosi, Calendario, Difesa, Impara, Info); Calendario, Difesa e Impara hanno un selettore a segmenti
-  var GRUPPO = { consigli: 'difesa', mese: 'calendario', calendario: 'calendario', tank: 'difesa', corsi: 'impara', quiz: 'impara' };
+  var GRUPPO = { consigli: 'difesa', mese: 'calendario', calendario: 'calendario', tank: 'difesa', corsi: 'impara', quiz: 'impara', cultivar: 'impara' };
   var GRUPPI = { calendario: 'mese', difesa: 'consigli', impara: 'corsi' };  // la scheda a cui porta la voce in basso: l'ultima aperta del gruppo
   var posizioni = {};  // dove eri in ogni scheda: tornando dalla barra in basso si riparte da lì
   function showTab(name, ricorda) {
@@ -276,6 +283,7 @@
     if (name === 'quiz' && window.QuizGiri) aggiornaQuiz();
     if (name === 'calendario') catReady.then(initCalendario, function () { $('kl-status').textContent = 'Catalogo non disponibile: ricarica la pagina.'; });
     if (name === 'corsi') initCorsi();
+    if (name === 'cultivar') initCultivar();
     var y = ricorda && posizioni[name] ? posizioni[name] : 0;
     window.scrollTo(0, y);
     if (y) window.requestAnimationFrame(function () { window.scrollTo(0, y); });
